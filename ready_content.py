@@ -199,7 +199,7 @@ TL = [
 ORG = [
  ("회사·사업장", "Companies, workplaces", "출근·재택 인원별 연락망, 방문객 확인, 업무 중단·복구, 직원 귀가·대피", "Contact trees for on-site and remote staff, visitor checks, business continuity, staff evacuation"),
  ("학교·학원", "Schools, academies", "학생 인계 절차, 보호자 연락, 알레르기·돌봄, 교사별 역할, 훈련 기록", "Student hand-over, parent contact, allergies and care, staff roles, drill records"),
- ("교회·협회·지역단체", "Churches, associations, community groups", "행사 인원·방문객 관리, 봉사자 역할, 취약 구성원 연락, 공동 물품", "Event and visitor counts, volunteer roles, contacting vulnerable members, shared supplies"),
+ ("교회·협회·지역단체", "Churches, associations, community groups", "행사 인원·방문객 관리, 섬김이 역할, 취약 구성원 연락, 공동 물품", "Event and visitor counts, volunteer roles, contacting vulnerable members, shared supplies"),
  ("복지·돌봄시설", "Care and welfare facilities", "이동 보조, 의료·전원, 돌봄 인력 교대, 대체 시설과 이송 협의", "Mobility support, medical power, carer shifts, alternative sites and transfers"),
  ("공공기관·지방정부", "Public bodies, local government", "시민 안내자료, 부서별 대응 역할, 시설·서비스 연속성, 지역 교육", "Public guidance, department roles, service continuity, local training"),
 ]
