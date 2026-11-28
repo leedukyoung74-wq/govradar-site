@@ -260,7 +260,7 @@ jobs:
               _month=(_prices.get('analysis-month') or {}).get('amount')
               _annual=(_prices.get('analysis-year') or {}).get('amount')
               _price_good=(type(_month) is int and type(_annual) is int
-                           and _month==20000 and _annual==200000)
+                           and _month==22000 and _annual==220000)
               record('M1 published payment backend KRW/VAT price parity',
                      _price_good,{'monthly_krw':_month,'annual_krw':_annual,
                                   'checkout_enabled':_cfg.get('enabled') is True,
