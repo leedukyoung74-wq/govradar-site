@@ -34,6 +34,13 @@ def build_p7d():
     out = dict(ko)
     for k in ("D", "KR", "KRNOTE", "TH", "AGREE", "FUT", "FUTSRC", "PREP", "AVOID", "PREPSRC", "LATEST", "DOS"):
         if hasattr(en_p7d, k): out[k] = getattr(en_p7d, k)
+    # 매일 검사 통과한 새 전망 기록(data 브랜치 hz/foresight.json)의 영어판을 합친다 — 없으면 그대로
+    fp = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data_branch", "hz", "foresight.json")
+    if os.path.exists(fp):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("foresight_merge", os.path.join(os.path.dirname(os.path.abspath(__file__)), "foresight_merge.py"))
+        fm = importlib.util.module_from_spec(spec); spec.loader.exec_module(fm)
+        out = fm.merge_p7(json.loads(json.dumps(out)), json.load(open(fp, encoding="utf-8")), "en")
     return out
 
 def data_block(ko_html):
@@ -45,6 +52,26 @@ def data_block(ko_html):
     for d in en_main.ECO:
         eco.append(d)
     return cv, {d["y"]: d for d in en_main.ECO}
+
+MONTHS = {
+    "en": ["January","February","March","April","May","June","July","August","September","October","November","December"],
+    "es": ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"],
+    "fr": ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"],
+    "ar": ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],
+    "id": ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"],
+}
+
+def latest_label(L, y, m, d):
+    """'최신 업데이트 (YYYY년 M월 D일 기준)' -> same date in each language (date comes from the Korean page)."""
+    mn = MONTHS.get(L, MONTHS["en"])[m - 1]
+    return {
+        "en": f"Latest update (as of {d} {mn} {y})",
+        "es": f"Última actualización (a {d} de {mn} de {y})",
+        "fr": f"Dernière mise à jour (au {d} {mn} {y})",
+        "ar": f"آخر تحديث (حتى {d} {mn} {y})",
+        "vi": f"Cập nhật mới nhất (tính đến {d}/{m}/{y})",
+        "id": f"Pembaruan terbaru (per {d} {mn} {y})",
+    }.get(L, f"Latest update (as of {d} {mn} {y})")
 
 def esc_js(s):  # for text that lands inside a single-quoted JS string
     return s.replace("\\", "\\\\").replace("'", "\\'")
@@ -94,7 +121,7 @@ def main():
         for k in keys:
             v = U[k]
             h = h.replace(k, v)
-        h = re.sub(r"최신 업데이트 \(\d{4}년 \d+월 \d+일 기준\)", U["@latest"], h)
+        h = re.sub(r"최신 업데이트 \((\d{4})년 (\d+)월 (\d+)일 기준\)", lambda m: latest_label(L, *map(int, m.groups())), h)
         h = h.replace("발언 '+L.length+'건 · 일치 '", COUNT[L][0]).replace("' · 부분 '", COUNT[L][1]).replace("' · 불일치 '", COUNT[L][2]).replace("' · 미래 '", COUNT[L][3])
         h = h.replace('<a href="/hazards/">', '<a href="/hazards/?l=%s">' % L)
         # ---- page shell
