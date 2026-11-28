@@ -670,7 +670,7 @@ def hotmap(focus, hl="", pts=(), cls=""):
     return f"""<div class="hotmap {cls}" data-focus="{e(focus)}" data-hl="{e(hl)}" data-pts='{json.dumps(list(pts))}' role="img" aria-label="radar map"></div>"""
 def scen_html(L):
     en = L != "ko"
-    cards = "".join(f'<div class="card"><h3>{flag(x["iso"]) if x["iso"]!="UN" else "🌐"} {e(x["en"] if en else x["ko"])}</h3><p>{e(x["s_en"] if en else x["s_ko"])}</p><ul>' + "".join(f"<li>{e(i)}</li>" for i in (x["prep_en"] if en else x["prep_ko"])) + f'</ul><p class="now">{vbh(x["v"], en)}<b>{"Now" if en else "현재 실제 지표"}</b> · {e(x["now_en"] if en else x["now_ko"])}</p></div>' for x in SCEN["items"])
+    cards = "".join(f'<div class="card"><h3>{flag(x["iso"]) if x["iso"]!="UN" else "🌐"} {e(x["en"] if en else x["ko"])}</h3><p>{e(x["s_en"] if en else x["s_ko"])}</p><ul>' + "".join(f"<li>{e(i)}</li>" for i in (x["prep_en"] if en else x["prep_ko"])) + f'</ul><p class="now">{vbh(x["v"], en)}<b>{"Latest indicator" if en else "현재 실제 지표"} ({e(x.get("date") or SCEN.get("updated", ""))}{"" if en else " 기준"})</b> ·{e(x["now_en"] if en else x["now_ko"])}</p></div>' for x in SCEN["items"])
     return f'<h2 id="scenarios">{"Preparedness scenarios (hypothetical)" if en else "국가별 대비 시나리오 (가정)"}</h2><div class="callout">{e(SCEN["note_en"] if en else SCEN["note_ko"])}</div><div class="scen">{cards}</div>'
 def liveboard(L, mode="full"):
     names = {iso: [nm(iso, L), BY[iso]["slug"]] for iso in BY if not BY[iso].get("reg")}
