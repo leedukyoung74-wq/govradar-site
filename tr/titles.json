@@ -1,6 +1,6 @@
 {
  "note": "Titles translated by Claude for GOV RADAR (not an official translation). Key = original title as in feeds/today.json.",
- "updated": "2026-11-27T22:24Z",
+ "updated": "2026-11-28T22:24Z",
  "items": {
   "Cardiac valve – ZP – Dodávky transkatétrové srdeční chlopně (THV) pro TAVI proceduru": {
    "ko": "심장 판막 – ZP – TAVI 시술용 경카테터 심장 판막(THV) 공급",
@@ -571,6 +571,126 @@
    "vi": "Thiết bị máy chủ",
    "id": "Peralatan server",
    "src": "uk"
+  },
+  "Railway construction works – LUCRĂRI DE ÎNTREȚINERE PRIN ÎNLOCUIREA LA RÂND A ELEMENTELOR COMPONENTE ALE SUPRASTRUCTURII CĂII - 7 LOTURI": {
+   "src": "ro",
+   "ko": "철도 건설 공사 – 궤도 상부구조 구성요소 순차 교체를 통한 유지보수 공사 - 7개 분할",
+   "en": "Railway construction works – Maintenance works by sequential replacement of track superstructure components - 7 lots",
+   "es": "Obras de construcción ferroviaria – Obras de mantenimiento mediante sustitución sucesiva de los componentes de la superestructura de vía - 7 lotes",
+   "fr": "Travaux de construction ferroviaire – Travaux d'entretien par remplacement successif des éléments de la superstructure de la voie - 7 lots",
+   "ar": "أعمال إنشاء السكك الحديدية – أعمال صيانة عبر الاستبدال المتتالي لمكونات البنية العلوية للسكة - 7 حصص",
+   "vi": "Công trình xây dựng đường sắt – Công tác bảo trì bằng thay thế tuần tự các cấu kiện kiến trúc tầng trên đường ray - 7 gói thầu",
+   "id": "Pekerjaan konstruksi perkeretaapian – Pekerjaan pemeliharaan melalui penggantian berurutan komponen struktur atas jalan rel - 7 lot"
+  },
+  "Major Projects Delivery Framework": {
+   "src": "en",
+   "ko": "주요 프로젝트 수행 프레임워크 계약",
+   "en": "Major Projects Delivery Framework",
+   "es": "Acuerdo marco para la ejecución de grandes proyectos",
+   "fr": "Accord-cadre de réalisation des grands projets",
+   "ar": "اتفاقية إطارية لتنفيذ المشاريع الكبرى",
+   "vi": "Thỏa thuận khung thực hiện các dự án lớn",
+   "id": "Kerangka kerja pelaksanaan proyek besar"
+  },
+  "27П-023_66110000-4 - Банківські послуги  (Послуги з фінансового лізингу на закупівлю автомобільних кранів вантажопідйомністю не менше 25 тон": {
+   "src": "uk",
+   "ko": "27П-023_66110000-4 - 은행 서비스 (인양능력 25톤 이상 트럭 크레인 구매를 위한 금융리스 서비스",
+   "en": "27П-023_66110000-4 - Banking services (Financial leasing services for the purchase of truck cranes with a lifting capacity of at least 25 ton",
+   "es": "27П-023_66110000-4 - Servicios bancarios (Servicios de arrendamiento financiero para la adquisición de grúas sobre camión con capacidad de elevación mínima de 25 ton",
+   "fr": "27П-023_66110000-4 - Services bancaires (Services de crédit-bail pour l'achat de grues automotrices d'une capacité de levage d'au moins 25 ton",
+   "ar": "27П-023_66110000-4 - خدمات مصرفية (خدمات التأجير التمويلي لشراء رافعات محمولة على شاحنات بقدرة رفع لا تقل عن 25 طن",
+   "vi": "27П-023_66110000-4 - Dịch vụ ngân hàng (Dịch vụ cho thuê tài chính để mua xe cẩu tự hành có sức nâng không dưới 25 tấn",
+   "id": "27П-023_66110000-4 - Jasa perbankan (Jasa sewa guna usaha untuk pengadaan truk derek berkapasitas angkat minimal 25 ton"
+  },
+  "Window Installations": {
+   "src": "en",
+   "ko": "창호 설치",
+   "en": "Window Installations",
+   "es": "Instalación de ventanas",
+   "fr": "Installation de fenêtres",
+   "ar": "تركيب النوافذ",
+   "vi": "Lắp đặt cửa sổ",
+   "id": "Pemasangan jendela"
+  },
+  "New Meadows Range Barn": {
+   "src": "en",
+   "ko": "New Meadows 방목지 축사 신축",
+   "en": "New Meadows Range Barn",
+   "es": "Granero de pastizal en New Meadows",
+   "fr": "Grange de parcours de New Meadows",
+   "ar": "حظيرة مرعى نيو ميدوز",
+   "vi": "Chuồng trại đồng cỏ New Meadows",
+   "id": "Lumbung padang rumput New Meadows"
+  },
+  "Recrutement d'un consultant (Firme) pour la surveillance des travaux de construction de 14 maisons en faveur des Batwa dans la zone d'interv": {
+   "src": "fr",
+   "ko": "바트와족을 위한 주택 14채 건설공사 감리 컨설턴트(법인) 채용 - 사업 대상 지역 내",
+   "en": "Recruitment of a consultant (firm) for supervision of the construction of 14 houses for the Batwa in the interv",
+   "es": "Contratación de un consultor (firma) para la supervisión de las obras de construcción de 14 viviendas para los batwa en la zona de interv",
+   "fr": "Recrutement d'un consultant (Firme) pour la surveillance des travaux de construction de 14 maisons en faveur des Batwa dans la zone d'interv",
+   "ar": "توظيف استشاري (شركة) للإشراف على أعمال بناء 14 منزلاً لصالح شعب الباتوا في منطقة التدخ",
+   "vi": "Tuyển chọn tư vấn (công ty) giám sát thi công xây dựng 14 ngôi nhà cho người Batwa trong vùng can thi",
+   "id": "Rekrutmen konsultan (firma) untuk pengawasan pekerjaan pembangunan 14 rumah bagi masyarakat Batwa di zona interv"
+  },
+  "Construction de 48 écoles dans les provinces du Lac et de Hadjer Lamis": {
+   "src": "fr",
+   "ko": "라크주 및 하제르라미스주 학교 48개교 건설",
+   "en": "Construction of 48 schools in the provinces of Lac and Hadjer-Lamis",
+   "es": "Construcción de 48 escuelas en las provincias de Lac y Hadjer Lamis",
+   "fr": "Construction de 48 écoles dans les provinces du Lac et de Hadjer Lamis",
+   "ar": "بناء 48 مدرسة في ولايتي البحيرة وحجر لميس",
+   "vi": "Xây dựng 48 trường học tại các tỉnh Lac và Hadjer Lamis",
+   "id": "Pembangunan 48 sekolah di provinsi Lac dan Hadjer Lamis"
+  },
+  "Sélection d'un Consultant pour le suivi et contrôle des travaux de construction des voiries urbaines dans la commune de Tengrela": {
+   "src": "fr",
+   "ko": "텡그렐라 코뮌 도시도로 건설공사 감독·관리 컨설턴트 선정",
+   "en": "Selection of a consultant for monitoring and supervision of urban road construction works in the commune of Tengrela",
+   "es": "Selección de un consultor para el seguimiento y control de las obras de construcción de vías urbanas en el municipio de Tengrela",
+   "fr": "Sélection d'un Consultant pour le suivi et contrôle des travaux de construction des voiries urbaines dans la commune de Tengrela",
+   "ar": "اختيار استشاري لمتابعة ومراقبة أعمال إنشاء الطرق الحضرية في بلدية تنغريلا",
+   "vi": "Lựa chọn tư vấn theo dõi và giám sát thi công xây dựng đường đô thị tại xã Tengrela",
+   "id": "Pemilihan konsultan untuk pemantauan dan pengawasan pekerjaan pembangunan jalan perkotaan di komune Tengrela"
+  },
+  "Évaluation stratégique environnementale et sociale SESA）": {
+   "src": "fr",
+   "ko": "전략적 환경·사회 평가(SESA)",
+   "en": "Strategic Environmental and Social Assessment (SESA)",
+   "es": "Evaluación Estratégica Ambiental y Social (SESA)",
+   "fr": "Évaluation stratégique environnementale et sociale SESA）",
+   "ar": "التقييم الاستراتيجي البيئي والاجتماعي (SESA)",
+   "vi": "Đánh giá môi trường và xã hội chiến lược (SESA)",
+   "id": "Kajian Lingkungan dan Sosial Strategis (SESA)"
+  },
+  "Development of an operational framework, draft Ops Manual (or update NIS Ops Manual) for UI including emergency protocols, conduct training ": {
+   "src": "en",
+   "ko": "UI 운영 프레임워크 개발, 운영 매뉴얼 초안 작성(또는 NIS 운영 매뉴얼 개정) - 비상 프로토콜 포함, 교육 실시",
+   "en": "Development of an operational framework, draft Ops Manual (or update NIS Ops Manual) for UI including emergency protocols, conduct training",
+   "es": "Desarrollo de un marco operativo, borrador de Manual de Operaciones (o actualización del Manual de Operaciones del NIS) para UI, incluidos protocolos de emergencia, impartición de formación",
+   "fr": "Élaboration d'un cadre opérationnel, projet de manuel d'exploitation (ou mise à jour du manuel NIS) pour l'UI, y compris protocoles d'urgence, réalisation de formations",
+   "ar": "إعداد إطار تشغيلي ومسودة دليل العمليات (أو تحديث دليل عمليات NIS) لـ UI بما في ذلك بروتوكولات الطوارئ، وتنفيذ التدريب",
+   "vi": "Xây dựng khung vận hành, dự thảo Sổ tay vận hành (hoặc cập nhật Sổ tay vận hành NIS) cho UI bao gồm quy trình khẩn cấp, tổ chức đào tạo",
+   "id": "Pengembangan kerangka operasional, draf Manual Operasi (atau pembaruan Manual Operasi NIS) untuk UI termasuk protokol darurat, pelaksanaan pelatihan"
+  },
+  "Construction and facilitation of New Administration Block, Fish Processing Building and Small Business Building at Bagamoyo Fish Market in B": {
+   "src": "en",
+   "ko": "바가모요 수산시장 신규 행정동, 수산물 가공동 및 소상공인동 건설·시설 구축",
+   "en": "Construction and facilitation of New Administration Block, Fish Processing Building and Small Business Building at Bagamoyo Fish Market in B",
+   "es": "Construcción y equipamiento del nuevo bloque administrativo, edificio de procesamiento de pescado y edificio para pequeñas empresas en el mercado de pescado de Bagamoyo",
+   "fr": "Construction et aménagement d'un nouveau bloc administratif, d'un bâtiment de transformation du poisson et d'un bâtiment pour petites entreprises au marché aux poissons de Bagamoyo",
+   "ar": "إنشاء وتجهيز مبنى إداري جديد ومبنى لتجهيز الأسماك ومبنى للمشروعات الصغيرة في سوق باغامويو للأسماك",
+   "vi": "Xây dựng và trang bị Khối hành chính mới, Nhà chế biến cá và Nhà doanh nghiệp nhỏ tại Chợ cá Bagamoyo",
+   "id": "Pembangunan dan penyediaan fasilitas Gedung Administrasi Baru, Gedung Pengolahan Ikan, dan Gedung Usaha Kecil di Pasar Ikan Bagamoyo"
+  },
+  "Sélection d’un Consultant pour le suivi et contrôle des travaux de construction des voiries urbaines dans la commune de Bouna": {
+   "src": "fr",
+   "ko": "부나 코뮌 도시도로 건설공사 감독·관리 컨설턴트 선정",
+   "en": "Selection of a consultant for monitoring and supervision of urban road construction works in the commune of Bouna",
+   "es": "Selección de un consultor para el seguimiento y control de las obras de construcción de vías urbanas en el municipio de Bouna",
+   "fr": "Sélection d’un Consultant pour le suivi et contrôle des travaux de construction des voiries urbaines dans la commune de Bouna",
+   "ar": "اختيار استشاري لمتابعة ومراقبة أعمال إنشاء الطرق الحضرية في بلدية بونا",
+   "vi": "Lựa chọn tư vấn theo dõi và giám sát thi công xây dựng đường đô thị tại xã Bouna",
+   "id": "Pemilihan konsultan untuk pemantauan dan pengawasan pekerjaan pembangunan jalan perkotaan di komune Bouna"
   }
  }
 }
