@@ -23,7 +23,7 @@ class MemberPriceSource(unittest.TestCase):
         en=(PUBLIC/"en/pricing/index.html").read_text("utf8")
         for value in ("20,000원","200,000원","VAT 별도"):
             self.assertIn(value,ko)
-        for value in ("₩20,000","₩200,000","VAT excl."):
+        for value in ("US$20","US$200","VAT excl."):
             self.assertIn(value,en)
         self.assertNotIn("All prices exclude VAT",en)
         self.assertNotIn("모든 가격 VAT 별도",ko)
@@ -43,7 +43,7 @@ class MemberPriceSource(unittest.TestCase):
         self.assertNotIn("VAT included; tax invoices issued",en)
     def test_source_m1_vat_and_price_notes(self):
         src=(ROOT/"pages3.py").read_text("utf8")
-        self.assertIn("analysis membership KRW 20,000 a month, VAT excluded",src)
+        self.assertIn("Outside Korea the analysis membership is US$20 a month (US$200 a year); in Korea it is KRW 20,000 a month plus VAT.",src)
         self.assertNotIn("analysis membership KRW 19,800",src)
     def test_request_ko_en_price(self):
         for lang in ("ko","en"):

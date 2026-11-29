@@ -77,7 +77,7 @@ PLANS = {
         ("UNI 대학·기관","상담 후 견적","교직원·학생 계정 일괄(기관 코드), 컨소시엄 정식 참여, 강의 자료"),
         ("EXECUTE","개별 견적","리포트 납품·제안서·온라인 원격 검토·CONNECT 연결 (사람이 검수해 납품)")],
  "en": [("FREE sign-up · M0","Free","Anyone 14+: map, summaries, conflict watch; first items of programmes, tenders and events. Students and youth included (under-19s: reading and learning only)"),
-        ("Analysis member","₩20,000/mo","All why-now and target buyers, Monday alerts for 10 countries"),
+        ("Analysis member","US$20/mo","All why-now and target buyers, Monday alerts for 10 countries"),
         ("Market-entry brief","By quote","One country, tailored to your sector, human-reviewed"),
         ("Project partnership","free first consultation","Partner introductions, consortium and local registration; fees agreed after the consultation"),
         ("UNI","By quote","Institution code for staff & student seats, consortium membership"),

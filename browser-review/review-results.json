@@ -1,0 +1,112 @@
+{
+  "date": "2026-11-29T00:12:34.131Z",
+  "branch": "wmm/prepare-upstream-review-20261119 (generated dist)",
+  "note": "Chromium emulation (not physical devices), no production deployment",
+  "screenshots": 2,
+  "tests": [
+    {
+      "name": "ko-desktop",
+      "lang": "ko",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "checks": {
+        "navigation": false,
+        "accessibilitySemantics": false,
+        "horizontalOverflow": true,
+        "calculation": false,
+        "country": false,
+        "safetyLocalization": false,
+        "checklist": false,
+        "links": false,
+        "runtime": true,
+        "screenshot": true
+      }
+    },
+    {
+      "name": "ko-mobile",
+      "lang": "ko",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "checks": {
+        "navigation": false,
+        "accessibilitySemantics": false,
+        "horizontalOverflow": true,
+        "calculation": false,
+        "country": false,
+        "safetyLocalization": false,
+        "checklist": false,
+        "links": false,
+        "runtime": true,
+        "screenshot": false
+      }
+    }
+  ],
+  "failures": [
+    {
+      "name": "ko-desktop navigation",
+      "error": "page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:8765/ko/resilience/\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:8765/ko/resilience/\", waiting until \"networkidle\"\u001b[22m\n\n    at /home/claude/gr/tests/wmm_resilience_generated_browser_review.cjs:33:26\n    at check (/home/claude/gr/tests/wmm_resilience_generated_browser_review.cjs:19:15)\n    at /home/claude/gr/tests/wmm_resilience_generated_browser_review.cjs:32:33"
+    },
+    {
+      "name": "ko-desktop keyboard and ARIA semantics",
+      "error": "AssertionError [ERR_ASSERTION]: Expected h2 section headings beneath h1\n    at /home/claude/gr/tests/wmm_resilience_generated_browser_review.cjs:43:14\n    at async check (/home/claude/gr/tests/wmm_resilience_generated_browser_review.cjs:19:9)\n    at async /home/claude/gr/tests/wmm_resilience_generated_browser_review.cjs:41:39"
+    },
+    {
+      "name": "ko-desktop calculation",
+      "error": "locator.innerText: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#rs-out')\u001b[22m\n\n    at /home/claude/gr/tests/wmm_resilience_generated_browser_review.cjs:65:50\n    at check (/home/claude/gr/tests/wmm_resilience_generated_browser_review.cjs:19:15)\n    at /home/claude/gr/tests/wmm_resilience_generated_browser_review.cjs:64:34"
+    },
+    {
+      "name": "ko-desktop country",
+      "error": "locator.selectOption: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#rs-country')\u001b[22m\n\n    at /home/claude/gr/tests/wmm_resilience_generated_browser_review.cjs:76:41\n    at check (/home/claude/gr/tests/wmm_resilience_generated_browser_review.cjs:19:15)\n    at /home/claude/gr/tests/wmm_resilience_generated_browser_review.cjs:75:30"
+    },
+    {
+      "name": "ko-desktop provisional safety translation",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 4\n\n    at /home/claude/gr/tests/wmm_resilience_generated_browser_review.cjs:86:14\n    at async check (/home/claude/gr/tests/wmm_resilience_generated_browser_review.cjs:19:9)\n    at async /home/claude/gr/tests/wmm_resilience_generated_browser_review.cjs:84:35"
+    },
+    {
+      "name": "ko-desktop checklist",
+      "error": "locator.check: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-check=\"water\"]')\u001b[22m\n\n    at /home/claude/gr/tests/wmm_resilience_generated_browser_review.cjs:103:50\n    at check (/home/claude/gr/tests/wmm_resilience_generated_browser_review.cjs:19:15)\n    at /home/claude/gr/tests/wmm_resilience_generated_browser_review.cjs:102:32"
+    },
+    {
+      "name": "ko-desktop legacy links",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 1\n\n    at /home/claude/gr/tests/wmm_resilience_generated_browser_review.cjs:112:14\n    at async check (/home/claude/gr/tests/wmm_resilience_generated_browser_review.cjs:19:9)\n    at async /home/claude/gr/tests/wmm_resilience_generated_browser_review.cjs:111:22"
+    },
+    {
+      "name": "ko-mobile navigation",
+      "error": "page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:8765/ko/resilience/\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:8765/ko/resilience/\", waiting until \"networkidle\"\u001b[22m\n\n    at /home/claude/gr/tests/wmm_resilience_generated_browser_review.cjs:33:26\n    at check (/home/claude/gr/tests/wmm_resilience_generated_browser_review.cjs:19:15)\n    at /home/claude/gr/tests/wmm_resilience_generated_browser_review.cjs:32:33"
+    },
+    {
+      "name": "ko-mobile keyboard and ARIA semantics",
+      "error": "AssertionError [ERR_ASSERTION]: Expected h2 section headings beneath h1\n    at /home/claude/gr/tests/wmm_resilience_generated_browser_review.cjs:43:14\n    at runNextTicks (node:internal/process/task_queues:64:5)\n    at process.processImmediate (node:internal/timers:452:9)\n    at process.callbackTrampoline (node:internal/async_hooks:130:17)\n    at async check (/home/claude/gr/tests/wmm_resilience_generated_browser_review.cjs:19:9)\n    at async /home/claude/gr/tests/wmm_resilience_generated_browser_review.cjs:41:39"
+    },
+    {
+      "name": "ko-mobile calculation",
+      "error": "locator.innerText: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#rs-out')\u001b[22m\n\n    at /home/claude/gr/tests/wmm_resilience_generated_browser_review.cjs:65:50\n    at check (/home/claude/gr/tests/wmm_resilience_generated_browser_review.cjs:19:15)\n    at /home/claude/gr/tests/wmm_resilience_generated_browser_review.cjs:64:34"
+    },
+    {
+      "name": "ko-mobile country",
+      "error": "locator.selectOption: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - waiting for locator('#rs-country')\u001b[22m\n\n    at /home/claude/gr/tests/wmm_resilience_generated_browser_review.cjs:76:41\n    at check (/home/claude/gr/tests/wmm_resilience_generated_browser_review.cjs:19:15)\n    at /home/claude/gr/tests/wmm_resilience_generated_browser_review.cjs:75:30"
+    },
+    {
+      "name": "ko-mobile provisional safety translation",
+      "error": "locator.allTextContents: Target page, context or browser has been closed\n    at /home/claude/gr/tests/wmm_resilience_generated_browser_review.cjs:85:54\n    at check (/home/claude/gr/tests/wmm_resilience_generated_browser_review.cjs:19:15)\n    at /home/claude/gr/tests/wmm_resilience_generated_browser_review.cjs:84:41"
+    },
+    {
+      "name": "ko-mobile checklist",
+      "error": "locator.check: Target page, context or browser has been closed\n    at /home/claude/gr/tests/wmm_resilience_generated_browser_review.cjs:103:50\n    at check (/home/claude/gr/tests/wmm_resilience_generated_browser_review.cjs:19:15)\n    at /home/claude/gr/tests/wmm_resilience_generated_browser_review.cjs:102:32"
+    },
+    {
+      "name": "ko-mobile legacy links",
+      "error": "locator.count: Target page, context or browser has been closed\n    at /home/claude/gr/tests/wmm_resilience_generated_browser_review.cjs:112:71\n    at check (/home/claude/gr/tests/wmm_resilience_generated_browser_review.cjs:19:15)\n    at /home/claude/gr/tests/wmm_resilience_generated_browser_review.cjs:111:28"
+    },
+    {
+      "name": "ko-mobile screenshot",
+      "error": "page.screenshot: Target page, context or browser has been closed\n    at /home/claude/gr/tests/wmm_resilience_generated_browser_review.cjs:119:18\n    at check (/home/claude/gr/tests/wmm_resilience_generated_browser_review.cjs:19:15)\n    at /home/claude/gr/tests/wmm_resilience_generated_browser_review.cjs:118:33"
+    },
+    {
+      "name": "harness",
+      "error": "browser.newPage: Target page, context or browser has been closed\n    at /home/claude/gr/tests/wmm_resilience_generated_browser_review.cjs:27:30"
+    }
+  ]
+}

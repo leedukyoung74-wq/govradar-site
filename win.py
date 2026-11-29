@@ -84,7 +84,7 @@ PLAN = [
 ]
 ORD = [("fit", ("입찰 적합도 검토", "Tender fit review"), ("공고 1건 · 상담 후 견적", "One notice · by quote")),
        ("brief", ("국가 진출 브리프", "Market-entry brief"), ("나라 1곳 · 견적", "One country · by quote")),
-       ("member", ("분석 회원", "Analysis member"), ("월 20,000원 · 전체 목록·알림", "₩20,000/month · full lists and alerts")),
+       ("member", ("분석 회원", "Analysis member"), ("월 20,000원 · 전체 목록·알림", "US$20/month · full lists and alerts")),
        ("partner", ("프로젝트 파트너십", "Project partnership"), ("첫 상담 무료 · 수주까지", "First consultation free · through delivery"))]
 
 def _usd(v, ko):

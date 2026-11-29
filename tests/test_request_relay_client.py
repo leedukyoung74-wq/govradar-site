@@ -74,7 +74,7 @@ class RequestRelayClientTests(unittest.TestCase):
         en=page("en")
         self.assertIn("월 20,000원",ko)
         self.assertNotIn("월 19,800원",ko)
-        self.assertIn("KRW 20,000",en)
+        self.assertIn("US$20",en)
         self.assertNotIn("KRW 19,800",en)
 
     @unittest.skipUnless(shutil.which("node"),"node unavailable")

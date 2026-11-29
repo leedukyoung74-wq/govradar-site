@@ -65,7 +65,7 @@ T = {
 159: "Prepare materiales de negocio como el perfil de empresa y la propuesta, y alístese para reunirse con contrapartes.", 160: "Ejecutar",
 161: "Forme socios y consorcios y lleve a cabo un proyecto principal o una licitación pública.", 162: "Niveles y precios", 163: "Nivel", 164: "Beneficios clave",
 165: "Abierto", 166: "Mapa, resúmenes y panel de situación · primeros elementos de programas, licitaciones y eventos", 167: "Gratis", 168: "Miembro de análisis", 169: "Todas las listas completas + 2 solicitudes de análisis al mes · nivel de entrada común",
-170: "₩20.000/mes", 171: "Pro", 172: "Alertas por país · apoyo con documentos en inglés", 173: "Según presupuesto",
+170: "US$20/mes", 171: "Pro", 172: "Alertas por país · apoyo con documentos en inglés", 173: "Según presupuesto",
 174: "Desde M2, la membresía requiere evaluación: se accede tras una revisión y, desde M3, las conversaciones con inversores pueden empezar mientras la revisión está en curso.",
 175: "Empresa", 176: "Preparación de contrapartes · consulta prioritaria · conversaciones con inversores (desde la revisión)", 177: "Según presupuesto",
 178: "Paquete de entrada", 179: "Validación de mercado de 6 semanas · agenda local · conversaciones con inversores", 180: "Según presupuesto", 181: "Apoyo a licitaciones",
