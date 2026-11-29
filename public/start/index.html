@@ -31,8 +31,9 @@
 .cmp th,.cmp td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:center;font-size:15px}.cmp td:first-child,.cmp th:first-child{text-align:start}.cmp th:last-child,.cmp td:last-child{background:#FBF6EA;font-weight:700}
 .sec{padding:10px 0 40px}.sec>h2{font-size:22px;color:var(--ink)}.nx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .nx a{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;text-decoration:none;color:#1A1F27}.nx b{display:block;font-size:17px;color:var(--ink)}.nx span{font-size:14px;color:var(--muted)}
+.lv2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.lv2 figure{margin:0}.lv2 figcaption{font-weight:700;color:var(--ink);margin:0 0 8px;display:flex;justify-content:space-between;gap:10px}.lv2 figcaption a{font-size:14px;color:var(--gold2)}.lv2 iframe{display:block;width:100%;height:480px;border:0;border-radius:14px;background:#05070a}
 .note{font-size:13.5px;color:var(--muted);padding:0 0 50px}
-@media(max-width:760px){.grid2,.nx{grid-template-columns:none}.hero{padding:44px 0 36px}.pick{padding:20px}.b2{margin:10px 0 0}.it{grid-template-columns:none}.it .d{text-align:start}}</style><script src="/assets/flagfix.js" defer></script></head><body>
+@media(max-width:760px){.lv2{grid-template-columns:none}.lv2 iframe{height:380px}.grid2,.nx{grid-template-columns:none}.hero{padding:44px 0 36px}.pick{padding:20px}.b2{margin:10px 0 0}.it{grid-template-columns:none}.it .d{text-align:start}}</style><script src="/assets/flagfix.js" defer></script></head><body>
 <script>window.GVH_LANG_URL=function(l){return l==="ko"?"/start/":"/start/en/"};</script><script src="/assets/gvhdr.js?v=db69f9df" data-l="ko" data-g="home" data-a="start"></script>
 <main>
 <section class="hero"><div class="w"><p class="k">GOV RADAR · 무료 체험</p><h1>우리 회사에 맞는 해외 정부 입찰,<br>지금 3건을 바로 보여 드립니다</h1><p class="l">업종과 관심 나라만 고르세요. 가입 없이, 오늘 열려 있는 공식 공고 중에서 골라 드립니다.</p>
@@ -41,6 +42,7 @@
 <h2>2. 관심 나라 (최대 3곳, 비우면 전체)</h2><div class="ctr"><input id="cin" list="cl" placeholder="나라 검색·선택" autocomplete="off"><datalist id="cl"></datalist><span id="tags"></span></div>
 <button class="go" id="go" type="button">맞춤 기회 보기</button></section>
 <section class="res" id="out" hidden aria-live="polite"></section>
+<section class="sec" style="padding-top:30px"><h2>지금 세계에서 일어나는 일 — 실시간</h2><div class="lv2"><figure><figcaption>전쟁·재난·감염병·사이버<a href="/live/">↗</a></figcaption><iframe src="/live/?embed=1" loading="lazy" title="전쟁·재난·감염병·사이버"></iframe></figure><figure><figcaption>뉴스에 나온 사이버 사건<a href="/cyber/">↗</a></figcaption><iframe src="/cyber/?embed=1" loading="lazy" title="뉴스에 나온 사이버 사건"></iframe></figure></div></section>
 <div class="grid2"><div class="box"><h2>이번 주 세계 위험</h2><ul><li><b>미국·이스라엘–이란 / 호르무즈 해협</b> — 전쟁 진행 중</li><li><b>러시아–우크라이나</b> — 전쟁 진행 중</li><li><b>한반도</b> — 긴장</li></ul><a href="/live/">세계 상황 전체 보기 →</a></div>
 <div class="box"><h2>2027년, 무엇이 바뀌나</h2><p>이코노미스트 10대 전망과 한국 기업 영향을 한 화면에.</p><a href="/signals/#w2027">2027 핵심 보기 →</a></div></div>
 <section class="sec"><h2>무료와 회원의 차이</h2><div class="cmp"><table><thead><tr><th></th><th>둘러보기</th><th>무료 회원(M0)</th><th>분석 회원(M1)</th></tr></thead><tbody><tr><td>맞춤 기회</td><td>3건</td><td>10건 + 저장</td><td>전체</td></tr><tr><td>관심 나라 저장·주간 알림</td><td>—</td><td>✓</td><td>✓</td></tr><tr><td>공고 원문·마감 알림</td><td>—</td><td>—</td><td>✓</td></tr><tr><td>AI 빠른 검토(지원할 만한지)</td><td>—</td><td>—</td><td>월 2건</td></tr><tr><td>요금</td><td>무료</td><td>무료</td><td>월 20,000원 (VAT 별도)</td></tr></tbody></table></div></section>
