@@ -25,7 +25,8 @@ LBL = {
  "alerts":    {"ko":"각국 대비 권고","en":"Government advice","es":"Avisos de gobiernos","fr":"Consignes des États","ar":"توصيات الحكومات","vi":"Khuyến cáo các nước","id":"Imbauan pemerintah"},
  "ready":     {"ko":"재난 대비","en":"Preparedness","es":"Preparación","fr":"Préparation","ar":"الاستعداد","vi":"Phòng chống thiên tai","id":"Kesiapsiagaan"},
  "prepare":   {"ko":"비축 키트","en":"Stockpile kit","es":"Kit de reservas","fr":"Kit de réserves","ar":"حقيبة الطوارئ","vi":"Túi dự phòng khẩn cấp","id":"Kit persediaan"},
- "signals":   {"ko":"표지·풍자","en":"Covers & satire","es":"Portadas y sátira","fr":"Couvertures et satire","ar":"الأغلفة والسخرية","vi":"Bìa báo & châm biếm","id":"Sampul & satire"},
+ "signals":   {"ko":"7인 전망·표지 풍자","en":"Seven outlooks & covers","es":"Siete perspectivas y portadas","fr":"Sept perspectives et couvertures","ar":"سبع رؤى والأغلفة","vi":"Bảy dự báo & bìa báo","id":"Tujuh pandangan & sampul"},
+ "act":       {"ko":"대응 솔루션","en":"Practical response","es":"Respuesta práctica","fr":"Réponse pratique","ar":"الاستجابة العملية","vi":"Ứng phó thực tế","id":"Respons praktis"},
  "pricing":   {"ko":"요금·회원","en":"Pricing","es":"Precios","fr":"Tarifs","ar":"الأسعار","vi":"Bảng giá","id":"Harga"},
  "member":    {"ko":"회원 자료","en":"Member area","es":"Área de socios","fr":"Espace membre","ar":"منطقة الأعضاء","vi":"Khu thành viên","id":"Area anggota"},
  "account":   {"ko":"내 계정","en":"My account","es":"Mi cuenta","fr":"Mon compte","ar":"حسابي","vi":"Tài khoản","id":"Akun saya"},
@@ -36,7 +37,7 @@ GROUPS = {
  "map":    ["map", "list", "sample", "request", "notices"],
  "biz":    ["mdb", "win", "projects", "consortium", "experts", "partners", "notices"],
  "go":     ["solutions", "gcsme", "request", "sample", "contracts"],
- "world":  ["live", "conflict", "hazards", "cyber", "alerts", "ready", "prepare", "signals"],
+ "world":  ["live", "conflict", "hazards", "cyber", "alerts", "ready", "prepare", "signals", "act"],
  "member": ["pricing", "member", "account", "request", "about", "legal"],
 }
 SEG2G = {"mdb":"biz","win":"biz","projects":"biz","consortium":"biz","experts":"biz","partners":"biz","notices":"biz",
@@ -49,6 +50,7 @@ def href(L, k):
     if k == "list": return f"/{L}/#gwrap"
     if k == "hazards": return "/hazards/" if L == "ko" else f"/hazards/?l={L}"
     if k == "signals": return "/signals/" if L == "ko" else "/signals/en/"
+    if k == "act": return "/signals/#act" if L == "ko" else "/signals/en/#act"
     if k == "cyber": return "/cyber/" if L == "ko" else f"/cyber/{L}/"
     if k == "live": return "/live/" if L == "ko" else f"/live/{L}/"
     if k == "alerts": return "/alerts/" if L == "ko" else f"/alerts/{L}/"
