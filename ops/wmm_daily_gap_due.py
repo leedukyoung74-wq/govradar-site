@@ -25,7 +25,7 @@ REPO = "leedukyoung74-wq/govradar-site"
 WORKFLOWS = ("schedule.yml", "wmm_daily_gap_recovery.yml")
 RETRY_COOLDOWN = dt.timedelta(hours=3)
 FALLBACK_START = dt.time(8, 30)
-PM_SLOT_START = dt.time(12, 0)
+PM_SLOT_START = dt.time(17, 0)  # 13:37 KST AM publish must not suppress 18:23 PM collection
 MAX_FALLBACKS_PER_KST_DAY = 2
 
 
