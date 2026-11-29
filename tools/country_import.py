@@ -1,6 +1,7 @@
 """scratch 조사 묶음 {ISO:{...}} -> export/countries/{ISO}.json (기존 risk 등 보존 후 병합)"""
 import json, sys, pathlib, datetime
-TODAY = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)).strftime("%Y-%m-%d")
+import os
+TODAY = os.environ.get("CI_DATE") or (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)).strftime("%Y-%m-%d")  # CI_DATE: country_overlay 가 조사일을 유지
 D = pathlib.Path(__file__).resolve().parent.parent / "export" / "countries"
 RD = D.parent / "regions"  # 자치·특별지역(코드에 "-", 예: PH-BARMM)은 regions 에 저장, parent·type·status 보존
 for iso, v in json.load(open(sys.argv[1], encoding="utf-8")).items():
