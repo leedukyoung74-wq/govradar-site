@@ -53,6 +53,18 @@ class DailyMissedOnlyTests(unittest.TestCase):
         self.assertEqual(P.decision(afternoon,pm,"fallback",[],[],100),
                          ("TODAY_ALREADY_PUBLISHED",False))
 
+    def test_1337_morning_site_publish_does_not_cancel_1823_second_collect(self):
+        # The scheduled morning collection may only be published at 13:37.
+        # Noon is NOT the PM threshold: it must not suppress 18:23.
+        published=stamps("2026-11-28T04:37:00Z")  # KST 13:37
+        pm=dt.datetime(2026,11,28,18,23,tzinfo=P.KST)
+        self.assertEqual(P.decision(published,pm,"scheduled",scheduled_slot="pm"),
+                         ("SCHEDULED_PM_REFRESH_DUE",True))
+        refreshed=stamps("2026-11-28T09:23:00Z")  # KST 18:23
+        self.assertEqual(P.decision(refreshed,dt.datetime(2026,11,28,19,0,tzinfo=P.KST),
+                                    "scheduled",scheduled_slot="pm"),
+                         ("PM_ALREADY_PUBLISHED",False))
+
     def test_pm_slot_never_runs_in_morning_or_with_bad_stamps(self):
         morning=stamps("2026-11-27T22:00:00Z")
         self.assertEqual(P.decision(morning,NOW,"scheduled",scheduled_slot="pm"),
