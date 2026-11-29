@@ -47,7 +47,7 @@ class DailyMissedOnlyTests(unittest.TestCase):
                          ("TODAY_ALREADY_PUBLISHED",False))
         self.assertEqual(P.decision(morning,pm,"scheduled",scheduled_slot="pm"),
                          ("SCHEDULED_PM_REFRESH_DUE",True))
-        afternoon=stamps("2026-11-28T06:30:00Z")  # 28 Nov 15:30 KST
+        afternoon=stamps("2026-11-28T09:30:00Z")  # 28 Nov 18:30 KST
         self.assertEqual(P.decision(afternoon,pm,"scheduled",scheduled_slot="pm"),
                          ("PM_ALREADY_PUBLISHED",False))
         self.assertEqual(P.decision(afternoon,pm,"fallback",[],[],100),
