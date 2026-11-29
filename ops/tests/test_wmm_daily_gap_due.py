@@ -76,7 +76,7 @@ class DailyMissedOnlyTests(unittest.TestCase):
     def test_twice_daily_timer_is_explicit_and_llm_free(self):
         scheduled=(ROOT/".github"/"workflows"/"schedule.yml").read_text()
         self.assertIn('10 21 * * *',scheduled)
-        self.assertIn('23 9 * * *',scheduled)
+        self.assertIn('10 8 * * *',scheduled)
         self.assertIn('--slot',scheduled)
         self.assertIn('feeds.yml@src',scheduled)
         self.assertNotIn('anthropic',scheduled.lower())
