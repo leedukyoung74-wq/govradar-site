@@ -37,7 +37,7 @@ def body(L):
 <div class="rd-doors">
 <a class="rd-door urgent" href="#now"><b>{t("지금 위험한 상황입니다", "I am in danger now")}</b><span>{t("재난별 즉시 행동과 공식 연락처", "Immediate actions and official contacts")}</span></a>
 <a class="rd-door" href="#setup"><b>{t("우리 집을 미리 준비하고 싶습니다", "I want to prepare my home")}</b><span>{t("가족 맞춤 계획, 부족한 물품, 예산", "Family plan, shortages, budget")}</span></a>
-<a class="rd-door" href="#org"><b>{t("우리 단체·시설을 준비하고 싶습니다", "I want to prepare my organisation")}</b><span>{t("회사·학교·교회·복지시설·기관", "Companies, schools, churches, care facilities, public bodies")}</span></a>
+<a class="rd-door" href="#org"><b>{t("우리 단체·시설을 준비하고 싶습니다", "I want to prepare my organisation")}</b><span>{t("회사·학교·공동체·복지시설·기관", "Companies, schools, communities, care facilities, public bodies")}</span></a>
 </div></div>
 <div class="rd-hero-a">{ART.hero()}</div></div></section>''')
     out.append(f'<nav class="rd-nav" aria-label="{t("대비센터 화면", "Centre sections")}"><div class="rd-in">' + "".join(f'<a href="#{a}">{e(k if ko else n)}</a>' for a, k, n in nav) + '</div></nav>')

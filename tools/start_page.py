@@ -88,6 +88,7 @@ CSS = """@font-face{font-family:"WMM Nexon";font-weight:400;font-display:swap;sr
 .sec{padding:10px 0 40px}.sec>h2{font-size:22px;color:var(--ink)}.nx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .nx a{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;text-decoration:none;color:#1A1F27}.nx b{display:block;font-size:17px;color:var(--ink)}.nx span{font-size:14px;color:var(--muted)}
 .lv2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.lv2 figure{margin:0}.lv2 figcaption{font-weight:700;color:var(--ink);margin:0 0 8px;display:flex;justify-content:space-between;gap:10px}.lv2 figcaption a{font-size:14px;color:var(--gold2)}.lv2 iframe{display:block;width:100%;height:480px;border:0;border-radius:14px;background:#05070a}
+.sf{background:#0B1F3A;color:rgba(255,255,255,.75);padding:28px 0 36px;font-size:13.5px}.sf nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:10px}.sf a{color:#fff}.sf p{margin:0}
 .note{font-size:13.5px;color:var(--muted);padding:0 0 50px}
 @media(max-width:760px){.lv2{grid-template-columns:none}.lv2 iframe{height:380px}.grid2,.nx{grid-template-columns:none}.hero{padding:44px 0 36px}.pick{padding:20px}.b2{margin:10px 0 0}.it{grid-template-columns:none}.it .d{text-align:start}}"""
 
@@ -122,6 +123,9 @@ document.getElementById("go").onclick=function(){save();show();hit("match");docu
 fetch(window.ST_DATA,{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){D=d;chips();tags();list();if(st.seen.length||st.sec||st.ctr.length)show()});
 hit("view");var n=0,iv=setInterval(function(){if(window.WMMAuth&&WMMAuth.onChange){clearInterval(iv);WMMAuth.onChange(function(){if(D&&!document.getElementById("out").hidden)show()})}if(++n>40)clearInterval(iv)},250);
 })();"""
+
+
+CONTACT = "leedukyoung74" + "@" + "gmail.com"
 
 
 def esc(s):
@@ -187,6 +191,7 @@ def build(out):
 <section class="sec"><h2>{esc(u['h_cmp'])}</h2><div class="cmp">{cmp}</div></section>
 <section class="sec"><h2>{esc(u['h_next'])}</h2><div class="nx">{nx}</div></section>
 <p class="note">{esc(u['note'])}</p></div>
+<footer class="sf"><div class="w"><nav><a href="/{L}/legal/terms/">{'이용약관' if L == 'ko' else 'Terms'}</a><a href="/{L}/legal/privacy/">{'개인정보 처리방침' if L == 'ko' else 'Privacy'}</a><a href="/{L}/legal/refund/">{'환불 정책' if L == 'ko' else 'Refunds'}</a><a href="/support/{'' if L == 'ko' else '?lang=en'}">{'고객지원' if L == 'ko' else 'Help'}</a></nav><p>{'월드메이킹멤버스 주식회사 · 대표 이덕영 · 사업자등록번호 589-88-01039 · 통신판매업신고 제2024-서울서초-2185호' if L == 'ko' else 'World Making Members Co., Ltd. · CEO Duk Young Lee · Business reg. No. 589-88-01039 · Mail-order reg. No. 2024-Seoul Seocho-2185'} · <a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=5898801039" target="_blank" rel="noopener">{'사업자정보확인' if L == 'ko' else 'Verify business'}</a> · {CONTACT}</p></div></footer>
 </main>
 <script>window.RADAR_LANG="{L}";window.ST_L="{L}";window.ST_DATA="/start/{'' if L == 'ko' else 'en/'}data.json";window.ST_T={json.dumps(tjs, ensure_ascii=False)};</script>
 <script src="/assets/auth.js" defer></script><script>{JS}</script>
