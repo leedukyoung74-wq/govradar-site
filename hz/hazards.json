@@ -1,18 +1,27 @@
 {
  "v": 1,
- "updated": "2026-11-28T09:51+09:00",
+ "updated": "2026-11-29T09:55+09:00",
  "checked": "2026-11-28T09:28",
- "summary_ko": "지금 실제로 진행 중인 큰 무력충돌은 미국·이스라엘–이란 전쟁(2026년 2월 28일 시작)과 러시아–우크라이나 전쟁입니다. 11월 26일 미군은 이란 항만 봉쇄를 돌파하려던 상선 1척을 오만만에서 무력화했고(미 중부사령부), 27일 혁명수비대는 봉쇄를 돌파하겠다고 주장했습니다. 같은 날 쿠웨이트 무인기 공격으로 이탈리아인 2명이 숨졌고 이란은 관여를 부인했습니다. 한국은 11월 26일 이란에 청해부대 임무 확대가 전쟁 불개입 원칙 아래의 국민 보호 조치라고 설명했습니다. 우크라이나에서는 11월 25~26일 기반시설 공습이 이어졌고, 자포리자 원전이 외부 전력을 잃어 IAEA가 복구용 국지 휴전을 협의하고 있으며, 우크라이나는 27일 흑해 휴전을 제안했습니다. 자연재해·감염병은 공식 기관 원문(USGS·GDACS·NASA·WHO)을 매일 자동 반영합니다. 각국의 가정 비축 권고는 정례 대비 정책이며, 특정 전쟁이 임박했다는 공식 경고는 확인되지 않았습니다.",
- "summary_en": "The major armed conflicts under way are the US–Israel war with Iran (began 28 Feb 2026) and Russia–Ukraine. On 26 Nov US forces disabled a ship in the Gulf of Oman that allegedly tried to breach the blockade of Iranian ports (CENTCOM), and on 27 Nov the IRGC vowed to break the blockade. The same day a drone attack in Kuwait killed two Italians; Iran denied involvement. On 26 Nov South Korea told Iran that the expanded Cheonghae unit mission is to protect citizens under a principle of non-involvement in the war. In Ukraine, strikes on infrastructure continued on 25–26 Nov; the Zaporizhzhia nuclear plant lost off-site power and the IAEA is seeking a local ceasefire for repairs, and on 27 Nov Ukraine proposed a Black Sea ceasefire. Natural disasters and outbreaks are taken daily from the agencies' own feeds (USGS, GDACS, NASA, WHO). Household-stockpile advice in various countries is routine preparedness policy; no official warning of an imminent specific war has been found.",
+ "summary_ko": "지금 실제로 진행 중인 큰 무력충돌은 미국·이스라엘–이란 전쟁(2026년 2월 28일 시작)과 러시아–우크라이나 전쟁입니다. 11월 26일 미군은 이란 항만 봉쇄를 돌파하려던 상선 1척을 오만만에서 무력화했고(미 중부사령부), 27일 혁명수비대는 봉쇄를 돌파하겠다고 주장했습니다. 같은 날 쿠웨이트 무인기 공격으로 이탈리아인 2명이 숨졌고 이란은 관여를 부인했습니다. 11월 28일에는 예멘 후티와 사우디 주도 연합군이 서로 수도를 겨냥해 공격을 주고받았고, 연합군은 리야드 방향 미사일을 요격했다고 밝혔습니다. 한국은 11월 26일 이란에 청해부대 임무 확대가 전쟁 불개입 원칙 아래의 국민 보호 조치라고 설명했습니다. 우크라이나에서는 11월 25~26일 기반시설 공습이 이어졌고, 자포리자 원전이 외부 전력을 잃어 IAEA가 복구용 국지 휴전을 협의하고 있으며, 우크라이나는 27일 흑해 휴전을 제안했습니다. 자연재해·감염병은 공식 기관 원문(USGS·GDACS·NASA·WHO)을 매일 자동 반영합니다. 각국의 가정 비축 권고는 정례 대비 정책이며, 특정 전쟁이 임박했다는 공식 경고는 확인되지 않았습니다.",
+ "summary_en": "The major armed conflicts under way are the US–Israel war with Iran (began 28 Feb 2026) and Russia–Ukraine. On 26 Nov US forces disabled a ship in the Gulf of Oman that allegedly tried to breach the blockade of Iranian ports (CENTCOM), and on 27 Nov the IRGC vowed to break the blockade. The same day a drone attack in Kuwait killed two Italians; Iran denied involvement. On 28 Nov Yemen's Houthis and the Saudi-led coalition traded strikes aimed at each other's capitals; the coalition said it intercepted a missile fired towards Riyadh. On 26 Nov South Korea told Iran that the expanded Cheonghae unit mission is to protect citizens under a principle of non-involvement in the war. In Ukraine, strikes on infrastructure continued on 25–26 Nov; the Zaporizhzhia nuclear plant lost off-site power and the IAEA is seeking a local ceasefire for repairs, and on 27 Nov Ukraine proposed a Black Sea ceasefire. Natural disasters and outbreaks are taken daily from the agencies' own feeds (USGS, GDACS, NASA, WHO). Household-stockpile advice in various countries is routine preparedness policy; no official warning of an imminent specific war has been found.",
  "hotspots": [
   {
    "iso": "IR",
    "level": "war",
    "ko": "미국·이스라엘–이란 / 호르무즈 해협",
    "en": "US–Israel vs Iran / Strait of Hormuz",
-   "status_ko": "전쟁 진행 중 · 11-26 미군, 봉쇄 돌파 시도 상선 무력화(CENTCOM) · 11-27 혁명수비대 봉쇄 돌파 주장 · 11-26 쿠웨이트 무인기 공격 2명 사망(이란 부인) · 한국 청해부대 임무 확대안 국방위 통과",
-   "status_en": "War ongoing · 26 Nov US disables a ship trying to breach the blockade (CENTCOM) · 27 Nov IRGC vows to break the blockade · 26 Nov drone attack in Kuwait kills 2 (Iran denies) · Korean Cheonghae unit mission expansion passes defence committee",
+   "status_ko": "전쟁 진행 중 · 11-28 후티–사우디 수도 겨냥 공방(사우디 연합군 요격 발표) · 11-26 미군, 봉쇄 돌파 시도 상선 무력화(CENTCOM) · 11-27 혁명수비대 봉쇄 돌파 주장 · 11-26 쿠웨이트 무인기 공격 2명 사망(이란 부인)",
+   "status_en": "War ongoing · 28 Nov Houthis and Saudi Arabia trade strikes on each other's capitals (Saudi-led coalition reports interceptions) · 26 Nov US disables a ship trying to breach the blockade (CENTCOM) · 27 Nov IRGC vows to break the blockade · 26 Nov drone attack in Kuwait kills 2 (Iran denies)",
    "facts": [
+    {
+     "ko": "사우디 주도 연합군: 11월 28일 후티가 리야드 방향으로 쏜 순항미사일 1발과 담수화·발전시설이 있는 남부 알슈카이크 방향 탄도미사일을 요격했다고 밝혔다. 같은 날 후티는 사우디 공항·석유·발전시설에 5차례 공격을 했다고 주장했고(독립 확인 안 됨), 후티 측 매체는 사우디의 사나 공습으로 1명이 숨지고 14명이 다쳤다고 전했다.",
+     "en": "Saudi-led coalition: on 28 Nov its air defences intercepted a Houthi cruise missile fired towards the Riyadh area and a ballistic missile towards al-Shuqaiq, home to desalination and power plants. The same day the Houthis claimed five strikes on Saudi airport, oil and power sites (claim not independently verified), and Houthi media said a Saudi strike on Sanaa killed 1 and wounded 14.",
+     "v": "ok",
+     "src": [
+      "https://www.yna.co.kr/view/AKR20261129008300009",
+      "https://www.fnnews.com/news/202611290728546986"
+     ]
+    },
     {
      "ko": "미 중부사령부: 11월 26일 오만만에서 미군 항공기가 이란 반다르아바스항을 떠나 해상 봉쇄 돌파를 시도한 팔라우 선적 상선 '퍼시픽 아처'호의 선미를 정밀 타격해 추진력을 잃게 했다(승무원 피해 없음). 봉쇄 이후 불응 선박 6척을 무력화하고 158척을 회항시켰다고 밝혔다.",
      "en": "CENTCOM: on 26 Nov a US aircraft struck the stern of the Palau-flagged M/V Pacific Archer in the Gulf of Oman after it left Bandar Abbas and allegedly tried to breach the blockade, disabling its propulsion (crew unharmed). CENTCOM says it has disabled six non-compliant ships and redirected 158 others.",
@@ -51,15 +60,6 @@
      "ko": "2026년 2월 28일 미국·이스라엘의 이란 공습으로 전쟁이 시작됐고, 이후 이란이 해협 통항을 통제하고 있다.",
      "en": "The war began with US–Israeli strikes on Iran on 28 Feb 2026; Iran has controlled transit through the strait since.",
      "v": "ok"
-    },
-    {
-     "ko": "11월 21일 혁명수비대는 바레인의 리파·아왈리 미군 기지를 미사일·무인기로 공격해 패트리엇 레이더 2기를 파괴했다고 주장했다(이란 헹감섬 레이더 시설에 대한 미국 공격에 대한 보복이라고 밝힘). 바레인 정부는 이란 공격으로 시트라의 민간 산업시설에 불이 났고 인명 피해는 없다고 발표했다.",
-     "en": "On 21 Nov the IRGC said it struck the US al-Riffa and Awali bases in Bahrain with missiles and drones and destroyed two Patriot radars, calling it retaliation for a US strike on a radar site on Iran's Hengam Island. Bahrain said an Iranian attack set fire to a civilian industrial facility in Sitra, with no injuries.",
-     "v": "official",
-     "src": [
-      "https://www.aljazeera.com/news/2026/11/22/whats-behind-irans-escalation-of-attacks-in-the-gulf",
-      "https://abcnews.com/International/live-updates/iran-live-updates-tanker-attacked-strait-hormuz-ukmto?id=138171071"
-     ]
     }
    ]
   },
@@ -1360,6 +1360,6 @@
    }
   }
  ],
- "editorial_updated": "2026-11-28T09:51+09:00",
+ "editorial_updated": "2026-11-29T09:55+09:00",
  "disasters_checked": "2026-11-28T09:28"
 }
