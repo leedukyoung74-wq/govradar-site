@@ -19,7 +19,7 @@ export async function onRequestGet(ctx) {
   if (c && NAMES[c]) q = `"${NAMES[c][LANGS.indexOf(l)] || NAMES[c][1]}" when:3d`;
   else if (Q[t]) q = `(${Q[t][l] || Q[t].en}) when:2d`;
   else return J({ error: "bad topic" }, 60);
-  const key = new Request(`https://radar.wmm-hoa.com/api/news?k=${encodeURIComponent(l + "|" + (c || t))}&v=1`), cache = caches.default;
+  const key = new Request(`https://radar.wmm-hoa.com/api/news?k=${encodeURIComponent(l + "|" + (c || t))}&v=2`), cache = caches.default;
   const hit = await cache.match(key); if (hit) return hit;
   let items = [], src = "Google News";
   const parse = (x, bing) => {
@@ -46,6 +46,13 @@ export async function onRequestGet(ctx) {
     src = "Bing News";
   }
   const cut = Date.now() - (c ? 7 : 3) * 864e5;
+  if (c && NAMES[c]) {
+    // 나라별 뉴스: 제목에 그 나라 이름이 있고, 연예·가십성 제목은 뺀다(사업·정책 판단에 쓰는 화면).
+    const nm = (NAMES[c][LANGS.indexOf(l)] || NAMES[c][1]).toLowerCase();
+    const SOFT = /미스 |모델|연예|며느리|결혼|열애|아이돌|드라마|celebrity|beauty queen|miss |model |romance|wedding|influencer|tiktok star|actress|actor /i;
+    const strict = items.filter(x => x.t.toLowerCase().includes(nm) && !SOFT.test(x.t));
+    if (strict.length >= 5) items = strict; else items = items.filter(x => !SOFT.test(x.t));
+  }
   items = items.filter(x => !x.d || x.d > cut).sort((a, b) => b.d - a.d).slice(0, 25);
   const res = J({ at: new Date().toISOString(), items, ok: items.length > 0, src }, items.length ? 900 : 120);
   if (items.length) ctx.waitUntil(cache.put(key, res.clone()));

@@ -27,12 +27,16 @@ def extract(text):
     a, b = text.find("===JSON START==="), text.find("===JSON END===")
     if a < 0 or b < 0 or b < a:
         raise ValueError("JSON START/END 표시가 없음")
-    raw = text[a + len("===JSON START==="):b].strip()
+    raw = text[a + len("===JSON START==="):b].strip().rstrip("\\").strip()
     try:
         return json.loads(raw)
     except json.JSONDecodeError:
         fixed = raw.replace("“", '"').replace("”", '"').replace("‘", "'").replace("’", "'")
-        return json.loads(fixed)
+        try:
+            return json.loads(fixed)
+        except json.JSONDecodeError:
+            # Google 문서 텍스트 내보내기는 마크다운 기호 앞에 \ 를 붙인다(\[ \] \_ 등). JSON 이스케이프(\" \\ \n)는 건드리지 않는다.
+            return json.loads(re.sub(r"\\([\[\]_*#`~>+\-.!|{}()=])", r"\1", fixed))
 
 
 def bad_text(s, en=False, maxlen=260):
