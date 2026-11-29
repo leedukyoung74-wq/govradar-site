@@ -62,6 +62,9 @@ def main(root="."):
             it.update({"now_ko": x["now_ko"], "now_en": x["now_en"], "v": x["v"], "date": x["date"]})
             n += 1
     if n:
+        old = sc.get("updated", "")
+        for it in sc["items"]:  # 이번에 안 바뀐 시나리오는 원래 기준일을 그대로 보여 준다
+            it.setdefault("date", old)
         sc["updated"] = max(it.get("date", "") for it in sc["items"]) or sc.get("updated")
         json.dump(sc, open(sp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     for f, lang in (("p7d.js", "ko"), ("p7d.en.js", "en")):
