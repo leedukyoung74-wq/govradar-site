@@ -39,6 +39,37 @@ class DailyMissedOnlyTests(unittest.TestCase):
         self.assertEqual(P.decision(prev,early,"fallback",[],[],101),
                          ("DEFER_UNTIL_0830_KST",False))
 
+
+    def test_pm_slot_refreshes_after_morning_publication_only(self):
+        morning=stamps("2026-11-27T22:00:00Z")  # 28 Nov 07:00 KST
+        pm=dt.datetime(2026,11,28,18,30,tzinfo=P.KST)
+        self.assertEqual(P.decision(morning,pm,"scheduled"),
+                         ("TODAY_ALREADY_PUBLISHED",False))
+        self.assertEqual(P.decision(morning,pm,"scheduled",scheduled_slot="pm"),
+                         ("SCHEDULED_PM_REFRESH_DUE",True))
+        afternoon=stamps("2026-11-28T06:30:00Z")  # 28 Nov 15:30 KST
+        self.assertEqual(P.decision(afternoon,pm,"scheduled",scheduled_slot="pm"),
+                         ("PM_ALREADY_PUBLISHED",False))
+        self.assertEqual(P.decision(afternoon,pm,"fallback",[],[],100),
+                         ("TODAY_ALREADY_PUBLISHED",False))
+
+    def test_pm_slot_never_runs_in_morning_or_with_bad_stamps(self):
+        morning=stamps("2026-11-27T22:00:00Z")
+        self.assertEqual(P.decision(morning,NOW,"scheduled",scheduled_slot="pm"),
+                         ("DEFER_PM_UNTIL_1200_KST",False))
+        unknown=dict(morning);unknown["today.json"]=None
+        pm=dt.datetime(2026,11,28,18,30,tzinfo=P.KST)
+        self.assertFalse(P.decision(unknown,pm,"scheduled",scheduled_slot="pm")[1])
+
+    def test_twice_daily_timer_is_explicit_and_llm_free(self):
+        scheduled=(ROOT/".github"/"workflows"/"schedule.yml").read_text()
+        self.assertIn('10 21 * * *',scheduled)
+        self.assertIn('23 9 * * *',scheduled)
+        self.assertIn('--slot',scheduled)
+        self.assertIn('feeds.yml@src',scheduled)
+        self.assertNotIn('anthropic',scheduled.lower())
+        self.assertNotIn('openai_api_key',scheduled.lower())
+
     def test_missing_and_future_timestamps_block(self):
         bad=stamps()
         bad["tenders.json"]=None

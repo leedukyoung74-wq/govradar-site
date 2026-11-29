@@ -25,6 +25,7 @@ REPO = "leedukyoung74-wq/govradar-site"
 WORKFLOWS = ("schedule.yml", "wmm_daily_gap_recovery.yml")
 RETRY_COOLDOWN = dt.timedelta(hours=3)
 FALLBACK_START = dt.time(8, 30)
+PM_SLOT_START = dt.time(12, 0)
 MAX_FALLBACKS_PER_KST_DAY = 2
 
 
@@ -78,7 +79,7 @@ def get_runs(name, token):
 
 
 def decision(stamps, now, mode="fallback", scheduled=None, fallback=None,
-             current_id=None):
+             current_id=None, scheduled_slot="am"):
     if now.tzinfo is None:
         raise ValueError("timezone-aware now required")
     now = now.astimezone(KST)
@@ -88,6 +89,14 @@ def decision(stamps, now, mode="fallback", scheduled=None, fallback=None,
     dates = [stamps[n].astimezone(KST) for n in ("tenders.json", "today.json")]
     if any(x > now + dt.timedelta(minutes=5) for x in dates):
         return "BLOCKED_PUBLICATION_CLOCK_SKEW", False
+    # Preserve once/day fallback: only the explicit PM cron starts a second
+    # collector run. This gate never calls an LLM or publishes data itself.
+    if mode == "scheduled" and scheduled_slot == "pm":
+        if now.time() < PM_SLOT_START:
+            return "DEFER_PM_UNTIL_1200_KST", False
+        if all(x.date() == today and x.time() >= PM_SLOT_START for x in dates):
+            return "PM_ALREADY_PUBLISHED", False
+        return "SCHEDULED_PM_REFRESH_DUE", True
     if all(x.date() == today for x in dates):
         return "TODAY_ALREADY_PUBLISHED", False
     if any(x.date() > today for x in dates):
@@ -137,12 +146,13 @@ def decision(stamps, now, mode="fallback", scheduled=None, fallback=None,
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--mode", choices=("scheduled", "fallback"), required=True)
+    p.add_argument("--slot", choices=("am", "pm"), default="am", help="Scheduled window only; fallback stays once/day")
     p.add_argument("--data", type=Path, required=True)
     a = p.parse_args()
     now = dt.datetime.now(UTC)
     stamps = read_feed_times(a.data)
     if a.mode == "scheduled":
-        reason, due = decision(stamps, now, "scheduled")
+        reason, due = decision(stamps, now, "scheduled", scheduled_slot=a.slot)
     else:
         # Do not query GH API if the feed has already been published today or
         # the fallback time window has not started.
