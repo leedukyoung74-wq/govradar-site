@@ -256,7 +256,7 @@ def page(L):
 <title>{E(t["title"])}</title><meta name="description" content="{E(t["desc"])}">
 <link rel="canonical" href="{BASE}{path}">{alt}
 <meta property="og:title" content="{E(t["title"])}"><meta property="og:description" content="{E(t["desc"])}"><meta property="og:image" content="{BASE}/assets/og-govradar.jpg"><meta property="og:url" content="{BASE}{path}">
-<link rel="icon" href="/assets/mark.png"><style>{CSS}</style></head>
+<link rel="icon" href="/assets/mark.png"><style>{CSS}</style><script src="/assets/embed.js" data-t="map"></script></head>
 <body>
 <script>window.GVH_LANG_URL=function(l){{return l==="ko"?"/cyber/":"/cyber/"+l+"/"}};window.GVH_SUB=function(){{return {sub}}};</script><script src="/assets/gvhdr.js" data-l="{L}" data-g="world" data-a="cyber"></script>
 <section class="hero"><div class="wrap"><div class="in"><div>

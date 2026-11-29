@@ -386,7 +386,7 @@ def page(L, D_js):
 <title>{esc(u['title'])}</title><meta name="description" content="{esc(u['desc'])}">{alts}
 <link rel="canonical" href="https://radar.wmm-hoa.com/live/{'' if L == 'ko' else L + '/'}"><meta property="og:image" content="https://radar.wmm-hoa.com/assets/og.jpg">
 {'<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;700&display=swap">' if L == 'ar' else ''}{'<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;700&display=swap">' if L == 'vi' else ''}
-<style>{CSS}</style></head><body>
+<style>{CSS}</style><script src="/assets/embed.js" data-t="stage"></script></head><body>
 <script>window.GVH_LANG_URL=function(l){{return l==="ko"?"/live/":"/live/"+l+"/"}};window.GVH_SUB=function(){{return {json.dumps(sub, ensure_ascii=False)}}};</script><script src="/assets/gvhdr.js" data-l="{L}" data-g="world" data-a="live"></script>
 <main>
 <section class="stage" id="stage" aria-label="{esc(u['h1'])}"><div class="mapbox" id="mapbox"><svg class="map" id="map" aria-hidden="true"></svg><div class="sw" id="sw"></div><svg class="pts" id="pts" role="img" aria-label="{esc(u['h1'])}"></svg><div class="tip" id="tip"></div></div>
