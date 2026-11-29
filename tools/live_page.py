@@ -358,8 +358,22 @@ def page(L, D_js):
     u = UI[L]
     up = lambda k: "/hazards/" + ("" if L == "ko" else "?l=" + L) if k == "@hazards" else ("/cyber/" if L == "ko" else f"/cyber/{L}/") if k == "@cyber" else f"/{L}/{k}"
     go = {k: up(v) for k, v in GO.items()}
-    sub = [["#stage", u["live"]], ["#s-prep", (PREP.get(L) or PREP["en"])["h"].split(" — ")[0]], [("/signals/#p7" if L == "ko" else "/signals/en/#p7"), {"ko": "7인 전망", "en": "Seven outlooks"}.get(L, "Seven outlooks")], [("/signals/#act" if L == "ko" else "/signals/en/#act"), {"ko": "대응 솔루션", "en": "Practical response", "es": "Respuesta práctica", "fr": "Réponse pratique", "ar": "الاستجابة العملية", "vi": "Ứng phó thực tế", "id": "Respons praktis"}.get(L, "Practical response")], ["#s-brief", u["S"]["brief"]], ["#s-news", u["S"]["news"]], ["#s-hot", u["S"]["hot"]], ["#s-all", u["S"]["all"]], ["#s-un", u["S"]["unrest"]], ["#s-feed", u["S"]["livefeed"]], ["#s-dis", u["S"]["dis"]],
-           ["#s-epi", u["S"]["epi"]], ["#s-cy", u["S"]["cyber"]], ["#s-kinds", u["S"]["kinds"]], ["#s-ctry", u["S"]["ctry"]], ["#s-stat", u["S"]["stat"]], ["#s-src", u["S"]["src"]]]
+    # 상단 목차: 짧은 이름, 흐름 순서(지금 상황 → 분쟁 → 재해·감염·사이버 → 나라·종류 → 대비·전망·대응 → 출처)
+    T = {"ko": dict(brief="이번 주 브리프", news="뉴스", feed="속보", hot="분쟁 현장", all="무력분쟁 전체", un="시위·폭동", dis="자연재해", epi="감염병", cy="사이버 공격", kinds="21가지 위험", ctry="나라별 위험", prep="미리 대비", p7="7인 전망", act="대응 솔루션", stat="수집 상태", src="출처"),
+         "en": dict(brief="Weekly brief", news="News", feed="Just in", hot="Conflict zones", all="All conflicts", un="Unrest", dis="Disasters", epi="Epidemics", cy="Cyber attacks", kinds="21 hazards", ctry="Country risk", prep="Prepare", p7="Seven outlooks", act="Practical response", stat="Source status", src="Sources"),
+         "es": dict(brief="Resumen semanal", news="Noticias", feed="Última hora", hot="Zonas de conflicto", all="Todos los conflictos", un="Disturbios", dis="Desastres", epi="Epidemias", cy="Ciberataques", kinds="21 riesgos", ctry="Riesgo por país", prep="Prepararse", p7="Siete perspectivas", act="Respuesta práctica", stat="Estado de fuentes", src="Fuentes"),
+         "fr": dict(brief="Note de la semaine", news="Actualités", feed="Dernière minute", hot="Zones de conflit", all="Tous les conflits", un="Troubles", dis="Catastrophes", epi="Épidémies", cy="Cyberattaques", kinds="21 risques", ctry="Risque par pays", prep="Se préparer", p7="Sept perspectives", act="Réponse pratique", stat="État des sources", src="Sources"),
+         "ar": dict(brief="موجز الأسبوع", news="الأخبار", feed="عاجل", hot="مناطق النزاع", all="كل النزاعات", un="الاضطرابات", dis="الكوارث", epi="الأوبئة", cy="الهجمات السيبرانية", kinds="21 خطرًا", ctry="مخاطر الدول", prep="الاستعداد", p7="سبع رؤى", act="الاستجابة العملية", stat="حالة المصادر", src="المصادر"),
+         "vi": dict(brief="Bản tin tuần", news="Tin tức", feed="Tin mới", hot="Điểm xung đột", all="Mọi xung đột", un="Bạo loạn", dis="Thiên tai", epi="Dịch bệnh", cy="Tấn công mạng", kinds="21 rủi ro", ctry="Rủi ro quốc gia", prep="Chuẩn bị", p7="Bảy góc nhìn", act="Ứng phó thực tế", stat="Trạng thái nguồn", src="Nguồn"),
+         "id": dict(brief="Ringkasan mingguan", news="Berita", feed="Terkini", hot="Zona konflik", all="Semua konflik", un="Kerusuhan", dis="Bencana", epi="Epidemi", cy="Serangan siber", kinds="21 bahaya", ctry="Risiko negara", prep="Bersiap", p7="Tujuh pandangan", act="Respons praktis", stat="Status sumber", src="Sumber")}.get(L)
+    T = T or {"brief": u["S"]["brief"], "news": u["S"]["news"], "feed": u["S"]["livefeed"], "hot": u["S"]["hot"], "all": u["S"]["all"], "un": u["S"]["unrest"], "dis": u["S"]["dis"], "epi": u["S"]["epi"], "cy": u["S"]["cyber"], "kinds": u["S"]["kinds"], "ctry": u["S"]["ctry"], "prep": (PREP.get(L) or PREP["en"])["h"].split(" — ")[0], "p7": "Seven outlooks", "act": "Practical response", "stat": u["S"]["stat"], "src": u["S"]["src"]}
+    sg = "/signals/" if L == "ko" else "/signals/en/"
+    sub = [["#stage", u["live"]], ["#s-brief", T["brief"]], ["#s-news", T["news"]], ["#s-feed", T["feed"]],
+           ["#s-hot", T["hot"]], ["#s-all", T["all"]], ["#s-un", T["un"]],
+           ["#s-dis", T["dis"]], ["#s-epi", T["epi"]], ["#s-cy", T["cy"]],
+           ["#s-kinds", T["kinds"]], ["#s-ctry", T["ctry"]],
+           ["#s-prep", T["prep"]], [sg + "#p7", T["p7"]], [sg + "#act", T["act"]],
+           ["#s-stat", T["stat"]], ["#s-src", T["src"]]]
     esc = lambda s: s.replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;")
     PR = PREP.get(L) or PREP["en"]
     COLP = {"war": "#FF3B4E", "cyber": "#B78CFF", "disaster": "#3FD0FF", "epidemic": "#3FE08A", "unrest": "#FFB238"}
