@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """오늘 조사할 나라 목록 /data/todo.json (무료·AI 없음) — 게시 때 만든다.
-나라 자료(cf/public/data/c/<ISO>.json)의 updated 가 오래된 순서로 12개국. ChatGPT(매일 07:00)와 Claude 대체 조사가 이 목록을 위에서부터 쓴다.
+나라 자료(cf/public/data/c/<ISO>.json)의 updated 가 오래된 순서로 전체 국가를 제공한다. ChatGPT(매일 07:00)와 Claude 대체 조사가 이 목록을 위에서부터 쓴다.
 사용: python3 tools/todo_list.py cf/public"""
 import datetime, glob, json, os, sys
 
@@ -31,9 +31,12 @@ def main(pub):
     out = {"generated": today, "how": "Research from the top. ChatGPT: first 6 every day (07:00 KST, GPT_DAILY_YYYYMMDD in Drive 01 with en + es/fr/ar/vi/id). "
                                       "Compare leader_now with auto_facts (Wikidata) — if different, research that country first.",
            "stale_over_14_days": sum(1 for r in rows if r["updated"] and r["updated"] < (datetime.date.fromisoformat(today) - datetime.timedelta(days=14)).isoformat()),
-           "countries": rows[:12]}
+           "total_countries": len(rows), "queue_complete": len(rows) >= 193,
+           "countries": rows}
     os.makedirs(os.path.join(pub, "data"), exist_ok=True)
     json.dump(out, open(os.path.join(pub, "data", "todo.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    if len(rows) < 193:
+        print("todo_list WARNING: fewer than 193 country records; audit missing codes", file=sys.stderr)
     print(f"todo_list: {len(rows)} countries, {out['stale_over_14_days']} older than 14 days; first {', '.join(r['iso'] for r in rows[:6])}")
 
 
