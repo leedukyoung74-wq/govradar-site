@@ -1,87 +1,7 @@
 {
  "note": "Titles translated by Claude for GOV RADAR (not an official translation). Key = original title as in feeds/today.json.",
- "updated": "2026-11-28T22:24Z",
+ "updated": "2026-11-29T22:24Z",
  "items": {
-  "Cardiac valve – ZP – Dodávky transkatétrové srdeční chlopně (THV) pro TAVI proceduru": {
-   "ko": "심장 판막 – ZP – TAVI 시술용 경카테터 심장 판막(THV) 공급",
-   "en": "Cardiac valve – ZP – Supply of transcatheter heart valves (THV) for TAVI procedures",
-   "es": "Válvula cardíaca – ZP – Suministro de válvulas cardíacas transcatéter (THV) para procedimientos TAVI",
-   "fr": "Valve cardiaque – ZP – Fourniture de valves cardiaques transcathéter (THV) pour procédures TAVI",
-   "ar": "صمام قلبي – ZP – توريد صمامات قلبية عبر القسطرة (THV) لإجراءات TAVI",
-   "vi": "Van tim – ZP – Cung cấp van tim qua ống thông (THV) cho thủ thuật TAVI",
-   "id": "Katup jantung – ZP – Pengadaan katup jantung transkateter (THV) untuk prosedur TAVI",
-   "src": "cs"
-  },
-  "Електрична енергія для компенсації технологічних втрат\n": {
-   "ko": "기술적 손실 보전용 전력",
-   "en": "Electricity to compensate for technological losses",
-   "es": "Energía eléctrica para compensar pérdidas tecnológicas",
-   "fr": "Énergie électrique pour la compensation des pertes technologiques",
-   "ar": "طاقة كهربائية لتعويض الفاقد التقني",
-   "vi": "Điện năng bù tổn thất kỹ thuật",
-   "id": "Energi listrik untuk kompensasi susut teknis",
-   "src": "uk"
-  },
-  "Construction Materials and Managed Services": {
-   "ko": "건설 자재 및 관리형 서비스",
-   "en": "Construction Materials and Managed Services",
-   "es": "Materiales de construcción y servicios gestionados",
-   "fr": "Matériaux de construction et services gérés",
-   "ar": "مواد البناء والخدمات المُدارة",
-   "vi": "Vật liệu xây dựng và dịch vụ quản lý",
-   "id": "Material konstruksi dan layanan terkelola",
-   "src": "en"
-  },
-  "66--INDICATOR LIGHT ASSEMB": {
-   "ko": "66--표시등 조립",
-   "en": "66--INDICATOR LIGHT ASSEMB",
-   "es": "66--CONJUNTO DE LUZ INDICADORA",
-   "fr": "66--ENSEMBLE DE VOYANT LUMINEUX",
-   "ar": "66--مجموعة مصباح مؤشر",
-   "vi": "66--CỤM ĐÈN BÁO",
-   "id": "66--RAKITAN LAMPU INDIKATOR",
-   "src": "en"
-  },
-  "Supply, Installation, Testing and Commissioning of Asset Performance Management System (APMS) in PESCO Mardan & Swabi Operation Circles Khyb": {
-   "ko": "PESCO 마르단·스와비 운영권역 자산성과관리시스템(APMS) 공급·설치·시험·시운전, Khyb",
-   "en": "Supply, Installation, Testing and Commissioning of Asset Performance Management System (APMS) in PESCO Mardan & Swabi Operation Circles Khyb",
-   "es": "Suministro, instalación, pruebas y puesta en servicio del Sistema de Gestión del Rendimiento de Activos (APMS) en los círculos operativos de PESCO Mardan y Swabi, Khyb",
-   "fr": "Fourniture, installation, essais et mise en service d’un système de gestion de la performance des actifs (APMS) dans les cercles d’exploitation PESCO de Mardan et Swabi, Khyb",
-   "ar": "توريد وتركيب واختبار وتشغيل نظام إدارة أداء الأصول (APMS) في دائرتي تشغيل PESCO في Mardan وSwabi، Khyb",
-   "vi": "Cung cấp, lắp đặt, thử nghiệm và vận hành Hệ thống quản lý hiệu suất tài sản (APMS) tại các khu vận hành PESCO Mardan & Swabi, Khyb",
-   "id": "Pengadaan, pemasangan, pengujian, dan commissioning Sistem Manajemen Kinerja Aset (APMS) di Wilayah Operasi PESCO Mardan & Swabi, Khyb",
-   "src": "en"
-  },
-  "Tramway passenger coaches – Dodávka až 40 ks obousměrných velkokapacitních tramvají": {
-   "ko": "트램 객차 – 양방향 대용량 트램 최대 40대 공급",
-   "en": "Tramway passenger coaches – Supply of up to 40 bidirectional high-capacity trams",
-   "es": "Coches de pasajeros de tranvía – Suministro de hasta 40 tranvías bidireccionales de gran capacidad",
-   "fr": "Voitures de tramway – Fourniture de jusqu’à 40 tramways bidirectionnels à grande capacité",
-   "ar": "عربات ترام للركاب – توريد ما يصل إلى 40 ترامًا ثنائي الاتجاه عالي السعة",
-   "vi": "Toa tàu điện chở khách – Cung cấp tối đa 40 xe điện hai chiều sức chứa lớn",
-   "id": "Gerbong penumpang trem – Pengadaan hingga 40 unit trem dua arah berkapasitas besar",
-   "src": "cs"
-  },
-  "Contratação de uma Empresa para a implementação da estratégia de capacitação dos jovens empreendedores com potencial de crescimento (Impleme": {
-   "ko": "성장 잠재력 있는 청년 창업가 역량강화 전략 이행 업체 선정 (Impleme",
-   "en": "Hiring of a firm to implement the capacity-building strategy for young entrepreneurs with growth potential (Impleme",
-   "es": "Contratación de una empresa para la implementación de la estrategia de capacitación de jóvenes emprendedores con potencial de crecimiento (Impleme",
-   "fr": "Recrutement d’une entreprise pour la mise en œuvre de la stratégie de renforcement des capacités des jeunes entrepreneurs à potentiel de croissance (Impleme",
-   "ar": "التعاقد مع شركة لتنفيذ استراتيجية بناء قدرات رواد الأعمال الشباب ذوي إمكانات النمو (Impleme",
-   "vi": "Thuê công ty triển khai chiến lược nâng cao năng lực cho doanh nhân trẻ có tiềm năng tăng trưởng (Impleme",
-   "id": "Pengadaan perusahaan untuk pelaksanaan strategi peningkatan kapasitas wirausaha muda berpotensi tumbuh (Impleme",
-   "src": "pt"
-  },
-  "Development of a National Strategy and Implementation Roadmap for Montenegro's Participation in Euro system TARGET Services": {
-   "ko": "몬테네그로의 유로시스템 TARGET 서비스 참여를 위한 국가전략 및 이행 로드맵 수립",
-   "en": "Development of a National Strategy and Implementation Roadmap for Montenegro's Participation in Euro system TARGET Services",
-   "es": "Elaboración de una estrategia nacional y hoja de ruta de implementación para la participación de Montenegro en los servicios TARGET del Eurosistema",
-   "fr": "Élaboration d’une stratégie nationale et d’une feuille de route de mise en œuvre pour la participation du Monténégro aux services TARGET de l’Eurosystème",
-   "ar": "إعداد استراتيجية وطنية وخارطة طريق تنفيذية لمشاركة الجبل الأسود في خدمات TARGET لنظام اليورو",
-   "vi": "Xây dựng chiến lược quốc gia và lộ trình triển khai cho việc Montenegro tham gia dịch vụ TARGET của Hệ thống Euro",
-   "id": "Penyusunan strategi nasional dan peta jalan implementasi partisipasi Montenegro dalam layanan TARGET Eurosystem",
-   "src": "en"
-  },
   "RECRUTEMENT D’UN CONSULTANT/FIRME POUR LA REALISATION DES ÉTUDES ARCHITECTURALES, TECHNIQUES (PTF/APS/APD/DAO), ENVIRONNEMENTALES (EIESA) ET": {
    "ko": "건축·기술(PTF/APS/APD/DAO)·환경(EIESA) 조사 및… 수행 컨설턴트/업체 선정",
    "en": "RECRUITMENT OF A CONSULTANT/FIRM TO CARRY OUT ARCHITECTURAL, TECHNICAL (PTF/APS/APD/DAO), ENVIRONMENTAL (EIESA) AND",
@@ -691,6 +611,116 @@
    "ar": "اختيار استشاري لمتابعة ومراقبة أعمال إنشاء الطرق الحضرية في بلدية بونا",
    "vi": "Lựa chọn tư vấn theo dõi và giám sát thi công xây dựng đường đô thị tại xã Bouna",
    "id": "Pemilihan konsultan untuk pemantauan dan pengawasan pekerjaan pembangunan jalan perkotaan di komune Bouna"
+  },
+  "TPPL & HCC Vehicle Purchase Framework 2027": {
+   "src": "en",
+   "ko": "TPPL 및 HCC 차량 구매 프레임워크 계약 2027",
+   "en": "TPPL & HCC Vehicle Purchase Framework 2027",
+   "es": "Acuerdo marco de compra de vehículos TPPL y HCC 2027",
+   "fr": "Accord-cadre d'achat de véhicules TPPL et HCC 2027",
+   "ar": "اتفاقية إطارية لشراء مركبات TPPL وHCC لعام 2027",
+   "vi": "Thỏa thuận khung mua sắm phương tiện TPPL & HCC 2027",
+   "id": "Kerangka Kerja Pengadaan Kendaraan TPPL & HCC 2027"
+  },
+  "Експлуатаційне утримання автомобільних доріг загального користування місцевого значення Калуського району Івано-Франківської області (ДК 021": {
+   "src": "uk",
+   "ko": "이바노프란키우스크주 칼루시 지구 지방 공공도로 운영·유지관리 (ДК 021",
+   "en": "Operational maintenance of local public roads in Kalush District, Ivano-Frankivsk Oblast (DK 021",
+   "es": "Mantenimiento operativo de carreteras públicas locales del distrito de Kalush, óblast de Ivano-Frankivsk (DK 021",
+   "fr": "Entretien courant des routes publiques locales du district de Kalouch, oblast d'Ivano-Frankivsk (DK 021",
+   "ar": "الصيانة التشغيلية للطرق العامة المحلية في مقاطعة كالوش، إقليم إيفانو-فرانكيفسك (DK 021",
+   "vi": "Bảo trì vận hành đường bộ công cộng địa phương huyện Kalush, tỉnh Ivano-Frankivsk (DK 021",
+   "id": "Pemeliharaan operasional jalan umum lokal Distrik Kalush, Oblast Ivano-Frankivsk (DK 021"
+  },
+  "Non-consulting service for Veterinary Training in Hainan Province in 2026. (3.7.2)": {
+   "src": "en",
+   "ko": "2026년 하이난성 수의 교육 비컨설팅 용역 (3.7.2)",
+   "en": "Non-consulting service for Veterinary Training in Hainan Province in 2026. (3.7.2)",
+   "es": "Servicio de no consultoría para capacitación veterinaria en la provincia de Hainan en 2026 (3.7.2)",
+   "fr": "Service hors conseil pour la formation vétérinaire dans la province de Hainan en 2026 (3.7.2)",
+   "ar": "خدمة غير استشارية للتدريب البيطري في مقاطعة هاينان لعام 2026 (3.7.2)",
+   "vi": "Dịch vụ phi tư vấn đào tạo thú y tại tỉnh Hải Nam năm 2026 (3.7.2)",
+   "id": "Jasa non-konsultansi pelatihan kedokteran hewan di Provinsi Hainan tahun 2026 (3.7.2)"
+  },
+  "20--DECK DRAIN KIT": {
+   "src": "en",
+   "ko": "20--갑판 배수 키트",
+   "en": "20--DECK DRAIN KIT",
+   "es": "20--Kit de drenaje de cubierta",
+   "fr": "20--Kit de drainage de pont",
+   "ar": "20--طقم تصريف السطح",
+   "vi": "20--Bộ thoát nước boong",
+   "id": "20--Kit drainase dek"
+  },
+  "Construction work for sports facilities – Gara n. 17/2026 - Procedura aperta per l'affidamento di un contratto di Partenariato Pubblico-Priv": {
+   "src": "it",
+   "ko": "체육시설 건설공사 – 입찰 제17/2026호 - 민관협력(PPP) 계약 체결을 위한 공개경쟁 절차 (Partenariato Pubblico-Priv",
+   "en": "Construction work for sports facilities – Tender no. 17/2026 - Open procedure for the award of a Public-Priv[ate] Partnership contract",
+   "es": "Obras de construcción de instalaciones deportivas – Licitación n.º 17/2026 - Procedimiento abierto para la adjudicación de un contrato de Asociación Público-Priv",
+   "fr": "Travaux de construction d'installations sportives – Marché n° 17/2026 - Procédure ouverte pour l'attribution d'un contrat de Partenariat Public-Priv",
+   "ar": "أعمال إنشاء مرافق رياضية – المناقصة رقم 17/2026 - إجراء مفتوح لترسية عقد شراكة بين القطاعين العام والخا",
+   "vi": "Thi công công trình thể thao – Gói thầu số 17/2026 - Thủ tục rộng rãi để trao hợp đồng Đối tác Công-Tư (Partenariato Pubblico-Priv",
+   "id": "Pekerjaan konstruksi fasilitas olahraga – Tender no. 17/2026 - Prosedur terbuka untuk pemberian kontrak Kemitraan Pemerintah-Swa"
+  },
+  "The Project involves the Procurement of 3 numbers of 3 Wheel Primary Collection vehicle for NBDW Management for Thodupuzha Municipality.": {
+   "src": "en",
+   "ko": "토두푸자시 NBDW 관리를 위한 3륜 1차 수거 차량 3대 조달",
+   "en": "The Project involves the Procurement of 3 numbers of 3 Wheel Primary Collection vehicle for NBDW Management for Thodupuzha Municipality.",
+   "es": "Adquisición de 3 vehículos de recolección primaria de 3 ruedas para la gestión de NBDW del Municipio de Thodupuzha",
+   "fr": "Acquisition de 3 véhicules de collecte primaire à 3 roues pour la gestion des NBDW de la municipalité de Thodupuzha",
+   "ar": "شراء 3 مركبات جمع أولي ثلاثية العجلات لإدارة NBDW لبلدية ثودوبوزا",
+   "vi": "Mua sắm 3 xe thu gom sơ cấp 3 bánh phục vụ quản lý NBDW cho Thành phố Thodupuzha",
+   "id": "Pengadaan 3 unit kendaraan pengumpulan primer roda 3 untuk pengelolaan NBDW Kota Thodupuzha"
+  },
+  "81--CONTAINER,DEPLOYABLE B": {
+   "src": "en",
+   "ko": "81--컨테이너, 전개형 B",
+   "en": "81--CONTAINER,DEPLOYABLE B",
+   "es": "81--Contenedor desplegable B",
+   "fr": "81--Conteneur déployable B",
+   "ar": "81--حاوية قابلة للنشر B",
+   "vi": "81--Container triển khai B",
+   "id": "81--Kontainer siap gelar B"
+  },
+  "Development of Turtle Hatchery for Conservation": {
+   "src": "en",
+   "ko": "보전을 위한 거북 부화장 조성",
+   "en": "Development of Turtle Hatchery for Conservation",
+   "es": "Desarrollo de un criadero de tortugas para la conservación",
+   "fr": "Aménagement d'une écloserie de tortues pour la conservation",
+   "ar": "تطوير مفقس للسلاحف لأغراض الحماية",
+   "vi": "Xây dựng trại ấp trứng rùa phục vụ bảo tồn",
+   "id": "Pembangunan penangkaran penyu untuk konservasi"
+  },
+  "Wastewater-plant repair and maintenance work – EMPREITADA DE REMODELAÇÃO E PRESTAÇÃO DE SERVIÇOS DE ARRANQUE E EXPLORAÇÃO DA ETAR DO SALGUEI": {
+   "src": "pt",
+   "ko": "하수처리장 보수·유지관리 공사 – ETAR DO SALGUEI 개량 공사 및 시운전·운영 용역",
+   "en": "Wastewater-plant repair and maintenance work – Contract for refurbishment and provision of start-up and operation services for the Salguei WWTP",
+   "es": "Obras de reparación y mantenimiento de planta de aguas residuales – Contrato de remodelación y prestación de servicios de puesta en marcha y explotación de la EDAR do Salguei",
+   "fr": "Travaux de réparation et d'entretien de station d'épuration – Marché de réhabilitation et de prestation de services de mise en service et d'exploitation de la STEP do Salguei",
+   "ar": "أعمال إصلاح وصيانة محطة معالجة مياه الصرف – عقد تجديد وتقديم خدمات التشغيل الأولي والاستغلال لمحطة ETAR do Salguei",
+   "vi": "Sửa chữa và bảo trì nhà máy xử lý nước thải – Hợp đồng cải tạo và cung cấp dịch vụ khởi động, vận hành trạm ETAR do Salguei",
+   "id": "Pekerjaan perbaikan dan pemeliharaan IPAL – Kontrak renovasi serta jasa start-up dan pengoperasian ETAR do Salguei"
+  },
+  "Noro Water Supply Scheme": {
+   "src": "en",
+   "ko": "노로 상수도 공급 사업",
+   "en": "Noro Water Supply Scheme",
+   "es": "Proyecto de abastecimiento de agua de Noro",
+   "fr": "Projet d'approvisionnement en eau de Noro",
+   "ar": "مشروع إمداد المياه في نورو",
+   "vi": "Dự án cấp nước Noro",
+   "id": "Proyek penyediaan air bersih Noro"
+  },
+  "16--STATOR,AUXILLARY AS": {
+   "src": "en",
+   "ko": "16--스테이터, 보조 AS",
+   "en": "16--STATOR,AUXILLARY AS",
+   "es": "16--Estátor auxiliar AS",
+   "fr": "16--Stator auxiliaire AS",
+   "ar": "16--جزء ثابت (ستاتور) مساعد AS",
+   "vi": "16--Stato phụ AS",
+   "id": "16--Stator bantu AS"
   }
  }
 }
