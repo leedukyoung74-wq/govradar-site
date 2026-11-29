@@ -358,7 +358,7 @@ def page(L, D_js):
     u = UI[L]
     up = lambda k: "/hazards/" + ("" if L == "ko" else "?l=" + L) if k == "@hazards" else ("/cyber/" if L == "ko" else f"/cyber/{L}/") if k == "@cyber" else f"/{L}/{k}"
     go = {k: up(v) for k, v in GO.items()}
-    sub = [["#stage", u["live"]], ["#s-prep", (PREP.get(L) or PREP["en"])["h"].split(" — ")[0]], ["#s-brief", u["S"]["brief"]], ["#s-news", u["S"]["news"]], ["#s-hot", u["S"]["hot"]], ["#s-all", u["S"]["all"]], ["#s-un", u["S"]["unrest"]], ["#s-feed", u["S"]["livefeed"]], ["#s-dis", u["S"]["dis"]],
+    sub = [["#stage", u["live"]], ["#s-prep", (PREP.get(L) or PREP["en"])["h"].split(" — ")[0]], [("/signals/#p7" if L == "ko" else "/signals/en/#p7"), {"ko": "7인 전망", "en": "Seven outlooks"}.get(L, "Seven outlooks")], [("/signals/#act" if L == "ko" else "/signals/en/#act"), {"ko": "대응 솔루션", "en": "Practical response", "es": "Respuesta práctica", "fr": "Réponse pratique", "ar": "الاستجابة العملية", "vi": "Ứng phó thực tế", "id": "Respons praktis"}.get(L, "Practical response")], ["#s-brief", u["S"]["brief"]], ["#s-news", u["S"]["news"]], ["#s-hot", u["S"]["hot"]], ["#s-all", u["S"]["all"]], ["#s-un", u["S"]["unrest"]], ["#s-feed", u["S"]["livefeed"]], ["#s-dis", u["S"]["dis"]],
            ["#s-epi", u["S"]["epi"]], ["#s-cy", u["S"]["cyber"]], ["#s-kinds", u["S"]["kinds"]], ["#s-ctry", u["S"]["ctry"]], ["#s-stat", u["S"]["stat"]], ["#s-src", u["S"]["src"]]]
     esc = lambda s: s.replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;")
     PR = PREP.get(L) or PREP["en"]
