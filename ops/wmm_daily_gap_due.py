@@ -93,7 +93,7 @@ def decision(stamps, now, mode="fallback", scheduled=None, fallback=None,
     # collector run. This gate never calls an LLM or publishes data itself.
     if mode == "scheduled" and scheduled_slot == "pm":
         if now.time() < PM_SLOT_START:
-            return "DEFER_PM_UNTIL_1200_KST", False
+            return "DEFER_PM_UNTIL_1700_KST", False
         if all(x.date() == today and x.time() >= PM_SLOT_START for x in dates):
             return "PM_ALREADY_PUBLISHED", False
         return "SCHEDULED_PM_REFRESH_DUE", True
