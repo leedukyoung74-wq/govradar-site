@@ -23,7 +23,7 @@ U = {
         lock_anon="무료 회원가입만 하면 전체 목록을 보고, 관심 나라를 저장하고, 주간 알림을 받을 수 있습니다.",
         lock_free="분석 회원(M1)이면 {n}건 전체와 공고 원문·마감 알림, 그리고 'AI 빠른 검토' 월 2건(이 공고에 지원할 만한지)이 포함됩니다.",
         b_signup="무료로 가입하고 전체 보기", b_login="이미 회원이에요 · 로그인", b_m1="월 20,000원(VAT 별도)으로 전체 열기", b_fit="이 공고 적합도 검토받기",
-        h_risk="이번 주 세계 위험", more_live="세계 상황 전체 보기 →", h_2027="2027년, 무엇이 바뀌나", t_2027="이코노미스트 10대 전망과 한국 기업 영향을 한 화면에.", more_2027="2027 핵심 보기 →",
+        h_live="지금 세계에서 일어나는 일 — 실시간", m_live="전쟁·재난·감염병·사이버", m_cy="뉴스에 나온 사이버 사건", h_risk="이번 주 세계 위험", more_live="세계 상황 전체 보기 →", h_2027="2027년, 무엇이 바뀌나", t_2027="이코노미스트 10대 전망과 한국 기업 영향을 한 화면에.", more_2027="2027 핵심 보기 →",
         h_cmp="무료와 회원의 차이", cmp=[["", "둘러보기", "무료 회원(M0)", "분석 회원(M1)"],
                                     ["맞춤 기회", "3건", "10건 + 저장", "전체"],
                                     ["관심 나라 저장·주간 알림", "—", "✓", "✓"],
@@ -45,7 +45,7 @@ U = {
         lock_anon="Sign up free to see the full list, save your countries and get a weekly alert.",
         lock_free="Analysis members (M1) get all {n}, original notices and deadline alerts, plus two 'AI quick reviews' a month (is this tender worth bidding for?).",
         b_signup="Sign up free and see all", b_login="Already a member · Sign in", b_m1="Unlock all for US$20/month", b_fit="Get a fit review for this tender",
-        h_risk="World risks this week", more_live="See the world situation →", h_2027="What changes in 2027", t_2027="The Economist's ten themes and what they mean for business, on one page.", more_2027="See 2027 key →",
+        h_live="What is happening in the world — live", m_live="War, disasters, epidemics, cyber", m_cy="Cyber incidents in the news", h_risk="World risks this week", more_live="See the world situation →", h_2027="What changes in 2027", t_2027="The Economist's ten themes and what they mean for business, on one page.", more_2027="See 2027 key →",
         h_cmp="Free versus member", cmp=[["", "Browse", "Free member (M0)", "Analysis member (M1)"],
                                         ["Matched opportunities", "3", "10 + save", "All"],
                                         ["Saved countries and weekly alert", "—", "✓", "✓"],
@@ -87,8 +87,9 @@ CSS = """@font-face{font-family:"WMM Nexon";font-weight:400;font-display:swap;sr
 .cmp th,.cmp td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:center;font-size:15px}.cmp td:first-child,.cmp th:first-child{text-align:start}.cmp th:last-child,.cmp td:last-child{background:#FBF6EA;font-weight:700}
 .sec{padding:10px 0 40px}.sec>h2{font-size:22px;color:var(--ink)}.nx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .nx a{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;text-decoration:none;color:#1A1F27}.nx b{display:block;font-size:17px;color:var(--ink)}.nx span{font-size:14px;color:var(--muted)}
+.lv2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.lv2 figure{margin:0}.lv2 figcaption{font-weight:700;color:var(--ink);margin:0 0 8px;display:flex;justify-content:space-between;gap:10px}.lv2 figcaption a{font-size:14px;color:var(--gold2)}.lv2 iframe{display:block;width:100%;height:480px;border:0;border-radius:14px;background:#05070a}
 .note{font-size:13.5px;color:var(--muted);padding:0 0 50px}
-@media(max-width:760px){.grid2,.nx{grid-template-columns:none}.hero{padding:44px 0 36px}.pick{padding:20px}.b2{margin:10px 0 0}.it{grid-template-columns:none}.it .d{text-align:start}}"""
+@media(max-width:760px){.lv2{grid-template-columns:none}.lv2 iframe{height:380px}.grid2,.nx{grid-template-columns:none}.hero{padding:44px 0 36px}.pick{padding:20px}.b2{margin:10px 0 0}.it{grid-template-columns:none}.it .d{text-align:start}}"""
 
 JS = r"""(function(){var L=window.ST_L,T=window.ST_T,KEY="wmm.start.v1",D=null,st={sec:"",ctr:[],seen:[]};
 function e(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -180,6 +181,7 @@ def build(out):
 <h2>{esc(u['q2'])}</h2><div class="ctr"><input id="cin" list="cl" placeholder="{esc(u['pick'])}" autocomplete="off"><datalist id="cl"></datalist><span id="tags"></span></div>
 <button class="go" id="go" type="button">{esc(u['go'])}</button></section>
 <section class="res" id="out" hidden aria-live="polite"></section>
+<section class="sec" style="padding-top:30px"><h2>{esc(u['h_live'])}</h2><div class="lv2"><figure><figcaption>{esc(u['m_live'])}<a href="{'/live/' if L == 'ko' else '/live/en/'}">↗</a></figcaption><iframe src="{'/live/' if L == 'ko' else '/live/en/'}?embed=1" loading="lazy" title="{esc(u['m_live'])}"></iframe></figure><figure><figcaption>{esc(u['m_cy'])}<a href="{'/cyber/' if L == 'ko' else '/cyber/en/'}">↗</a></figcaption><iframe src="{'/cyber/' if L == 'ko' else '/cyber/en/'}?embed=1" loading="lazy" title="{esc(u['m_cy'])}"></iframe></figure></div></section>
 <div class="grid2"><div class="box"><h2>{esc(u['h_risk'])}</h2><ul>{risks}</ul><a href="{u['live']}">{esc(u['more_live'])}</a></div>
 <div class="box"><h2>{esc(u['h_2027'])}</h2><p>{esc(u['t_2027'])}</p><a href="{u['sig']}">{esc(u['more_2027'])}</a></div></div>
 <section class="sec"><h2>{esc(u['h_cmp'])}</h2><div class="cmp">{cmp}</div></section>
