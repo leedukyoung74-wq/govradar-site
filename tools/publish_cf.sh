@@ -45,6 +45,7 @@ python3 tools/cf_variant.py dist cf/public
 python3 tools/map_page.py cf/public || exit 1   # 지도 첫 화면 /map/ (2026-11-22 대표 승인)
 python3 tools/home_clean.py cf/public || exit 1   # 메인 정리: 솔루션 고르기 + 더 보기 (2026-11-22)
 python3 tools/live_page.py cf/public || exit 1   # 실시간 세계 상황판 /live/ (2026-11-22)
+python3 tools/todo_list.py cf/public || echo "todo_list skipped"   # 오늘 조사할 나라 목록 /data/todo.json (ChatGPT·Claude 공용, 무료)
 python3 tools/start_page.py cf/public || exit 1   # 체험 첫 화면 /start/ — 맞춤 기회 3건 → 가입 → 회원 (2026-11-29)
 python3 tools/buyers_page.py || exit 1   # 공공조달 발주기관 검색(/buyers/, PR #111)
 python3 tools/lang_guard.py cf/public
