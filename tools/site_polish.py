@@ -50,7 +50,7 @@ def main():
                 t = t.replace("</body>", '<script src="/assets/livesum.js" defer></script></body>', 1)
             if "data-newsbox" in t and "/assets/newsbox.js" not in t and "</body>" in t:
                 t = t.replace("</body>", '<script src="/assets/newsbox.js" defer></script></body>', 1)
-            if "/assets/flagfix.js" not in t:
+            if "/assets/flagfix.js" not in t and "default-src 'none'" not in t:  # 엄격한 보안 정책 페이지(고객지원)는 국기 꾸밈 생략
                 t = t.replace("</head>", FLAG + "</head>", 1) if "</head>" in t else t
             if t != s:
                 open(p, "w", encoding="utf-8").write(t); n += 1

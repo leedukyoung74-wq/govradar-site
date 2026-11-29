@@ -1,6 +1,8 @@
 #!/bin/bash
 # 예약 작업 시작용: 새 세션에서 작업 폴더를 복원한다. 사용: daily_setup.sh <master.key 내용>
 set -e
+# 2026-11-29 대표 지시: 공개 연락처·커밋 작성자 이메일을 Gmail 로 통일(예약 작업 설정에 남은 옛 주소를 여기서 덮어쓴다)
+git config --global user.email "leedukyoung74""@""gmail.com"
 G=https://github.com/leedukyoung74-wq/govradar-site
 cd /home/claude
 [ -d site/.git ] || git clone -q -b src $G site
