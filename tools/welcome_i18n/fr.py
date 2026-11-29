@@ -65,7 +65,7 @@ T = {
 159: "Préparez vos supports (présentation d’entreprise, proposition) et soyez prêt à rencontrer des partenaires.", 160: "Exécuter",
 161: "Constituez partenaires et consortium et menez un projet principal ou un appel d’offres public.", 162: "Niveaux et tarifs", 163: "Niveau", 164: "Avantages clés",
 165: "Ouvert", 166: "Carte, synthèses et tableau de situation · premiers éléments des programmes, appels d’offres et événements", 167: "Gratuit", 168: "Membre analyse", 169: "Toutes les listes complètes + 2 demandes d’analyse par mois · niveau d’entrée commun",
-170: "20 000 ₩/mois", 171: "Pro", 172: "Alertes pays · aide aux documents en anglais", 173: "Sur devis",
+170: "20 $ US/mois", 171: "Pro", 172: "Alertes pays · aide aux documents en anglais", 173: "Sur devis",
 174: "À partir de M2, l’adhésion se fait sur examen : vous rejoignez après un examen et, dès M3, les échanges avec des investisseurs peuvent commencer pendant l’examen.",
 175: "Affaires", 176: "Préparation des contreparties · consultation prioritaire · échanges avec des investisseurs (dès l’examen)", 177: "Sur devis",
 178: "Pack d’entrée", 179: "Validation de marché en 6 semaines · agenda local · échanges avec des investisseurs", 180: "Sur devis", 181: "Appui aux appels d’offres",

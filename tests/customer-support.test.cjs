@@ -26,7 +26,7 @@ assert.doesNotMatch(body[1],/\b(?:fetch|XMLHttpRequest|sendBeacon|WebSocket)\s*\
 assert.doesNotMatch(html,/<form\b/i);
 assert.doesNotMatch(html,/(?:data-cf-beacon|googletagmanager|analytics\.js|tossPayments)/i);
 assert.match(html,/content="default-src 'none';/);
-assert.match(html,/KRW 20,000\/month or KRW 200,000\/year, plus 10% VAT/);
+assert.match(html,/Outside Korea, analysis membership is US\$20\/month or US\$200\/year/);
 assert.match(html,/월 20,000원 또는 연 200,000원이며 부가세 별도/);
 assert.match(html,/https:\/\/gcsme\.club/);
 assert.match(html,/https:\/\/www\.gcsme\.kr/);

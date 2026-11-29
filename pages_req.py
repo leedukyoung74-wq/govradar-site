@@ -29,7 +29,7 @@ K = {
   ]),
  "en": dict(
   t="Member analysis requests", lede="We start with four requests whose output is fixed in advance. Before you send, you see what you will receive, how it counts against your limit, and how it is handled.",
-  who="For analysis members (KRW 20,000 a month): two requests a month are included. Non-members and extra requests get a quote by email first, and we start only after you agree.",
+  who="For analysis members (US$20 a month; US$20 plus VAT in Korea): two requests a month are included. Non-members and extra requests get a quote by email first, and we start only after you agree.",
   pick="1. Choose a request", fill="2. Give only what is needed", send="3. Check and send",
   out="You receive", need="We need", rule="Handling",
   limit="Limit: two requests a month for analysis members; unused requests do not carry over. Turnaround depends on the request and the material, and our confirmation email gives the expected time first (an AI-prepared quick review checked by a person, usually 3 business days). Follow-up questions or a wider scope count as a new request. Results are a reference review based on public information and do not guarantee legal, investment or tender outcomes. The per-tender fit assessment (quoted after consultation) on the pricing page is the detailed version with document list and consortium plan; member requests are a quick check of eligibility and gaps.",
@@ -59,7 +59,7 @@ _LOCALIZED_REQUESTS = {
  "es": dict(
   t="Solicitudes de análisis para miembros",
   lede="Elija uno de cuatro análisis definidos. Antes de enviarlo verá el resultado, el límite y las condiciones de tramitación.",
-  who="Los miembros de análisis (20.000 KRW al mes) incluyen dos solicitudes al mes. Para no miembros o solicitudes adicionales enviaremos primero un presupuesto y no comenzaremos sin su aceptación.",
+  who="Los miembros de análisis (20 US$ al mes) incluyen dos solicitudes al mes. Para no miembros o solicitudes adicionales enviaremos primero un presupuesto y no comenzaremos sin su aceptación.",
   pick="1. Elija el análisis",fill="2. Facilite solo los datos necesarios",send="3. Revise y envíe",
   out="Resultado",need="Datos necesarios",rule="Tramitación",
   limit="Dos solicitudes al mes por miembro; las no utilizadas no se acumulan. La confirmación indicará el plazo estimado (revisión rápida preparada por IA y verificada por una persona, normalmente 3 días hábiles). Ampliaciones y preguntas adicionales cuentan como otra solicitud. Este servicio orientativo basado en fuentes públicas no garantiza resultados legales, de inversión o licitación. La evaluación detallada de una licitación (presupuesto tras consulta) se contrata por separado.",
@@ -79,7 +79,7 @@ _LOCALIZED_REQUESTS = {
  "fr": dict(
   t="Demandes d’analyse des membres",
   lede="Choisissez parmi quatre analyses au périmètre défini. Avant l’envoi, consultez le livrable, le quota et les conditions de traitement.",
-  who="Les membres Analyse (20 000 KRW par mois) disposent de deux demandes mensuelles. Pour les non-membres ou les demandes supplémentaires, un devis est envoyé et aucun travail ne débute sans acceptation.",
+  who="Les membres Analyse (20 $ US par mois) disposent de deux demandes mensuelles. Pour les non-membres ou les demandes supplémentaires, un devis est envoyé et aucun travail ne débute sans acceptation.",
   pick="1. Choisir une analyse",fill="2. Fournir uniquement les informations utiles",send="3. Vérifier et envoyer",
   out="Livrable",need="Informations nécessaires",rule="Traitement",
   limit="Deux demandes par mois, non reportables. L’accusé de réception précisera le délai (revue rapide préparée par l’IA et vérifiée par une personne, généralement 3 jours ouvrés). Les questions supplémentaires ou l’élargissement du périmètre constituent une nouvelle demande. Cette analyse indicative fondée sur des données publiques ne garantit aucun résultat juridique, financier ou d’appel d’offres. L’évaluation détaillée d’un appel d’offres (sur devis après échange) est vendue séparément.",
@@ -99,7 +99,7 @@ _LOCALIZED_REQUESTS = {
  "ar": dict(
   t="طلبات التحليل للأعضاء",
   lede="اختر واحداً من أربعة طلبات ذات مخرجات محددة. ستعرف المخرجات والحد الشهري وآلية المعالجة قبل الإرسال.",
-  who="تشمل عضوية التحليل (20,000 وون كوري شهرياً) طلبين شهرياً. يُرسل عرض سعر مسبقاً لغير الأعضاء والطلبات الإضافية، ولا نبدأ العمل إلا بعد الموافقة.",
+  who="تشمل عضوية التحليل (20 دولارًا أمريكيًا شهريًا) طلبين شهرياً. يُرسل عرض سعر مسبقاً لغير الأعضاء والطلبات الإضافية، ولا نبدأ العمل إلا بعد الموافقة.",
   pick="١. اختر نوع الطلب",fill="٢. أدخل المعلومات الضرورية فقط",send="٣. راجع وأرسل",
   out="ما ستحصل عليه",need="المعلومات المطلوبة",rule="آلية المعالجة",
   limit="طلبان شهرياً للعضو، ولا تُرحَّل الطلبات غير المستخدمة. يوضح تأكيد الاستلام المدة المتوقعة (مراجعة سريعة يعدّها الذكاء الاصطناعي ويتحقق منها شخص، عادةً ٣ أيام عمل). تُحتسب الأسئلة الإضافية وتوسيع النطاق طلباً جديداً. هذه مراجعة استرشادية تعتمد على المصادر العامة ولا تضمن نتائج قانونية أو استثمارية أو نتائج المناقصات. تقييم المناقصة المفصل (بعرض سعر بعد الاستشارة) خدمة منفصلة.",
@@ -119,7 +119,7 @@ _LOCALIZED_REQUESTS = {
  "vi": dict(
   t="Yêu cầu phân tích dành cho thành viên",
   lede="Chọn một trong bốn loại yêu cầu có đầu ra xác định. Xem trước kết quả, hạn mức và quy trình xử lý trước khi gửi.",
-  who="Thành viên Phân tích (20.000 KRW/tháng) được bao gồm hai yêu cầu mỗi tháng. Người chưa là thành viên hoặc yêu cầu vượt hạn mức sẽ nhận báo giá trước; chỉ bắt đầu khi bạn đồng ý.",
+  who="Thành viên Phân tích (20 USD/tháng) được bao gồm hai yêu cầu mỗi tháng. Người chưa là thành viên hoặc yêu cầu vượt hạn mức sẽ nhận báo giá trước; chỉ bắt đầu khi bạn đồng ý.",
   pick="1. Chọn yêu cầu",fill="2. Chỉ điền thông tin cần thiết",send="3. Kiểm tra và gửi",
   out="Kết quả nhận được",need="Thông tin cần cung cấp",rule="Quy trình xử lý",
   limit="Hai yêu cầu mỗi tháng, không chuyển phần chưa dùng sang tháng sau. Email xác nhận sẽ nêu thời gian dự kiến (bản rà soát nhanh do AI soạn và có người kiểm tra, thường 3 ngày làm việc). Câu hỏi bổ sung hoặc mở rộng phạm vi tính thành yêu cầu mới. Kết quả chỉ mang tính tham khảo dựa trên nguồn công khai, không bảo đảm kết quả pháp lý, đầu tư hay trúng thầu. Đánh giá hồ sơ thầu chuyên sâu (báo giá sau khi tư vấn) là dịch vụ riêng.",
@@ -139,7 +139,7 @@ _LOCALIZED_REQUESTS = {
  "id": dict(
   t="Permintaan analisis untuk anggota",
   lede="Pilih satu dari empat permintaan dengan hasil yang sudah ditentukan. Tinjau hasil, kuota, dan proses sebelum mengirim.",
-  who="Anggota Analisis (KRW 20.000 per bulan) memperoleh dua permintaan per bulan. Nonanggota atau permintaan tambahan akan menerima penawaran harga terlebih dahulu, dan pekerjaan baru dimulai setelah persetujuan.",
+  who="Anggota Analisis (US$20 per bulan) memperoleh dua permintaan per bulan. Nonanggota atau permintaan tambahan akan menerima penawaran harga terlebih dahulu, dan pekerjaan baru dimulai setelah persetujuan.",
   pick="1. Pilih analisis",fill="2. Isi hanya informasi yang diperlukan",send="3. Periksa dan kirim",
   out="Hasil yang diterima",need="Informasi yang dibutuhkan",rule="Proses",
   limit="Dua permintaan per bulan; sisa kuota tidak dibawa ke bulan berikutnya. Email konfirmasi memuat estimasi waktu (tinjauan cepat yang disusun AI dan diperiksa manusia, biasanya 3 hari kerja). Pertanyaan tambahan atau perluasan lingkup merupakan permintaan baru. Tinjauan berdasarkan sumber publik ini tidak menjamin hasil hukum, investasi, atau tender. Penilaian tender terperinci (penawaran setelah konsultasi) merupakan layanan terpisah.",
