@@ -1,1 +1,1 @@
-{"version": 1, "include": ["/.netlify/*", "/nfid/*", "/nfform", "/pay/*", "/mkey", "/api/req", "/api/news", "/api/cyberlive"], "exclude": []}
+{"version": 1, "include": ["/.netlify/*", "/nfid/*", "/nfform", "/pay/*", "/mkey", "/api/req", "/api/news", "/api/cyberlive", "/api/hit"], "exclude": []}

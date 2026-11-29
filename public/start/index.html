@@ -1,0 +1,82 @@
+<!doctype html><html lang="ko"><head><link rel="icon" type="image/png" sizes="32x32" href="/assets/gr-icon-32.png"><link rel="icon" type="image/png" sizes="256x256" href="/assets/gr-icon-512.png"><link rel="apple-touch-icon" href="/assets/gr-icon-180.png"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>GOV RADAR 체험 — 내 업종·나라 맞춤 해외 정부 입찰</title><meta name="description" content="업종과 관심 나라를 고르면 지금 열려 있는 해외 정부·국제기구 입찰 중 맞는 기회 3건을 가입 없이 바로 보여 드립니다."><link rel="alternate" hreflang="ko" href="https://radar.wmm-hoa.com/start/"><link rel="alternate" hreflang="en" href="https://radar.wmm-hoa.com/start/en/">
+<link rel="canonical" href="https://radar.wmm-hoa.com/start/"><meta property="og:title" content="GOV RADAR 체험 — 내 업종·나라 맞춤 해외 정부 입찰"><meta property="og:description" content="업종과 관심 나라를 고르면 지금 열려 있는 해외 정부·국제기구 입찰 중 맞는 기회 3건을 가입 없이 바로 보여 드립니다."><meta property="og:image" content="https://radar.wmm-hoa.com/assets/og.jpg">
+<style>@font-face{font-family:"WMM Nexon";font-weight:400;font-display:swap;src:local("NEXON Lv1 Gothic OTF"),url("/assets/fonts/NEXONLv1GothicOTF.woff") format("woff")}
+@font-face{font-family:"WMM Nexon";font-weight:700;font-display:swap;src:local("NEXON Lv1 Gothic OTF Bold"),url("/assets/fonts/NEXONLv1GothicOTFBold.woff") format("woff")}
+:root{--ink:#0B1F3A;--gold:#C8A96A;--gold2:#9d7626;--bg:#F6F4EF;--card:#fff;--muted:#5B6472;--line:#E3DED3;--ok:#12805C;--warn:#B4541A}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#1A1F27;font-family:"WMM Nexon","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.6}
+.w{max-width:1120px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.hero{background:var(--ink);color:#fff;padding:64px 0 40px}.hero .k{color:var(--gold);font-weight:700;letter-spacing:.12em;font-size:13px;margin:0 0 14px}
+.hero h1{font-size:clamp(28px,4.2vw,46px);line-height:1.25;margin:0 0 16px;text-wrap:balance}.hero p.l{font-size:18px;color:rgba(255,255,255,.82);margin:0 0 26px;max-width:40em}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:0}.stats div{background:rgba(255,255,255,.08);border:1px solid rgba(200,169,106,.35);border-radius:12px;padding:10px 16px;min-width:120px}
+.stats b{display:block;font-size:24px;color:#fff}.stats span{font-size:13px;color:rgba(255,255,255,.7)}.upd{font-size:13px;color:rgba(255,255,255,.55);margin-top:10px}
+.pick{background:var(--card);border-radius:16px;box-shadow:0 10px 30px rgba(11,31,58,.12);padding:26px;margin:-22px auto 0;position:relative}
+.pick h2{font-size:16px;margin:0 0 10px;color:var(--ink)}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.chips button{font:inherit;font-size:15px;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;cursor:pointer;color:#1A1F27}
+.chips button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ctr{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.ctr input{font:inherit;font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;min-width:0;width:240px;max-width:100%}
+.tag{background:#F0EBDF;border-radius:999px;padding:6px 10px 6px 14px;font-size:14px;display:inline-flex;gap:6px;align-items:center}.tag button{border:0;background:none;font-size:16px;cursor:pointer;color:var(--muted)}
+.go{margin-top:20px;font:inherit;font-weight:700;font-size:17px;background:var(--gold);color:var(--ink);border:0;border-radius:999px;padding:13px 28px;cursor:pointer}
+.res{padding:40px 0 10px}.res h2{font-size:24px;margin:0 0 4px;color:var(--ink)}.res .n{color:var(--muted);margin:0 0 6px}.res .nw{display:inline-block;background:#E8F4EE;color:var(--ok);font-weight:700;border-radius:999px;padding:3px 12px;font-size:14px;margin:4px 0 14px}
+.list{display:grid;gap:12px}.it{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px}
+.it .m{font-size:13.5px;color:var(--muted)}.it .m b{color:var(--ink)}.it h3{font-size:17px;margin:2px 0;grid-column:1/-1;overflow-wrap:anywhere}.it .tk{grid-column:1/-1;color:var(--muted);font-size:14.5px;margin:0}
+.it .d{font-weight:700;color:var(--warn);font-size:14px;white-space:nowrap;text-align:end}.it .a{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:14px;font-size:14px}.it .a a{color:var(--ink);font-weight:700}
+.it.lk{filter:blur(3px);user-select:none;pointer-events:none;opacity:.7}
+.lock{background:var(--ink);color:#fff;border-radius:16px;padding:26px;margin:4px 0 0}.lock h3{margin:0 0 8px;font-size:21px;color:var(--gold)}.lock p{margin:0 0 18px;color:rgba(255,255,255,.85)}
+.btn{display:inline-block;font:inherit;font-weight:700;font-size:16px;border-radius:999px;padding:12px 24px;text-decoration:none;cursor:pointer;border:2px solid transparent}
+.b1{background:var(--gold);color:var(--ink)}.b2{background:transparent;color:#fff;border-color:rgba(255,255,255,.5);margin-left:6px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:40px 0}.box{background:var(--card);border-radius:16px;padding:24px;border:1px solid var(--line)}
+.box h2{font-size:20px;margin:0 0 12px;color:var(--ink)}.box ul{margin:0 0 12px;padding-left:18px}.box li{margin:4px 0}.box a{font-weight:700;color:var(--ink)}
+.cmp{overflow-x:auto;background:var(--card);border-radius:16px;border:1px solid var(--line);padding:6px 10px}.cmp table{width:100%;border-collapse:collapse;min-width:560px}
+.cmp th,.cmp td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:center;font-size:15px}.cmp td:first-child,.cmp th:first-child{text-align:start}.cmp th:last-child,.cmp td:last-child{background:#FBF6EA;font-weight:700}
+.sec{padding:10px 0 40px}.sec>h2{font-size:22px;color:var(--ink)}.nx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.nx a{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;text-decoration:none;color:#1A1F27}.nx b{display:block;font-size:17px;color:var(--ink)}.nx span{font-size:14px;color:var(--muted)}
+.note{font-size:13.5px;color:var(--muted);padding:0 0 50px}
+@media(max-width:760px){.grid2,.nx{grid-template-columns:none}.hero{padding:44px 0 36px}.pick{padding:20px}.b2{margin:10px 0 0}.it{grid-template-columns:none}.it .d{text-align:start}}</style><script src="/assets/flagfix.js" defer></script></head><body>
+<script>window.GVH_LANG_URL=function(l){return l==="ko"?"/start/":"/start/en/"};</script><script src="/assets/gvhdr.js?v=db69f9df" data-l="ko" data-g="home" data-a="start"></script>
+<main>
+<section class="hero"><div class="w"><p class="k">GOV RADAR · 무료 체험</p><h1>우리 회사에 맞는 해외 정부 입찰,<br>지금 3건을 바로 보여 드립니다</h1><p class="l">업종과 관심 나라만 고르세요. 가입 없이, 오늘 열려 있는 공식 공고 중에서 골라 드립니다.</p>
+<div class="stats"><div><b>1174</b><span>열린 공고</span></div><div><b>104</b><span>오늘 새로</span></div><div><b>208</b><span>마감 임박(7일)</span></div><div><b>108</b><span>나라</span></div></div><p class="upd">자료 기준 2026-11-29 01:58 UTC</p></div></section>
+<div class="w"><section class="pick" aria-label="맞춤 기회 보기"><h2>1. 업종</h2><div class="chips" id="secs"></div>
+<h2>2. 관심 나라 (최대 3곳, 비우면 전체)</h2><div class="ctr"><input id="cin" list="cl" placeholder="나라 검색·선택" autocomplete="off"><datalist id="cl"></datalist><span id="tags"></span></div>
+<button class="go" id="go" type="button">맞춤 기회 보기</button></section>
+<section class="res" id="out" hidden aria-live="polite"></section>
+<div class="grid2"><div class="box"><h2>이번 주 세계 위험</h2><ul><li><b>미국·이스라엘–이란 / 호르무즈 해협</b> — 전쟁 진행 중</li><li><b>러시아–우크라이나</b> — 전쟁 진행 중</li><li><b>한반도</b> — 긴장</li></ul><a href="/live/">세계 상황 전체 보기 →</a></div>
+<div class="box"><h2>2027년, 무엇이 바뀌나</h2><p>이코노미스트 10대 전망과 한국 기업 영향을 한 화면에.</p><a href="/signals/#w2027">2027 핵심 보기 →</a></div></div>
+<section class="sec"><h2>무료와 회원의 차이</h2><div class="cmp"><table><thead><tr><th></th><th>둘러보기</th><th>무료 회원(M0)</th><th>분석 회원(M1)</th></tr></thead><tbody><tr><td>맞춤 기회</td><td>3건</td><td>10건 + 저장</td><td>전체</td></tr><tr><td>관심 나라 저장·주간 알림</td><td>—</td><td>✓</td><td>✓</td></tr><tr><td>공고 원문·마감 알림</td><td>—</td><td>—</td><td>✓</td></tr><tr><td>AI 빠른 검토(지원할 만한지)</td><td>—</td><td>—</td><td>월 2건</td></tr><tr><td>요금</td><td>무료</td><td>무료</td><td>월 20,000원 (VAT 별도)</td></tr></tbody></table></div></section>
+<section class="sec"><h2>더 큰 일은 WMM이 함께합니다</h2><div class="nx"><a href="/ko/pricing/?p=brief#order"><b>진출 브리프·적합도 검토</b><span>상담 후 견적</span></a><a href="https://www.wmm-hoa.com/business-studio/"><b>제안서·영문 서류 제작</b><span>Business Studio</span></a><a href="https://www.wmm-hoa.com/projects/"><b>WMM + 컨소시엄 공동 수주</b><span>본사 프로젝트</span></a></div></section>
+<p class="note">공고는 각 기관 원문을 매일 자동으로 모은 것입니다. 지원 전에 반드시 원문과 마감 시각을 확인하세요. 수주를 보장하지 않습니다.</p></div>
+</main>
+<script>window.RADAR_LANG="ko";window.ST_L="ko";window.ST_DATA="/start/data.json";window.ST_T={"all": "전체", "res": "맞춤 기회", "res_n": "조건에 맞는 열린 공고 {n}건", "none": "지금 조건에 맞는 열린 공고가 없습니다. 나라를 비우거나 업종을 바꿔 보세요.", "newsince": "지난 방문 이후 새 기회 {n}건", "dl": "마감", "dleft": "D-{n}", "today": "오늘 마감", "src": "원문 보기 ↗", "buyer": "발주", "lock_t": "같은 조건 기회가 {n}건 더 있습니다", "lock_anon": "무료 회원가입만 하면 전체 목록을 보고, 관심 나라를 저장하고, 주간 알림을 받을 수 있습니다.", "lock_free": "분석 회원(M1)이면 {n}건 전체와 공고 원문·마감 알림, 그리고 'AI 빠른 검토' 월 2건(이 공고에 지원할 만한지)이 포함됩니다.", "b_signup": "무료로 가입하고 전체 보기", "b_login": "이미 회원이에요 · 로그인", "b_m1": "월 20,000원(VAT 별도)으로 전체 열기", "b_fit": "이 공고 적합도 검토받기", "pricing": "/ko/pricing/?p=member#order", "fit": "/ko/pricing/?p=fit#order"};</script>
+<script src="/assets/auth.js?v=f2da10f9" defer></script><script>(function(){var L=window.ST_L,T=window.ST_T,KEY="wmm.start.v1",D=null,st={sec:"",ctr:[],seen:[]};
+function e(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function hit(ev){try{var b=JSON.stringify({e:ev,l:L});if(navigator.sendBeacon)navigator.sendBeacon("/api/hit",new Blob([b],{type:"application/json"}));else fetch("/api/hit",{method:"POST",body:b,keepalive:true})}catch(x){}}
+try{var s=JSON.parse(localStorage.getItem(KEY)||"null");if(s){st.sec=s.sec||"";st.ctr=s.ctr||[];st.seen=s.seen||[]}}catch(x){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(x){}}
+function tier(){try{var t=window.WMMAuth&&WMMAuth.tier();if(!t)return"anon";return /^(m[1-5]|admin|uni|edu|youth)$/.test(t)?"paid":"free"}catch(x){return"anon"}}
+var today=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
+function days(d){return Math.round((Date.parse(d)-Date.parse(today))/864e5)}
+function chips(){var h='<button type="button" data-s="" aria-pressed="'+(!st.sec)+'">'+e(T.all)+'</button>';D.sec.forEach(function(s){h+='<button type="button" data-s="'+s[0]+'" aria-pressed="'+(st.sec===s[0])+'">'+e(s[1])+'</button>'});
+ var c=document.getElementById("secs");c.innerHTML=h;c.querySelectorAll("button").forEach(function(b){b.onclick=function(){st.sec=b.dataset.s;chips();hit("pick")}})}
+function tags(){document.getElementById("tags").innerHTML=st.ctr.map(function(i){return'<span class="tag">'+e(D.cn[i]||i)+'<button type="button" aria-label="x" data-i="'+i+'">×</button></span>'}).join("");
+ document.querySelectorAll("#tags button").forEach(function(b){b.onclick=function(){st.ctr=st.ctr.filter(function(x){return x!==b.dataset.i});tags()}})}
+function card(x,lk){var n=days(x.d),dd=n<=0?T.today:T.dleft.replace("{n}",n);
+ return'<article class="it'+(lk?' lk':'')+'"><div class="m"><b>'+e(D.cn[x.i]||x.i)+'</b> · '+e(x.s)+(x.b?' · '+e(T.buyer)+' '+e(x.b):'')+'</div><div class="d">'+e(T.dl)+' '+e(x.d)+' · '+dd+'</div><h3>'+e(lk?"••••••••••••••••••••••••":(x.tk||x.t))+'</h3>'+(!lk&&x.tk&&x.tk!==x.t?'<p class="tk">'+e(x.t)+'</p>':'')+(lk?'':'<div class="a"><a href="'+e(x.u)+'" target="_blank" rel="noopener nofollow">'+e(T.src)+'</a><a href="'+T.fit+'" data-h="fit">'+e(T.b_fit)+'</a></div>')+'</article>'}
+function show(){var m=D.items.filter(function(x){return(!st.sec||x.x.indexOf(st.sec)>=0)&&(!st.ctr.length||st.ctr.indexOf(x.i)>=0)&&days(x.d)>=0}).sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:0});
+ var t=tier(),cap=t==="paid"?1e9:t==="free"?10:3,box=document.getElementById("out"),nw=m.filter(function(x){return st.seen.length&&st.seen.indexOf(x.u)<0}).length;
+ var h='<h2>'+e(T.res)+'</h2><p class="n">'+e(T.res_n.replace("{n}",m.length))+'</p>'+(nw?'<span class="nw">'+e(T.newsince.replace("{n}",nw))+'</span>':'');
+ if(!m.length)h+='<p>'+e(T.none)+'</p>';
+ h+='<div class="list">'+m.slice(0,cap).map(function(x){return card(x,0)}).join("");
+ var rest=m.length-Math.min(cap,m.length);
+ if(rest>0){h+=m.slice(cap,cap+2).map(function(x){return card(x,1)}).join("");
+  h+='<div class="lock"><h3>'+e(T.lock_t.replace("{n}",rest))+'</h3><p>'+e((t==="anon"?T.lock_anon:T.lock_free).replace("{n}",m.length))+'</p>'+(t==="anon"?'<button class="btn b1" type="button" data-h="signup">'+e(T.b_signup)+'</button><button class="btn b2" type="button" data-h="login">'+e(T.b_login)+'</button>':'<a class="btn b1" href="'+T.pricing+'" data-h="m1">'+e(T.b_m1)+'</a>')+'</div>';hit("lock_view")}
+ h+='</div>';box.innerHTML=h;box.hidden=false;
+ box.querySelectorAll("[data-h]").forEach(function(b){b.addEventListener("click",function(){var k=b.dataset.h;hit(k+"_click");if(k==="signup"||k==="login"){if(window.WMMAuth)WMMAuth.open(k);else location.href=(L==="ko"?"/ko/":"/en/")+"account/?auth="+k}})});
+ st.seen=m.slice(0,300).map(function(x){return x.u});save()}
+function list(q){var dl=document.getElementById("cl");dl.innerHTML=D.ctrs.map(function(c){return'<option value="'+e(D.cn[c[0]])+'">'}).join("")}
+document.getElementById("cin").addEventListener("change",function(){var v=this.value.trim(),i=Object.keys(D.cn).find(function(k){return D.cn[k]===v||k===v.toUpperCase()});if(i&&st.ctr.indexOf(i)<0&&st.ctr.length<3){st.ctr.push(i);tags();hit("pick")}this.value=""});
+document.getElementById("go").onclick=function(){save();show();hit("match");document.getElementById("out").scrollIntoView({behavior:"smooth",block:"start"})};
+fetch(window.ST_DATA,{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){D=d;chips();tags();list();if(st.seen.length||st.sec||st.ctr.length)show()});
+hit("view");var n=0,iv=setInterval(function(){if(window.WMMAuth&&WMMAuth.onChange){clearInterval(iv);WMMAuth.onChange(function(){if(D&&!document.getElementById("out").hidden)show()})}if(++n>40)clearInterval(iv)},250);
+})();</script>
+</body></html>
