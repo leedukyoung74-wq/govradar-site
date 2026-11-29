@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-11-28T12:29:34.077764+00:00",
+  "generated_at_utc": "2026-11-29T00:56:30.726016+00:00",
   "type": "source_backed_public_procurement_organisations",
   "not_commercial_buyer_directory": true,
   "disclaimer_ko": "공식 공개 조달공고의 발주기관 목록입니다. 상업 수입 바이어·거래 의사·연락처 또는 현재 입찰 가능 상태를 보증하지 않습니다. 원문에서 재확인하세요.",
@@ -3763,19 +3763,6 @@
     },
     {
       "country_iso": "US",
-      "procurement_entity": "AGRICULTURE, DEPARTMENT OF.FOREST SERVICE.PAYETTE NATIONAL FOREST",
-      "source_backed_notice_count": 1,
-      "notices": [
-        {
-          "title": "New Meadows Range Barn",
-          "deadline": "2026-11-28",
-          "notice_url": "https://sam.gov/workspace/contract/opp/12ed2565c7c64d6fa2954b94cb9bf20d/view",
-          "source": "SAM.gov (US)"
-        }
-      ]
-    },
-    {
-      "country_iso": "US",
       "procurement_entity": "AGRICULTURE, DEPARTMENT OF.FOREST SERVICE.USDA-FS, CSA SOUTHWEST 3",
       "source_backed_notice_count": 1,
       "notices": [
@@ -3887,19 +3874,6 @@
           "title": "USCG Station Fire Island Attic Vents",
           "deadline": "2026-11-30",
           "notice_url": "https://sam.gov/workspace/contract/opp/1ad4aa3bb86b47ff8abc3eda4aa226fa/view",
-          "source": "SAM.gov (US)"
-        }
-      ]
-    },
-    {
-      "country_iso": "US",
-      "procurement_entity": "HOMELAND SECURITY, DEPARTMENT OF.US COAST GUARD.BASE NEW ORLEANS",
-      "source_backed_notice_count": 1,
-      "notices": [
-        {
-          "title": "Remediation of storm damage to station multi-Purpose Bldg",
-          "deadline": "2026-11-28",
-          "notice_url": "https://sam.gov/workspace/contract/opp/4eb94e72320a40c883f3a7dac4b0118f/view",
           "source": "SAM.gov (US)"
         }
       ]
