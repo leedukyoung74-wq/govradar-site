@@ -371,6 +371,6 @@ ids();
 document.querySelectorAll('.gvh .subnav a:not(.s2)').forEach(function(a){a.addEventListener("click",function(ev){ev.preventDefault();var t=a.getAttribute("href").slice(1);history.replaceState(null,"","#"+t);go(t);scrollTo({top:0,behavior:"smooth"})})});
 var st=document.createElement("style");st.textContent=".gvh .subnav .s2sep{flex:0 0 1px;align-self:stretch;margin:10px 8px;background:#3a3a37}.gvh .subnav a.s2{font-size:12.5px;color:#9a9a96;padding:6px 10px}.gvh .subnav a.s2[aria-current]{color:#0b0b0b;background:#bfa46a;font-weight:700}";document.head.appendChild(st);
 var h=(location.hash||"#eco").slice(1),t0=["eco","simp","p7","act","how"].indexOf(h)>=0?h:"eco";go(t0);})();</script>
-<script src="/signals/act.js?v=1"></script>
+<script src="/signals/act.js?v=2"></script>
 </body>
 </html>
