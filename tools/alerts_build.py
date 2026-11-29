@@ -68,7 +68,7 @@ h2{color:var(--ink);font-size:clamp(26px,3.3vw,40px);line-height:1.25;margin:0 0
 footer{border-top:1px solid var(--line);padding:30px 0;font-size:14px;color:var(--muted)}
 @media(max-width:900px){.it{grid-template-columns:1fr;gap:14px}.br{grid-template-columns:110px minmax(0,1fr) 70px}section.s{padding:52px 0}}
 '''
-GATE = r'''<script>(function(){try{var q=location.search;if(/[?&]stay=/.test(q)||/(access_token|confirmation_token|recovery_token|invite_token|error_description)=/.test(location.hash))return;if(localStorage.getItem("wmm.auth.v1")||localStorage.getItem("gv_code"))return}catch(e){return}var l=document.documentElement.lang||"ko";location.replace("/welcome/"+(l==="ko"?"":"en/"))})();</script>'''
+GATE = r'''<script>(function(){try{var q=location.search;return;if(/[?&]stay=/.test(q)||/(access_token|confirmation_token|recovery_token|invite_token|error_description)=/.test(location.hash))return;if(localStorage.getItem("wmm.auth.v1")||localStorage.getItem("gv_code"))return}catch(e){return}var l=document.documentElement.lang||"ko";location.replace("/welcome/"+(l==="ko"?"":"en/"))})();</script>'''
 DAYS = [("미국 국방부 — 본토 주요 기지", "US DoD — major bases", 90, "90일", "90 days", "#7fb0ff"), ("독일", "Germany", 10, "최대 10일", "up to 10 days", "#f2b24a"),
         ("스웨덴 · 노르웨이", "Sweden · Norway", 7, "최대 7일", "up to 7 days", "#f2b24a"), ("일본", "Japan", 7, "3일~7일", "3–7 days", "#f2b24a"),
         ("EU · 프랑스 · 영국 · 캐나다 · 네덜란드 · 덴마크 · 벨기에", "EU · France · UK · Canada · Netherlands · Denmark · Belgium", 3, "3일(72시간)", "3 days (72 h)", "#f2b24a"),
