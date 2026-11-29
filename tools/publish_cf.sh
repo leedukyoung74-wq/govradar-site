@@ -48,6 +48,7 @@ python3 tools/live_page.py cf/public || exit 1   # 실시간 세계 상황판 /l
 python3 tools/start_page.py cf/public || exit 1   # 체험 첫 화면 /start/ — 맞춤 기회 3건 → 가입 → 회원 (2026-11-29)
 python3 tools/buyers_page.py || exit 1   # 공공조달 발주기관 검색(/buyers/, PR #111)
 python3 tools/lang_guard.py cf/public
+python3 tools/ko_leak_fix.py cf/public || echo "ko_leak_fix skipped"   # 외국어 화면에 남은 한국어 조각 → 영어 (2026-11-29 오픈 전 검수)
 python3 tools/site_polish.py cf/public || exit 1   # 탭 아이콘·그림 국기 (2026-11-22)
 python3 tools/asset_version.py cf/public
 python3 tools/contact_guard.py cf/public || exit 1   # 옛 공개 연락처가 다시 들어와도 Gmail 로 바꿈 (2026-11-29)
