@@ -1,0 +1,127 @@
+{
+ "generated": "2026-11-29",
+ "how": "Research from the top. ChatGPT: first 6 every day (07:00 KST, GPT_DAILY_YYYYMMDD in Drive 01 with en + es/fr/ar/vi/id). Compare leader_now with auto_facts (Wikidata) — if different, research that country first.",
+ "stale_over_14_days": 156,
+ "countries": [
+  {
+   "iso": "TR",
+   "updated": "2026-10-29",
+   "name_ko": "튀르키예",
+   "name_en": "Türkiye",
+   "slug": "turkiye",
+   "leader_now": "레제프 타이이프 에르도안 대통령(국가원수 겸 정부수반)",
+   "page": "https://radar.wmm-hoa.com/ko/turkiye/",
+   "auto_facts": "https://radar.wmm-hoa.com/api/cfacts?iso=TR&l=en"
+  },
+  {
+   "iso": "VN",
+   "updated": "2026-10-29",
+   "name_ko": "베트남",
+   "name_en": "Vietnam",
+   "slug": "vietnam",
+   "leader_now": "또 럼 당 총비서 겸 국가주석, 레 민 흥 총리(2026.4 선출)",
+   "page": "https://radar.wmm-hoa.com/ko/vietnam/",
+   "auto_facts": "https://radar.wmm-hoa.com/api/cfacts?iso=VN&l=en"
+  },
+  {
+   "iso": "ZA",
+   "updated": "2026-10-29",
+   "name_ko": "남아프리카",
+   "name_en": "South Africa",
+   "slug": "south-africa",
+   "leader_now": "시릴 라마포사 대통령 (국가원수 겸 정부수반, 국민통합정부 GNU)",
+   "page": "https://radar.wmm-hoa.com/ko/south-africa/",
+   "auto_facts": "https://radar.wmm-hoa.com/api/cfacts?iso=ZA&l=en"
+  },
+  {
+   "iso": "AR",
+   "updated": "2026-10-30",
+   "name_ko": "아르헨티나",
+   "name_en": "Argentina",
+   "slug": "argentina",
+   "leader_now": "대통령 하비에르 밀레이 / 내각수석장관 디에고 산티이(2026-06 말 취임)",
+   "page": "https://radar.wmm-hoa.com/ko/argentina/",
+   "auto_facts": "https://radar.wmm-hoa.com/api/cfacts?iso=AR&l=en"
+  },
+  {
+   "iso": "AT",
+   "updated": "2026-10-30",
+   "name_ko": "오스트리아",
+   "name_en": "Austria",
+   "slug": "austria",
+   "leader_now": "대통령 알렉산더 판데어벨렌 / 총리 크리스티안 슈토커(ÖVP, ÖVP·SPÖ·NEOS 3당 연정)",
+   "page": "https://radar.wmm-hoa.com/ko/austria/",
+   "auto_facts": "https://radar.wmm-hoa.com/api/cfacts?iso=AT&l=en"
+  },
+  {
+   "iso": "BE",
+   "updated": "2026-10-30",
+   "name_ko": "벨기에",
+   "name_en": "Belgium",
+   "slug": "belgium",
+   "leader_now": "국왕 필리프(Philippe) · 총리 바르트 더 베버르(Bart De Wever, N-VA, 5당 'Arizona' 연정)",
+   "page": "https://radar.wmm-hoa.com/ko/belgium/",
+   "auto_facts": "https://radar.wmm-hoa.com/api/cfacts?iso=BE&l=en"
+  },
+  {
+   "iso": "BN",
+   "updated": "2026-10-30",
+   "name_ko": "브루나이",
+   "name_en": "Brunei",
+   "slug": "brunei",
+   "leader_now": "하사날 볼키아 국왕(술탄, 총리 겸임)",
+   "page": "https://radar.wmm-hoa.com/ko/brunei/",
+   "auto_facts": "https://radar.wmm-hoa.com/api/cfacts?iso=BN&l=en"
+  },
+  {
+   "iso": "BW",
+   "updated": "2026-10-30",
+   "name_ko": "보츠와나",
+   "name_en": "Botswana",
+   "slug": "botswana",
+   "leader_now": "대통령 두마 보코(Duma Gideon Boko, 국가원수 겸 정부수반), 부통령 겸 재무장관 은다바 가올라테",
+   "page": "https://radar.wmm-hoa.com/ko/botswana/",
+   "auto_facts": "https://radar.wmm-hoa.com/api/cfacts?iso=BW&l=en"
+  },
+  {
+   "iso": "CH",
+   "updated": "2026-10-30",
+   "name_ko": "스위스",
+   "name_en": "Switzerland",
+   "slug": "switzerland",
+   "leader_now": "연방대통령 기 파르믈랭(Guy Parmelin, 2026년 순번 대통령) · 연방각료회의(7인 합의제)가 정부 역할",
+   "page": "https://radar.wmm-hoa.com/ko/switzerland/",
+   "auto_facts": "https://radar.wmm-hoa.com/api/cfacts?iso=CH&l=en"
+  },
+  {
+   "iso": "CO",
+   "updated": "2026-10-30",
+   "name_ko": "콜롬비아",
+   "name_en": "Colombia",
+   "slug": "colombia",
+   "leader_now": "대통령 아벨라르도 데 라 에스프리엘라(2026-08-07 취임, 국가원수 겸 정부수반)",
+   "page": "https://radar.wmm-hoa.com/ko/colombia/",
+   "auto_facts": "https://radar.wmm-hoa.com/api/cfacts?iso=CO&l=en"
+  },
+  {
+   "iso": "CY",
+   "updated": "2026-10-30",
+   "name_ko": "키프로스",
+   "name_en": "Cyprus",
+   "slug": "cyprus",
+   "leader_now": "대통령 니코스 흐리스토둘리디스(국가원수 겸 정부수반) · 재무장관 마키스 케라브노스",
+   "page": "https://radar.wmm-hoa.com/ko/cyprus/",
+   "auto_facts": "https://radar.wmm-hoa.com/api/cfacts?iso=CY&l=en"
+  },
+  {
+   "iso": "DK",
+   "updated": "2026-10-30",
+   "name_ko": "덴마크",
+   "name_en": "Denmark",
+   "slug": "denmark",
+   "leader_now": "국왕 프레데리크 10세 / 총리 메테 프레데릭센(사회민주당, 2026-06-03 출범 3기 중도좌파 소수연정)",
+   "page": "https://radar.wmm-hoa.com/ko/denmark/",
+   "auto_facts": "https://radar.wmm-hoa.com/api/cfacts?iso=DK&l=en"
+  }
+ ]
+}
