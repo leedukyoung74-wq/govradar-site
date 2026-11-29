@@ -54,3 +54,15 @@ def test_google_docs_markdown_escapes_are_tolerated():
         open(doc, "w", encoding="utf-8").write('GPT\\_FORESIGHT\\_20261129\n\n\\===JSON START===\n\n{"date":"2026-11-29","records":\\[\\],"updates":\\[\\],"scenarios":\\[\\]}\n\n\\===JSON END===\n')
         p = subprocess.run([sys.executable, APPLY, doc, os.path.join(tmp, "f.json")], capture_output=True, text=True)
         assert p.returncode == 3 and "NOTHING" in p.stdout
+
+
+def test_deceased_speaker_new_dates_rejected_and_extras_kept():
+    with tempfile.TemporaryDirectory() as tmp:
+        doc = os.path.join(tmp, "d.txt")
+        open(doc, "w", encoding="utf-8").write('===JSON START===\n{"records":[{"i":"NJ","date":"2026.11.20","ko":"재게시 영상","en":"Re-upload","grade":"B","check_ko":"보류","check_en":"Pending","st":"na","src":[{"t":"t","u":"https://example.org/a"}]},{"i":"JZ","date":"2026.11.21","ko":"에너지 가격 전망","en":"Energy price outlook","grade":"B","check_ko":"미래","check_en":"Future","st":"fut","theme":["energy","finance"],"country":["KR"],"first_published":"2026-11-21","src":[{"t":"t","u":"https://example.org/b"}]}]}\n===JSON END===')
+        out = os.path.join(tmp, "f.json")
+        p = subprocess.run([sys.executable, APPLY, doc, out, "--today", "2026-11-29"], capture_output=True, text=True)
+        assert p.returncode == 0
+        d = json.load(open(out, encoding="utf-8"))
+        assert [r["i"] for r in d["records"]] == ["JZ"]
+        assert d["records"][0]["theme"] == ["energy", "finance"] and d["records"][0]["country"] == ["KR"]

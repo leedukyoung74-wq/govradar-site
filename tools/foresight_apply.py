@@ -39,6 +39,37 @@ def extract(text):
             return json.loads(re.sub(r"\\([\[\]_*#`~>+\-.!|{}()=])", r"\1", fixed))
 
 
+THEMES = {"korea", "war", "disaster", "energy", "finance", "food", "health", "tech", "faith", "prep"}
+DECEASED = {"NJ": "2019.12.31"}  # 2019년 별세: 그 뒤 날짜를 본인 새 발언으로 기록하지 않는다(재게시일은 republished 에).
+
+
+def bad_extra(r):
+    """선택 항목 검사 — 지시서 T20261129-GOVRADAR-PROPHECY7-SATIRE-DAILY-01 의 기록 축."""
+    th = r.get("theme")
+    if th is not None and (not isinstance(th, list) or not set(th) <= THEMES):
+        return "theme 은 정해진 축 목록만 (korea·war·disaster·energy·finance·food·health·tech·faith·prep)"
+    cs = r.get("country")
+    if cs is not None and (not isinstance(cs, list) or not all(isinstance(c, str) and re.fullmatch(r"[A-Z]{2}", c) for c in cs)):
+        return "country 는 ISO 두 글자 목록"
+    for k in ("first_published", "republished"):
+        v = r.get(k)
+        if v is not None and not (isinstance(v, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", v)):
+            return f"{k} 는 YYYY-MM-DD"
+    if r.get("target") is not None and (not isinstance(r["target"], str) or len(r["target"]) > 60):
+        return "target 은 60자 이내 글"
+    if r.get("i") in DECEASED and isinstance(r.get("date"), str) and r["date"] > DECEASED[r["i"]]:
+        return "고인 — 발언일은 원래 날짜로, 재게시일은 republished 에"
+    return ""
+
+
+def extra_fields(r):
+    out = {}
+    for k in ("theme", "country", "target", "first_published", "republished", "transcript"):
+        if r.get(k) not in (None, "", []):
+            out[k] = r[k]
+    return out
+
+
 def bad_text(s, en=False, maxlen=260):
     if not isinstance(s, str) or not s.strip():
         return "빈 글"
@@ -126,6 +157,7 @@ def main(argv):
         for k, en in (("ko", False), ("en", True), ("check_ko", False), ("check_en", True)):
             why = why or (bad_text(r.get(k), en) and f"{k}: {bad_text(r.get(k), en)}")
         why = why or bad_src(r.get("src"))
+        why = why or bad_extra(r)
         key = (r.get("i"), r.get("date"), str(r.get("ko", ""))[:30])
         if not why and key in seen:
             why = "이미 있음"
@@ -136,7 +168,7 @@ def main(argv):
         cur.setdefault("records", []).insert(0, {
             "i": r["i"], "date": r["date"], "ko": r["ko"].strip(), "en": r["en"].strip(), "grade": r["grade"],
             "check_ko": r["check_ko"].strip(), "check_en": r["check_en"].strip(), "st": r["st"],
-            "src": clean_src(r["src"]), "added": today.isoformat()})
+            "src": clean_src(r["src"]), "added": today.isoformat(), **extra_fields(r)})
         added += 1
 
     for u in g.get("updates", []) or []:

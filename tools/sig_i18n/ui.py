@@ -13,6 +13,7 @@ R = [
 ("심슨 가족 '예측'설","Simpsons ‘predictions’","‘Predicciones’ de Los Simpson","‘Prédictions’ des Simpson","‘تنبؤات’ عائلة سيمبسون","‘Tiên đoán’ của Simpsons","‘Ramalan’ The Simpsons"),
 ("7인 전망 시나리오","Seven outlooks · scenarios","Siete perspectivas · escenarios","Sept perspectives · scénarios","سبع رؤى · سيناريوهات","7 nhận định · kịch bản","7 pandangan · skenario"),
 ("읽는 법·출처","How to read · sources","Cómo leer · fuentes","Mode d’emploi · sources","طريقة القراءة · المصادر","Cách đọc · nguồn","Cara membaca · sumber"),
+("대응 솔루션","Practical response","Respuesta práctica","Réponse pratique","الاستجابة العملية","Ứng phó thực tế","Respons praktis"),
 ("읽는 법 · 출처","How to read · sources","Cómo leer · fuentes","Mode d’emploi · sources","طريقة القراءة · المصادر","Cách đọc · nguồn","Cara membaca · sumber"),
 ("표지와 풍자,<br>사람들은 어떻게 읽었을까","Covers and satire:<br>how people read them","Portadas y sátira:<br>cómo las leyó la gente","Couvertures et satire :<br>comment le public les a lues","الأغلفة والسخرية:<br>كيف قرأها الناس","Bìa báo và châm biếm:<br>mọi người đã đọc thế nào","Sampul dan satire:<br>bagaimana orang membacanya"),
 ("이코노미스트 연말 특집 「The World in / The World Ahead」 표지와, 심슨 가족이 '미리 맞혔다'고 퍼진 장면을 연도별로 모았습니다. 인기 해석 사이트에서 자주 나온 해석과 사실 확인 결과를 나란히 보여 드립니다.",
