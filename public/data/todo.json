@@ -1,38 +1,8 @@
 {
  "generated": "2026-11-29",
  "how": "Research from the top. ChatGPT: first 6 every day (07:00 KST, GPT_DAILY_YYYYMMDD in Drive 01 with en + es/fr/ar/vi/id). Compare leader_now with auto_facts (Wikidata) — if different, research that country first.",
- "stale_over_14_days": 156,
+ "stale_over_14_days": 152,
  "countries": [
-  {
-   "iso": "TR",
-   "updated": "2026-10-29",
-   "name_ko": "튀르키예",
-   "name_en": "Türkiye",
-   "slug": "turkiye",
-   "leader_now": "레제프 타이이프 에르도안 대통령(국가원수 겸 정부수반)",
-   "page": "https://radar.wmm-hoa.com/ko/turkiye/",
-   "auto_facts": "https://radar.wmm-hoa.com/api/cfacts?iso=TR&l=en"
-  },
-  {
-   "iso": "VN",
-   "updated": "2026-10-29",
-   "name_ko": "베트남",
-   "name_en": "Vietnam",
-   "slug": "vietnam",
-   "leader_now": "또 럼 당 총비서 겸 국가주석, 레 민 흥 총리(2026.4 선출)",
-   "page": "https://radar.wmm-hoa.com/ko/vietnam/",
-   "auto_facts": "https://radar.wmm-hoa.com/api/cfacts?iso=VN&l=en"
-  },
-  {
-   "iso": "ZA",
-   "updated": "2026-10-29",
-   "name_ko": "남아프리카",
-   "name_en": "South Africa",
-   "slug": "south-africa",
-   "leader_now": "시릴 라마포사 대통령 (국가원수 겸 정부수반, 국민통합정부 GNU)",
-   "page": "https://radar.wmm-hoa.com/ko/south-africa/",
-   "auto_facts": "https://radar.wmm-hoa.com/api/cfacts?iso=ZA&l=en"
-  },
   {
    "iso": "AR",
    "updated": "2026-10-30",
@@ -122,6 +92,36 @@
    "leader_now": "국왕 프레데리크 10세 / 총리 메테 프레데릭센(사회민주당, 2026-06-03 출범 3기 중도좌파 소수연정)",
    "page": "https://radar.wmm-hoa.com/ko/denmark/",
    "auto_facts": "https://radar.wmm-hoa.com/api/cfacts?iso=DK&l=en"
+  },
+  {
+   "iso": "EG",
+   "updated": "2026-10-30",
+   "name_ko": "이집트",
+   "name_en": "Egypt",
+   "slug": "egypt",
+   "leader_now": "대통령 압델 팟타흐 엘시시 / 총리 무스타파 마드불리(2026년 2월 개각 후 유임)",
+   "page": "https://radar.wmm-hoa.com/ko/egypt/",
+   "auto_facts": "https://radar.wmm-hoa.com/api/cfacts?iso=EG&l=en"
+  },
+  {
+   "iso": "FI",
+   "updated": "2026-10-30",
+   "name_ko": "핀란드",
+   "name_en": "Finland",
+   "slug": "finland",
+   "leader_now": "대통령 알렉산데르 스투브 / 총리 페테리 오르포(국민연합당 주도 연정)",
+   "page": "https://radar.wmm-hoa.com/ko/finland/",
+   "auto_facts": "https://radar.wmm-hoa.com/api/cfacts?iso=FI&l=en"
+  },
+  {
+   "iso": "IE",
+   "updated": "2026-10-30",
+   "name_ko": "아일랜드",
+   "name_en": "Ireland",
+   "slug": "ireland",
+   "leader_now": "대통령 캐서린 코널리(Catherine Connolly) · 총리(Taoiseach) 미할 마틴(Micheál Martin) · 부총리 겸 재무장관 사이먼 해리스",
+   "page": "https://radar.wmm-hoa.com/ko/ireland/",
+   "auto_facts": "https://radar.wmm-hoa.com/api/cfacts?iso=IE&l=en"
   }
  ]
 }

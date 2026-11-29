@@ -5,7 +5,7 @@
 Publisher: WORLD MAKING MEMBERS Co., Ltd. (Seoul) with Global & Commonwealth SME Club (London). Contact leedukyoung74@gmail.com
 
 ## Countries (English)
-- [Algeria](https://radar.wmm-hoa.com/en/algeria/): Algeria's government reviewed the 2027 finance bill on 30 September 2026 and sent it to the October Council of Ministers, centered on protecting purchasing powe
+- [Algeria](https://radar.wmm-hoa.com/en/algeria/): The National People's Assembly (APN) adopted the 2027 finance bill by majority on 16 November 2026. It raises no general tax rates and instead widens the tax ba
 - [Angola](https://radar.wmm-hoa.com/en/angola/): The Council of Ministers chaired by President Lourenço approved an AOA 37.34 trillion 2027 budget on 27 October 2026; parliament holds the general vote on 12 No
 - [Benin](https://radar.wmm-hoa.com/en/benin/): President Wadagni's government approved a 2027 draft budget of CFAF 4,757bn (about $8.1bn, +14.7%) on 7 October. It targets 7.5% growth and a deficit of at most
 - [Botswana](https://radar.wmm-hoa.com/en/botswana/): After contractions in 2024 and 2025 driven by weak diamond demand, Botswana targets 3.1% growth in 2026 and is shifting from state-led to private, export-led gr
@@ -50,7 +50,7 @@ Publisher: WORLD MAKING MEMBERS Co., Ltd. (Seoul) with Global & Commonwealth SME
 - [Seychelles](https://radar.wmm-hoa.com/en/seychelles/): President Herminie, who beat incumbent Ramkalawan 52.7% to 47.3% in the October 2025 run-off, is prioritising housing, land reclamation and digitalisation. The 
 - [Sierra Leone](https://radar.wmm-hoa.com/en/sierra-leone/): Sierra Leone's 2026 budget of NLe30.3bn (after the supplementary) focuses on education, infrastructure, health and the flagship Feed Salone agriculture programm
 - [Somalia](https://radar.wmm-hoa.com/en/somalia/): Somalia's cabinet approved a 2027 draft budget of $1.26bn on 27 October, 9.2% below 2026. In the 2026 budget, grants of about $880m were nearly twice domestic r
-- [South Africa](https://radar.wmm-hoa.com/en/south-africa/): In its 21 Oct 2026 Medium-Term Budget Policy Statement, the Treasury cut the 2026 growth forecast to 1.2% and set a path to shrink the deficit from 4.3% of GDP 
+- [South Africa](https://radar.wmm-hoa.com/en/south-africa/): In the 4 November 2026 local elections the ANC fell to 30.76% (45.59% in 2021) with the DA second at 24.64%, and 127 of 213 municipalities have hung councils wi
 - [South Sudan](https://radar.wmm-hoa.com/en/south-sudan/): South Sudan has restarted oil exports through Sudan's pipeline, but its fiscal crisis continues. Civil servants are owed 8-13 months or more of pay (World Bank)
 - [Sudan](https://radar.wmm-hoa.com/en/sudan/): Sudan's army (SAF, General Burhan) and the Rapid Support Forces (RSF, Dagalo) have been at war since April 2023. The RSF took El Fasher in October 2025 and hold
 - [Tanzania](https://radar.wmm-hoa.com/en/tanzania/): On 4 November PM Nchemba launched a new industrial development policy and an SME development policy on behalf of the President. The industrial policy aims to mo
@@ -87,7 +87,7 @@ Publisher: WORLD MAKING MEMBERS Co., Ltd. (Seoul) with Global & Commonwealth SME
 - [Timor-Leste](https://radar.wmm-hoa.com/en/timor-leste/): PM Gusmão's 2027 state budget of $2.57bn passed parliament's first vote on 11 November. Themed on resilience and economic diversification, it allots $535m to pu
 - [Turkmenistan](https://radar.wmm-hoa.com/en/turkmenistan/): President Serdar Berdimuhamedov says phase four of the Galkynysh gas field (started April 2026) will sharply raise gas exports and the TAPI pipeline will streng
 - [Uzbekistan](https://radar.wmm-hoa.com/en/uzbekistan/): Under the 'Uzbekistan-2030' strategy, 2026 is the 'Year of Mahalla Development and Social Prosperity', with a state programme of 337 tasks. In late October the 
-- [Vietnam](https://radar.wmm-hoa.com/en/vietnam/): Viet Nam grew 9.01% in January-September 2026 (9.95% in Q3). At the October National Assembly session the government set 2027 targets of at least 10% growth and
+- [Vietnam](https://radar.wmm-hoa.com/en/vietnam/): The National Assembly passed the 2027 socio-economic development plan (growth of 10% or more) on 7 November 2026 and the 2027 state budget on 9 November (revenu
 - [Bahrain](https://radar.wmm-hoa.com/en/bahrain/): The two-year 2025-26 budget plans BD8.9bn spending against BD6.4bn revenue, a ~BD2.5bn deficit, with interest close to a quarter of spending. The 2026 Iran conf
 - [Iran](https://radar.wmm-hoa.com/en/iran/): After the war with the US and Israel that began on 28 Feb 2026, the US Navy has again blockaded Iran's southern ports since 14 July, and no crude loadings have 
 - [Iraq](https://radar.wmm-hoa.com/en/iraq/): Iraq ended a long government vacuum with a new president in April 2026 and Prime Minister al-Zaidi's cabinet in May. Disruption in the Strait of Hormuz makes di
@@ -101,7 +101,7 @@ Publisher: WORLD MAKING MEMBERS Co., Ltd. (Seoul) with Global & Commonwealth SME
 - [Syria](https://radar.wmm-hoa.com/en/syria/): President Ahmed al-Sharaa told the UN General Assembly in September that lifting sanctions has opened a 'new phase of revival' in reconstruction and investment.
 - [United Arab Emirates](https://radar.wmm-hoa.com/en/united-arab-emirates/): In October the UAE cabinet approved a Dh292.5bn federal budget for 2027-2029, up 28.3%. At the Government Annual Meetings opened on 9 November, Minister Al Gerg
 - [Yemen](https://radar.wmm-hoa.com/en/yemen/): The recognised government (Presidential Leadership Council, chaired by Rashad al-Alimi) launched Operation Dawn of Yemen on 5 October with Saudi-led air support
-- [Türkiye](https://radar.wmm-hoa.com/en/turkiye/): Türkiye's Medium-Term Programme (2027-2029) aims to bring inflation to single digits by 2029 while lifting growth and jobs. The 2027 draft budget emphasises hou
+- [Türkiye](https://radar.wmm-hoa.com/en/turkiye/): The 2027 budget proposal sets spending at TL 27.28 trillion and revenue at TL 23.41 trillion, a deficit of 3.5% of GDP (2.8% excluding earthquake spending), and
 - [Albania](https://radar.wmm-hoa.com/en/albania/): The Rama government's 2027 budget spends over €10bn, with welfare, fiscal stability and investment plus EU accession as its three priorities. It targets public 
 - [Andorra](https://radar.wmm-hoa.com/en/andorra/): Andorra signed an EU association agreement in Brussels on 19 October 2026 after more than a decade of talks (negotiated alongside San Marino). It sets a framewo
 - [Armenia](https://radar.wmm-hoa.com/en/armenia/): Civil Contract won a majority with 49.8% in the June 2026 election and Pashinyan began a third term. The 2027 draft budget plans AMD 4.072tn in spending, with t
