@@ -68,7 +68,7 @@ class DailyMissedOnlyTests(unittest.TestCase):
     def test_pm_slot_never_runs_in_morning_or_with_bad_stamps(self):
         morning=stamps("2026-11-27T22:00:00Z")
         self.assertEqual(P.decision(morning,NOW,"scheduled",scheduled_slot="pm"),
-                         ("DEFER_PM_UNTIL_1200_KST",False))
+                         ("DEFER_PM_UNTIL_1700_KST",False))
         unknown=dict(morning);unknown["today.json"]=None
         pm=dt.datetime(2026,11,28,18,30,tzinfo=P.KST)
         self.assertFalse(P.decision(unknown,pm,"scheduled",scheduled_slot="pm")[1])
