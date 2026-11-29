@@ -1,17 +1,9 @@
 #!/bin/bash
-# 사용: batch_go.sh c1  → 조사 반영 + 5개 언어 번역 + 빌드 + Cloudflare 게시
+# 사용: batch_go.sh d1 "메시지"  → 검사 통과한 나라 자료를 암호화해 data 브랜치에 저장(2026-11-29 개편).
+# 반영(빌드·게시)은 다음 자동 게시(13:37·18:37)의 daily_setup.sh 가 tools/country_overlay.py apply 로 한다.
+# 예전처럼 이 단계에서 빌드·게시·금고 재암호화(publish_owner)를 하지 않는다 — 예약 작업에서 금고 재작성이 막혀 반영이 멈추던 문제 해결.
 set -e
-S=${SCRATCH:-/tmp/claude-0/-home-claude/8e1d9b9d-af77-5edb-96a7-c9e24190a4ed/scratchpad}
+S=${SCRATCH:-/tmp/run}
 cd /home/claude/site
-python3 tools/country_import.py $S/$1.json
-python3 - "$S/${1}_tr.json" <<'PY'
-import json,sys,subprocess,tempfile,os
-t=json.load(open(sys.argv[1],encoding='utf-8'))
-for L,v in t.items():
-    p=tempfile.mktemp(suffix='.json'); json.dump(v,open(p,'w',encoding='utf-8'),ensure_ascii=False)
-    subprocess.run(['python3','tools/tr_import.py',L,p],check=True,capture_output=True); os.remove(p)
-print('tr', ','.join(t), sum(len(v) for v in t.values()))
-PY
-python3 build.py 2>&1 | tail -1
-tools/publish_cf.sh "${2:-국가 조사 추가}" 2>&1 | tail -1
-/home/claude/site/tools/publish_owner.sh
+python3 tools/country_overlay.py save "$S/$1.json" "$S/${1}_tr.json"
+echo "${2:-국가 조사 추가} — 저장 완료, 다음 자동 게시 때 사이트 반영"

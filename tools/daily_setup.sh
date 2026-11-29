@@ -10,5 +10,7 @@ cd /home/claude
 [ -d site/data_branch/.git ] || git clone -q --depth 1 -b data $G site/data_branch
 mkdir -p site/private && printf '%s' "$1" > site/private/master.key
 cd site && python3 tools/vault.py unpack && ls export/countries | wc -l
+# 검사 통과한 나라 조사(암호화 저장분)를 반영 — 실패해도 게시는 계속 (2026-11-29)
+python3 tools/country_overlay.py apply || echo "country overlay skipped"
 # 대비·전망 자료(ChatGPT 수집 → 무료 검사 통과분, data 브랜치 hz/foresight.json)를 게시 전에 합친다. 실패해도 게시는 계속.
 python3 tools/foresight_merge.py . || echo "foresight merge skipped"
