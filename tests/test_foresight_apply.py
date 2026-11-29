@@ -46,3 +46,11 @@ def test_bad_json_is_schema_fail():
         doc = os.path.join(tmp, "d.txt"); open(doc, "w").write("no markers")
         p = subprocess.run([sys.executable, APPLY, doc, os.path.join(tmp, "f.json")], capture_output=True, text=True)
         assert p.returncode == 2 and "SCHEMA_FAIL" in p.stdout
+
+
+def test_google_docs_markdown_escapes_are_tolerated():
+    with tempfile.TemporaryDirectory() as tmp:
+        doc = os.path.join(tmp, "d.txt")
+        open(doc, "w", encoding="utf-8").write('GPT\\_FORESIGHT\\_20261129\n\n\\===JSON START===\n\n{"date":"2026-11-29","records":\\[\\],"updates":\\[\\],"scenarios":\\[\\]}\n\n\\===JSON END===\n')
+        p = subprocess.run([sys.executable, APPLY, doc, os.path.join(tmp, "f.json")], capture_output=True, text=True)
+        assert p.returncode == 3 and "NOTHING" in p.stdout

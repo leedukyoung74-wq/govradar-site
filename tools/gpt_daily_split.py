@@ -14,7 +14,7 @@ DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
 def extract(text):
-    m = re.search(r"===JSON START===\s*(.*?)\s*===JSON END===", text, re.S)
+    m = re.search(r"===JSON START===\s*(.*?)\s*\\?===JSON END===", text, re.S)
     body = m.group(1) if m else text
     body = body.strip().strip("`")
     if body.startswith("json"):
@@ -36,7 +36,11 @@ def split(raw_text, out, seen_path=None):
     if rep["sha256"] in seen:
         rep["status"] = "DUPLICATE"; rep["date"] = seen[rep["sha256"]]; return finish(out, rep)
     try:
-        d = json.loads(body)
+        try:
+            d = json.loads(body)
+        except json.JSONDecodeError:
+            # Google 문서 텍스트 내보내기가 붙이는 마크다운 이스케이프(\[ \] \_ 등)를 벗긴다. JSON 이스케이프(\" \\ \n)는 그대로.
+            d = json.loads(re.sub(r"\\([\[\]_*#`~>+\-.!|{}()=])", r"\1", body.rstrip("\\").strip()))
     except Exception as e:
         rep["status"] = "SCHEMA_FAIL"; rep["errors"].append(f"JSON 읽기 실패: {str(e)[:80]}"); return finish(out, rep)
     if not isinstance(d, dict) or d.get("kind") != "wmm_govradar_daily":
