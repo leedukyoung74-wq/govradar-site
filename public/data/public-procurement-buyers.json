@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-11-29T01:08:37.380411+00:00",
+  "generated_at_utc": "2026-11-29T04:39:39.498042+00:00",
   "type": "source_backed_public_procurement_organisations",
   "not_commercial_buyer_directory": true,
   "disclaimer_ko": "공식 공개 조달공고의 발주기관 목록입니다. 상업 수입 바이어·거래 의사·연락처 또는 현재 입찰 가능 상태를 보증하지 않습니다. 원문에서 재확인하세요.",
@@ -9,7 +9,7 @@
     {
       "country_iso": "US",
       "procurement_entity": "DEPT OF DEFENSE.DEFENSE LOGISTICS AGENCY.DLA MARITIME.DLA MARITIME COLUMBUS.DLA WEAPONS SUPPORT",
-      "source_backed_notice_count": 23,
+      "source_backed_notice_count": 25,
       "notices": [
         {
           "title": "47--HOSE ASSEMBLY,METALLIC",
@@ -46,14 +46,8 @@
     {
       "country_iso": "US",
       "procurement_entity": "DEPT OF DEFENSE.DEFENSE LOGISTICS AGENCY.DLA AVIATION.DLA AV RICHMOND.DLA AVIATION",
-      "source_backed_notice_count": 14,
+      "source_backed_notice_count": 13,
       "notices": [
-        {
-          "title": "16--CONTROL BOX,ELECTRICAL",
-          "deadline": "2026-11-28",
-          "notice_url": "https://sam.gov/workspace/contract/opp/6c4137d596b041389bf26ec923bb1468/view",
-          "source": "SAM.gov (US)"
-        },
         {
           "title": "16--STATOR,AUXILLARY AS",
           "deadline": "2026-11-30",
@@ -77,13 +71,19 @@
           "deadline": "2026-11-30",
           "notice_url": "https://sam.gov/workspace/contract/opp/14237b60d50d473881904a43f41681e4/view",
           "source": "SAM.gov (US)"
+        },
+        {
+          "title": "31--BEARING,BALL,DUPLEX",
+          "deadline": "2026-11-30",
+          "notice_url": "https://sam.gov/workspace/contract/opp/165d5c9c0db44f42b72c7e64015f5607/view",
+          "source": "SAM.gov (US)"
         }
       ]
     },
     {
       "country_iso": "UA",
       "procurement_entity": "Ministry of Education and Science of Ukraine",
-      "source_backed_notice_count": 9,
+      "source_backed_notice_count": 10,
       "notices": [
         {
           "title": "Procurement of Computer and Telecommunications Equipment",
@@ -157,7 +157,7 @@
     {
       "country_iso": "ET",
       "procurement_entity": "Somali Regional Project Coordination Unit",
-      "source_backed_notice_count": 6,
+      "source_backed_notice_count": 7,
       "notices": [
         {
           "title": "Consultancy service for Feasibility Study & Detail Designs for Nine (9) Groundwater Investigation for Borehole Drilling of Harwo,Dambal(two sites),Hadagalo, Shilabo (two sites),Lagahida, Mayumuluko & Dunyar project wored",
@@ -229,6 +229,43 @@
       ]
     },
     {
+      "country_iso": "BR",
+      "procurement_entity": "Getulio Vargas Foundation",
+      "source_backed_notice_count": 5,
+      "notices": [
+        {
+          "title": "Aquisicao de generos alimenticios e materiais de limpeza para a XVIII Assembleia Geral Ordinaria da FOIRN, em Sao Gabriel da Cachoeira/AM (MMA/DCBio).",
+          "deadline": "2026-12-04",
+          "notice_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00484335",
+          "source": "World Bank"
+        },
+        {
+          "title": "Aquisicao de combustiveis e lubrificante (gasolina, oleo diesel e oleo 2T) para o deslocamento fluvial dos participantes da XVIII Assembleia Geral Ordinaria da FOIRN, em Sao Gabriel da Cachoeira/AM (MMA/DCBio).",
+          "deadline": "2026-12-04",
+          "notice_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00484337",
+          "source": "World Bank"
+        },
+        {
+          "title": "Aquisicao de 4.250 L de oleo diesel maritimo, 200 L de gasolina, 40 L de oleo lubrificante e 3 cargas de GLP 13 kg para a embarcacao da Expedicao de Campo a RESEX do Medio Jurua, em Tefe, Jurua e Carauari/AM (ICMBio/NGI ",
+          "deadline": "2026-12-09",
+          "notice_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00484342",
+          "source": "World Bank"
+        },
+        {
+          "title": "Contratacao de transporte fluvial com embarcacao e tripulacao para deslocamento e permanencia a bordo dos participantes da Expedicao de Campo a RESEX do Medio Jurua, no trajeto Tefe, Jurua e Carauari/AM (ICMBio/NGI Tefe)",
+          "deadline": "2026-12-09",
+          "notice_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00484347",
+          "source": "World Bank"
+        },
+        {
+          "title": "Aquisicao de generos alimenticios e materiais de limpeza para a Expedicao de Campo a RESEX do Medio Jurua, com oficinas de formacao para 20 jovens liderancas da FLONA de Tefe, em Tefe, Jurua e Carauari/AM (ICMBio/NGI Tef",
+          "deadline": "2026-12-09",
+          "notice_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00484351",
+          "source": "World Bank"
+        }
+      ]
+    },
+    {
       "country_iso": "US",
       "procurement_entity": "JUSTICE, DEPARTMENT OF.FEDERAL PRISON SYSTEM / BUREAU OF PRISONS.FCI THREE RIVERS",
       "source_backed_notice_count": 5,
@@ -262,6 +299,43 @@
           "deadline": "2026-11-30",
           "notice_url": "https://sam.gov/workspace/contract/opp/29eab6bda6644707829957307f36693b/view",
           "source": "SAM.gov (US)"
+        }
+      ]
+    },
+    {
+      "country_iso": "UZ",
+      "procurement_entity": "Ministry of Economy and Finance of the Republic of Uzbekistan",
+      "source_backed_notice_count": 5,
+      "notices": [
+        {
+          "title": "Study Tour to Georgia",
+          "deadline": "2026-12-04",
+          "notice_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00483727",
+          "source": "World Bank"
+        },
+        {
+          "title": "Independent Verification Agent (IVA) and Technical Quality Assurance (TQA) Services for RIDP-2.",
+          "deadline": "2026-12-09",
+          "notice_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00477175",
+          "source": "World Bank"
+        },
+        {
+          "title": "Accounting & PSO Separation Expert (Non-Commercial Activities Mapping & PSO Guidelines)",
+          "deadline": "2026-12-15",
+          "notice_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00484200",
+          "source": "World Bank"
+        },
+        {
+          "title": "Fiscal & State Aid Assessments",
+          "deadline": "2026-12-15",
+          "notice_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00484211",
+          "source": "World Bank"
+        },
+        {
+          "title": "Procurement of High-Performance Server Equipment to Support the Implementation of Artificial Intelligence Technologies within the Ministry of Economy and Finance of the Republic of Uzbekistan.",
+          "deadline": "2027-01-15",
+          "notice_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00483885",
+          "source": "World Bank"
         }
       ]
     },
@@ -396,6 +470,37 @@
       ]
     },
     {
+      "country_iso": "IE",
+      "procurement_entity": "Dublin City Council",
+      "source_backed_notice_count": 4,
+      "notices": [
+        {
+          "title": "Construction work – Multi Party Framework Agreement for Minor Repair and Maintenance Works to occupied properties owned or managed by Dublin City Council",
+          "deadline": "2026-12-04",
+          "notice_url": "https://ted.europa.eu/en/notice/-/detail/769406-2026",
+          "source": "EU TED"
+        },
+        {
+          "title": "Building construction work – Dublin City Council - Contract for the Adaptive Reuse of 14–15 Fitzwilliam Quay to Provide 15 Social Housing Units",
+          "deadline": "2026-12-10",
+          "notice_url": "https://ted.europa.eu/en/notice/-/detail/783330-2026",
+          "source": "EU TED"
+        },
+        {
+          "title": "Electrical machinery, apparatus, equipment and consumables; lighting – Dublin City Council Multi-Party Framework Agreement for the provision of Electrical Wholesale Goods and Equipment",
+          "deadline": "2026-12-15",
+          "notice_url": "https://ted.europa.eu/en/notice/-/detail/788237-2026",
+          "source": "EU TED"
+        },
+        {
+          "title": "Monitoring and control services – Request for Tender for the provision of Legionella Control services and Bacteriological testing to Dublin City Council",
+          "deadline": "2026-12-24",
+          "notice_url": "https://ted.europa.eu/en/notice/-/detail/781957-2026",
+          "source": "EU TED"
+        }
+      ]
+    },
+    {
       "country_iso": "UG",
       "procurement_entity": "Ministry of Education and Sports",
       "source_backed_notice_count": 4,
@@ -452,27 +557,27 @@
       ]
     },
     {
-      "country_iso": "IE",
-      "procurement_entity": "Dublin City Council",
+      "country_iso": "CD",
+      "procurement_entity": "RDC-MINISTERE DE LA SANTE PUBLIQUE",
       "source_backed_notice_count": 3,
       "notices": [
         {
-          "title": "Construction work – Multi Party Framework Agreement for Minor Repair and Maintenance Works to occupied properties owned or managed by Dublin City Council",
-          "deadline": "2026-12-04",
-          "notice_url": "https://ted.europa.eu/en/notice/-/detail/769406-2026",
-          "source": "EU TED"
+          "title": "Acquisition et livraison des commodités de PF aux Etablissements des Soins de Santé dans les provinces du Kwango, du Kwilu, de Maindombe, du Kasaï-central, du Kasaï, de Tshuapa, de la Mongala et du Sud-Ubangi, en trois l",
+          "deadline": "2026-12-21",
+          "notice_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00483433",
+          "source": "World Bank"
         },
         {
-          "title": "Building construction work – Dublin City Council - Contract for the Adaptive Reuse of 14–15 Fitzwilliam Quay to Provide 15 Social Housing Units",
-          "deadline": "2026-12-10",
-          "notice_url": "https://ted.europa.eu/en/notice/-/detail/783330-2026",
-          "source": "EU TED"
+          "title": "Acquisition des intrants nutritionnels",
+          "deadline": "2026-12-22",
+          "notice_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00483203",
+          "source": "World Bank"
         },
         {
-          "title": "Monitoring and control services – Request for Tender for the provision of Legionella Control services and Bacteriological testing to Dublin City Council",
-          "deadline": "2026-12-24",
-          "notice_url": "https://ted.europa.eu/en/notice/-/detail/781957-2026",
-          "source": "EU TED"
+          "title": "Travaux de réhabilitation profonde des 3 centres de santé, équipés d’un système solaire et adduction d’eau (forage solaire) dans la province du Kongo Central",
+          "deadline": "2027-01-07",
+          "notice_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00484293",
+          "source": "World Bank"
         }
       ]
     },
@@ -527,6 +632,31 @@
       ]
     },
     {
+      "country_iso": "MW",
+      "procurement_entity": "Department of Economic Planning and Development",
+      "source_backed_notice_count": 3,
+      "notices": [
+        {
+          "title": "Consultancy Services to support scaling of the Disaster Risk Management Information Management System (DRMIS) in selected districts",
+          "deadline": "2026-12-14",
+          "notice_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00483921",
+          "source": "World Bank"
+        },
+        {
+          "title": "Construction of South Weather Radar infrastructures",
+          "deadline": "2027-01-12",
+          "notice_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00484188",
+          "source": "World Bank"
+        },
+        {
+          "title": "Procurement of Meteorological equipment",
+          "deadline": "2027-01-18",
+          "notice_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00484178",
+          "source": "World Bank"
+        }
+      ]
+    },
+    {
       "country_iso": "ST",
       "procurement_entity": "Project Fiduciary and Administrative Agency",
       "source_backed_notice_count": 3,
@@ -572,31 +702,6 @@
           "title": "Supply and delivery of Vaccines",
           "deadline": "2027-01-15",
           "notice_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00483741",
-          "source": "World Bank"
-        }
-      ]
-    },
-    {
-      "country_iso": "UZ",
-      "procurement_entity": "Ministry of Economy and Finance of the Republic of Uzbekistan",
-      "source_backed_notice_count": 3,
-      "notices": [
-        {
-          "title": "Study Tour to Georgia",
-          "deadline": "2026-12-04",
-          "notice_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00483727",
-          "source": "World Bank"
-        },
-        {
-          "title": "Independent Verification Agent (IVA) and Technical Quality Assurance (TQA) Services for RIDP-2.",
-          "deadline": "2026-12-09",
-          "notice_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00477175",
-          "source": "World Bank"
-        },
-        {
-          "title": "Procurement of High-Performance Server Equipment to Support the Implementation of Artificial Intelligence Technologies within the Ministry of Economy and Finance of the Republic of Uzbekistan.",
-          "deadline": "2027-01-15",
-          "notice_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00483885",
           "source": "World Bank"
         }
       ]
@@ -678,25 +783,6 @@
       ]
     },
     {
-      "country_iso": "BE",
-      "procurement_entity": "European Commission, DG MOVE - Mobility and Transport",
-      "source_backed_notice_count": 2,
-      "notices": [
-        {
-          "title": "Economic impact assessment – Framework Contract for Impact Assessment and Evaluation Support Studies in the Field of Transport and Tourism",
-          "deadline": "2026-12-16",
-          "notice_url": "https://ted.europa.eu/en/notice/-/detail/749359-2026",
-          "source": "EU TED"
-        },
-        {
-          "title": "Advertising consultancy services – European Capitals of Tourism",
-          "deadline": "2027-01-04",
-          "notice_url": "https://ted.europa.eu/en/notice/-/detail/772086-2026",
-          "source": "EU TED"
-        }
-      ]
-    },
-    {
       "country_iso": "BI",
       "procurement_entity": "Ministry of Communication, Information Technology and Media - Executive Secretariat for ICT (SETIC)",
       "source_backed_notice_count": 2,
@@ -730,25 +816,6 @@
           "title": "Supply and delivery of additional biological agents for SIRDI.",
           "deadline": "2026-12-08",
           "notice_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00477506",
-          "source": "World Bank"
-        }
-      ]
-    },
-    {
-      "country_iso": "CD",
-      "procurement_entity": "RDC-MINISTERE DE LA SANTE PUBLIQUE",
-      "source_backed_notice_count": 2,
-      "notices": [
-        {
-          "title": "Acquisition et livraison des commodités de PF aux Etablissements des Soins de Santé dans les provinces du Kwango, du Kwilu, de Maindombe, du Kasaï-central, du Kasaï, de Tshuapa, de la Mongala et du Sud-Ubangi, en trois l",
-          "deadline": "2026-12-21",
-          "notice_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00483433",
-          "source": "World Bank"
-        },
-        {
-          "title": "Acquisition des intrants nutritionnels",
-          "deadline": "2026-12-22",
-          "notice_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00483203",
           "source": "World Bank"
         }
       ]
@@ -850,39 +917,20 @@
     },
     {
       "country_iso": "GB",
-      "procurement_entity": "Brighton and Hove City Council",
+      "procurement_entity": "Derby City Council",
       "source_backed_notice_count": 2,
       "notices": [
         {
-          "title": "BHCC Adults Community Support and Supported Living Light Touch Dynamic Purchasing System (DPS) Admission Round 4",
-          "deadline": "2026-12-04",
-          "notice_url": "https://www.find-tender.service.gov.uk/Notice/107223-2026",
+          "title": "TD2431 - For the Provision of a Domestic Abuse Service",
+          "deadline": "2027-01-11",
+          "notice_url": "https://www.find-tender.service.gov.uk/Notice/112678-2026",
           "source": "UK Find a Tender"
         },
         {
-          "title": "Brighton Marina to River Adur Coastal Defence Scheme -Phase Three (Area 2A, Area 2B and 5 Medina Groyne)",
-          "deadline": "2027-01-29",
-          "notice_url": "https://www.find-tender.service.gov.uk/Notice/112720-2026",
-          "source": "UK Find a Tender"
-        }
-      ]
-    },
-    {
-      "country_iso": "GB",
-      "procurement_entity": "Derbyshire County Council",
-      "source_backed_notice_count": 2,
-      "notices": [
-        {
-          "title": "PLACE1155H   Lime Tree Wood (Beeley) Landslip-   Repair Works",
-          "deadline": "2026-12-07",
-          "notice_url": "https://www.find-tender.service.gov.uk/Notice/111722-2026",
-          "source": "UK Find a Tender"
-        },
-        {
-          "title": "PLACE1212H Highway Safety Fencing and Barrier Contract",
-          "deadline": "2027-01-04",
-          "notice_url": "https://www.find-tender.service.gov.uk/Notice/112041-2026",
-          "source": "UK Find a Tender"
+          "title": "TD2431 - For the Provision of a Domestic Abuse Service",
+          "deadline": "2027-01-11",
+          "notice_url": "https://www.contractsfinder.service.gov.uk/Notice/d311c7b6-087f-4e73-86ba-2416fb4cbf86",
+          "source": "UK Contracts Finder"
         }
       ]
     },
@@ -939,25 +987,6 @@
           "title": "Consultancy Services for Development of National Geothermal Strategy",
           "deadline": "2026-12-22",
           "notice_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00483964",
-          "source": "World Bank"
-        }
-      ]
-    },
-    {
-      "country_iso": "KH",
-      "procurement_entity": "Ministry of Education Youth and Sport",
-      "source_backed_notice_count": 2,
-      "notices": [
-        {
-          "title": "Construction of a complex building at ITC",
-          "deadline": "2026-12-04",
-          "notice_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00476260",
-          "source": "World Bank"
-        },
-        {
-          "title": "Construction of Training and Incubation Building (NUBB-TIB) for Student Learning and Practicing",
-          "deadline": "2026-12-08",
-          "notice_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00479553",
           "source": "World Bank"
         }
       ]
@@ -1020,6 +1049,25 @@
       ]
     },
     {
+      "country_iso": "MN",
+      "procurement_entity": "Ministry of Energy, Mongolia",
+      "source_backed_notice_count": 2,
+      "notices": [
+        {
+          "title": "PREPARATION OF A FEASIBILITY STUDY 500 kV OVERHEAD TRANSMISSION LINE AND ASSOCIATED SUBSTATIONS ULAANBAATAR – KHARKHORIN",
+          "deadline": "2026-12-11",
+          "notice_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00484128",
+          "source": "World Bank"
+        },
+        {
+          "title": "Preparation of Feasibility Study for the Reconductoring of Ageing 110 kV and 220 kV Overhead Transmission Lines with High-Capacity, Low-Loss Conductors",
+          "deadline": "2026-12-11",
+          "notice_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00484132",
+          "source": "World Bank"
+        }
+      ]
+    },
+    {
       "country_iso": "MZ",
       "procurement_entity": "Housing Development Fund",
       "source_backed_notice_count": 2,
@@ -1053,6 +1101,25 @@
           "title": "Procurement and distribution of NCDs materials",
           "deadline": "2026-12-04",
           "notice_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00479873",
+          "source": "World Bank"
+        }
+      ]
+    },
+    {
+      "country_iso": "MZ",
+      "procurement_entity": "Ministry of Transport and Logistics",
+      "source_backed_notice_count": 2,
+      "notices": [
+        {
+          "title": "Consultancy services for Assessment of Climate Vulnerability along the Nacala Corridor and Supervision of Civil Works.",
+          "deadline": "2026-12-18",
+          "notice_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00477039",
+          "source": "World Bank"
+        },
+        {
+          "title": "Consultancy Services for the Supervision of the Civil Works Contract for the Rehabilitation and Upgrading of Road R696 between Rapale and Mecuburi (57.0 km) in Nampula Province",
+          "deadline": "2026-12-23",
+          "notice_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00480869",
           "source": "World Bank"
         }
       ]
@@ -1224,25 +1291,6 @@
           "title": "Diseño e impresión de materiales educativos físicos de remediación",
           "deadline": "2027-01-07",
           "notice_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00481897",
-          "source": "World Bank"
-        }
-      ]
-    },
-    {
-      "country_iso": "TG",
-      "procurement_entity": "Agricultural Transformation Agency",
-      "source_backed_notice_count": 2,
-      "notices": [
-        {
-          "title": "Recrutement d’un cabinet pour une assistance à l’ATA dans les activités de planification, suivi évaluation, gestion fiduciaire, de sauvegarde environnementale et sociale, audit interne, gestion des ressources humaines, i",
-          "deadline": "2026-12-04",
-          "notice_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00479577",
-          "source": "World Bank"
-        },
-        {
-          "title": "Recrutement d’un consultant pour la réalisation d’une étude diagnostique des risques agricoles et de l’assurance agricole au Togo et l’élaboration d’une stratégie de promotion de l’assurance agricole",
-          "deadline": "2026-12-04",
-          "notice_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00479574",
           "source": "World Bank"
         }
       ]
@@ -1423,6 +1471,19 @@
     },
     {
       "country_iso": "BA",
+      "procurement_entity": "Ministry of Agriculture, Projects Coordination Unit",
+      "source_backed_notice_count": 1,
+      "notices": [
+        {
+          "title": "Rehabilitation and reconstruction project of the waste water and storm-water pumping station in the area of the city of Doboj",
+          "deadline": "2027-01-21",
+          "notice_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00484237",
+          "source": "World Bank"
+        }
+      ]
+    },
+    {
+      "country_iso": "BA",
       "procurement_entity": "Public Institution Healthcare center Ljubuški",
       "source_backed_notice_count": 1,
       "notices": [
@@ -1475,19 +1536,6 @@
     },
     {
       "country_iso": "BD",
-      "procurement_entity": "Directorate of Secondary and Higher Education",
-      "source_backed_notice_count": 1,
-      "notices": [
-        {
-          "title": "Review of Multimedia Classroom Program & Need Assessment for ICT Training Focusing AI",
-          "deadline": "2026-12-09",
-          "notice_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00479209",
-          "source": "World Bank"
-        }
-      ]
-    },
-    {
-      "country_iso": "BD",
       "procurement_entity": "Palli Karma-Sahayak Foundation",
       "source_backed_notice_count": 1,
       "notices": [
@@ -1534,6 +1582,19 @@
           "title": "Training services – Provision of seminars to train judges and legal practitioners on EU non-discrimination, EU gender equality and EU disability legislation",
           "deadline": "2026-12-23",
           "notice_url": "https://ted.europa.eu/en/notice/-/detail/780600-2026",
+          "source": "EU TED"
+        }
+      ]
+    },
+    {
+      "country_iso": "BE",
+      "procurement_entity": "European Commission, DG MOVE - Mobility and Transport",
+      "source_backed_notice_count": 1,
+      "notices": [
+        {
+          "title": "Advertising consultancy services – European Capitals of Tourism",
+          "deadline": "2027-01-04",
+          "notice_url": "https://ted.europa.eu/en/notice/-/detail/772086-2026",
           "source": "EU TED"
         }
       ]
@@ -1683,6 +1744,19 @@
     },
     {
       "country_iso": "CN",
+      "procurement_entity": "Department of Agriculture and Rural Affairs of Hainan Province",
+      "source_backed_notice_count": 1,
+      "notices": [
+        {
+          "title": "Non-consulting service for Veterinary Training in Hainan Province in 2026. (3.7.2)",
+          "deadline": "2026-11-30",
+          "notice_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00484161",
+          "source": "World Bank"
+        }
+      ]
+    },
+    {
+      "country_iso": "CN",
       "procurement_entity": "Foreign Debt Management Office, Shaanxi Provincial DRC",
       "source_backed_notice_count": 1,
       "notices": [
@@ -1696,6 +1770,19 @@
     },
     {
       "country_iso": "CN",
+      "procurement_entity": "Hainan Provincial Administration for Market Regulation",
+      "source_backed_notice_count": 1,
+      "notices": [
+        {
+          "title": "Consulting Service for Preliminary Design for Food Inspection and Testing Information Platform for Hainan Institute of Inspection and Testing Research.（1.3.2）",
+          "deadline": "2026-12-01",
+          "notice_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00484165",
+          "source": "World Bank"
+        }
+      ]
+    },
+    {
+      "country_iso": "CN",
       "procurement_entity": "Hainan Provincial Department of Agriculture and Rural Affairs",
       "source_backed_notice_count": 1,
       "notices": [
@@ -1703,6 +1790,19 @@
           "title": "Equipment Procurement for Department of Agriculture and Rural Affairs (14th Contract 4rd Batch)（1.4.2）",
           "deadline": "2026-12-24",
           "notice_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00482792",
+          "source": "World Bank"
+        }
+      ]
+    },
+    {
+      "country_iso": "CN",
+      "procurement_entity": "Hainan University",
+      "source_backed_notice_count": 1,
+      "notices": [
+        {
+          "title": "Non-consulting services for International and Domestic One Health Conferences in 2027.（3.4.3）",
+          "deadline": "2026-11-30",
+          "notice_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00483948",
           "source": "World Bank"
         }
       ]
@@ -1768,19 +1868,6 @@
           "title": "Repair and maintenance services of rolling stock – Reparation og vedligeholdelse af Københavns Kommunes driftsmateriel",
           "deadline": "2026-12-03",
           "notice_url": "https://ted.europa.eu/en/notice/-/detail/771310-2026",
-          "source": "EU TED"
-        }
-      ]
-    },
-    {
-      "country_iso": "DK",
-      "procurement_entity": "Mariagerfjord kommune",
-      "source_backed_notice_count": 1,
-      "notices": [
-        {
-          "title": "Feasibility study, advisory service, analysis – Udbud af konsulenter til lavbunds- og vådområdeprojekter indenfor Grøn Trepart",
-          "deadline": "2026-11-30",
-          "notice_url": "https://ted.europa.eu/en/notice/-/detail/751219-2026",
           "source": "EU TED"
         }
       ]
@@ -1917,13 +2004,26 @@
     },
     {
       "country_iso": "FR",
-      "procurement_entity": "Direction générale de l'administration pénitentiaire",
+      "procurement_entity": "Conseil Départemental de la Charente",
       "source_backed_notice_count": 1,
       "notices": [
         {
-          "title": "Miscellaneous food products – Approvisionnement des produits de cantine des établissements pénitentiaires",
-          "deadline": "2026-12-15",
-          "notice_url": "https://ted.europa.eu/en/notice/-/detail/751046-2026",
+          "title": "Road-repair works – Fourniture, transport et mise en oeuvre de graves-émulsion pour l'entretien des routes départementales du département de la Charente",
+          "deadline": "2026-11-30",
+          "notice_url": "https://ted.europa.eu/en/notice/-/detail/752695-2026",
+          "source": "EU TED"
+        }
+      ]
+    },
+    {
+      "country_iso": "FR",
+      "procurement_entity": "Direction des services administratifs et financiers",
+      "source_backed_notice_count": 1,
+      "notices": [
+        {
+          "title": "Maintenance of information technology software – Conception, développement, maintien en condition opérationnelle et évolution des produits numériques de l’administration numérique de la DILA",
+          "deadline": "2026-12-07",
+          "notice_url": "https://ted.europa.eu/en/notice/-/detail/771162-2026",
           "source": "EU TED"
         }
       ]
@@ -1943,45 +2043,6 @@
     },
     {
       "country_iso": "GB",
-      "procurement_entity": "Alpha Housing (NI) Ltd",
-      "source_backed_notice_count": 1,
-      "notices": [
-        {
-          "title": "Provision of Competitive Land, Design and Build Framework for NIHE Belfast, North and South Regions",
-          "deadline": "2026-12-23",
-          "notice_url": "https://www.find-tender.service.gov.uk/Notice/112037-2026",
-          "source": "UK Find a Tender"
-        }
-      ]
-    },
-    {
-      "country_iso": "GB",
-      "procurement_entity": "ALPHA HOUSING (NORTHERN IRELAND) LIMITED",
-      "source_backed_notice_count": 1,
-      "notices": [
-        {
-          "title": "Provision of Competitive Land, Design and Build Framework for NIHE Belfast, North and South Regions",
-          "deadline": "2026-12-23",
-          "notice_url": "https://www.find-tender.service.gov.uk/Notice/112049-2026",
-          "source": "UK Find a Tender"
-        }
-      ]
-    },
-    {
-      "country_iso": "GB",
-      "procurement_entity": "Anglian Water Services",
-      "source_backed_notice_count": 1,
-      "notices": [
-        {
-          "title": "Chamber Components (Manhole Covers) - Tender",
-          "deadline": "2027-01-20",
-          "notice_url": "https://www.find-tender.service.gov.uk/Notice/112176-2026",
-          "source": "UK Find a Tender"
-        }
-      ]
-    },
-    {
-      "country_iso": "GB",
       "procurement_entity": "Anglian Water Services Limited",
       "source_backed_notice_count": 1,
       "notices": [
@@ -1995,39 +2056,39 @@
     },
     {
       "country_iso": "GB",
-      "procurement_entity": "BBC (British Broadcasting Corporation)",
+      "procurement_entity": "Armagh City Banbridge and Craigavon Borough Council",
       "source_backed_notice_count": 1,
       "notices": [
         {
-          "title": "BBC Countryfile Calendar for Children in Need",
-          "deadline": "2026-12-22",
-          "notice_url": "https://www.find-tender.service.gov.uk/Notice/112292-2026",
-          "source": "UK Find a Tender"
-        }
-      ]
-    },
-    {
-      "country_iso": "GB",
-      "procurement_entity": "BELIEVE HOUSING LIMITED",
-      "source_backed_notice_count": 1,
-      "notices": [
-        {
-          "title": "Repairs Framework 2026",
+          "title": "Orchard Leisure Centre Vitality Suite and Mechanical and Electrical Upgrade Works",
           "deadline": "2026-12-18",
-          "notice_url": "https://www.find-tender.service.gov.uk/Notice/107285-2026",
+          "notice_url": "https://www.find-tender.service.gov.uk/Notice/112429-2026",
           "source": "UK Find a Tender"
         }
       ]
     },
     {
       "country_iso": "GB",
-      "procurement_entity": "Cardiff Council",
+      "procurement_entity": "Brighton and Hove City Council",
       "source_backed_notice_count": 1,
       "notices": [
         {
-          "title": "Cardiff Closed Road Circuit Delivery and Operation",
-          "deadline": "2026-12-23",
-          "notice_url": "https://www.find-tender.service.gov.uk/Notice/107331-2026",
+          "title": "Brighton Marina to River Adur Coastal Defence Scheme -Phase Three (Area 2A, Area 2B and 5 Medina Groyne)",
+          "deadline": "2027-01-29",
+          "notice_url": "https://www.find-tender.service.gov.uk/Notice/112720-2026",
+          "source": "UK Find a Tender"
+        }
+      ]
+    },
+    {
+      "country_iso": "GB",
+      "procurement_entity": "Bristol City Council",
+      "source_backed_notice_count": 1,
+      "notices": [
+        {
+          "title": "Asbestos Remediation Services and Air Monitoring Framework",
+          "deadline": "2027-01-15",
+          "notice_url": "https://www.find-tender.service.gov.uk/Notice/112817-2026",
           "source": "UK Find a Tender"
         }
       ]
@@ -2041,6 +2102,19 @@
           "title": "South West Wales Regional Civil Engineering Contractors Framework 2027",
           "deadline": "2026-12-03",
           "notice_url": "https://www.find-tender.service.gov.uk/Notice/109446-2026",
+          "source": "UK Find a Tender"
+        }
+      ]
+    },
+    {
+      "country_iso": "GB",
+      "procurement_entity": "Central Bedfordshire Council",
+      "source_backed_notice_count": 1,
+      "notices": [
+        {
+          "title": "CBC-2107-FW-SK -  Alternative Education and Provision",
+          "deadline": "2026-12-16",
+          "notice_url": "https://www.find-tender.service.gov.uk/Notice/108613-2026",
           "source": "UK Find a Tender"
         }
       ]
@@ -2073,52 +2147,39 @@
     },
     {
       "country_iso": "GB",
-      "procurement_entity": "Department for Infrastructure (DfI)",
+      "procurement_entity": "Derbyshire County Council",
       "source_backed_notice_count": 1,
       "notices": [
         {
-          "title": "ID 5827808 - DfI - Rathlin Island Ferry Service Provision",
-          "deadline": "2027-01-07",
-          "notice_url": "https://www.find-tender.service.gov.uk/Notice/112100-2026",
+          "title": "PLACE1155H   Lime Tree Wood (Beeley) Landslip-   Repair Works",
+          "deadline": "2026-12-07",
+          "notice_url": "https://www.find-tender.service.gov.uk/Notice/111722-2026",
           "source": "UK Find a Tender"
         }
       ]
     },
     {
       "country_iso": "GB",
-      "procurement_entity": "DERBY CITY COUNCIL",
+      "procurement_entity": "Direct Rail Services Limited",
       "source_backed_notice_count": 1,
       "notices": [
         {
-          "title": "TD2431 - For the Provision of a Domestic Abuse Service",
-          "deadline": "2027-01-11",
-          "notice_url": "https://www.contractsfinder.service.gov.uk/Notice/d311c7b6-087f-4e73-86ba-2416fb4cbf86",
-          "source": "UK Contracts Finder"
-        }
-      ]
-    },
-    {
-      "country_iso": "GB",
-      "procurement_entity": "Devon County Council",
-      "source_backed_notice_count": 1,
-      "notices": [
-        {
-          "title": "CP2632-25 Open Light Touch Framework for the Provision of Short Breaks for Disabled Children and Young People in Devon",
-          "deadline": "2026-12-14",
-          "notice_url": "https://www.find-tender.service.gov.uk/Notice/110094-2026",
+          "title": "Wagon Wheelsets Overhaul (ITT)",
+          "deadline": "2026-12-07",
+          "notice_url": "https://www.find-tender.service.gov.uk/Notice/108620-2026",
           "source": "UK Find a Tender"
         }
       ]
     },
     {
       "country_iso": "GB",
-      "procurement_entity": "East of England NHS collaborative Procurement Hub c/o West Suffolk NHS Foundation Trust",
+      "procurement_entity": "Dundee City Council",
       "source_backed_notice_count": 1,
       "notices": [
         {
-          "title": "Clinical Diagnosis and Treatment",
-          "deadline": "2026-12-15",
-          "notice_url": "https://www.find-tender.service.gov.uk/Notice/107056-2026",
+          "title": "Electric Vehicle Charging Infrastructure Management (concession contract)",
+          "deadline": "2026-12-18",
+          "notice_url": "https://www.find-tender.service.gov.uk/Notice/108826-2026",
           "source": "UK Find a Tender"
         }
       ]
@@ -2151,26 +2212,39 @@
     },
     {
       "country_iso": "GB",
-      "procurement_entity": "Ipswich Borough Council",
+      "procurement_entity": "Greater Manchester Combined Authority",
       "source_backed_notice_count": 1,
       "notices": [
         {
-          "title": "Planned Maintenance Contract",
-          "deadline": "2026-12-14",
-          "notice_url": "https://www.find-tender.service.gov.uk/Notice/109960-2026",
+          "title": "GMCA1832 Breathing Apparatus",
+          "deadline": "2027-01-15",
+          "notice_url": "https://www.find-tender.service.gov.uk/Notice/112550-2026",
           "source": "UK Find a Tender"
         }
       ]
     },
     {
       "country_iso": "GB",
-      "procurement_entity": "Lancashire County Council",
+      "procurement_entity": "Herefordshire Council",
       "source_backed_notice_count": 1,
       "notices": [
         {
-          "title": "Plant & Vehicle Hire (Operated & Non-Operated) and Associated Services",
-          "deadline": "2027-01-15",
-          "notice_url": "https://www.find-tender.service.gov.uk/Notice/112348-2026",
+          "title": "Tender for Residential and Nursing Care Home Partnership Framework in Herefordshire",
+          "deadline": "2027-01-04",
+          "notice_url": "https://www.find-tender.service.gov.uk/Notice/108686-2026",
+          "source": "UK Find a Tender"
+        }
+      ]
+    },
+    {
+      "country_iso": "GB",
+      "procurement_entity": "Hertfordshire County Council",
+      "source_backed_notice_count": 1,
+      "notices": [
+        {
+          "title": "TPPL & HCC Vehicle Purchase Framework 2027",
+          "deadline": "2026-12-18",
+          "notice_url": "https://www.find-tender.service.gov.uk/Notice/108528-2026",
           "source": "UK Find a Tender"
         }
       ]
@@ -2190,78 +2264,52 @@
     },
     {
       "country_iso": "GB",
-      "procurement_entity": "Ministry of Defence",
+      "procurement_entity": "Melton Borough Council",
       "source_backed_notice_count": 1,
       "notices": [
         {
-          "title": "Provision of Worldwide Conveyance Services of HM Forces Mail",
-          "deadline": "2027-01-05",
-          "notice_url": "https://www.find-tender.service.gov.uk/Notice/112227-2026",
+          "title": "MBC1685 Events and Markets Delivery Partner for the Stockyard",
+          "deadline": "2026-12-18",
+          "notice_url": "https://www.find-tender.service.gov.uk/Notice/108649-2026",
           "source": "UK Find a Tender"
         }
       ]
     },
     {
       "country_iso": "GB",
-      "procurement_entity": "NETWORK RAIL INFRASTRUCTURE LIMITED",
+      "procurement_entity": "NORTHERN TRAINS LIMITED",
       "source_backed_notice_count": 1,
       "notices": [
         {
-          "title": "Provision of a solution for understanding passenger demand using data and analytics",
-          "deadline": "2027-01-04",
-          "notice_url": "https://www.find-tender.service.gov.uk/Notice/112034-2026",
+          "title": "Provision of Customer Information Solution (CIS) Software, Support & Maintenance",
+          "deadline": "2026-12-14",
+          "notice_url": "https://www.find-tender.service.gov.uk/Notice/108683-2026",
           "source": "UK Find a Tender"
         }
       ]
     },
     {
       "country_iso": "GB",
-      "procurement_entity": "Newcastle City Council",
+      "procurement_entity": "Nottingham City Council",
       "source_backed_notice_count": 1,
       "notices": [
         {
-          "title": "Low rise roofing replacement",
-          "deadline": "2027-01-15",
-          "notice_url": "https://www.find-tender.service.gov.uk/Notice/112197-2026",
+          "title": "Housing Services Adaptations - Specialist Mechanical Lifting Equipment",
+          "deadline": "2026-12-14",
+          "notice_url": "https://www.find-tender.service.gov.uk/Notice/108699-2026",
           "source": "UK Find a Tender"
         }
       ]
     },
     {
       "country_iso": "GB",
-      "procurement_entity": "North East Lincolnshire Borough Council",
+      "procurement_entity": "Oxfordshire County Council",
       "source_backed_notice_count": 1,
       "notices": [
         {
-          "title": "Framework Agreement for the Provision of Facilities Management Repair and Maintenance Services",
-          "deadline": "2027-01-11",
-          "notice_url": "https://www.find-tender.service.gov.uk/Notice/106942-2026",
-          "source": "UK Find a Tender"
-        }
-      ]
-    },
-    {
-      "country_iso": "GB",
-      "procurement_entity": "North Lanarkshire Council",
-      "source_backed_notice_count": 1,
-      "notices": [
-        {
-          "title": "Flexible Framework for Early Learning and Childcare Services in North Lanarkshire 2027-2031",
-          "deadline": "2026-12-11",
-          "notice_url": "https://www.find-tender.service.gov.uk/Notice/109942-2026",
-          "source": "UK Find a Tender"
-        }
-      ]
-    },
-    {
-      "country_iso": "GB",
-      "procurement_entity": "Nuneaton and Bedworth Borough Council",
-      "source_backed_notice_count": 1,
-      "notices": [
-        {
-          "title": "NUN - Windows, Doors and Glazing Replacements",
-          "deadline": "2027-01-15",
-          "notice_url": "https://www.find-tender.service.gov.uk/Notice/112299-2026",
+          "title": "Substance Use Service for Children and Young people",
+          "deadline": "2026-12-22",
+          "notice_url": "https://www.find-tender.service.gov.uk/Notice/112670-2026",
           "source": "UK Find a Tender"
         }
       ]
@@ -2294,6 +2342,45 @@
     },
     {
       "country_iso": "GB",
+      "procurement_entity": "Royal Borough of Kingston Upon Thames",
+      "source_backed_notice_count": 1,
+      "notices": [
+        {
+          "title": "Villiers Road Residual Waste Diversion",
+          "deadline": "2027-01-25",
+          "notice_url": "https://www.find-tender.service.gov.uk/Notice/112699-2026",
+          "source": "UK Find a Tender"
+        }
+      ]
+    },
+    {
+      "country_iso": "GB",
+      "procurement_entity": "Sefton Metropolitan Borough Council",
+      "source_backed_notice_count": 1,
+      "notices": [
+        {
+          "title": "Highways Term Maintenance HM09 - Highways and Structures Minor Works",
+          "deadline": "2027-01-08",
+          "notice_url": "https://www.find-tender.service.gov.uk/Notice/108676-2026",
+          "source": "UK Find a Tender"
+        }
+      ]
+    },
+    {
+      "country_iso": "GB",
+      "procurement_entity": "SEVERN TRENT WATER LIMITED",
+      "source_backed_notice_count": 1,
+      "notices": [
+        {
+          "title": "Active Gas Capture (Digested Sludge Degassing) Solutions",
+          "deadline": "2027-01-15",
+          "notice_url": "https://www.find-tender.service.gov.uk/Notice/108704-2026",
+          "source": "UK Find a Tender"
+        }
+      ]
+    },
+    {
+      "country_iso": "GB",
       "procurement_entity": "Somerset Council",
       "source_backed_notice_count": 1,
       "notices": [
@@ -2307,13 +2394,65 @@
     },
     {
       "country_iso": "GB",
-      "procurement_entity": "SUPPLY CHAIN COORDINATION LIMITED",
+      "procurement_entity": "St George's University Hospitals NHS Foundation Trust",
       "source_backed_notice_count": 1,
       "notices": [
         {
-          "title": "Urology and Bowel Management",
-          "deadline": "2027-01-12",
-          "notice_url": "https://www.find-tender.service.gov.uk/Notice/112046-2026",
+          "title": "Debt Recovery Services - SWL",
+          "deadline": "2026-12-30",
+          "notice_url": "https://www.find-tender.service.gov.uk/Notice/112813-2026",
+          "source": "UK Find a Tender"
+        }
+      ]
+    },
+    {
+      "country_iso": "GB",
+      "procurement_entity": "St Helens Council",
+      "source_backed_notice_count": 1,
+      "notices": [
+        {
+          "title": "021707 - St Helens Healthy Child Programme 0-19 years",
+          "deadline": "2026-12-14",
+          "notice_url": "https://www.find-tender.service.gov.uk/Notice/108616-2026",
+          "source": "UK Find a Tender"
+        }
+      ]
+    },
+    {
+      "country_iso": "GB",
+      "procurement_entity": "Sunderland City Council",
+      "source_backed_notice_count": 1,
+      "notices": [
+        {
+          "title": "Apprenticeship Training",
+          "deadline": "2026-12-11",
+          "notice_url": "https://www.find-tender.service.gov.uk/Notice/108549-2026",
+          "source": "UK Find a Tender"
+        }
+      ]
+    },
+    {
+      "country_iso": "GB",
+      "procurement_entity": "The Council of the City of Wakefield",
+      "source_backed_notice_count": 1,
+      "notices": [
+        {
+          "title": "Flexible Framework Agreement for the Provision of Home Care Services",
+          "deadline": "2026-12-14",
+          "notice_url": "https://www.find-tender.service.gov.uk/Notice/108685-2026",
+          "source": "UK Find a Tender"
+        }
+      ]
+    },
+    {
+      "country_iso": "GB",
+      "procurement_entity": "The North Yorkshire Council",
+      "source_backed_notice_count": 1,
+      "notices": [
+        {
+          "title": "Sun Pavilion Catering Contract",
+          "deadline": "2027-01-04",
+          "notice_url": "https://www.find-tender.service.gov.uk/Notice/112718-2026",
           "source": "UK Find a Tender"
         }
       ]
@@ -2333,19 +2472,6 @@
     },
     {
       "country_iso": "GB",
-      "procurement_entity": "UK Fusion Energy Ltd",
-      "source_backed_notice_count": 1,
-      "notices": [
-        {
-          "title": "STEP Engineering System Partners Procurement",
-          "deadline": "2027-01-29",
-          "notice_url": "https://www.find-tender.service.gov.uk/Notice/107283-2026",
-          "source": "UK Find a Tender"
-        }
-      ]
-    },
-    {
-      "country_iso": "GB",
       "procurement_entity": "VIA EAST MIDLANDS LIMITED",
       "source_backed_notice_count": 1,
       "notices": [
@@ -2353,6 +2479,19 @@
           "title": "Civils Delivery Partnership",
           "deadline": "2027-01-15",
           "notice_url": "https://www.find-tender.service.gov.uk/Notice/112542-2026",
+          "source": "UK Find a Tender"
+        }
+      ]
+    },
+    {
+      "country_iso": "GB",
+      "procurement_entity": "VIRANO FRAMEWORKS LTD",
+      "source_backed_notice_count": 1,
+      "notices": [
+        {
+          "title": "Virano - ICT Framework",
+          "deadline": "2026-12-15",
+          "notice_url": "https://www.find-tender.service.gov.uk/Notice/108588-2026",
           "source": "UK Find a Tender"
         }
       ]
@@ -2380,19 +2519,6 @@
           "deadline": "2026-12-18",
           "notice_url": "https://www.contractsfinder.service.gov.uk/Notice/afd07786-47ca-48b3-9ea9-8518b0e5a29a",
           "source": "UK Contracts Finder"
-        }
-      ]
-    },
-    {
-      "country_iso": "GB",
-      "procurement_entity": "West Sussex County Council",
-      "source_backed_notice_count": 1,
-      "notices": [
-        {
-          "title": "Apprenticeship Suppliers Flexible Framework",
-          "deadline": "2027-01-01",
-          "notice_url": "https://www.find-tender.service.gov.uk/Notice/112313-2026",
-          "source": "UK Find a Tender"
         }
       ]
     },
@@ -2626,6 +2752,19 @@
           "title": "CAPEX management agent",
           "deadline": "2026-12-07",
           "notice_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00369259",
+          "source": "World Bank"
+        }
+      ]
+    },
+    {
+      "country_iso": "KH",
+      "procurement_entity": "Ministry of Education Youth and Sport",
+      "source_backed_notice_count": 1,
+      "notices": [
+        {
+          "title": "Construction of a complex building at ITC",
+          "deadline": "2026-12-04",
+          "notice_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00476260",
           "source": "World Bank"
         }
       ]
@@ -3047,28 +3186,15 @@
       ]
     },
     {
-      "country_iso": "MV",
-      "procurement_entity": "Ministry of Homeland Security, Labour and Technology",
+      "country_iso": "MT",
+      "procurement_entity": "European Union Agency for Asylum",
       "source_backed_notice_count": 1,
       "notices": [
         {
-          "title": "Procurement of equipment to monitor the Quality of Services (QoS) of mobile broadband Services",
-          "deadline": "2026-12-16",
-          "notice_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00479247",
-          "source": "World Bank"
-        }
-      ]
-    },
-    {
-      "country_iso": "MW",
-      "procurement_entity": "Department of Economic Planning and Development",
-      "source_backed_notice_count": 1,
-      "notices": [
-        {
-          "title": "Consultancy Services to support scaling of the Disaster Risk Management Information Management System (DRMIS) in selected districts",
-          "deadline": "2026-12-14",
-          "notice_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00483921",
-          "source": "World Bank"
+          "title": "Higher education services – Provision of Academic Services for the European Executive Master’s in Asylum and Reception Management",
+          "deadline": "2027-01-14",
+          "notice_url": "https://ted.europa.eu/en/notice/-/detail/788044-2026",
+          "source": "EU TED"
         }
       ]
     },
@@ -3107,19 +3233,6 @@
           "title": "Consultancy Services for Detailed Engineering Design for Construction of Municipal Roads and Stormwater System",
           "deadline": "2026-12-04",
           "notice_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00481009",
-          "source": "World Bank"
-        }
-      ]
-    },
-    {
-      "country_iso": "MZ",
-      "procurement_entity": "Ministry of Transport and Logistics",
-      "source_backed_notice_count": 1,
-      "notices": [
-        {
-          "title": "Consultancy services for Assessment of Climate Vulnerability along the Nacala Corridor and Supervision of Civil Works.",
-          "deadline": "2026-12-18",
-          "notice_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00477039",
           "source": "World Bank"
         }
       ]
@@ -3957,5 +4070,5 @@
       ]
     }
   ],
-  "country_count": 81
+  "country_count": 79
 }
