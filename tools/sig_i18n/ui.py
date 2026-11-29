@@ -13,6 +13,7 @@ R = [
 ("심슨 가족 '예측'설","Simpsons ‘predictions’","‘Predicciones’ de Los Simpson","‘Prédictions’ des Simpson","‘تنبؤات’ عائلة سيمبسون","‘Tiên đoán’ của Simpsons","‘Ramalan’ The Simpsons"),
 ("7인 전망 시나리오","Seven outlooks · scenarios","Siete perspectivas · escenarios","Sept perspectives · scénarios","سبع رؤى · سيناريوهات","7 nhận định · kịch bản","7 pandangan · skenario"),
 ("읽는 법·출처","How to read · sources","Cómo leer · fuentes","Mode d’emploi · sources","طريقة القراءة · المصادر","Cách đọc · nguồn","Cara membaca · sumber"),
+("2027 핵심","2027 key","2027: lo clave","2027 : l’essentiel","2027: الأهم","2027: trọng tâm","2027: inti"),
 ("대응 솔루션","Practical response","Respuesta práctica","Réponse pratique","الاستجابة العملية","Ứng phó thực tế","Respons praktis"),
 ("읽는 법 · 출처","How to read · sources","Cómo leer · fuentes","Mode d’emploi · sources","طريقة القراءة · المصادر","Cách đọc · nguồn","Cara membaca · sumber"),
 ("표지와 풍자,<br>사람들은 어떻게 읽었을까","Covers and satire:<br>how people read them","Portadas y sátira:<br>cómo las leyó la gente","Couvertures et satire :<br>comment le public les a lues","الأغلفة والسخرية:<br>كيف قرأها الناس","Bìa báo và châm biếm:<br>mọi người đã đọc thế nào","Sampul dan satire:<br>bagaimana orang membacanya"),
