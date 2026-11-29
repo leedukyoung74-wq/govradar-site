@@ -14,7 +14,7 @@ OLD = re.compile(r'<link\b[^>]*\brel=["\'](?:shortcut icon|icon|apple-touch-icon
 FLAG = '<script src="/assets/flagfix.js" defer></script>'
 
 def main():
-    for f in ("gr-icon-32.png", "gr-icon-180.png", "gr-icon-512.png", "flagfix.js", "newsbox.js", "livesum.js"):
+    for f in ("gr-icon-32.png", "gr-icon-180.png", "gr-icon-512.png", "flagfix.js", "newsbox.js", "livesum.js", "cfacts.js", "embed.js"):
         src = os.path.join(ROOT, "cf", "extra", "assets", f)
         if os.path.exists(src): shutil.copy(src, os.path.join(PUB, "assets", f))
     try:
@@ -50,6 +50,8 @@ def main():
                 t = t.replace("</body>", '<script src="/assets/livesum.js" defer></script></body>', 1)
             if "data-newsbox" in t and "/assets/newsbox.js" not in t and "</body>" in t:
                 t = t.replace("</body>", '<script src="/assets/newsbox.js" defer></script></body>', 1)
+            if 'data-newsbox="c:' in t and "/assets/cfacts.js" not in t and "</body>" in t:  # 나라 페이지: 무료 공개 자료 자동 지표 (2026-11-29)
+                t = t.replace("</body>", '<script src="/assets/cfacts.js" defer></script></body>', 1)
             if "/assets/flagfix.js" not in t and "default-src 'none'" not in t:  # 엄격한 보안 정책 페이지(고객지원)는 국기 꾸밈 생략
                 t = t.replace("</head>", FLAG + "</head>", 1) if "</head>" in t else t
             if t != s:
