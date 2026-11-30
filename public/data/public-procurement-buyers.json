@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-11-29T14:17:33.460987+00:00",
+  "generated_at_utc": "2026-11-30T04:39:42.753222+00:00",
   "type": "source_backed_public_procurement_organisations",
   "not_commercial_buyer_directory": true,
   "disclaimer_ko": "공식 공개 조달공고의 발주기관 목록입니다. 상업 수입 바이어·거래 의사·연락처 또는 현재 입찰 가능 상태를 보증하지 않습니다. 원문에서 재확인하세요.",
@@ -262,6 +262,43 @@
           "deadline": "2026-12-09",
           "notice_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00484351",
           "source": "World Bank"
+        }
+      ]
+    },
+    {
+      "country_iso": "MT",
+      "procurement_entity": "Department of Contracts",
+      "source_backed_notice_count": 5,
+      "notices": [
+        {
+          "title": "Supply services of office personnel – CT2381/2026 - SERVICES – TENDER FOR THE PROVISION OF SECURITY SERVICES FOR THE COURT SERVICES AGENCY",
+          "deadline": "2026-12-01",
+          "notice_url": "https://ted.europa.eu/en/notice/-/detail/789855-2026",
+          "source": "EU TED"
+        },
+        {
+          "title": "Pharmaceutical products – CT2343/2026 - FRAMEWORK CONTRACT FOR THE SUPPLY OF ELTROMBOPAG 25 MG TABLETS",
+          "deadline": "2026-12-09",
+          "notice_url": "https://ted.europa.eu/en/notice/-/detail/784320-2026",
+          "source": "EU TED"
+        },
+        {
+          "title": "Site preparation work – CT3056/2026 - TENDER FOR THE DESIGN, BUILD, SUPPLY AND INSTALLATION OF AN ENERGY EFFICIENT AND ENVIRONMENTALLY SUSTAINABLE FOOD INNOVATION HUB FOR THE MALTA FOOD AGENCY",
+          "deadline": "2026-12-14",
+          "notice_url": "https://ted.europa.eu/en/notice/-/detail/766725-2026",
+          "source": "EU TED"
+        },
+        {
+          "title": "Computer equipment and supplies – CT/5076/2026 - Framework Contract for the Supply and Delivery of Various IT Energy Efficient Peripherals to various Contracting Authorities (Government Departments and Entities)",
+          "deadline": "2026-12-17",
+          "notice_url": "https://ted.europa.eu/en/notice/-/detail/790833-2026",
+          "source": "EU TED"
+        },
+        {
+          "title": "Medical equipments, pharmaceuticals and personal care products – CT2197/2026 - FRAMEWORK CONTRACT FOR THE SUPPLY OF TOTAL KNEE REPLACEMENT SYSTEM PPU",
+          "deadline": "2027-01-27",
+          "notice_url": "https://ted.europa.eu/en/notice/-/detail/783731-2026",
+          "source": "EU TED"
         }
       ]
     },
@@ -582,6 +619,31 @@
       ]
     },
     {
+      "country_iso": "GB",
+      "procurement_entity": "Caledonian Maritime Assets Ltd (Utility)",
+      "source_backed_notice_count": 3,
+      "notices": [
+        {
+          "title": "Contractor Services Framework Agreement",
+          "deadline": "2027-01-22",
+          "notice_url": "https://www.find-tender.service.gov.uk/Notice/110327-2026",
+          "source": "UK Find a Tender"
+        },
+        {
+          "title": "Contractor Services Framework Agreement",
+          "deadline": "2027-01-22",
+          "notice_url": "https://www.find-tender.service.gov.uk/Notice/110268-2026",
+          "source": "UK Find a Tender"
+        },
+        {
+          "title": "Contractor Services Framework Agreement",
+          "deadline": "2027-01-22",
+          "notice_url": "https://www.find-tender.service.gov.uk/Notice/110266-2026",
+          "source": "UK Find a Tender"
+        }
+      ]
+    },
+    {
       "country_iso": "MK",
       "procurement_entity": "PHI UNIVERSITY CLINIC FOR CARDIOLOGY AND CARDIOVASCULAR SURGERY NATIONAL CENTER FOR CARDIOVASCULAR DISEASES",
       "source_backed_notice_count": 3,
@@ -602,31 +664,6 @@
           "title": "Medical equipments, pharmaceuticals and personal care products – Integrated systemic perfusion system designed for an extracorporeal circulation machine.",
           "deadline": "2026-12-07",
           "notice_url": "https://ted.europa.eu/en/notice/-/detail/778035-2026",
-          "source": "EU TED"
-        }
-      ]
-    },
-    {
-      "country_iso": "MT",
-      "procurement_entity": "Department of Contracts",
-      "source_backed_notice_count": 3,
-      "notices": [
-        {
-          "title": "Pharmaceutical products – CT2343/2026 - FRAMEWORK CONTRACT FOR THE SUPPLY OF ELTROMBOPAG 25 MG TABLETS",
-          "deadline": "2026-12-09",
-          "notice_url": "https://ted.europa.eu/en/notice/-/detail/784320-2026",
-          "source": "EU TED"
-        },
-        {
-          "title": "Site preparation work – CT3056/2026 - TENDER FOR THE DESIGN, BUILD, SUPPLY AND INSTALLATION OF AN ENERGY EFFICIENT AND ENVIRONMENTALLY SUSTAINABLE FOOD INNOVATION HUB FOR THE MALTA FOOD AGENCY",
-          "deadline": "2026-12-14",
-          "notice_url": "https://ted.europa.eu/en/notice/-/detail/766725-2026",
-          "source": "EU TED"
-        },
-        {
-          "title": "Medical equipments, pharmaceuticals and personal care products – CT2197/2026 - FRAMEWORK CONTRACT FOR THE SUPPLY OF TOTAL KNEE REPLACEMENT SYSTEM PPU",
-          "deadline": "2027-01-27",
-          "notice_url": "https://ted.europa.eu/en/notice/-/detail/783731-2026",
           "source": "EU TED"
         }
       ]
@@ -745,44 +782,6 @@
       ]
     },
     {
-      "country_iso": "AT",
-      "procurement_entity": "IT-Services der Sozialversicherung GmbH",
-      "source_backed_notice_count": 2,
-      "notices": [
-        {
-          "title": "Business services: law, marketing, consulting, recruitment, printing and security – Organisationsberatung 2026",
-          "deadline": "2026-12-07",
-          "notice_url": "https://ted.europa.eu/en/notice/-/detail/755708-2026",
-          "source": "EU TED"
-        },
-        {
-          "title": "IT services: consulting, software development, Internet and support – DWH-Dienstleistungen 2026",
-          "deadline": "2026-12-11",
-          "notice_url": "https://ted.europa.eu/en/notice/-/detail/765114-2026",
-          "source": "EU TED"
-        }
-      ]
-    },
-    {
-      "country_iso": "BE",
-      "procurement_entity": "European Commission, DG BUDG - Budget",
-      "source_backed_notice_count": 2,
-      "notices": [
-        {
-          "title": "Belgium, Latvia, Germany, France, Romania, Denmark, Spain, Italy, Ireland, Luxembourg, Slovakia, Hungary, Malta, Netherlands, Greece, Austria, Slovenia, Estonia, Portugal – IT services: consulting, software development, ",
-          "deadline": "2026-11-30",
-          "notice_url": "https://ted.europa.eu/en/notice/-/detail/755875-2026",
-          "source": "EU TED"
-        },
-        {
-          "title": "Belgium, Latvia, Germany, Spain, France, Poland, Sweden, Finland, Romania, Denmark, Italy, Ireland, Luxembourg, Slovakia, Portugal, Netherlands, Hungary, Malta, Greece, Austria, Slovenia, Estonia – Accounting and auditin",
-          "deadline": "2026-11-30",
-          "notice_url": "https://ted.europa.eu/en/notice/-/detail/778712-2026",
-          "source": "EU TED"
-        }
-      ]
-    },
-    {
       "country_iso": "BI",
       "procurement_entity": "Ministry of Communication, Information Technology and Media - Executive Secretariat for ICT (SETIC)",
       "source_backed_notice_count": 2,
@@ -797,25 +796,6 @@
           "title": "Acquisition d'une plateforme d'interopérabilité gouvernementale intégrant un système PKI (Infrastructure à clés publiques)",
           "deadline": "2027-01-11",
           "notice_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00482177",
-          "source": "World Bank"
-        }
-      ]
-    },
-    {
-      "country_iso": "BZ",
-      "procurement_entity": "SOCIAL INVESTMENT FUND",
-      "source_backed_notice_count": 2,
-      "notices": [
-        {
-          "title": "Supply and delivery of Tractors and small machinery for MAFSNGI Central Farm and SIRDI.",
-          "deadline": "2026-12-07",
-          "notice_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00477520",
-          "source": "World Bank"
-        },
-        {
-          "title": "Supply and delivery of additional biological agents for SIRDI.",
-          "deadline": "2026-12-08",
-          "notice_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00477506",
           "source": "World Bank"
         }
       ]
@@ -841,13 +821,32 @@
     },
     {
       "country_iso": "DK",
+      "procurement_entity": "Danish Ministry of Defence Acquisition and Logistics Organisation",
+      "source_backed_notice_count": 2,
+      "notices": [
+        {
+          "title": "Installation services (except software) – El- og Smedearbejde til Forsvarets sejlende enheder",
+          "deadline": "2026-11-30",
+          "notice_url": "https://ted.europa.eu/en/notice/-/detail/763160-2026",
+          "source": "EU TED"
+        },
+        {
+          "title": "Installation services (except software) – El- og Smedearbejde til Forsvarets sejlende enheder",
+          "deadline": "2026-11-30",
+          "notice_url": "https://ted.europa.eu/en/notice/-/detail/790739-2026",
+          "source": "EU TED"
+        }
+      ]
+    },
+    {
+      "country_iso": "DK",
       "procurement_entity": "Odense Kommune",
       "source_backed_notice_count": 2,
       "notices": [
         {
-          "title": "Road-maintenance works – Belægninger-åbent land",
-          "deadline": "2026-12-30",
-          "notice_url": "https://ted.europa.eu/en/notice/-/detail/753627-2026",
+          "title": "Rat-disinfestation services – Rottebekæmpelse",
+          "deadline": "2026-12-14",
+          "notice_url": "https://ted.europa.eu/en/notice/-/detail/792443-2026",
           "source": "EU TED"
         },
         {
@@ -897,6 +896,25 @@
       ]
     },
     {
+      "country_iso": "ES",
+      "procurement_entity": "Junta de Gobierno Local del Ayuntamiento de Ávila",
+      "source_backed_notice_count": 2,
+      "notices": [
+        {
+          "title": "Petroleum products, fuel, electricity and other sources of energy – Servicios energéticos para la gestión energética del alumbrado público exterior y sus infraestructuras asociadas en el municipio de Ávila, con prestacio",
+          "deadline": "2026-12-15",
+          "notice_url": "https://ted.europa.eu/en/notice/-/detail/786497-2026",
+          "source": "EU TED"
+        },
+        {
+          "title": "Petroleum products, fuel, electricity and other sources of energy – Servicios energéticos para la gestión energética del alumbrado público exterior y sus infraestructuras asociadas en el municipio de Ávila, con prestacio",
+          "deadline": "2026-12-15",
+          "notice_url": "https://ted.europa.eu/en/notice/-/detail/792421-2026",
+          "source": "EU TED"
+        }
+      ]
+    },
+    {
       "country_iso": "GA",
       "procurement_entity": "COMMISSION NATIONALE DES TIPPEE",
       "source_backed_notice_count": 2,
@@ -912,25 +930,6 @@
           "deadline": "2026-12-04",
           "notice_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00481677",
           "source": "World Bank"
-        }
-      ]
-    },
-    {
-      "country_iso": "GB",
-      "procurement_entity": "Derby City Council",
-      "source_backed_notice_count": 2,
-      "notices": [
-        {
-          "title": "TD2431 - For the Provision of a Domestic Abuse Service",
-          "deadline": "2027-01-11",
-          "notice_url": "https://www.find-tender.service.gov.uk/Notice/112678-2026",
-          "source": "UK Find a Tender"
-        },
-        {
-          "title": "TD2431 - For the Provision of a Domestic Abuse Service",
-          "deadline": "2027-01-11",
-          "notice_url": "https://www.contractsfinder.service.gov.uk/Notice/d311c7b6-087f-4e73-86ba-2416fb4cbf86",
-          "source": "UK Contracts Finder"
         }
       ]
     },
@@ -1088,25 +1087,6 @@
     },
     {
       "country_iso": "MZ",
-      "procurement_entity": "Ministry of Health",
-      "source_backed_notice_count": 2,
-      "notices": [
-        {
-          "title": "Consulting and supervision of rehabilitation works for ANARME.",
-          "deadline": "2026-12-02",
-          "notice_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00464431",
-          "source": "World Bank"
-        },
-        {
-          "title": "Procurement and distribution of NCDs materials",
-          "deadline": "2026-12-04",
-          "notice_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00479873",
-          "source": "World Bank"
-        }
-      ]
-    },
-    {
-      "country_iso": "MZ",
       "procurement_entity": "Ministry of Transport and Logistics",
       "source_backed_notice_count": 2,
       "notices": [
@@ -1215,6 +1195,25 @@
           "title": "Procurement of IT Equipment / Gadgets for the Implementation of DHIS-2 Daily Reporting in remaining 28 Districts of Sindh",
           "deadline": "2026-12-17",
           "notice_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00481855",
+          "source": "World Bank"
+        }
+      ]
+    },
+    {
+      "country_iso": "PK",
+      "procurement_entity": "Sindh Social Protection Authority",
+      "source_backed_notice_count": 2,
+      "notices": [
+        {
+          "title": "Hiring of Media Communications Firm",
+          "deadline": "2026-12-17",
+          "notice_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00484382",
+          "source": "World Bank"
+        },
+        {
+          "title": "Hiring of Social Mobilization Firm",
+          "deadline": "2026-12-17",
+          "notice_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00483435",
           "source": "World Bank"
         }
       ]
@@ -1470,6 +1469,19 @@
       ]
     },
     {
+      "country_iso": "AT",
+      "procurement_entity": "IT-Services der Sozialversicherung GmbH",
+      "source_backed_notice_count": 1,
+      "notices": [
+        {
+          "title": "IT services: consulting, software development, Internet and support – DWH-Dienstleistungen 2026",
+          "deadline": "2026-12-11",
+          "notice_url": "https://ted.europa.eu/en/notice/-/detail/765114-2026",
+          "source": "EU TED"
+        }
+      ]
+    },
+    {
       "country_iso": "BA",
       "procurement_entity": "Ministry of Agriculture, Projects Coordination Unit",
       "source_backed_notice_count": 1,
@@ -1479,19 +1491,6 @@
           "deadline": "2027-01-21",
           "notice_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00484237",
           "source": "World Bank"
-        }
-      ]
-    },
-    {
-      "country_iso": "BA",
-      "procurement_entity": "Public Institution Healthcare center Ljubuški",
-      "source_backed_notice_count": 1,
-      "notices": [
-        {
-          "title": "Medical equipments – Contract notice- supply for digital x-ray and 4D ultrasound with gynecological probe",
-          "deadline": "2026-12-14",
-          "notice_url": "https://ted.europa.eu/en/notice/-/detail/713440-2026",
-          "source": "EU TED"
         }
       ]
     },
@@ -1536,6 +1535,19 @@
     },
     {
       "country_iso": "BD",
+      "procurement_entity": "Local Government Division",
+      "source_backed_notice_count": 1,
+      "notices": [
+        {
+          "title": "Procurement of Equipment and Material for Public Health lab (Food Testing Lab in DSCC & CCC)",
+          "deadline": "2026-12-17",
+          "notice_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00484368",
+          "source": "World Bank"
+        }
+      ]
+    },
+    {
+      "country_iso": "BD",
       "procurement_entity": "Palli Karma-Sahayak Foundation",
       "source_backed_notice_count": 1,
       "notices": [
@@ -1556,6 +1568,19 @@
           "title": "Research and experimental development services – Assistance mechanism on Maritime Spatial Planning (MSP)",
           "deadline": "2027-01-18",
           "notice_url": "https://ted.europa.eu/en/notice/-/detail/779622-2026",
+          "source": "EU TED"
+        }
+      ]
+    },
+    {
+      "country_iso": "BE",
+      "procurement_entity": "European Commission, DG BUDG - Budget",
+      "source_backed_notice_count": 1,
+      "notices": [
+        {
+          "title": "Belgium, Latvia, Germany, Spain, France, Poland, Sweden, Finland, Romania, Denmark, Italy, Ireland, Luxembourg, Slovakia, Portugal, Netherlands, Hungary, Malta, Greece, Austria, Slovenia, Estonia – Accounting and auditin",
+          "deadline": "2026-11-30",
+          "notice_url": "https://ted.europa.eu/en/notice/-/detail/778712-2026",
           "source": "EU TED"
         }
       ]
@@ -1808,6 +1833,19 @@
       ]
     },
     {
+      "country_iso": "CY",
+      "procurement_entity": "State Health Services Organization",
+      "source_backed_notice_count": 1,
+      "notices": [
+        {
+          "title": "Insurance services – Tender for the Provision of Services for Medical Malpractice Insurance",
+          "deadline": "2026-12-15",
+          "notice_url": "https://ted.europa.eu/en/notice/-/detail/791341-2026",
+          "source": "EU TED"
+        }
+      ]
+    },
+    {
       "country_iso": "DJ",
       "procurement_entity": "Ministry of Economy and Finances in charge of Industry",
       "source_backed_notice_count": 1,
@@ -1817,58 +1855,6 @@
           "deadline": "2026-12-08",
           "notice_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00481634",
           "source": "World Bank"
-        }
-      ]
-    },
-    {
-      "country_iso": "DK",
-      "procurement_entity": "Aalborg Service A/S",
-      "source_backed_notice_count": 1,
-      "notices": [
-        {
-          "title": "Construction structures and materials; auxiliary products to construction (except electric apparatus) – Rammeaftale - prærør og muffemontage til Aalborg Forsyning",
-          "deadline": "2026-12-03",
-          "notice_url": "https://ted.europa.eu/en/notice/-/detail/756119-2026",
-          "source": "EU TED"
-        }
-      ]
-    },
-    {
-      "country_iso": "DK",
-      "procurement_entity": "Danish Ministry of Defence Acquisition and Logistics Organisation",
-      "source_backed_notice_count": 1,
-      "notices": [
-        {
-          "title": "Installation services (except software) – El- og Smedearbejde til Forsvarets sejlende enheder",
-          "deadline": "2026-11-30",
-          "notice_url": "https://ted.europa.eu/en/notice/-/detail/763160-2026",
-          "source": "EU TED"
-        }
-      ]
-    },
-    {
-      "country_iso": "DK",
-      "procurement_entity": "Ishøj Kommune",
-      "source_backed_notice_count": 1,
-      "notices": [
-        {
-          "title": "Health and social work services – Genudbud af hjemmepleje og helhedspleje i Ishøj kommune",
-          "deadline": "2026-12-01",
-          "notice_url": "https://ted.europa.eu/en/notice/-/detail/757774-2026",
-          "source": "EU TED"
-        }
-      ]
-    },
-    {
-      "country_iso": "DK",
-      "procurement_entity": "Københavns Kommune - Klima-, Miljø- og Teknikforvaltningen",
-      "source_backed_notice_count": 1,
-      "notices": [
-        {
-          "title": "Repair and maintenance services of rolling stock – Reparation og vedligeholdelse af Københavns Kommunes driftsmateriel",
-          "deadline": "2026-12-03",
-          "notice_url": "https://ted.europa.eu/en/notice/-/detail/771310-2026",
-          "source": "EU TED"
         }
       ]
     },
@@ -1900,13 +1886,13 @@
     },
     {
       "country_iso": "ES",
-      "procurement_entity": "Ayuntamiento de Errenteria - Ayuntamiento de Errenteria",
+      "procurement_entity": "Consejo de Gobierno Insular del Cabildo Insular de Tenerife",
       "source_backed_notice_count": 1,
       "notices": [
         {
-          "title": "Street-cleaning and sweeping services – Servicio de limpieza viaria y de recogida y transporte de residuos urbanos en Errenteria",
-          "deadline": "2026-11-30",
-          "notice_url": "https://ted.europa.eu/en/notice/-/detail/756356-2026",
+          "title": "Planting and maintenance services of green areas – Contrato mixto de conservación, mantenimiento y mejora de las zonas verdes en las carreteras de gestión insular. Zonas: Metropolitana, Norte, Sur y Oeste, respetivamente",
+          "deadline": "2026-12-16",
+          "notice_url": "https://ted.europa.eu/en/notice/-/detail/791092-2026",
           "source": "EU TED"
         }
       ]
@@ -1939,13 +1925,13 @@
     },
     {
       "country_iso": "ES",
-      "procurement_entity": "Junta de Gobierno Local del Ayuntamiento de Ávila",
+      "procurement_entity": "European Union Intellectual Property Office",
       "source_backed_notice_count": 1,
       "notices": [
         {
-          "title": "Petroleum products, fuel, electricity and other sources of energy – Servicios energéticos para la gestión energética del alumbrado público exterior y sus infraestructuras asociadas en el municipio de Ávila, con prestacio",
-          "deadline": "2026-12-15",
-          "notice_url": "https://ted.europa.eu/en/notice/-/detail/786497-2026",
+          "title": "Systems and technical consultancy services – Services of project management and architecture in the field of information technology",
+          "deadline": "2026-12-10",
+          "notice_url": "https://ted.europa.eu/en/notice/-/detail/771321-2026",
           "source": "EU TED"
         }
       ]
@@ -1991,26 +1977,13 @@
     },
     {
       "country_iso": "FR",
-      "procurement_entity": "CENTRE HOSPITALIER REGIONAL UNIVERSITAIRE DE NANCY",
+      "procurement_entity": "Conseil Départemental du Nord",
       "source_backed_notice_count": 1,
       "notices": [
         {
-          "title": "Dairy products – FOURNITURE DE PRODUITS LAITIERS ET OVOPRODUITS",
-          "deadline": "2026-11-30",
-          "notice_url": "https://ted.europa.eu/en/notice/-/detail/754938-2026",
-          "source": "EU TED"
-        }
-      ]
-    },
-    {
-      "country_iso": "FR",
-      "procurement_entity": "Conseil Départemental de la Charente",
-      "source_backed_notice_count": 1,
-      "notices": [
-        {
-          "title": "Road-repair works – Fourniture, transport et mise en oeuvre de graves-émulsion pour l'entretien des routes départementales du département de la Charente",
-          "deadline": "2026-11-30",
-          "notice_url": "https://ted.europa.eu/en/notice/-/detail/752695-2026",
+          "title": "Engineering works and construction works – Accords-cadres de travaux d'entretien spécialisés, de réparation et de reconstruction sur les structures et équipements des ouvrages d'art du Département du Nord",
+          "deadline": "2026-12-07",
+          "notice_url": "https://ted.europa.eu/en/notice/-/detail/768522-2026",
           "source": "EU TED"
         }
       ]
@@ -2043,6 +2016,19 @@
     },
     {
       "country_iso": "GB",
+      "procurement_entity": "Aberdeen City Council",
+      "source_backed_notice_count": 1,
+      "notices": [
+        {
+          "title": "Aberdeen Destination Marketing, Development and Convention Bureau Service",
+          "deadline": "2027-01-15",
+          "notice_url": "https://www.find-tender.service.gov.uk/Notice/110342-2026",
+          "source": "UK Find a Tender"
+        }
+      ]
+    },
+    {
+      "country_iso": "GB",
       "procurement_entity": "Anglian Water Services Limited",
       "source_backed_notice_count": 1,
       "notices": [
@@ -2056,39 +2042,13 @@
     },
     {
       "country_iso": "GB",
-      "procurement_entity": "Armagh City Banbridge and Craigavon Borough Council",
+      "procurement_entity": "BROMFORD FLAGSHIP LIVEWEST LIMITED",
       "source_backed_notice_count": 1,
       "notices": [
         {
-          "title": "Orchard Leisure Centre Vitality Suite and Mechanical and Electrical Upgrade Works",
+          "title": "Cyclical Decoration and Pre-Decoration Repairs - West region of Bromford Flagship LiveWest",
           "deadline": "2026-12-18",
-          "notice_url": "https://www.find-tender.service.gov.uk/Notice/112429-2026",
-          "source": "UK Find a Tender"
-        }
-      ]
-    },
-    {
-      "country_iso": "GB",
-      "procurement_entity": "Brighton and Hove City Council",
-      "source_backed_notice_count": 1,
-      "notices": [
-        {
-          "title": "Brighton Marina to River Adur Coastal Defence Scheme -Phase Three (Area 2A, Area 2B and 5 Medina Groyne)",
-          "deadline": "2027-01-29",
-          "notice_url": "https://www.find-tender.service.gov.uk/Notice/112720-2026",
-          "source": "UK Find a Tender"
-        }
-      ]
-    },
-    {
-      "country_iso": "GB",
-      "procurement_entity": "Bristol City Council",
-      "source_backed_notice_count": 1,
-      "notices": [
-        {
-          "title": "Asbestos Remediation Services and Air Monitoring Framework",
-          "deadline": "2027-01-15",
-          "notice_url": "https://www.find-tender.service.gov.uk/Notice/112817-2026",
+          "notice_url": "https://www.find-tender.service.gov.uk/Notice/110149-2026",
           "source": "UK Find a Tender"
         }
       ]
@@ -2108,32 +2068,6 @@
     },
     {
       "country_iso": "GB",
-      "procurement_entity": "Central Bedfordshire Council",
-      "source_backed_notice_count": 1,
-      "notices": [
-        {
-          "title": "CBC-2107-FW-SK -  Alternative Education and Provision",
-          "deadline": "2026-12-16",
-          "notice_url": "https://www.find-tender.service.gov.uk/Notice/108613-2026",
-          "source": "UK Find a Tender"
-        }
-      ]
-    },
-    {
-      "country_iso": "GB",
-      "procurement_entity": "Clyde Gateway Developments Limited",
-      "source_backed_notice_count": 1,
-      "notices": [
-        {
-          "title": "Strategic Development and Investment Partner Opportunity, Shawfield, Glasgow",
-          "deadline": "2027-01-08",
-          "notice_url": "https://www.find-tender.service.gov.uk/Notice/112723-2026",
-          "source": "UK Find a Tender"
-        }
-      ]
-    },
-    {
-      "country_iso": "GB",
       "procurement_entity": "Colchester City Council",
       "source_backed_notice_count": 1,
       "notices": [
@@ -2141,6 +2075,19 @@
           "title": "GB-Colchester: 0509-PA - Replacement Windows & Doors of Housing Stock",
           "deadline": "2026-12-18",
           "notice_url": "https://www.contractsfinder.service.gov.uk/Notice/6406ee4d-d158-4ae1-81d9-c874094fbd10",
+          "source": "UK Contracts Finder"
+        }
+      ]
+    },
+    {
+      "country_iso": "GB",
+      "procurement_entity": "DERBY CITY COUNCIL",
+      "source_backed_notice_count": 1,
+      "notices": [
+        {
+          "title": "TD2431 - For the Provision of a Domestic Abuse Service",
+          "deadline": "2027-01-11",
+          "notice_url": "https://www.contractsfinder.service.gov.uk/Notice/d311c7b6-087f-4e73-86ba-2416fb4cbf86",
           "source": "UK Contracts Finder"
         }
       ]
@@ -2160,6 +2107,19 @@
     },
     {
       "country_iso": "GB",
+      "procurement_entity": "Devon County Council",
+      "source_backed_notice_count": 1,
+      "notices": [
+        {
+          "title": "CP2632-25 Open Light Touch Framework for the Provision of Short Breaks for Disabled Children and Young People in Devon",
+          "deadline": "2026-12-14",
+          "notice_url": "https://www.find-tender.service.gov.uk/Notice/110094-2026",
+          "source": "UK Find a Tender"
+        }
+      ]
+    },
+    {
+      "country_iso": "GB",
       "procurement_entity": "Direct Rail Services Limited",
       "source_backed_notice_count": 1,
       "notices": [
@@ -2167,32 +2127,6 @@
           "title": "Wagon Wheelsets Overhaul (ITT)",
           "deadline": "2026-12-07",
           "notice_url": "https://www.find-tender.service.gov.uk/Notice/108620-2026",
-          "source": "UK Find a Tender"
-        }
-      ]
-    },
-    {
-      "country_iso": "GB",
-      "procurement_entity": "Dundee City Council",
-      "source_backed_notice_count": 1,
-      "notices": [
-        {
-          "title": "Electric Vehicle Charging Infrastructure Management (concession contract)",
-          "deadline": "2026-12-18",
-          "notice_url": "https://www.find-tender.service.gov.uk/Notice/108826-2026",
-          "source": "UK Find a Tender"
-        }
-      ]
-    },
-    {
-      "country_iso": "GB",
-      "procurement_entity": "Fairhive Homes Limited",
-      "source_backed_notice_count": 1,
-      "notices": [
-        {
-          "title": "Fairhive - Materials Procurement",
-          "deadline": "2027-01-25",
-          "notice_url": "https://www.find-tender.service.gov.uk/Notice/112787-2026",
           "source": "UK Find a Tender"
         }
       ]
@@ -2212,45 +2146,6 @@
     },
     {
       "country_iso": "GB",
-      "procurement_entity": "Greater Manchester Combined Authority",
-      "source_backed_notice_count": 1,
-      "notices": [
-        {
-          "title": "GMCA1832 Breathing Apparatus",
-          "deadline": "2027-01-15",
-          "notice_url": "https://www.find-tender.service.gov.uk/Notice/112550-2026",
-          "source": "UK Find a Tender"
-        }
-      ]
-    },
-    {
-      "country_iso": "GB",
-      "procurement_entity": "Herefordshire Council",
-      "source_backed_notice_count": 1,
-      "notices": [
-        {
-          "title": "Tender for Residential and Nursing Care Home Partnership Framework in Herefordshire",
-          "deadline": "2027-01-04",
-          "notice_url": "https://www.find-tender.service.gov.uk/Notice/108686-2026",
-          "source": "UK Find a Tender"
-        }
-      ]
-    },
-    {
-      "country_iso": "GB",
-      "procurement_entity": "Hertfordshire County Council",
-      "source_backed_notice_count": 1,
-      "notices": [
-        {
-          "title": "TPPL & HCC Vehicle Purchase Framework 2027",
-          "deadline": "2026-12-18",
-          "notice_url": "https://www.find-tender.service.gov.uk/Notice/108528-2026",
-          "source": "UK Find a Tender"
-        }
-      ]
-    },
-    {
-      "country_iso": "GB",
       "procurement_entity": "London Borough of Lambeth",
       "source_backed_notice_count": 1,
       "notices": [
@@ -2264,13 +2159,91 @@
     },
     {
       "country_iso": "GB",
-      "procurement_entity": "Melton Borough Council",
+      "procurement_entity": "London Northwestern Railway and West Midlands Railway (operated by WM Trains Limited)",
       "source_backed_notice_count": 1,
       "notices": [
         {
-          "title": "MBC1685 Events and Markets Delivery Partner for the Stockyard",
+          "title": "Turnkey Delivery of Onboard CCTV Remote Download & Cloud VMS",
+          "deadline": "2026-12-23",
+          "notice_url": "https://www.find-tender.service.gov.uk/Notice/109996-2026",
+          "source": "UK Find a Tender"
+        }
+      ]
+    },
+    {
+      "country_iso": "GB",
+      "procurement_entity": "Mayor's Office For Policing And Crime",
+      "source_backed_notice_count": 1,
+      "notices": [
+        {
+          "title": "London's Violence Reduction Unit - Pan London Tertiary Service",
+          "deadline": "2026-12-16",
+          "notice_url": "https://www.find-tender.service.gov.uk/Notice/110238-2026",
+          "source": "UK Find a Tender"
+        }
+      ]
+    },
+    {
+      "country_iso": "GB",
+      "procurement_entity": "Metropolitan borough of Bury",
+      "source_backed_notice_count": 1,
+      "notices": [
+        {
+          "title": "High Needs Supported Accommodation Service for Young People Aged From 16 Years - Strategic Partner",
+          "deadline": "2026-12-21",
+          "notice_url": "https://www.find-tender.service.gov.uk/Notice/110336-2026",
+          "source": "UK Find a Tender"
+        }
+      ]
+    },
+    {
+      "country_iso": "GB",
+      "procurement_entity": "Mid South Essex NHS Foundation Trust",
+      "source_backed_notice_count": 1,
+      "notices": [
+        {
+          "title": "Recruitment, Reward, and Retention Solutions: Reward",
+          "deadline": "2026-12-16",
+          "notice_url": "https://www.find-tender.service.gov.uk/Notice/110185-2026",
+          "source": "UK Find a Tender"
+        }
+      ]
+    },
+    {
+      "country_iso": "GB",
+      "procurement_entity": "Newry Mourne & Down District Council",
+      "source_backed_notice_count": 1,
+      "notices": [
+        {
+          "title": "Provision of Insurance and related Services to  Newry Mourne & Down District Council (via Insurance Services 3 GCA Framework RM6138 via DPS)",
+          "deadline": "2027-01-08",
+          "notice_url": "https://www.find-tender.service.gov.uk/Notice/110065-2026",
+          "source": "UK Find a Tender"
+        }
+      ]
+    },
+    {
+      "country_iso": "GB",
+      "procurement_entity": "North East Lincolnshire Borough Council",
+      "source_backed_notice_count": 1,
+      "notices": [
+        {
+          "title": "Housing Related Support",
           "deadline": "2026-12-18",
-          "notice_url": "https://www.find-tender.service.gov.uk/Notice/108649-2026",
+          "notice_url": "https://www.find-tender.service.gov.uk/Notice/110236-2026",
+          "source": "UK Find a Tender"
+        }
+      ]
+    },
+    {
+      "country_iso": "GB",
+      "procurement_entity": "North Lanarkshire Council",
+      "source_backed_notice_count": 1,
+      "notices": [
+        {
+          "title": "Flexible Framework for Early Learning and Childcare Services in North Lanarkshire 2027-2031",
+          "deadline": "2026-12-11",
+          "notice_url": "https://www.find-tender.service.gov.uk/Notice/109942-2026",
           "source": "UK Find a Tender"
         }
       ]
@@ -2303,13 +2276,39 @@
     },
     {
       "country_iso": "GB",
+      "procurement_entity": "Oldham Metropolitan Borough Council",
+      "source_backed_notice_count": 1,
+      "notices": [
+        {
+          "title": "Extra Care Housing Support Services",
+          "deadline": "2026-12-18",
+          "notice_url": "https://www.find-tender.service.gov.uk/Notice/110081-2026",
+          "source": "UK Find a Tender"
+        }
+      ]
+    },
+    {
+      "country_iso": "GB",
       "procurement_entity": "Oxfordshire County Council",
       "source_backed_notice_count": 1,
       "notices": [
         {
-          "title": "Substance Use Service for Children and Young people",
-          "deadline": "2026-12-22",
-          "notice_url": "https://www.find-tender.service.gov.uk/Notice/112670-2026",
+          "title": "I-4988: ECH - 6 Schemes (2027)",
+          "deadline": "2026-12-18",
+          "notice_url": "https://www.find-tender.service.gov.uk/Notice/110039-2026",
+          "source": "UK Find a Tender"
+        }
+      ]
+    },
+    {
+      "country_iso": "GB",
+      "procurement_entity": "Perth & Kinross Council",
+      "source_backed_notice_count": 1,
+      "notices": [
+        {
+          "title": "PKC14238  Central Heating Upgrade Phase 6",
+          "deadline": "2027-01-07",
+          "notice_url": "https://www.find-tender.service.gov.uk/Notice/110082-2026",
           "source": "UK Find a Tender"
         }
       ]
@@ -2342,65 +2341,26 @@
     },
     {
       "country_iso": "GB",
-      "procurement_entity": "Royal Borough of Kingston Upon Thames",
+      "procurement_entity": "Scottish Borders Council",
       "source_backed_notice_count": 1,
       "notices": [
         {
-          "title": "Villiers Road Residual Waste Diversion",
-          "deadline": "2027-01-25",
-          "notice_url": "https://www.find-tender.service.gov.uk/Notice/112699-2026",
+          "title": "Road Materials, Aggregates (Dry) & Ready-Mix Cement Framework Agreement",
+          "deadline": "2027-01-05",
+          "notice_url": "https://www.find-tender.service.gov.uk/Notice/110019-2026",
           "source": "UK Find a Tender"
         }
       ]
     },
     {
       "country_iso": "GB",
-      "procurement_entity": "Sefton Metropolitan Borough Council",
+      "procurement_entity": "SOMERSET NHS FOUNDATION TRUST",
       "source_backed_notice_count": 1,
       "notices": [
         {
-          "title": "Highways Term Maintenance HM09 - Highways and Structures Minor Works",
-          "deadline": "2027-01-08",
-          "notice_url": "https://www.find-tender.service.gov.uk/Notice/108676-2026",
-          "source": "UK Find a Tender"
-        }
-      ]
-    },
-    {
-      "country_iso": "GB",
-      "procurement_entity": "SEVERN TRENT WATER LIMITED",
-      "source_backed_notice_count": 1,
-      "notices": [
-        {
-          "title": "Active Gas Capture (Digested Sludge Degassing) Solutions",
-          "deadline": "2027-01-15",
-          "notice_url": "https://www.find-tender.service.gov.uk/Notice/108704-2026",
-          "source": "UK Find a Tender"
-        }
-      ]
-    },
-    {
-      "country_iso": "GB",
-      "procurement_entity": "Somerset Council",
-      "source_backed_notice_count": 1,
-      "notices": [
-        {
-          "title": "Highways Structures Urgent & Minor Works Framework 2027",
-          "deadline": "2027-01-21",
-          "notice_url": "https://www.find-tender.service.gov.uk/Notice/112731-2026",
-          "source": "UK Find a Tender"
-        }
-      ]
-    },
-    {
-      "country_iso": "GB",
-      "procurement_entity": "St George's University Hospitals NHS Foundation Trust",
-      "source_backed_notice_count": 1,
-      "notices": [
-        {
-          "title": "Debt Recovery Services - SWL",
-          "deadline": "2026-12-30",
-          "notice_url": "https://www.find-tender.service.gov.uk/Notice/112813-2026",
+          "title": "Building Management System (BMS)",
+          "deadline": "2026-12-16",
+          "notice_url": "https://www.find-tender.service.gov.uk/Notice/110032-2026",
           "source": "UK Find a Tender"
         }
       ]
@@ -2433,6 +2393,19 @@
     },
     {
       "country_iso": "GB",
+      "procurement_entity": "The Association of North East Councils Limited (NEPO)",
+      "source_backed_notice_count": 1,
+      "notices": [
+        {
+          "title": "NEPRO Four",
+          "deadline": "2027-01-08",
+          "notice_url": "https://www.find-tender.service.gov.uk/Notice/110107-2026",
+          "source": "UK Find a Tender"
+        }
+      ]
+    },
+    {
+      "country_iso": "GB",
       "procurement_entity": "The Council of the City of Wakefield",
       "source_backed_notice_count": 1,
       "notices": [
@@ -2446,52 +2419,39 @@
     },
     {
       "country_iso": "GB",
-      "procurement_entity": "The North Yorkshire Council",
+      "procurement_entity": "The Mayor's Office for Policing and Crime (MOPAC)",
       "source_backed_notice_count": 1,
       "notices": [
         {
-          "title": "Sun Pavilion Catering Contract",
-          "deadline": "2027-01-04",
-          "notice_url": "https://www.find-tender.service.gov.uk/Notice/112718-2026",
-          "source": "UK Find a Tender"
-        }
-      ]
-    },
-    {
-      "country_iso": "GB",
-      "procurement_entity": "Trowbridge Town Council",
-      "source_backed_notice_count": 1,
-      "notices": [
-        {
-          "title": "Trowbridge Town Council Grounds Maintenance and Street Cleansing",
+          "title": "Support for Victims of Technology-Facilitated Violence Against Women and Girls (TFVAWG)",
           "deadline": "2027-01-15",
-          "notice_url": "https://www.find-tender.service.gov.uk/Notice/112617-2026",
+          "notice_url": "https://www.find-tender.service.gov.uk/Notice/110098-2026",
           "source": "UK Find a Tender"
         }
       ]
     },
     {
       "country_iso": "GB",
-      "procurement_entity": "VIA EAST MIDLANDS LIMITED",
+      "procurement_entity": "Torbay Council",
       "source_backed_notice_count": 1,
       "notices": [
         {
-          "title": "Civils Delivery Partnership",
-          "deadline": "2027-01-15",
-          "notice_url": "https://www.find-tender.service.gov.uk/Notice/112542-2026",
+          "title": "Holiday Activities and Food Programme (HAF) Open Framework 01",
+          "deadline": "2026-12-14",
+          "notice_url": "https://www.find-tender.service.gov.uk/Notice/110388-2026",
           "source": "UK Find a Tender"
         }
       ]
     },
     {
       "country_iso": "GB",
-      "procurement_entity": "VIRANO FRAMEWORKS LTD",
+      "procurement_entity": "UK Atomic Energy Authority",
       "source_backed_notice_count": 1,
       "notices": [
         {
-          "title": "Virano - ICT Framework",
-          "deadline": "2026-12-15",
-          "notice_url": "https://www.find-tender.service.gov.uk/Notice/108588-2026",
+          "title": "MRF Hot Cells Engineering and Maintenance Framework",
+          "deadline": "2026-12-21",
+          "notice_url": "https://www.find-tender.service.gov.uk/Notice/110334-2026",
           "source": "UK Find a Tender"
         }
       ]
@@ -2524,6 +2484,32 @@
     },
     {
       "country_iso": "GB",
+      "procurement_entity": "West Yorkshire Combined Authority",
+      "source_backed_notice_count": 1,
+      "notices": [
+        {
+          "title": "West Yorkshire Supply Chain Programme",
+          "deadline": "2026-12-18",
+          "notice_url": "https://www.find-tender.service.gov.uk/Notice/110362-2026",
+          "source": "UK Find a Tender"
+        }
+      ]
+    },
+    {
+      "country_iso": "GB",
+      "procurement_entity": "Westminster City Council",
+      "source_backed_notice_count": 1,
+      "notices": [
+        {
+          "title": "P762 Westminster City Council - Waste Treatment Contracts",
+          "deadline": "2027-01-04",
+          "notice_url": "https://www.find-tender.service.gov.uk/Notice/110004-2026",
+          "source": "UK Find a Tender"
+        }
+      ]
+    },
+    {
+      "country_iso": "GB",
       "procurement_entity": "Wolverhampton City Council",
       "source_backed_notice_count": 1,
       "notices": [
@@ -2531,6 +2517,19 @@
           "title": "CWC26143 - Community Smoking Cessation Service",
           "deadline": "2026-12-02",
           "notice_url": "https://www.find-tender.service.gov.uk/Notice/103212-2026",
+          "source": "UK Find a Tender"
+        }
+      ]
+    },
+    {
+      "country_iso": "GB",
+      "procurement_entity": "YORKSHIRE WATER SERVICES LIMITED",
+      "source_backed_notice_count": 1,
+      "notices": [
+        {
+          "title": "Tier 2 Mains Renewal Delivery & Resilience Framework",
+          "deadline": "2027-01-25",
+          "notice_url": "https://www.find-tender.service.gov.uk/Notice/110376-2026",
           "source": "UK Find a Tender"
         }
       ]
@@ -2596,6 +2595,19 @@
           "title": "Works for complete or part construction and civil engineering work – Claureen Link Road Phase 1",
           "deadline": "2026-12-09",
           "notice_url": "https://ted.europa.eu/en/notice/-/detail/780453-2026",
+          "source": "EU TED"
+        }
+      ]
+    },
+    {
+      "country_iso": "IE",
+      "procurement_entity": "Cork City Council",
+      "source_backed_notice_count": 1,
+      "notices": [
+        {
+          "title": "Refurbishment work – Shandon Exchange Project",
+          "deadline": "2026-12-17",
+          "notice_url": "https://ted.europa.eu/en/notice/-/detail/790685-2026",
           "source": "EU TED"
         }
       ]
@@ -2757,19 +2769,6 @@
       ]
     },
     {
-      "country_iso": "KH",
-      "procurement_entity": "Ministry of Education Youth and Sport",
-      "source_backed_notice_count": 1,
-      "notices": [
-        {
-          "title": "Construction of a complex building at ITC",
-          "deadline": "2026-12-04",
-          "notice_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00476260",
-          "source": "World Bank"
-        }
-      ]
-    },
-    {
       "country_iso": "KI",
       "procurement_entity": "Ministry of Infrastructure and Sustainable Energy",
       "source_backed_notice_count": 1,
@@ -2870,6 +2869,19 @@
           "deadline": "2026-12-18",
           "notice_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00480568",
           "source": "World Bank"
+        }
+      ]
+    },
+    {
+      "country_iso": "LU",
+      "procurement_entity": "European Investment Bank",
+      "source_backed_notice_count": 1,
+      "notices": [
+        {
+          "title": "Financial consultancy, financial transaction processing and clearing-house services – CFT- 1857 Multiple Framework Agreement for the Administration of Financial Products and Services in the EIB Operations Directorate",
+          "deadline": "2027-01-08",
+          "notice_url": "https://ted.europa.eu/en/notice/-/detail/790708-2026",
+          "source": "EU TED"
         }
       ]
     },
@@ -3213,6 +3225,19 @@
     },
     {
       "country_iso": "MZ",
+      "procurement_entity": "Ministry of Health",
+      "source_backed_notice_count": 1,
+      "notices": [
+        {
+          "title": "Consulting and supervision of rehabilitation works for ANARME.",
+          "deadline": "2026-12-02",
+          "notice_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00464431",
+          "source": "World Bank"
+        }
+      ]
+    },
+    {
+      "country_iso": "MZ",
       "procurement_entity": "Ministry of Transport and Communication",
       "source_backed_notice_count": 1,
       "notices": [
@@ -3355,19 +3380,6 @@
       ]
     },
     {
-      "country_iso": "PK",
-      "procurement_entity": "Sindh Social Protection Authority",
-      "source_backed_notice_count": 1,
-      "notices": [
-        {
-          "title": "Hiring of Social Mobilization Firm",
-          "deadline": "2026-12-17",
-          "notice_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00483435",
-          "source": "World Bank"
-        }
-      ]
-    },
-    {
       "country_iso": "PL",
       "procurement_entity": "European Border and Coast Guard Agency (FRONTEX)",
       "source_backed_notice_count": 1,
@@ -3376,6 +3388,19 @@
           "title": "Cleaning services – Provision of canteen, catering, cleaning and other related services",
           "deadline": "2026-12-15",
           "notice_url": "https://ted.europa.eu/en/notice/-/detail/783257-2026",
+          "source": "EU TED"
+        }
+      ]
+    },
+    {
+      "country_iso": "PT",
+      "procurement_entity": "Secretaria-Geral do Ministério da Administração Interna",
+      "source_backed_notice_count": 1,
+      "notices": [
+        {
+          "title": "Cleaning services – Aquisição Agregada de Prestação de Serviços de Higiene e Limpeza para as entidades do MAI para os anos de 2027 e 2028",
+          "deadline": "2026-12-11",
+          "notice_url": "https://ted.europa.eu/en/notice/-/detail/789753-2026",
           "source": "EU TED"
         }
       ]
@@ -3467,19 +3492,6 @@
           "title": "Food, beverages, tobacco and related products – Livsmedel Grossist 2027",
           "deadline": "2026-12-22",
           "notice_url": "https://ted.europa.eu/en/notice/-/detail/766266-2026",
-          "source": "EU TED"
-        }
-      ]
-    },
-    {
-      "country_iso": "SE",
-      "procurement_entity": "Mölndals stad",
-      "source_backed_notice_count": 1,
-      "notices": [
-        {
-          "title": "Construction work – Markarbeten - Forsåker",
-          "deadline": "2026-12-15",
-          "notice_url": "https://ted.europa.eu/en/notice/-/detail/753082-2026",
           "source": "EU TED"
         }
       ]
@@ -3785,6 +3797,19 @@
     },
     {
       "country_iso": "UA",
+      "procurement_entity": "Department for International Cooperation and European Integration of Rivne Regional State Administration",
+      "source_backed_notice_count": 1,
+      "notices": [
+        {
+          "title": "Distilling, filtering or rectifying apparatus – Electrolysis Plants for Sodium Hypochlorite Production (CPV 42910000-8 – Distilling, filtering or rectifying apparatus)",
+          "deadline": "2027-01-25",
+          "notice_url": "https://ted.europa.eu/en/notice/-/detail/830922-2026",
+          "source": "EU TED"
+        }
+      ]
+    },
+    {
+      "country_iso": "UA",
       "procurement_entity": "Kyivpastrans Municipal Enterprise of Kyiv City Council",
       "source_backed_notice_count": 1,
       "notices": [
@@ -3915,19 +3940,6 @@
     },
     {
       "country_iso": "US",
-      "procurement_entity": "DEPT OF DEFENSE.DEFENSE LOGISTICS AGENCY.TROOP SUPPORT CONSTRUCTION & EQUIPMENT.DLA TROOP SUPPORT",
-      "source_backed_notice_count": 1,
-      "notices": [
-        {
-          "title": "81--CONTAINER,DEPLOYABLE B",
-          "deadline": "2026-11-29",
-          "notice_url": "https://sam.gov/workspace/contract/opp/f7235471b8a54085ab6fe4c9183a82e1/view",
-          "source": "SAM.gov (US)"
-        }
-      ]
-    },
-    {
-      "country_iso": "US",
       "procurement_entity": "DEPT OF DEFENSE.DEFENSE LOGISTICS AGENCY.TROOP SUPPORT SUBSISTENCE.DLA TROOP SUPPORT",
       "source_backed_notice_count": 1,
       "notices": [
@@ -4013,6 +4025,19 @@
           "title": "R--IT TSC - DATA ANALYTICS AND SERVICES",
           "deadline": "2026-11-30",
           "notice_url": "https://sam.gov/workspace/contract/opp/345d81680f894c5f97a3d972806780c5/view",
+          "source": "SAM.gov (US)"
+        }
+      ]
+    },
+    {
+      "country_iso": "US",
+      "procurement_entity": "JUSTICE, DEPARTMENT OF.ATF ACQUISITION AND PROPERTY MGMT DIV.ATF ACQUISITIONS MANAGEMENT DIVISION",
+      "source_backed_notice_count": 1,
+      "notices": [
+        {
+          "title": "Detection Canines",
+          "deadline": "2026-11-30",
+          "notice_url": "https://sam.gov/workspace/contract/opp/39e54d6084f94de188cdf98855d871ce/view",
           "source": "SAM.gov (US)"
         }
       ]
