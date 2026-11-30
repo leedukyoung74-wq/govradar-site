@@ -1,18 +1,28 @@
 {
  "v": 1,
- "updated": "2026-11-29T09:55+09:00",
+ "updated": "2026-11-30T09:56+09:00",
  "checked": "2026-11-29T11:01",
- "summary_ko": "지금 실제로 진행 중인 큰 무력충돌은 미국·이스라엘–이란 전쟁(2026년 2월 28일 시작)과 러시아–우크라이나 전쟁입니다. 11월 26일 미군은 이란 항만 봉쇄를 돌파하려던 상선 1척을 오만만에서 무력화했고(미 중부사령부), 27일 혁명수비대는 봉쇄를 돌파하겠다고 주장했습니다. 같은 날 쿠웨이트 무인기 공격으로 이탈리아인 2명이 숨졌고 이란은 관여를 부인했습니다. 11월 28일에는 예멘 후티와 사우디 주도 연합군이 서로 수도를 겨냥해 공격을 주고받았고, 연합군은 리야드 방향 미사일을 요격했다고 밝혔습니다. 한국은 11월 26일 이란에 청해부대 임무 확대가 전쟁 불개입 원칙 아래의 국민 보호 조치라고 설명했습니다. 우크라이나에서는 11월 25~26일 기반시설 공습이 이어졌고, 자포리자 원전이 외부 전력을 잃어 IAEA가 복구용 국지 휴전을 협의하고 있으며, 우크라이나는 27일 흑해 휴전을 제안했습니다. 자연재해·감염병은 공식 기관 원문(USGS·GDACS·NASA·WHO)을 매일 자동 반영합니다. 각국의 가정 비축 권고는 정례 대비 정책이며, 특정 전쟁이 임박했다는 공식 경고는 확인되지 않았습니다.",
- "summary_en": "The major armed conflicts under way are the US–Israel war with Iran (began 28 Feb 2026) and Russia–Ukraine. On 26 Nov US forces disabled a ship in the Gulf of Oman that allegedly tried to breach the blockade of Iranian ports (CENTCOM), and on 27 Nov the IRGC vowed to break the blockade. The same day a drone attack in Kuwait killed two Italians; Iran denied involvement. On 28 Nov Yemen's Houthis and the Saudi-led coalition traded strikes aimed at each other's capitals; the coalition said it intercepted a missile fired towards Riyadh. On 26 Nov South Korea told Iran that the expanded Cheonghae unit mission is to protect citizens under a principle of non-involvement in the war. In Ukraine, strikes on infrastructure continued on 25–26 Nov; the Zaporizhzhia nuclear plant lost off-site power and the IAEA is seeking a local ceasefire for repairs, and on 27 Nov Ukraine proposed a Black Sea ceasefire. Natural disasters and outbreaks are taken daily from the agencies' own feeds (USGS, GDACS, NASA, WHO). Household-stockpile advice in various countries is routine preparedness policy; no official warning of an imminent specific war has been found.",
+ "summary_ko": "지금 실제로 진행 중인 큰 무력충돌은 미국·이스라엘–이란 전쟁(2026년 2월 28일 시작)과 러시아–우크라이나 전쟁입니다. 11월 28일 예멘 후티와 사우디 주도 연합군이 서로 수도를 겨냥해 공격을 주고받았고, 29일 후티는 제다항 등 사우디 안 5곳을 공격했다고 주장하면서 공항·항만 공격 중단 등 휴전 조건을 함께 내놓았습니다. 11월 26일 미군은 이란 항만 봉쇄를 돌파하려던 상선 1척을 오만만에서 무력화했습니다(미 중부사령부). 우크라이나에서는 11월 25~26일 기반시설 공습과 자포리자 원전 외부 전력 상실이 이어졌고, 29일 젤렌스키 대통령은 현 전선에서의 휴전을 받아들일 준비가 돼 있다고 말했으나 러시아의 공식 수용은 확인되지 않았습니다. 자연재해·감염병은 공식 기관 원문(USGS·GDACS·NASA·WHO)을 매일 자동 반영하며, 특정 전쟁이 임박했다는 공식 경고는 확인되지 않았습니다.",
+ "summary_en": "The major armed conflicts under way are the US–Israel war with Iran (began 28 Feb 2026) and Russia–Ukraine. On 28 Nov Yemen's Houthis and the Saudi-led coalition traded strikes aimed at each other's capitals; on 29 Nov the Houthis claimed strikes on five Saudi sites including Jeddah port and set out ceasefire terms, including a halt to attacks on airports and seaports. On 26 Nov US forces disabled a ship in the Gulf of Oman that allegedly tried to breach the blockade of Iranian ports (CENTCOM). In Ukraine, strikes on infrastructure and the loss of off-site power at the Zaporizhzhia nuclear plant followed on 25–26 Nov, and on 29 Nov President Zelenskyy said Ukraine is ready for a ceasefire along the current front line; no formal Russian acceptance has been confirmed. Natural disasters and outbreaks are taken daily from the agencies' own feeds (USGS, GDACS, NASA, WHO), and no official warning of an imminent specific war has been found.",
  "hotspots": [
   {
    "iso": "IR",
    "level": "war",
    "ko": "미국·이스라엘–이란 / 호르무즈 해협",
    "en": "US–Israel vs Iran / Strait of Hormuz",
-   "status_ko": "전쟁 진행 중 · 11-28 후티–사우디 수도 겨냥 공방(사우디 연합군 요격 발표) · 11-26 미군, 봉쇄 돌파 시도 상선 무력화(CENTCOM) · 11-27 혁명수비대 봉쇄 돌파 주장 · 11-26 쿠웨이트 무인기 공격 2명 사망(이란 부인)",
-   "status_en": "War ongoing · 28 Nov Houthis and Saudi Arabia trade strikes on each other's capitals (Saudi-led coalition reports interceptions) · 26 Nov US disables a ship trying to breach the blockade (CENTCOM) · 27 Nov IRGC vows to break the blockade · 26 Nov drone attack in Kuwait kills 2 (Iran denies)",
+   "status_ko": "전쟁 진행 중 · 11-29 후티, 제다항 등 5곳 공격 주장·사우디 연합군에 휴전 조건 제시 · 11-28 후티–사우디 수도 겨냥 공방 · 11-26 미군, 봉쇄 돌파 시도 상선 무력화(CENTCOM) · 11-27 혁명수비대 봉쇄 돌파 주장",
+   "status_en": "War ongoing · 29 Nov Houthis claim strikes on five Saudi sites incl. Jeddah port and set out ceasefire terms · 28 Nov Houthis and Saudi Arabia trade strikes on each other's capitals · 26 Nov US disables a ship trying to breach the blockade (CENTCOM) · 27 Nov IRGC vows to break the blockade",
    "facts": [
+    {
+     "ko": "후티: 11월 29일 사우디 제다항·가스시설 등 사우디 안 5곳을 공격했다고 주장했고(독립 확인 안 됨), 같은 날 공항·항만 공격 중단 등을 담은 사우디 연합군과의 휴전 조건을 제시했다고 밝혔다(신화통신·TV조선·해사신문 보도).",
+     "en": "Houthis: on 29 Nov they claimed strikes on five sites inside Saudi Arabia, including Jeddah port and a gas facility (claim not independently verified), and the same day set out terms for a ceasefire with the Saudi-led coalition, including a halt to attacks on airports and seaports (reported by Xinhua, TV Chosun and Haesa News).",
+     "v": "ok",
+     "src": [
+      "https://english.news.cn/20261130/502d44a2cbcb4d819ea57abc3e9109c2/c.html",
+      "https://news.tvchosun.com/site/data/html_dir/2026/11/30/2026113090003.html",
+      "http://www.haesanews.com/news/articleView.html?idxno=153420"
+     ]
+    },
     {
      "ko": "사우디 주도 연합군: 11월 28일 후티가 리야드 방향으로 쏜 순항미사일 1발과 담수화·발전시설이 있는 남부 알슈카이크 방향 탄도미사일을 요격했다고 밝혔다. 같은 날 후티는 사우디 공항·석유·발전시설에 5차례 공격을 했다고 주장했고(독립 확인 안 됨), 후티 측 매체는 사우디의 사나 공습으로 1명이 숨지고 14명이 다쳤다고 전했다.",
      "en": "Saudi-led coalition: on 28 Nov its air defences intercepted a Houthi cruise missile fired towards the Riyadh area and a ballistic missile towards al-Shuqaiq, home to desalination and power plants. The same day the Houthis claimed five strikes on Saudi airport, oil and power sites (claim not independently verified), and Houthi media said a Saudi strike on Sanaa killed 1 and wounded 14.",
@@ -55,11 +65,6 @@
       "https://www.hani.co.kr/arti/politics/politics_general/1289334.html",
       "https://www.yna.co.kr/view/AKR20261126138600001"
      ]
-    },
-    {
-     "ko": "2026년 2월 28일 미국·이스라엘의 이란 공습으로 전쟁이 시작됐고, 이후 이란이 해협 통항을 통제하고 있다.",
-     "en": "The war began with US–Israeli strikes on Iran on 28 Feb 2026; Iran has controlled transit through the strait since.",
-     "v": "ok"
     }
    ]
   },
@@ -68,9 +73,18 @@
    "level": "war",
    "ko": "러시아–우크라이나",
    "en": "Russia–Ukraine",
-   "status_ko": "전쟁 진행 중 · 11-25~26 키이우·7개 주 기반시설 공습 · 11-25 자포리자 원전 외부 전력 상실(IAEA 국지 휴전 협의) · 11-27 우크라이나 흑해 휴전 제안, 러시아 답 대기",
-   "status_en": "War ongoing · 25–26 Nov strikes on infrastructure in Kyiv and seven regions · 25 Nov Zaporizhzhia nuclear plant loses off-site power (IAEA seeks local ceasefire) · 27 Nov Ukraine proposes Black Sea ceasefire, awaits Russia's reply",
+   "status_ko": "전쟁 진행 중 · 11-29 젤렌스키 '현 전선 휴전 준비' 발언 · 11-25~26 키이우·7개 주 기반시설 공습 · 11-25 자포리자 원전 외부 전력 상실(IAEA 국지 휴전 협의) · 11-27 흑해 휴전 제안",
+   "status_en": "War ongoing · 29 Nov Zelenskyy says Ukraine is ready for a ceasefire along the current front line · 25–26 Nov strikes on infrastructure in Kyiv and seven regions · 25 Nov Zaporizhzhia nuclear plant loses off-site power (IAEA seeks local ceasefire) · 27 Nov Black Sea ceasefire proposal",
    "facts": [
+    {
+     "ko": "젤렌스키 우크라이나 대통령: 11월 29일 현재 전선을 따라 휴전하는 것은 '매우 큰 타협'이지만 우크라이나는 받아들일 준비가 돼 있다고 말했다(TRT World·UA.NEWS·이데일리 보도). 러시아의 공식 수용 답변은 확인되지 않았다.",
+     "en": "President Zelenskyy: on 29 Nov he said a ceasefire along the current front line would be a 'very big compromise' but that Ukraine is ready for it (reported by TRT World, UA.NEWS and Edaily). No formal Russian acceptance has been confirmed.",
+     "v": "ok",
+     "src": [
+      "https://www.trtworld.com/article/decb4c099386",
+      "https://ua.news/en/war-vs-rf/zelenskii-nazvav-do-iakogo-kompromisu-gotova-ukrayina-dlia-pripinennia-vogniu"
+     ]
+    },
     {
      "ko": "IAEA: 11월 25일 자포리자 원전이 외부 전력을 잃어 비상 디젤발전기로 냉각을 유지하고 있다(전쟁 이후 28번째). IAEA는 송전선 복구를 위한 국지 휴전을 러시아·우크라이나와 협의하고 있으며, 연료는 10일 이상 버틸 수 있다고 밝혔다.",
      "en": "IAEA: on 25 Nov the Zaporizhzhia nuclear plant lost off-site power and is relying on emergency diesel generators for cooling (the 28th time since the war began). The IAEA is consulting Russia and Ukraine on a local ceasefire to repair the line and says fuel will last more than ten days.",
@@ -112,11 +126,6 @@
      "src": [
       "https://www.aljazeera.com/news/2026/11/22/zelenskyy-urges-us-to-release-patriot-missiles"
      ]
-    },
-    {
-     "ko": "11월 10~11일 미국 중재로 아부다비에서 열린 러시아·우크라이나 협상(9개월 만의 직접 협상)에서 양측은 대규모 포로 교환에 원칙적으로 합의했으나 규모는 발표되지 않았다. 영토 문제가 최대 쟁점으로 남았고, 다음 회차 날짜는 정해지지 않았다(Reuters·AFP·AP).",
-     "en": "At US-mediated Russia–Ukraine talks in Abu Dhabi on 10–11 Nov (the first direct talks in nine months), the sides agreed in principle on a major prisoner exchange, with numbers not announced. Territory remains the main sticking point and no date was set for the next round (Reuters, AFP, AP).",
-     "v": "ok"
     }
    ]
   },
@@ -1360,6 +1369,6 @@
    }
   }
  ],
- "editorial_updated": "2026-11-29T09:55+09:00",
+ "editorial_updated": "2026-11-30T09:56+09:00",
  "disasters_checked": "2026-11-29T11:01"
 }
