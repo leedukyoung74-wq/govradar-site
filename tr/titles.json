@@ -1,87 +1,7 @@
 {
  "note": "Titles translated by Claude for GOV RADAR (not an official translation). Key = original title as in feeds/today.json.",
- "updated": "2026-11-29T22:24Z",
+ "updated": "2026-11-30T22:24Z",
  "items": {
-  "RECRUTEMENT D’UN CONSULTANT/FIRME POUR LA REALISATION DES ÉTUDES ARCHITECTURALES, TECHNIQUES (PTF/APS/APD/DAO), ENVIRONNEMENTALES (EIESA) ET": {
-   "ko": "건축·기술(PTF/APS/APD/DAO)·환경(EIESA) 조사 및… 수행 컨설턴트/업체 선정",
-   "en": "RECRUITMENT OF A CONSULTANT/FIRM TO CARRY OUT ARCHITECTURAL, TECHNICAL (PTF/APS/APD/DAO), ENVIRONMENTAL (EIESA) AND",
-   "es": "CONTRATACIÓN DE UN CONSULTOR/EMPRESA PARA LA REALIZACIÓN DE ESTUDIOS ARQUITECTÓNICOS, TÉCNICOS (PTF/APS/APD/DAO), AMBIENTALES (EIESA) Y",
-   "fr": "RECRUTEMENT D’UN CONSULTANT/FIRME POUR LA REALISATION DES ÉTUDES ARCHITECTURALES, TECHNIQUES (PTF/APS/APD/DAO), ENVIRONNEMENTALES (EIESA) ET",
-   "ar": "توظيف استشاري/شركة لإنجاز الدراسات المعمارية والفنية (PTF/APS/APD/DAO) والبيئية (EIESA) و",
-   "vi": "TUYỂN CHỌN TƯ VẤN/CÔNG TY THỰC HIỆN CÁC NGHIÊN CỨU KIẾN TRÚC, KỸ THUẬT (PTF/APS/APD/DAO), MÔI TRƯỜNG (EIESA) VÀ",
-   "id": "REKRUTMEN KONSULTAN/PERUSAHAAN UNTUK PELAKSANAAN STUDI ARSITEKTUR, TEKNIS (PTF/APS/APD/DAO), LINGKUNGAN (EIESA) DAN",
-   "src": "fr"
-  },
-  "Procurement and installation of Trijunction Pillars Faisalabad Division": {
-   "ko": "삼경계 표석(Trijunction Pillars) 조달 및 설치 – 파이살라바드 디비전",
-   "en": "Procurement and installation of Trijunction Pillars Faisalabad Division",
-   "es": "Adquisición e instalación de pilares de triple frontera, Faisalabad Division",
-   "fr": "Acquisition et installation de bornes de tri-jonction, Faisalabad Division",
-   "ar": "شراء وتركيب أعمدة نقاط الالتقاء الثلاثية، Faisalabad Division",
-   "vi": "Mua sắm và lắp đặt cột mốc điểm giao ba, Faisalabad Division",
-   "id": "Pengadaan dan pemasangan pilar titik temu tiga batas, Faisalabad Division",
-   "src": "en"
-  },
-  "Procurement and installation of Trijunction Pillars, DG Khan Division": {
-   "ko": "삼경계 표석(Trijunction Pillars) 조달 및 설치 – DG Khan 디비전",
-   "en": "Procurement and installation of Trijunction Pillars, DG Khan Division",
-   "es": "Adquisición e instalación de pilares de triple frontera, DG Khan Division",
-   "fr": "Acquisition et installation de bornes de tri-jonction, DG Khan Division",
-   "ar": "شراء وتركيب أعمدة نقاط الالتقاء الثلاثية، DG Khan Division",
-   "vi": "Mua sắm và lắp đặt cột mốc điểm giao ba, DG Khan Division",
-   "id": "Pengadaan dan pemasangan pilar titik temu tiga batas, DG Khan Division",
-   "src": "en"
-  },
-  "Procurement and installation of Trijunction Pillars, Bahawalpur Division": {
-   "ko": "삼경계 표석(Trijunction Pillars) 조달 및 설치 – 바하왈푸르 디비전",
-   "en": "Procurement and installation of Trijunction Pillars, Bahawalpur Division",
-   "es": "Adquisición e instalación de pilares de triple frontera, Bahawalpur Division",
-   "fr": "Acquisition et installation de bornes de tri-jonction, Bahawalpur Division",
-   "ar": "شراء وتركيب أعمدة نقاط الالتقاء الثلاثية، Bahawalpur Division",
-   "vi": "Mua sắm và lắp đặt cột mốc điểm giao ba, Bahawalpur Division",
-   "id": "Pengadaan dan pemasangan pilar titik temu tiga batas, Bahawalpur Division",
-   "src": "en"
-  },
-  "Photocopying and offset printing equipment – Új nyomatelőállító eszk. és kapcs. szolg. (FMNY26)": {
-   "ko": "복사·오프셋 인쇄 장비 – 신규 인쇄 장비 및 관련 서비스 (FMNY26)",
-   "en": "Photocopying and offset printing equipment – new print production equipment and related services (FMNY26)",
-   "es": "Equipos de fotocopiado e impresión offset – nuevos equipos de impresión y servicios relacionados (FMNY26)",
-   "fr": "Matériel de photocopie et d'impression offset – nouveaux équipements d'impression et services associés (FMNY26)",
-   "ar": "معدات النسخ والطباعة الأوفست – معدات طباعة جديدة وخدمات مرتبطة بها (FMNY26)",
-   "vi": "Thiết bị photocopy và in offset – thiết bị in mới và dịch vụ liên quan (FMNY26)",
-   "id": "Peralatan fotokopi dan cetak offset – peralatan cetak baru dan layanan terkait (FMNY26)",
-   "src": "hu"
-  },
-  "Реконструкція автомобільної дороги М-06 Київ-Чоп (на Будапешт через Львів, Мукачеве, Ужгород) на ділянці км 129,6 – км 151,73, Житомирська о": {
-   "ko": "M-06 키이우–촙 도로 재건(르비우·무카체베·우즈호로드 경유 부다페스트 방면), km 129.6~151.73 구간, 지토미르주",
-   "en": "Reconstruction of the M-06 Kyiv–Chop road (towards Budapest via Lviv, Mukachevo, Uzhhorod), km 129.6–151.73, Zhytomyr region",
-   "es": "Reconstrucción de la carretera M-06 Kiev–Chop (hacia Budapest por Leópolis, Mukachevo y Úzhgorod), km 129,6–151,73, región de Zhitómir",
-   "fr": "Reconstruction de la route M-06 Kyiv–Tchop (vers Budapest via Lviv, Moukatchevo, Oujhorod), du km 129,6 au km 151,73, oblast de Jytomyr",
-   "ar": "إعادة بناء الطريق M-06 كييف–تشوب (باتجاه بودابست عبر لفيف وموكاتشيفو وأوجهورود)، من الكيلومتر 129.6 إلى 151.73، منطقة جيتومير",
-   "vi": "Cải tạo đường M-06 Kyiv–Chop (hướng Budapest qua Lviv, Mukachevo, Uzhhorod), đoạn km 129,6–151,73, tỉnh Zhytomyr",
-   "id": "Rekonstruksi jalan M-06 Kyiv–Chop (menuju Budapest melalui Lviv, Mukachevo, Uzhhorod), ruas km 129,6–151,73, wilayah Zhytomyr",
-   "src": "uk"
-  },
-  "Modern Apprenticeship Services - Learning Provider and Employer 2027-2028": {
-   "ko": "현대 도제(견습) 훈련 서비스 – 교육기관·고용주 대상, 2027~2028",
-   "en": "Modern Apprenticeship Services - Learning Provider and Employer 2027-2028",
-   "es": "Servicios de aprendizaje moderno (Modern Apprenticeship) – centro de formación y empleador, 2027-2028",
-   "fr": "Services d'apprentissage moderne (Modern Apprenticeship) – organisme de formation et employeur, 2027-2028",
-   "ar": "خدمات التلمذة المهنية الحديثة – لمقدمي التدريب وأصحاب العمل، 2027-2028",
-   "vi": "Dịch vụ học nghề hiện đại – cho đơn vị đào tạo và người sử dụng lao động, 2027-2028",
-   "id": "Layanan magang modern – untuk penyedia pelatihan dan pemberi kerja, 2027-2028",
-   "src": "en"
-  },
-  "Shropshire 0-25 Public Health Nursing Service (PHNS)": {
-   "ko": "슈롭셔 0~25세 공중보건 간호 서비스(PHNS)",
-   "en": "Shropshire 0-25 Public Health Nursing Service (PHNS)",
-   "es": "Servicio de enfermería de salud pública de 0 a 25 años de Shropshire (PHNS)",
-   "fr": "Service infirmier de santé publique 0-25 ans du Shropshire (PHNS)",
-   "ar": "خدمة تمريض الصحة العامة للفئة العمرية 0-25 في شروبشاير (PHNS)",
-   "vi": "Dịch vụ điều dưỡng y tế công cộng cho lứa tuổi 0-25 tại Shropshire (PHNS)",
-   "id": "Layanan keperawatan kesehatan masyarakat usia 0-25 di Shropshire (PHNS)",
-   "src": "en"
-  },
   "ESMASP - Real Estate Agent": {
    "ko": "ESMASP – 부동산 중개인 선정",
    "en": "ESMASP - Real Estate Agent",
@@ -721,6 +641,86 @@
    "ar": "16--جزء ثابت (ستاتور) مساعد AS",
    "vi": "16--Stato phụ AS",
    "id": "16--Stator bantu AS"
+  },
+  "Medical equipments – Genudbud af diabetesteknologi": {
+   "src": "da",
+   "ko": "의료 장비 – 당뇨병 기술 재입찰",
+   "en": "Medical equipment – Re-tender of diabetes technology",
+   "es": "Equipos médicos – Nueva licitación de tecnología para la diabetes",
+   "fr": "Équipements médicaux – Nouvel appel d'offres pour des technologies du diabète",
+   "ar": "معدات طبية – إعادة طرح مناقصة تقنيات السكري",
+   "vi": "Thiết bị y tế – Mời thầu lại công nghệ điều trị tiểu đường",
+   "id": "Peralatan medis – Tender ulang teknologi diabetes"
+  },
+  "Електрична енергія за кодом ДК 021:2015:09310000-5 – Електрична енергія": {
+   "src": "uk",
+   "ko": "전력 (ДК 021:2015:09310000-5) – 전력",
+   "en": "Electricity under code DK 021:2015:09310000-5 – Electricity",
+   "es": "Energía eléctrica, código DK 021:2015:09310000-5 – Energía eléctrica",
+   "fr": "Énergie électrique, code DK 021:2015:09310000-5 – Énergie électrique",
+   "ar": "الطاقة الكهربائية برمز DK 021:2015:09310000-5 – الطاقة الكهربائية",
+   "vi": "Điện năng theo mã DK 021:2015:09310000-5 – Điện năng",
+   "id": "Energi listrik dengan kode DK 021:2015:09310000-5 – Energi listrik"
+  },
+  "Procurement of Manual Bus Transfer Cables": {
+   "src": "en",
+   "ko": "수동 버스 전환 케이블 조달",
+   "en": "Procurement of Manual Bus Transfer Cables",
+   "es": "Adquisición de cables de transferencia manual de bus",
+   "fr": "Acquisition de câbles de transfert manuel de bus",
+   "ar": "شراء كابلات النقل اليدوي للقضبان الكهربائية",
+   "vi": "Mua sắm cáp chuyển thanh cái thủ công",
+   "id": "Pengadaan kabel transfer bus manual"
+  },
+  "Hiring of Media Communications Firm": {
+   "src": "en",
+   "ko": "미디어 커뮤니케이션 업체 선정",
+   "en": "Hiring of Media Communications Firm",
+   "es": "Contratación de una empresa de comunicación de medios",
+   "fr": "Recrutement d'un cabinet de communication médias",
+   "ar": "التعاقد مع شركة للاتصال الإعلامي",
+   "vi": "Thuê công ty truyền thông",
+   "id": "Perekrutan perusahaan komunikasi media"
+  },
+  "Contractor Services Framework Agreement": {
+   "src": "en",
+   "ko": "시공업체 용역 기본협약",
+   "en": "Contractor Services Framework Agreement",
+   "es": "Acuerdo marco de servicios de contratistas",
+   "fr": "Accord-cadre de services d'entrepreneurs",
+   "ar": "اتفاقية إطارية لخدمات المقاولين",
+   "vi": "Thỏa thuận khung dịch vụ nhà thầu",
+   "id": "Perjanjian kerangka layanan kontraktor"
+  },
+  "47--HOSE ASSEMBLY,METALLIC": {
+   "src": "en",
+   "ko": "47--금속 호스 어셈블리",
+   "en": "47--HOSE ASSEMBLY,METALLIC",
+   "es": "47--Conjunto de manguera metálica",
+   "fr": "47--Ensemble de tuyau flexible métallique",
+   "ar": "47--مجموعة خرطوم معدني",
+   "vi": "47--Cụm ống mềm kim loại",
+   "id": "47--Rakitan selang logam"
+  },
+  "59--SOLENOID,ELECTRICAL": {
+   "src": "en",
+   "ko": "59--전기 솔레노이드",
+   "en": "59--SOLENOID,ELECTRICAL",
+   "es": "59--Solenoide eléctrico",
+   "fr": "59--Solénoïde électrique",
+   "ar": "59--ملف لولبي كهربائي",
+   "vi": "59--Cuộn solenoid điện",
+   "id": "59--Solenoida listrik"
+  },
+  "61--ADAPTER,POWER SUPPLY": {
+   "src": "en",
+   "ko": "61--전원 공급 어댑터",
+   "en": "61--ADAPTER,POWER SUPPLY",
+   "es": "61--Adaptador de fuente de alimentación",
+   "fr": "61--Adaptateur d'alimentation",
+   "ar": "61--محول مصدر الطاقة",
+   "vi": "61--Bộ chuyển đổi nguồn điện",
+   "id": "61--Adaptor catu daya"
   }
  }
 }
