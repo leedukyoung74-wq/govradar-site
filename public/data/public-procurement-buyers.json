@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-11-30T04:39:42.753222+00:00",
+  "generated_at_utc": "2026-11-30T09:38:55.661827+00:00",
   "type": "source_backed_public_procurement_organisations",
   "not_commercial_buyer_directory": true,
   "disclaimer_ko": "공식 공개 조달공고의 발주기관 목록입니다. 상업 수입 바이어·거래 의사·연락처 또는 현재 입찰 가능 상태를 보증하지 않습니다. 원문에서 재확인하세요.",
@@ -2978,19 +2978,6 @@
     },
     {
       "country_iso": "MK",
-      "procurement_entity": "Ministry of Defence",
-      "source_backed_notice_count": 1,
-      "notices": [
-        {
-          "title": "Vegetables, fruits and nuts – Fresh fruit and vegetables",
-          "deadline": "2026-11-30",
-          "notice_url": "https://ted.europa.eu/en/notice/-/detail/756249-2026",
-          "source": "EU TED"
-        }
-      ]
-    },
-    {
-      "country_iso": "MK",
       "procurement_entity": "Ministry of Education and Science",
       "source_backed_notice_count": 1,
       "notices": [
@@ -3810,19 +3797,6 @@
     },
     {
       "country_iso": "UA",
-      "procurement_entity": "Kyivpastrans Municipal Enterprise of Kyiv City Council",
-      "source_backed_notice_count": 1,
-      "notices": [
-        {
-          "title": "Railway and tramway passenger coaches, and trolleybuses – Procurement of 2 New Funicular Cable Railway Cabins for Carriage of Passengers, Associated Goods and Related Services",
-          "deadline": "2026-11-30",
-          "notice_url": "https://ted.europa.eu/en/notice/-/detail/757544-2026",
-          "source": "EU TED"
-        }
-      ]
-    },
-    {
-      "country_iso": "UA",
       "procurement_entity": "Ministry for Recovery, Infrastructure and Transport of Ukraine (MRIT)",
       "source_backed_notice_count": 1,
       "notices": [
@@ -3987,19 +3961,6 @@
           "deadline": "2026-12-09",
           "notice_url": "https://ted.europa.eu/en/notice/-/detail/747055-2026",
           "source": "EU TED"
-        }
-      ]
-    },
-    {
-      "country_iso": "US",
-      "procurement_entity": "HOMELAND SECURITY, DEPARTMENT OF.US COAST GUARD.BASE BOSTON",
-      "source_backed_notice_count": 1,
-      "notices": [
-        {
-          "title": "USCG Station Fire Island Attic Vents",
-          "deadline": "2026-11-30",
-          "notice_url": "https://sam.gov/workspace/contract/opp/1ad4aa3bb86b47ff8abc3eda4aa226fa/view",
-          "source": "SAM.gov (US)"
         }
       ]
     },
