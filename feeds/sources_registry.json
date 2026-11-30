@@ -17,7 +17,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-AL",
@@ -37,7 +37,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-DZ",
@@ -57,7 +57,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "no-robots-file",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-AD",
@@ -77,7 +77,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-AO",
@@ -97,7 +97,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-AG",
@@ -117,7 +117,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-AR",
@@ -137,7 +137,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "no-robots-file",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-AM",
@@ -157,7 +157,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "no-robots-file",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-AU",
@@ -177,7 +177,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "403",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-AT",
@@ -197,7 +197,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "URLError",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-AZ",
@@ -217,7 +217,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "URLError",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-BS",
@@ -237,7 +237,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-BH",
@@ -257,7 +257,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-BD",
@@ -277,7 +277,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "URLError",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-BB",
@@ -297,7 +297,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "disallowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-BY",
@@ -317,7 +317,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "URLError",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-BE",
@@ -337,7 +337,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-BZ",
@@ -357,7 +357,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "URLError",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-BJ",
@@ -377,7 +377,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-BT",
@@ -397,7 +397,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-BO",
@@ -417,7 +417,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-BA",
@@ -437,7 +437,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "no-robots-file",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-BW",
@@ -457,7 +457,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "URLError",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-BR",
@@ -477,7 +477,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "URLError",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-BN",
@@ -497,7 +497,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "URLError",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-BG",
@@ -515,9 +515,9 @@
   "frequency": "",
   "collect": "UNKNOWN",
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
-  "url_status": "200",
+  "url_status": "RemoteDisconnected",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-BF",
@@ -537,7 +537,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "URLError",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-BI",
@@ -557,7 +557,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "URLError",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-KH",
@@ -577,7 +577,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "URLError",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-CM",
@@ -597,7 +597,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-CA",
@@ -617,7 +617,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "disallowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-CV",
@@ -637,7 +637,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-CF",
@@ -657,7 +657,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-TD",
@@ -677,7 +677,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "no-robots-file",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-CL",
@@ -697,7 +697,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "URLError",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-CN",
@@ -717,7 +717,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "URLError",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-CO",
@@ -737,7 +737,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-KM",
@@ -757,7 +757,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-CR",
@@ -777,7 +777,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-HR",
@@ -797,7 +797,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-CU",
@@ -817,7 +817,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "no-url",
   "robots": "",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-CY",
@@ -837,7 +837,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "URLError",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-CZ",
@@ -857,7 +857,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-DK",
@@ -877,7 +877,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-DJ",
@@ -897,7 +897,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-DM",
@@ -917,7 +917,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "no-url",
   "robots": "",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-DO",
@@ -937,7 +937,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "403",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-CD",
@@ -957,7 +957,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-EC",
@@ -977,7 +977,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "URLError",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-EG",
@@ -997,7 +997,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "URLError",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-SV",
@@ -1017,7 +1017,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-GQ",
@@ -1037,7 +1037,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-ER",
@@ -1057,7 +1057,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-EE",
@@ -1077,7 +1077,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "no-robots-file",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-SZ",
@@ -1097,7 +1097,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "URLError",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-ET",
@@ -1117,7 +1117,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-FJ",
@@ -1137,7 +1137,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-FI",
@@ -1157,7 +1157,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "no-robots-file",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-FR",
@@ -1177,7 +1177,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "URLError",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-GA",
@@ -1197,7 +1197,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "URLError",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-GM",
@@ -1217,7 +1217,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-GE",
@@ -1237,7 +1237,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "disallowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-DE",
@@ -1257,7 +1257,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "URLError",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-GH",
@@ -1277,7 +1277,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-GR",
@@ -1297,7 +1297,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-GD",
@@ -1317,7 +1317,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-GT",
@@ -1337,7 +1337,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "403",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-GN",
@@ -1357,7 +1357,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "URLError",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-GW",
@@ -1377,7 +1377,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-GY",
@@ -1397,7 +1397,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-HT",
@@ -1417,7 +1417,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-HN",
@@ -1437,7 +1437,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "URLError",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-HU",
@@ -1457,7 +1457,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "disallowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-IS",
@@ -1477,7 +1477,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "no-robots-file",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-IN",
@@ -1497,7 +1497,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "URLError",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-ID",
@@ -1517,7 +1517,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "403",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-IR",
@@ -1537,7 +1537,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-IQ",
@@ -1557,7 +1557,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-IE",
@@ -1577,7 +1577,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-IL",
@@ -1597,7 +1597,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-IT",
@@ -1617,7 +1617,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "URLError",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-CI",
@@ -1637,7 +1637,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "no-robots-file",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-JM",
@@ -1657,7 +1657,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "RemoteDisconnected",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-JP",
@@ -1677,7 +1677,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "URLError",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-JO",
@@ -1697,7 +1697,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "no-robots-file",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-KZ",
@@ -1716,8 +1716,8 @@
   "collect": "UNKNOWN",
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
-  "robots": "unknown",
-  "checked": "2026-11-22"
+  "robots": "allowed",
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-KE",
@@ -1737,7 +1737,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-KI",
@@ -1757,7 +1757,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-XK",
@@ -1777,7 +1777,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "no-robots-file",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-KW",
@@ -1797,7 +1797,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "403",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-KG",
@@ -1817,7 +1817,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "no-robots-file",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-LA",
@@ -1837,7 +1837,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "URLError",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-LV",
@@ -1857,7 +1857,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "no-robots-file",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-LB",
@@ -1877,7 +1877,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-LS",
@@ -1897,7 +1897,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "URLError",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-LR",
@@ -1917,7 +1917,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-LY",
@@ -1937,7 +1937,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-LT",
@@ -1957,7 +1957,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "URLError",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-LU",
@@ -1977,7 +1977,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-MG",
@@ -1997,7 +1997,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "URLError",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-MW",
@@ -2017,7 +2017,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-MY",
@@ -2037,7 +2037,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "URLError",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-MV",
@@ -2057,7 +2057,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-ML",
@@ -2077,7 +2077,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-MT",
@@ -2097,7 +2097,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-MH",
@@ -2117,7 +2117,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-MR",
@@ -2137,7 +2137,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "no-robots-file",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-MU",
@@ -2156,8 +2156,8 @@
   "collect": "UNKNOWN",
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
-  "robots": "allowed",
-  "checked": "2026-11-22"
+  "robots": "unknown",
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-MX",
@@ -2177,7 +2177,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-FM",
@@ -2197,7 +2197,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-MD",
@@ -2217,7 +2217,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-MC",
@@ -2237,7 +2237,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-MN",
@@ -2257,7 +2257,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "disallowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-ME",
@@ -2277,7 +2277,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "URLError",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-MA",
@@ -2297,7 +2297,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "URLError",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-MZ",
@@ -2317,7 +2317,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-MM",
@@ -2337,7 +2337,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "URLError",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-NA",
@@ -2357,7 +2357,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-NR",
@@ -2377,7 +2377,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-NP",
@@ -2397,7 +2397,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-NL",
@@ -2417,7 +2417,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-NZ",
@@ -2436,8 +2436,8 @@
   "collect": "UNKNOWN",
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
-  "robots": "unknown",
-  "checked": "2026-11-22"
+  "robots": "allowed",
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-NI",
@@ -2457,7 +2457,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "URLError",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-NE",
@@ -2477,7 +2477,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-NG",
@@ -2495,9 +2495,9 @@
   "frequency": "",
   "collect": "UNKNOWN",
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
-  "url_status": "200",
-  "robots": "allowed",
-  "checked": "2026-11-22"
+  "url_status": "URLError",
+  "robots": "unknown",
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-MK",
@@ -2517,7 +2517,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "403",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-NO",
@@ -2537,7 +2537,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-OM",
@@ -2557,7 +2557,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "no-robots-file",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-PK",
@@ -2577,7 +2577,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-PW",
@@ -2597,7 +2597,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-PS",
@@ -2617,7 +2617,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "URLError",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-PA",
@@ -2637,7 +2637,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "disallowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-PG",
@@ -2655,9 +2655,9 @@
   "frequency": "",
   "collect": "UNKNOWN",
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
-  "url_status": "200",
-  "robots": "allowed",
-  "checked": "2026-11-22"
+  "url_status": "TimeoutError",
+  "robots": "unknown",
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-PY",
@@ -2677,7 +2677,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-PE",
@@ -2697,7 +2697,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "URLError",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-PH",
@@ -2717,7 +2717,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-PL",
@@ -2737,7 +2737,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-PT",
@@ -2757,7 +2757,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "no-robots-file",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-QA",
@@ -2777,7 +2777,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "403",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-CG",
@@ -2797,7 +2797,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "no-robots-file",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-RO",
@@ -2817,7 +2817,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "no-robots-file",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-RU",
@@ -2837,7 +2837,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "URLError",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-RW",
@@ -2855,9 +2855,9 @@
   "frequency": "",
   "collect": "UNKNOWN",
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
-  "url_status": "URLError",
-  "robots": "unknown",
-  "checked": "2026-11-22"
+  "url_status": "200",
+  "robots": "no-robots-file",
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-KN",
@@ -2877,7 +2877,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "no-url",
   "robots": "",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-LC",
@@ -2897,7 +2897,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "307",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-VC",
@@ -2917,7 +2917,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "no-url",
   "robots": "",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-WS",
@@ -2937,7 +2937,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-ST",
@@ -2957,7 +2957,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "no-robots-file",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-SA",
@@ -2977,7 +2977,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-SN",
@@ -2997,7 +2997,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-RS",
@@ -3017,7 +3017,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "disallowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-SC",
@@ -3037,7 +3037,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "404",
   "robots": "no-robots-file",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-SL",
@@ -3057,7 +3057,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-SG",
@@ -3077,7 +3077,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "URLError",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-SK",
@@ -3097,7 +3097,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "404",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-SI",
@@ -3117,7 +3117,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "no-robots-file",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-SB",
@@ -3137,7 +3137,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "307",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-SO",
@@ -3157,7 +3157,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-ZA",
@@ -3177,7 +3177,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "URLError",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-KR",
@@ -3197,7 +3197,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-SS",
@@ -3217,7 +3217,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "no-robots-file",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-ES",
@@ -3237,7 +3237,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "disallowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-LK",
@@ -3257,7 +3257,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "URLError",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-SD",
@@ -3277,7 +3277,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "URLError",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-SR",
@@ -3297,7 +3297,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-SE",
@@ -3317,7 +3317,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-CH",
@@ -3337,7 +3337,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-SY",
@@ -3357,7 +3357,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "URLError",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-TW",
@@ -3377,7 +3377,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "URLError",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-TJ",
@@ -3397,7 +3397,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "no-robots-file",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-TZ",
@@ -3417,7 +3417,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "URLError",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-TH",
@@ -3437,7 +3437,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "URLError",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-TL",
@@ -3457,7 +3457,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-TG",
@@ -3477,7 +3477,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "URLError",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-TO",
@@ -3497,7 +3497,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-TT",
@@ -3517,7 +3517,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-TN",
@@ -3537,7 +3537,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "URLError",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-TR",
@@ -3557,7 +3557,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "URLError",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-TM",
@@ -3575,9 +3575,9 @@
   "frequency": "",
   "collect": "UNKNOWN",
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
-  "url_status": "200",
-  "robots": "allowed",
-  "checked": "2026-11-22"
+  "url_status": "URLError",
+  "robots": "unknown",
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-TV",
@@ -3597,7 +3597,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "URLError",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-AE",
@@ -3615,9 +3615,9 @@
   "frequency": "",
   "collect": "UNKNOWN",
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
-  "url_status": "URLError",
-  "robots": "unknown",
-  "checked": "2026-11-22"
+  "url_status": "200",
+  "robots": "allowed",
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-UG",
@@ -3637,7 +3637,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "URLError",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-UA",
@@ -3657,7 +3657,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-GB",
@@ -3677,7 +3677,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "URLError",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-US",
@@ -3697,7 +3697,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-UY",
@@ -3717,7 +3717,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-UZ",
@@ -3737,7 +3737,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-VU",
@@ -3757,7 +3757,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "URLError",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-VE",
@@ -3777,7 +3777,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "URLError",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-VN",
@@ -3797,7 +3797,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "URLError",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-YE",
@@ -3817,7 +3817,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "URLError",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-ZM",
@@ -3837,7 +3837,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-ZW",
@@ -3857,7 +3857,7 @@
   "note": "Sell to State directory candidate (2026-06-30); URL from WMM brief 2026-11-16",
   "url_status": "URLError",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "INT-WB-NOTICES",
@@ -3877,7 +3877,7 @@
   "note": "Connected (feed_tenders.worldbank)",
   "url_status": "200",
   "robots": "no-robots-file",
-  "checked": "2026-11-22",
+  "checked": "2026-11-30",
   "reuse_basis": "CC BY 4.0 — World Bank Data Catalog, dataset \"Procurement Notice\"",
   "reuse_url": "https://datacatalog.worldbank.org/search/dataset/0037776/procurement-notice",
   "reuse_checked": "2026-11-16"
@@ -3900,7 +3900,7 @@
   "note": "Connected (feed_intel.pipeline)",
   "url_status": "200",
   "robots": "no-robots-file",
-  "checked": "2026-11-22",
+  "checked": "2026-11-30",
   "reuse_basis": "CC BY 4.0 — World Bank Data Catalog \"World Bank Projects & Operations\" (lists the Projects API as its access link)",
   "reuse_url": "https://datacatalog.worldbank.org/search/dataset/0037800",
   "reuse_checked": "2026-11-16"
@@ -3923,7 +3923,7 @@
   "note": "Connected (feed_intel.awards)",
   "url_status": "200",
   "robots": "no-robots-file",
-  "checked": "2026-11-22",
+  "checked": "2026-11-30",
   "reuse_basis": "CC BY 4.0 — World Bank Data Catalog \"Contract Awards in Investment Project Financing\"",
   "reuse_url": "https://datacatalog.worldbank.org/search/dataset/0066876/contract-awards-in-investment-project-financing-since-fy-2017-fy-2019",
   "reuse_checked": "2026-11-16"
@@ -3946,7 +3946,7 @@
   "note": "Connected (feed_more.ted)",
   "url_status": "405",
   "robots": "no-robots-file",
-  "checked": "2026-11-22",
+  "checked": "2026-11-30",
   "reuse_basis": "TED legal notice: procurement notices \"can be freely reused\", commercial or not (Commission Decision 2011/833/EU)",
   "reuse_url": "https://ted.europa.eu/en/legal-notice",
   "reuse_checked": "2026-11-16"
@@ -3969,7 +3969,7 @@
   "note": "Connected (feed_more.uk)",
   "url_status": "200",
   "robots": "no-robots-file",
-  "checked": "2026-11-22",
+  "checked": "2026-11-30",
   "reuse_basis": "Open Government Licence v3.0 — declared in every API response (\"license\" field)",
   "reuse_url": "http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
   "reuse_checked": "2026-11-16"
@@ -3992,7 +3992,7 @@
   "note": "Connected in review branch (feed_more.ukcf); notice URL = uuid part of release id, checked against live notice pages",
   "url_status": "200",
   "robots": "no-robots-file",
-  "checked": "2026-11-22",
+  "checked": "2026-11-30",
   "reuse_basis": "Open Government Licence v3.0 — declared in every API response (\"license\" field)",
   "reuse_url": "http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
   "reuse_checked": "2026-11-16"
@@ -4015,7 +4015,7 @@
   "note": "Collector written and tested (43 notices on 2026-11-16) but disabled: robots.txt allows only Googlebot/bingbot. Data is under the Open Government Licence — owner decision needed",
   "url_status": "200",
   "robots": "disallowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-UA-PROZORRO",
@@ -4035,7 +4035,7 @@
   "note": "Connected in review branch (feed_more.prozorro); up to 400 new detail checks per run with a cache, unchecked count reported in sources_status.json; titles in Ukrainian",
   "url_status": "200",
   "robots": "no-robots-file",
-  "checked": "2026-11-22",
+  "checked": "2026-11-30",
   "reuse_basis": "Not upgraded to PASS. ChatGPT cross-review 2026-11-16 cites prozorro.gov.ua/about (open data, distribution and commercial use) and the data.gov.ua Prozorro dataset (copy, publish, distribute and commercial use with a link to the source, Creative Commons Attribution). Claude could not open either page from its environment. The API itself states no licence.",
   "reuse_url": "https://prozorro.gov.ua/about",
   "reuse_checked": "2026-11-16",
@@ -4063,7 +4063,7 @@
   "note": "Code ready; key application under review (about 5 days)",
   "url_status": "400",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-US-SAM",
@@ -4083,7 +4083,7 @@
   "note": "Code ready; needs a free SAM.gov API key",
   "url_status": "404",
   "robots": "no-robots-file",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-AU-AUSTENDER",
@@ -4103,7 +4103,7 @@
   "note": "Reachable; awards not tenders — candidate for award analysis",
   "url_status": "403",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "INT-ADB",
@@ -4123,7 +4123,7 @@
   "note": "robots.txt disallows /projects/tenders/rss and csv exports; listing is JS-rendered",
   "url_status": "403",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "INT-AFDB",
@@ -4143,7 +4143,7 @@
   "note": "HTTP 403 to automated requests",
   "url_status": "403",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "INT-IDB",
@@ -4163,7 +4163,7 @@
   "note": "Not yet checked",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "INT-EBRD",
@@ -4183,7 +4183,7 @@
   "note": "Registration-based portal",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "INT-AIIB",
@@ -4203,7 +4203,7 @@
   "note": "RSS to be checked",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "INT-EIB",
@@ -4223,7 +4223,7 @@
   "note": "",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "INT-CDB",
@@ -4243,7 +4243,7 @@
   "note": "",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "INT-UNGM",
@@ -4263,7 +4263,7 @@
   "note": "HTTP 403 to automated requests; redistribution terms to be verified",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "INT-UNDP",
@@ -4283,7 +4283,7 @@
   "note": "robots.txt: Disallow / for all agents",
   "url_status": "200",
   "robots": "disallowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "INT-UNOPS",
@@ -4303,7 +4303,7 @@
   "note": "",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "INT-UNICEF",
@@ -4323,7 +4323,7 @@
   "note": "",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-KR-PPS-GLOBAL",
@@ -4343,7 +4343,7 @@
   "note": "",
   "url_status": "200",
   "robots": "no-robots-file",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "NAT-KR-EDCF",
@@ -4363,7 +4363,7 @@
   "note": "",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "INT-OCP-GH",
@@ -4383,7 +4383,7 @@
   "note": "Daily bulk file ~129 MB/year; heavy for daily tenders",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "SUB-US-01",
@@ -4403,7 +4403,7 @@
   "note": "Regional candidate from WMM brief §05",
   "url_status": "403",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "SUB-US-02",
@@ -4423,7 +4423,7 @@
   "note": "Regional candidate from WMM brief §05",
   "url_status": "200",
   "robots": "disallowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "SUB-US-03",
@@ -4443,7 +4443,7 @@
   "note": "Regional candidate from WMM brief §05",
   "url_status": "URLError",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "SUB-US-04",
@@ -4463,7 +4463,7 @@
   "note": "Regional candidate from WMM brief §05",
   "url_status": "200",
   "robots": "no-robots-file",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "SUB-US-05",
@@ -4483,7 +4483,7 @@
   "note": "Regional candidate from WMM brief §05",
   "url_status": "200",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "SUB-US-06",
@@ -4503,7 +4503,7 @@
   "note": "Regional candidate from WMM brief §05",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "SUB-US-07",
@@ -4523,7 +4523,7 @@
   "note": "Regional candidate from WMM brief §05",
   "url_status": "404",
   "robots": "no-robots-file",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "SUB-US-08",
@@ -4543,7 +4543,7 @@
   "note": "Regional candidate from WMM brief §05",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "SUB-FR-09",
@@ -4563,7 +4563,7 @@
   "note": "Regional candidate from WMM brief §05",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "SUB-FR-10",
@@ -4583,7 +4583,7 @@
   "note": "Regional candidate from WMM brief §05",
   "url_status": "200",
   "robots": "disallowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "SUB-DE-11",
@@ -4603,7 +4603,7 @@
   "note": "Regional candidate from WMM brief §05",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "SUB-GB-12",
@@ -4623,7 +4623,7 @@
   "note": "Regional candidate from WMM brief §05",
   "url_status": "URLError",
   "robots": "unknown",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "SUB-GB-13",
@@ -4643,7 +4643,7 @@
   "note": "Regional candidate from WMM brief §05",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  },
  {
   "id": "SUB-GB-14",
@@ -4663,6 +4663,6 @@
   "note": "Regional candidate from WMM brief §05",
   "url_status": "200",
   "robots": "allowed",
-  "checked": "2026-11-22"
+  "checked": "2026-11-30"
  }
 ]
