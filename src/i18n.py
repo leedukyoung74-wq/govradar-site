@@ -7,7 +7,7 @@ T = {
 "ko": dict(
   site="GOV RADAR", tagline="193개국 정부가 지금 무엇을 사려 하는지",
   lede="각국 정부의 국정 과제, 예산이 붙은 사업, 입찰 공고, ODA·EDCF, 재해·분쟁 위험을 한곳에 모았습니다. 한국 기업이 오늘 움직일 수 있는 기회로 정리합니다.",
-  cta_map="나라 찾기", cta_join="관심 나라 저장 (무료)", k_done="조사 완료 국가", k_tend="진행 중 입찰", k_biz="유망 비즈니스", k_last="최근 갱신",
+  cta_map="나라 찾기", cta_join="관심 나라 저장 (무료)", k_done="조사 완료 국가", k_tend="최근 수집 입찰 후보", k_biz="유망 비즈니스", k_last="최근 갱신",
   map_h="나라를 누르면 그 나라 정부의 모든 것이 열립니다", search="나라 검색", all="전체",
   regions=dict(AS="아시아", ME="중동", EU="유럽", AF="아프리카", AM="미주", OC="오세아니아"),
   board_h="지금 제안할 수 있는 사업", board_p="각국 정부 사업에서 뽑은 유망 비즈니스입니다.",
@@ -28,7 +28,7 @@ T = {
 "en": dict(
   site="GOV RADAR", tagline="What 193 governments want to buy now",
   lede="National agendas, funded programmes, tenders, Korean ODA/EDCF and disaster or conflict risk for every UN member state — turned into opportunities you can act on today.",
-  cta_map="Find a country", cta_join="Save countries (free)", k_done="countries researched", k_tend="open tenders", k_biz="business opportunities", k_last="last update",
+  cta_map="Find a country", cta_join="Save countries (free)", k_done="countries researched", k_tend="recently collected tender candidates", k_biz="business opportunities", k_last="last update",
   map_h="Tap a country to open its government file", search="Search countries", all="All",
   regions=dict(AS="Asia", ME="Middle East", EU="Europe", AF="Africa", AM="Americas", OC="Oceania"),
   board_h="Business you can pitch now", board_p="Promising opportunities drawn from government programmes.",
@@ -49,7 +49,7 @@ T = {
 "es": dict(
   site="GOV RADAR", tagline="Lo que 193 gobiernos quieren comprar ahora",
   lede="Agendas nacionales, programas con presupuesto, licitaciones, cooperación coreana (ODA/EDCF) y riesgos de desastre o conflicto en todos los Estados miembros de la ONU.",
-  cta_map="Buscar un país", cta_join="Guardar países (gratis)", k_done="países analizados", k_tend="licitaciones abiertas", k_biz="oportunidades", k_last="última actualización",
+  cta_map="Buscar un país", cta_join="Guardar países (gratis)", k_done="países analizados", k_tend="licitaciones del último registro", k_biz="oportunidades", k_last="última actualización",
   map_h="Toca un país para abrir su ficha de gobierno", search="Buscar países", all="Todos",
   regions=dict(AS="Asia", ME="Oriente Medio", EU="Europa", AF="África", AM="América", OC="Oceanía"),
   board_h="Negocios que puedes proponer ahora", board_p="Oportunidades extraídas de programas de gobierno.",
@@ -70,7 +70,7 @@ T = {
 "fr": dict(
   site="GOV RADAR", tagline="Ce que 193 gouvernements veulent acheter maintenant",
   lede="Priorités nationales, programmes financés, appels d'offres, aide coréenne (ODA/EDCF) et risques de catastrophe ou de conflit pour tous les États membres de l'ONU.",
-  cta_map="Trouver un pays", cta_join="Enregistrer des pays (gratuit)", k_done="pays analysés", k_tend="appels d'offres ouverts", k_biz="opportunités", k_last="mise à jour",
+  cta_map="Trouver un pays", cta_join="Enregistrer des pays (gratuit)", k_done="pays analysés", k_tend="avis recensés lors de la dernière collecte", k_biz="opportunités", k_last="mise à jour",
   map_h="Touchez un pays pour ouvrir sa fiche gouvernementale", search="Rechercher un pays", all="Tous",
   regions=dict(AS="Asie", ME="Moyen-Orient", EU="Europe", AF="Afrique", AM="Amériques", OC="Océanie"),
   board_h="Affaires à proposer dès maintenant", board_p="Opportunités tirées des programmes publics.",
@@ -91,7 +91,7 @@ T = {
 "ar": dict(
   site="GOV RADAR", tagline="ما تريد 193 حكومة شراءه الآن",
   lede="الأولويات الوطنية والبرامج الممولة والمناقصات والمساعدات الكورية (ODA/EDCF) ومخاطر الكوارث والنزاعات لكل الدول الأعضاء في الأمم المتحدة.",
-  cta_map="ابحث عن دولة", cta_join="احفظ الدول (مجانًا)", k_done="دولة تم تحليلها", k_tend="مناقصات مفتوحة", k_biz="فرص أعمال", k_last="آخر تحديث",
+  cta_map="ابحث عن دولة", cta_join="احفظ الدول (مجانًا)", k_done="دولة تم تحليلها", k_tend="مناقصات رُصدت في آخر تحديث", k_biz="فرص أعمال", k_last="آخر تحديث",
   map_h="اضغط على دولة لفتح ملف حكومتها", search="ابحث عن دولة", all="الكل",
   regions=dict(AS="آسيا", ME="الشرق الأوسط", EU="أوروبا", AF="أفريقيا", AM="الأمريكتان", OC="أوقيانوسيا"),
   board_h="أعمال يمكنك تقديمها الآن", board_p="فرص مستخرجة من البرامج الحكومية.",
@@ -112,7 +112,7 @@ T = {
 "vi": dict(
   site="GOV RADAR", tagline="193 chính phủ đang muốn mua gì ngay lúc này",
   lede="Ưu tiên quốc gia, chương trình có ngân sách, gói thầu, viện trợ Hàn Quốc (ODA/EDCF) và rủi ro thiên tai, xung đột của mọi quốc gia thành viên Liên Hợp Quốc.",
-  cta_map="Tìm quốc gia", cta_join="Lưu quốc gia (miễn phí)", k_done="quốc gia đã phân tích", k_tend="gói thầu đang mở", k_biz="cơ hội kinh doanh", k_last="cập nhật",
+  cta_map="Tìm quốc gia", cta_join="Lưu quốc gia (miễn phí)", k_done="quốc gia đã phân tích", k_tend="gói thầu ghi nhận ở lần cập nhật gần nhất", k_biz="cơ hội kinh doanh", k_last="cập nhật",
   map_h="Chạm vào một quốc gia để mở hồ sơ chính phủ", search="Tìm quốc gia", all="Tất cả",
   regions=dict(AS="Châu Á", ME="Trung Đông", EU="Châu Âu", AF="Châu Phi", AM="Châu Mỹ", OC="Châu Đại Dương"),
   board_h="Cơ hội có thể đề xuất ngay", board_p="Cơ hội rút ra từ các chương trình của chính phủ.",
@@ -133,7 +133,7 @@ T = {
 "id": dict(
   site="GOV RADAR", tagline="Apa yang ingin dibeli 193 pemerintah saat ini",
   lede="Agenda nasional, program berpendanaan, tender, bantuan Korea (ODA/EDCF), serta risiko bencana dan konflik di seluruh negara anggota PBB.",
-  cta_map="Cari negara", cta_join="Simpan negara (gratis)", k_done="negara dianalisis", k_tend="tender terbuka", k_biz="peluang bisnis", k_last="pembaruan",
+  cta_map="Cari negara", cta_join="Simpan negara (gratis)", k_done="negara dianalisis", k_tend="tender tercatat pada pembaruan terakhir", k_biz="peluang bisnis", k_last="pembaruan",
   map_h="Ketuk negara untuk membuka berkas pemerintahnya", search="Cari negara", all="Semua",
   regions=dict(AS="Asia", ME="Timur Tengah", EU="Eropa", AF="Afrika", AM="Amerika", OC="Oseania"),
   board_h="Bisnis yang bisa Anda tawarkan sekarang", board_p="Peluang dari program pemerintah.",
