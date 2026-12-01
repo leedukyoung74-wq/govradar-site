@@ -90,7 +90,10 @@ def main():
                             os.environ.get("GH_TOKEN",""))).get("jobs")
         if not isinstance(jobs,list):raise ValueError("jobs_missing")
         feeds={f:json.loads(get(RAW+f)) for f in FILES}
-        pages={p:all(x in get(SITE+p) for x in ('id="td-open"','/data/feeds/today.json')) for p in PAGES}
+        pages={}
+        for p in PAGES:
+            html=get(SITE+p)
+            pages[p]='id="td-open"' in html and '/data/feeds/today.json' in html
         r=verify(source,jobs,feeds,pages,dt.datetime.now(UTC))
     except Exception as exc:
         r={"run_id":rid,"result":"BLOCKED_READBACK","error_type":type(exc).__name__,"ok":False,"data_writes":0}
