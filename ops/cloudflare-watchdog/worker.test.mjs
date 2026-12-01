@@ -3,12 +3,12 @@ import assert from "node:assert/strict";
 import watchdog, {assess,run} from "./worker.mjs";
 const NOW = Date.parse("2026-12-01T04:20:00Z");
 const old = {
-  official:{sources:{usgs:{ok:true}},usgs_fast_checked:"2026-12-01T11:00"},
+  official:{sources:{usgs:{ok:true,last_ok:"2026-12-01T11:00"}},usgs_fast_checked:"2026-12-01T11:00"},
   nws:{source_health:{ok:true,last_ok:"2026-12-01T02:00:00Z"}},
   cisa:{source_health:{ok:true,last_ok:"2026-11-30T14:00:00Z"}}
 };
 const fresh = {
-  official:{sources:{usgs:{ok:true}},usgs_fast_checked:"2026-12-01T13:15"},
+  official:{sources:{usgs:{ok:true,last_ok:"2026-12-01T13:15"}},usgs_fast_checked:"2026-12-01T13:15"},
   nws:{source_health:{ok:true,last_ok:"2026-12-01T04:15:00Z"}},
   cisa:{source_health:{ok:true,last_ok:"2026-12-01T04:15:00Z"}}
 };
@@ -25,7 +25,7 @@ function fixtures(data, runs=[]) {
                   key==="nws_active.json" ? data.nws : data.cisa;
       return new Response(JSON.stringify(value),{status:200});
     }
-    if(url===URL+"runs?per_page=10")
+    if(url===URL+"runs?per_page=20")
       return new Response(JSON.stringify({workflow_runs:runs}),{status:200});
     if(url===URL+"dispatches")
       return new Response(null,{status:204});
@@ -58,13 +58,13 @@ test("missing GH token blocks dispatch",async()=>{
   assert.equal(m.seen.length,3);
 });
 test("recent GitHub run enforces cooldown",async()=>{
-  const m=fixtures(old,[{created_at:"2026-12-01T04:00:00Z",status:"completed"}]);
+  const m=fixtures(old,[{created_at:"2026-12-01T04:00:00Z",status:"completed",conclusion:"success"}]);
   const r=await run({ENABLE_DISPATCH:"true",GITHUB_ACTIONS_TOKEN:"TEST"},m.fetcher,NOW);
   assert.equal(r.status,"COOLDOWN_OR_ACTIVE_RUN");
   assert.equal(m.seen.filter(x=>x.method==="POST").length,0);
 });
 test("old run allows only known recovery workflow_dispatch",async()=>{
-  const m=fixtures(old,[{created_at:"2026-12-01T02:00:00Z",status:"completed"}]);
+  const m=fixtures(old,[{created_at:"2026-12-01T02:00:00Z",status:"completed",conclusion:"success"}]);
   const r=await run({ENABLE_DISPATCH:"true",GITHUB_ACTIONS_TOKEN:"TEST"},m.fetcher,NOW);
   assert.equal(r.status,"WORKFLOW_DISPATCH_ACCEPTED_NOT_PUBLISHED");
   const posts=m.seen.filter(x=>x.method==="POST");
@@ -91,7 +91,7 @@ test("active GitHub run never dispatches",async()=>{
 });
 test("GitHub API GET failure blocks writes",async()=>{
   const m=fixtures(old);const original=m.fetcher;
-  m.fetcher=async(url,options)=>url===URL+"runs?per_page=10"?
+  m.fetcher=async(url,options)=>url===URL+"runs?per_page=20"?
       new Response("blocked",{status:403}):original(url,options);
   const r=await run({ENABLE_DISPATCH:"true",GITHUB_ACTIONS_TOKEN:"TEST"},m.fetcher,NOW);
   assert.equal(r.status,"BLOCKED_NO_GITHUB_COOLDOWN_EVIDENCE");
@@ -122,5 +122,47 @@ test("scheduled handler writes only redacted summary and uses waitUntil",async()
     globalThis.fetch=originalFetch;
     Date.now=originalNow;
     console.log=originalLog;
+  }
+});
+
+test("self-reported stale overrides fresh timestamps",async()=>{
+  const d=structuredClone(fresh);d.nws.source_health.stale=true;
+  const m=fixtures(d);const x=await run({},m.fetcher,NOW);
+  assert.equal(x.status,"STALE_READ_ONLY_DISABLED");
+  assert.equal(x.source_health.needs_recovery.nws_cisa,true);
+});
+test("old USGS last_ok cannot be hidden by recent fast_checked",async()=>{
+  const d=structuredClone(fresh);d.official.sources.usgs.last_ok="2026-12-01T10:00";
+  const m=fixtures(d);const x=await run({},m.fetcher,NOW);
+  assert.equal(x.status,"STALE_READ_ONLY_DISABLED");
+  assert.equal(x.source_health.needs_recovery.usgs,true);
+});
+test("skipped issue-comment noise cannot extend legitimate recovery cooldown",async()=>{
+  const noise=Array.from({length:8},(_,i)=>({created_at:new Date(NOW-(i+1)*60000).toISOString(),
+    status:"completed",conclusion:"skipped",event:"issue_comment"}));
+  const runs=[...noise,{created_at:"2026-12-01T02:00:00Z",
+    status:"completed",conclusion:"success",event:"workflow_run"}];
+  const m=fixtures(old,runs);
+  const x=await run({ENABLE_DISPATCH:"true",GITHUB_ACTIONS_TOKEN:"TEST"},m.fetcher,NOW);
+  assert.equal(x.status,"WORKFLOW_DISPATCH_ACCEPTED_NOT_PUBLISHED");
+  assert.equal(m.seen.filter(v=>v.method==="POST").length,1);
+});
+test("all skipped history blocks instead of inventing safe dispatch",async()=>{
+  const m=fixtures(old,[{created_at:"2026-12-01T04:00:00Z",status:"completed",conclusion:"skipped"}]);
+  const x=await run({ENABLE_DISPATCH:"true",GITHUB_ACTIONS_TOKEN:"TEST"},m.fetcher,NOW);
+  assert.equal(x.status,"BLOCKED_NO_ACTUAL_RECOVERY_HISTORY");
+  assert.equal(m.seen.filter(v=>v.method==="POST").length,0);
+});
+test("invalid and future GitHub history are blocked",async()=>{
+  const invalid=[
+    {created_at:"bad",status:"completed",conclusion:"success"},
+    {created_at:"2026-12-02T04:00:00Z",status:"completed",conclusion:"success"},
+    {created_at:"2026-12-01T02:00:00Z",status:"unknown",conclusion:"success"}
+  ];
+  for(const row of invalid){
+    const m=fixtures(old,[row]);
+    const x=await run({ENABLE_DISPATCH:"true",GITHUB_ACTIONS_TOKEN:"TEST"},m.fetcher,NOW);
+    assert.equal(x.status,"BLOCKED_UNTRUSTED_GITHUB_RUN_HISTORY");
+    assert.equal(m.seen.filter(v=>v.method==="POST").length,0);
   }
 });
