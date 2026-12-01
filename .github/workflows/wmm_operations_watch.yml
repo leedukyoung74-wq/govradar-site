@@ -115,7 +115,8 @@ jobs:
                           _sources_safe=_sources_safe and (
                               _link.scheme=='https' and _host_ok and
                               not _link.username and not _link.password and
-                              _link.port is None and not _link.fragment)
+                              (_link.port in (None,443) if _name=='KONEPS (Korea)'
+                               else _link.port is None) and not _link.fragment)
                       good=good and _sources_safe
                       _publisher_reread=sum(
                           _rec.get('verify') in ('full','date') and not _rec.get('stale')
