@@ -115,14 +115,19 @@ async function abusech(env) {
   if (tf.status === 401 || tf.status === 403) return { state: "AUTH_FAILED", http: tf.status };
   if (tf.status === 429) return { state: "RATE_LIMITED", http: 429, retry: tf.headers.get("retry-after") || "" };
   if (!tf.ok) return { state: "UPSTREAM_ERROR", http: tf.status };
-  const j = await tf.json(), by = {}, kinds = {};
+  const j = await tf.json(), by = Object.create(null), kinds = Object.create(null);
+  if (!j || (j.query_status !== "ok" && j.query_status !== "no_result") || (j.query_status === "ok" && !Array.isArray(j.data))) return { state: "UPSTREAM_ERROR" };
   for (const x of Array.isArray(j.data) ? j.data : []) {
     const m = String(x.malware_printable || x.malware || "").slice(0, 40); by[m] = (by[m] || 0) + 1;
     const k = String(x.threat_type || "").slice(0, 30); kinds[k] = (kinds[k] || 0) + 1;
   }
   let uh = null;
   const u = await fetch("https://urlhaus-api.abuse.ch/v1/urls/recent/limit/500/", { method: "GET", headers: H });
-  if (u.ok) { const uj = await u.json(), tags = {}; let on2 = 0;
+  if (u.status === 401 || u.status === 403) return { state: "AUTH_FAILED", http: u.status };
+  if (u.status === 429) return { state: "RATE_LIMITED", http: 429 };
+  if (!u.ok) return { state: "UPSTREAM_ERROR", http: u.status };
+  if (u.ok) { const uj = await u.json(), tags = Object.create(null); let on2 = 0;
+    if (!uj || (uj.query_status !== "ok" && uj.query_status !== "no_results" && uj.query_status !== "no_result") || (uj.query_status === "ok" && !Array.isArray(uj.urls))) return { state: "UPSTREAM_ERROR" };
     for (const x of uj.urls || []) { if (x.url_status === "online") on2++; for (const g of x.tags || []) tags[String(g).slice(0, 30)] = (tags[String(g).slice(0, 30)] || 0) + 1; }
     uh = { n: (uj.urls || []).length, online: on2, tags: Object.entries(tags).sort((a, b) => b[1] - a[1]).slice(0, 8) }; }
   const top = o => Object.entries(o).sort((a, b) => b[1] - a[1]).slice(0, 8);
@@ -148,12 +153,14 @@ export async function onRequestGet(ctx) {
   return onMain(ctx, env);
 }
 async function onMain(ctx, env) {
-  const cache = caches.default, key = new Request("https://radar.wmm-hoa.com/api/cyberlive?v=4");
+  const allowAbuse = env.ABUSECH_PUBLIC === "1" && Boolean(env.ABUSECH_AUTH_KEY);
+  const mode = allowAbuse ? "allowed" : (env.ABUSECH_AUTH_KEY ? "blocked" : "unconfigured");
+  const cache = caches.default, key = new Request("https://radar.wmm-hoa.com/api/cyberlive?v=5&mode=" + mode);
   const hit = await cache.match(key);
   if (hit) return hit;
   const [a, b, c, d, e, f] = await Promise.allSettled([rw(), kev(), certs(), c2(),
     cached("https://radar.wmm-hoa.com/_c/csaf?v=2", 3600, async () => ({ at: new Date().toISOString(), items: await csaf() })),
-    env.ABUSECH_PUBLIC === "1" ? cached("https://radar.wmm-hoa.com/_c/abusech?v=1", 3600, () => abusech(env)) : abusech(env)]);
+    allowAbuse ? cached("https://radar.wmm-hoa.com/_c/abusech?v=2", 3600, () => abusech(env)) : abusech(env)]);
   const ab = f.status === "fulfilled" ? f.value : { state: "UPSTREAM_ERROR" };
   const body = { at: new Date().toISOString(), rw: a.status === "fulfilled" ? a.value : [], kev: b.status === "fulfilled" ? b.value : [],
     cert: c.status === "fulfilled" ? c.value.items : [], c2: d.status === "fulfilled" ? d.value : null,
