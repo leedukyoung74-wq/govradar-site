@@ -172,6 +172,7 @@ def merge(groups, prev=None, now=None):
 # Carried notices keep their first-seen date, so they are never counted as new.
 WINDOWED = {"UK Contracts Finder", "UK Find a Tender"}   # their search only covers recently published notices
 STALE_MAX_H, VERIFY_CAP = 48, 40
+PUBLISH_CAP = 3000
 
 def _key(x): return (x.get("source"), x.get("sid") or x.get("url"))
 
@@ -218,14 +219,21 @@ def carry(nm_, got, state, prev, now, stamp, lookup, budget):
             x["last_verify_attempt_at"] = stamp
             try: r = lookup(x)
             except Exception: r = None
-        if r and r.get("ok") and norm(r.get("title")) == norm(x.get("title")):
+        title_key = norm(x.get("title"))
+        if isinstance(r, dict) and r.get("ok") is True and title_key and norm(r.get("title")) == title_key:
             if r.get("status") in ("CANCELLED", "CLOSED"): c["dropped_cancelled"] += 1; continue
             if r.get("status") == "ACTIVE":
-                y = dict(x, deadline_at=r["deadline_at"], deadline=r["deadline_at"][:10])   # official time wins, same day too
-                if not DL.is_open(y, now): c["dropped_closed"] += 1; continue
-                y.update(last_verified_at=r.get("checked_at") or stamp, verify="full" if r.get("timed") else "date", official_status=r.get("status_raw"))
-                y.pop("stale", None); y.pop("stale_since", None)
-                out.append(y); c["carried_verified"] += 1; continue
+                official_dl = r.get("deadline_at")
+                # A missing/invalid official deadline is an unconfirmed lookup, not a closed or renewed notice.
+                if isinstance(official_dl, str) and official_dl:
+                    close_at, timed = DL.closes_at(official_dl)
+                    # Do not downgrade a malformed exact instant to a date-only confirmation.
+                    if close_at is not None and (r.get("timed") is not True or timed):
+                        y = dict(x, deadline_at=official_dl, deadline=official_dl[:10])
+                        if not DL.is_open(y, now): c["dropped_closed"] += 1; continue
+                        y.update(last_verified_at=r.get("checked_at") or stamp, verify="full" if timed else "date", official_status=r.get("status_raw"))
+                        y.pop("stale", None); y.pop("stale_since", None)
+                        out.append(y); c["carried_verified"] += 1; continue
         # not confirmed (unreadable, rate limited, title differs, status not given): stale, never a normal open notice
         since = carry_since(x, now, stamp, STALE_MAX_H)
         if since is None: c["dropped_unverified"] += 1; continue
@@ -306,7 +314,18 @@ def main():
                 "no fresh search rows: retained only current carry verification results")
     items.sort(key=lambda x: x["deadline"])
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    json.dump({"updated": stamp, "count": len(items), "items": items[:3000]}, open(OUT, "w", encoding="utf8"), ensure_ascii=False)
+    published = items[:PUBLISH_CAP]
+    published_by_source = {}
+    for x in published:
+        nm_ = x["source"]
+        published_by_source[nm_] = published_by_source.get(nm_, 0) + 1
+    for nm_, _ in groups:
+        st = status[nm_]
+        st["published"] = published_by_source.get(nm_, 0)
+        st["omitted_by_publish_cap"] = max(0, st["kept"] - st["published"])
+    json.dump({"updated": stamp, "count": len(published), "eligible_count": len(items),
+               "omitted_by_publish_cap": len(items) - len(published), "items": published},
+              open(OUT, "w", encoding="utf8"), ensure_ascii=False)
     json.dump(status, open(stp, "w", encoding="utf8"), ensure_ascii=False, indent=1)
     print("tenders", len(items), "countries", len({x["iso"] for x in items}))
     print("source | state | requests | failed | raw | filtered | in | rejected | duplicates | similar(flagged) | kept")
