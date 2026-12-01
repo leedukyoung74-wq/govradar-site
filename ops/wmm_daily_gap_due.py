@@ -53,30 +53,63 @@ def read_feed_times(folder):
     return result
 
 
-def get_runs(name, token):
+# Many unrelated issue comments create skipped GitHub run records. A single
+# page of 30 can hide actual recovery attempts, defeating the 2/day cap.
+# Bound pagination and FAIL CLOSED if the current KST workday cannot be proved.
+RUNS_PER_PAGE = 50
+MAX_RUN_PAGES = 5
+
+def get_runs(name, token, *, now=None):
     if name not in WORKFLOWS:
         raise ValueError("workflow name not allowlisted")
     if not token:
         raise ValueError("metadata token missing")
-    url = ("https://api.github.com/repos/" + REPO +
-           "/actions/workflows/" + name + "/runs?per_page=30")
-    request = urllib.request.Request(
-        url, method="GET",
-        headers={"Authorization": "Bearer " + token,
-                 "Accept": "application/vnd.github+json",
-                 "X-GitHub-Api-Version": "2022-11-28",
-                 "User-Agent": "WMM-daily-gap-readonly/1.0"})
-    with urllib.request.urlopen(request, timeout=12) as response:
-        if response.status != 200:
-            raise ValueError("GitHub metadata status")
-        raw = response.read(1_000_001)
-        if len(raw) > 1_000_000:
-            raise ValueError("GitHub metadata response too large")
-    parsed = json.loads(raw)
-    runs = parsed.get("workflow_runs") if isinstance(parsed, dict) else None
-    if not isinstance(runs, list):
-        raise ValueError("invalid metadata schema")
-    return runs
+    now = now or dt.datetime.now(UTC)
+    if now.tzinfo is None:
+        raise ValueError("metadata clock timezone missing")
+    kst_today = now.astimezone(KST).date()
+    boundary = dt.datetime.combine(kst_today, FALLBACK_START, tzinfo=KST).astimezone(UTC)
+    collected = []
+    for page in range(1, MAX_RUN_PAGES + 1):
+        url = ("https://api.github.com/repos/" + REPO +
+               "/actions/workflows/" + name +
+               "/runs?per_page=" + str(RUNS_PER_PAGE) + "&page=" + str(page))
+        request = urllib.request.Request(
+            url, method="GET",
+            headers={"Authorization": "Bearer " + token,
+                     "Accept": "application/vnd.github+json",
+                     "X-GitHub-Api-Version": "2022-11-28",
+                     "User-Agent": "WMM-daily-gap-readonly/1.0"})
+        with urllib.request.urlopen(request, timeout=12) as response:
+            if response.status != 200:
+                raise ValueError("GitHub metadata status")
+            raw = response.read(1_000_001)
+            if len(raw) > 1_000_000:
+                raise ValueError("GitHub metadata response too large")
+        parsed = json.loads(raw)
+        runs = parsed.get("workflow_runs") if isinstance(parsed, dict) else None
+        if not isinstance(runs, list) or len(runs) > RUNS_PER_PAGE:
+            raise ValueError("invalid metadata schema")
+        dates = []
+        for run in runs:
+            if not isinstance(run, dict):
+                raise ValueError("invalid run metadata")
+            when = read_utc(run.get("created_at"))
+            if when is None or when > now + dt.timedelta(minutes=5):
+                raise ValueError("invalid run clock")
+            dates.append(when)
+        # The GH Actions runs API returns newest records first. If that
+        # ordering changes, do not claim a complete cooldown history.
+        if collected:
+            previous = read_utc(collected[-1].get("created_at"))
+            if dates and previous < dates[0]:
+                raise ValueError("non_monotonic_run_pages")
+        collected.extend(runs)
+        if len(runs) < RUNS_PER_PAGE or any(x < boundary for x in dates):
+            return collected
+    # Safety > liveness: never forget the 2/day cap just because skipped
+    # issue-comment noise has pushed actual attempts beyond five pages.
+    raise ValueError("recent_run_history_saturated")
 
 
 def decision(stamps, now, mode="fallback", scheduled=None, fallback=None,
@@ -201,8 +234,8 @@ def main():
         else:
             try:
                 token = os.environ.get("GH_TOKEN", "")
-                scheduled = get_runs("schedule.yml", token)
-                fallback = get_runs("wmm_daily_gap_recovery.yml", token)
+                scheduled = get_runs("schedule.yml", token, now=now)
+                fallback = get_runs("wmm_daily_gap_recovery.yml", token, now=now)
                 reason, due = decision(
                     stamps, now, "fallback", scheduled, fallback,
                     os.environ.get("GITHUB_RUN_ID"))
