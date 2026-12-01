@@ -195,6 +195,26 @@ class DailyMissedOnlyTests(unittest.TestCase):
         self.assertEqual(P.decision(morning, now, "fallback", recent, [], 400),
                          ("RECENT_PRIMARY_DAILY_ATTEMPT", False))
 
+    def test_active_scheduled_daily_over_three_hours_still_blocks_race(self):
+        now=dt.datetime(2026,12,1,22,40,tzinfo=P.KST)
+        scheduled=run("2026-12-01T09:00:00Z",205,"schedule",None)
+        scheduled["status"]="in_progress"
+        self.assertEqual(P.decision(stamps("2026-12-01T03:26:00Z"),
+                         now,"fallback",[scheduled],[],400),
+                         ("RECENT_PRIMARY_DAILY_ATTEMPT",False))
+        complete=dict(scheduled,status="completed",conclusion="success")
+        self.assertEqual(P.decision(stamps("2026-12-01T03:26:00Z"),
+                         now,"fallback",[complete],[],400),
+                         ("MISSING_PM_SLOT_AND_SAFE_TO_COLLECT",True))
+
+    def test_near_future_schedule_clock_does_not_launch_duplicate(self):
+        now=dt.datetime(2026,12,1,20,0,tzinfo=P.KST)
+        scheduled=run("2026-12-01T11:03:00Z",206,"schedule",None)
+        scheduled["status"]="queued"
+        self.assertEqual(P.decision(stamps("2026-12-01T03:26:00Z"),
+                         now,"fallback",[scheduled],[],400),
+                         ("RECENT_PRIMARY_DAILY_ATTEMPT",False))
+
     def test_completed_scheduled_shell_without_publication_releases_after_grace(self):
         morning=stamps("2026-12-01T03:26:00Z")
         scheduled=[run("2026-12-01T09:51:53Z", 46620779408, "schedule", "success")]
