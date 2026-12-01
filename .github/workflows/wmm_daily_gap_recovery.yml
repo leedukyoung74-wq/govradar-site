@@ -9,6 +9,14 @@ on:
     branches: [main]
   issue_comment:
     types: [created]
+  # Manual/external trigger can be reviewed without publishing. Publishing
+  # remains OFF unless a repository operator explicitly opts in.
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Default false: check missing AM/PM feed; true: allow bounded official recovery if due'
+        type: boolean
+        default: false
   pull_request:
     branches: [main]
     paths:
@@ -38,6 +46,7 @@ jobs:
   due:
     if: >-
       github.event_name == 'workflow_run' ||
+      github.event_name == 'workflow_dispatch' ||
       (github.event_name == 'issue_comment' &&
        github.event.issue.number == 80 &&
        !github.event.issue.pull_request &&
@@ -78,7 +87,12 @@ jobs:
         run: python3 control/ops/wmm_daily_gap_due.py --mode fallback --data data_branch
   refresh:
     needs: due
-    if: needs.due.result == 'success' && needs.due.outputs.due == 'true'
+    # Manual invocations are read-only by default, but may explicitly
+    # request one bounded recovery after the SAME independent policy gate.
+    if: >-
+      needs.due.result == 'success' &&
+      needs.due.outputs.due == 'true' &&
+      (github.event_name != 'workflow_dispatch' || inputs.publish == true)
     permissions:
       contents: write
     uses: leedukyoung74-wq/govradar-site/.github/workflows/feeds.yml@src
