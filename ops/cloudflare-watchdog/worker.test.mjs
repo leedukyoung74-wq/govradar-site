@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {assess,run} from "./worker.mjs";
+import watchdog, {assess,run} from "./worker.mjs";
 const NOW = Date.parse("2026-12-01T04:20:00Z");
 const old = {
   official:{sources:{usgs:{ok:true}},usgs_fast_checked:"2026-12-01T11:00"},
@@ -43,6 +43,8 @@ test("healthy sources never invoke GitHub or post",async()=>{
   const m=fixtures(fresh);const r=await run({ENABLE_DISPATCH:"true",GITHUB_ACTIONS_TOKEN:"TEST"},m.fetcher,NOW);
   assert.equal(r.status,"FRESH_NO_DISPATCH");
   assert.equal(m.seen.length,3);
+  assert.equal(r.public_snapshot_get_requests,3);
+  assert.equal(r.official_agency_api_calls,0);
   assert.ok(m.seen.every(x=>x.method==="GET" && !x.auth));
 });
 test("default OFF refuses stale-source dispatch",async()=>{
@@ -94,4 +96,28 @@ test("GitHub API GET failure blocks writes",async()=>{
   const r=await run({ENABLE_DISPATCH:"true",GITHUB_ACTIONS_TOKEN:"TEST"},m.fetcher,NOW);
   assert.equal(r.status,"BLOCKED_NO_GITHUB_COOLDOWN_EVIDENCE");
   assert.equal(m.seen.filter(x=>x.method==="POST").length,0);
+});
+test("scheduled handler writes only redacted summary and uses waitUntil",async()=>{
+  const originalFetch=globalThis.fetch;
+  const originalLog=console.log;
+  const {fetcher}=fixtures(fresh);
+  const captured=[];
+  const tasks=[];
+  try {
+    globalThis.fetch=fetcher;
+    console.log=(str)=>captured.push(str);
+    watchdog.scheduled({}, {}, {waitUntil(p){tasks.push(p);}});
+    assert.equal(tasks.length,1);
+    await Promise.all(tasks);
+    assert.equal(captured.length,1);
+    const logged=JSON.parse(captured[0]);
+    assert.equal(logged.status,"FRESH_NO_DISPATCH");
+    assert.equal(logged.public_snapshot_get_requests,3);
+    assert.equal(logged.official_agency_api_calls,0);
+    assert.equal(logged.workflow_dispatch_accepted,false);
+    assert.ok(!captured[0].includes("GITHUB_ACTIONS_TOKEN"));
+  } finally {
+    globalThis.fetch=originalFetch;
+    console.log=originalLog;
+  }
 });
