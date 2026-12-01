@@ -44,17 +44,53 @@ jobs:
           expected={}
           for lang,(amount,label) in languages.items():
               expected[f'/{lang}/']=[('HISTORICAL_ONLY','archived-status-guard'),(label,'archive-label')]
-              for sub in ('how','member','membership','request'):
-                  expected[f'/{lang}/{sub}/']=[('20,000' if sub=='member' else amount,'M1 monthly price')]
+              # A member access CTA actually states the monthly fee; other routes
+              # may explain services without quoting a price and should link to pricing.
+              expected[f'/{lang}/member/']=[('20,000' if lang=='ko' else 'US$20','M1 monthly price')]
+              for sub in ('how','membership','request'):
+                  expected[f'/{lang}/{sub}/']=[]
           for lang in ('ko','en','ar'):
-              expected[f'/{lang}/pricing/']=[('20,000','M1 monthly'),('200,000','M1 annual')]
+              expected[f'/{lang}/pricing/']=[
+                  ('20,000','M1 monthly KRW'),('200,000','M1 annual KRW')
+              ] if lang=='ko' else [
+                  ('US$20','M1 monthly USD'),('US$200','M1 annual USD')
+              ]
           expected['/welcome/membership/']=[('20,000','M1 welcome price')]
-          expected['/ko/pricing/'].append(('VAT 포함','M1 VAT included'))
-          expected['/en/pricing/'].append(('VAT incl.','M1 VAT included'))
-          expected['/ar/pricing/'].append(('VAT incl.','M1 VAT included'))
+          # Contracted displayed base prices: VAT is excluded; do not silently
+          # turn KRW 20,000/200,000 into VAT-inclusive amounts.
+          expected['/ko/pricing/'].append(('VAT 별도','M1 VAT excluded'))
+          expected['/en/pricing/'].append(('VAT excluded','M1 VAT excluded'))
+          expected['/ar/pricing/'].append(('VAT excluded','M1 VAT excluded'))
           legacy=re.compile(r'(?<![0-9])(?:19[, .]800|198[, .]000)(?![0-9])')
+          fallback_routes=[]
+          def has_expected(value, label, body):
+              if label.startswith('M1') and 'VAT' not in label:
+                  # Exact price token: US$200 is not evidence for US$20.
+                  return bool(re.search(r'(?<![0-9])(?<![0-9][,.])' + re.escape(value) +
+                                        r'(?![0-9]|[,.][0-9])', body))
+              return value in body
+          assert not has_expected('US$20', 'M1 monthly USD', 'US$200/year')
+          assert not has_expected('20,000', 'M1 monthly KRW', '120,000원')
+          assert not has_expected('20,000', 'M1 monthly KRW', '1,020,000원')
+          assert has_expected('US$20', 'M1 monthly USD', 'US$20/month')
+          assert has_expected('20,000', 'M1 monthly KRW', '월 20,000원')
           def check(route, body):
-              problems=[label+'_missing' for value,label in expected[route] if value not in body]
+              problems=[label+'_missing' for value,label in expected[route] if not has_expected(value,label,body)]
+              lang=route.split('/')[1] if route.startswith('/') else ''
+              sub=route.split('/')[2] if len(route.split('/'))>2 else ''
+              if lang in languages and sub in ('how','membership','request'):
+                  is_redirect=bool(re.search(r'http-equiv=["\']refresh["\']',body,re.I))
+                  if is_redirect:
+                      # The currently published ES/FR/VI/ID fallback is genuine
+                      # untranslated UX debt; track it, but never misreport its
+                      # lack of a KRW price as a price-integrity failure.
+                      if f'/en/{sub}/' not in body or 'noindex' not in body:
+                          problems.append('unsafe_or_misleading_locale_redirect')
+                  elif '/pricing/' not in body:
+                      problems.append('missing_canonical_pricing_navigation')
+              if route in ('/ko/pricing/','/en/pricing/','/ar/pricing/'):
+                  if 'VAT 포함' in body or re.search(r'VAT\s+incl(?:uded|\.)',body,re.I):
+                      problems.append('wrong_vat_included_label')
               if route not in [f'/{lang}/' for lang in languages] and legacy.search(body):
                   problems.append('superseded_M1_price_present')
               return problems
@@ -69,6 +105,16 @@ jobs:
                   continue
               source_errors.extend((route,error) for error in check(route,html))
           print('SOURCE',len(expected),'routes','errors',source_errors,flush=True)
+          for lang in languages:
+              for sub in ('how','membership','request','pricing'):
+                  route=f'/{lang}/{sub}/'
+                  path=relpath(route)
+                  if not path.exists():continue
+                  body=path.read_text('utf-8',errors='replace')
+                  if re.search(r'http-equiv=["\']refresh["\']',body,re.I):
+                      fallback_routes.append(route)
+          print('WARN_UNTRANSLATED_LOCALE_FALLBACKS',sorted(fallback_routes),flush=True)
+          print('Check scope: base-price disclosure, VAT exclusion, old-price leak, and safe redirects; separately review localization/checkout.',flush=True)
           if source_errors:sys.exit(1)
           if os.environ.get('GITHUB_EVENT_NAME')=='pull_request':
               print('REVIEW PASS: static only, no production or customer requests',flush=True)
@@ -99,7 +145,7 @@ jobs:
           if failed:
               print('FAIL: published site is not yet verified; static branch change alone is insufficient')
               sys.exit(1)
-          print('PASS: 39 GET-only public HTML routes match M1 pricing, request and 7-language archival-source labels.')
+          print('PASS: GET-only copy integrity on 39 public routes. Locale fallbacks remain translation QA warnings.')
           print('Not verified: checkout, taxes on invoices, customer form POST, account login or payment.')
           PY
       - name: Retain explicit scope and cost boundary
