@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-01T06:51:53.837422+00:00",
+  "generated_at_utc": "2026-12-01T09:39:03.031048+00:00",
   "type": "source_backed_public_procurement_organisations",
   "not_commercial_buyer_directory": true,
   "disclaimer_ko": "공식 공개 조달공고의 발주기관 목록입니다. 상업 수입 바이어·거래 의사·연락처 또는 현재 입찰 가능 상태를 보증하지 않습니다. 원문에서 재확인하세요.",
@@ -229,43 +229,6 @@
       ]
     },
     {
-      "country_iso": "MT",
-      "procurement_entity": "Department of Contracts",
-      "source_backed_notice_count": 5,
-      "notices": [
-        {
-          "title": "Supply services of office personnel – CT2381/2026 - SERVICES – TENDER FOR THE PROVISION OF SECURITY SERVICES FOR THE COURT SERVICES AGENCY",
-          "deadline": "2026-12-01",
-          "notice_url": "https://ted.europa.eu/en/notice/-/detail/789855-2026",
-          "source": "EU TED"
-        },
-        {
-          "title": "Pharmaceutical products – CT2343/2026 - FRAMEWORK CONTRACT FOR THE SUPPLY OF ELTROMBOPAG 25 MG TABLETS",
-          "deadline": "2026-12-09",
-          "notice_url": "https://ted.europa.eu/en/notice/-/detail/784320-2026",
-          "source": "EU TED"
-        },
-        {
-          "title": "Site preparation work – CT3056/2026 - TENDER FOR THE DESIGN, BUILD, SUPPLY AND INSTALLATION OF AN ENERGY EFFICIENT AND ENVIRONMENTALLY SUSTAINABLE FOOD INNOVATION HUB FOR THE MALTA FOOD AGENCY",
-          "deadline": "2026-12-14",
-          "notice_url": "https://ted.europa.eu/en/notice/-/detail/766725-2026",
-          "source": "EU TED"
-        },
-        {
-          "title": "Computer equipment and supplies – CT/5076/2026 - Framework Contract for the Supply and Delivery of Various IT Energy Efficient Peripherals to various Contracting Authorities (Government Departments and Entities)",
-          "deadline": "2026-12-17",
-          "notice_url": "https://ted.europa.eu/en/notice/-/detail/790833-2026",
-          "source": "EU TED"
-        },
-        {
-          "title": "Medical equipments, pharmaceuticals and personal care products – CT2197/2026 - FRAMEWORK CONTRACT FOR THE SUPPLY OF TOTAL KNEE REPLACEMENT SYSTEM PPU",
-          "deadline": "2027-01-27",
-          "notice_url": "https://ted.europa.eu/en/notice/-/detail/783731-2026",
-          "source": "EU TED"
-        }
-      ]
-    },
-    {
       "country_iso": "UZ",
       "procurement_entity": "Ministry of Economy and Finance of the Republic of Uzbekistan",
       "source_backed_notice_count": 5,
@@ -428,6 +391,37 @@
           "title": "Monitoring and control services – Request for Tender for the provision of Legionella Control services and Bacteriological testing to Dublin City Council",
           "deadline": "2026-12-24",
           "notice_url": "https://ted.europa.eu/en/notice/-/detail/781957-2026",
+          "source": "EU TED"
+        }
+      ]
+    },
+    {
+      "country_iso": "MT",
+      "procurement_entity": "Department of Contracts",
+      "source_backed_notice_count": 4,
+      "notices": [
+        {
+          "title": "Pharmaceutical products – CT2343/2026 - FRAMEWORK CONTRACT FOR THE SUPPLY OF ELTROMBOPAG 25 MG TABLETS",
+          "deadline": "2026-12-09",
+          "notice_url": "https://ted.europa.eu/en/notice/-/detail/784320-2026",
+          "source": "EU TED"
+        },
+        {
+          "title": "Site preparation work – CT3056/2026 - TENDER FOR THE DESIGN, BUILD, SUPPLY AND INSTALLATION OF AN ENERGY EFFICIENT AND ENVIRONMENTALLY SUSTAINABLE FOOD INNOVATION HUB FOR THE MALTA FOOD AGENCY",
+          "deadline": "2026-12-14",
+          "notice_url": "https://ted.europa.eu/en/notice/-/detail/766725-2026",
+          "source": "EU TED"
+        },
+        {
+          "title": "Computer equipment and supplies – CT/5076/2026 - Framework Contract for the Supply and Delivery of Various IT Energy Efficient Peripherals to various Contracting Authorities (Government Departments and Entities)",
+          "deadline": "2026-12-17",
+          "notice_url": "https://ted.europa.eu/en/notice/-/detail/790833-2026",
+          "source": "EU TED"
+        },
+        {
+          "title": "Medical equipments, pharmaceuticals and personal care products – CT2197/2026 - FRAMEWORK CONTRACT FOR THE SUPPLY OF TOTAL KNEE REPLACEMENT SYSTEM PPU",
+          "deadline": "2027-01-27",
+          "notice_url": "https://ted.europa.eu/en/notice/-/detail/783731-2026",
           "source": "EU TED"
         }
       ]
@@ -3072,19 +3066,6 @@
           "title": "Winter-maintenance vehicles – Winter Maintenance of Road Infrastructure within the Territory of the Municipality of Tetovo",
           "deadline": "2026-12-18",
           "notice_url": "https://ted.europa.eu/en/notice/-/detail/809975-2026",
-          "source": "EU TED"
-        }
-      ]
-    },
-    {
-      "country_iso": "MK",
-      "procurement_entity": "National Bank of the Republic of North Macedonia",
-      "source_backed_notice_count": 1,
-      "notices": [
-        {
-          "title": "Construction management services – Construction manager of the new National Bank building",
-          "deadline": "2026-12-01",
-          "notice_url": "https://ted.europa.eu/en/notice/-/detail/792060-2026",
           "source": "EU TED"
         }
       ]
