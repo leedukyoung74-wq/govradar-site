@@ -144,7 +144,7 @@ def publish(data_branch, *, now=None):
     # Proof is preserved even if a sampled external URL was unavailable/FAIL.
     payload = json.dumps(safe_rows, ensure_ascii=False, indent=1) + "\n"
     meta_text = json.dumps(meta, ensure_ascii=False, indent=2) + "\n"
-    safe_artifact = Path("review-evidence") / "verified_samples_safe.json"
+    safe_artifact = data_branch.parent / "review-evidence" / "verified_samples_safe.json"
     safe_artifact.parent.mkdir(exist_ok=True)
     safe_artifact.write_text(payload, encoding="utf8")
 
