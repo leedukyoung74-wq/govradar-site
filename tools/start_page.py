@@ -15,7 +15,7 @@ U = {
         title="GOV RADAR 체험 — 내 업종·나라 맞춤 해외 정부 입찰", desc="업종과 관심 나라를 고르면 지금 열려 있는 해외 정부·국제기구 입찰 중 맞는 기회 3건을 가입 없이 바로 보여 드립니다.",
         kick="GOV RADAR · 무료 체험", h1="우리 회사에 맞는 해외 정부 입찰,<br>지금 3건을 바로 보여 드립니다",
         lead="업종과 관심 나라만 고르세요. 가입 없이, 오늘 열려 있는 공식 공고 중에서 골라 드립니다.",
-        s_open="열린 공고", s_new="오늘 새로", s_urg="마감 임박(7일)", s_ctr="나라", upd="자료 기준",
+        s_open="열린 공고", s_new="오늘 새로", s_urg="마감 임박(3일 내)", s_ctr="나라", upd="자료 기준",
         q1="1. 업종", q2="2. 관심 나라 (최대 3곳, 비우면 전체)", all="전체", pick="나라 검색·선택", go="맞춤 기회 보기",
         res="맞춤 기회", res_n="조건에 맞는 열린 공고 {n}건", none="지금 조건에 맞는 열린 공고가 없습니다. 나라를 비우거나 업종을 바꿔 보세요.",
         newsince="지난 방문 이후 새 기회 {n}건", dl="마감", dleft="D-{n}", today="오늘 마감", src="원문 보기 ↗", buyer="발주",
@@ -37,7 +37,7 @@ U = {
         title="Try GOV RADAR — government tenders matched to your sector and countries", desc="Pick your sector and target countries and see three open government and multilateral tenders that fit, without signing up.",
         kick="GOV RADAR · free trial", h1="Government tenders that fit your business —<br>three of them, right now",
         lead="Choose your sector and countries. No sign-up: we pick from official notices that are open today.",
-        s_open="Open notices", s_new="New today", s_urg="Closing in 7 days", s_ctr="Countries", upd="Data as of",
+        s_open="Open notices", s_new="New today", s_urg="Closing within 3 days", s_ctr="Countries", upd="Data as of",
         q1="1. Sector", q2="2. Countries (up to 3, leave empty for all)", all="All", pick="Search and add a country", go="Show my matches",
         res="Your matches", res_n="{n} open notices match", none="No open notices match right now. Clear the countries or try another sector.",
         newsince="{n} new since your last visit", dl="Closes", dleft="{n} days left", today="Closes today", src="Original notice ↗", buyer="Buyer",
@@ -120,7 +120,19 @@ function show(){var m=D.items.filter(function(x){return(!st.sec||x.x.indexOf(st.
 function list(q){var dl=document.getElementById("cl");dl.innerHTML=D.ctrs.map(function(c){return'<option value="'+e(D.cn[c[0]])+'">'}).join("")}
 document.getElementById("cin").addEventListener("change",function(){var v=this.value.trim(),i=Object.keys(D.cn).find(function(k){return D.cn[k]===v||k===v.toUpperCase()});if(i&&st.ctr.indexOf(i)<0&&st.ctr.length<3){st.ctr.push(i);tags();hit("pick")}this.value=""});
 document.getElementById("go").onclick=function(){save();show();hit("match");document.getElementById("out").scrollIntoView({behavior:"smooth",block:"start"})};
-fetch(window.ST_DATA,{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){D=d;chips();tags();list();if(st.seen.length||st.sec||st.ctr.length)show()});
+fetch(window.ST_DATA,{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){D=d;chips();tags();list();if(st.seen.length||st.sec||st.ctr.length)show();fresh()});
+// 2026-12-01: 게시 때 만든 자료가 수집보다 먼저 굳어 '어제 자료'로 보이던 문제 — 열 때마다 최신 공개 자료(data 브랜치)로 갱신
+function fresh(){var R="https://raw.githubusercontent.com/leedukyoung74-wq/govradar-site/data/";
+ function g(f){return fetch(R+f,{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()})}
+ Promise.all([g("feeds/tenders.json"),g("feeds/today.json").catch(function(){return null}),g("tr/titles.json").catch(function(){return {items:{}}})]).then(function(a){var tn=a[0],td=a[1],tr=(a[2]&&a[2].items)||{};
+  if(!tn||!tn.items||!(String(tn.updated||"")>String(D.updated||"")))return;
+  var items=[],cn={},cnt={};tn.items.forEach(function(x){var d=String(x.deadline||"").slice(0,10);if(!d||d<today||!x.url)return;var i=x.iso||"",n=x.n||{},t=String(x.title||"").trim().slice(0,220),tk=String(((tr[x.title||""]||{})[L])||"").slice(0,220);
+   cn[i]=n[L]||n.en||D.cn[i]||i;cnt[i]=(cnt[i]||0)+1;items.push({i:i,t:t,tk:tk!==t?tk:"",b:String(x.buyer||"").slice(0,80),d:d,u:x.url,s:x.source||"",x:x.sec||[]})});
+  if(!items.length)return;D.items=items;D.cn=cn;D.updated=tn.updated;D.ctrs=Object.keys(cnt).filter(Boolean).map(function(k){return[k,cnt[k]]}).sort(function(a,b){return b[1]-a[1]});
+  function setk(k,v){var b=document.querySelector('.stats [data-k="'+k+'"]');if(b&&v!=null)b.textContent=v}
+  var nn=(td&&td.n)||{};setk("open",items.length);setk("ctr",D.ctrs.length);if(td&&String(td.updated||"")>=String(tn.updated||"").slice(0,13)){setk("new",nn.new);setk("urg",nn.urgent)}
+  var u=document.getElementById("st-upd");if(u)u.textContent=String(tn.updated).replace("T"," ").replace("Z","");
+  list();if(!document.getElementById("out").hidden)show()}).catch(function(){})}
 hit("view");var n=0,iv=setInterval(function(){if(window.WMMAuth&&WMMAuth.onChange){clearInterval(iv);WMMAuth.onChange(function(){if(D&&!document.getElementById("out").hidden)show()})}if(++n>40)clearInterval(iv)},250);
 })();"""
 
@@ -165,8 +177,8 @@ def build(out):
         os.makedirs(d, exist_ok=True)
         json.dump(data, open(os.path.join(d, "data.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
         nn = td.get("n") or {}
-        stats = "".join(f"<div><b>{v}</b><span>{esc(k)}</span></div>" for v, k in (
-            (len(items), u["s_open"]), (nn.get("new", "—"), u["s_new"]), (nn.get("urgent", "—"), u["s_urg"]), (len(cnt), u["s_ctr"])))
+        stats = "".join(f"<div><b data-k=\"{key}\">{v}</b><span>{esc(k)}</span></div>" for key, v, k in (
+            ("open", len(items), u["s_open"]), ("new", nn.get("new", "—"), u["s_new"]), ("urg", nn.get("urgent", "—"), u["s_urg"]), ("ctr", len(cnt), u["s_ctr"])))
         risks = "".join(f"<li><b>{esc(h.get(L) or h.get('ko'))}</b> — {esc((h.get('status_' + L) or h.get('status_ko') or '').split(' · ')[0])}</li>" for h in hz.get("hotspots", [])[:3])
         cmp = "<table><thead><tr>" + "".join(f"<th>{esc(c)}</th>" for c in u["cmp"][0]) + "</tr></thead><tbody>" + "".join(
             "<tr>" + "".join(f"<td>{esc(c)}</td>" for c in r) + "</tr>" for r in u["cmp"][1:]) + "</tbody></table>"
@@ -180,7 +192,7 @@ def build(out):
 <script>window.GVH_LANG_URL=function(l){{return l==="ko"?"/start/":"/start/en/"}};</script><script src="/assets/gvhdr.js" data-l="{L}" data-g="home" data-a="start"></script>
 <main>
 <section class="hero"><div class="w"><p class="k">{esc(u['kick'])}</p><h1>{u['h1']}</h1><p class="l">{esc(u['lead'])}</p>
-<div class="stats">{stats}</div><p class="upd">{esc(u['upd'])} {esc(tn.get('updated', '').replace('T', ' ').replace('Z', ''))} UTC</p></div></section>
+<div class="stats">{stats}</div><p class="upd">{esc(u['upd'])} <span id="st-upd">{esc(tn.get('updated', '').replace('T', ' ').replace('Z', ''))}</span> UTC</p></div></section>
 <div class="w"><section class="pick" aria-label="{esc(u['go'])}"><h2>{esc(u['q1'])}</h2><div class="chips" id="secs"></div>
 <h2>{esc(u['q2'])}</h2><div class="ctr"><input id="cin" list="cl" placeholder="{esc(u['pick'])}" autocomplete="off"><datalist id="cl"></datalist><span id="tags"></span></div>
 <button class="go" id="go" type="button">{esc(u['go'])}</button></section>
