@@ -1,4 +1,5 @@
-import json, sys, pathlib, tempfile, unittest
+import datetime, json, sys, pathlib, tempfile, unittest
+from unittest.mock import patch
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "tools"))
 import inbox_check as ic
 
@@ -87,4 +88,34 @@ class T(unittest.TestCase):
     def test_bad_json(self):
         d = tempfile.mkdtemp(); o = tempfile.mkdtemp(); open(f"{d}/GPT_COUNTRY_x.json","w").write("{")
         self.assertIn("JSON 읽기 실패", ic.run(d, o, net=False)[0]["error"])
+    def test_transient_link_failure_retries_same_sha_after_cooldown(self):
+        v, tr = good()
+        with tempfile.TemporaryDirectory() as folder:
+            root = pathlib.Path(folder); inbox = root / "inbox"; inbox.mkdir()
+            out = root / "out"
+            (inbox / "GPT_COUNTRY_20261202.json").write_text(json.dumps({"countries":{"KE":v},"tr":tr}), encoding="utf-8")
+            start = datetime.datetime(2026, 12, 2, tzinfo=datetime.timezone.utc)
+            with patch.object(ic, "reach", return_value=None) as reach:
+                first = ic.run(inbox, out, now=start)[0]
+                self.assertEqual(first["fail"], 1)
+                self.assertIsNotNone(first["retry_after"])
+                self.assertEqual(ic.run(inbox, out, now=start + datetime.timedelta(minutes=30)), [])
+                self.assertEqual(reach.call_count, 2)
+            with patch.object(ic, "reach", return_value=True):
+                again = ic.run(inbox, out, now=start + datetime.timedelta(hours=1))[0]
+                self.assertEqual(again["pass"], 1)
+                self.assertEqual(again["sha256"], first["sha256"])
+                self.assertIsNone(again["retry_after"])
+
+    def test_offline_verdict_does_not_skip_live_link_check(self):
+        v, tr = good()
+        with tempfile.TemporaryDirectory() as folder:
+            root = pathlib.Path(folder); inbox = root / "inbox"; inbox.mkdir()
+            out = root / "out"
+            (inbox / "GPT_COUNTRY_20261202.json").write_text(json.dumps({"countries":{"KE":v},"tr":tr}), encoding="utf-8")
+            self.assertEqual(ic.run(inbox, out, net=False)[0]["pass"], 1)
+            with patch.object(ic, "reach", return_value=None):
+                self.assertEqual(ic.run(inbox, out, net=True)[0]["fail"], 1)
+            self.assertFalse((out / "GPT_COUNTRY_20261202.ready.json").exists())
+
 if __name__ == "__main__": unittest.main()

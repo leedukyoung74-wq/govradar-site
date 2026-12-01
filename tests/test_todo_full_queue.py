@@ -1,4 +1,5 @@
 """Regression test: the public todo queue must not silently truncate the backlog."""
+import datetime
 import json
 import pathlib
 import subprocess
@@ -85,6 +86,17 @@ class TodoFullQueueTests(unittest.TestCase):
             self.assertFalse(out["queue_complete"])
             self.assertEqual(out["missing_region_records"], 1)
             self.assertEqual(out["regions"][0]["updated"], "")
+
+
+    def test_missing_invalid_and_future_dates_never_count_as_current(self):
+        sys.path.insert(0, str(ROOT / "tools"))
+        from todo_list import freshness
+        day = datetime.date(2026, 12, 2)
+        for value in ("", "not-a-date", "2026-02-30", "2026-12-03"):
+            self.assertEqual(freshness({"updated": value}, day), "INVALID_DATE")
+        self.assertEqual(freshness({"missing_record": True}, day), "MISSING")
+        self.assertEqual(freshness({"updated": "2026-11-17"}, day), "STALE")
+        self.assertEqual(freshness({"updated": "2026-11-18"}, day), "CURRENT")
 
 
 if __name__ == "__main__":
