@@ -131,7 +131,8 @@ def main(argv):
     today = (datetime.date.fromisoformat(argv[argv.index("--today") + 1]) if "--today" in argv
              else kst_now().date())
     try:
-        g = extract(open(doc, encoding="utf-8").read())
+        with open(doc, encoding="utf-8") as source:
+            g = extract(source.read())
         if not isinstance(g, dict):
             raise ValueError("최상위 JSON은 객체여야 함")
         for section in ("records", "updates", "scenarios", "latest_ko", "latest_en"):
