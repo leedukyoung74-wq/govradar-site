@@ -77,6 +77,45 @@ class TodaySourceFreshnessTests(unittest.TestCase):
             self.assertEqual(states["USGS"],"STALE")
             self.assertEqual(states["GDACS"],"SUCCESS")
 
+    def test_stale_and_failed_agency_alerts_not_promoted_to_recent(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td);(root/"feeds").mkdir();(root/"hz").mkdir()
+            (root/"feeds"/"tenders.json").write_text(
+                json.dumps({"items":[]}),encoding="utf8")
+            (root/"hz"/"official.json").write_text(json.dumps({
+                "checked":"2026-12-01T22:53",
+                "sources":{
+                    "usgs":{"ok":True,"last_ok":"2026-12-01T22:53","n":1},
+                    "gdacs":{"ok":True,"last_ok":"2026-11-29T01:00","n":1},
+                    "who":{"ok":False,"last_ok":"2026-12-01T22:53","n":1}},
+                "items":{
+                    "usgs":[{"t":"USGS fresh","date":"2026-12-01","src":"USGS"}],
+                    "gdacs":[{"t":"GDACS stale","date":"2026-12-01","src":"GDACS"}],
+                    "who":[{"t":"WHO failed","date":"2026-12-01","src":"WHO"}]}
+            }),encoding="utf8")
+            with mock.patch.object(F,"D",str(root)), mock.patch.object(F,"NOW",NOW):
+                result=F.build()
+            self.assertEqual(result["n"]["alerts"],1)
+            self.assertEqual([x["t"] for x in result["alerts"]],["USGS fresh"])
+            statuses={x["name"]:x["state"] for x in result["src"]}
+            self.assertEqual(statuses["USGS"],"SUCCESS")
+            self.assertEqual(statuses["GDACS"],"STALE")
+            self.assertEqual(statuses["WHO"],"ERROR")
+
+    def test_home_alerts_are_not_reclassified_using_shared_checked_time(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td);(root/"feeds").mkdir();(root/"hz").mkdir()
+            (root/"hz"/"official.json").write_text(json.dumps({
+                "checked":"2026-12-01T22:53",
+                "sources":{"who":{"ok":True,"last_ok":"2026-11-29T01:00"}},
+                "items":{"who":[{"t":"Old source event","date":"2026-12-01"}]}
+            }),encoding="utf8")
+            with mock.patch.object(F,"D",str(root)), mock.patch.object(F,"NOW",NOW):
+                result=F.build()
+            self.assertEqual(result["n"]["alerts"],0)
+            self.assertEqual(result["alerts"],[])
+            self.assertEqual(result["src"][0]["state"],"STALE")
+
     def test_source_generator_has_seven_delayed_labels_and_state_not_green(self):
         js=(ROOT/"pages3.py").read_text(encoding="utf8")
         labels=("갱신 지연","Update delayed","Actualización retrasada",
