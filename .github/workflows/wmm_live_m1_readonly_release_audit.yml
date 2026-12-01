@@ -49,6 +49,25 @@ jobs:
               expected[f'/{lang}/member/']=[('20,000' if lang=='ko' else 'US$20','M1 monthly price')]
               for sub in ('how','membership','request'):
                   expected[f'/{lang}/{sub}/']=[]
+          # The homepage tender KPI is a last-published cache snapshot,
+          # never proof of a bid still accepting submissions right now.
+          # Require the seven reviewed source-copy strings in both live HTML
+          # and public GET. This detects a branch merge without site deployment.
+          tender_snapshot={
+              'ko':('최근 수집 입찰 후보','최근 자동 수집 시점의 집계입니다.'),
+              'en':('Tender candidates at last update','Counts reflect the latest automated collection'),
+              'es':('Licitaciones del último registro','Los recuentos corresponden a la última recopilación'),
+              'fr':('Avis recensés à la dernière collecte','Ces chiffres reflètent la dernière collecte'),
+              'ar':('مناقصات رُصدت في آخر تحديث','الأرقام تعكس آخر عملية جمع'),
+              'vi':('Gói thầu ghi nhận ở lần cập nhật gần nhất','Số liệu phản ánh lần thu thập mới nhất'),
+              'id':('Tender tercatat pada pembaruan terakhir','Angka ini adalah hasil pengumpulan terakhir')
+          }
+          assert set(tender_snapshot)==set(languages)
+          for lang,(label,disclosure) in tender_snapshot.items():
+              expected[f'/{lang}/'].extend([
+                  (label,'last-collected-tender-counter'),
+                  (disclosure,'not-current-publisher-verification')
+              ])
           for lang in ('ko','en','ar'):
               expected[f'/{lang}/pricing/']=[
                   ('20,000','M1 monthly KRW'),('200,000','M1 annual KRW')
@@ -114,7 +133,7 @@ jobs:
                   if re.search(r'http-equiv=["\']refresh["\']',body,re.I):
                       fallback_routes.append(route)
           print('WARN_UNTRANSLATED_LOCALE_FALLBACKS',sorted(fallback_routes),flush=True)
-          print('Check scope: base-price disclosure, VAT exclusion, old-price leak, and safe redirects; separately review localization/checkout.',flush=True)
+          print('Check scope: 39-route base price + 7-locale tender collection snapshot wording. Does not verify real-time open notices or checkout.',flush=True)
           if source_errors:sys.exit(1)
           if os.environ.get('GITHUB_EVENT_NAME')=='pull_request':
               print('REVIEW PASS: static only, no production or customer requests',flush=True)
@@ -145,7 +164,7 @@ jobs:
           if failed:
               print('FAIL: published site is not yet verified; static branch change alone is insufficient')
               sys.exit(1)
-          print('PASS: GET-only copy integrity on 39 public routes. Locale fallbacks remain translation QA warnings.')
+          print('PASS: GET-only 39-route price QA plus 7-locale deployed tender snapshot copy. Locale fallback redirects remain WARN.')
           print('Not verified: checkout, taxes on invoices, customer form POST, account login or payment.')
           PY
       - name: Retain explicit scope and cost boundary
