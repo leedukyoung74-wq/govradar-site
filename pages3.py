@@ -1,7 +1,7 @@
 import json
 # GOV RADAR — conversion pages (2026-10-31 council round 3):
 # who-it's-for segments with photos, business areas, tender deadline board, pricing/order page, country "next steps" box.
-import re, datetime, os
+import re, datetime, os, html as _html
 
 # Free-licence photos from Unsplash (hot-linked; credited on the pages that use them)
 PH = {
@@ -1269,11 +1269,13 @@ def _today_n():
 def today_band(L):
     s = TD.get(L) or TD["en"]; S = _json.dumps(s, ensure_ascii=False)
     n, up = _today_n(); fm = lambda k: f"{n[k]:,}" if isinstance(n.get(k), int) else "–"
+    # Keep collection timestamp visible even with JS disabled or blocked.
+    initial_update = (s[13] + " " + _html.escape(str(up).replace("T"," ").replace("Z"," UTC"), quote=True)) if up else ""
     hz = f'/hazards/{"" if L == "ko" else "?l=en"}'
     return f'''<section class="band td" id="today"><div class="in"><h2>{s[0]}</h2><p class="note">{s[1]}</p>
 <div class="tdk"><a href="/{L}/win/"><b id="td-new">{fm("new")}</b><span>{s[2]}</span></a><a href="/{L}/win/"><b id="td-urg">{fm("urgent")}</b><span>{s[3]}</span></a><a href="/{L}/win/"><b id="td-open">{fm("open")}</b><span>{s[4]}</span><small id="td-c"></small></a><a href="{hz}"><b id="td-al">{fm("alerts")}</b><span>{s[5]}</span></a></div>
 <div class="tdc"><div><h3>{s[6]}</h3><ol class="cil" id="td-nl"></ol></div><div><h3>{s[7]}</h3><ol class="cil" id="td-ul"></ol></div><div><h3>{s[8]}</h3><ol class="cil" id="td-al2"></ol></div></div>
-<h3 class="tds-h">{s[9]}</h3><ul class="tds" id="td-src"></ul>{lic_note(L)}<p class="cta"><a class="btn pri" href="/{L}/win/">{s[17]} →</a></p><p class="fine" id="td-up"></p></div></section>
+<h3 class="tds-h">{s[9]}</h3><ul class="tds" id="td-src"></ul>{lic_note(L)}<p class="cta"><a class="btn pri" href="/{L}/win/">{s[17]} →</a></p><p class="fine" id="td-up">{initial_update}</p></div></section>
 <style>.tdk{{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 28px}}.tdk a{{display:block;background:var(--bg2,#f3f5f8);padding:18px;border-radius:12px;color:inherit;text-decoration:none;transition:transform .2s}}.tdk a:hover{{transform:translateY(-2px)}}.tdk b{{display:block;font-size:36px;line-height:1.1}}.tdk span{{display:block;font-size:14px;margin-top:4px}}.tdk small{{display:block;font-size:13px;opacity:.7}}
 .tdc{{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}}.tdc .cil{{padding:0;margin:0;list-style:none}}.tdc .cil li{{padding:10px 0;border-bottom:1px solid rgba(127,127,127,.18);font-size:15px;line-height:1.45}}.tdc .cil li a{{color:inherit}}.tdc .cil li small{{display:block;opacity:.72;font-size:13px}}
 .tds-h{{margin-top:32px}}.tds{{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-wrap:wrap;gap:8px}}.tds li{{display:flex;align-items:center;gap:10px;font-size:14px;padding:8px 14px 8px 8px;border-radius:12px;background:var(--bg2,#f3f5f8)}}.tds li .tdfl{{width:40px;height:30px;line-height:30px}}.tds li span{{font-weight:700}}.tds li b{{font-weight:400;opacity:.8}}.tds li i{{display:inline-block;width:9px;height:9px;border-radius:50%;background:#16a34a}}.tds li.p i{{background:#f59e0b}}.tds li.f i{{background:#dc2626}}
