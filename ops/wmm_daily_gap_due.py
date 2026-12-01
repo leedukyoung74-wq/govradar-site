@@ -239,8 +239,12 @@ def main():
                 reason, due = decision(
                     stamps, now, "fallback", scheduled, fallback,
                     os.environ.get("GITHUB_RUN_ID"))
-            except (OSError, ValueError, TypeError, urllib.error.URLError,
-                    json.JSONDecodeError):
+            except ValueError as exc:
+                reason = ("BLOCKED_GITHUB_HISTORY_SATURATED"
+                          if str(exc) == "recent_run_history_saturated"
+                          else "BLOCKED_GITHUB_METADATA_ERROR")
+                due = False
+            except (OSError, TypeError, urllib.error.URLError, json.JSONDecodeError):
                 reason, due = "BLOCKED_GITHUB_METADATA_ERROR", False
 
     result = {"gate": "WMM_DAILY_MISSING_ONLY", "mode": a.mode,
@@ -258,6 +262,11 @@ def main():
                       "\n\nNo public data modified by this gate. "
                       "Publish and official-source validation occur only in the "
                       "existing reusable collector after this gate passes.\n")
+    # A protective BLOCKED result is a real operational failure, not a
+    # successful collection. Surface it as a red workflow job to the owner.
+    if reason.startswith("BLOCKED_"):
+        print("::error title=WMM feed due-check blocked::" + reason)
+        return 2
     return 0
 
 
