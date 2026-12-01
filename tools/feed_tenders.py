@@ -20,6 +20,16 @@ try:
     from pages3 import classify
 except Exception:
     classify = lambda s: []
+def urgent_flag(deadline, report_date):
+    """'마감 임박'(D-2~D-0, KST). 한국 날짜로 이미 지난 공고는 발주처 시간대 기준으로 아직 열려 있어 목록에 남아도
+    긴급으로 표시하지 않는다 (2026-12-01 P0-04: 지난 마감 72건이 urgent=true 로 남던 문제)."""
+    try:
+        days = (datetime.date.fromisoformat(str(deadline)[:10]) - report_date).days
+    except ValueError:
+        return False
+    return 0 <= days <= 2
+
+
 def slug(s):
     s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
     return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
@@ -252,7 +262,7 @@ def main():
     for x in items:
         x["sec"] = classify(x["title"] + " " + x["buyer"] + " " + x.get("project", ""))
         x["n"] = {L: v for L, v in (NAMES.get(x["iso"]) or {}).items()}; x["slug"] = SLUG.get(x["iso"], "")
-        d = datetime.date.fromisoformat(x["deadline"]); x["urgent"] = (d - REPORT_DATE).days <= 2
+        x["urgent"] = urgent_flag(x["deadline"], REPORT_DATE)
     for nm_, c in counts.items():
         st = dict(FM.stat(nm_)); st.update(c); st["checked"] = stamp
         st["new_today"] = sum(1 for x in items if x["source"] == nm_ and
