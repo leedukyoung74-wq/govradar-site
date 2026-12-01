@@ -5,12 +5,21 @@
 //  4) abuse.ch Feodo Tracker — 봇넷 지휘서버(C2) 공개 차단 목록, 나라·악성코드·상태만 (IP 주소는 싣지 않음)
 import { CENT } from "./_cent.js";
 const TTL = 600;
+const recordArray = a => Array.isArray(a) && a.every(x => x && typeof x === "object" && !Array.isArray(x));
+function resultRows(payload, key, emptyStates) {
+  if (!payload || typeof payload !== "object" || Array.isArray(payload)) return null;
+  const rows = payload[key];
+  if (payload.query_status === "ok") return recordArray(rows) ? rows : null;
+  if (emptyStates.includes(payload.query_status) && (rows == null || (Array.isArray(rows) && rows.length === 0))) return [];
+  return null;
+}
 const J = (o, s) => new Response(JSON.stringify(o), { status: s || 200, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=300", "access-control-allow-origin": "*" } });
 async function rw() {
   const r = await fetch("https://api.ransomware.live/v2/recentvictims", { headers: { "user-agent": "GOV-RADAR/1.0 (+https://radar.wmm-hoa.com)", accept: "application/json" } });
   if (!r.ok) throw new Error("rw " + r.status);
   const a = await r.json(), since = Date.now() - 7 * 864e5, out = [];
-  for (const v of Array.isArray(a) ? a : []) {
+  if (!recordArray(a)) throw new Error("rw_schema");
+  for (const v of a) {
     const d = v.discovered || v.attackdate || v.published; const t = Date.parse(d);
     if (!t || t < since) continue;
     const c = String(v.country || "").toUpperCase().slice(0, 2), p = CENT[c];
@@ -23,7 +32,8 @@ async function kev() {
   const r = await fetch("https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json", { headers: { "user-agent": "GOV-RADAR/1.0", accept: "application/json" } });
   if (!r.ok) throw new Error("kev " + r.status);
   const j = await r.json();
-  return (j.vulnerabilities || []).sort((a, b) => (b.dateAdded || "").localeCompare(a.dateAdded || "")).slice(0, 15)
+  if (!j || !recordArray(j.vulnerabilities)) throw new Error("kev_schema");
+  return j.vulnerabilities.sort((a, b) => (b.dateAdded || "").localeCompare(a.dateAdded || "")).slice(0, 15)
     .map(v => ({ d: v.dateAdded, id: v.cveID, v: v.vendorProject, p: v.product, n: v.vulnerabilityName, r: v.knownRansomwareCampaignUse === "Known" }));
 }
 const CERTS = [
@@ -62,13 +72,14 @@ async function c2() {
   const r = await fetch("https://feodotracker.abuse.ch/downloads/ipblocklist.json", { headers: { "user-agent": "GOV-RADAR/1.0", accept: "application/json" } });
   if (!r.ok) throw new Error("feodo " + r.status);
   const a = await r.json(), by = {};
-  for (const x of Array.isArray(a) ? a : []) {
+  if (!recordArray(a)) throw new Error("feodo_schema");
+  for (const x of a) {
     const c = String(x.country || "").toUpperCase().slice(0, 2) || "??", k = c + "|" + String(x.malware || "").slice(0, 30);
     const q = by[k] || (by[k] = { c, m: String(x.malware || "").slice(0, 30), n: 0, on: 0, last: "" });
     q.n++; if (x.status === "online") q.on++; if (String(x.last_online || "") > q.last) q.last = String(x.last_online || "").slice(0, 10);
   }
   const list = Object.values(by).sort((p, q) => q.on - p.on || q.n - p.n);
-  return { total: (a || []).length, online: list.reduce((s, q) => s + q.on, 0), list: list.slice(0, 12) };
+  return { total: a.length, online: list.reduce((s, q) => s + q.on, 0), list: list.slice(0, 12) };
 }
 // 5) 미국 CISA CSAF 공식 보안 권고 (2026-12-01) — github.com/cisagov/CSAF 공개 파일(TLP:WHITE "Disclosure is not limited").
 //    changes.csv 로 최근 바뀐 문서를 찾아 ID·판·날짜·제목·CVE·최고 위험점수·공식 원문 링크만. 60분 캐시. 전체 Advisories RSS 를 대신하지 않음.
@@ -116,8 +127,9 @@ async function abusech(env) {
   if (tf.status === 429) return { state: "RATE_LIMITED", http: 429, retry: tf.headers.get("retry-after") || "" };
   if (!tf.ok) return { state: "UPSTREAM_ERROR", http: tf.status };
   const j = await tf.json(), by = Object.create(null), kinds = Object.create(null);
-  if (!j || (j.query_status !== "ok" && j.query_status !== "no_result") || (j.query_status === "ok" && !Array.isArray(j.data))) return { state: "UPSTREAM_ERROR" };
-  for (const x of Array.isArray(j.data) ? j.data : []) {
+  const tfRows = resultRows(j, "data", ["no_result"]);
+  if (tfRows === null) return { state: "UPSTREAM_ERROR" };
+  for (const x of tfRows) {
     const m = String(x.malware_printable || x.malware || "").slice(0, 40); by[m] = (by[m] || 0) + 1;
     const k = String(x.threat_type || "").slice(0, 30); kinds[k] = (kinds[k] || 0) + 1;
   }
@@ -127,11 +139,12 @@ async function abusech(env) {
   if (u.status === 429) return { state: "RATE_LIMITED", http: 429 };
   if (!u.ok) return { state: "UPSTREAM_ERROR", http: u.status };
   if (u.ok) { const uj = await u.json(), tags = Object.create(null); let on2 = 0;
-    if (!uj || (uj.query_status !== "ok" && uj.query_status !== "no_results" && uj.query_status !== "no_result") || (uj.query_status === "ok" && !Array.isArray(uj.urls))) return { state: "UPSTREAM_ERROR" };
-    for (const x of uj.urls || []) { if (x.url_status === "online") on2++; for (const g of x.tags || []) tags[String(g).slice(0, 30)] = (tags[String(g).slice(0, 30)] || 0) + 1; }
-    uh = { n: (uj.urls || []).length, online: on2, tags: Object.entries(tags).sort((a, b) => b[1] - a[1]).slice(0, 8) }; }
+    const urlRows = resultRows(uj, "urls", ["no_result", "no_results"]);
+    if (urlRows === null || urlRows.some(x => x.tags != null && !Array.isArray(x.tags))) return { state: "UPSTREAM_ERROR" };
+    for (const x of urlRows) { if (x.url_status === "online") on2++; for (const g of x.tags || []) tags[String(g).slice(0, 30)] = (tags[String(g).slice(0, 30)] || 0) + 1; }
+    uh = { n: urlRows.length, online: on2, tags: Object.entries(tags).sort((a, b) => b[1] - a[1]).slice(0, 8) }; }
   const top = o => Object.entries(o).sort((a, b) => b[1] - a[1]).slice(0, 8);
-  return { state: "OK", tf: { n: (j.data || []).length, malware: top(by), types: top(kinds) }, uh };
+  return { state: "OK", tf: { n: tfRows.length, malware: top(by), types: top(kinds) }, uh };
 }
 async function cached(url, ttl, fn) {
   const cache = caches.default, key = new Request(url), hit = await cache.match(key);
@@ -155,12 +168,12 @@ export async function onRequestGet(ctx) {
 async function onMain(ctx, env) {
   const allowAbuse = env.ABUSECH_PUBLIC === "1" && Boolean(env.ABUSECH_AUTH_KEY);
   const mode = allowAbuse ? "allowed" : (env.ABUSECH_AUTH_KEY ? "blocked" : "unconfigured");
-  const cache = caches.default, key = new Request("https://radar.wmm-hoa.com/api/cyberlive?v=5&mode=" + mode);
+  const cache = caches.default, key = new Request("https://radar.wmm-hoa.com/api/cyberlive?v=6&mode=" + mode);
   const hit = await cache.match(key);
   if (hit) return hit;
   const [a, b, c, d, e, f] = await Promise.allSettled([rw(), kev(), certs(), c2(),
     cached("https://radar.wmm-hoa.com/_c/csaf?v=2", 3600, async () => ({ at: new Date().toISOString(), items: await csaf() })),
-    allowAbuse ? cached("https://radar.wmm-hoa.com/_c/abusech?v=2", 3600, () => abusech(env)) : abusech(env)]);
+    allowAbuse ? cached("https://radar.wmm-hoa.com/_c/abusech?v=3", 3600, () => abusech(env)) : abusech(env)]);
   const ab = f.status === "fulfilled" ? f.value : { state: "UPSTREAM_ERROR" };
   const body = { at: new Date().toISOString(), rw: a.status === "fulfilled" ? a.value : [], kev: b.status === "fulfilled" ? b.value : [],
     cert: c.status === "fulfilled" ? c.value.items : [], c2: d.status === "fulfilled" ? d.value : null,
