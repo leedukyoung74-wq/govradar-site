@@ -243,17 +243,21 @@ def main():
     groups = []
     import verify_samples as VS
     import time as _clock
-    # The entire carry-verification stage gets a shared 120-second envelope.
+    # Carry-verification gets per-source slices of a nominal 120-second envelope.
     # A timed-out lookup cannot turn unverified notices into open opportunities.
-    budget = [VERIFY_CAP, _clock.monotonic() + 120]
+    # Allocate the same aggregate request cap fairly across all seven sources.
+    # Start each source clock after its search, not before unrelated collectors.
+    sources = (worldbank, FM.ted, FM.uk, FM.ukcf, FM.prozorro, FM.dapa, FM.sam)
+    base_cap, extra_cap = divmod(VERIFY_CAP, len(sources))
     # FM.canada is written and tested but not run: canadabuys.canada.ca robots.txt disallows all agents except search engines
-    for src in (worldbank, FM.ted, FM.uk, FM.ukcf, FM.prozorro, FM.dapa, FM.sam):
+    for index, src in enumerate(sources):
         nm_ = SRC_NAME[src.__name__]
         try: got = src()
         except Exception as ex: got = []; FM.stat(nm_)["failed"] += 1; FM.stat(nm_)["notes"].append(FM.mask(f"crashed: {type(ex).__name__}: {ex}")[:160])
         state = classify_state(FM.stat(nm_))
         for x in got:   # seen in today's official search = verified now
             x["last_verified_at"] = stamp; x["verify"] = "search"
+        budget = [base_cap + int(index >= len(sources) - extra_cap), _clock.monotonic() + 120 / len(sources)]
         extra, cc = carry(nm_, got, state, prev, now, stamp, VS.official_record, budget)
         got = got + extra
         groups.append((nm_, got)); FM.stat(nm_)["state"] = state; FM.stat(nm_).update(cc)
