@@ -338,6 +338,28 @@ class DailyMissedOnlyTests(unittest.TestCase):
         self.assertEqual(P.decision(morning,now,"fallback",[],verified,999),
                          ("DAILY_FALLBACK_ATTEMPT_CAP",False))
 
+    def test_manual_publish_dispatch_attempt_counts_toward_cap(self):
+        now=dt.datetime(2026,12,1,22,10,tzinfo=P.KST)
+        earlier=run("2026-12-01T08:40:00Z",710,event="workflow_dispatch")
+        later=run("2026-12-01T10:40:00Z",711,event="workflow_run")
+        def jobs(ident,token):
+            return [{"name":"refresh","status":"completed","conclusion":"success"}]
+        verified=P.classify_actual_fallback_attempts(
+            [earlier,later],"TEST",now,999,jobs)
+        self.assertEqual([z["id"] for z in verified],[710,711])
+        self.assertEqual(P.decision(
+            stamps("2026-12-01T03:26:00Z"),now,"fallback",[],verified,999),
+            ("DAILY_FALLBACK_ATTEMPT_CAP",False))
+
+    def test_manual_default_off_workflow_prevents_refresher(self):
+        source=(ROOT/".github"/"workflows"/"wmm_daily_gap_recovery.yml").read_text(encoding="utf8")
+        self.assertIn("workflow_dispatch:",source)
+        self.assertIn("default: false",source)
+        self.assertIn("github.event_name == 'workflow_dispatch' ||",source)
+        self.assertIn("(github.event_name != 'workflow_dispatch' || inputs.publish == true)",source)
+        self.assertIn("needs.due.outputs.due == 'true'",source)
+        self.assertIn("cancel-in-progress: false",source)
+
     def test_active_unfinished_refresh_reserves_cooldown_slot(self):
         now=dt.datetime(2026,12,1,22,10,tzinfo=P.KST)
         in_progress=run("2026-12-01T12:20:00Z",800)
