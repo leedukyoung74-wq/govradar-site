@@ -97,6 +97,8 @@ class DailyMissedOnlyTests(unittest.TestCase):
     def test_workflow_schedule_uses_runtime_kst_slot_without_new_cron(self):
         wf=(ROOT/".github"/"workflows"/"schedule.yml").read_text()
         self.assertIn('--slot "auto"',wf)
+        self.assertNotIn(r'\\n      - name:',wf)
+        self.assertIn('\n      - name: Official scheduled attempt only when current KST collection slot is due\n',wf)
         self.assertNotIn("github.event.schedule == '10 8 * * *' && 'pm' || 'am'",wf)
         self.assertIn('17:10 KST',wf)
         self.assertEqual(wf.count('    - cron:'),3)
