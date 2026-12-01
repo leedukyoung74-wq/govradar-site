@@ -117,6 +117,36 @@ def check_country(iso, v, tr, net=True):
     return why
 
 
+GENERIC_SRC = re.compile(r"^(official )?source ?\d*$|^출처 ?\d*$", re.I)
+
+
+def quality(v):
+    """2026-12-02 품질 관문 — 형식만 맞춘 틀 문장(나라 사실 없음)이 '오늘 갱신'으로 올라가는 것을 막는다."""
+    why = []
+    ko = [v.get("summary", "")] + list(v.get("agenda") or []) + list(v.get("needs") or []) + list(v.get("watch") or [])
+    ko_text = [t for t in ko if isinstance(t, str) and t.strip()]
+    if ko_text and sum(1 for t in ko_text if HANGUL.search(t)) < max(1, len(ko_text) // 2):
+        why.append("한국어 칸(summary·agenda·needs·watch)이 한국어가 아님")
+    whys = [b.get("why", "") for b in v.get("biz") or [] if isinstance(b, dict)]
+    if len(whys) >= 2 and len(set(whys)) == 1:
+        why.append("biz.why 가 모두 같은 문장(틀 문장)")
+    if any(isinstance(sv, dict) and GENERIC_SRC.match(str(sv.get("title", "")).strip()) for sv in v.get("sources") or []):
+        why.append("출처 제목이 'Official source 1' 같은 자리표시")
+    if not re.search(r"\d", str(v.get("summary", ""))):
+        why.append("summary 에 날짜·숫자 등 구체적 사실이 없음")
+    return why
+
+
+def template_repeats(C):
+    """같은 파일 안 여러 나라가 같은 agenda·needs·watch 를 쓰면 틀 반복으로 본다."""
+    sig = {}
+    for iso, v in C.items():
+        if isinstance(v, dict):
+            k = json.dumps([v.get("agenda"), v.get("needs"), v.get("watch")], ensure_ascii=False, sort_keys=True)
+            sig.setdefault(k, []).append(iso)
+    return {iso for isos in sig.values() if len(isos) >= 2 for iso in isos}
+
+
 def run(inbox, out, net=True):
     inbox, out = pathlib.Path(inbox), pathlib.Path(out)
     out.mkdir(parents=True, exist_ok=True)
@@ -151,8 +181,13 @@ def run(inbox, out, net=True):
             done.append(rep)
             continue
         ready = {"d1": {}, "tr": {L: {} for L in LANGS}, "tenders": []}
+        rep_tpl = template_repeats(C)
         for iso, v in C.items():
             why = check_country(iso, v, tr, net)
+            if isinstance(v, dict):
+                why += [w for w in quality(v) if w not in why]
+            if iso in rep_tpl:
+                why.append("다른 나라와 agenda·needs·watch 가 똑같음(틀 반복)")
             rep["countries"][iso] = {"verdict": "PASS" if not why else "FAIL", "why": why}
             if not why:
                 ready["d1"][iso] = v
