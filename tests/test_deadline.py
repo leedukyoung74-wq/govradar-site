@@ -19,6 +19,18 @@ CASES = [  # (deadline_at, deadline, now UTC, open?)
     ("", "2026-02-31", "2026-01-01T00:00:00Z", False),    # impossible date: unknown -> NOT open
     ("", "", "2026-01-01T00:00:00Z", False),              # no deadline: unknown -> NOT open
     ("not a date", "", "2026-01-01T00:00:00Z", False),
+    ("2026-02-31T12:00:00Z", "", "2026-01-01T00:00:00Z", False),
+    ("2026-12-03T99:00:00Z", "2026-12-03", "2026-12-01T00:00:00Z", False),
+    ("2026-12-03T99:00", "", "2026-12-01T00:00:00Z", False),
+    ("2026-12-03T24:00:00Z", "", "2026-12-01T00:00:00Z", False),
+    ("2026-12-03T12:00:99Z", "", "2026-12-01T00:00:00Z", False),
+    ("2026-12-03T12:00:00+01:99", "", "2026-12-01T00:00:00Z", False),
+    ("2026-12-03T12:00:00+24:00", "", "2026-12-01T00:00:00Z", False),
+    ("2026-12-03garbage", "", "2026-12-01T00:00:00Z", False),
+    ("2026-12-03T12:00", "", "2026-12-04T11:00:00Z", True),
+    ("2026-12-03 12:00+0900", "", "2026-12-03T03:00:00Z", False),
+    ("2026-12-03+09:00", "", "2026-12-03T15:00:00Z", False),
+    ("2026-12-03+09:00", "", "2026-12-03T14:00:00Z", True),
 ]
 
 class Python(unittest.TestCase):
@@ -36,6 +48,12 @@ class Python(unittest.TestCase):
     def test_stale_is_shown_but_not_counted(self):
         x = {"deadline_at": "2026-11-27T17:00:00Z", "stale": True}
         self.assertTrue(D.is_open(x, U("2026-11-20T00:00:00Z"))); self.assertFalse(D.is_listed_open(x, U("2026-11-20T00:00:00Z")))
+
+    def test_partial_without_stale_flag_not_counted(self):
+        x = {"deadline": "2026-12-03", "verify": "partial"}
+        n = U("2026-12-01T00:00:00Z")
+        self.assertTrue(D.is_open(x, n))
+        self.assertFalse(D.is_listed_open(x, n))
 
 @unittest.skipUnless(shutil.which("node"), "node not installed")
 class Browser(unittest.TestCase):
