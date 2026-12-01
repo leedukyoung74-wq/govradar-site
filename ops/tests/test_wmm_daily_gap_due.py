@@ -240,6 +240,52 @@ class DailyMissedOnlyTests(unittest.TestCase):
         self.assertEqual(P.decision(morning, now, "fallback", [], noise, 401),
                          ("MISSING_PM_SLOT_AND_SAFE_TO_COLLECT", True))
 
+    def test_owner_noise_does_not_hide_fallback_attempts_beyond_first_page(self):
+        now=dt.datetime(2026,12,1,22,0,tzinfo=P.KST)
+        # Mimic 150 skipped issue-comment run shells emitted by ordinary notes.
+        noise=[run("2026-12-01T11:00:00Z",n,
+                   event="issue_comment",conclusion="skipped") for n in range(150)]
+        real=[run("2026-12-01T00:20:00Z",900,event="workflow_run"),
+              run("2026-12-01T04:20:00Z",901,event="workflow_run"),
+              run("2026-11-30T21:00:00Z",902,event="workflow_run")]
+        batches=[noise[0:50],noise[50:100],noise[100:150],real]
+        class Reply:
+            status=200
+            def __init__(self,value):self.value=json.dumps({"workflow_runs":value}).encode()
+            def __enter__(self):return self
+            def __exit__(self,*unused):return False
+            def read(self,cap):return self.value[:cap]
+        seen=[]
+        def source(req,timeout=12):
+            from urllib.parse import parse_qs,urlsplit
+            page=int(parse_qs(urlsplit(req.full_url).query)["page"][0])
+            seen.append(page)
+            return Reply(batches[page-1])
+        with mock.patch.object(P.urllib.request,"urlopen",side_effect=source):
+            got=P.get_runs("wmm_daily_gap_recovery.yml","TEST",now=now)
+        self.assertEqual(len(got),153)
+        self.assertEqual(seen,[1,2,3,4])
+        morning=stamps("2026-12-01T03:26:00Z")
+        self.assertEqual(P.decision(morning,now,"fallback",[],got,800),
+                         ("DAILY_FALLBACK_ATTEMPT_CAP",False))
+
+    def test_noise_saturating_metadata_budget_fails_closed(self):
+        now=dt.datetime(2026,12,1,22,0,tzinfo=P.KST)
+        class Reply:
+            status=200
+            def __init__(self):
+                self.value=json.dumps({"workflow_runs":[run(
+                    "2026-12-01T11:00:00Z",i,
+                    event="issue_comment",conclusion="skipped")
+                    for i in range(50)]}).encode()
+            def __enter__(self):return self
+            def __exit__(self,*unused):return False
+            def read(self,cap):return self.value[:cap]
+        with mock.patch.object(P.urllib.request,"urlopen",return_value=Reply()) as call:
+            with self.assertRaisesRegex(ValueError,"recent_run_history_saturated"):
+                P.get_runs("wmm_daily_gap_recovery.yml","TEST",now=now)
+            self.assertEqual(call.call_count,P.MAX_RUN_PAGES)
+
     def test_main_offline_preflight_uses_fallback_not_scheduled_am(self):
         script = (ROOT/"ops"/"wmm_daily_gap_due.py").read_text(encoding="utf-8")
         self.assertIn("preliminary, eligible = decision(", script)
