@@ -89,8 +89,12 @@ def decision(stamps, now, mode="fallback", scheduled=None, fallback=None,
     dates = [stamps[n].astimezone(KST) for n in ("tenders.json", "today.json")]
     if any(x > now + dt.timedelta(minutes=5) for x in dates):
         return "BLOCKED_PUBLICATION_CLOCK_SKEW", False
-    # Preserve once/day fallback: only the explicit PM cron starts a second
-    # collector run. This gate never calls an LLM or publishes data itself.
+    # GitHub schedule may run hours late: do not classify an AM event that
+    # actually runs after 17:00 KST as "morning already published" and silently
+    # discard the owner's second daily feed. The published PM feed remains the
+    # independent dedup gate. Manual/fallback behavior is unchanged.
+    if mode == "scheduled" and scheduled_slot == "auto":
+        scheduled_slot = "pm" if now.time() >= PM_SLOT_START else "am"
     if mode == "scheduled" and scheduled_slot == "pm":
         if now.time() < PM_SLOT_START:
             return "DEFER_PM_UNTIL_1700_KST", False
@@ -130,6 +134,12 @@ def decision(stamps, now, mode="fallback", scheduled=None, fallback=None,
             continue
         if str(run.get("id")) == str(current_id):
             continue
+        # The API returns skipped issue_comment workflows for EVERY unrelated
+        # owner note, including our audit handoff comments. Such a run never
+        # entered the guarded 'due' job and must not consume one of the two
+        # daily fallback attempts or delay a needed actual recovery.
+        if run.get("conclusion") == "skipped":
+            continue
         started = read_utc(run.get("created_at"))
         if started is None:
             continue
@@ -146,7 +156,7 @@ def decision(stamps, now, mode="fallback", scheduled=None, fallback=None,
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--mode", choices=("scheduled", "fallback"), required=True)
-    p.add_argument("--slot", choices=("am", "pm"), default="am", help="Scheduled window only; fallback stays once/day")
+    p.add_argument("--slot", choices=("am", "pm", "auto"), default="am", help="Scheduled window; auto uses actual KST time, fallback stays once/day")
     p.add_argument("--data", type=Path, required=True)
     a = p.parse_args()
     now = dt.datetime.now(UTC)
