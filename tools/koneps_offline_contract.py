@@ -6,7 +6,9 @@ https://www.data.go.kr/data/15129394/openapi.do
 The official November 2026 catalog update limits one query to <=7 days.
 """
 import datetime as dt
+import json
 import re
+import xml.etree.ElementTree as ET
 from urllib.parse import urlsplit
 
 KST = dt.timezone(dt.timedelta(hours=9))
@@ -94,7 +96,12 @@ def _official_url(value):
     host = (u.hostname or "").lower()
     if u.scheme.lower() != "https" or not (host == "g2b.go.kr" or host.endswith(".g2b.go.kr")):
         return ""
-    if u.username or u.password or not u.path or u.path == "/":
+    try:
+        port = u.port
+    except ValueError:
+        return ""
+    if (u.username or u.password or port not in (None, 443) or u.fragment
+            or not u.path or u.path == "/"):
         return ""
     return value.strip()
 
@@ -167,6 +174,8 @@ def parse_page(payload, category, *, now=None):
         raise ValueError("provider_page_exceeds_limit")
     if total > 0 and not entries:
         raise ValueError("nonempty_total_but_empty_page")
+    if total == 0 and entries:
+        raise ValueError("zero_total_but_records_present")
     normalized, rejected, skipped, seen = [], 0, 0, set()
     for item in entries:
         try:
@@ -188,3 +197,75 @@ def parse_page(payload, category, *, now=None):
             "provider_total": total, "page_no": page, "page_size": limit,
             "raw": len(entries), "rejected": rejected, "skipped": skipped,
             "verified_live_api": False}
+
+
+# Offline parser only: XML may be returned despite a JSON request or by a
+# provider gateway. Reject XML gateway errors, DTD/entities, oversized bodies
+# and unknown envelopes. No HTTP, credential, source status or publication.
+MAX_RESPONSE_BYTES = 450000
+
+def parse_document(raw, category, *, now=None):
+    """Parse an authorized provider's JSON OR narrow XML envelope offline."""
+    if isinstance(raw, bytes):
+        if len(raw) > MAX_RESPONSE_BYTES:
+            raise ValueError("response_too_large")
+        try:
+            doc = raw.decode("utf-8")
+        except UnicodeError as exc:
+            raise ValueError("response_encoding_invalid") from exc
+    elif isinstance(raw, str):
+        if len(raw.encode("utf-8")) > MAX_RESPONSE_BYTES:
+            raise ValueError("response_too_large")
+        doc = raw
+    else:
+        raise ValueError("response_not_text")
+    doc = doc.lstrip("\ufeff \n\r\t")
+    if not doc:
+        raise ValueError("response_empty")
+    if not doc.startswith("<"):
+        try:
+            data = json.loads(doc)
+        except (ValueError, TypeError) as exc:
+            raise ValueError("provider_json_invalid") from exc
+        return parse_page(data, category, now=now)
+    if "<!DOCTYPE" in doc.upper() or "<!ENTITY" in doc.upper():
+        raise ValueError("xml_unsafe_declaration")
+    try:
+        root = ET.fromstring(doc)
+    except ET.ParseError as exc:
+        raise ValueError("provider_xml_invalid") from exc
+    local = lambda el: str(el.tag).rsplit("}",1)[-1]
+    if local(root) != "response":
+        raise ValueError("provider_xml_gateway_not_data")
+    def children(el, tag):
+        return [x for x in el if local(x) == tag]
+    headers = children(root,"header")
+    bodies = children(root,"body")
+    if len(headers) != 1 or len(bodies) != 1:
+        raise ValueError("provider_xml_envelope_invalid")
+    def single_text(el, name, default=None):
+        m = children(el,name)
+        if len(m) > 1:
+            raise ValueError("provider_xml_duplicate_field")
+        if not m:
+            return default
+        return (m[0].text or "").strip()
+    code = single_text(headers[0], "resultCode")
+    body = bodies[0]
+    nests = children(body,"items")
+    if len(nests) > 1:
+        raise ValueError("provider_xml_multiple_items")
+    rows = []
+    if nests:
+        for record in children(nests[0],"item"):
+            # Duplicate official fields are ambiguous and cannot be normalized.
+            fields = [local(node) for node in record]
+            if len(fields) != len(set(fields)):
+                raise ValueError("provider_xml_duplicate_field")
+            rows.append({local(node): (node.text or "").strip() for node in record})
+    data = {"response": {"header": {"resultCode": code},
+            "body": {"totalCount": single_text(body,"totalCount"),
+                     "pageNo": single_text(body,"pageNo",1),
+                     "numOfRows": single_text(body,"numOfRows",100),
+                     "items": {"item":rows}}}}
+    return parse_page(data, category, now=now)
