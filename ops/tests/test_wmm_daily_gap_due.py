@@ -351,6 +351,15 @@ class DailyMissedOnlyTests(unittest.TestCase):
             stamps("2026-12-01T03:26:00Z"),now,"fallback",[],verified,999),
             ("DAILY_FALLBACK_ATTEMPT_CAP",False))
 
+    def test_unrelated_issue_comments_do_not_queue_live_recovery(self):
+        workflow=(ROOT/".github"/"workflows"/"wmm_daily_gap_recovery.yml").read_text(encoding="utf8")
+        self.assertIn("wmm-daily-gap-recovery-",workflow)
+        self.assertIn("'comment-noise' || 'live'",workflow)
+        self.assertIn("github.event.issue.number != 80",workflow)
+        self.assertIn("github.event.comment.body != '/govradar-refresh-daily-if-missed'",workflow)
+        self.assertIn("github.event.comment.user.login != 'leedukyoung74-wq'",workflow)
+        self.assertIn("cancel-in-progress: false",workflow)
+
     def test_independent_kst_fallback_crons_use_non_hour_boundary(self):
         source=(ROOT/".github"/"workflows"/"wmm_daily_gap_recovery.yml").read_text(encoding="utf8")
         self.assertIn("schedule:",source)
