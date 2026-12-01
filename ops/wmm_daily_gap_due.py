@@ -112,6 +112,92 @@ def get_runs(name, token, *, now=None):
     raise ValueError("recent_run_history_saturated")
 
 
+# Use server-side GitHub conclusion/status filters. Unrelated issue comments
+# cause many all-SKIPPED workflow shells, sometimes hundreds in a few seconds.
+# An unfiltered five-page history then saturates before we can see real jobs.
+# GitHub REST supports status=success|failure|... and omitting skipped. Include
+# active and unusual statuses: never silently ignore a potentially busy run.
+REAL_RECOVERY_STATUSES = (
+    "success", "failure", "cancelled", "timed_out", "in_progress", "queued",
+    "waiting", "pending", "requested", "action_required", "neutral", "stale",
+)
+
+def get_non_skipped_recovery_runs(token, *, now=None):
+    """Bounded recovery history without unrelated skipped issue-comment shells.
+
+    No data writes. Each supported server-side status requires at least one GET;
+    if any response is incomplete, improperly filtered or saturated, block
+    rather than silently forgetting cooldown/cap. This is the existing GitHub
+    API, not a new vendor API or scheduled job.
+    """
+    if not token:
+        raise ValueError("metadata token missing")
+    now = now or dt.datetime.now(UTC)
+    if now.tzinfo is None:
+        raise ValueError("metadata clock timezone missing")
+    today = now.astimezone(KST).date()
+    boundary = dt.datetime.combine(today, FALLBACK_START, tzinfo=KST).astimezone(UTC)
+    by_id = {}
+    for status in REAL_RECOVERY_STATUSES:
+        previous = None
+        complete = False
+        for page in range(1, MAX_RUN_PAGES + 1):
+            url = ("https://api.github.com/repos/" + REPO
+                   + "/actions/workflows/wmm_daily_gap_recovery.yml/"
+                   + "runs?status=" + status + "&per_page=" +
+                   str(RUNS_PER_PAGE) + "&page=" + str(page))
+            request = urllib.request.Request(
+                url, method="GET",
+                headers={"Authorization": "Bearer " + token,
+                         "Accept": "application/vnd.github+json",
+                         "X-GitHub-Api-Version": "2022-11-28",
+                         "User-Agent": "WMM-daily-recovery-filtered-readonly/1.0"})
+            with urllib.request.urlopen(request, timeout=12) as response:
+                if response.status != 200:
+                    raise ValueError("GitHub filtered metadata HTTP status")
+                raw = response.read(1_000_001)
+                if len(raw) > 1_000_000:
+                    raise ValueError("GitHub filtered metadata too large")
+            parsed = json.loads(raw)
+            runs = parsed.get("workflow_runs") if isinstance(parsed, dict) else None
+            if not isinstance(runs, list) or len(runs) > RUNS_PER_PAGE:
+                raise ValueError("invalid filtered recovery schema")
+            dates = []
+            for run in runs:
+                if not isinstance(run, dict) or type(run.get("id")) is not int:
+                    raise ValueError("invalid filtered recovery run")
+                when = read_utc(run.get("created_at"))
+                if when is None or when > now + dt.timedelta(minutes=5):
+                    raise ValueError("invalid filtered recovery timestamp")
+                # A filter-ignoring API response is NOT reliable evidence.
+                if run.get("conclusion") == "skipped":
+                    raise ValueError("filtered_recovery_returned_skipped_shell")
+                if (status in ("in_progress", "queued", "waiting", "pending",
+                              "requested") and run.get("status") != status):
+                    raise ValueError("filtered_recovery_status_mismatch")
+                if (status not in ("in_progress", "queued", "waiting",
+                                    "pending", "requested") and
+                        run.get("conclusion") != status):
+                    raise ValueError("filtered_recovery_conclusion_mismatch")
+                dates.append(when)
+                if previous is not None and when > previous:
+                    raise ValueError("non_monotonic_filtered_recovery_history")
+                previous = when
+                if when < boundary:
+                    continue
+                old = by_id.get(run["id"])
+                if old is not None and (old.get("status") != run.get("status")
+                                        or old.get("conclusion") != run.get("conclusion")):
+                    raise ValueError("recovery_run_changed_during_readback")
+                by_id[run["id"]] = run
+            if len(runs) < RUNS_PER_PAGE or any(d < boundary for d in dates):
+                complete = True
+                break
+        if not complete:
+            raise ValueError("recent_run_history_saturated")
+    return sorted(by_id.values(), key=lambda r: r["created_at"], reverse=True)
+
+
 MAX_FALLBACK_JOB_LOOKUPS = 12  # Bounded GitHub API budget; no webhook dispatch.
 
 def read_fallback_jobs(run_id, token):
@@ -329,7 +415,7 @@ def main():
             try:
                 token = os.environ.get("GH_TOKEN", "")
                 scheduled = get_runs("schedule.yml", token, now=now)
-                fallback = get_runs("wmm_daily_gap_recovery.yml", token, now=now)
+                fallback = get_non_skipped_recovery_runs(token, now=now)
                 fallback = classify_actual_fallback_attempts(
                     fallback, token, now, os.environ.get("GITHUB_RUN_ID"))
                 reason, due = decision(
