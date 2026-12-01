@@ -1,87 +1,7 @@
 {
  "note": "Titles translated by Claude for GOV RADAR (not an official translation). Key = original title as in feeds/today.json.",
- "updated": "2026-11-30T22:24Z",
+ "updated": "2026-12-01T22:24Z",
  "items": {
-  "ESMASP - Real Estate Agent": {
-   "ko": "ESMASP – 부동산 중개인 선정",
-   "en": "ESMASP - Real Estate Agent",
-   "es": "ESMASP – Agente inmobiliario",
-   "fr": "ESMASP – Agent immobilier",
-   "ar": "ESMASP – وكيل عقاري",
-   "vi": "ESMASP – Đại lý bất động sản",
-   "id": "ESMASP – Agen properti",
-   "src": "en"
-  },
-  "Motorway construction works – D55, 5506 Napajedla - Babice": {
-   "ko": "고속도로 건설 공사 – D55 고속도로 5506 구간(나파예들라~바비체)",
-   "en": "Motorway construction works – D55, 5506 Napajedla - Babice",
-   "es": "Obras de construcción de autopista – D55, tramo 5506 Napajedla - Babice",
-   "fr": "Travaux de construction d'autoroute – D55, section 5506 Napajedla - Babice",
-   "ar": "أعمال إنشاء طريق سريع – D55، المقطع 5506 نابايدلا - بابيتسه",
-   "vi": "Thi công đường cao tốc – D55, đoạn 5506 Napajedla - Babice",
-   "id": "Pekerjaan konstruksi jalan tol – D55, ruas 5506 Napajedla - Babice",
-   "src": "en"
-  },
-  "Procurement of Transcutaneous Non-Invasive Blood Gas Monitor (7 unit)": {
-   "ko": "경피적 비침습 혈액가스 모니터 구매(7대)",
-   "en": "Procurement of Transcutaneous Non-Invasive Blood Gas Monitor (7 unit)",
-   "es": "Adquisición de monitores transcutáneos no invasivos de gases en sangre (7 unidades)",
-   "fr": "Achat de moniteurs transcutanés non invasifs des gaz du sang (7 unités)",
-   "ar": "شراء أجهزة مراقبة غازات الدم غير الجراحية عبر الجلد (7 وحدات)",
-   "vi": "Mua sắm máy theo dõi khí máu qua da không xâm lấn (7 máy)",
-   "id": "Pengadaan monitor gas darah transkutan non-invasif (7 unit)",
-   "src": "en"
-  },
-  "Travaux de six (6) forages de reconnaissance et de six (6) piézomètres": {
-   "ko": "탐사 시추공 6개 및 지하수위 관측정(피에조미터) 6개 공사",
-   "en": "Works for six (6) exploratory boreholes and six (6) piezometers",
-   "es": "Obras de seis (6) sondeos de reconocimiento y seis (6) piezómetros",
-   "fr": "Travaux de six (6) forages de reconnaissance et de six (6) piézomètres",
-   "ar": "أعمال حفر ستة (6) آبار استكشافية وتركيب ستة (6) بيزومترات لقياس منسوب المياه الجوفية",
-   "vi": "Thi công sáu (6) giếng khoan thăm dò và sáu (6) giếng quan trắc mực nước (piezometer)",
-   "id": "Pekerjaan enam (6) sumur bor eksplorasi dan enam (6) piezometer",
-   "src": "fr"
-  },
-  "Emergency stocks and Equipment. Lot 1: Supply of emergency stocks and equipment and Lot 2: Supply and Install of Air-Conditioning Units.": {
-   "ko": "비상 비축물자·장비 – 1분할: 비상 비축물자·장비 공급, 2분할: 에어컨 공급·설치",
-   "en": "Emergency stocks and Equipment. Lot 1: Supply of emergency stocks and equipment and Lot 2: Supply and Install of Air-Conditioning Units.",
-   "es": "Existencias y equipos de emergencia. Lote 1: suministro de existencias y equipos de emergencia; Lote 2: suministro e instalación de aparatos de aire acondicionado",
-   "fr": "Stocks et équipements d'urgence. Lot 1 : fourniture de stocks et d'équipements d'urgence ; Lot 2 : fourniture et installation de climatiseurs",
-   "ar": "مخزونات ومعدات الطوارئ. الحصة 1: توريد مخزونات ومعدات الطوارئ؛ الحصة 2: توريد وتركيب وحدات تكييف الهواء",
-   "vi": "Vật tư dự trữ và thiết bị khẩn cấp. Gói 1: cung cấp vật tư dự trữ và thiết bị khẩn cấp; Gói 2: cung cấp và lắp đặt máy điều hòa",
-   "id": "Stok dan peralatan darurat. Lot 1: pengadaan stok dan peralatan darurat; Lot 2: pengadaan dan pemasangan unit AC",
-   "src": "en"
-  },
-  "Provision of Generalized Business Development services cohort 3&4 Region 4": {
-   "ko": "일반 사업개발 지원 서비스 제공 – 3·4기, 4권역",
-   "en": "Provision of Generalized Business Development services cohort 3&4 Region 4",
-   "es": "Prestación de servicios generales de desarrollo empresarial, cohortes 3 y 4, Región 4",
-   "fr": "Prestation de services généraux de développement des entreprises, cohortes 3 et 4, région 4",
-   "ar": "تقديم خدمات عامة لتطوير الأعمال، الدفعتان 3 و4، المنطقة 4",
-   "vi": "Cung cấp dịch vụ phát triển kinh doanh tổng quát, khóa 3 và 4, Vùng 4",
-   "id": "Penyediaan layanan pengembangan usaha umum, angkatan 3 dan 4, Wilayah 4",
-   "src": "en"
-  },
-  "Provision of Generalized Business Development Services for cohort 3&4 Region 3": {
-   "ko": "일반 사업개발 지원 서비스 제공 – 3·4기, 3권역",
-   "en": "Provision of Generalized Business Development Services for cohort 3&4 Region 3",
-   "es": "Prestación de servicios generales de desarrollo empresarial, cohortes 3 y 4, Región 3",
-   "fr": "Prestation de services généraux de développement des entreprises, cohortes 3 et 4, région 3",
-   "ar": "تقديم خدمات عامة لتطوير الأعمال، الدفعتان 3 و4، المنطقة 3",
-   "vi": "Cung cấp dịch vụ phát triển kinh doanh tổng quát, khóa 3 và 4, Vùng 3",
-   "id": "Penyediaan layanan pengembangan usaha umum, angkatan 3 dan 4, Wilayah 3",
-   "src": "en"
-  },
-  "Repair, maintenance and associated services related to roads and other equipment – BĚŽNÁ A ZIMNÍ ÚDRŽBA SILNIC STŘEDOČESKÉHO KRAJE – OBLAST ": {
-   "ko": "도로 및 기타 설비 관련 보수·유지관리 및 부대 서비스 – 중앙보헤미아주 도로 일상 및 동절기 유지관리 – 구역",
-   "en": "Repair, maintenance and associated services related to roads and other equipment – Routine and winter maintenance of roads in the Central Bohemian Region – Area",
-   "es": "Servicios de reparación, mantenimiento y servicios conexos relacionados con carreteras y otros equipos – Mantenimiento ordinario e invernal de carreteras de la Región de Bohemia Central – Zona",
-   "fr": "Services de réparation, d'entretien et services connexes liés aux routes et autres équipements – Entretien courant et hivernal des routes de la région de Bohême centrale – Secteur",
-   "ar": "خدمات الإصلاح والصيانة والخدمات المرتبطة بالطرق والمعدات الأخرى – الصيانة الدورية والشتوية لطرق إقليم بوهيميا الوسطى – منطقة",
-   "vi": "Dịch vụ sửa chữa, bảo trì và dịch vụ liên quan đến đường bộ và thiết bị khác – Bảo trì thường xuyên và mùa đông đường bộ vùng Trung Bohemia – Khu vực",
-   "id": "Jasa perbaikan, pemeliharaan dan jasa terkait jalan dan peralatan lainnya – Pemeliharaan rutin dan musim dingin jalan di Wilayah Bohemia Tengah – Area",
-   "src": "cs"
-  },
   "26Т-813_42120000-6 – Насоси та компресори (Комплект газоперекачувального обладнання на базі поршневого компресора з приводом від газопоршнев": {
    "ko": "26Т-813_42120000-6 – 펌프 및 압축기 (가스피스톤 구동 왕복동 압축기 기반 가스 압송 설비 세트",
    "en": "26Т-813_42120000-6 – Pumps and compressors (Set of gas pumping equipment based on a piston compressor driven by a gas-piston",
@@ -91,36 +11,6 @@
    "vi": "26Т-813_42120000-6 – Máy bơm và máy nén (Bộ thiết bị bơm khí dựa trên máy nén piston dẫn động bằng động cơ khí piston",
    "id": "26Т-813_42120000-6 – Pompa dan kompresor (Set peralatan pemompaan gas berbasis kompresor piston yang digerakkan oleh mesin gas piston",
    "src": "uk"
-  },
-  "South West Wales Regional Civil Engineering Contractors Framework 2027": {
-   "ko": "사우스웨스트웨일스 지역 토목공사 시공사 프레임워크 2027",
-   "en": "South West Wales Regional Civil Engineering Contractors Framework 2027",
-   "es": "Acuerdo marco regional de contratistas de ingeniería civil de South West Wales 2027",
-   "fr": "Accord-cadre régional des entrepreneurs de génie civil du South West Wales 2027",
-   "ar": "الاتفاقية الإطارية الإقليمية لمقاولي الهندسة المدنية في جنوب غرب ويلز 2027",
-   "vi": "Thỏa thuận khung nhà thầu xây dựng dân dụng khu vực South West Wales 2027",
-   "id": "Perjanjian Kerangka Kontraktor Teknik Sipil Regional South West Wales 2027",
-   "src": "en"
-  },
-  "SZC CWA - Pool Bunker Construction": {
-   "ko": "SZC CWA - 풀 벙커 건설",
-   "en": "SZC CWA - Pool Bunker Construction",
-   "es": "SZC CWA - Construcción de búnker de piscina",
-   "fr": "SZC CWA - Construction du bunker de piscine",
-   "ar": "SZC CWA - إنشاء مخبأ الحوض",
-   "vi": "SZC CWA - Xây dựng hầm bể chứa",
-   "id": "SZC CWA - Konstruksi Bunker Kolam",
-   "src": "en"
-  },
-  "ACQUISITION DES SMARTPHONES ET TABLETTES POUR LA MISE EN OEUVRE DU STSTEME INTEGRE DE GESTION ET D'AMELIORATION DES APPRENTISSAGES (CI-CM2).": {
-   "ko": "통합 학습관리·향상 시스템 시행을 위한 스마트폰 및 태블릿 구매 (CI-CM2)",
-   "en": "Procurement of smartphones and tablets for the implementation of the integrated learning management and improvement system (CI-CM2).",
-   "es": "Adquisición de teléfonos inteligentes y tabletas para la implementación del sistema integrado de gestión y mejora de los aprendizajes (CI-CM2).",
-   "fr": "ACQUISITION DES SMARTPHONES ET TABLETTES POUR LA MISE EN OEUVRE DU STSTEME INTEGRE DE GESTION ET D'AMELIORATION DES APPRENTISSAGES (CI-CM2).",
-   "ar": "اقتناء هواتف ذكية وأجهزة لوحية لتنفيذ النظام المتكامل لإدارة وتحسين التعلّم (CI-CM2).",
-   "vi": "Mua sắm điện thoại thông minh và máy tính bảng để triển khai hệ thống tích hợp quản lý và cải thiện học tập (CI-CM2).",
-   "id": "Pengadaan ponsel pintar dan tablet untuk penerapan sistem terpadu pengelolaan dan peningkatan pembelajaran (CI-CM2).",
-   "src": "fr"
   },
   "Road construction works – I/45 Krnov - západní obchvat": {
    "ko": "도로 건설 공사 – I/45 크르노프 서부 우회도로",
@@ -721,6 +611,106 @@
    "ar": "61--محول مصدر الطاقة",
    "vi": "61--Bộ chuyển đổi nguồn điện",
    "id": "61--Adaptor catu daya"
+  },
+  "Refuse and waste related services – Contractului de delegare a gestiunii unor activități componente ale serviciului de salubrizare (colectar": {
+   "ko": "폐기물 관련 서비스 – 청소 서비스 구성 활동 일부의 관리 위탁 계약 (수거",
+   "en": "Refuse and waste related services – Contractului de delegare a gestiunii unor activități componente ale serviciului de salubrizare (colectar",
+   "es": "Servicios relacionados con residuos – Contrato de delegación de la gestión de algunas actividades del servicio de saneamiento (recogi",
+   "fr": "Services liés aux déchets – Contrat de délégation de la gestion de certaines activités du service de salubrité (collec",
+   "ar": "خدمات متعلقة بالنفايات – عقد تفويض إدارة بعض أنشطة خدمة النظافة (جمع",
+   "vi": "Dịch vụ liên quan đến rác thải – Hợp đồng ủy thác quản lý một số hoạt động của dịch vụ vệ sinh (thu gom",
+   "id": "Layanan terkait sampah dan limbah – Kontrak pendelegasian pengelolaan beberapa kegiatan layanan kebersihan (pengumpul",
+   "src": "en"
+  },
+  "PfH Heating Solutions Framework": {
+   "ko": "PfH 난방 솔루션 프레임워크 계약",
+   "en": "PfH Heating Solutions Framework",
+   "es": "Acuerdo marco de soluciones de calefacción PfH",
+   "fr": "Accord-cadre PfH pour solutions de chauffage",
+   "ar": "اتفاقية إطارية PfH لحلول التدفئة",
+   "vi": "Thỏa thuận khung giải pháp sưởi ấm PfH",
+   "id": "Kerangka kerja solusi pemanas PfH",
+   "src": "en"
+  },
+  "Euston Sprayed Concrete": {
+   "ko": "유스턴 숏크리트(뿜칠 콘크리트)",
+   "en": "Euston Sprayed Concrete",
+   "es": "Hormigón proyectado Euston",
+   "fr": "Béton projeté Euston",
+   "ar": "الخرسانة المرشوشة – يوستن",
+   "vi": "Bê tông phun Euston",
+   "id": "Beton semprot Euston",
+   "src": "en"
+  },
+  "Consultancy Service for Valuation of Ministry Assets in Line with the Public Assets Management.": {
+   "ko": "공공자산 관리 기준에 따른 부처 자산 평가 컨설팅 용역",
+   "en": "Consultancy Service for Valuation of Ministry Assets in Line with the Public Assets Management.",
+   "es": "Servicio de consultoría para la valoración de los activos del Ministerio conforme a la gestión de activos públicos.",
+   "fr": "Service de conseil pour l'évaluation des actifs du ministère conformément à la gestion des actifs publics.",
+   "ar": "خدمة استشارية لتقييم أصول الوزارة وفقًا لإدارة الأصول العامة.",
+   "vi": "Dịch vụ tư vấn định giá tài sản của Bộ theo quy định quản lý tài sản công.",
+   "id": "Jasa konsultansi penilaian aset kementerian sesuai pengelolaan aset publik.",
+   "src": "en"
+  },
+  "52000QR270001238- CGC Tampa Vane Axial Fan Rebuild & Reconditioning": {
+   "ko": "52000QR270001238- CGC 탬파 베인 축류팬 재조립 및 정비",
+   "en": "52000QR270001238- CGC Tampa Vane Axial Fan Rebuild & Reconditioning",
+   "es": "52000QR270001238- Reconstrucción y reacondicionamiento del ventilador axial de álabes del CGC Tampa",
+   "fr": "52000QR270001238- Reconstruction et remise en état du ventilateur axial à aubes du CGC Tampa",
+   "ar": "52000QR270001238- إعادة بناء وتجديد مروحة محورية ذات ريش للسفينة CGC Tampa",
+   "vi": "52000QR270001238- Đại tu và phục hồi quạt hướng trục cánh dẫn CGC Tampa",
+   "id": "52000QR270001238- Pembangunan ulang dan rekondisi kipas aksial baling CGC Tampa",
+   "src": "en"
+  },
+  "SPMYM227Q0231 FOLDING PARTITION": {
+   "ko": "SPMYM227Q0231 접이식 칸막이",
+   "en": "SPMYM227Q0231 FOLDING PARTITION",
+   "es": "SPMYM227Q0231 TABIQUE PLEGABLE",
+   "fr": "SPMYM227Q0231 CLOISON PLIANTE",
+   "ar": "SPMYM227Q0231 حاجز قابل للطي",
+   "vi": "SPMYM227Q0231 VÁCH NGĂN GẤP",
+   "id": "SPMYM227Q0231 PARTISI LIPAT",
+   "src": "en"
+  },
+  "Procurement for the Consultancy services of FS & DD of Rural Access Road Lot I Key kokab -Kelt 30Km & Duku Tulgit- Haro 20Km Lot II Nada-Sha": {
+   "ko": "농촌 진입도로 타당성조사(FS) 및 상세설계(DD) 컨설팅 용역 조달 분할 I Key kokab-Kelt 30Km 및 Duku Tulgit-Haro 20Km 분할 II Nada-Sha",
+   "en": "Procurement for the Consultancy services of FS & DD of Rural Access Road Lot I Key kokab -Kelt 30Km & Duku Tulgit- Haro 20Km Lot II Nada-Sha",
+   "es": "Adquisición de servicios de consultoría para FS y DD de caminos rurales de acceso Lote I Key kokab-Kelt 30Km y Duku Tulgit-Haro 20Km Lote II Nada-Sha",
+   "fr": "Acquisition de services de conseil pour FS et DD de routes d'accès rurales Lot I Key kokab-Kelt 30Km et Duku Tulgit-Haro 20Km Lot II Nada-Sha",
+   "ar": "شراء خدمات استشارية لدراسة الجدوى والتصميم التفصيلي لطرق الوصول الريفية الحصة I Key kokab-Kelt 30 كم و Duku Tulgit-Haro 20 كم الحصة II Nada-Sha",
+   "vi": "Mua sắm dịch vụ tư vấn FS & DD đường tiếp cận nông thôn Gói I Key kokab-Kelt 30Km & Duku Tulgit-Haro 20Km Gói II Nada-Sha",
+   "id": "Pengadaan jasa konsultansi FS & DD jalan akses perdesaan Lot I Key kokab-Kelt 30Km & Duku Tulgit-Haro 20Km Lot II Nada-Sha",
+   "src": "en"
+  },
+  "Procurement of Equipment for Garbage Classification Publicity and Promotion Activities in Chengguan Town, Liulin Town and Chencun Town (Pilo": {
+   "ko": "청관진·류린진·천춘진 쓰레기 분리배출 홍보·확산 활동용 장비 조달 (시범",
+   "en": "Procurement of Equipment for Garbage Classification Publicity and Promotion Activities in Chengguan Town, Liulin Town and Chencun Town (Pilo",
+   "es": "Adquisición de equipos para actividades de difusión y promoción de la clasificación de basura en los municipios de Chengguan, Liulin y Chencun (Pilo",
+   "fr": "Acquisition d'équipements pour les activités de sensibilisation et de promotion du tri des déchets dans les bourgs de Chengguan, Liulin et Chencun (Pilo",
+   "ar": "شراء معدات لأنشطة التوعية والترويج لفرز النفايات في بلدات Chengguan وLiulin وChencun (تجري",
+   "vi": "Mua sắm thiết bị cho hoạt động tuyên truyền và quảng bá phân loại rác tại thị trấn Chengguan, Liulin và Chencun (Thí",
+   "id": "Pengadaan peralatan untuk kegiatan sosialisasi dan promosi pemilahan sampah di Kota Chengguan, Liulin, dan Chencun (Pilo",
+   "src": "en"
+  },
+  "Sélection d'un Consultant pour le suivi et contrôle des travaux de construction des voiries urbaines et des ouvrages de drainage des eaux pl": {
+   "ko": "도시 도로 및 우수 배수시설 건설공사 감독·관리 컨설턴트 선정 (빗물",
+   "en": "Selection of a Consultant for supervision and control of construction works for urban roads and rain water drainage structures (ra",
+   "es": "Selección de un Consultor para la supervisión y control de las obras de construcción de vías urbanas y obras de drenaje de aguas pl",
+   "fr": "Sélection d'un Consultant pour le suivi et contrôle des travaux de construction des voiries urbaines et des ouvrages de drainage des eaux pl",
+   "ar": "اختيار استشاري للإشراف والرقابة على أعمال إنشاء الطرق الحضرية ومنشآت تصريف مياه الأمطار",
+   "vi": "Lựa chọn Tư vấn giám sát và kiểm soát công trình xây dựng đường đô thị và công trình thoát nước mưa",
+   "id": "Pemilihan Konsultan untuk pengawasan dan kontrol pekerjaan pembangunan jalan perkotaan dan saluran drainase air hujan",
+   "src": "fr"
+  },
+  "CASE HYD AMP 7.250 (SOLE SOURCE)": {
+   "ko": "CASE 유압 AMP 7.250 (수의계약)",
+   "en": "CASE HYD AMP 7.250 (SOLE SOURCE)",
+   "es": "CASE HYD AMP 7.250 (FUENTE ÚNICA)",
+   "fr": "CASE HYD AMP 7.250 (SOURCE UNIQUE)",
+   "ar": "CASE HYD AMP 7.250 (مصدر وحيد)",
+   "vi": "CASE HYD AMP 7.250 (NGUỒN DUY NHẤT)",
+   "id": "CASE HYD AMP 7.250 (SUMBER TUNGGAL)",
+   "src": "en"
   }
  }
 }
