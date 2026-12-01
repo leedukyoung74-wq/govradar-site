@@ -15,6 +15,43 @@ CATEGORIES = {"goods", "services", "construction", "foreign"}
 WITHDRAWN = ("취소", "철회", "중단", "cancelled", "withdrawn")
 MAX_PAGE = 1000
 
+MAX_QUERY_DAYS = 7   # Inclusive calendar-date window per official 2026-11-10 change.
+MAX_QUERY_WINDOWS = 5  # Review-only fail-closed budget; no API calls.
+
+def plan_query_windows(start, end, category, *, max_windows=MAX_QUERY_WINDOWS):
+    """Return <=7-day inclusive KST calendar windows, without making requests.
+
+    A real future collector must independently cap pages and HTTP requests
+    and verify the authorized operation name for each business category.
+    This function deliberately produces no URL and accepts no API key.
+    """
+    if category not in CATEGORIES:
+        raise ValueError("category_not_allowlisted")
+    if not isinstance(start, str) or not isinstance(end, str):
+        raise ValueError("dates_not_iso_strings")
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", start) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", end):
+        raise ValueError("dates_not_iso_day")
+    try:
+        first, last = dt.date.fromisoformat(start), dt.date.fromisoformat(end)
+    except ValueError as exc:
+        raise ValueError("invalid_calendar_date") from exc
+    if last < first:
+        raise ValueError("reversed_date_window")
+    if type(max_windows) is not int or not (1 <= max_windows <= MAX_QUERY_WINDOWS):
+        raise ValueError("request_window_budget_invalid")
+    windows = []
+    current = first
+    while current <= last:
+        if len(windows) >= max_windows:
+            raise ValueError("request_window_budget_exceeded")
+        finish = min(current + dt.timedelta(days=MAX_QUERY_DAYS - 1), last)
+        windows.append({"category": category,
+                        "from_kst": current.strftime("%Y%m%d") + "0000",
+                        "to_kst": finish.strftime("%Y%m%d") + "2359",
+                        "days_inclusive": (finish - current).days + 1})
+        current = finish + dt.timedelta(days=1)
+    return windows
+
 
 def _positive_int(value, name, *, zero_ok=False):
     if isinstance(value, bool):
