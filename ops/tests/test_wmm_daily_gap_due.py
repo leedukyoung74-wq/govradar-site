@@ -309,8 +309,8 @@ class DailyMissedOnlyTests(unittest.TestCase):
     def test_filtered_recovery_history_bypasses_250_skipped_comment_shells(self):
         now=dt.datetime(2026,12,1,22,10,tzinfo=P.KST)
         relevant=[
-            run("2026-12-01T09:10:00Z",801,event="workflow_run"),
             run("2026-12-01T10:10:00Z",802,event="issue_comment"),
+            run("2026-12-01T09:10:00Z",801,event="workflow_run"),
         ]
         seen=[]
         class Reply:
