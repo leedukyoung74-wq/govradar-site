@@ -57,8 +57,13 @@ jobs:
                   dims=await page.evaluate("""() => ({width: innerWidth, doc: document.documentElement.scrollWidth, path: location.pathname})""")
                   if dims['doc']>dims['width']+16:
                     failed.append('horizontal_overflow_'+str(dims['doc']-dims['width']))
-                  if any('연결에 실패' in x or 'Source unavailable' in x or '정보원 확인 불가' in x for x in statuses):
-                    failed.append('source_status_unavailable')
+                  # A green browser job must not hide a source that the live UI
+                  # itself labels as stale. Read-only source health is a release gate.
+                  if any(any(flag in x for flag in (
+                      '연결에 실패', 'Source unavailable', '정보원 확인 불가',
+                      '갱신 지연', 'Source delayed', 'Source stale',
+                      '검증 지연')) for x in statuses):
+                    failed.append('source_unavailable_or_stale')
                   if rows<1:
                     failed.append('official_panels_have_no_rows')
                   await panel.scroll_into_view_if_needed(timeout=10000)
