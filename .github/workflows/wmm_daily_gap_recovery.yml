@@ -1,7 +1,12 @@
 name: WMM Daily missed feed recovery (KST, source gap only)
-# No new cron. Existing hourly watch completion is the best-effort trigger.
-# No forced runs; read-only gate, 2 attempts/day and 3h cooldown.
+# Two independent fallback cron checks plus hourly-watch completion.
+# Cron is best-effort; guard keeps max 2 genuine attempts/day and 3h cooldown.
 on:
+  # Two independent KST fallback checks; GH cron is best effort, not an SLA.
+  # 23:47Z = next-day 08:47 KST; 09:47Z = same-day 18:47 KST.
+  schedule:
+    - cron: '47 23 * * *'
+    - cron: '47 9 * * *'
   workflow_run:
     workflows:
       - WMM GOV RADAR hourly public operations watch
@@ -9,6 +14,14 @@ on:
     branches: [main]
   issue_comment:
     types: [created]
+  # Manual/external trigger can be reviewed without publishing. Publishing
+  # remains OFF unless a repository operator explicitly opts in.
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Default false: check missing AM/PM feed; true: allow bounded official recovery if due'
+        type: boolean
+        default: false
   pull_request:
     branches: [main]
     paths:
@@ -20,24 +33,45 @@ permissions:
   contents: read
   actions: read
 concurrency:
-  group: wmm-daily-gap-recovery-${{ github.event_name == 'pull_request' && 'review' || 'live' }}
+  # Unrelated issue comments produce hundreds of all-SKIPPED workflow runs.
+  # Put those events in an isolated concurrency lane so they cannot queue
+  # ahead of a genuine schedule, owner command or workflow_run recovery.
+  group: wmm-daily-gap-recovery-${{ github.event_name == 'pull_request' && 'review' || github.event_name == 'issue_comment' && (github.event.issue.number != 80 || github.event.comment.body != '/govradar-refresh-daily-if-missed' || github.event.comment.user.login != 'leedukyoung74-wq') && 'comment-noise' || 'live' }}
   cancel-in-progress: false
 jobs:
   review_offline:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-24.04
-    timeout-minutes: 3
+    timeout-minutes: 4
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - name: Offline bounded daily failover test, no real provider call
         run: python3 -m unittest discover -s ops/tests -p 'test_wmm_daily_gap_due.py' -v
+      # This probes GitHub's actual status-filtered metadata schema using the
+      # PR's READ-ONLY Actions permission. No production gate, feed fetch,
+      # source API, publication, workflow dispatch or external token creation.
+      - name: Prove real GitHub filtered recovery metadata schema (GET ONLY)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import datetime as dt,os,sys
+          sys.path.insert(0,"ops")
+          import wmm_daily_gap_due as gate
+          found=gate.get_non_skipped_recovery_runs(os.environ["GH_TOKEN"],
+                                                   now=dt.datetime.now(gate.UTC))
+          print("FILTERED_RECOVERY_GITHUB_METADATA_READBACK=PASS")
+          print("NON_SKIPPED_RECOVERY_RUNS_FOR_KST_DAY="+str(len(found)))
+          PY
       - name: Explicitly preserve public site, secrets, and payments
-        run: echo 'NO PUBLISH; NO API KEYS; NO CUSTOMER POST; NO NEW CRON'
+        run: echo 'PR REVIEW ONLY; NO PUBLISH; NO API KEYS; NO CUSTOMER POST'
   due:
     if: >-
       github.event_name == 'workflow_run' ||
+      github.event_name == 'schedule' ||
+      github.event_name == 'workflow_dispatch' ||
       (github.event_name == 'issue_comment' &&
        github.event.issue.number == 80 &&
        !github.event.issue.pull_request &&
@@ -78,7 +112,12 @@ jobs:
         run: python3 control/ops/wmm_daily_gap_due.py --mode fallback --data data_branch
   refresh:
     needs: due
-    if: needs.due.result == 'success' && needs.due.outputs.due == 'true'
+    # Manual invocations are read-only by default, but may explicitly
+    # request one bounded recovery after the SAME independent policy gate.
+    if: >-
+      needs.due.result == 'success' &&
+      needs.due.outputs.due == 'true' &&
+      (github.event_name != 'workflow_dispatch' || inputs.publish == true)
     permissions:
       contents: write
     uses: leedukyoung74-wq/govradar-site/.github/workflows/feeds.yml@src

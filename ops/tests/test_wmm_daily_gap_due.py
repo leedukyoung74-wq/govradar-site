@@ -170,6 +170,379 @@ class DailyMissedOnlyTests(unittest.TestCase):
         self.assertEqual(P.decision(stamps(),later,"fallback",[],prior,40),
                          ("DAILY_FALLBACK_ATTEMPT_CAP",False))
 
+    def test_missed_pm_slot_after_1830_eligible_with_morning_cache(self):
+        morning = stamps("2026-12-01T03:26:00Z")  # 12:26 KST, not PM.
+        now = dt.datetime(2026, 12, 1, 19, 1, tzinfo=P.KST)
+        self.assertEqual(
+            P.decision(morning, now, "fallback", [], [], 400),
+            ("MISSING_PM_SLOT_AND_SAFE_TO_COLLECT", True))
+
+    def test_pm_backup_waits_until_1830_and_never_fakes_a_refresh(self):
+        morning = stamps("2026-12-01T03:26:00Z")
+        now = dt.datetime(2026, 12, 1, 18, 29, tzinfo=P.KST)
+        self.assertEqual(
+            P.decision(morning, now, "fallback", [], [], 400),
+            ("DEFER_PM_FALLBACK_UNTIL_1830_KST", False))
+        fresh = stamps("2026-12-01T09:00:00Z")  # 18:00 KST
+        self.assertEqual(P.decision(fresh, dt.datetime(
+            2026, 12, 1, 19, 0, tzinfo=P.KST), "fallback", [], [], 400),
+            ("TODAY_ALREADY_PUBLISHED", False))
+
+    def test_pm_backup_respects_recent_scheduled_3h_cooldown(self):
+        morning = stamps("2026-12-01T03:26:00Z")
+        now = dt.datetime(2026, 12, 1, 19, 1, tzinfo=P.KST)
+        recent = [run("2026-12-01T09:51:53Z", 46620779408, event="schedule")]
+        self.assertEqual(P.decision(morning, now, "fallback", recent, [], 400),
+                         ("RECENT_PRIMARY_DAILY_ATTEMPT", False))
+
+    def test_active_scheduled_daily_over_three_hours_still_blocks_race(self):
+        now=dt.datetime(2026,12,1,22,40,tzinfo=P.KST)
+        scheduled=run("2026-12-01T09:00:00Z",205,"schedule",None)
+        scheduled["status"]="in_progress"
+        self.assertEqual(P.decision(stamps("2026-12-01T03:26:00Z"),
+                         now,"fallback",[scheduled],[],400),
+                         ("RECENT_PRIMARY_DAILY_ATTEMPT",False))
+        complete=dict(scheduled,status="completed",conclusion="success")
+        self.assertEqual(P.decision(stamps("2026-12-01T03:26:00Z"),
+                         now,"fallback",[complete],[],400),
+                         ("MISSING_PM_SLOT_AND_SAFE_TO_COLLECT",True))
+
+    def test_near_future_schedule_clock_does_not_launch_duplicate(self):
+        now=dt.datetime(2026,12,1,20,0,tzinfo=P.KST)
+        scheduled=run("2026-12-01T11:03:00Z",206,"schedule",None)
+        scheduled["status"]="queued"
+        self.assertEqual(P.decision(stamps("2026-12-01T03:26:00Z"),
+                         now,"fallback",[scheduled],[],400),
+                         ("RECENT_PRIMARY_DAILY_ATTEMPT",False))
+
+    def test_completed_scheduled_shell_without_publication_releases_after_grace(self):
+        morning=stamps("2026-12-01T03:26:00Z")
+        scheduled=[run("2026-12-01T09:51:53Z", 46620779408, "schedule", "success")]
+        now=dt.datetime(2026,12,1,20,10,tzinfo=P.KST)
+        self.assertEqual(P.decision(morning,now,"fallback",scheduled,[],250),
+                         ("MISSING_PM_SLOT_AND_SAFE_TO_COLLECT",True))
+
+    def test_completed_primary_shell_waits_20_minutes_even_if_no_new_data(self):
+        morning=stamps("2026-12-01T03:26:00Z")
+        scheduled=[run("2026-12-01T09:51:53Z", 46620779408, "schedule", "success")]
+        now=dt.datetime(2026,12,1,19,0,tzinfo=P.KST)
+        self.assertEqual(P.decision(morning,now,"fallback",scheduled,[],250),
+                         ("RECENT_PRIMARY_DAILY_ATTEMPT",False))
+
+    def test_unknown_or_still_running_primary_never_bypasses_cooldown(self):
+        morning=stamps("2026-12-01T03:26:00Z")
+        now=dt.datetime(2026,12,1,20,10,tzinfo=P.KST)
+        unknown=run("2026-12-01T09:51:53Z",300,"schedule",None)
+        active=run("2026-12-01T09:51:53Z",301,"schedule","success")
+        active["status"]="in_progress"
+        for attempted in (unknown,active):
+            with self.subTest(attempt=attempted["id"]):
+                self.assertEqual(
+                    P.decision(morning,now,"fallback",[attempted],[],250),
+                    ("RECENT_PRIMARY_DAILY_ATTEMPT",False))
+
+    def test_partial_manifest_update_cannot_fake_primary_publish_success(self):
+        morning=stamps("2026-12-01T03:26:00Z")
+        morning["tenders.json"]=P.read_utc("2026-12-01T10:05:00Z")
+        scheduled=[run("2026-12-01T09:51:53Z",400,"schedule","success")]
+        now=dt.datetime(2026,12,1,20,10,tzinfo=P.KST)
+        self.assertEqual(P.decision(morning,now,"fallback",scheduled,[],250),
+                         ("MISSING_PM_SLOT_AND_SAFE_TO_COLLECT",True))
+
+    def test_pm_backup_respects_two_attempt_cap_and_owner_noise(self):
+        morning = stamps("2026-12-01T03:26:00Z")
+        now = dt.datetime(2026, 12, 1, 23, 30, tzinfo=P.KST)
+        prior = [run("2026-12-01T00:01:00Z", 30), run("2026-12-01T06:01:00Z", 31)]
+        noise = [run("2026-12-01T13:20:00Z", 45, event="issue_comment",
+                     conclusion="skipped")]
+        self.assertEqual(P.decision(morning, now, "fallback", [], prior + noise, 401),
+                         ("DAILY_FALLBACK_ATTEMPT_CAP", False))
+        self.assertEqual(P.decision(morning, now, "fallback", [], noise, 401),
+                         ("MISSING_PM_SLOT_AND_SAFE_TO_COLLECT", True))
+
+    def test_owner_noise_does_not_hide_fallback_attempts_beyond_first_page(self):
+        now=dt.datetime(2026,12,1,22,0,tzinfo=P.KST)
+        # Mimic 150 skipped issue-comment run shells emitted by ordinary notes.
+        noise=[run("2026-12-01T11:00:00Z",n,
+                   event="issue_comment",conclusion="skipped") for n in range(150)]
+        real=[run("2026-12-01T00:20:00Z",900,event="workflow_run"),
+              run("2026-12-01T04:20:00Z",901,event="workflow_run"),
+              run("2026-11-30T21:00:00Z",902,event="workflow_run")]
+        batches=[noise[0:50],noise[50:100],noise[100:150],real]
+        class Reply:
+            status=200
+            def __init__(self,value):self.value=json.dumps({"workflow_runs":value}).encode()
+            def __enter__(self):return self
+            def __exit__(self,*unused):return False
+            def read(self,cap):return self.value[:cap]
+        seen=[]
+        def source(req,timeout=12):
+            from urllib.parse import parse_qs,urlsplit
+            page=int(parse_qs(urlsplit(req.full_url).query)["page"][0])
+            seen.append(page)
+            return Reply(batches[page-1])
+        with mock.patch.object(P.urllib.request,"urlopen",side_effect=source):
+            got=P.get_runs("wmm_daily_gap_recovery.yml","TEST",now=now)
+        self.assertEqual(len(got),153)
+        self.assertEqual(seen,[1,2,3,4])
+        morning=stamps("2026-12-01T03:26:00Z")
+        self.assertEqual(P.decision(morning,now,"fallback",[],got,800),
+                         ("DAILY_FALLBACK_ATTEMPT_CAP",False))
+
+    def test_noise_saturating_metadata_budget_fails_closed(self):
+        now=dt.datetime(2026,12,1,22,0,tzinfo=P.KST)
+        class Reply:
+            status=200
+            def __init__(self):
+                self.value=json.dumps({"workflow_runs":[run(
+                    "2026-12-01T11:00:00Z",i,
+                    event="issue_comment",conclusion="skipped")
+                    for i in range(50)]}).encode()
+            def __enter__(self):return self
+            def __exit__(self,*unused):return False
+            def read(self,cap):return self.value[:cap]
+        with mock.patch.object(P.urllib.request,"urlopen",return_value=Reply()) as call:
+            with self.assertRaisesRegex(ValueError,"recent_run_history_saturated"):
+                P.get_runs("wmm_daily_gap_recovery.yml","TEST",now=now)
+            self.assertEqual(call.call_count,P.MAX_RUN_PAGES)
+
+    def test_filtered_recovery_history_bypasses_250_skipped_comment_shells(self):
+        now=dt.datetime(2026,12,1,22,10,tzinfo=P.KST)
+        relevant=[
+            run("2026-12-01T10:10:00Z",802,event="issue_comment"),
+            run("2026-12-01T09:10:00Z",801,event="workflow_run"),
+        ]
+        seen=[]
+        class Reply:
+            status=200
+            def __init__(self, rows):
+                self.value=json.dumps({"workflow_runs":rows}).encode()
+            def __enter__(self):return self
+            def __exit__(self,*args):return False
+            def read(self, limit):return self.value[:limit]
+        def source(req,timeout=12):
+            from urllib.parse import urlsplit,parse_qs
+            opts=parse_qs(urlsplit(req.full_url).query)
+            status=opts["status"][0]
+            page=int(opts["page"][0])
+            seen.append((status,page))
+            self.assertEqual(page,1)
+            self.assertNotEqual(status,"skipped")
+            return Reply(relevant if status=="success" else [])
+        with mock.patch.object(P.urllib.request,"urlopen",side_effect=source):
+            chosen=P.get_non_skipped_recovery_runs("TEST",now=now)
+        self.assertEqual({r["id"] for r in chosen},{801,802})
+        self.assertEqual(len(seen),len(P.REAL_RECOVERY_STATUSES))
+        checked=P.classify_actual_fallback_attempts(
+            chosen,"TEST",now,999,
+            lambda rid,token:[{"name":"refresh","status":"completed",
+                               "conclusion":"skipped"}])
+        self.assertEqual(checked,[])
+        self.assertEqual(P.decision(
+            stamps("2026-12-01T03:26:00Z"),now,"fallback",[],checked,999),
+            ("MISSING_PM_SLOT_AND_SAFE_TO_COLLECT",True))
+
+    def test_filtered_recovery_history_counts_manual_and_failed_real_attempts(self):
+        now=dt.datetime(2026,12,1,22,10,tzinfo=P.KST)
+        completed=run("2026-12-01T08:50:00Z",811,event="workflow_dispatch")
+        failed=run("2026-12-01T10:50:00Z",812,event="issue_comment",conclusion="failure")
+        class Reply:
+            status=200
+            def __init__(self,rows):self.value=json.dumps({"workflow_runs":rows}).encode()
+            def __enter__(self):return self
+            def __exit__(self,*args):return False
+            def read(self,cap):return self.value[:cap]
+        def source(req,timeout=12):
+            from urllib.parse import urlsplit,parse_qs
+            status=parse_qs(urlsplit(req.full_url).query)["status"][0]
+            if status=="success":return Reply([completed])
+            if status=="failure":return Reply([failed])
+            return Reply([])
+        with mock.patch.object(P.urllib.request,"urlopen",side_effect=source):
+            got=P.get_non_skipped_recovery_runs("TEST",now=now)
+        self.assertEqual([r["id"] for r in got],[812,811])
+        verified=P.classify_actual_fallback_attempts(got,"TEST",now,999,
+             lambda rid,token:[{"name":"refresh","status":"completed",
+                                 "conclusion":"failure" if rid==812 else "success"}])
+        self.assertEqual(P.decision(
+            stamps("2026-12-01T03:26:00Z"),now,"fallback",[],verified,999),
+            ("DAILY_FALLBACK_ATTEMPT_CAP",False))
+
+    def test_filtered_api_ignoring_status_or_noisy_shell_fails_closed(self):
+        now=dt.datetime(2026,12,1,22,10,tzinfo=P.KST)
+        class Reply:
+            status=200
+            def __enter__(self):return self
+            def __exit__(self,*args):return False
+            def read(self,cap):
+                return json.dumps({"workflow_runs":[run(
+                    "2026-12-01T10:10:00Z",900,event="issue_comment",
+                    conclusion="skipped")]}).encode()
+        with mock.patch.object(P.urllib.request,"urlopen",return_value=Reply()):
+            with self.assertRaisesRegex(
+                    ValueError,"filtered_recovery_returned_skipped_shell"):
+                P.get_non_skipped_recovery_runs("TEST",now=now)
+
+    def test_filtered_success_history_still_fails_closed_when_it_saturates(self):
+        now=dt.datetime(2026,12,1,22,10,tzinfo=P.KST)
+        class Reply:
+            status=200
+            def __init__(self,rows):self.value=json.dumps({"workflow_runs":rows}).encode()
+            def __enter__(self):return self
+            def __exit__(self,*args):return False
+            def read(self,cap):return self.value[:cap]
+        seen=[]
+        def source(req,timeout=12):
+            from urllib.parse import urlsplit,parse_qs
+            query=parse_qs(urlsplit(req.full_url).query)
+            seen.append((query["status"][0],int(query["page"][0])))
+            rows=[run("2026-12-01T11:00:00Z",
+                      int(query["page"][0])*1000+i,event="workflow_run")
+                  for i in range(P.RUNS_PER_PAGE)]
+            return Reply(rows)
+        with mock.patch.object(P.urllib.request,"urlopen",side_effect=source):
+            with self.assertRaisesRegex(ValueError,"recent_run_history_saturated"):
+                P.get_non_skipped_recovery_runs("TEST",now=now)
+        self.assertEqual(seen,[("success",i) for i in range(1,P.MAX_RUN_PAGES+1)])
+
+    def test_noop_due_success_does_not_consume_real_refresh_attempts(self):
+        now=dt.datetime(2026,12,1,19,40,tzinfo=P.KST)
+        morning=stamps("2026-12-01T03:26:00Z")
+        shells=[
+            run("2026-12-01T09:00:00Z",601,event="issue_comment"),
+            run("2026-12-01T09:10:00Z",602,event="workflow_run"),
+        ]
+        accessed=[]
+        def jobs(ident,token):
+            accessed.append(ident)
+            return [{"name":"due","status":"completed","conclusion":"success"},
+                    {"name":"refresh","status":"completed","conclusion":"skipped"}]
+        verified=P.classify_actual_fallback_attempts(shells,"TEST",now,999,jobs)
+        self.assertEqual(verified,[])
+        self.assertEqual(accessed,[601,602])
+        self.assertEqual(P.decision(morning,now,"fallback",[],verified,999),
+                         ("MISSING_PM_SLOT_AND_SAFE_TO_COLLECT",True))
+
+    def test_only_actual_refresh_respects_two_attempt_cap(self):
+        now=dt.datetime(2026,12,1,22,10,tzinfo=P.KST)
+        morning=stamps("2026-12-01T03:26:00Z")
+        attempts=[run("2026-12-01T08:40:00Z",701),
+                  run("2026-12-01T10:40:00Z",702),
+                  run("2026-12-01T12:40:00Z",703)]
+        def jobs(ident,token):
+            return [{"name":"refresh","status":"completed",
+                     "conclusion":"skipped" if ident==702 else "success"}]
+        verified=P.classify_actual_fallback_attempts(attempts,"TEST",now,999,jobs)
+        self.assertEqual([r["id"] for r in verified],[701,703])
+        self.assertEqual(P.decision(morning,now,"fallback",[],verified,999),
+                         ("DAILY_FALLBACK_ATTEMPT_CAP",False))
+
+    def test_manual_publish_dispatch_attempt_counts_toward_cap(self):
+        now=dt.datetime(2026,12,1,22,10,tzinfo=P.KST)
+        earlier=run("2026-12-01T08:40:00Z",710,event="workflow_dispatch")
+        later=run("2026-12-01T10:40:00Z",711,event="workflow_run")
+        def jobs(ident,token):
+            return [{"name":"refresh","status":"completed","conclusion":"success"}]
+        verified=P.classify_actual_fallback_attempts(
+            [earlier,later],"TEST",now,999,jobs)
+        self.assertEqual([z["id"] for z in verified],[710,711])
+        self.assertEqual(P.decision(
+            stamps("2026-12-01T03:26:00Z"),now,"fallback",[],verified,999),
+            ("DAILY_FALLBACK_ATTEMPT_CAP",False))
+
+    def test_unrelated_issue_comments_do_not_queue_live_recovery(self):
+        workflow=(ROOT/".github"/"workflows"/"wmm_daily_gap_recovery.yml").read_text(encoding="utf8")
+        self.assertIn("wmm-daily-gap-recovery-",workflow)
+        self.assertIn("'comment-noise' || 'live'",workflow)
+        self.assertIn("github.event.issue.number != 80",workflow)
+        self.assertIn("github.event.comment.body != '/govradar-refresh-daily-if-missed'",workflow)
+        self.assertIn("github.event.comment.user.login != 'leedukyoung74-wq'",workflow)
+        self.assertIn("cancel-in-progress: false",workflow)
+
+    def test_independent_kst_fallback_crons_use_non_hour_boundary(self):
+        source=(ROOT/".github"/"workflows"/"wmm_daily_gap_recovery.yml").read_text(encoding="utf8")
+        self.assertIn("schedule:",source)
+        self.assertIn("cron: '47 23 * * *'",source)
+        self.assertIn("cron: '47 9 * * *'",source)
+        self.assertIn("github.event_name == 'schedule' ||",source)
+        self.assertIn("needs.due.outputs.due == 'true'",source)
+        self.assertIn("cancel-in-progress: false",source)
+
+    def test_independent_cron_does_not_bypass_morning_or_pm_gate(self):
+        now=dt.datetime(2026,12,1,8,47,tzinfo=P.KST)
+        today=stamps("2026-11-30T23:30:00Z")
+        self.assertEqual(P.decision(today,now,"fallback",[],[],999),
+                         ("TODAY_ALREADY_PUBLISHED",False))
+        pm=dt.datetime(2026,12,1,18,47,tzinfo=P.KST)
+        pm_missing=stamps("2026-12-01T03:26:00Z")
+        self.assertEqual(P.decision(pm_missing,pm,"fallback",[],[],999),
+                         ("MISSING_PM_SLOT_AND_SAFE_TO_COLLECT",True))
+        pm_fresh=stamps("2026-12-01T09:10:00Z")
+        self.assertEqual(P.decision(pm_fresh,pm,"fallback",[],[],999),
+                         ("TODAY_ALREADY_PUBLISHED",False))
+
+    def test_manual_default_off_workflow_prevents_refresher(self):
+        source=(ROOT/".github"/"workflows"/"wmm_daily_gap_recovery.yml").read_text(encoding="utf8")
+        self.assertIn("workflow_dispatch:",source)
+        self.assertIn("default: false",source)
+        self.assertIn("github.event_name == 'workflow_dispatch' ||",source)
+        self.assertIn("(github.event_name != 'workflow_dispatch' || inputs.publish == true)",source)
+        self.assertIn("needs.due.outputs.due == 'true'",source)
+        self.assertIn("cancel-in-progress: false",source)
+
+    def test_active_unfinished_refresh_reserves_cooldown_slot(self):
+        now=dt.datetime(2026,12,1,22,10,tzinfo=P.KST)
+        in_progress=run("2026-12-01T12:20:00Z",800)
+        in_progress["status"]="in_progress"
+        in_progress["conclusion"]=None
+        def forbidden_jobs(*args):
+            self.fail("No job GET is needed while a workflow is active")
+        got=P.classify_actual_fallback_attempts(
+            [in_progress],"TEST",now,999,forbidden_jobs)
+        self.assertEqual([r["id"] for r in got],[800])
+        self.assertEqual(P.decision(
+            stamps("2026-12-01T03:26:00Z"),now,"fallback",[],got,999),
+            ("DAILY_FALLBACK_COOLDOWN",False))
+
+    def test_incomplete_refresh_job_proof_fails_closed(self):
+        now=dt.datetime(2026,12,1,22,10,tzinfo=P.KST)
+        runlist=[run("2026-12-01T10:40:00Z",900)]
+        with self.assertRaisesRegex(ValueError,"fallback_refresh_job_missing"):
+            P.classify_actual_fallback_attempts(
+                runlist,"TEST",now,999,lambda i,t:
+                [{"name":"due","status":"completed","conclusion":"success"}])
+        with self.assertRaisesRegex(ValueError,"fallback_refresh_job_unverified"):
+            P.classify_actual_fallback_attempts(
+                runlist,"TEST",now,999,lambda i,t:
+                [{"name":"refresh","status":"in_progress","conclusion":None}])
+
+    def test_fallback_jobs_reader_rejects_incomplete_pagination(self):
+        class Reply:
+            status=200
+            def __enter__(self):return self
+            def __exit__(self,*args):return False
+            def read(self,limit):
+                return json.dumps({"total_count":51,"jobs":[
+                    {"name":"refresh","status":"completed","conclusion":"success"}
+                ]}).encode()
+        with mock.patch.object(P.urllib.request,"urlopen",return_value=Reply()):
+            with self.assertRaisesRegex(ValueError,"fallback_jobs_incomplete"):
+                P.read_fallback_jobs(900,"TEST")
+
+    def test_metadata_history_saturation_is_reported_as_hard_block(self):
+        code=(ROOT/"ops"/"wmm_daily_gap_due.py").read_text(encoding="utf-8")
+        self.assertIn("BLOCKED_GITHUB_HISTORY_SATURATED",code)
+        self.assertIn('if reason.startswith("BLOCKED_"):',code)
+        self.assertIn("return 2",code)
+        self.assertIn("::error title=WMM feed due-check blocked::",code)
+
+    def test_main_offline_preflight_uses_fallback_not_scheduled_am(self):
+        script = (ROOT/"ops"/"wmm_daily_gap_due.py").read_text(encoding="utf-8")
+        self.assertIn("preliminary, eligible = decision(", script)
+        self.assertIn('stamps, now, "fallback", [], []', script)
+        self.assertIn("PM_FALLBACK_START = dt.time(18, 30)", script)
+        self.assertNotIn('preliminary, _ = decision(stamps, now, "scheduled")', script)
+
     def test_different_day_recovery_does_not_block(self):
         older=[run("2026-11-27T01:15:00Z",10)]
         self.assertEqual(P.decision(stamps(),NOW,"fallback",[],older,20)[1],True)
@@ -189,14 +562,16 @@ class DailyMissedOnlyTests(unittest.TestCase):
             self.assertEqual(P.decision(values,NOW,"scheduled")[1],True)
             self.assertEqual(before,{x.name:x.read_bytes() for x in feeds.iterdir()})
 
-    def test_source_code_scope_and_no_new_schedule(self):
+    def test_source_code_scope_and_bounded_backup_schedule(self):
         wf=(ROOT/".github"/"workflows"/"wmm_daily_gap_recovery.yml").read_text()
         scheduled=(ROOT/".github"/"workflows"/"schedule.yml").read_text()
         self.assertIn("WMM GOV RADAR hourly public operations watch",wf)
         self.assertIn("github.event.comment.author_association == 'OWNER'",wf)
         self.assertIn("ops/wmm_daily_gap_due.py --mode fallback",wf)
         self.assertIn("ops/wmm_daily_gap_due.py --mode scheduled",scheduled)
-        self.assertNotIn("  schedule:",wf)
+        self.assertIn("  schedule:",wf)
+        self.assertEqual(wf.count("    - cron:"),2)
+        self.assertIn("github.event_name == 'schedule' ||",wf)
         self.assertIn("secrets.DAPA_KEY",wf)
         self.assertIn("secrets.SAM_KEY",wf)
         self.assertIn("dry_run: false",wf)
