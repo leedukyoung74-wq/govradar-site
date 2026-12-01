@@ -297,9 +297,13 @@ def main():
         else:
             st["last_success"] = (status.get(nm_) or {}).get("last_success", "")
         status[nm_] = st
-    if not any(x.get("verify") == "search" for x in items):   # no source answered with a single notice today
-        items = all_empty_fallback(prev, now, stamp)
-        for st in status.values(): st.setdefault("notes", []).append("all sources empty: yesterday's valid notices kept as stale")
+    if not any(x.get("verify") == "search" for x in items):
+        # carry() has already classified old notices for every eligible source.
+        # Never rebuild from prev: that resurrects cancelled notices, discards
+        # fresh by-ID confirmations and resets the rotation attempt metadata.
+        for nm_, _ in groups:
+            status[nm_].setdefault("notes", []).append(
+                "no fresh search rows: retained only current carry verification results")
     items.sort(key=lambda x: x["deadline"])
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump({"updated": stamp, "count": len(items), "items": items[:3000]}, open(OUT, "w", encoding="utf8"), ensure_ascii=False)
