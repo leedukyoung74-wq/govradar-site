@@ -8,7 +8,9 @@ provider payload, contact info, or customer records.
 """
 import argparse
 import datetime as dt
+import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import tempfile
@@ -122,6 +124,37 @@ def prepare(raw, tender, now=None):
     return sanitized, meta
 
 
+def validate_sample_proof(proof, raw_bytes, tender, now, expected_run_id=None):
+    """Only this runner's post-tender sample output can become public evidence.
+
+    mtime and Git checkout time are not provenance: an old checked-out sample
+    may look new. Bind exact file bytes to a source catalogue UTC timestamp and
+    GitHub's real workflow run ID. No proof => no publication, even on failure.
+    """
+    if not isinstance(proof, dict) or type(proof.get("schema")) is not int or proof["schema"] != 1:
+        raise ValueError("verification_proof_missing_or_invalid")
+    if not isinstance(raw_bytes, bytes):
+        raise ValueError("verification_proof_bytes_missing")
+    if hashlib.sha256(raw_bytes).hexdigest() != proof.get("sha256"):
+        raise ValueError("verification_proof_sha256_mismatch")
+    clock = timestamp(proof.get("generated_at"))
+    tender_clock = timestamp(tender.get("updated"))
+    now = now.astimezone(UTC)
+    age = now - clock
+    if not (-dt.timedelta(minutes=5) <= age <= MAX_TENDER_AGE):
+        raise ValueError("verification_proof_stale_or_future")
+    if not (-dt.timedelta(minutes=5) <= clock - tender_clock <= MAX_TENDER_AGE):
+        raise ValueError("verification_proof_source_not_current")
+    if proof.get("tenders_updated") != tender.get("updated"):
+        raise ValueError("verification_proof_catalogue_mismatch")
+    run_id = proof.get("run_id")
+    if not isinstance(run_id, str) or not run_id:
+        raise ValueError("verification_proof_run_missing")
+    if expected_run_id is not None and run_id != expected_run_id:
+        raise ValueError("verification_proof_wrong_runner")
+    return clock
+
+
 def should_publish(existing, candidate):
     if not isinstance(existing, dict):
         return True
@@ -139,8 +172,17 @@ def publish(data_branch, *, now=None):
     raw_path = data_branch / "feeds" / "verify_samples.json"
     if raw_path.stat().st_size > MAX_SAMPLE_FILE_BYTES:
         raise ValueError("raw_samples_too_large")
-    raw = json.loads(raw_path.read_text(encoding="utf8"))
-    safe_rows, meta = prepare(raw, local_tender, now)
+    raw_bytes = raw_path.read_bytes()
+    raw = json.loads(raw_bytes)
+    proof_path = data_branch.parent / "review-evidence" / "sample_verification_proof.json"
+    proof = json.loads(proof_path.read_text(encoding="utf8"))
+    real_now = now or dt.datetime.now(UTC)
+    generated = validate_sample_proof(
+        proof, raw_bytes, local_tender, real_now,
+        expected_run_id=os.environ.get("GITHUB_RUN_ID") or None)
+    safe_rows, meta = prepare(raw, local_tender, real_now)
+    # checked_at is actual sample read completion, not the later retry shell.
+    meta["checked_at"] = generated.strftime("%Y-%m-%dT%H:%M:%SZ")
     # Proof is preserved even if a sampled external URL was unavailable/FAIL.
     payload = json.dumps(safe_rows, ensure_ascii=False, indent=1) + "\n"
     meta_text = json.dumps(meta, ensure_ascii=False, indent=2) + "\n"
