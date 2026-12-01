@@ -6,7 +6,7 @@
          <출력>/<이름>.ready.json  (통과한 나라만: {"d1":{ISO:..}, "tr":{언어:{ISO:..}}, "tenders":[...]})
  - 의미 검수(내용이 출처와 맞는지)는 하지 않는다 — 그건 Claude/ChatGPT 표본 검수 몫.
 """
-import hashlib, json, re, sys, pathlib, urllib.request, ssl
+import datetime, hashlib, json, re, sys, pathlib, urllib.request, ssl
 
 HANGUL = re.compile(r"[가-힣]")
 PHONE = re.compile(r"01[016789][-. ]?\d{3,4}[-. ]?\d{4}")
@@ -117,7 +117,23 @@ def check_country(iso, v, tr, net=True):
     return why
 
 
-def run(inbox, out, net=True):
+def retry_due(previous, digest, net, ready_path, now):
+    """A prior offline verdict or transient link outage is not permanent QA."""
+    if previous.get("sha256") != digest or previous.get("network_checked") is not net:
+        return True
+    if previous.get("pass", 0) and not ready_path.exists():
+        return True
+    retry_at = previous.get("retry_after")
+    if retry_at:
+        try:
+            return now >= datetime.datetime.fromisoformat(retry_at)
+        except (TypeError, ValueError):
+            return True
+    return False
+
+
+def run(inbox, out, net=True, now=None):
+    now = now or datetime.datetime.now(datetime.timezone.utc)
     inbox, out = pathlib.Path(inbox), pathlib.Path(out)
     out.mkdir(parents=True, exist_ok=True)
     done = []
@@ -131,7 +147,7 @@ def run(inbox, out, net=True):
         if report_path.exists():
             try:
                 previous = json.loads(report_path.read_text(encoding="utf-8"))
-                if previous.get("sha256") == digest:
+                if not retry_due(previous, digest, net, ready_path, now):
                     continue
             except (OSError, ValueError, TypeError):
                 pass  # Damaged/old report: re-run from source.
@@ -139,7 +155,8 @@ def run(inbox, out, net=True):
         # ready artifact eligible for a downstream importer.
         if ready_path.exists():
             ready_path.unlink()
-        rep = {"file": f.name, "sha256": digest, "countries": {}, "error": None}
+        rep = {"file": f.name, "sha256": digest, "countries": {}, "error": None,
+               "network_checked": net, "checked_at": now.isoformat(), "retry_after": None}
         try:
             j = json.load(open(f, encoding="utf-8"))
             C, tr = j["countries"], j.get("tr", {})
@@ -153,6 +170,10 @@ def run(inbox, out, net=True):
         ready = {"d1": {}, "tr": {L: {} for L in LANGS}, "tenders": []}
         for iso, v in C.items():
             why = check_country(iso, v, tr, net)
+            # A temporarily unreachable source may recover; keep the failed
+            # row out of ready, but retry identical input after one hour.
+            if net and any("열리는 출처 0개" in reason or "열리지 않는 출처" in reason for reason in why):
+                rep["retry_after"] = (now + datetime.timedelta(hours=1)).isoformat()
             rep["countries"][iso] = {"verdict": "PASS" if not why else "FAIL", "why": why}
             if not why:
                 ready["d1"][iso] = v
