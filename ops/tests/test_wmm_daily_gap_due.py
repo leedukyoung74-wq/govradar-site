@@ -286,6 +286,77 @@ class DailyMissedOnlyTests(unittest.TestCase):
                 P.get_runs("wmm_daily_gap_recovery.yml","TEST",now=now)
             self.assertEqual(call.call_count,P.MAX_RUN_PAGES)
 
+    def test_noop_due_success_does_not_consume_real_refresh_attempts(self):
+        now=dt.datetime(2026,12,1,19,40,tzinfo=P.KST)
+        morning=stamps("2026-12-01T03:26:00Z")
+        shells=[
+            run("2026-12-01T09:00:00Z",601,event="issue_comment"),
+            run("2026-12-01T09:10:00Z",602,event="workflow_run"),
+        ]
+        accessed=[]
+        def jobs(ident,token):
+            accessed.append(ident)
+            return [{"name":"due","status":"completed","conclusion":"success"},
+                    {"name":"refresh","status":"completed","conclusion":"skipped"}]
+        verified=P.classify_actual_fallback_attempts(shells,"TEST",now,999,jobs)
+        self.assertEqual(verified,[])
+        self.assertEqual(accessed,[601,602])
+        self.assertEqual(P.decision(morning,now,"fallback",[],verified,999),
+                         ("MISSING_PM_SLOT_AND_SAFE_TO_COLLECT",True))
+
+    def test_only_actual_refresh_respects_two_attempt_cap(self):
+        now=dt.datetime(2026,12,1,22,10,tzinfo=P.KST)
+        morning=stamps("2026-12-01T03:26:00Z")
+        attempts=[run("2026-12-01T08:40:00Z",701),
+                  run("2026-12-01T10:40:00Z",702),
+                  run("2026-12-01T12:40:00Z",703)]
+        def jobs(ident,token):
+            return [{"name":"refresh","status":"completed",
+                     "conclusion":"skipped" if ident==702 else "success"}]
+        verified=P.classify_actual_fallback_attempts(attempts,"TEST",now,999,jobs)
+        self.assertEqual([r["id"] for r in verified],[701,703])
+        self.assertEqual(P.decision(morning,now,"fallback",[],verified,999),
+                         ("DAILY_FALLBACK_ATTEMPT_CAP",False))
+
+    def test_active_unfinished_refresh_reserves_cooldown_slot(self):
+        now=dt.datetime(2026,12,1,22,10,tzinfo=P.KST)
+        in_progress=run("2026-12-01T12:20:00Z",800)
+        in_progress["status"]="in_progress"
+        in_progress["conclusion"]=None
+        def forbidden_jobs(*args):
+            self.fail("No job GET is needed while a workflow is active")
+        got=P.classify_actual_fallback_attempts(
+            [in_progress],"TEST",now,999,forbidden_jobs)
+        self.assertEqual([r["id"] for r in got],[800])
+        self.assertEqual(P.decision(
+            stamps("2026-12-01T03:26:00Z"),now,"fallback",[],got,999),
+            ("DAILY_FALLBACK_COOLDOWN",False))
+
+    def test_incomplete_refresh_job_proof_fails_closed(self):
+        now=dt.datetime(2026,12,1,22,10,tzinfo=P.KST)
+        runlist=[run("2026-12-01T10:40:00Z",900)]
+        with self.assertRaisesRegex(ValueError,"fallback_refresh_job_missing"):
+            P.classify_actual_fallback_attempts(
+                runlist,"TEST",now,999,lambda i,t:
+                [{"name":"due","status":"completed","conclusion":"success"}])
+        with self.assertRaisesRegex(ValueError,"fallback_refresh_job_unverified"):
+            P.classify_actual_fallback_attempts(
+                runlist,"TEST",now,999,lambda i,t:
+                [{"name":"refresh","status":"in_progress","conclusion":None}])
+
+    def test_fallback_jobs_reader_rejects_incomplete_pagination(self):
+        class Reply:
+            status=200
+            def __enter__(self):return self
+            def __exit__(self,*args):return False
+            def read(self,limit):
+                return json.dumps({"total_count":51,"jobs":[
+                    {"name":"refresh","status":"completed","conclusion":"success"}
+                ]}).encode()
+        with mock.patch.object(P.urllib.request,"urlopen",return_value=Reply()):
+            with self.assertRaisesRegex(ValueError,"fallback_jobs_incomplete"):
+                P.read_fallback_jobs(900,"TEST")
+
     def test_metadata_history_saturation_is_reported_as_hard_block(self):
         code=(ROOT/"ops"/"wmm_daily_gap_due.py").read_text(encoding="utf-8")
         self.assertIn("BLOCKED_GITHUB_HISTORY_SATURATED",code)
