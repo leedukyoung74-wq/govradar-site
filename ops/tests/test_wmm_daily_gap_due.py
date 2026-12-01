@@ -306,6 +306,105 @@ class DailyMissedOnlyTests(unittest.TestCase):
                 P.get_runs("wmm_daily_gap_recovery.yml","TEST",now=now)
             self.assertEqual(call.call_count,P.MAX_RUN_PAGES)
 
+    def test_filtered_recovery_history_bypasses_250_skipped_comment_shells(self):
+        now=dt.datetime(2026,12,1,22,10,tzinfo=P.KST)
+        relevant=[
+            run("2026-12-01T09:10:00Z",801,event="workflow_run"),
+            run("2026-12-01T10:10:00Z",802,event="issue_comment"),
+        ]
+        seen=[]
+        class Reply:
+            status=200
+            def __init__(self, rows):
+                self.value=json.dumps({"workflow_runs":rows}).encode()
+            def __enter__(self):return self
+            def __exit__(self,*args):return False
+            def read(self, limit):return self.value[:limit]
+        def source(req,timeout=12):
+            from urllib.parse import urlsplit,parse_qs
+            opts=parse_qs(urlsplit(req.full_url).query)
+            status=opts["status"][0]
+            page=int(opts["page"][0])
+            seen.append((status,page))
+            self.assertEqual(page,1)
+            self.assertNotEqual(status,"skipped")
+            return Reply(relevant if status=="success" else [])
+        with mock.patch.object(P.urllib.request,"urlopen",side_effect=source):
+            chosen=P.get_non_skipped_recovery_runs("TEST",now=now)
+        self.assertEqual({r["id"] for r in chosen},{801,802})
+        self.assertEqual(len(seen),len(P.REAL_RECOVERY_STATUSES))
+        checked=P.classify_actual_fallback_attempts(
+            chosen,"TEST",now,999,
+            lambda rid,token:[{"name":"refresh","status":"completed",
+                               "conclusion":"skipped"}])
+        self.assertEqual(checked,[])
+        self.assertEqual(P.decision(
+            stamps("2026-12-01T03:26:00Z"),now,"fallback",[],checked,999),
+            ("MISSING_PM_SLOT_AND_SAFE_TO_COLLECT",True))
+
+    def test_filtered_recovery_history_counts_manual_and_failed_real_attempts(self):
+        now=dt.datetime(2026,12,1,22,10,tzinfo=P.KST)
+        completed=run("2026-12-01T08:50:00Z",811,event="workflow_dispatch")
+        failed=run("2026-12-01T10:50:00Z",812,event="issue_comment",conclusion="failure")
+        class Reply:
+            status=200
+            def __init__(self,rows):self.value=json.dumps({"workflow_runs":rows}).encode()
+            def __enter__(self):return self
+            def __exit__(self,*args):return False
+            def read(self,cap):return self.value[:cap]
+        def source(req,timeout=12):
+            from urllib.parse import urlsplit,parse_qs
+            status=parse_qs(urlsplit(req.full_url).query)["status"][0]
+            if status=="success":return Reply([completed])
+            if status=="failure":return Reply([failed])
+            return Reply([])
+        with mock.patch.object(P.urllib.request,"urlopen",side_effect=source):
+            got=P.get_non_skipped_recovery_runs("TEST",now=now)
+        self.assertEqual([r["id"] for r in got],[812,811])
+        verified=P.classify_actual_fallback_attempts(got,"TEST",now,999,
+             lambda rid,token:[{"name":"refresh","status":"completed",
+                                 "conclusion":"failure" if rid==812 else "success"}])
+        self.assertEqual(P.decision(
+            stamps("2026-12-01T03:26:00Z"),now,"fallback",[],verified,999),
+            ("DAILY_FALLBACK_ATTEMPT_CAP",False))
+
+    def test_filtered_api_ignoring_status_or_noisy_shell_fails_closed(self):
+        now=dt.datetime(2026,12,1,22,10,tzinfo=P.KST)
+        class Reply:
+            status=200
+            def __enter__(self):return self
+            def __exit__(self,*args):return False
+            def read(self,cap):
+                return json.dumps({"workflow_runs":[run(
+                    "2026-12-01T10:10:00Z",900,event="issue_comment",
+                    conclusion="skipped")]}).encode()
+        with mock.patch.object(P.urllib.request,"urlopen",return_value=Reply()):
+            with self.assertRaisesRegex(
+                    ValueError,"filtered_recovery_returned_skipped_shell"):
+                P.get_non_skipped_recovery_runs("TEST",now=now)
+
+    def test_filtered_success_history_still_fails_closed_when_it_saturates(self):
+        now=dt.datetime(2026,12,1,22,10,tzinfo=P.KST)
+        class Reply:
+            status=200
+            def __init__(self,rows):self.value=json.dumps({"workflow_runs":rows}).encode()
+            def __enter__(self):return self
+            def __exit__(self,*args):return False
+            def read(self,cap):return self.value[:cap]
+        seen=[]
+        def source(req,timeout=12):
+            from urllib.parse import urlsplit,parse_qs
+            query=parse_qs(urlsplit(req.full_url).query)
+            seen.append((query["status"][0],int(query["page"][0])))
+            rows=[run("2026-12-01T11:00:00Z",
+                      int(query["page"][0])*1000+i,event="workflow_run")
+                  for i in range(P.RUNS_PER_PAGE)]
+            return Reply(rows)
+        with mock.patch.object(P.urllib.request,"urlopen",side_effect=source):
+            with self.assertRaisesRegex(ValueError,"recent_run_history_saturated"):
+                P.get_non_skipped_recovery_runs("TEST",now=now)
+        self.assertEqual(seen,[("success",i) for i in range(1,P.MAX_RUN_PAGES+1)])
+
     def test_noop_due_success_does_not_consume_real_refresh_attempts(self):
         now=dt.datetime(2026,12,1,19,40,tzinfo=P.KST)
         morning=stamps("2026-12-01T03:26:00Z")
