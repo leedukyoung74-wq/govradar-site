@@ -1,7 +1,12 @@
 name: WMM Daily missed feed recovery (KST, source gap only)
-# No new cron. Existing hourly watch completion is the best-effort trigger.
-# No forced runs; read-only gate, 2 attempts/day and 3h cooldown.
+# Two independent fallback cron checks plus hourly-watch completion.
+# Cron is best-effort; guard keeps max 2 genuine attempts/day and 3h cooldown.
 on:
+  # Two independent KST fallback checks; GH cron is best effort, not an SLA.
+  # 23:47Z = next-day 08:47 KST; 09:47Z = same-day 18:47 KST.
+  schedule:
+    - cron: '47 23 * * *'
+    - cron: '47 9 * * *'
   workflow_run:
     workflows:
       - WMM GOV RADAR hourly public operations watch
@@ -46,6 +51,7 @@ jobs:
   due:
     if: >-
       github.event_name == 'workflow_run' ||
+      github.event_name == 'schedule' ||
       github.event_name == 'workflow_dispatch' ||
       (github.event_name == 'issue_comment' &&
        github.event.issue.number == 80 &&
