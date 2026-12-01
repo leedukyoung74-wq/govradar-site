@@ -131,6 +131,17 @@ class PostDailyTests(TestCase):
         self.assertNotIn('method="POST"',src)
         self.assertNotIn('contents: write',src)
 
+    def test_main_watcher_host_check_is_narrow_for_future_koneps(self):
+        text=(ROOT/".github/workflows/wmm_operations_watch.yml").read_text()
+        self.assertIn("_koneps_hosts=('g2b.go.kr','www.g2b.go.kr')",text)
+        self.assertIn("if _name=='KONEPS (Korea)'",text)
+        self.assertIn("_link.hostname==_known_sources.get(_name)",text)
+        self.assertIn("not _link.username and not _link.password",text)
+        self.assertIn("not _link.fragment",text)
+        self.assertIn("_link.port in (None,443)",text)
+        self.assertNotIn("_link.hostname.endswith('.g2b.go.kr')",text)
+        self.assertNotIn("_link.hostname.endswith('.com')",text)
+
     def test_workflow_readonly_without_cron(self):
         w=(ROOT/".github/workflows/wmm_post_daily_proof_review.yml").read_text()
         self.assertIn("workflow_run:",w)
