@@ -41,10 +41,35 @@ def plan(root):
                 if new_full in b: counts['already_correct'] += 1
                 else: counts['not_applicable'] += 1
                 continue
-            if b.count(old)!=1 or b.count(old_full)!=1 or new_full in b:
-                raise ValueError(f'Ambiguous copy at {p}')
-            revised = b.replace(old_full,new_full,1)
-            if revised.replace(new_full,old_full,1)!=b: raise AssertionError('Round-trip mismatch')
+            if b.count(old_full)!=1 or new in b:
+                raise ValueError(f'Ambiguous HTML copy at {p}')
+            # Country pages also embed the same translated string at S[11]
+            # in the tender-intel script. Validate the JSON array before editing.
+            replacements = [(old_full, new_full)]
+            if lang != 'en':
+                pattern = rb'<script>\(function\(\)\{var S=(\[[^\r\n]*?\]),sec=document\.getElementById\("tender-intel"\);'
+                matches = list(re.finditer(pattern, b))
+                if len(matches) != 1:
+                    raise ValueError(f'Ambiguous tender-intel array at {p}')
+                arr = json.loads(matches[0].group(1))
+                if len(arr) != 18 or arr[11] != old.decode():
+                    raise ValueError(f'Unexpected tender-intel copy at {p}')
+                old_json = json.dumps(old.decode(), ensure_ascii=False).encode()
+                new_json = json.dumps(new.decode(), ensure_ascii=False).encode()
+                if matches[0].group(1).count(old_json) != 1 or b.count(old_json) != 1:
+                    raise ValueError(f'Ambiguous JSON copy at {p}')
+                replacements.append((old_json, new_json))
+            if b.count(old) != len(replacements):
+                raise ValueError(f'Unexpected extra old copy at {p}')
+            revised = b
+            for before, after in replacements:
+                revised = revised.replace(before, after, 1)
+            restored = revised
+            for before, after in reversed(replacements):
+                if restored.count(after) != 1:
+                    raise ValueError(f'Ambiguous replacement at {p}')
+                restored = restored.replace(after, before, 1)
+            if restored != b or old in revised: raise AssertionError('Round-trip mismatch')
             changes.append((p,b,revised)); counts['changed'] += 1
         if not counts['changed'] and not counts['already_correct']:
             raise ValueError(f'No verified applicable copy for {lang}')
