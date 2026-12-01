@@ -90,7 +90,7 @@ async function csaf() {
     if (!r.ok) throw new Error("doc " + r.status);
     const d = await r.json(), doc = d.document || {}, tr = doc.tracking || {}, vs = d.vulnerabilities || [];
     const tlp = ((doc.distribution || {}).tlp || {}).label;
-    if (tlp && !/^(WHITE|CLEAR)$/i.test(tlp)) throw new Error("tlp");
+    if (!/^(WHITE|CLEAR)$/i.test(String(tlp || ""))) throw new Error("tlp_missing_or_restricted");
     const sc = vs.flatMap(v => (v.scores || []).map(s => (s.cvss_v4 || s.cvss_v3 || {}).baseScore)).filter(n => typeof n === "number");
     const self = (doc.references || []).map(r => r.url || "").find(u => /^https:\/\/www\.cisa\.gov\//.test(u)) || ("https://github.com/cisagov/CSAF/blob/develop/csaf_files/" + x.k + "/white/" + x.p);
     return { id: String(tr.id || "").slice(0, 40), ver: String(tr.version || ""), t: TP(tr.current_release_date) || x.t, first: String(tr.initial_release_date || "").slice(0, 10),
@@ -98,23 +98,23 @@ async function csaf() {
   }));
   const out = [], ids = new Set();
   for (const r of docs) if (r.status === "fulfilled" && r.value.id && !ids.has(r.value.id + "|" + r.value.ver)) { ids.add(r.value.id + "|" + r.value.ver); out.push(r.value); }
+  if (!out.length) throw new Error("csaf_no_public_verified_documents");
   return out.sort((a, b) => b.t - a.t);
 }
 
 // 6) abuse.ch URLhaus·ThreatFox (2026-12-01) — 비밀값 ABUSECH_AUTH_KEY 를 런타임에서만 읽음(출력·저장·로그 금지).
 //    abuse.ch FAQ: 영리 목적 사용은 유료 구독이 필요할 수 있음 → 상업적 공개 허용이 서면으로 확인되기 전까지 공개 표시 OFF(BLOCKED_TERMS).
 //    공개를 켜려면 Pages 환경변수 ABUSECH_PUBLIC=1 (대표 확인 후). 켜져도 집계(종류·악성코드 이름·건수)만, IP·악성 URL·원시 IOC 는 싣지 않음.
-async function abusech(env, probe) {
+async function abusech(env) {
   const key = env && env.ABUSECH_AUTH_KEY;
   if (!key) return { state: "CONFIG_REQUIRED" };
   const on = env.ABUSECH_PUBLIC === "1";
-  if (!on && !probe) return { state: "BLOCKED_TERMS" };
+  if (!on) return { state: "BLOCKED_TERMS" };
   const H = { "Auth-Key": key, "user-agent": "GOV-RADAR/1.0", accept: "application/json" };
   const tf = await fetch("https://threatfox-api.abuse.ch/api/v1/", { method: "POST", headers: { ...H, "content-type": "application/json" }, body: JSON.stringify({ query: "get_iocs", days: 1 }) });
   if (tf.status === 401 || tf.status === 403) return { state: "AUTH_FAILED", http: tf.status };
   if (tf.status === 429) return { state: "RATE_LIMITED", http: 429, retry: tf.headers.get("retry-after") || "" };
   if (!tf.ok) return { state: "UPSTREAM_ERROR", http: tf.status };
-  if (!on) return { state: "BLOCKED_TERMS", key_ok: true, http: tf.status };
   const j = await tf.json(), by = {}, kinds = {};
   for (const x of Array.isArray(j.data) ? j.data : []) {
     const m = String(x.malware_printable || x.malware || "").slice(0, 40); by[m] = (by[m] || 0) + 1;
@@ -138,23 +138,22 @@ async function cached(url, ttl, fn) {
 
 export async function onRequestGet(ctx) {
   const q = new URL(ctx.request.url).searchParams, env = ctx.env || {};
-  // BM3·R6 감시용 상태만(자료 없음): /api/cyberlive?status=1  — abuse.ch 키 작동 확인은 &check=abusech (60분에 한 번만 실제 호출)
+  // BM3·R6 감시용 상태만(자료 없음). 공개 상태 요청은 별도의 인증키 API 검사를 실행하지 않는다.
   if (q.get("status") === "1") {
     const main = await (await onMain(ctx, env)).json();
-    let ab = await abusech(env, false);
-    if (q.get("check") === "abusech" && ab.state === "BLOCKED_TERMS") ab = await cached("https://radar.wmm-hoa.com/_c/abusech-probe?v=1", 3600, () => abusech(env, true));
-    const st = { at: main.at, sources: Object.fromEntries(Object.entries(main.ok).map(([k, v]) => [k, v])), counts: { rw: main.rw.length, kev: main.kev.length, cert: main.cert.length, csaf: main.csaf.length, c2: main.c2 ? main.c2.total : 0 }, csaf_at: main.csaf_at, abusech: { state: ab.state, key_ok: ab.key_ok === true || ab.state === "OK", http: ab.http || null } };
+    const ab = main.abusech || { state: "UNVERIFIED" };
+    const st = { at: main.at, sources: Object.fromEntries(Object.entries(main.ok).map(([k, v]) => [k, v])), counts: { rw: main.rw.length, kev: main.kev.length, cert: main.cert.length, csaf: main.csaf.length, c2: main.c2 ? main.c2.total : 0 }, csaf_at: main.csaf_at, abusech: { state: ab.state, key_ok: ab.state === "OK", http: ab.http || null, probe: "NO_PUBLIC_PROBE" } };
     return new Response(JSON.stringify(st), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "access-control-allow-origin": "*" } });
   }
   return onMain(ctx, env);
 }
 async function onMain(ctx, env) {
-  const cache = caches.default, key = new Request("https://radar.wmm-hoa.com/api/cyberlive?v=3");
+  const cache = caches.default, key = new Request("https://radar.wmm-hoa.com/api/cyberlive?v=4");
   const hit = await cache.match(key);
   if (hit) return hit;
   const [a, b, c, d, e, f] = await Promise.allSettled([rw(), kev(), certs(), c2(),
-    cached("https://radar.wmm-hoa.com/_c/csaf?v=1", 3600, async () => ({ at: new Date().toISOString(), items: await csaf() })),
-    env.ABUSECH_PUBLIC === "1" ? cached("https://radar.wmm-hoa.com/_c/abusech?v=1", 3600, () => abusech(env, false)) : abusech(env, false)]);
+    cached("https://radar.wmm-hoa.com/_c/csaf?v=2", 3600, async () => ({ at: new Date().toISOString(), items: await csaf() })),
+    env.ABUSECH_PUBLIC === "1" ? cached("https://radar.wmm-hoa.com/_c/abusech?v=1", 3600, () => abusech(env)) : abusech(env)]);
   const ab = f.status === "fulfilled" ? f.value : { state: "UPSTREAM_ERROR" };
   const body = { at: new Date().toISOString(), rw: a.status === "fulfilled" ? a.value : [], kev: b.status === "fulfilled" ? b.value : [],
     cert: c.status === "fulfilled" ? c.value.items : [], c2: d.status === "fulfilled" ? d.value : null,
