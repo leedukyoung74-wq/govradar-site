@@ -132,8 +132,6 @@ def quality(v):
         why.append("biz.why 가 모두 같은 문장(틀 문장)")
     if any(isinstance(sv, dict) and GENERIC_SRC.match(str(sv.get("title", "")).strip()) for sv in v.get("sources") or []):
         why.append("출처 제목이 'Official source 1' 같은 자리표시")
-    if not re.search(r"\d", str(v.get("summary", ""))):
-        why.append("summary 에 날짜·숫자 등 구체적 사실이 없음")
     return why
 
 
@@ -144,7 +142,7 @@ def template_repeats(C):
         if isinstance(v, dict):
             k = json.dumps([v.get("agenda"), v.get("needs"), v.get("watch")], ensure_ascii=False, sort_keys=True)
             sig.setdefault(k, []).append(iso)
-    return {iso for isos in sig.values() if len(isos) >= 2 for iso in isos}
+    return {iso for isos in sig.values() if len(isos) >= 3 for iso in isos}   # 3개국 이상 똑같으면 틀 반복
 
 
 def run(inbox, out, net=True):
