@@ -66,6 +66,24 @@ class ContractTest(unittest.TestCase):
         self.assertEqual(len(a["rows"]),2)
         self.assertEqual(a["skipped"],1)
 
+    def test_match_existing_main_probe_success_result_codes(self):
+        for code in ("00","0","NORMAL_SERVICE"):
+            with self.subTest(resultCode=code):
+                payload=page([row()]);payload["response"]["header"]["resultCode"]=code
+                out=K.parse_page(payload,"goods",now=NOW)
+                self.assertEqual(out["status"],"PARTIAL")
+                self.assertEqual(len(out["rows"]),1)
+        payload=page([row()]);payload["response"]["header"]["resultCode"]="PERMISSION_DENIED"
+        with self.assertRaisesRegex(ValueError,"provider_result_not_success"):
+            K.parse_page(payload,"goods",now=NOW)
+
+    def test_main_probe_works_alias_keeps_construction_category(self):
+        out=K.parse_page(page([row()]),"works",now=NOW)
+        self.assertEqual(out["rows"][0]["type"],"construction")
+        q=K.plan_query_windows("2026-12-01","2026-12-01","works")
+        self.assertEqual(q[0]["category"],"works")
+        self.assertEqual(q[0]["days_inclusive"],1)
+
     def test_wrong_shape_or_category_rejected(self):
         for payload,cat in (({}, "goods"),(page("bad"),"services"),(page([]),"other")):
             with self.subTest(cat=cat):
@@ -99,7 +117,7 @@ class ContractTest(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     K.plan_query_windows(start,end,category)
 
-    def test_all_four_categories_plan_without_network(self):
+    def test_known_category_codes_and_alias_plan_without_network(self):
         for kind in sorted(K.CATEGORIES):
             x=K.plan_query_windows("2026-12-01","2026-12-01",kind)
             self.assertEqual([kind],[v["category"] for v in x])
