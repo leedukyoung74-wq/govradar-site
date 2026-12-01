@@ -1,7 +1,9 @@
 """Zero-network release contract for public redacted sample-verification evidence."""
 import datetime as dt
 import json
+import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -104,6 +106,69 @@ class SafeSamplePublication(unittest.TestCase):
         self.assertFalse(P.should_publish({"checked_at":"2026-12-02T01:00:01Z"},candidate))
         self.assertTrue(P.should_publish({"checked_at":"2026-12-01T23:55:00Z"},candidate))
         self.assertTrue(P.should_publish({"garbled":"unknown"},candidate))
+
+    def test_detached_worktree_publishes_only_sanitized_evidence_to_local_bare_git(self):
+        def git(*args):
+            return subprocess.run(["git",*map(str,args)],check=True,
+                                  text=True,capture_output=True).stdout.strip()
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td);remote=root/"remote.git";checkout=root/"data_branch"
+            git("init","--bare",remote)
+            git("clone",remote,checkout)
+            git("-C",checkout,"checkout","-b","data")
+            git("-C",checkout,"config","user.name","Offline QA")
+            git("-C",checkout,"config","user.email","qa@example.invalid")
+            (checkout/"feeds").mkdir()
+            (checkout/"feeds"/"tenders.json").write_text(
+                json.dumps(manifest()),encoding="utf8")
+            (checkout/"feeds"/"verify_samples.json").write_text(
+                json.dumps([notice()]),encoding="utf8")
+            git("-C",checkout,"add",".")
+            git("-C",checkout,"commit","-m","fixture")
+            git("-C",checkout,"push","-u","origin","data")
+            meta=P.publish(checkout,now=NOW)
+            self.assertEqual(meta["status"],"PASS")
+            published=json.loads(git("--git-dir",remote,"show",
+                                     "data:feeds/verify_samples.json"))
+            remote_meta=json.loads(git("--git-dir",remote,"show",
+                                      "data:feeds/verify_samples_meta.json"))
+            self.assertEqual(remote_meta["status"],"PASS")
+            self.assertEqual(len(published),1)
+            self.assertEqual(published[0]["verdict"],"PASS")
+            self.assertNotIn("official_lookups",str(published))
+            self.assertNotIn("SECRET",str(published))
+            self.assertTrue((root/"review-evidence"/
+                             "verified_samples_safe.json").is_file())
+            again=P.publish(checkout,now=NOW)
+            self.assertEqual(again["status"],"PASS")
+            self.assertEqual(git("--git-dir",remote,"rev-list","--count","data"),"2")
+
+    def test_newer_remote_tender_catalogue_blocks_old_sample_evidence(self):
+        def git(*args):
+            return subprocess.run(["git",*map(str,args)],check=True,
+                                  text=True,capture_output=True).stdout.strip()
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td);remote=root/"remote.git";checkout=root/"data_branch"
+            git("init","--bare",remote);git("clone",remote,checkout)
+            git("-C",checkout,"checkout","-b","data")
+            git("-C",checkout,"config","user.name","Offline QA")
+            git("-C",checkout,"config","user.email","qa@example.invalid")
+            (checkout/"feeds").mkdir()
+            (checkout/"feeds"/"tenders.json").write_text(
+                json.dumps(manifest()),encoding="utf8")
+            (checkout/"feeds"/"verify_samples.json").write_text(
+                json.dumps([notice()]),encoding="utf8")
+            git("-C",checkout,"add",".")
+            git("-C",checkout,"commit","-m","fixture")
+            git("-C",checkout,"push","-u","origin","data")
+            # Local sample comes from an older, but individually still recent,
+            # catalogue while the public branch already has newer tenders.
+            (checkout/"feeds"/"tenders.json").write_text(
+                json.dumps(manifest("2026-12-02T00:20Z")),encoding="utf8")
+            with self.assertRaisesRegex(
+                    ValueError,"source_catalogue_changed_before_sample_persist"):
+                P.publish(checkout,now=NOW)
+            self.assertEqual(git("--git-dir",remote,"rev-list","--count","data"),"1")
 
     def test_workflow_only_persists_after_primary_publish(self):
         wf=(ROOT/".github"/"workflows"/"feeds.yml").read_text(encoding="utf8")
