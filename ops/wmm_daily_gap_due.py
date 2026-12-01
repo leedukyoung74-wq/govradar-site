@@ -112,6 +112,92 @@ def get_runs(name, token, *, now=None):
     raise ValueError("recent_run_history_saturated")
 
 
+MAX_FALLBACK_JOB_LOOKUPS = 12  # Bounded GitHub API budget; no webhook dispatch.
+
+def read_fallback_jobs(run_id, token):
+    """Read only bounded GH job metadata. No reruns or workflow dispatch."""
+    if type(run_id) is not int or run_id <= 0 or not token:
+        raise ValueError("fallback_run_identity_missing")
+    url = ("https://api.github.com/repos/" + REPO + "/actions/runs/" +
+           str(run_id) + "/jobs?per_page=50")
+    request = urllib.request.Request(
+        url, method="GET",
+        headers={"Authorization": "Bearer " + token,
+                 "Accept": "application/vnd.github+json",
+                 "X-GitHub-Api-Version": "2022-11-28",
+                 "User-Agent": "WMM-daily-fallback-jobs-readonly/1.0"})
+    with urllib.request.urlopen(request, timeout=12) as response:
+        if response.status != 200:
+            raise ValueError("fallback_jobs_http_error")
+        raw = response.read(1_000_001)
+        if len(raw) > 1_000_000:
+            raise ValueError("fallback_jobs_response_too_large")
+    parsed = json.loads(raw)
+    if (not isinstance(parsed, dict) or
+        type(parsed.get("total_count")) is not int or
+        not (1 <= parsed["total_count"] <= 50) or
+        not isinstance(parsed.get("jobs"), list) or
+        len(parsed["jobs"]) != parsed["total_count"] or
+        any(not isinstance(j, dict) for j in parsed["jobs"])):
+        raise ValueError("fallback_jobs_incomplete")
+    return parsed["jobs"]
+
+
+def classify_actual_fallback_attempts(runs, token, now, current_id=None,
+                                     job_reader=read_fallback_jobs):
+    """Only an attempted refresh consumes the daily fallback attempt budget.
+
+    GitHub can mark workflows SUCCESS when a no-op due check succeeds.
+    A completed run with refresh SKIPPED did not attempt ingestion and must
+    not exhaust the two genuine recovery attempts. An active run remains
+    conservatively counted; ambiguous completed metadata blocks the action.
+    """
+    if now.tzinfo is None:
+        raise ValueError("metadata_clock_naive")
+    today = now.astimezone(KST).date()
+    start = dt.datetime.combine(today, FALLBACK_START, tzinfo=KST).astimezone(UTC)
+    verified, checks = [], 0
+    for item in runs:
+        if not isinstance(item, dict):
+            raise ValueError("fallback_run_not_object")
+        if item.get("event") not in ("workflow_run", "issue_comment"):
+            continue
+        if str(item.get("id")) == str(current_id):
+            continue
+        when = read_utc(item.get("created_at"))
+        if when is None or when > now + dt.timedelta(minutes=5):
+            raise ValueError("fallback_run_timestamp_invalid")
+        if not (start <= when <= now):
+            continue
+        if item.get("conclusion") == "skipped":
+            continue
+        copy = dict(item)
+        if item.get("status") != "completed":
+            if item.get("status") not in (
+                    "queued", "pending", "in_progress", "waiting", "requested"):
+                raise ValueError("fallback_run_status_unverified")
+            verified.append(copy)
+            continue
+        if item.get("conclusion") not in (
+                "success", "failure", "cancelled", "timed_out"):
+            raise ValueError("fallback_run_conclusion_unverified")
+        checks += 1
+        if checks > MAX_FALLBACK_JOB_LOOKUPS:
+            raise ValueError("fallback_job_lookup_budget_exceeded")
+        jobs = job_reader(item.get("id"), token)
+        matches = [j for j in jobs if str(j.get("name") or "").split(" /", 1)[0] == "refresh"]
+        if not matches:
+            raise ValueError("fallback_refresh_job_missing")
+        if any(j.get("status") != "completed" or j.get("conclusion") not in (
+               "success", "failure", "cancelled", "timed_out", "skipped")
+               for j in matches):
+            raise ValueError("fallback_refresh_job_unverified")
+        if all(j["conclusion"] == "skipped" for j in matches):
+            continue
+        verified.append(copy)
+    return verified
+
+
 def decision(stamps, now, mode="fallback", scheduled=None, fallback=None,
              current_id=None, scheduled_slot="am"):
     if now.tzinfo is None:
@@ -236,6 +322,8 @@ def main():
                 token = os.environ.get("GH_TOKEN", "")
                 scheduled = get_runs("schedule.yml", token, now=now)
                 fallback = get_runs("wmm_daily_gap_recovery.yml", token, now=now)
+                fallback = classify_actual_fallback_attempts(
+                    fallback, token, now, os.environ.get("GITHUB_RUN_ID"))
                 reason, due = decision(
                     stamps, now, "fallback", scheduled, fallback,
                     os.environ.get("GITHUB_RUN_ID"))
