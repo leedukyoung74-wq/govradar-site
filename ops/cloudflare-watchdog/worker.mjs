@@ -43,9 +43,31 @@ async function jsonGet(url, fetcher, headers, limit = MAX_BYTES) {
                                   redirect:"error", signal:AbortSignal.timeout(12000)});
   if (res.status !== 200) throw Error("non_200");
   const len = Number(res.headers?.get("content-length") || "0");
-  if (len > limit) throw Error("body_too_large");
-  const raw = await res.text();
-  if (raw.length > limit) throw Error("body_too_large");
+  if (!Number.isFinite(len) || len < 0 || len > limit) throw Error("body_too_large");
+  // Cloudflare Free has a tight CPU/memory budget. A missing/untruthful
+  // Content-Length must NEVER cause an unbounded res.text() allocation.
+  // Limit actual wire bytes even when Unicode has fewer JS string chars.
+  if (!res.body || typeof res.body.getReader !== "function")
+    throw Error("response_body_unreadable");
+  const reader = res.body.getReader();
+  const decoder = new TextDecoder("utf-8", {fatal:true});
+  let bytes = 0, raw = "";
+  try {
+    while (true) {
+      const next = await reader.read();
+      if (next.done) break;
+      if (!(next.value instanceof Uint8Array)) throw Error("invalid_stream_chunk");
+      bytes += next.value.byteLength;
+      if (bytes > limit) throw Error("body_too_large");
+      raw += decoder.decode(next.value, {stream:true});
+    }
+    raw += decoder.decode();
+  } catch (err) {
+    try { await reader.cancel(); } catch {}
+    throw err;
+  } finally {
+    reader.releaseLock();
+  }
   return JSON.parse(raw);
 }
 function jsonHeaders(token) {
