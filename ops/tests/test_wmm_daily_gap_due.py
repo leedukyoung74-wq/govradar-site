@@ -143,6 +143,26 @@ class DailyMissedOnlyTests(unittest.TestCase):
         self.assertEqual(P.decision(stamps(),NOW,"fallback",[],last,3),
                          ("MISSING_TODAY_AND_SAFE_TO_COLLECT",True))
 
+    def test_unrelated_skipped_issue_comments_cannot_exhaust_fallback_cap(self):
+        # Real repo: after issue #80 progress notes on 2026-12-01, every
+        # unrelated comment produces a completed/skipped workflow run.
+        # They must not consume scarce fallback attempts or reset cooldown.
+        past=stamps()
+        eight=[run(f"2026-11-28T00:{n:02d}:00Z",100+n,
+                   event="issue_comment",conclusion="skipped") for n in range(8)]
+        self.assertEqual(P.decision(past,NOW,"fallback",[],eight,500),
+                         ("MISSING_TODAY_AND_SAFE_TO_COLLECT",True))
+        primary=run("2026-11-28T00:15:00Z",999,
+                    event="issue_comment",conclusion="success")
+        self.assertEqual(P.decision(past,NOW,"fallback",[],eight+[primary],500),
+                         ("DAILY_FALLBACK_COOLDOWN",False))
+
+    def test_skipped_owner_issue_is_not_a_cooldown_even_when_recent(self):
+        only=[run("2026-11-28T00:28:00Z",77,
+                  event="issue_comment",conclusion="skipped")]
+        self.assertEqual(P.decision(stamps(),NOW,"fallback",[],only,500),
+                         ("MISSING_TODAY_AND_SAFE_TO_COLLECT",True))
+
     def test_attempt_cap_blocks_even_if_retries_are_far_apart(self):
         later=dt.datetime(2026,11,28,17,30,tzinfo=P.KST)
         prior=[run("2026-11-28T00:20:00Z",21),
