@@ -29,9 +29,19 @@ membership rights, API credentials, or actual website are modified by this packa
    Run 48h read-only Cron monitoring; only after written approval set
    ENABLE_DISPATCH = true and install secret. Observe 48h run/cooldown/recovery
    logs and prove an actual published data readback. Do not claim 5-minute SLA.
-6. Failure is fail-closed: unknown timestamps, missing source responses, invalid
-   GitHub metadata, missing token, or active/recent workflow prevent dispatch.
-   Max one dispatch after 45 minutes of no recent GitHub recovery run.
+6. Failure is fail-closed: unknown timestamps, explicit stale source flags,
+   missing source responses, invalid/future GitHub metadata, missing token, or
+   active/recent genuine recovery workflows prevent dispatch. Completed/skipped
+   `issue_comment` workflow runs are ignored as **no real recovery occurred**.
+   A list made entirely of skipped runs BLOCKS dispatch until there is reliable
+   genuine recovery history; it never guesses that the cooldown is clear.
+   The 20-run GitHub metadata response has a separately capped 400 KB limit
+   (public hazard JSON remains at 150 KB). A larger response blocks dispatch.
+7. This is NOT durable exactly-once orchestration. Two Cloudflare invocations
+   racing before GitHub exposes a new run could issue duplicates. Do not enable
+   dispatch without a separate operator-approved durable idempotency mechanism,
+   or strong evidence from a 48h staged execution that such races are bounded.
+   The backup can fail closed, which is safer than duplicating official writes.
    Independently review any future new source or dispatch target.
 
 ## Architecture boundary
