@@ -123,7 +123,8 @@ class ContractTest(unittest.TestCase):
             K.parse_page(bad,"goods",now=NOW)
 
     def test_only_official_https_default_port_clean_urls_allowed(self):
-        for url in ("https://www.g2b.go.kr:4443/item/123",
+        for url in ("https://staging.g2b.go.kr/item/123",
+                    "https://www.g2b.go.kr:4443/item/123",
                     "https://www.g2b.go.kr/item/123#fragment",
                     "https://who@www.g2b.go.kr/item/123",
                     "https://www.g2b.go.kr:invalid/item/123",
@@ -137,6 +138,8 @@ class ContractTest(unittest.TestCase):
                         "https://www.g2b.go.kr:443/item/123")]),
                           "goods",now=NOW)
         self.assertEqual(len(good["rows"]),1)
+        apex=K.parse_page(page([row(bidNtceDtlUrl="https://g2b.go.kr/item/123")]),"goods",now=NOW)
+        self.assertEqual(len(apex["rows"]),1)
 
     def test_match_existing_main_probe_success_result_codes(self):
         for code in ("00","0","NORMAL_SERVICE"):
