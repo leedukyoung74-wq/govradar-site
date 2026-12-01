@@ -40,7 +40,8 @@ def split(raw_text, out, seen_path=None):
             d = json.loads(body)
         except json.JSONDecodeError:
             # Google 문서 텍스트 내보내기가 붙이는 마크다운 이스케이프(\[ \] \_ 등)를 벗긴다. JSON 이스케이프(\" \\ \n)는 그대로.
-            d = json.loads(re.sub(r"\\([\[\]_*#`~>+\-.!|{}()=])", r"\1", body.rstrip("\\").strip()))
+            # 2026-12-02: \& \' \< \$ \% \@ 등도 붙어 SCHEMA_FAIL 이 반복 → JSON 이 허용하지 않는 '\x' 는 모두 벗긴다(\\ 쌍은 보존).
+            d = json.loads(re.sub(r'\\\\|\\([^"\\/bfnrtu])', lambda m: m.group(0) if m.group(0) == "\\\\" else m.group(1), body.rstrip("\\").strip()))
     except Exception as e:
         rep["status"] = "SCHEMA_FAIL"; rep["errors"].append(f"JSON 읽기 실패: {str(e)[:80]}"); return finish(out, rep)
     if not isinstance(d, dict) or d.get("kind") != "wmm_govradar_daily":
