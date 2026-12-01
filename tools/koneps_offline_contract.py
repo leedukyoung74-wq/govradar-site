@@ -11,7 +11,9 @@ from urllib.parse import urlsplit
 
 KST = dt.timezone(dt.timedelta(hours=9))
 SOURCE = "KONEPS (Korea)"
-CATEGORIES = {"goods", "services", "construction", "foreign"}
+# The already-reviewed, owner-only main branch probe names the works API
+# operation "works"; the customer-facing category remains "construction".
+CATEGORIES = {"goods", "services", "construction", "works", "foreign"}
 WITHDRAWN = ("취소", "철회", "중단", "cancelled", "withdrawn")
 MAX_PAGE = 1000
 
@@ -127,7 +129,8 @@ def normalize_notice(item, category, *, now=None):
     return {"iso": "KR", "title": title[:220], "buyer": buyer[:160],
             "deadline": end.date().isoformat(), "deadline_at": end.isoformat(timespec="seconds"),
             "url": url, "sid": notice_no + ":" + rev, "source": SOURCE,
-            "type": category, "verify": "search", "stale": False}
+            "type": "construction" if category == "works" else category,
+            "verify": "search", "stale": False}
 
 
 def parse_page(payload, category, *, now=None):
@@ -138,7 +141,10 @@ def parse_page(payload, category, *, now=None):
     if not isinstance(response, dict):
         raise ValueError("response_missing")
     header = response.get("header")
-    if not isinstance(header, dict) or str(header.get("resultCode")) != "00":
+    # Main's bounded KONEPS probe already accepts these three documented/
+    # observed success tokens. Keep the same narrow allowlist; never treat a
+    # bare HTTP 200 or nonzero gateway error as a successful provider response.
+    if not isinstance(header, dict) or str(header.get("resultCode")) not in ("00", "0", "NORMAL_SERVICE"):
         raise ValueError("provider_result_not_success")
     body = response.get("body")
     if not isinstance(body, dict):
