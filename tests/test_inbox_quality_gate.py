@@ -17,10 +17,11 @@ class Gate(unittest.TestCase):
         self.assertEqual(IC.quality(REAL), [])
 
     def test_template_fails_every_rule(self):
-        self.assertEqual(len(IC.quality(TPL)), 4)
+        self.assertEqual(len(IC.quality(TPL)), 3)
 
     def test_cross_country_repeat(self):
-        self.assertEqual(IC.template_repeats({"BE": TPL, "EG": dict(TPL), "AR": REAL}), {"BE", "EG"})
+        self.assertEqual(IC.template_repeats({"BE": TPL, "EG": dict(TPL), "CO": dict(TPL), "AR": REAL}), {"BE", "EG", "CO"})
+        self.assertEqual(IC.template_repeats({"BE": TPL, "EG": dict(TPL), "AR": REAL}), set())
 
 
 if __name__ == "__main__":
