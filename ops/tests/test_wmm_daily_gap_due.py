@@ -286,6 +286,13 @@ class DailyMissedOnlyTests(unittest.TestCase):
                 P.get_runs("wmm_daily_gap_recovery.yml","TEST",now=now)
             self.assertEqual(call.call_count,P.MAX_RUN_PAGES)
 
+    def test_metadata_history_saturation_is_reported_as_hard_block(self):
+        code=(ROOT/"ops"/"wmm_daily_gap_due.py").read_text(encoding="utf-8")
+        self.assertIn("BLOCKED_GITHUB_HISTORY_SATURATED",code)
+        self.assertIn('if reason.startswith("BLOCKED_"):',code)
+        self.assertIn("return 2",code)
+        self.assertIn("::error title=WMM feed due-check blocked::",code)
+
     def test_main_offline_preflight_uses_fallback_not_scheduled_am(self):
         script = (ROOT/"ops"/"wmm_daily_gap_due.py").read_text(encoding="utf-8")
         self.assertIn("preliminary, eligible = decision(", script)
