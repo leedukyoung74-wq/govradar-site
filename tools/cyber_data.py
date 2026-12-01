@@ -1,6 +1,6 @@
 # GOV RADAR — cyber page data (2026-11-15). Each text is (ko, en).
 # v: verdict  atk = confirmed intrusion/attack · susp = suspected / under investigation · no = outage or accident, not an attack · vuln = vulnerability disclosure
-UPDATED = "2026-11-23"
+UPDATED = "2026-12-01"
 
 TYPES = [
  ("ransom", ("랜섬웨어", "Ransomware"), ("데이터를 암호화하거나 빼낸 뒤 돈을 요구합니다. 요즘은 먼저 빼내고 협박하는 '이중 갈취'가 많습니다.", "Encrypts or steals data and demands payment. Today it is often 'double extortion': steal first, then threaten to publish."),
@@ -43,6 +43,18 @@ TYPES = [
 
 # Recent incidents. (date, region, iso_list, verdict, type, title(ko,en), what(ko,en), judge(ko,en), src_idx_list)
 REC = [
+ ("2026-11-28", ("한국", "Korea"), ["KR"], "atk", "api",
+  ("인터넷우체국 해킹 — 고객 개인정보 11만여 건 이상 유출", "Korea Post online service hacked — 110,000+ customer records"),
+  ("우정사업본부가 11월 25일 오전 유출 정황을 파악하고 28일 발표. 11월 17~24일 모바일 '배송지 변경' 서비스를 통해 배송 중 등기 고객의 이름·주소·전화번호가 조회됨. 하루치 분석만으로 약 113,855명(법인 포함), 전체 규모는 추가 집계 중.", "Korea Post detected signs of a leak on the morning of 25 Nov and announced it on 28 Nov. Between 17 and 24 Nov the mobile 'change delivery address' service was abused to view names, addresses and phone numbers of customers with registered mail in transit. About 113,855 people (incl. businesses) from one day of logs; the full count is still being tallied."),
+  ("실제 침해(우정사업본부·과기정통부 확인). 전체 피해 규모와 공격 주체는 조사 중.", "Confirmed breach (Korea Post and Ministry of Science and ICT). Full scale and attacker under investigation."), [28, 29]),
+ ("2026-11-28", ("한국", "Korea"), ["KR"], "atk", "",
+  ("다나와 해킹 — 회원정보 유출, 서비스 사흘 넘게 중단", "Danawa hacked — member data leaked, service down for 3+ days"),
+  ("가격비교 사이트 다나와가 11월 25일 외부의 불법 접근으로 침해사고가 발생했다고 28일 사과문으로 발표. 이름·아이디·휴대전화번호 등 일부 회원 정보 유출 확인, 비밀번호·결제정보는 유출되지 않은 것으로 파악. 26일 새벽부터 서비스 중단, 안전이 확인된 서버부터 순차 재개.", "Price-comparison site Danawa said in an apology on 28 Nov that unauthorised external access occurred on 25 Nov. Some members' names, IDs and mobile numbers were leaked; passwords and payment data were not. Service halted from early 26 Nov and is being restored server by server."),
+  ("실제 침해(다나와 공식 사과문). 유출 규모는 공개되지 않음.", "Confirmed breach (Danawa's official notice). Number affected not disclosed."), [30]),
+ ("2026-11-19", ("EU 집행위원회(벨기에)", "European Commission (Belgium)"), ["BE"], "atk", "",
+  ("EU 집행위원회, AI 도구를 쓴 사이버 공격 확인 — 인사·의료비 시스템 중단", "European Commission confirms AI-assisted cyberattack — HR and medical-claims systems taken offline"),
+  ("10월 22일 탐지·26일 확인, 11월 19일 대변인이 공개 확인. 인사 시스템(Sysper)과 의료비 청구 시스템 등 내부 앱을 예방 차원에서 차단했다가 대부분 복구. 대변인은 공개된 AI 도구를 쓴 공격이라고 설명.", "Detected on 22 Oct and confirmed on 26 Oct; the spokesperson confirmed it publicly on 19 Nov. Internal apps including the HR system (Sysper) and medical-claims system were taken offline as a precaution and mostly restored. The spokesperson described it as a campaign using a publicly available AI tool."),
+  ("실제 공격(집행위 확인). 발표 시점까지 직원 전체 개인정보 유출 증거는 없음, 배후·몸값 요구는 밝혀지지 않음.", "Confirmed attack (Commission). No evidence of a staff-wide data breach at the time; attacker and any ransom not disclosed."), [31, 32]),
  ("2026-11-22", ("한국", "Korea"), ["KR"], "atk", "",
   ("한전 '한전ON'·전자조달시스템 침입 — 개인정보 약 152만 건", "KEPCO's 'KEPCO ON' and e-procurement systems breached — about 1.52 million records"),
   ("한전이 11월 20일 무단 접근을 파악하고 22일 발표. 한전ON 이용자 65만여 명(주민번호·요금 납부 계좌·카드번호 등 12개 항목)과 전자조달시스템 이용자 약 87만 명(기업 대표자 등록번호, 직원 이름·사번 등)이 대상. 외부 접속 차단, 일부 서비스 중단, 경찰 수사 의뢰, 국정원 등과 합동 조사 중.", "KEPCO detected unauthorised access on 20 Nov and announced it on 22 Nov. About 650,000 KEPCO ON users (12 fields incl. resident numbers and payment account/card numbers) and about 870,000 e-procurement users (company representatives' registration numbers, staff names and IDs) affected. External access blocked, some services suspended, police and a joint NIS-led investigation under way."),
@@ -256,7 +268,12 @@ SRC = [
  ("FCC — 2026년 11월 17일 전국 비상경보 시험 공지 (DA 26-989)", "https://docs.fcc.gov/public/attachments/DA-26-989A1.txt"),
  ("CISA — 올즈마 정수장 침해 권고 (AA21-042A)", "https://www.cisa.gov/news-events/alerts/2021/02/11/compromise-us-water-treatment-facility"),
  ("보안뉴스 — 한전ON·조달망 뚫려 개인정보 152만여건 유출 (2026-11-22)", "https://www.boannews.com/news/articleView.html?idxno=147429"),
- ("파이낸셜뉴스 — 한전서 개인정보 약 152만건 유출 (2026-11-22)", "https://www.fnnews.com/news/202611221824548243")
+ ("파이낸셜뉴스 — 한전서 개인정보 약 152만건 유출 (2026-11-22)", "https://www.fnnews.com/news/202611221824548243"),
+ ("전자신문 — 인터넷우체국 해킹, 하루치만 11만명 (2026-11-28)", "https://www.etnews.com/20261128000047"),
+ ("아시아투데이 — 우본 \"11.3만명 개인정보 유출 확인\" (2026-11-28)", "https://www.asiatoday.co.kr/kn/view.php?key=20261128010010923"),
+ ("전자신문 — 다나와 해킹으로 개인정보 유출, 사흘째 서비스 중단 (2026-11-28)", "https://www.etnews.com/20261128000028"),
+ ("Brussels Signal — Commission confirms AI-driven cyberattack (2026-11-19)", "https://brusselssignal.eu/2026/11/european-commission-confirms-ai-driven-cyberattack-weeks-after-detecting-it/"),
+ ("Business Today — European Commission faces cyberattack (2026-11-19)", "https://www.businesstoday.in/technology/news/story/european-commission-faces-cyberattack-investigation-underway-into-possible-data-leak-568546-2026-11-19"),
 ]
 
 # Free-licence related photos (Unsplash License) — not photos of the incidents themselves.
@@ -270,7 +287,7 @@ PH = {"srv": ("photo-1762163516269-3c143e04175c", "server-rack-with-blinking-gre
       "ship": ("photo-1560134025-a119c071bf16", "a-large-cargo-ship-in-the-middle-of-the-ocean-EHt9VrQnUc8"),
       "tower": ("photo-1782999236858-32f90b3f121e", "modern-airport-control-tower-with-a-radar-dome-WGyw9o5wZDA"),
       "board": ("photo-1490430657723-4d607c1503fc", "a-low-angle-shot-of-a-departure-board-at-an-airport-9qQTUYm4ss4")}
-REC_PH = ["srv", "srv", "lap", "rack", "btc", "atm", "lap", "lap", "btc", "shop", "blood", "rack", "srv", "lap", "lap", "rack", "lap", "srv", "ship", "tower", "lap", "board", "atm", "atm", "tower", "ship"]
+REC_PH = ["srv", "srv", "tower", "srv", "srv", "lap", "rack", "btc", "atm", "lap", "lap", "btc", "shop", "blood", "rack", "srv", "lap", "lap", "rack", "lap", "srv", "ship", "tower", "lap", "board", "atm", "atm", "tower", "ship"]
 assert len(REC_PH) == len(REC)
 
 # Where to report, by country (checked 2026-11-15 against official sites where marked ✓). (iso, name(ko,en), [(contact, desc(ko,en))])
@@ -298,6 +315,9 @@ CALLW = [
 # Map points (lon, lat, place ko, place en) per REC entry, same order as REC. [] = global, no single location.
 SEO = (126.98, 37.57, "서울", "Seoul")
 REC_PTS = [
+ [(127.29, 36.48, "세종(우정사업본부)", "Sejong (Korea Post HQ)")],
+ [(127.03, 37.49, "서울(다나와)", "Seoul (Danawa)")],
+ [(4.35, 50.85, "브뤼셀(EU 집행위)", "Brussels (European Commission)")],
  [(126.71, 35.02, "나주(한전 본사)", "Naju (KEPCO HQ)")],
  [SEO, (-77.04, 38.90, "미국", "US"), (139.69, 35.69, "도쿄", "Tokyo"), (77.21, 28.61, "뉴델리", "New Delhi")],
  [SEO], [SEO, (128.88, 35.23, "김해(인제대)", "Gimhae"), (127.38, 36.35, "대전(조폐공사)", "Daejeon")], [SEO], [SEO], [SEO], [SEO],
@@ -389,3 +409,47 @@ EXPOSE = [
   ("개인: 운영체제·앱 바로 업데이트, 가끔 재부팅, 위험이 큰 사람은 잠금(Lockdown) 모드.", "Individuals: update the OS and apps promptly, restart now and then, and use Lockdown Mode if you are at high risk."),
   [("Amnesty — Forensic methodology report: how to catch Pegasus", "https://www.amnesty.org/en/latest/research/2021/07/forensic-methodology-report-how-to-catch-nso-groups-pegasus/")]),
 ]
+
+
+# ---- 공용 실시간 추가분 (2026-12-01): data 브랜치 hz/cyber_add.json ----------------------------------------------
+# 사이버 지도(/cyber/)와 실시간 상황판(/live/)이 같은 목록을 쓰도록, 검증된 새 사건을 이 파일 하나에만 넣으면
+# 다음 자동 게시(13:37·18:37) 때 두 지도에 함께 반영된다. 형식이 틀리거나 출처가 없는 항목은 넣지 않는다(실패해도 게시 계속).
+def _overlay():
+    import json, os, re
+    p = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data_branch", "hz", "cyber_add.json")
+    try:
+        j = json.load(open(p, encoding="utf-8"))
+    except Exception:
+        return 0
+    global UPDATED
+    have = {r[5][0] for r in REC}
+    kinds = {t[0] for t in TYPES} | {""}
+    hangul = re.compile(r"[ㄱ-힝]")
+    added = 0
+    for x in reversed(j.get("items") or []):
+        try:
+            d = str(x["date"]); assert re.fullmatch(r"20\d\d-\d\d-\d\d", d)
+            v = x["v"]; assert v in ("atk", "susp", "no", "vuln")
+            k = x.get("type", ""); assert k in kinds
+            t = (x["title_ko"], x["title_en"]); ds = (x["desc_ko"], x["desc_en"]); nt = (x["note_ko"], x["note_en"])
+            assert all(isinstance(s, str) and s.strip() for s in t + ds + nt)
+            assert not any(hangul.search(s) for s in (t[1], ds[1], nt[1]))
+            srcs = [(str(a), str(b)) for a, b in x["src"] if str(b).startswith("https://")]
+            assert srcs and (v != "atk" or len(srcs) >= 1)
+            pts = [(float(a), float(b), str(c), str(e)) for a, b, c, e in x["pts"]]
+            assert pts and all(-180 <= a <= 180 and -90 <= b <= 90 for a, b, _, _ in pts)
+            isos = [str(i)[:2].upper() for i in x.get("iso") or []]
+            place = (str(x.get("place_ko") or ""), str(x.get("place_en") or ""))
+        except Exception:
+            continue
+        if t[0] in have:
+            continue
+        idx = list(range(len(SRC), len(SRC) + len(srcs))); SRC.extend(srcs)
+        REC.insert(0, (d, place, isos, v, k, t, ds, nt, idx)); REC_PTS.insert(0, pts); REC_PH.insert(0, "srv")
+        have.add(t[0]); added += 1
+    if added and str(j.get("updated", "")) > UPDATED:
+        UPDATED = str(j["updated"])[:10]
+    return added
+
+
+OVERLAY_ADDED = _overlay()
