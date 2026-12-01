@@ -134,6 +134,12 @@ def decision(stamps, now, mode="fallback", scheduled=None, fallback=None,
             continue
         if str(run.get("id")) == str(current_id):
             continue
+        # The API returns skipped issue_comment workflows for EVERY unrelated
+        # owner note, including our audit handoff comments. Such a run never
+        # entered the guarded 'due' job and must not consume one of the two
+        # daily fallback attempts or delay a needed actual recovery.
+        if run.get("conclusion") == "skipped":
+            continue
         started = read_utc(run.get("created_at"))
         if started is None:
             continue
