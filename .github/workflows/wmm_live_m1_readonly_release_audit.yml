@@ -63,8 +63,19 @@ jobs:
           expected['/ar/pricing/'].append(('VAT excluded','M1 VAT excluded'))
           legacy=re.compile(r'(?<![0-9])(?:19[, .]800|198[, .]000)(?![0-9])')
           fallback_routes=[]
+          def has_expected(value, label, body):
+              if label.startswith('M1') and 'VAT' not in label:
+                  # Exact price token: US$200 is not evidence for US$20.
+                  return bool(re.search(r'(?<![0-9])(?<![0-9][,.])' + re.escape(value) +
+                                        r'(?![0-9]|[,.][0-9])', body))
+              return value in body
+          assert not has_expected('US$20', 'M1 monthly USD', 'US$200/year')
+          assert not has_expected('20,000', 'M1 monthly KRW', '120,000원')
+          assert not has_expected('20,000', 'M1 monthly KRW', '1,020,000원')
+          assert has_expected('US$20', 'M1 monthly USD', 'US$20/month')
+          assert has_expected('20,000', 'M1 monthly KRW', '월 20,000원')
           def check(route, body):
-              problems=[label+'_missing' for value,label in expected[route] if value not in body]
+              problems=[label+'_missing' for value,label in expected[route] if not has_expected(value,label,body)]
               lang=route.split('/')[1] if route.startswith('/') else ''
               sub=route.split('/')[2] if len(route.split('/'))>2 else ''
               if lang in languages and sub in ('how','membership','request'):
