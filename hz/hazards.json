@@ -1,18 +1,45 @@
 {
  "v": 1,
- "updated": "2026-11-30T09:56+09:00",
+ "updated": "2026-12-01T09:53+09:00",
  "checked": "2026-11-30T11:41",
- "summary_ko": "지금 실제로 진행 중인 큰 무력충돌은 미국·이스라엘–이란 전쟁(2026년 2월 28일 시작)과 러시아–우크라이나 전쟁입니다. 11월 28일 예멘 후티와 사우디 주도 연합군이 서로 수도를 겨냥해 공격을 주고받았고, 29일 후티는 제다항 등 사우디 안 5곳을 공격했다고 주장하면서 공항·항만 공격 중단 등 휴전 조건을 함께 내놓았습니다. 11월 26일 미군은 이란 항만 봉쇄를 돌파하려던 상선 1척을 오만만에서 무력화했습니다(미 중부사령부). 우크라이나에서는 11월 25~26일 기반시설 공습과 자포리자 원전 외부 전력 상실이 이어졌고, 29일 젤렌스키 대통령은 현 전선에서의 휴전을 받아들일 준비가 돼 있다고 말했으나 러시아의 공식 수용은 확인되지 않았습니다. 자연재해·감염병은 공식 기관 원문(USGS·GDACS·NASA·WHO)을 매일 자동 반영하며, 특정 전쟁이 임박했다는 공식 경고는 확인되지 않았습니다.",
- "summary_en": "The major armed conflicts under way are the US–Israel war with Iran (began 28 Feb 2026) and Russia–Ukraine. On 28 Nov Yemen's Houthis and the Saudi-led coalition traded strikes aimed at each other's capitals; on 29 Nov the Houthis claimed strikes on five Saudi sites including Jeddah port and set out ceasefire terms, including a halt to attacks on airports and seaports. On 26 Nov US forces disabled a ship in the Gulf of Oman that allegedly tried to breach the blockade of Iranian ports (CENTCOM). In Ukraine, strikes on infrastructure and the loss of off-site power at the Zaporizhzhia nuclear plant followed on 25–26 Nov, and on 29 Nov President Zelenskyy said Ukraine is ready for a ceasefire along the current front line; no formal Russian acceptance has been confirmed. Natural disasters and outbreaks are taken daily from the agencies' own feeds (USGS, GDACS, NASA, WHO), and no official warning of an imminent specific war has been found.",
+ "summary_ko": "지금 실제로 진행 중인 큰 무력충돌은 미국·이스라엘–이란 전쟁(2026년 2월 28일 시작)과 러시아–우크라이나 전쟁입니다. 트럼프 미국 대통령은 11월 30일 공개된 인터뷰에서 이스라엘이 새 정부를 구성하기 전에는 이란을 공격해서는 안 된다고 말했고, 같은 날 이란 최고국가안보회의 사무총장은 전쟁이 재개되면 중동의 미국 경제시설을 겨냥하겠다고 주장했습니다. 예멘 후티는 11월 30일 오만을 통해 사우디에 7개 항 휴전안을 전달했다고 밝혔으나 사우디의 공식 답변은 보도되지 않았습니다. 우크라이나에서는 젤렌스키 대통령의 '현 전선 기준 휴전' 제안을 트럼프 대통령이 긍정적으로 평가했고, 크렘린은 3자 협상의 연내 개최를 기대한다면서도 일정은 정해지지 않았다고 밝혔습니다. 자연재해·감염병은 공식 기관 원문(USGS·GDACS·NASA·WHO)을 매일 자동 반영하며, 특정 전쟁이 임박했다는 공식 경고는 확인되지 않았습니다.",
+ "summary_en": "The major armed conflicts under way are the US–Israel war with Iran (began 28 Feb 2026) and Russia–Ukraine. In an interview published on 30 Nov, President Trump said Israel should not attack Iran before it forms a new government; the same day the secretary of Iran's Supreme National Security Council said Iran would target US economic assets in the Middle East if the war resumes. Yemen's Houthis said on 30 Nov that a seven-point ceasefire plan had been passed to Saudi Arabia through Oman, with no public Saudi reply reported. On Ukraine, President Trump called President Zelenskyy's offer of a ceasefire along the current front line positive, and the Kremlin said it hopes for three-way talks this year but that no date has been set. Natural disasters and outbreaks are taken daily from the agencies' own feeds (USGS, GDACS, NASA, WHO), and no official warning of an imminent specific war has been found.",
  "hotspots": [
   {
    "iso": "IR",
    "level": "war",
    "ko": "미국·이스라엘–이란 / 호르무즈 해협",
    "en": "US–Israel vs Iran / Strait of Hormuz",
-   "status_ko": "전쟁 진행 중 · 11-29 후티, 제다항 등 5곳 공격 주장·사우디 연합군에 휴전 조건 제시 · 11-28 후티–사우디 수도 겨냥 공방 · 11-26 미군, 봉쇄 돌파 시도 상선 무력화(CENTCOM) · 11-27 혁명수비대 봉쇄 돌파 주장",
-   "status_en": "War ongoing · 29 Nov Houthis claim strikes on five Saudi sites incl. Jeddah port and set out ceasefire terms · 28 Nov Houthis and Saudi Arabia trade strikes on each other's capitals · 26 Nov US disables a ship trying to breach the blockade (CENTCOM) · 27 Nov IRGC vows to break the blockade",
+   "status_ko": "전쟁 진행 중 · 11-30 트럼프 '이스라엘 새 정부 전 이란 공격 안 돼' · 11-30 후티, 오만 통해 사우디에 7개 항 휴전안 전달 · 11-30 이란 안보수장 '재개 시 미 경제시설 공격' 주장 · 11-26 미군, 봉쇄 돌파 시도 상선 무력화(CENTCOM)",
+   "status_en": "War ongoing · 30 Nov Trump says Israel should not attack Iran before forming a new government · 30 Nov Houthis say a seven-point ceasefire plan went to Saudi Arabia via Oman · 30 Nov Iran's security chief threatens US economic assets if the war resumes · 26 Nov US disables a ship trying to breach the blockade (CENTCOM)",
    "facts": [
+    {
+     "ko": "후티: 11월 30일 마흐디 알마샤트 최고정치위원회 위원장은 지상·해상·공중 전면 휴전, 공항·항만 재개방 등을 담은 7개 항 휴전안을 오만을 통해 사우디에 전달했다고 밝혔다. 11월 30일 기준 사우디·오만의 공식 답변은 보도되지 않았다(연합뉴스·Latin Times 보도).",
+     "en": "Houthis: on 30 Nov Mahdi al-Mashat, head of their Supreme Political Council, said a seven-point ceasefire plan, including a full truce on land, sea and air and the reopening of airports and seaports, had been passed to Saudi Arabia through Oman. As of 30 Nov no public reply from Riyadh or Muscat had been reported (reported by Yonhap and Latin Times).",
+     "v": "ok",
+     "src": [
+      "https://www.fnnews.com/news/202612010127373683",
+      "https://www.latintimes.com/houthis-saudi-arabia-seven-point-ceasefire-plan-602006"
+     ]
+    },
+    {
+     "ko": "이란 최고국가안보회의 레자이 사무총장: 11월 30일 CNN 인터뷰에서 미국이 전쟁을 재개하면 중동의 미국 통신망·AI 데이터센터·석유회사 등 경제 목표물을 공격하겠다고 주장했고, 해상봉쇄·석유 수출 제재 해제 등 7가지 조건 수용을 요구했다(한겨레·CBS 보도). 이란 측 일방 발언이다.",
+     "en": "Mohsen Rezaei, secretary of Iran's Supreme National Security Council: in a CNN interview on 30 Nov he said that if the US resumes the war Iran would target US economic assets in the Middle East, such as telecoms networks, AI data centres and oil companies, and demanded acceptance of seven conditions including lifting the naval blockade and oil-export sanctions (reported by Hankyoreh and CBS). This is a one-sided Iranian statement.",
+     "v": "ok",
+     "src": [
+      "https://www.hani.co.kr/arti/international/international_general/1289876.html",
+      "https://www.cbsnews.com/live-updates/iran-war-us-trump-strikes-economy/"
+     ]
+    },
+    {
+     "ko": "트럼프 미국 대통령: 11월 30일 공개된 악시오스 인터뷰에서 이스라엘이 새 정부 구성을 마치기 전에는 이란을 공격해서는 안 된다고 말했고, 네타냐후 총리에게 이란 추가 공격을 승인하지 않았다고 답했다. 미 중부사령부는 전투 재개 준비 지시를 받았지만 공습 재개 명령은 내려지지 않았다(연합뉴스·한겨레·서울경제 보도).",
+     "en": "President Trump: in an Axios interview published on 30 Nov he said Israel should not attack Iran before it has formed a new government, and said he had not approved further strikes on Iran by Prime Minister Netanyahu. CENTCOM has been told to be ready to resume combat, but no order to resume strikes has been given (reported by Yonhap, Hankyoreh and Seoul Economic Daily).",
+     "v": "ok",
+     "src": [
+      "https://www.yna.co.kr/view/AKR20261130172951009",
+      "https://www.hani.co.kr/arti/international/international_general/1289876.html"
+     ]
+    },
     {
      "ko": "후티: 11월 29일 사우디 제다항·가스시설 등 사우디 안 5곳을 공격했다고 주장했고(독립 확인 안 됨), 같은 날 공항·항만 공격 중단 등을 담은 사우디 연합군과의 휴전 조건을 제시했다고 밝혔다(신화통신·TV조선·해사신문 보도).",
      "en": "Houthis: on 29 Nov they claimed strikes on five sites inside Saudi Arabia, including Jeddah port and a gas facility (claim not independently verified), and the same day set out terms for a ceasefire with the Saudi-led coalition, including a halt to attacks on airports and seaports (reported by Xinhua, TV Chosun and Haesa News).",
@@ -39,32 +66,6 @@
      "src": [
       "https://www.cbsnews.com/live-updates/iran-war-trump-us-threats-diplomacy-strait-of-hormuz/"
      ]
-    },
-    {
-     "ko": "11월 27일 마지드 무사비 혁명수비대 항공우주군 사령관은 X에 '적은 공중과 해상에서 우리의 행동을 기다려야 할 것'이라며 미국의 해상 봉쇄를 돌파하겠다고 주장했다(당사자 주장). 미국의 2차 봉쇄는 7월 14일부터 이어지고 있다.",
-     "en": "On 27 Nov IRGC Aerospace Force commander Majid Mousavi said on X that the enemy 'should await our action in the air and at sea' and vowed to break the US blockade (party claim). The second US blockade has been in place since 14 Jul.",
-     "v": "ok",
-     "src": [
-      "https://www.yna.co.kr/view/AKR20261128003300079",
-      "https://news.jkn.co.kr/post/1128532"
-     ]
-    },
-    {
-     "ko": "11월 26일 쿠웨이트에서 무인기 공격으로 이탈리아인 기술자 2명이 숨지고 2명이 다쳤다. 구테흐스 유엔 사무총장은 이란 소행으로 지목된 이 공격을 규탄하며 모든 당사자의 자제를 촉구했고, 이란은 관여를 부인했다.",
-     "en": "On 26 Nov a drone attack in Kuwait killed two Italian technicians and wounded two others. UN Secretary-General Guterres condemned the attack, which was blamed on Iran, and urged all parties to show restraint; Iran denied involvement.",
-     "v": "official",
-     "src": [
-      "https://www.cbsnews.com/live-updates/iran-war-trump-us-threats-diplomacy-strait-of-hormuz/"
-     ]
-    },
-    {
-     "ko": "한국 외교부: 11월 26일 조현 장관이 아라그치 이란 외교장관과 통화해 청해부대 임무 확대는 국민 보호와 경제 이익을 위한 조치이며 전쟁에 개입하지 않는다고 설명했다. 같은 날 국회 국방위원회는 청해부대 임무 구역 확대·파견 연장(2027년 12월 31일까지) 동의안을 의결했다.",
-     "en": "South Korea's foreign ministry: on 26 Nov Minister Cho Hyun told Iranian Foreign Minister Araghchi by phone that the expanded mission of the Cheonghae unit is to protect citizens and economic interests and does not mean involvement in the war. The same day the National Assembly defence committee approved extending the deployment, with a wider mission area, to 31 Dec 2027.",
-     "v": "official",
-     "src": [
-      "https://www.hani.co.kr/arti/politics/politics_general/1289334.html",
-      "https://www.yna.co.kr/view/AKR20261126138600001"
-     ]
     }
    ]
   },
@@ -73,9 +74,18 @@
    "level": "war",
    "ko": "러시아–우크라이나",
    "en": "Russia–Ukraine",
-   "status_ko": "전쟁 진행 중 · 11-29 젤렌스키 '현 전선 휴전 준비' 발언 · 11-25~26 키이우·7개 주 기반시설 공습 · 11-25 자포리자 원전 외부 전력 상실(IAEA 국지 휴전 협의) · 11-27 흑해 휴전 제안",
-   "status_en": "War ongoing · 29 Nov Zelenskyy says Ukraine is ready for a ceasefire along the current front line · 25–26 Nov strikes on infrastructure in Kyiv and seven regions · 25 Nov Zaporizhzhia nuclear plant loses off-site power (IAEA seeks local ceasefire) · 27 Nov Black Sea ceasefire proposal",
+   "status_ko": "전쟁 진행 중 · 11-29 젤렌스키 '현 전선 휴전 준비'·트럼프 '긍정적' 평가 · 11-30 크렘린 '3자 협상 연내 기대, 일정 미정' · 11-25~26 키이우·7개 주 기반시설 공습 · 11-25 자포리자 원전 외부 전력 상실",
+   "status_en": "War ongoing · 29 Nov Zelenskyy says Ukraine is ready for a ceasefire along the current front line; Trump calls it positive · 30 Nov Kremlin hopes for three-way talks this year, no date set · 25–26 Nov strikes on infrastructure in Kyiv and seven regions · 25 Nov Zaporizhzhia nuclear plant loses off-site power",
    "facts": [
+    {
+     "ko": "트럼프 미국 대통령: 11월 29일(현지시간) 젤렌스키 대통령의 '현 전선 기준 휴전' 제안을 긍정적이라고 평가했다. 크렘린 페스코프 대변인은 11월 30일 미·러·우 3자 협상의 연내 개최를 기대한다면서도 일정 합의는 없다고 밝혔다(The Defense Post·뉴스1 보도).",
+     "en": "President Trump: on 29 Nov (local time) he called President Zelenskyy's offer of a ceasefire along the current front line positive. On 30 Nov Kremlin spokesman Peskov said Moscow hopes the next US–Russia–Ukraine round of talks can be held this year but that no date has been agreed (reported by The Defense Post and News1).",
+     "v": "ok",
+     "src": [
+      "https://thedefensepost.com/2026/11/30/trump-zelensky-ceasefire-offer/",
+      "https://www.fnnews.com/news/202611301641548121"
+     ]
+    },
     {
      "ko": "젤렌스키 우크라이나 대통령: 11월 29일 현재 전선을 따라 휴전하는 것은 '매우 큰 타협'이지만 우크라이나는 받아들일 준비가 돼 있다고 말했다(TRT World·UA.NEWS·이데일리 보도). 러시아의 공식 수용 답변은 확인되지 않았다.",
      "en": "President Zelenskyy: on 29 Nov he said a ceasefire along the current front line would be a 'very big compromise' but that Ukraine is ready for it (reported by TRT World, UA.NEWS and Edaily). No formal Russian acceptance has been confirmed.",
@@ -117,14 +127,6 @@
      "v": "official",
      "src": [
       "https://www.newspim.com/news/view/20261127000087"
-     ]
-    },
-    {
-     "ko": "11월 22일 새벽 러시아 공격으로 키이우주 디메르의 5층 아파트가 일부 무너져 2명이 숨지고 어린이 2명을 포함한 11명이 실종됐다(인테르팍스·자유유럽방송). 같은 날 자포리자에서도 1명이 숨졌다.",
-     "en": "Early on 22 Nov a Russian strike partly collapsed a five-storey apartment block in Dymer, Kyiv region: two people were found dead and 11, including two children, were missing (Interfax, Radio Liberty). One person was killed in Zaporizhzhia the same day.",
-     "v": "ok",
-     "src": [
-      "https://www.aljazeera.com/news/2026/11/22/zelenskyy-urges-us-to-release-patriot-missiles"
      ]
     }
    ]
@@ -1333,6 +1335,6 @@
    }
   }
  ],
- "editorial_updated": "2026-11-30T09:56+09:00",
+ "editorial_updated": "2026-12-01T09:53+09:00",
  "disasters_checked": "2026-11-30T11:41"
 }
