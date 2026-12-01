@@ -72,6 +72,39 @@ class ContractTest(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     K.parse_page(payload,cat,now=NOW)
 
+    def test_official_seven_day_query_cap_one_window(self):
+        windows=K.plan_query_windows("2026-11-25","2026-12-01","goods")
+        self.assertEqual(len(windows),1)
+        self.assertEqual(windows[0]["from_kst"],"202611250000")
+        self.assertEqual(windows[0]["to_kst"],"202612012359")
+        self.assertEqual(windows[0]["days_inclusive"],7)
+
+    def test_eight_day_range_becomes_two_bounded_windows(self):
+        windows=K.plan_query_windows("2026-11-25","2026-12-02","services")
+        self.assertEqual(len(windows),2)
+        self.assertEqual([v["days_inclusive"] for v in windows],[7,1])
+        self.assertEqual(windows[1]["from_kst"],"202612020000")
+
+    def test_long_backfill_exceeding_five_windows_fails_closed(self):
+        with self.assertRaisesRegex(ValueError,"request_window_budget_exceeded"):
+            K.plan_query_windows("2026-11-01","2026-12-15","construction")
+
+    def test_invalid_window_or_category_does_not_build_api_query(self):
+        pairs=[("2026-12-02","2026-12-01","goods"),
+               ("2026-13-01","2026-13-02","goods"),
+               ("2026-12-01T00:00","2026-12-02","goods"),
+               ("2026-12-01","2026-12-02","unknown")]
+        for start,end,category in pairs:
+            with self.subTest(start=start,category=category):
+                with self.assertRaises(ValueError):
+                    K.plan_query_windows(start,end,category)
+
+    def test_all_four_categories_plan_without_network(self):
+        for kind in sorted(K.CATEGORIES):
+            x=K.plan_query_windows("2026-12-01","2026-12-01",kind)
+            self.assertEqual([kind],[v["category"] for v in x])
+            self.assertEqual(x[0]["days_inclusive"],1)
+
     def test_aware_deadline_is_not_relabelled_utc(self):
         x=K.normalize_notice(row(bidClseDt="2026-12-02T15:00:00+09:00"),"goods",now=NOW)
         self.assertEqual(x["deadline_at"],"2026-12-02T15:00:00+09:00")
