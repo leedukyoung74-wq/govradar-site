@@ -7,6 +7,7 @@
  - 의미 검수(내용이 출처와 맞는지)는 하지 않는다 — 그건 Claude/ChatGPT 표본 검수 몫.
 """
 import hashlib, json, re, sys, pathlib, urllib.request, ssl
+import datetime as dt
 
 HANGUL = re.compile(r"[가-힣]")
 PHONE = re.compile(r"01[016789][-. ]?\d{3,4}[-. ]?\d{4}")
@@ -135,6 +136,161 @@ def quality(v):
     return why
 
 
+# 2026-12-02 content-quality layer. It is deliberately scoped to submissions
+# dated on/after the new country-quality contract. Legacy reviewed snapshots
+# and pre-December unit-test fixtures retain their old schema expectations.
+DATE_IN_TEXT = re.compile(
+    r"(20\d{2})[-./](\d{1,2})[-./](\d{1,2})|"
+    r"(20\d{2})\s*년\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일"
+)
+NO_CHANGE_TEMPLATES = (
+    "공식 원문 기반 조달·정책 진입점 점검",
+    "공식 포털 진입점 점검",
+    "official-source procurement and policy entry-point review",
+)
+
+
+def revised_contract(asof):
+    try:
+        return dt.date.fromisoformat(asof) >= dt.date(2026, 12, 2)
+    except (TypeError, ValueError):
+        return False
+
+
+def submission_quality(iso, v, tr):
+    """Offline structural proof only; not proof that a publisher actually changed.
+
+    Keep this explicitly separate from live-source semantic fact checking.
+    Source links still require a real readback by the downstream reviewer.
+    """
+    errors = []
+    if not isinstance(v, dict) or not isinstance(tr, dict):
+        return ["나라·번역 자료 형식 오류"]
+    if not revised_contract(v.get("asof")):
+        return errors
+
+    for field in ("summary", "leader", "_change"):
+        x = v.get(field)
+        if not isinstance(x, str) or not HANGUL.search(x):
+            errors.append(f"{field} 한국어 본문 누락")
+    for field in ("agenda", "needs", "watch"):
+        x = v.get(field)
+        if not isinstance(x, list) or not x or any(
+            not isinstance(y, str) or not HANGUL.search(y) for y in x
+        ):
+            errors.append(f"{field} 한국어 항목 누락")
+    businesses = v.get("biz")
+    if not isinstance(businesses, list) or not 3 <= len(businesses) <= 4:
+        errors.append("biz 3~4개 필수")
+        businesses = []
+    for i, business in enumerate(businesses):
+        if not isinstance(business, dict):
+            errors.append(f"biz[{i}] 형식 오류")
+            continue
+        for field in ("title", "why", "target"):
+            value = business.get(field)
+            if not isinstance(value, str) or not HANGUL.search(value):
+                errors.append(f"biz[{i}].{field} 한국어 근거/제목 누락")
+    whys = [b.get("why") for b in businesses if isinstance(b, dict)]
+    if len(whys) != len(set(whys)):
+        errors.append("동일 국가 biz.why 재사용 금지")
+
+    en = v.get("en", {})
+    if not isinstance(en, dict):
+        errors.append("en 블록 형식 오류")
+        en = {}
+    for field in ("agenda", "needs", "watch", "biz"):
+        val = en.get(field)
+        if not isinstance(val, list) or len(val) != len(v.get(field) or []):
+            errors.append(f"en.{field} 한국어 개수와 불일치")
+
+    for lang in LANGS:
+        layer = tr.get(lang, {})
+        item = layer.get(iso) if isinstance(layer, dict) else None
+        if not isinstance(item, dict):
+            errors.append(f"{lang} {iso} 번역 누락")
+            continue
+        for short, target in (("s", 1), ("l", 1), ("a", len(v.get("agenda") or [])),
+                              ("n", len(v.get("needs") or [])), ("b", len(businesses)),
+                              ("w", len(businesses)), ("t", len(businesses))):
+            value = item.get(short)
+            seq = [value] if short in ("s", "l") else value
+            if (not isinstance(seq, list) or len(seq) != target
+                    or any(not isinstance(x, str) or not x.strip()
+                           or HANGUL.search(x) for x in seq)):
+                errors.append(f"{lang}.{short} 번역 길이/언어 오류")
+        # w = translated biz[].why, NEVER watch. String identity cannot
+        # prove semantics; however a copied watch/agenda/biz-title array
+        # demonstrates the wrong mapping and must always fail.
+        if isinstance(item.get("w"), list):
+            why_list = item["w"]
+            if len(set(why_list)) != len(why_list):
+                errors.append(f"{lang}.w 사업별 근거 번역 반복")
+            if any(why_list == item.get(field) for field in ("a", "n", "b", "t")):
+                errors.append(f"{lang}.w watch/제목/필요와 잘못 대응")
+
+    docs = v.get("sources")
+    if not isinstance(docs, list):
+        docs = []
+    urls, titles = [], []
+    for source in docs:
+        if not isinstance(source, dict):
+            continue
+        url, title = source.get("url"), source.get("title")
+        if isinstance(url, str):
+            urls.append(url)
+        if isinstance(title, str):
+            titles.append(title.strip())
+    if (len(docs) < 2 or len(set(urls)) < 2 or len(titles) < 2
+            or len(set(titles)) < 2):
+        errors.append("실제 서로 다른 근거 문서 2개 이상 필요")
+    official = set(urls)
+    for i, business in enumerate(businesses):
+        if isinstance(business, dict) and business.get("basis") not in official:
+            errors.append(f"biz[{i}].basis가 검증 출처에 없음")
+
+    summary = v.get("summary", "")
+    reference = v.get("asof", "")
+    try:
+        asof = dt.date.fromisoformat(reference)
+    except (TypeError, ValueError):
+        errors.append("asof 날짜 오류")
+        asof = dt.date(2026, 12, 2)
+    dates = []
+    if isinstance(summary, str):
+        for match in DATE_IN_TEXT.finditer(summary):
+            try:
+                y, m, d = (match.group(1), match.group(2), match.group(3)) if match.group(1) else (
+                    match.group(4), match.group(5), match.group(6))
+                dates.append(dt.date(int(y), int(m), int(d)))
+            except ValueError:
+                continue
+    if not any(dt.timedelta(0) <= asof - x <= dt.timedelta(days=90) for x in dates):
+        errors.append("summary에 최근 90일 날짜·사실 증빙 없음")
+    change = v.get("_change", "")
+    if (not isinstance(change, str) or len(change.strip()) < 25
+            or any(template in change.casefold() for template in NO_CHANGE_TEMPLATES)
+            or not re.search(r"\d", change)):
+        errors.append("_change 실질 변경사항 불충분(날짜만 갱신 불가)")
+    return errors
+
+
+def sentence_repeats(C):
+    """Block identical substantive Korean phrases even across two countries."""
+    shared = {}
+    for iso, item in C.items():
+        if not isinstance(item, dict) or not revised_contract(item.get("asof")):
+            continue
+        for key in ("agenda", "needs", "watch"):
+            for phrase in item.get(key) or []:
+                if isinstance(phrase, str) and phrase.strip():
+                    shared.setdefault(phrase.strip(), set()).add(iso)
+        for business in item.get("biz") or []:
+            if isinstance(business, dict) and isinstance(business.get("why"), str):
+                shared.setdefault(business["why"].strip(), set()).add(iso)
+    return {iso for group in shared.values() if len(group) >= 2 for iso in group}
+
+
 def template_repeats(C):
     """같은 파일 안 여러 나라가 같은 agenda·needs·watch 를 쓰면 틀 반복으로 본다."""
     sig = {}
@@ -179,11 +335,12 @@ def run(inbox, out, net=True):
             done.append(rep)
             continue
         ready = {"d1": {}, "tr": {L: {} for L in LANGS}, "tenders": []}
-        rep_tpl = template_repeats(C)
+        rep_tpl = template_repeats(C) | sentence_repeats(C)
         for iso, v in C.items():
             why = check_country(iso, v, tr, net)
             if isinstance(v, dict):
                 why += [w for w in quality(v) if w not in why]
+                why += [w for w in submission_quality(iso, v, tr) if w not in why]
             if iso in rep_tpl:
                 why.append("다른 나라와 agenda·needs·watch 가 똑같음(틀 반복)")
             rep["countries"][iso] = {"verdict": "PASS" if not why else "FAIL", "why": why}
