@@ -166,3 +166,24 @@ test("invalid and future GitHub history are blocked",async()=>{
     assert.equal(m.seen.filter(v=>v.method==="POST").length,0);
   }
 });
+
+test("twenty real-size metadata records still permit a bounded verified dispatch",async()=>{
+  const noise=Array.from({length:19},(_,i)=>({
+    created_at:new Date(NOW-(i+1)*60000).toISOString(),
+    status:"completed",conclusion:"skipped",event:"issue_comment",padding:"x".repeat(14000)
+  }));
+  const runs=[...noise,{created_at:"2026-12-01T02:00:00Z",status:"completed",
+    conclusion:"success",event:"schedule",padding:"x".repeat(14000)}];
+  const m=fixtures(old,runs);
+  const x=await run({ENABLE_DISPATCH:"true",GITHUB_ACTIONS_TOKEN:"TEST"},m.fetcher,NOW);
+  assert.equal(x.status,"WORKFLOW_DISPATCH_ACCEPTED_NOT_PUBLISHED");
+  assert.equal(m.seen.filter(v=>v.method==="POST").length,1);
+});
+test("oversized GitHub metadata response fails closed",async()=>{
+  const large=Array.from({length:20},(_,i)=>({created_at:new Date(NOW-(i+1)*60000).toISOString(),
+    status:"completed",conclusion:"skipped",padding:"y".repeat(30000)}));
+  const m=fixtures(old,large);
+  const x=await run({ENABLE_DISPATCH:"true",GITHUB_ACTIONS_TOKEN:"TEST"},m.fetcher,NOW);
+  assert.equal(x.status,"BLOCKED_NO_GITHUB_COOLDOWN_EVIDENCE");
+  assert.equal(m.seen.filter(v=>v.method==="POST").length,0);
+});
