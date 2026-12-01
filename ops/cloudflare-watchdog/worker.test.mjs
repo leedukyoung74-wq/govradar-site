@@ -8,7 +8,7 @@ const old = {
   cisa:{source_health:{ok:true,last_ok:"2026-11-30T14:00:00Z"}}
 };
 const fresh = {
-  official:{sources:{usgs:{ok:true}},usgs_fast_checked:"2026-12-01T13:55"},
+  official:{sources:{usgs:{ok:true}},usgs_fast_checked:"2026-12-01T13:15"},
   nws:{source_health:{ok:true,last_ok:"2026-12-01T04:15:00Z"}},
   cisa:{source_health:{ok:true,last_ok:"2026-12-01T04:15:00Z"}}
 };
