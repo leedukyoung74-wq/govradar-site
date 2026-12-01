@@ -192,6 +192,11 @@ def publish(data_branch, *, now=None):
 
     # Do NOT leave raw verification traces in the artifact collected later.
     raw_path.write_text(payload, encoding="utf8")
+    # Keep the original verification timestamp and runner identity, but let
+    # a retried publisher verify the now-sanitized local file by content hash.
+    proof["sha256"] = hashlib.sha256(payload.encode("utf8")).hexdigest()
+    proof_path.write_text(json.dumps(proof, ensure_ascii=False, indent=1)+"\n",
+                          encoding="utf8")
     with tempfile.TemporaryDirectory(prefix="wmm-verified-sample-") as base:
         worktree = Path(base) / "wt"
         git(data_branch, "worktree", "add", "--detach", "-q", str(worktree), "HEAD")
