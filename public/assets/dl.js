@@ -13,21 +13,29 @@ var GRDL = window.GRDL || (function () {
     vi: ["đóng", "chưa rõ giờ · xem thông báo", "giờ của bạn", "đã đóng", "giờ còn lại", "phút còn lại", "chưa rõ hạn chót · xem thông báo", "xác minh bị chậm · kiểm tra lần cuối", "xem thông báo"],
     id: ["tutup", "jam tidak disebut · cek pengumuman", "waktu Anda", "ditutup", "jam lagi", "menit lagi", "batas waktu tidak diketahui · cek pengumuman", "verifikasi tertunda · terakhir dicek", "cek pengumuman"]
   };
-  var RX = /^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})(?::\d{2}(?:\.\d+)?)?(Z|[+-]\d{2}:?\d{2})$/;
-  // state: "open" (exact time, still open) | "date_only" (date without time, kept until the day ends at UTC-12)
-  //        "closed" | "unknown" (no or impossible deadline). Only open and date_only count as open; unknown never does.
+  var RX = /^(\d{4}-\d{2}-\d{2})(?:[T ](\d{2}):(\d{2})(?::(\d{2})(?:\.(\d+))?)?)?(Z|[+-]\d{2}:?\d{2})?$/;
+  // Same strict calendar and clock validation as tools/deadline.py.
   var UNK = { state: "unknown", timed: false, ms: null, open: false, date: "", src: "", left: null };
   function info(at, d, now) {
     now = now == null ? Date.now() : now;
-    var m = RX.exec(String(at || ""));
-    if (m) {
-      var ms = Date.parse(at); if (isNaN(ms)) return UNK;
-      var off = m[4] === "Z" ? "+00:00" : (m[4].length === 5 ? m[4].slice(0, 3) + ":" + m[4].slice(3) : m[4]);
-      return { state: now < ms ? "open" : "closed", timed: true, ms: ms, open: now < ms, date: m[1], src: m[1] + " " + m[2] + ":" + m[3] + " (UTC" + off + ")", left: ms - now };
+    var m = RX.exec(String(at || d || "").trim());
+    if (!m || m[1].slice(0,4) === "0000") return UNK;
+    var noon = Date.parse(m[1] + "T12:00:00Z");
+    if (!Number.isFinite(noon) || new Date(noon).toISOString().slice(0,10) !== m[1]) return UNK;
+    if (m[2] != null && (+m[2] > 23 || +m[3] > 59 || +(m[4] || 0) > 59)) return UNK;
+    var z = m[6], off = "-12:00";
+    if (z === "Z") off = "+00:00";
+    else if (z) {
+      if (+z.slice(1,3) > 23 || +z.slice(-2) > 59) return UNK;
+      off = z.length === 5 ? z.slice(0,3) + ":" + z.slice(3) : z;
     }
-    var dd = /^\d{4}-\d{2}-\d{2}/.exec(String(at || d || ""));
-    if (dd) { var e = Date.parse(dd[0] + "T23:59:59-12:00"); if (isNaN(e) || new Date(Date.parse(dd[0] + "T12:00:00Z")).toISOString().slice(0, 10) !== dd[0]) return UNK; return { state: now < e ? "date_only" : "closed", timed: false, ms: e, open: now < e, date: dd[0], src: dd[0], left: e - now }; }
-    return UNK;
+    var timed = m[2] != null && !!z;
+    var clock = timed ? m[2]+":"+m[3]+":"+(m[4] || "00") : "23:59:59";
+    // Preserve minute-only dates and fractional seconds without inventing a timezone.
+    if (timed && m[5]) clock += "." + (m[5]+"000").slice(0,3);
+    var ms = Date.parse(m[1]+"T"+clock+off);
+    if (!Number.isFinite(ms)) return UNK;
+    return { state: now >= ms ? "closed" : (timed ? "open" : "date_only"), timed: timed, ms: ms, open: now < ms, date: m[1], src: timed ? m[1]+" "+m[2]+":"+m[3]+" (UTC"+off+")" : m[1], left: ms-now };
   }
   function days(i) { return i.left == null ? null : Math.floor(i.left / 864e5); }
   function mine(i, L) {
