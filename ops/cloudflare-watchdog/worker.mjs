@@ -50,19 +50,19 @@ async function jsonGet(url, fetcher, headers) {
 function jsonHeaders(token) {
   return {"Authorization":"Bearer " + token,
           "Accept":"application/vnd.github+json",
-          "X-GitHub-Api-Version":"2026-03-10",
+          "X-GitHub-Api-Version":"2022-11-28",
           "User-Agent":"WMM-GOVRADAR-free-watchdog/0.1"};
 }
 export async function run(env, fetcher = fetch, now = Date.now()) {
   const report = { status:"BLOCKED", checked_at_utc:new Date(now).toISOString(),
-                   mode:"OFF_BY_DEFAULT", requests_to_official_sources:0,
+                   mode:"OFF_BY_DEFAULT", public_snapshot_get_requests:0, official_agency_api_calls:0,
                    live_ingestion_changed:false, customer_posts:0,
                    paid_api_calls:0, workflow_dispatch_accepted:false };
   let data;
   try {
     const replies = await Promise.all(PATHS.map(path => jsonGet(ROOT+path, fetcher)));
     data = {official:replies[0], nws:replies[1], cisa:replies[2]};
-    report.requests_to_official_sources = PATHS.length;
+    report.public_snapshot_get_requests = PATHS.length;
   } catch {
     report.status = "BLOCKED_UNVERIFIED_SOURCE_FETCH";
     return report;
@@ -123,6 +123,20 @@ export async function run(env, fetcher = fetch, now = Date.now()) {
 }
 export default {
   scheduled(controller, env, ctx) {
-    ctx.waitUntil(run(env)); // Existing checked recovery workflow owns any data publication.
+    // Human-auditable but redacted status. No token, URL, response body, or
+    // original source records are logged; Cron acceptance ≠ published data.
+    ctx.waitUntil(run(env).then((r) => {
+      console.log(JSON.stringify({
+        check:"GOVRADAR_CRON_READ_ONLY_OR_BOUNDED_TRIGGER",
+        at:r.checked_at_utc,
+        status:r.status,
+        source_age_minutes:r.source_health?.ages_minutes || null,
+        public_snapshot_get_requests:r.public_snapshot_get_requests,
+        official_agency_api_calls:0,
+        workflow_dispatch_accepted:r.workflow_dispatch_accepted
+      }));
+    }).catch(() => {
+      console.error("GOVRADAR_CRON_BLOCKED_UNEXPECTED_ERROR");
+    }));
   }
 };
