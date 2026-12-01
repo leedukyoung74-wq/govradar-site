@@ -134,6 +134,21 @@ def decision(stamps, now, mode="fallback", scheduled=None, fallback=None,
             continue
         elapsed = now - started.astimezone(KST)
         if dt.timedelta(0) <= elapsed < RETRY_COOLDOWN:
+            # GitHub records a "success" when preflight succeeds even if its
+            # daily child was SKIPPED. That shell cannot hold up a missed PM
+            # recovery for three hours when NEITHER mandatory manifest proves
+            # a publication from this primary run. Protect in-flight runs
+            # and allow a 20-min CDN/runner-grace after completion; unknown
+            # metadata remains blocked rather than guessing success.
+            con = run.get("conclusion")
+            ended = run.get("status") == "completed" and con in (
+                "success", "failure", "cancelled", "timed_out")
+            waited = elapsed >= dt.timedelta(minutes=20)
+            both_published_since_primary = all(
+                stamps[k] >= started - dt.timedelta(minutes=2)
+                for k in ("tenders.json", "today.json"))
+            if ended and waited and not both_published_since_primary:
+                continue  # no complete publication: safe to apply later cooldown/cap
             return "RECENT_PRIMARY_DAILY_ATTEMPT", False
 
     recent_fallback = []
