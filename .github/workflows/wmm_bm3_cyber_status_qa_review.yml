@@ -1,0 +1,22 @@
+name: WMM BM3 R6 cyber contract QA (READ ONLY)
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/wmm_bm3_cyber_status_qa.py'
+      - 'scripts/test_wmm_bm3_cyber_status_qa.py'
+      - '.github/workflows/wmm_bm3_cyber_status_qa_review.yml'
+permissions:
+  contents: read
+jobs:
+  cyber_contract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Offline contract regression
+        run: python3 scripts/test_wmm_bm3_cyber_status_qa.py
+      - name: Single public status GET, no auth probe
+        run: python3 scripts/wmm_bm3_cyber_status_qa.py
