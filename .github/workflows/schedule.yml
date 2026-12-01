@@ -47,7 +47,8 @@ jobs:
             /feeds/today.json
       - name: Check date and dedup policy offline
         run: python3 -m unittest discover -s control/ops/tests -p 'test_wmm_daily_gap_due.py' -v
-      # Use actual KST execution time, not the nominal cron event: GitHub can delay AM events past 17:00.\n      - name: Official scheduled attempt only when current KST collection slot is due
+      # Use actual KST execution time, not the nominal cron event: GitHub can delay AM events past 17:00.
+      - name: Official scheduled attempt only when current KST collection slot is due
         if: github.event_name == 'schedule'
         id: scheduled
         run: python3 control/ops/wmm_daily_gap_due.py --mode scheduled --slot "auto" --data data_branch
