@@ -37,6 +37,13 @@ class HomeTenderTruth(unittest.TestCase):
         self.assertIn("t['k_tend']",build)
         self.assertIn('kp-u',build)
         self.assertIn("data/feeds/today.json",build)
+    def test_no_javascript_still_shows_collection_timestamp(self):
+        src=(ROOT/"pages3.py").read_text(encoding="utf8")
+        self.assertIn('initial_update = (s[13]',src)
+        self.assertIn('_html.escape(',src)
+        self.assertIn('id="td-up">{initial_update}',src)
+        self.assertIn('$(\"td-up\").textContent=',src)
+
     def test_no_unapproved_customer_action_or_new_api(self):
         src=(ROOT/"pages3.py").read_text(encoding="utf8")
         tree=ast.parse(src)
