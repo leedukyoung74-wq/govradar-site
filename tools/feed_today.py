@@ -120,12 +120,11 @@ def iso_date(v):
         except ValueError: pass
     return ""
 
-def public_source_state(name, record):
-    """Public coverage label, not merely whether the provider HTTP call succeeded.
-
-    Preserve raw ingestion status separately. Historical samples are not current
-    opportunities, and bounded US pagination is not comprehensive US coverage.
-    """
+def public_source_state(name, record, now=None):
+    """Separate provider success, archival provenance and independent freshness."""
+    now = now or NOW
+    if not isinstance(record, dict):
+        return "ERROR"
     raw = str(record.get("state") or "UNKNOWN")
     if raw in ("SUCCESS", "EMPTY_SUCCESS", "PARTIAL"):
         if (name == "DAPA (Korea)" and
@@ -133,11 +132,25 @@ def public_source_state(name, record):
                 record.get("date_filter_verified") is False and
                 record.get("kept", 0) in (0, "0")):
             return "HISTORICAL_ONLY"
+        # A success from 31 hours ago cannot be displayed as CURRENT merely
+        # because another source refreshed the homepage five minutes ago.
+        if not _is_recent(record.get("last_success"), now):
+            return "STALE"
         if (name == "SAM.gov (US)" and
                 (record.get("coverage_partial") is True or
                  record.get("coverage") == "BOUNDED_PAGES_NOT_ALL_US_NOTICES")):
             return "PARTIAL"
     return raw
+
+
+def official_source_state(record, now=None):
+    """Per-agency last_ok, not shared hz/official.json 'checked' timestamp."""
+    now = now or NOW
+    if not isinstance(record, dict) or record.get("ok") is not True:
+        return "ERROR"
+    if not _is_recent(record.get("last_ok"), now, naive_zone=KST):
+        return "STALE"
+    return "SUCCESS"
 
 
 def build():
@@ -163,13 +176,13 @@ def build():
     src = []
     for k, v in (load("feeds/sources_status.json") or {}).items():
         if not isinstance(v, dict) or v.get("state") == "SKIPPED": continue
-        src.append({"name": k, "state": public_source_state(k, v),
+        src.append({"name": k, "state": public_source_state(k, v, NOW),
                     "ingestion_state": v.get("state", "UNKNOWN"),
                     "coverage": v.get("coverage"),
                     "data_freshness": v.get("data_freshness"),
                     "kept": v.get("kept", 0), "new": v.get("new_today", 0)})
     for k, v in (off.get("sources") or {}).items():
-        src.append({"name": k.upper(), "state": "SUCCESS" if v.get("ok") else "ERROR", "kept": v.get("n", 0), "new": None})
+        src.append({"name": k.upper(), "state": official_source_state(v, NOW), "kept": v.get("n", 0), "new": None})
     for f, nm in (("feeds/econ.json", "World Bank indicators / FX"), ("feeds/sanctions.json", "Sanctions lists")):
         s = load(f).get("src") or {}
         if s: src.append({"name": nm, "state": "SUCCESS" if all(x.get("ok") for x in s.values()) else ("PARTIAL" if any(x.get("ok") for x in s.values()) else "ERROR"), "kept": None, "new": None})
