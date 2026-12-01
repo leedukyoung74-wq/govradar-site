@@ -165,6 +165,13 @@ jobs:
       - name: Persist current site probe PASS or FAIL to data branch
         if: ${{ always() && inputs.task == 'daily' && !inputs.dry_run && steps.publish_feeds.outcome == 'success' }}
         run: python3 tools/publish_site_check.py data_branch
+      # Sample verification runs AFTER primary feed publication. Previously
+      # the public verify_samples.json remained stuck at historical dates.
+      # Publish redacted outcomes with a checked_at and catalogue link only
+      # when the provider source catalogue did not change during validation.
+      - name: Persist redacted official notice sample evidence
+        if: ${{ always() && inputs.task == 'daily' && !inputs.dry_run && steps.publish_feeds.outcome == 'success' }}
+        run: python3 tools/publish_verify_samples.py data_branch
       - name: Summarize any optional collector failure without suppressing the publish evidence
         if: ${{ always() && inputs.task == 'daily' }}
         run: |
@@ -181,7 +188,7 @@ jobs:
             data_branch/feeds/tenders.json
             data_branch/hz/official.json
             data_branch/feeds/sources_status.json
-            data_branch/feeds/verify_samples.json
+            review-evidence/verified_samples_safe.json
             data_branch/feeds/site_check.json
             data_branch/feeds/sources_registry.json
             review-evidence/world-source-coverage.json
