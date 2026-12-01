@@ -6,6 +6,7 @@ const ROOT = "https://raw.githubusercontent.com/leedukyoung74-wq/govradar-site/d
 const API = "https://api.github.com/repos/leedukyoung74-wq/govradar-site/actions/workflows/wmm_official_gap_recovery.yml/";
 const PATHS = ["official.json", "nws_active.json", "cisa_kev.json"];
 const MAX_BYTES = 150000;
+const MAX_GITHUB_METADATA_BYTES = 400000; // GitHub 20 full run records may exceed 150 KB
 const MIN_REDISPATCH_MS = 45 * 60000;
 const CLOCK_SKEW_MS = 5 * 60000;
 function parseStamp(value, assumeKst) {
@@ -37,14 +38,14 @@ export function assess(data, now) {
     }
   };
 }
-async function jsonGet(url, fetcher, headers) {
+async function jsonGet(url, fetcher, headers, limit = MAX_BYTES) {
   const res = await fetcher(url, {method:"GET", headers:headers || {"Accept":"application/json"},
                                   redirect:"error", signal:AbortSignal.timeout(12000)});
   if (res.status !== 200) throw Error("non_200");
   const len = Number(res.headers?.get("content-length") || "0");
-  if (len > MAX_BYTES) throw Error("body_too_large");
+  if (len > limit) throw Error("body_too_large");
   const raw = await res.text();
-  if (raw.length > MAX_BYTES) throw Error("body_too_large");
+  if (raw.length > limit) throw Error("body_too_large");
   return JSON.parse(raw);
 }
 function jsonHeaders(token) {
@@ -89,7 +90,7 @@ export async function run(env, fetcher = fetch, now = Date.now()) {
   const headers = jsonHeaders(token);
   let records;
   try {
-    const response = await jsonGet(API+"runs?per_page=20",fetcher,headers);
+    const response = await jsonGet(API+"runs?per_page=20",fetcher,headers,MAX_GITHUB_METADATA_BYTES);
     records = response.workflow_runs;
     if (!Array.isArray(records)) throw Error("invalid_metadata");
   } catch {
