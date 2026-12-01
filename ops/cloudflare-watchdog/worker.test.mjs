@@ -100,11 +100,13 @@ test("GitHub API GET failure blocks writes",async()=>{
 test("scheduled handler writes only redacted summary and uses waitUntil",async()=>{
   const originalFetch=globalThis.fetch;
   const originalLog=console.log;
+  const originalNow=Date.now;
   const {fetcher}=fixtures(fresh);
   const captured=[];
   const tasks=[];
   try {
     globalThis.fetch=fetcher;
+    Date.now=()=>NOW;
     console.log=(str)=>captured.push(str);
     watchdog.scheduled({}, {}, {waitUntil(p){tasks.push(p);}});
     assert.equal(tasks.length,1);
@@ -118,6 +120,7 @@ test("scheduled handler writes only redacted summary and uses waitUntil",async()
     assert.ok(!captured[0].includes("GITHUB_ACTIONS_TOKEN"));
   } finally {
     globalThis.fetch=originalFetch;
+    Date.now=originalNow;
     console.log=originalLog;
   }
 });
