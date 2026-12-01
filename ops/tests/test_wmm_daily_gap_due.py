@@ -195,6 +195,40 @@ class DailyMissedOnlyTests(unittest.TestCase):
         self.assertEqual(P.decision(morning, now, "fallback", recent, [], 400),
                          ("RECENT_PRIMARY_DAILY_ATTEMPT", False))
 
+    def test_completed_scheduled_shell_without_publication_releases_after_grace(self):
+        morning=stamps("2026-12-01T03:26:00Z")
+        scheduled=[run("2026-12-01T09:51:53Z", 46620779408, "schedule", "success")]
+        now=dt.datetime(2026,12,1,20,10,tzinfo=P.KST)
+        self.assertEqual(P.decision(morning,now,"fallback",scheduled,[],250),
+                         ("MISSING_PM_SLOT_AND_SAFE_TO_COLLECT",True))
+
+    def test_completed_primary_shell_waits_20_minutes_even_if_no_new_data(self):
+        morning=stamps("2026-12-01T03:26:00Z")
+        scheduled=[run("2026-12-01T09:51:53Z", 46620779408, "schedule", "success")]
+        now=dt.datetime(2026,12,1,19,0,tzinfo=P.KST)
+        self.assertEqual(P.decision(morning,now,"fallback",scheduled,[],250),
+                         ("RECENT_PRIMARY_DAILY_ATTEMPT",False))
+
+    def test_unknown_or_still_running_primary_never_bypasses_cooldown(self):
+        morning=stamps("2026-12-01T03:26:00Z")
+        now=dt.datetime(2026,12,1,20,10,tzinfo=P.KST)
+        unknown=run("2026-12-01T09:51:53Z",300,"schedule",None)
+        active=run("2026-12-01T09:51:53Z",301,"schedule","success")
+        active["status"]="in_progress"
+        for attempted in (unknown,active):
+            with self.subTest(attempt=attempted["id"]):
+                self.assertEqual(
+                    P.decision(morning,now,"fallback",[attempted],[],250),
+                    ("RECENT_PRIMARY_DAILY_ATTEMPT",False))
+
+    def test_partial_manifest_update_cannot_fake_primary_publish_success(self):
+        morning=stamps("2026-12-01T03:26:00Z")
+        morning["tenders.json"]=P.read_utc("2026-12-01T10:05:00Z")
+        scheduled=[run("2026-12-01T09:51:53Z",400,"schedule","success")]
+        now=dt.datetime(2026,12,1,20,10,tzinfo=P.KST)
+        self.assertEqual(P.decision(morning,now,"fallback",scheduled,[],250),
+                         ("MISSING_PM_SLOT_AND_SAFE_TO_COLLECT",True))
+
     def test_pm_backup_respects_two_attempt_cap_and_owner_noise(self):
         morning = stamps("2026-12-01T03:26:00Z")
         now = dt.datetime(2026, 12, 1, 23, 30, tzinfo=P.KST)
