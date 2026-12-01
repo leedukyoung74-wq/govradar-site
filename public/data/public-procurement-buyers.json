@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-01T03:58:03.155758+00:00",
+  "generated_at_utc": "2026-12-01T04:31:23.224302+00:00",
   "type": "source_backed_public_procurement_organisations",
   "not_commercial_buyer_directory": true,
   "disclaimer_ko": "공식 공개 조달공고의 발주기관 목록입니다. 상업 수입 바이어·거래 의사·연락처 또는 현재 입찰 가능 상태를 보증하지 않습니다. 원문에서 재확인하세요.",
@@ -4164,19 +4164,6 @@
           "title": "2ND QTR FY27 – FRUITS AND VEGETABLES - PETERSBURG",
           "deadline": "2026-12-01",
           "notice_url": "https://sam.gov/workspace/contract/opp/58bc2c58f6ac49f79f75c75925aeb959/view",
-          "source": "SAM.gov (US)"
-        }
-      ]
-    },
-    {
-      "country_iso": "US",
-      "procurement_entity": "STATE, DEPARTMENT OF.STATE, DEPARTMENT OF.US EMBASSY MANILA",
-      "source_backed_notice_count": 1,
-      "notices": [
-        {
-          "title": "SUPPLY AND DELIVERY OF FUEL FOR GENERATORS",
-          "deadline": "2026-12-01",
-          "notice_url": "https://sam.gov/workspace/contract/opp/660c97a8a9f644af817388dd29c86687/view",
           "source": "SAM.gov (US)"
         }
       ]
