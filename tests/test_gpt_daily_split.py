@@ -37,4 +37,27 @@ class T(unittest.TestCase):
         d = sample(); d["kind"] = "x"; d["date"] = "22-11-2026"
         r = gs.split(doc(d), tempfile.mkdtemp()); self.assertEqual(r["status"], "SCHEMA_FAIL"); self.assertEqual(len(r["errors"]), 2)
 
+    def test_replay_recovers_same_hash_into_clean_staging(self):
+        with tempfile.TemporaryDirectory() as root:
+            root = pathlib.Path(root)
+            seen = root / "seen.json"
+            first = gs.split(doc(sample()), root / "first", seen)
+            self.assertEqual(first["stage"], "SPLIT_ONLY")
+            result = gs.split(doc(sample()), root / "second", seen, replay=True)
+            self.assertEqual(result["sha256"], first["sha256"])
+            self.assertTrue(result["replayed"])
+            self.assertTrue((root / "second/country/GPT_COUNTRY_20261122.json").exists())
+
+    def test_nodata_not_marked_seen(self):
+        with tempfile.TemporaryDirectory() as root:
+            root = pathlib.Path(root); seen = root / "seen.json"
+            data = sample(); data["country"]["countries"] = {}; data["hazard"] = {}; data["official_directory_updates"] = {}
+            self.assertEqual(gs.split(doc(data), root, seen)["status"], "NODATA")
+            self.assertFalse(seen.exists())
+
+    def test_invalid_json_objects_and_calendar_dates(self):
+        for data in ([], {"kind":"wmm_govradar_daily","date":"2026-02-30"}, {"kind":"wmm_govradar_daily","date":"2026-11-22","country":[1]}):
+            with tempfile.TemporaryDirectory() as root:
+                self.assertEqual(gs.split(doc(data), root)["status"], "SCHEMA_FAIL")
+
 if __name__ == "__main__": unittest.main()
