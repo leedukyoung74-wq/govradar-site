@@ -74,5 +74,48 @@ class TenderVerificationRotation(unittest.TestCase):
         self.assertEqual(rows, [])
         self.assertEqual(counts["dropped_closed"], 1)
 
+class SourceCoverageTests(unittest.TestCase):
+    def test_dapa_bounded_historical_sample_is_partial(self):
+        import feed_more as FM
+        xml = "<response><body><totalCount>1001</totalCount><items><item><seqn>1</seqn><bidTo>2019-04-09</bidTo></item></items></body></response>"
+        def get(source, *args, **kwargs):
+            FM.stat(source)["requests"] += 1
+            return xml
+        with patch.object(FM, "STATS", {}), patch.object(FM, "_get", get), patch.dict(os.environ, {"DAPA_KEY": "fixture-only"}):
+            self.assertEqual(FM.dapa(), [])
+            st = FM.stat("DAPA (Korea)")
+            self.assertEqual(st["requests"], 2)
+            self.assertEqual(st["data_freshness"], "HISTORICAL_SAMPLE")
+            self.assertTrue(st["coverage_partial"])
+            self.assertEqual(FT.classify_state(st), "PARTIAL")
+
+    def test_sam_selection_cap_is_partial_even_when_page_complete(self):
+        import json
+        import feed_more as FM
+        date = (dt.date.today() + dt.timedelta(days=7)).isoformat()
+        rows = [{"noticeId": str(i), "title": "Fixture tender " + str(i),
+                 "active": "Yes", "responseDeadLine": date,
+                 "uiLink": "https://sam.gov/opp/" + str(i)} for i in range(81)]
+        def get(source, *args, **kwargs):
+            FM.stat(source)["requests"] += 1
+            return json.dumps({"totalRecords": len(rows), "opportunitiesData": rows})
+        with patch.object(FM, "STATS", {}), patch.object(FM, "_get", get), patch.dict(os.environ, {"SAM_KEY": "fixture-only"}):
+            self.assertEqual(len(FM.sam()), 80)
+            st = FM.stat("SAM.gov (US)")
+            self.assertEqual(st["requests"], 1)
+            self.assertTrue(st["coverage_partial"])
+            self.assertEqual(st["filtered"]["source-cap"], 1)
+            self.assertEqual(FT.classify_state(st), "PARTIAL")
+
+    def test_invalid_clock_or_offset_is_not_open(self):
+        import feed_more as FM
+        for raw in ("2026-12-03T99:00:00Z", "2026-12-03T99:00:00",
+                    "2026-12-03T12:00:00+24:00", "2026-12-03T12:00:00+01:99",
+                    "2026-12-03T12:00:99Z"):
+            with self.subTest(raw=raw):
+                self.assertEqual(FM.parse_deadline(raw), (None, None))
+        self.assertEqual(FM.parse_deadline("2026-12-03T12:30:00")[0], dt.date(2026, 12, 3))
+        self.assertIsNotNone(FM.parse_deadline("2026-12-03T12:30:00Z")[1])
+
 if __name__ == "__main__":
     unittest.main()
