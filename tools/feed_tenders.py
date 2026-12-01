@@ -174,6 +174,20 @@ STALE_MAX_H, VERIFY_CAP = 48, 40
 
 def _key(x): return (x.get("source"), x.get("sid") or x.get("url"))
 
+def verification_order(notice):
+    """Oldest last attempt or confirmation first; no attempt is not a verification."""
+    def valid_stamp(value):
+        if not isinstance(value, str):
+            return ""
+        try:
+            return datetime.datetime.strptime(value, "%Y-%m-%dT%H:%MZ").strftime("%Y-%m-%dT%H:%MZ")
+        except ValueError:
+            return ""
+    last = max(valid_stamp(notice.get("last_verify_attempt_at")),
+               valid_stamp(notice.get("last_verified_at")))
+    return (last, str(notice.get("sid") or notice.get("url") or ""))
+
+
 def carry(nm_, got, state, prev, now, stamp, lookup, budget):
     """Returns (items to add, counts). lookup(x) -> verify_samples.official_record(x) (dict).
     Verification grades kept on each item ("verify"):
@@ -190,15 +204,17 @@ def carry(nm_, got, state, prev, now, stamp, lookup, budget):
     have = {_key(x) for x in got} | {x.get("url") for x in got}
     out = []
     norm = lambda t: re.sub(r"\W+", " ", str(t or "").lower()).strip()[:40]
-    for x in prev.values():
-        if x.get("source") != nm_ or _key(x) in have or x.get("url") in have: continue
+    candidates = (x for x in prev.values()
+                  if x.get("source") == nm_ and _key(x) not in have and x.get("url") not in have)
+    for x in sorted(candidates, key=verification_order):
         if not DL.is_open(x, now): c["dropped_closed"] += 1; continue
         x = dict(x); r = None
-        # Optional second budget slot is a monotonic wall-clock deadline shared
-        # across all sources. When exhausted, carry stays STALE, never verified.
+        # Optional second budget slot is this source's monotonic deadline.
+        # When exhausted, carry stays STALE, never verified.
         can_verify = budget[0] > 0 and (len(budget) < 2 or _clock.monotonic() < budget[1])
         if can_verify:
             budget[0] -= 1; c["verify_lookups"] += 1
+            x["last_verify_attempt_at"] = stamp
             try: r = lookup(x)
             except Exception: r = None
         if r and r.get("ok") and norm(r.get("title")) == norm(x.get("title")):
