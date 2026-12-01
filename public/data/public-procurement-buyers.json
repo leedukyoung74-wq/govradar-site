@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-11-30T09:38:55.661827+00:00",
+  "generated_at_utc": "2026-12-01T02:15:52.673866+00:00",
   "type": "source_backed_public_procurement_organisations",
   "not_commercial_buyer_directory": true,
   "disclaimer_ko": "공식 공개 조달공고의 발주기관 목록입니다. 상업 수입 바이어·거래 의사·연락처 또는 현재 입찰 가능 상태를 보증하지 않습니다. 원문에서 재확인하세요.",
@@ -299,43 +299,6 @@
           "deadline": "2027-01-27",
           "notice_url": "https://ted.europa.eu/en/notice/-/detail/783731-2026",
           "source": "EU TED"
-        }
-      ]
-    },
-    {
-      "country_iso": "US",
-      "procurement_entity": "JUSTICE, DEPARTMENT OF.FEDERAL PRISON SYSTEM / BUREAU OF PRISONS.FCI THREE RIVERS",
-      "source_backed_notice_count": 5,
-      "notices": [
-        {
-          "title": "FCI Three Rivers FY27 Q2 Milk",
-          "deadline": "2026-11-30",
-          "notice_url": "https://sam.gov/workspace/contract/opp/09d3afe684234b37ac0d4f7e7bd42643/view",
-          "source": "SAM.gov (US)"
-        },
-        {
-          "title": "FCI THREE RIVERS - Q2 FY27 - FRUIT",
-          "deadline": "2026-11-30",
-          "notice_url": "https://sam.gov/workspace/contract/opp/0a7e2436bcec4a05901f9fd8a5324ba4/view",
-          "source": "SAM.gov (US)"
-        },
-        {
-          "title": "FCI THREE RIVERS - Q2 FY27 NATIONAL MENU",
-          "deadline": "2026-11-30",
-          "notice_url": "https://sam.gov/workspace/contract/opp/0d7044da791f4bbc891c5aa2f23950b3/view",
-          "source": "SAM.gov (US)"
-        },
-        {
-          "title": "FCI THREE RIVERS - Q2 FY27 NATIONAL MENU - EGGS",
-          "deadline": "2026-11-30",
-          "notice_url": "https://sam.gov/workspace/contract/opp/110b712339184f48be08a5a7404e77e8/view",
-          "source": "SAM.gov (US)"
-        },
-        {
-          "title": "FCI Three Rivers - FY27 Q2 Bread",
-          "deadline": "2026-11-30",
-          "notice_url": "https://sam.gov/workspace/contract/opp/29eab6bda6644707829957307f36693b/view",
-          "source": "SAM.gov (US)"
         }
       ]
     },
@@ -644,31 +607,6 @@
       ]
     },
     {
-      "country_iso": "MK",
-      "procurement_entity": "PHI UNIVERSITY CLINIC FOR CARDIOLOGY AND CARDIOVASCULAR SURGERY NATIONAL CENTER FOR CARDIOVASCULAR DISEASES",
-      "source_backed_notice_count": 3,
-      "notices": [
-        {
-          "title": "Medical equipments, pharmaceuticals and personal care products – OCT catheters",
-          "deadline": "2026-11-30",
-          "notice_url": "https://ted.europa.eu/en/notice/-/detail/759971-2026",
-          "source": "EU TED"
-        },
-        {
-          "title": "Electricity – Electrical energy",
-          "deadline": "2026-11-30",
-          "notice_url": "https://ted.europa.eu/en/notice/-/detail/762846-2026",
-          "source": "EU TED"
-        },
-        {
-          "title": "Medical equipments, pharmaceuticals and personal care products – Integrated systemic perfusion system designed for an extracorporeal circulation machine.",
-          "deadline": "2026-12-07",
-          "notice_url": "https://ted.europa.eu/en/notice/-/detail/778035-2026",
-          "source": "EU TED"
-        }
-      ]
-    },
-    {
       "country_iso": "MW",
       "procurement_entity": "Department of Economic Planning and Development",
       "source_backed_notice_count": 3,
@@ -816,25 +754,6 @@
           "deadline": "2027-01-14",
           "notice_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00480877",
           "source": "World Bank"
-        }
-      ]
-    },
-    {
-      "country_iso": "DK",
-      "procurement_entity": "Danish Ministry of Defence Acquisition and Logistics Organisation",
-      "source_backed_notice_count": 2,
-      "notices": [
-        {
-          "title": "Installation services (except software) – El- og Smedearbejde til Forsvarets sejlende enheder",
-          "deadline": "2026-11-30",
-          "notice_url": "https://ted.europa.eu/en/notice/-/detail/763160-2026",
-          "source": "EU TED"
-        },
-        {
-          "title": "Installation services (except software) – El- og Smedearbejde til Forsvarets sejlende enheder",
-          "deadline": "2026-11-30",
-          "notice_url": "https://ted.europa.eu/en/notice/-/detail/790739-2026",
-          "source": "EU TED"
         }
       ]
     },
@@ -1257,25 +1176,6 @@
       ]
     },
     {
-      "country_iso": "SE",
-      "procurement_entity": "HALMSTADS KOMMUN",
-      "source_backed_notice_count": 2,
-      "notices": [
-        {
-          "title": "Financial leasing services – Finansiell leasing",
-          "deadline": "2026-12-01",
-          "notice_url": "https://ted.europa.eu/en/notice/-/detail/757015-2026",
-          "source": "EU TED"
-        },
-        {
-          "title": "Construction work – Entreprenad Tullkammarkajen",
-          "deadline": "2026-12-18",
-          "notice_url": "https://ted.europa.eu/en/notice/-/detail/757708-2026",
-          "source": "EU TED"
-        }
-      ]
-    },
-    {
       "country_iso": "SV",
       "procurement_entity": "Ministry of Education",
       "source_backed_notice_count": 2,
@@ -1509,19 +1409,6 @@
     },
     {
       "country_iso": "BD",
-      "procurement_entity": "Department of Environment",
-      "source_backed_notice_count": 1,
-      "notices": [
-        {
-          "title": "Development of Turtle Hatchery for Conservation",
-          "deadline": "2026-11-29",
-          "notice_url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00481750",
-          "source": "World Bank"
-        }
-      ]
-    },
-    {
-      "country_iso": "BD",
       "procurement_entity": "Department of Youth Development",
       "source_backed_notice_count": 1,
       "notices": [
@@ -1568,19 +1455,6 @@
           "title": "Research and experimental development services – Assistance mechanism on Maritime Spatial Planning (MSP)",
           "deadline": "2027-01-18",
           "notice_url": "https://ted.europa.eu/en/notice/-/detail/779622-2026",
-          "source": "EU TED"
-        }
-      ]
-    },
-    {
-      "country_iso": "BE",
-      "procurement_entity": "European Commission, DG BUDG - Budget",
-      "source_backed_notice_count": 1,
-      "notices": [
-        {
-          "title": "Belgium, Latvia, Germany, Spain, France, Poland, Sweden, Finland, Romania, Denmark, Italy, Ireland, Luxembourg, Slovakia, Portugal, Netherlands, Hungary, Malta, Greece, Austria, Slovenia, Estonia – Accounting and auditin",
-          "deadline": "2026-11-30",
-          "notice_url": "https://ted.europa.eu/en/notice/-/detail/778712-2026",
           "source": "EU TED"
         }
       ]
@@ -2127,19 +2001,6 @@
           "title": "Wagon Wheelsets Overhaul (ITT)",
           "deadline": "2026-12-07",
           "notice_url": "https://www.find-tender.service.gov.uk/Notice/108620-2026",
-          "source": "UK Find a Tender"
-        }
-      ]
-    },
-    {
-      "country_iso": "GB",
-      "procurement_entity": "Gloucestershire County Council",
-      "source_backed_notice_count": 1,
-      "notices": [
-        {
-          "title": "Gloucestershire County Council Supported Accommodation at Trevone House (Updated)",
-          "deadline": "2026-11-30",
-          "notice_url": "https://www.find-tender.service.gov.uk/Notice/110003-2026",
           "source": "UK Find a Tender"
         }
       ]
@@ -3056,13 +2917,13 @@
     },
     {
       "country_iso": "MK",
-      "procurement_entity": "PHI Institute of Public Health of Republic of North Macedonia Skopje",
+      "procurement_entity": "PHI UNIVERSITY CLINIC FOR CARDIOLOGY AND CARDIOVASCULAR SURGERY NATIONAL CENTER FOR CARDIOVASCULAR DISEASES",
       "source_backed_notice_count": 1,
       "notices": [
         {
-          "title": "Laboratory, optical and precision equipments (excl. glasses) – Supply of laboratory consumables",
-          "deadline": "2026-11-30",
-          "notice_url": "https://ted.europa.eu/en/notice/-/detail/765125-2026",
+          "title": "Medical equipments, pharmaceuticals and personal care products – Integrated systemic perfusion system designed for an extracorporeal circulation machine.",
+          "deadline": "2026-12-07",
+          "notice_url": "https://ted.europa.eu/en/notice/-/detail/778035-2026",
           "source": "EU TED"
         }
       ]
@@ -3089,19 +2950,6 @@
           "title": "Medical consumables – Laboratory consumables",
           "deadline": "2026-12-14",
           "notice_url": "https://ted.europa.eu/en/notice/-/detail/790777-2026",
-          "source": "EU TED"
-        }
-      ]
-    },
-    {
-      "country_iso": "MK",
-      "procurement_entity": "Public Entreprise for State Roads - Skopje",
-      "source_backed_notice_count": 1,
-      "notices": [
-        {
-          "title": "Office and computing machinery, equipment and supplies except furniture and software packages – Rolls for fiscal printers",
-          "deadline": "2026-11-30",
-          "notice_url": "https://ted.europa.eu/en/notice/-/detail/757621-2026",
           "source": "EU TED"
         }
       ]
@@ -3141,19 +2989,6 @@
           "title": "Medical equipments, pharmaceuticals and personal care products – Repair and servising",
           "deadline": "2026-12-11",
           "notice_url": "https://ted.europa.eu/en/notice/-/detail/789153-2026",
-          "source": "EU TED"
-        }
-      ]
-    },
-    {
-      "country_iso": "MK",
-      "procurement_entity": "University of Tetovo",
-      "source_backed_notice_count": 1,
-      "notices": [
-        {
-          "title": "Office and computing machinery, equipment and supplies except furniture and software packages – Purchase of computers, monitors, routers and SSD drives",
-          "deadline": "2026-11-30",
-          "notice_url": "https://ted.europa.eu/en/notice/-/detail/757848-2026",
           "source": "EU TED"
         }
       ]
@@ -3479,6 +3314,19 @@
           "title": "Food, beverages, tobacco and related products – Livsmedel Grossist 2027",
           "deadline": "2026-12-22",
           "notice_url": "https://ted.europa.eu/en/notice/-/detail/766266-2026",
+          "source": "EU TED"
+        }
+      ]
+    },
+    {
+      "country_iso": "SE",
+      "procurement_entity": "HALMSTADS KOMMUN",
+      "source_backed_notice_count": 1,
+      "notices": [
+        {
+          "title": "Construction work – Entreprenad Tullkammarkajen",
+          "deadline": "2026-12-18",
+          "notice_url": "https://ted.europa.eu/en/notice/-/detail/757708-2026",
           "source": "EU TED"
         }
       ]
@@ -3875,45 +3723,6 @@
     },
     {
       "country_iso": "US",
-      "procurement_entity": "AGRICULTURE, DEPARTMENT OF.FOREST SERVICE.USDA-FS, CSA SOUTHWEST 3",
-      "source_backed_notice_count": 1,
-      "notices": [
-        {
-          "title": "Airport BAER Weed Treatment",
-          "deadline": "2026-11-30",
-          "notice_url": "https://sam.gov/workspace/contract/opp/081314197a654d93bfcdee612ad5d9cb/view",
-          "source": "SAM.gov (US)"
-        }
-      ]
-    },
-    {
-      "country_iso": "US",
-      "procurement_entity": "COMMERCE, DEPARTMENT OF.NATIONAL OCEANIC AND ATMOSPHERIC ADMINISTRATION.DEPT OF COMMERCE NOAA",
-      "source_backed_notice_count": 1,
-      "notices": [
-        {
-          "title": "S--Landscaping services for Eureka CA WFO",
-          "deadline": "2026-11-30",
-          "notice_url": "https://sam.gov/workspace/contract/opp/322338355ae84c6ebabbea545495ac0d/view",
-          "source": "SAM.gov (US)"
-        }
-      ]
-    },
-    {
-      "country_iso": "US",
-      "procurement_entity": "DEPT OF DEFENSE.DEFENSE LOGISTICS AGENCY.DLA MARITIME.DLA MARITIME SHIPYARDS.DLA MARITIME - PUGET SOUND",
-      "source_backed_notice_count": 1,
-      "notices": [
-        {
-          "title": "TEE - LEVEL 1",
-          "deadline": "2026-11-30",
-          "notice_url": "https://sam.gov/workspace/contract/opp/25e96bf4721f4af3bd77fd1afb8ef81e/view",
-          "source": "SAM.gov (US)"
-        }
-      ]
-    },
-    {
-      "country_iso": "US",
       "procurement_entity": "DEPT OF DEFENSE.DEFENSE LOGISTICS AGENCY.TROOP SUPPORT SUBSISTENCE.DLA TROOP SUPPORT",
       "source_backed_notice_count": 1,
       "notices": [
@@ -3921,32 +3730,6 @@
           "title": "73--DISHWASHING MACHINE,CO",
           "deadline": "2026-11-30",
           "notice_url": "https://sam.gov/workspace/contract/opp/32c0d1d30fcc4d06be627d73afa582c0/view",
-          "source": "SAM.gov (US)"
-        }
-      ]
-    },
-    {
-      "country_iso": "US",
-      "procurement_entity": "ENERGY, DEPARTMENT OF.ENERGY, DEPARTMENT OF.BROOKHAVEN NATL LAB -DOE CONTRACTOR",
-      "source_backed_notice_count": 1,
-      "notices": [
-        {
-          "title": "Mechanical Treatments of Prescribed Burn Units and Fuel Breaks",
-          "deadline": "2026-11-30",
-          "notice_url": "https://sam.gov/workspace/contract/opp/1cb975498d8e48a7b2170f4679cb648a/view",
-          "source": "SAM.gov (US)"
-        }
-      ]
-    },
-    {
-      "country_iso": "US",
-      "procurement_entity": "ENERGY, DEPARTMENT OF.ENERGY, DEPARTMENT OF.SLAC Natl Accel Lab -DOE Contractor",
-      "source_backed_notice_count": 1,
-      "notices": [
-        {
-          "title": "Iris aiOne System",
-          "deadline": "2026-11-30",
-          "notice_url": "https://sam.gov/workspace/contract/opp/229f30abcc164940aae9b631b004159c/view",
           "source": "SAM.gov (US)"
         }
       ]
@@ -3966,19 +3749,6 @@
     },
     {
       "country_iso": "US",
-      "procurement_entity": "HOMELAND SECURITY, DEPARTMENT OF.US COAST GUARD.CG-SEA-C21",
-      "source_backed_notice_count": 1,
-      "notices": [
-        {
-          "title": "52000QR270001238- CGC Tampa Vane Axial Fan Rebuild & Reconditioning",
-          "deadline": "2026-11-30",
-          "notice_url": "https://sam.gov/workspace/contract/opp/30ba00f705114cc1b62c8db8fb9983ea/view",
-          "source": "SAM.gov (US)"
-        }
-      ]
-    },
-    {
-      "country_iso": "US",
       "procurement_entity": "INTERIOR, DEPARTMENT OF THE.BUREAU OF RECLAMATION.DENVER FED CENTER",
       "source_backed_notice_count": 1,
       "notices": [
@@ -3992,39 +3762,13 @@
     },
     {
       "country_iso": "US",
-      "procurement_entity": "JUSTICE, DEPARTMENT OF.ATF ACQUISITION AND PROPERTY MGMT DIV.ATF ACQUISITIONS MANAGEMENT DIVISION",
+      "procurement_entity": "JUSTICE, DEPARTMENT OF.FEDERAL PRISON SYSTEM / BUREAU OF PRISONS.FCI THREE RIVERS",
       "source_backed_notice_count": 1,
       "notices": [
         {
-          "title": "Detection Canines",
+          "title": "FCI THREE RIVERS - Q2 FY27 - FRUIT",
           "deadline": "2026-11-30",
-          "notice_url": "https://sam.gov/workspace/contract/opp/39e54d6084f94de188cdf98855d871ce/view",
-          "source": "SAM.gov (US)"
-        }
-      ]
-    },
-    {
-      "country_iso": "US",
-      "procurement_entity": "VETERANS AFFAIRS, DEPARTMENT OF.VETERANS AFFAIRS, DEPARTMENT OF.241-NETWORK CONTRACT OFFICE 01 (36C241)",
-      "source_backed_notice_count": 1,
-      "notices": [
-        {
-          "title": "J061--Eaton Powerware System Replacement",
-          "deadline": "2026-11-30",
-          "notice_url": "https://sam.gov/workspace/contract/opp/0972ed7abad54341b2b9e2b9fde3a568/view",
-          "source": "SAM.gov (US)"
-        }
-      ]
-    },
-    {
-      "country_iso": "US",
-      "procurement_entity": "VETERANS AFFAIRS, DEPARTMENT OF.VETERANS AFFAIRS, DEPARTMENT OF.262-NETWORK CONTRACT OFFICE 22 (36C262)",
-      "source_backed_notice_count": 1,
-      "notices": [
-        {
-          "title": "F108--Contaminated Soil Disposal",
-          "deadline": "2026-11-30",
-          "notice_url": "https://sam.gov/workspace/contract/opp/04c1da08b8cf4c7bad879f28ac0ba9ff/view",
+          "notice_url": "https://sam.gov/workspace/contract/opp/0a7e2436bcec4a05901f9fd8a5324ba4/view",
           "source": "SAM.gov (US)"
         }
       ]
