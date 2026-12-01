@@ -179,6 +179,45 @@ test("twenty real-size metadata records still permit a bounded verified dispatch
   assert.equal(x.status,"WORKFLOW_DISPATCH_ACCEPTED_NOT_PUBLISHED");
   assert.equal(m.seen.filter(v=>v.method==="POST").length,1);
 });
+test("streaming public source with no content-length cannot exceed byte cap",async()=>{
+  const m=fixtures(old);const original=m.fetcher;
+  const huge=new TextEncoder().encode(JSON.stringify({
+    ...old.official, padding:"가".repeat(60000)
+  })); // >150 KB UTF-8 but a smaller JS string length.
+  m.fetcher=async(url,opts)=>{
+    if(!url.endsWith("/official.json")) return original(url,opts);
+    const chunks=[huge.subarray(0,100000),huge.subarray(100000)];
+    return new Response(new ReadableStream({
+      start(controller){for(const chunk of chunks)controller.enqueue(chunk);controller.close();}
+    }),{status:200});
+  };
+  const r=await run({ENABLE_DISPATCH:"true",GITHUB_ACTIONS_TOKEN:"TEST"},
+                    m.fetcher,NOW);
+  assert.equal(r.status,"BLOCKED_UNVERIFIED_SOURCE_FETCH");
+  assert.equal(m.seen.filter(v=>v.method==="POST").length,0);
+  assert.equal(r.workflow_dispatch_accepted,false);
+});
+
+test("chunked GitHub metadata over 400KB blocks without dispatch",async()=>{
+  const m=fixtures(old);const original=m.fetcher;
+  m.fetcher=async(url,opts)=>{
+    if(url!==URL+"runs?per_page=20") return original(url,opts);
+    const huge=new TextEncoder().encode(JSON.stringify({
+      workflow_runs:[],padding:"z".repeat(401000)}));
+    return new Response(new ReadableStream({
+      start(controller){
+        controller.enqueue(huge.subarray(0,200000));
+        controller.enqueue(huge.subarray(200000));
+        controller.close();
+      }
+    }),{status:200});
+  };
+  const r=await run({ENABLE_DISPATCH:"true",GITHUB_ACTIONS_TOKEN:"TEST"},
+                    m.fetcher,NOW);
+  assert.equal(r.status,"BLOCKED_NO_GITHUB_COOLDOWN_EVIDENCE");
+  assert.equal(r.workflow_dispatch_accepted,false);
+});
+
 test("oversized GitHub metadata response fails closed",async()=>{
   const large=Array.from({length:20},(_,i)=>({created_at:new Date(NOW-(i+1)*60000).toISOString(),
     status:"completed",conclusion:"skipped",padding:"y".repeat(30000)}));
