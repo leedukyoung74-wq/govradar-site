@@ -9,6 +9,7 @@ import datetime, json, os, re, sys, unicodedata, urllib.request, urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, ROOT)
 from reporting_clock import reporting_day, utc_source_day
+from tender_stale_guard import carry_since, allow_urgent
 OUT = os.path.join(ROOT, "data_branch", "feeds", "tenders.json")
 # Upstream official API windows stay on UTC. Korean user-facing 'new today'
 # and urgent date labels use KST to match the advertised 06:10 KST schedule.
@@ -210,11 +211,9 @@ def carry(nm_, got, state, prev, now, stamp, lookup, budget):
                 y.pop("stale", None); y.pop("stale_since", None)
                 out.append(y); c["carried_verified"] += 1; continue
         # not confirmed (unreadable, rate limited, title differs, status not given): stale, never a normal open notice
-        since = x.get("stale_since") or stamp
-        try: age_h = (now - datetime.datetime.strptime(since, "%Y-%m-%dT%H:%MZ").replace(tzinfo=datetime.timezone.utc)).total_seconds() / 3600
-        except ValueError: age_h = 0
-        if age_h >= STALE_MAX_H: c["dropped_unverified"] += 1; continue
-        x.update(stale=True, stale_since=since, verify="partial")
+        since = carry_since(x, now, stamp, STALE_MAX_H)
+        if since is None: c["dropped_unverified"] += 1; continue
+        x.update(stale=True, stale_since=since, verify="partial", urgent=False)
         x["last_verified_at"] = x.get("last_verified_at", "")      # the last real check, never the first-seen date
         out.append(x); c["carried_stale"] += 1
     return out, c
@@ -226,7 +225,9 @@ def all_empty_fallback(prev, now, stamp):
     keep = []
     for x in prev.values():
         if valid(x, now): continue          # valid() returns a reason when the notice is NOT valid (closed, bad date, …)
-        y = dict(x, stale=True, stale_since=x.get("stale_since") or stamp, verify="partial"); y["last_verified_at"] = x.get("last_verified_at", "")
+        since = carry_since(x, now, stamp, STALE_MAX_H)
+        if since is None: continue
+        y = dict(x, stale=True, stale_since=since, verify="partial", urgent=False); y["last_verified_at"] = x.get("last_verified_at", "")
         keep.append(y)
     return keep
 
@@ -262,7 +263,7 @@ def main():
     for x in items:
         x["sec"] = classify(x["title"] + " " + x["buyer"] + " " + x.get("project", ""))
         x["n"] = {L: v for L, v in (NAMES.get(x["iso"]) or {}).items()}; x["slug"] = SLUG.get(x["iso"], "")
-        x["urgent"] = urgent_flag(x["deadline"], REPORT_DATE)
+        x["urgent"] = allow_urgent(x, urgent_flag(x["deadline"], REPORT_DATE))
     for nm_, c in counts.items():
         st = dict(FM.stat(nm_)); st.update(c); st["checked"] = stamp
         st["new_today"] = sum(1 for x in items if x["source"] == nm_ and
