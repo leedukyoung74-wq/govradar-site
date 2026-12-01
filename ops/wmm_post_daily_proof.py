@@ -76,8 +76,9 @@ def quality_snapshot(feeds,sources,now):
         original=urlsplit(str(item.get("url") or ""))
         host=(original.hostname or "").lower()
         if not (original.scheme=="https" and
-                (host=="g2b.go.kr" or host.endswith(".g2b.go.kr")) and
-                not original.username and not original.password):
+                host in ("g2b.go.kr","www.g2b.go.kr") and
+                not original.username and not original.password and
+                original.port in (None,443) and not original.fragment):
             continue
         if passed_deadline(item,now) is False:
             candidate_kr+=1
