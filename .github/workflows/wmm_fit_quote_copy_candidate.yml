@@ -1,0 +1,50 @@
+name: WMM exact fit quote public copy candidate (NO DEPLOY)
+on:
+  push:
+    branches: [review/fit-quote-copy-builder-20261202]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  candidate:
+    if: github.ref == 'refs/heads/review/fit-quote-copy-builder-20261202'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: builder
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: eb454e1966f05666407c49828d8e04f64fe35c1d
+          path: candidate
+          persist-credentials: true
+      - name: Build exact-copy candidate without deploying
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          python3 builder/quote-copy-builder.py --public candidate/public --report evidence/report.json --apply
+          python3 - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          r=json.loads(Path('evidence/report.json').read_text())
+          expected={'public/'+x['path'] for x in r['files']}
+          actual=set(subprocess.check_output(['git','-C','candidate','diff','--name-only','-z']).decode().strip('\0').split('\0'))
+          if not expected or actual!=expected: raise SystemExit('Unexpected candidate file set')
+          print('EXACT_CHANGED_PATHS',len(expected))
+          PY
+          cd candidate
+          test "$(git rev-parse HEAD)" = "eb454e1966f05666407c49828d8e04f64fe35c1d"
+          test "$(git ls-remote origin refs/heads/live | cut -f1)" = "eb454e1966f05666407c49828d8e04f64fe35c1d"
+          git diff --check
+          git add -- public
+          git -c user.name='WMM review builder' -c user.email='wmm-review@users.noreply.github.com' commit -m 'Apply reviewed fit quote copy only (no deploy)'
+          git push origin HEAD:refs/heads/review/fit-quote-live-generated-20261202
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fit-quote-copy-review-evidence
+          path: evidence/
+          retention-days: 7
