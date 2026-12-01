@@ -378,7 +378,7 @@ class DailyMissedOnlyTests(unittest.TestCase):
         pm_missing=stamps("2026-12-01T03:26:00Z")
         self.assertEqual(P.decision(pm_missing,pm,"fallback",[],[],999),
                          ("MISSING_PM_SLOT_AND_SAFE_TO_COLLECT",True))
-        pm_fresh=stamps("2026-12-01T10:10:00Z")
+        pm_fresh=stamps("2026-12-01T09:10:00Z")
         self.assertEqual(P.decision(pm_fresh,pm,"fallback",[],[],999),
                          ("TODAY_ALREADY_PUBLISHED",False))
 
