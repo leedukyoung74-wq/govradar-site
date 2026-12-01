@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-01T03:27Z",
+ "checked": "2026-12-01T13:13Z",
  "pages": [
   {
    "page": "/ko/mdb/?stay=1",
@@ -26,7 +26,7 @@
   "tenders.json": {
    "status": 200,
    "updated": "2026-12-01T03:21Z",
-   "age_hours": 0.1,
+   "age_hours": 9.9,
    "count": 1197,
    "fresh": true,
    "issue": "ok"
@@ -34,7 +34,7 @@
   "cty/_summary.json": {
    "status": 200,
    "updated": "2026-12-01T03:25Z",
-   "age_hours": 0.0,
+   "age_hours": 9.8,
    "count": 1097,
    "fresh": true,
    "issue": "ok"
@@ -42,7 +42,7 @@
   "awards.json": {
    "status": 200,
    "updated": "2026-12-01T03:25Z",
-   "age_hours": 0.0,
+   "age_hours": 9.8,
    "count": 1574,
    "fresh": true,
    "issue": "ok"
