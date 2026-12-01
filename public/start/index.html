@@ -38,7 +38,7 @@
 <script>window.GVH_LANG_URL=function(l){return l==="ko"?"/start/":"/start/en/"};</script><script src="/assets/gvhdr.js?v=db69f9df" data-l="ko" data-g="home" data-a="start"></script>
 <main>
 <section class="hero"><div class="w"><p class="k">GOV RADAR · 무료 체험</p><h1>우리 회사에 맞는 해외 정부 입찰,<br>지금 3건을 바로 보여 드립니다</h1><p class="l">업종과 관심 나라만 고르세요. 가입 없이, 오늘 열려 있는 공식 공고 중에서 골라 드립니다.</p>
-<div class="stats"><div><b>1025</b><span>열린 공고</span></div><div><b>120</b><span>오늘 새로</span></div><div><b>242</b><span>마감 임박(7일)</span></div><div><b>105</b><span>나라</span></div></div><p class="upd">자료 기준 2026-11-30 02:38 UTC</p></div></section>
+<div class="stats"><div><b data-k="open">1125</b><span>열린 공고</span></div><div><b data-k="new">165</b><span>오늘 새로</span></div><div><b data-k="urg">209</b><span>마감 임박(3일 내)</span></div><div><b data-k="ctr">107</b><span>나라</span></div></div><p class="upd">자료 기준 <span id="st-upd">2026-12-01 03:21</span> UTC</p></div></section>
 <div class="w"><section class="pick" aria-label="맞춤 기회 보기"><h2>1. 업종</h2><div class="chips" id="secs"></div>
 <h2>2. 관심 나라 (최대 3곳, 비우면 전체)</h2><div class="ctr"><input id="cin" list="cl" placeholder="나라 검색·선택" autocomplete="off"><datalist id="cl"></datalist><span id="tags"></span></div>
 <button class="go" id="go" type="button">맞춤 기회 보기</button></section>
@@ -80,7 +80,19 @@ function show(){var m=D.items.filter(function(x){return(!st.sec||x.x.indexOf(st.
 function list(q){var dl=document.getElementById("cl");dl.innerHTML=D.ctrs.map(function(c){return'<option value="'+e(D.cn[c[0]])+'">'}).join("")}
 document.getElementById("cin").addEventListener("change",function(){var v=this.value.trim(),i=Object.keys(D.cn).find(function(k){return D.cn[k]===v||k===v.toUpperCase()});if(i&&st.ctr.indexOf(i)<0&&st.ctr.length<3){st.ctr.push(i);tags();hit("pick")}this.value=""});
 document.getElementById("go").onclick=function(){save();show();hit("match");document.getElementById("out").scrollIntoView({behavior:"smooth",block:"start"})};
-fetch(window.ST_DATA,{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){D=d;chips();tags();list();if(st.seen.length||st.sec||st.ctr.length)show()});
+fetch(window.ST_DATA,{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){D=d;chips();tags();list();if(st.seen.length||st.sec||st.ctr.length)show();fresh()});
+// 2026-12-01: 게시 때 만든 자료가 수집보다 먼저 굳어 '어제 자료'로 보이던 문제 — 열 때마다 최신 공개 자료(data 브랜치)로 갱신
+function fresh(){var R="https://raw.githubusercontent.com/leedukyoung74-wq/govradar-site/data/";
+ function g(f){return fetch(R+f,{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()})}
+ Promise.all([g("feeds/tenders.json"),g("feeds/today.json").catch(function(){return null}),g("tr/titles.json").catch(function(){return {items:{}}})]).then(function(a){var tn=a[0],td=a[1],tr=(a[2]&&a[2].items)||{};
+  if(!tn||!tn.items||!(String(tn.updated||"")>String(D.updated||"")))return;
+  var items=[],cn={},cnt={};tn.items.forEach(function(x){var d=String(x.deadline||"").slice(0,10);if(!d||d<today||!x.url)return;var i=x.iso||"",n=x.n||{},t=String(x.title||"").trim().slice(0,220),tk=String(((tr[x.title||""]||{})[L])||"").slice(0,220);
+   cn[i]=n[L]||n.en||D.cn[i]||i;cnt[i]=(cnt[i]||0)+1;items.push({i:i,t:t,tk:tk!==t?tk:"",b:String(x.buyer||"").slice(0,80),d:d,u:x.url,s:x.source||"",x:x.sec||[]})});
+  if(!items.length)return;D.items=items;D.cn=cn;D.updated=tn.updated;D.ctrs=Object.keys(cnt).filter(Boolean).map(function(k){return[k,cnt[k]]}).sort(function(a,b){return b[1]-a[1]});
+  function setk(k,v){var b=document.querySelector('.stats [data-k="'+k+'"]');if(b&&v!=null)b.textContent=v}
+  var nn=(td&&td.n)||{};setk("open",items.length);setk("ctr",D.ctrs.length);if(td&&String(td.updated||"")>=String(tn.updated||"").slice(0,13)){setk("new",nn.new);setk("urg",nn.urgent)}
+  var u=document.getElementById("st-upd");if(u)u.textContent=String(tn.updated).replace("T"," ").replace("Z","");
+  list();if(!document.getElementById("out").hidden)show()}).catch(function(){})}
 hit("view");var n=0,iv=setInterval(function(){if(window.WMMAuth&&WMMAuth.onChange){clearInterval(iv);WMMAuth.onChange(function(){if(D&&!document.getElementById("out").hidden)show()})}if(++n>40)clearInterval(iv)},250);
 })();</script>
 </body></html>
