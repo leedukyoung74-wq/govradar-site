@@ -68,6 +68,17 @@ class EmptySearchCarry(unittest.TestCase):
             self.assertEqual(st["UK Contracts Finder"]["carried_verified"], 1)
             self.assertEqual(st["UK Contracts Finder"]["carried_stale"], 1)
             self.assertEqual(st["UK Contracts Finder"]["kept"], 2)
+            # Exercise the same collector with a small cap; no large fixtures/network.
+            with patch.object(FT, "PUBLISH_CAP", 1):
+                FT.main()
+            capped = json.loads(out.read_text(encoding="utf8"))
+            self.assertEqual(capped["count"], len(capped["items"]))
+            self.assertEqual(capped["count"], 1)
+            self.assertEqual(capped["eligible_count"], 2)
+            self.assertEqual(capped["omitted_by_publish_cap"], 1)
+            st = json.loads((Path(directory) / "sources_status.json").read_text(encoding="utf8"))
+            self.assertEqual(st["UK Contracts Finder"]["published"], 1)
+            self.assertEqual(st["UK Contracts Finder"]["omitted_by_publish_cap"], 1)
 
 
 if __name__ == "__main__":
