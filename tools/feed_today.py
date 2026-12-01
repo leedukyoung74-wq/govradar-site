@@ -12,6 +12,93 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "data_branch")
 NOW = dt.datetime.now(dt.timezone.utc)
 
+# P0: do not publish a fresh-looking empty homepage when required upstream
+# snapshots are missing, damaged or older than the public 30-hour limit.
+KST = dt.timezone(dt.timedelta(hours=9))
+MAX_AGE = dt.timedelta(hours=30)
+MAX_FUTURE = dt.timedelta(minutes=5)
+
+def _read_required(root, relative):
+    path = os.path.join(root, relative)
+    with open(path, encoding="utf8") as source:
+        return json.load(source)
+
+def _stamp(value, *, naive_zone=None):
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError("missing_timestamp")
+    try:
+        result = dt.datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError as exc:
+        raise ValueError("invalid_timestamp") from exc
+    if result.tzinfo is None:
+        if naive_zone is None:
+            raise ValueError("timezone_missing")
+        result = result.replace(tzinfo=naive_zone)
+    return result.astimezone(dt.timezone.utc)
+
+def _is_recent(value, now, *, naive_zone=None):
+    try:
+        age = now - _stamp(value, naive_zone=naive_zone)
+    except ValueError:
+        return False
+    return -MAX_FUTURE <= age <= MAX_AGE
+
+def validate_required_snapshots(root, now=None):
+    """Stop publishing, preserve last known good today.json, and report the defect.
+
+    The separate scheduled source writers may fail independently. Never equate
+    a new home summary timestamp with successfully fetched tender/alert feeds.
+    This is a CLI publication gate; build() stays a pure summarizer for tests.
+    """
+    now = now or dt.datetime.now(dt.timezone.utc)
+    if now.tzinfo is None:
+        raise ValueError("now_timezone_missing")
+    now = now.astimezone(dt.timezone.utc)
+    tenders = _read_required(root, "feeds/tenders.json")
+    if not isinstance(tenders, dict):
+        raise ValueError("tenders_not_object")
+    rows = tenders.get("items")
+    if not isinstance(rows, list) or not all(isinstance(x, dict) for x in rows):
+        raise ValueError("tenders_items_invalid")
+    if type(tenders.get("count")) is not int or tenders["count"] != len(rows):
+        raise ValueError("tenders_count_mismatch")
+    if not _is_recent(tenders.get("updated"), now):
+        raise ValueError("tenders_missing_or_stale")
+
+    statuses = _read_required(root, "feeds/sources_status.json")
+    if not isinstance(statuses, dict) or not statuses:
+        raise ValueError("source_status_missing")
+    accepted = {"SUCCESS", "PARTIAL", "EMPTY_SUCCESS"}
+    if not any(
+        isinstance(v, dict)
+        and v.get("state") in accepted
+        and k != "DAPA (Korea)"  # archival-only samples do not prove current bids
+        and _is_recent(v.get("last_success"), now)
+        for k, v in statuses.items()
+    ):
+        raise ValueError("no_recent_successful_live_tender_source")
+
+    official = _read_required(root, "hz/official.json")
+    if not isinstance(official, dict) or not isinstance(official.get("items"), dict):
+        raise ValueError("official_items_missing_or_invalid")
+    if not isinstance(official.get("sources"), dict) or not official["sources"]:
+        raise ValueError("official_source_status_missing")
+    if any(not isinstance(items, list) for items in official["items"].values()):
+        raise ValueError("official_alert_items_invalid")
+    if not _is_recent(official.get("checked"), now, naive_zone=KST):
+        raise ValueError("official_snapshot_missing_or_stale")
+    if not any(
+        isinstance(v, dict) and v.get("ok") is True
+        and _is_recent(v.get("last_ok"), now, naive_zone=KST)
+        for v in official["sources"].values()
+    ):
+        raise ValueError("no_recent_successful_official_source")
+    return {"status": "REQUIRED_INPUTS_OK",
+            "tender_rows": len(rows),
+            "live_tender_sources": sum(1 for k,v in statuses.items()
+                if k != "DAPA (Korea)" and isinstance(v,dict)
+                and v.get("state") in accepted and _is_recent(v.get("last_success"),now))}
+
 def load(p):
     try: return json.load(open(os.path.join(D, p), encoding="utf8"))
     except Exception: return {}
@@ -94,6 +181,13 @@ def build():
             "src": src}
 
 if __name__ == "__main__":
+    try:
+        proof = validate_required_snapshots(D)
+    except (OSError, ValueError, TypeError, json.JSONDecodeError) as error:
+        print("HOME_PUBLISH_BLOCKED", type(error).__name__, str(error), file=sys.stderr)
+        raise SystemExit(2)
+    print("HOME_PREFLIGHT", json.dumps(proof, ensure_ascii=False))
     d = build()
-    json.dump(d, open(os.path.join(D, "feeds", "today.json"), "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))
+    with open(os.path.join(D, "feeds", "today.json"), "w", encoding="utf8") as output:
+        json.dump(d, output, ensure_ascii=False, separators=(",", ":"))
     print("today:", d["n"], "sources", len(d["src"]))
