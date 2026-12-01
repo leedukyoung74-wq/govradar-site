@@ -351,6 +351,28 @@ class DailyMissedOnlyTests(unittest.TestCase):
             stamps("2026-12-01T03:26:00Z"),now,"fallback",[],verified,999),
             ("DAILY_FALLBACK_ATTEMPT_CAP",False))
 
+    def test_independent_kst_fallback_crons_use_non_hour_boundary(self):
+        source=(ROOT/".github"/"workflows"/"wmm_daily_gap_recovery.yml").read_text(encoding="utf8")
+        self.assertIn("schedule:",source)
+        self.assertIn("cron: '47 23 * * *'",source)
+        self.assertIn("cron: '47 9 * * *'",source)
+        self.assertIn("github.event_name == 'schedule' ||",source)
+        self.assertIn("needs.due.outputs.due == 'true'",source)
+        self.assertIn("cancel-in-progress: false",source)
+
+    def test_independent_cron_does_not_bypass_morning_or_pm_gate(self):
+        now=dt.datetime(2026,12,1,8,47,tzinfo=P.KST)
+        today=stamps("2026-12-01T00:00:00Z")
+        self.assertEqual(P.decision(today,now,"fallback",[],[],999),
+                         ("TODAY_ALREADY_PUBLISHED",False))
+        pm=dt.datetime(2026,12,1,18,47,tzinfo=P.KST)
+        pm_missing=stamps("2026-12-01T03:26:00Z")
+        self.assertEqual(P.decision(pm_missing,pm,"fallback",[],[],999),
+                         ("MISSING_PM_SLOT_AND_SAFE_TO_COLLECT",True))
+        pm_fresh=stamps("2026-12-01T10:10:00Z")
+        self.assertEqual(P.decision(pm_fresh,pm,"fallback",[],[],999),
+                         ("TODAY_ALREADY_PUBLISHED",False))
+
     def test_manual_default_off_workflow_prevents_refresher(self):
         source=(ROOT/".github"/"workflows"/"wmm_daily_gap_recovery.yml").read_text(encoding="utf8")
         self.assertIn("workflow_dispatch:",source)
