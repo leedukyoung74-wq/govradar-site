@@ -74,6 +74,52 @@ class PostDailyTests(TestCase):
         self.assertEqual(summary["dapa_current_notices"],0)
         self.assertFalse(summary["koneps_current_feed_present"])
         self.assertTrue(summary["sam_partial"])
+    def test_koneps_exact_name_and_valid_notice_both_required(self):
+        alive={"source":"KONEPS (Korea)","verify":"search","stale":False,
+               "url":"https://www.g2b.go.kr/link/notice/2026",
+               "deadline":"2026-12-10","deadline_at":"2026-12-10T15:00:00+09:00"}
+        status={"KONEPS (Korea)":{"state":"PARTIAL",
+                   "last_success":"2026-12-01T13:00Z"}}
+        result=P.quality_snapshot({"tenders.json":{"items":[alive]}},status,NOW)
+        self.assertEqual(result["koneps_current_notice_candidates"],1)
+        self.assertTrue(result["koneps_source_current"])
+        self.assertTrue(result["koneps_current_feed_present"])
+        self.assertFalse(result["koneps_live_api_authorization_verified"])
+        aliases={"KONEPS":status["KONEPS (Korea)"]}
+        false=P.quality_snapshot({"tenders.json":{"items":[alive]}},aliases,NOW)
+        self.assertFalse(false["koneps_current_feed_present"])
+        self.assertFalse(false["koneps_source_current"])
+
+    def test_archival_or_old_koneps_health_not_reported_live(self):
+        alive={"source":"KONEPS (Korea)",
+               "url":"https://www.g2b.go.kr/item/2026",
+               "deadline":"2026-12-10"}
+        for state in (
+            {"state":"SUCCESS","last_success":"2026-11-29T01:00Z"},
+            {"state":"PARTIAL","last_success":"2026-12-01T13:00Z",
+             "data_freshness":"HISTORICAL_SAMPLE"},
+            {"state":"ERROR","last_success":"2026-12-01T13:00Z"}):
+            with self.subTest(state=state):
+                r=P.quality_snapshot({"tenders.json":{"items":[alive]}},
+                    {"KONEPS (Korea)":state},NOW)
+                self.assertFalse(r["koneps_current_feed_present"])
+                self.assertEqual(r["koneps_current_notice_candidates"],0)
+
+    def test_unofficial_or_expired_koneps_notice_is_never_current(self):
+        src={"state":"SUCCESS","last_success":"2026-12-01T13:00Z"}
+        items=[
+            {"source":"KONEPS (Korea)","url":"https://malicious.example/item/1",
+             "deadline":"2026-12-10"},
+            {"source":"KONEPS (Korea)","url":"https://www.g2b.go.kr/item/2",
+             "deadline":"2026-11-28"},
+            {"source":"KONEPS (Korea)","url":"https://www.g2b.go.kr/item/3",
+             "deadline":"2026-12-10","stale":True}]
+        r=P.quality_snapshot({"tenders.json":{"items":items}},
+             {"KONEPS (Korea)":src},NOW)
+        self.assertTrue(r["koneps_source_current"])
+        self.assertFalse(r["koneps_current_feed_present"])
+        self.assertEqual(r["koneps_current_notice_candidates"],0)
+
     def test_missing_deadline_never_claimed_open(self):
         q=P.quality_snapshot({"tenders.json":{"items":[{"verify":"search","source":"World Bank"}]}},{},NOW)
         self.assertEqual(q["unknown_deadline_state"],1)
