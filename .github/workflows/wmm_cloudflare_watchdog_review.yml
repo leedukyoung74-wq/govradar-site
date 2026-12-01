@@ -1,0 +1,25 @@
+name: GOV RADAR Cloudflare free watchdog offline review
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'ops/cloudflare-watchdog/**'
+      - '.github/workflows/wmm_cloudflare_watchdog_review.yml'
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Offline mocked network tests — NO CLOUDFLARE DEPLOY
+        run: node --test ops/cloudflare-watchdog/worker.test.mjs
+      - name: Evidence boundary
+        if: always()
+        run: echo 'Review only. No production deploy, no GitHub token and no real provider API calls.' >> "$GITHUB_STEP_SUMMARY"
