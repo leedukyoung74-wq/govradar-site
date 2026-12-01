@@ -101,14 +101,19 @@ def parse_deadline(raw):
     except ValueError: return None, None
     tz = m.group(3)
     tzinfo = None
-    if tz:
-        if tz == "Z": tzinfo = datetime.timezone.utc
-        else:
-            sign = 1 if tz[0] == "+" else -1; hh, mm = int(tz[1:3]), int(tz[-2:])
-            tzinfo = datetime.timezone(sign * datetime.timedelta(hours=hh, minutes=mm))
-    if m.group(2) and tzinfo:
-        t = datetime.time.fromisoformat(m.group(2)[:8])
-        return d, datetime.datetime.combine(d, t, tzinfo)
+    try:
+        if tz:
+            if tz == "Z": tzinfo = datetime.timezone.utc
+            else:
+                sign = 1 if tz[0] == "+" else -1; hh, mm = int(tz[1:3]), int(tz[-2:])
+                if hh > 23 or mm > 59: return None, None
+                tzinfo = datetime.timezone(sign * datetime.timedelta(hours=hh, minutes=mm))
+        # Validate local clock times too; invalid hours cannot become date-only notices.
+        t = datetime.time.fromisoformat(m.group(2)) if m.group(2) else None
+        if t is not None and tzinfo:
+            return d, datetime.datetime.combine(d, t, tzinfo)
+    except (ValueError, OverflowError):
+        return None, None
     if tzinfo:  # date with offset only: open until the end of that local day
         return d, datetime.datetime.combine(d, datetime.time(23, 59, 59), tzinfo)
     return d, None
@@ -518,6 +523,8 @@ def dapa():
             stat(S)["notes"].append("upstream_historical_sample: both sampled pages have no future deadline")
     stat(S)["coverage"] = "FIRST_AND_LAST_PAGES_ONLY"
     stat(S)["date_filter_verified"] = False
+    # The provider's date filtering and complete coverage have not been established.
+    stat(S)["coverage_partial"] = True
     # The date-filter parameters previously returned the same 7,205 historic
     # rows with and without filters. Do not assert that the provider applied them.
     # First and last pages give a bounded sample without exhausting the free quota.
@@ -636,9 +643,12 @@ def sam():
     st["search_window_days"] = 30
     st["closing_window_days"] = 180
     st["coverage"] = "BOUNDED_PAGES_NOT_ALL_US_NOTICES"
-    st["coverage_partial"] = bool(total is not None and total > st["raw"])
-    if st["coverage_partial"]:
+    pagination_partial = total is None or total > st["raw"]
+    st["coverage_partial"] = bool(pagination_partial or len(out) > cap)
+    if pagination_partial:
         st["notes"].append("upstream_pagination_not_exhaustive; not an all-US count")
+    if len(out) > cap:
+        st["notes"].append("selection_cap_reached; eligible notices omitted")
     if len(out) > cap:
         for unused in out[cap:]: drop(S, "source-cap")
     # Some official uiLink pages require SAM.gov login/role; this is not

@@ -9,6 +9,7 @@ import datetime, json, os, re, sys, unicodedata, urllib.request, urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, ROOT)
 from reporting_clock import reporting_day, utc_source_day
+from tender_stale_guard import carry_since, allow_urgent
 OUT = os.path.join(ROOT, "data_branch", "feeds", "tenders.json")
 # Upstream official API windows stay on UTC. Korean user-facing 'new today'
 # and urgent date labels use KST to match the advertised 06:10 KST schedule.
@@ -171,8 +172,23 @@ def merge(groups, prev=None, now=None):
 # Carried notices keep their first-seen date, so they are never counted as new.
 WINDOWED = {"UK Contracts Finder", "UK Find a Tender"}   # their search only covers recently published notices
 STALE_MAX_H, VERIFY_CAP = 48, 40
+PUBLISH_CAP = 3000
 
 def _key(x): return (x.get("source"), x.get("sid") or x.get("url"))
+
+def verification_order(notice):
+    """Oldest last attempt or confirmation first; no attempt is not a verification."""
+    def valid_stamp(value):
+        if not isinstance(value, str):
+            return ""
+        try:
+            return datetime.datetime.strptime(value, "%Y-%m-%dT%H:%MZ").strftime("%Y-%m-%dT%H:%MZ")
+        except ValueError:
+            return ""
+    last = max(valid_stamp(notice.get("last_verify_attempt_at")),
+               valid_stamp(notice.get("last_verified_at")))
+    return (last, str(notice.get("sid") or notice.get("url") or ""))
+
 
 def carry(nm_, got, state, prev, now, stamp, lookup, budget):
     """Returns (items to add, counts). lookup(x) -> verify_samples.official_record(x) (dict).
@@ -190,31 +206,38 @@ def carry(nm_, got, state, prev, now, stamp, lookup, budget):
     have = {_key(x) for x in got} | {x.get("url") for x in got}
     out = []
     norm = lambda t: re.sub(r"\W+", " ", str(t or "").lower()).strip()[:40]
-    for x in prev.values():
-        if x.get("source") != nm_ or _key(x) in have or x.get("url") in have: continue
+    candidates = (x for x in prev.values()
+                  if x.get("source") == nm_ and _key(x) not in have and x.get("url") not in have)
+    for x in sorted(candidates, key=verification_order):
         if not DL.is_open(x, now): c["dropped_closed"] += 1; continue
         x = dict(x); r = None
-        # Optional second budget slot is a monotonic wall-clock deadline shared
-        # across all sources. When exhausted, carry stays STALE, never verified.
+        # Optional second budget slot is this source's monotonic deadline.
+        # When exhausted, carry stays STALE, never verified.
         can_verify = budget[0] > 0 and (len(budget) < 2 or _clock.monotonic() < budget[1])
         if can_verify:
             budget[0] -= 1; c["verify_lookups"] += 1
+            x["last_verify_attempt_at"] = stamp
             try: r = lookup(x)
             except Exception: r = None
-        if r and r.get("ok") and norm(r.get("title")) == norm(x.get("title")):
+        title_key = norm(x.get("title"))
+        if isinstance(r, dict) and r.get("ok") is True and title_key and norm(r.get("title")) == title_key:
             if r.get("status") in ("CANCELLED", "CLOSED"): c["dropped_cancelled"] += 1; continue
             if r.get("status") == "ACTIVE":
-                y = dict(x, deadline_at=r["deadline_at"], deadline=r["deadline_at"][:10])   # official time wins, same day too
-                if not DL.is_open(y, now): c["dropped_closed"] += 1; continue
-                y.update(last_verified_at=r.get("checked_at") or stamp, verify="full" if r.get("timed") else "date", official_status=r.get("status_raw"))
-                y.pop("stale", None); y.pop("stale_since", None)
-                out.append(y); c["carried_verified"] += 1; continue
+                official_dl = r.get("deadline_at")
+                # A missing/invalid official deadline is an unconfirmed lookup, not a closed or renewed notice.
+                if isinstance(official_dl, str) and official_dl:
+                    close_at, timed = DL.closes_at(official_dl)
+                    # Do not downgrade a malformed exact instant to a date-only confirmation.
+                    if close_at is not None and (r.get("timed") is not True or timed):
+                        y = dict(x, deadline_at=official_dl, deadline=official_dl[:10])
+                        if not DL.is_open(y, now): c["dropped_closed"] += 1; continue
+                        y.update(last_verified_at=r.get("checked_at") or stamp, verify="full" if timed else "date", official_status=r.get("status_raw"))
+                        y.pop("stale", None); y.pop("stale_since", None)
+                        out.append(y); c["carried_verified"] += 1; continue
         # not confirmed (unreadable, rate limited, title differs, status not given): stale, never a normal open notice
-        since = x.get("stale_since") or stamp
-        try: age_h = (now - datetime.datetime.strptime(since, "%Y-%m-%dT%H:%MZ").replace(tzinfo=datetime.timezone.utc)).total_seconds() / 3600
-        except ValueError: age_h = 0
-        if age_h >= STALE_MAX_H: c["dropped_unverified"] += 1; continue
-        x.update(stale=True, stale_since=since, verify="partial")
+        since = carry_since(x, now, stamp, STALE_MAX_H)
+        if since is None: c["dropped_unverified"] += 1; continue
+        x.update(stale=True, stale_since=since, verify="partial", urgent=False)
         x["last_verified_at"] = x.get("last_verified_at", "")      # the last real check, never the first-seen date
         out.append(x); c["carried_stale"] += 1
     return out, c
@@ -226,7 +249,9 @@ def all_empty_fallback(prev, now, stamp):
     keep = []
     for x in prev.values():
         if valid(x, now): continue          # valid() returns a reason when the notice is NOT valid (closed, bad date, …)
-        y = dict(x, stale=True, stale_since=x.get("stale_since") or stamp, verify="partial"); y["last_verified_at"] = x.get("last_verified_at", "")
+        since = carry_since(x, now, stamp, STALE_MAX_H)
+        if since is None: continue
+        y = dict(x, stale=True, stale_since=since, verify="partial", urgent=False); y["last_verified_at"] = x.get("last_verified_at", "")
         keep.append(y)
     return keep
 
@@ -243,17 +268,21 @@ def main():
     groups = []
     import verify_samples as VS
     import time as _clock
-    # The entire carry-verification stage gets a shared 120-second envelope.
+    # Carry-verification gets per-source slices of a nominal 120-second envelope.
     # A timed-out lookup cannot turn unverified notices into open opportunities.
-    budget = [VERIFY_CAP, _clock.monotonic() + 120]
+    # Allocate the same aggregate request cap fairly across all seven sources.
+    # Start each source clock after its search, not before unrelated collectors.
+    sources = (worldbank, FM.ted, FM.uk, FM.ukcf, FM.prozorro, FM.dapa, FM.sam)
+    base_cap, extra_cap = divmod(VERIFY_CAP, len(sources))
     # FM.canada is written and tested but not run: canadabuys.canada.ca robots.txt disallows all agents except search engines
-    for src in (worldbank, FM.ted, FM.uk, FM.ukcf, FM.prozorro, FM.dapa, FM.sam):
+    for index, src in enumerate(sources):
         nm_ = SRC_NAME[src.__name__]
         try: got = src()
         except Exception as ex: got = []; FM.stat(nm_)["failed"] += 1; FM.stat(nm_)["notes"].append(FM.mask(f"crashed: {type(ex).__name__}: {ex}")[:160])
         state = classify_state(FM.stat(nm_))
         for x in got:   # seen in today's official search = verified now
             x["last_verified_at"] = stamp; x["verify"] = "search"
+        budget = [base_cap + int(index >= len(sources) - extra_cap), _clock.monotonic() + 120 / len(sources)]
         extra, cc = carry(nm_, got, state, prev, now, stamp, VS.official_record, budget)
         got = got + extra
         groups.append((nm_, got)); FM.stat(nm_)["state"] = state; FM.stat(nm_).update(cc)
@@ -262,7 +291,7 @@ def main():
     for x in items:
         x["sec"] = classify(x["title"] + " " + x["buyer"] + " " + x.get("project", ""))
         x["n"] = {L: v for L, v in (NAMES.get(x["iso"]) or {}).items()}; x["slug"] = SLUG.get(x["iso"], "")
-        x["urgent"] = urgent_flag(x["deadline"], REPORT_DATE)
+        x["urgent"] = allow_urgent(x, urgent_flag(x["deadline"], REPORT_DATE))
     for nm_, c in counts.items():
         st = dict(FM.stat(nm_)); st.update(c); st["checked"] = stamp
         st["new_today"] = sum(1 for x in items if x["source"] == nm_ and
@@ -276,12 +305,27 @@ def main():
         else:
             st["last_success"] = (status.get(nm_) or {}).get("last_success", "")
         status[nm_] = st
-    if not any(x.get("verify") == "search" for x in items):   # no source answered with a single notice today
-        items = all_empty_fallback(prev, now, stamp)
-        for st in status.values(): st.setdefault("notes", []).append("all sources empty: yesterday's valid notices kept as stale")
+    if not any(x.get("verify") == "search" for x in items):
+        # carry() has already classified old notices for every eligible source.
+        # Never rebuild from prev: that resurrects cancelled notices, discards
+        # fresh by-ID confirmations and resets the rotation attempt metadata.
+        for nm_, _ in groups:
+            status[nm_].setdefault("notes", []).append(
+                "no fresh search rows: retained only current carry verification results")
     items.sort(key=lambda x: x["deadline"])
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    json.dump({"updated": stamp, "count": len(items), "items": items[:3000]}, open(OUT, "w", encoding="utf8"), ensure_ascii=False)
+    published = items[:PUBLISH_CAP]
+    published_by_source = {}
+    for x in published:
+        nm_ = x["source"]
+        published_by_source[nm_] = published_by_source.get(nm_, 0) + 1
+    for nm_, _ in groups:
+        st = status[nm_]
+        st["published"] = published_by_source.get(nm_, 0)
+        st["omitted_by_publish_cap"] = max(0, st["kept"] - st["published"])
+    json.dump({"updated": stamp, "count": len(published), "eligible_count": len(items),
+               "omitted_by_publish_cap": len(items) - len(published), "items": published},
+              open(OUT, "w", encoding="utf8"), ensure_ascii=False)
     json.dump(status, open(stp, "w", encoding="utf8"), ensure_ascii=False, indent=1)
     print("tenders", len(items), "countries", len({x["iso"] for x in items}))
     print("source | state | requests | failed | raw | filtered | in | rejected | duplicates | similar(flagged) | kept")

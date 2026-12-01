@@ -43,7 +43,16 @@ class KstReportingClockTests(unittest.TestCase):
         self.assertIn("REPORT_DATE = reporting_day()",src)
         self.assertIn('x["added"] = (prev.get(x["url"]) or {}).get("added") or REPORT_DATE.isoformat()',src)
         # 2026-12-01 P0-04: KST D-2~D-0 only; a deadline already past in KST is never urgent (tests/test_tender_urgent_flag.py)
-        self.assertIn('x["urgent"] = urgent_flag(x["deadline"], REPORT_DATE)',src)
+        self.assertIn('x["urgent"] = allow_urgent(x, urgent_flag(x["deadline"], REPORT_DATE))',src)
+        # Verify the KST date gate and stale gate together, not just the spelling.
+        t=load_tool("feed_tenders")
+        day=dt.date(2026,12,1)
+        for deadline, expected in (("2026-11-30",False),("2026-12-01",True),("2026-12-03",True),("2026-12-04",False)):
+            with self.subTest(deadline=deadline):
+                flag=t.urgent_flag(deadline,day)
+                self.assertEqual(t.allow_urgent({"verify":"search"},flag),expected)
+                self.assertFalse(t.allow_urgent({"stale":True,"verify":"partial"},flag))
+                self.assertFalse(t.allow_urgent({"verify":"partial"},flag))
         self.assertIn('x.get("added") == REPORT_DATE.isoformat()',src)
         self.assertIn('FM.still_open',src)
         more=(ROOT/"tools"/"feed_more.py").read_text(encoding="utf-8")
