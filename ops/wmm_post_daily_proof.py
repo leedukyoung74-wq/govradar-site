@@ -28,11 +28,11 @@ def passed_deadline(item,now):
     """True only after an offset-specific deadline or conservatively at UTC-12 end
     of the publisher's calendar date when the source omits a time zone."""
     raw=str(item.get("deadline_at") or item.get("deadline") or "")
-    exact=re.match(r"^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}(?::\\d{2})?(?:Z|[+-]\\d{2}:?\\d{2})$",raw)
+    exact=re.match(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?(?:Z|[+-]\d{2}:?\d{2})$",raw)
     if exact:
         when=stamp(raw)
         return now>=when if when is not None else None
-    match=re.match(r"^(\\d{4}-\\d{2}-\\d{2})",raw)
+    match=re.match(r"^(\d{4}-\d{2}-\d{2})",raw)
     if not match:return None
     try:
         day=dt.date.fromisoformat(match.group(1))
