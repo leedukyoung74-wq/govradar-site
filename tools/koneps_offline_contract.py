@@ -94,7 +94,7 @@ def _official_url(value):
         return ""
     u = urlsplit(value.strip())
     host = (u.hostname or "").lower()
-    if u.scheme.lower() != "https" or not (host == "g2b.go.kr" or host.endswith(".g2b.go.kr")):
+    if u.scheme.lower() != "https" or host not in ("g2b.go.kr", "www.g2b.go.kr"):
         return ""
     try:
         port = u.port
