@@ -371,7 +371,7 @@ class DailyMissedOnlyTests(unittest.TestCase):
 
     def test_independent_cron_does_not_bypass_morning_or_pm_gate(self):
         now=dt.datetime(2026,12,1,8,47,tzinfo=P.KST)
-        today=stamps("2026-12-01T00:00:00Z")
+        today=stamps("2026-11-30T23:30:00Z")
         self.assertEqual(P.decision(today,now,"fallback",[],[],999),
                          ("TODAY_ALREADY_PUBLISHED",False))
         pm=dt.datetime(2026,12,1,18,47,tzinfo=P.KST)
@@ -463,14 +463,16 @@ class DailyMissedOnlyTests(unittest.TestCase):
             self.assertEqual(P.decision(values,NOW,"scheduled")[1],True)
             self.assertEqual(before,{x.name:x.read_bytes() for x in feeds.iterdir()})
 
-    def test_source_code_scope_and_no_new_schedule(self):
+    def test_source_code_scope_and_bounded_backup_schedule(self):
         wf=(ROOT/".github"/"workflows"/"wmm_daily_gap_recovery.yml").read_text()
         scheduled=(ROOT/".github"/"workflows"/"schedule.yml").read_text()
         self.assertIn("WMM GOV RADAR hourly public operations watch",wf)
         self.assertIn("github.event.comment.author_association == 'OWNER'",wf)
         self.assertIn("ops/wmm_daily_gap_due.py --mode fallback",wf)
         self.assertIn("ops/wmm_daily_gap_due.py --mode scheduled",scheduled)
-        self.assertNotIn("  schedule:",wf)
+        self.assertIn("  schedule:",wf)
+        self.assertEqual(wf.count("    - cron:"),2)
+        self.assertIn("github.event_name == 'schedule' ||",wf)
         self.assertIn("secrets.DAPA_KEY",wf)
         self.assertIn("secrets.SAM_KEY",wf)
         self.assertIn("dry_run: false",wf)
