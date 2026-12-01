@@ -60,6 +60,27 @@ def quality_snapshot(feeds,sources,now):
     states=sources if isinstance(sources,dict) else {}
     dapa=states.get("DAPA (Korea)") or {}
     sam=states.get("SAM.gov (US)") or {}
+    # Names are exact: a KONEPS (Korea) source cannot be inferred from the
+    # separate archived DAPA sample or from a bare "KONEPS" status key.
+    # This is only CACHED search-grade coverage, never API authorization proof.
+    koneps=states.get("KONEPS (Korea)") or {}
+    last=stamp(koneps.get("last_success")) if isinstance(koneps,dict) else None
+    source_current=bool(isinstance(koneps,dict) and
+        koneps.get("state") in ("SUCCESS","PARTIAL","EMPTY_SUCCESS") and
+        koneps.get("data_freshness")!="HISTORICAL_SAMPLE" and
+        last is not None and -dt.timedelta(minutes=5)<=now-last<=dt.timedelta(hours=30))
+    candidate_kr=0
+    for item in records:
+        if not isinstance(item,dict) or item.get("source")!="KONEPS (Korea)" or item.get("stale"):
+            continue
+        original=urlsplit(str(item.get("url") or ""))
+        host=(original.hostname or "").lower()
+        if not (original.scheme=="https" and
+                (host=="g2b.go.kr" or host.endswith(".g2b.go.kr")) and
+                not original.username and not original.password):
+            continue
+        if passed_deadline(item,now) is False:
+            candidate_kr+=1
     return {
       "status":"CACHED_SNAPSHOT_NOT_REALTIME_OFFER_CONFIRMATION",
       "verification_grades":grades,"by_source":by_source,
@@ -69,7 +90,10 @@ def quality_snapshot(feeds,sources,now):
       "unknown_deadline_state":unknown,
       "stale_labeled":stale,
       "all_items_individually_verified":False,
-      "koneps_current_feed_present":("KONEPS" in states),
+      "koneps_source_current":source_current,
+      "koneps_current_notice_candidates":candidate_kr if source_current else 0,
+      "koneps_current_feed_present":bool(source_current and candidate_kr),
+      "koneps_live_api_authorization_verified":False,
       "dapa_state":dapa.get("state","UNKNOWN"),
       "dapa_freshness":dapa.get("data_freshness","UNKNOWN"),
       "dapa_current_notices":dapa.get("kept",0) if dapa.get("data_freshness")!="HISTORICAL_SAMPLE" else 0,
