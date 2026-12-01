@@ -1,0 +1,53 @@
+name: WMM Post-daily public feed publication proof (READ ONLY)
+on:
+  workflow_run:
+    workflows:
+      - Scheduled feeds
+    types: [completed]
+    branches: [main]
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/wmm_post_daily_proof_review.yml'
+      - 'ops/wmm_post_daily_proof.py'
+      - 'ops/tests/test_wmm_post_daily_proof.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  offline_review:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Offline only
+        run: python3 -m unittest discover -s ops/tests -p 'test_wmm_post_daily_proof.py' -v
+  readback:
+    if: github.event_name == 'workflow_run' && github.event.workflow_run.event == 'schedule'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Offline regression before public GET
+        run: python3 -m unittest discover -s ops/tests -p 'test_wmm_post_daily_proof.py' -v
+      - name: Source job result versus published and served data
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_RUN_ID: ${{ github.event.workflow_run.id }}
+          SOURCE_RUN_STARTED: ${{ github.event.workflow_run.run_started_at }}
+          SOURCE_RUN_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+        run: python3 ops/wmm_post_daily_proof.py
+      - name: Preserve read-only incident evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: post-daily-${{ github.event.workflow_run.id }}
+          path: evidence/post_daily.json
+          retention-days: 7
+          if-no-files-found: warn
