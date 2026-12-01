@@ -252,6 +252,14 @@ def decision(stamps, now, mode="fallback", scheduled=None, fallback=None,
         if started is None:
             continue
         elapsed = now - started.astimezone(KST)
+        # Never race a scheduled job that is still active, even if GitHub
+        # held it in queue beyond the three-hour completed-run cooldown.
+        # A start timestamp up to five minutes in the future is clock
+        # uncertainty, not permission to launch another collector.
+        if started.astimezone(KST).date() == today and (
+                run.get("status") != "completed" or
+                -dt.timedelta(minutes=5) <= elapsed < dt.timedelta(0)):
+            return "RECENT_PRIMARY_DAILY_ATTEMPT", False
         if dt.timedelta(0) <= elapsed < RETRY_COOLDOWN:
             # GitHub records a "success" when preflight succeeds even if its
             # daily child was SKIPPED. That shell cannot hold up a missed PM
