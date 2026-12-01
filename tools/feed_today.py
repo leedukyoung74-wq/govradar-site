@@ -100,8 +100,11 @@ def validate_required_snapshots(root, now=None):
                 and v.get("state") in accepted and _is_recent(v.get("last_success"),now))}
 
 def load(p):
-    try: return json.load(open(os.path.join(D, p), encoding="utf8"))
-    except Exception: return {}
+    try:
+        with open(os.path.join(D, p), encoding="utf8") as source:
+            return json.load(source)
+    except (OSError, UnicodeError, ValueError, TypeError):
+        return {}
 
 def slim(x):
     n = x.get("n") or {}
@@ -171,8 +174,18 @@ def build():
     # Alert event timestamps remain UTC; never promote tomorrow UTC as an observed past alert.
     alert_utc_today = NOW.date().isoformat()
     # alerts dated in the last 48 h (future dates, e.g. an asteroid's approach day, are not "new")
-    alerts = sorted([dict(a, date=iso_date(a.get("date"))) for v in (off.get("items") or {}).values() for a in v
-                     if cut <= iso_date(a.get("date")) <= alert_utc_today], key=lambda a: a["date"], reverse=True)
+    # A cached alert from an agency whose last successful fetch is older than
+    # the freshness limit must not be presented as a newly verified official
+    # alert simply because a different agency refreshed the shared snapshot.
+    # Preserve the stale agency health below; do not invent an "all clear".
+    agency_status = off.get("sources") or {}
+    alerts = sorted([
+        dict(a, date=iso_date(a.get("date")))
+        for agency, rows in (off.get("items") or {}).items()
+        if official_source_state(agency_status.get(agency), NOW) == "SUCCESS"
+        for a in rows if isinstance(a, dict)
+        if cut <= iso_date(a.get("date")) <= alert_utc_today
+    ], key=lambda a: a["date"], reverse=True)
     src = []
     for k, v in (load("feeds/sources_status.json") or {}).items():
         if not isinstance(v, dict) or v.get("state") == "SKIPPED": continue
