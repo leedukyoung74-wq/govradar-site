@@ -160,7 +160,7 @@ def classify_actual_fallback_attempts(runs, token, now, current_id=None,
     for item in runs:
         if not isinstance(item, dict):
             raise ValueError("fallback_run_not_object")
-        if item.get("event") not in ("workflow_run", "issue_comment"):
+        if item.get("event") not in ("workflow_run", "issue_comment", "workflow_dispatch"):
             continue
         if str(item.get("id")) == str(current_id):
             continue
@@ -282,7 +282,7 @@ def decision(stamps, now, mode="fallback", scheduled=None, fallback=None,
     day_start = dt.datetime.combine(today, FALLBACK_START, tzinfo=KST)
     for run in fallback:
         if not isinstance(run, dict) or run.get("event") not in (
-                "workflow_run", "issue_comment"):
+                "workflow_run", "issue_comment", "workflow_dispatch"):
             continue
         if str(run.get("id")) == str(current_id):
             continue
