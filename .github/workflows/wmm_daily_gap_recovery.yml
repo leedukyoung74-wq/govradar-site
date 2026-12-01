@@ -42,13 +42,29 @@ jobs:
   review_offline:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-24.04
-    timeout-minutes: 3
+    timeout-minutes: 4
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - name: Offline bounded daily failover test, no real provider call
         run: python3 -m unittest discover -s ops/tests -p 'test_wmm_daily_gap_due.py' -v
+      # This probes GitHub's actual status-filtered metadata schema using the
+      # PR's READ-ONLY Actions permission. No production gate, feed fetch,
+      # source API, publication, workflow dispatch or external token creation.
+      - name: Prove real GitHub filtered recovery metadata schema (GET ONLY)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import datetime as dt,os,sys
+          sys.path.insert(0,"ops")
+          import wmm_daily_gap_due as gate
+          found=gate.get_non_skipped_recovery_runs(os.environ["GH_TOKEN"],
+                                                   now=dt.datetime.now(gate.UTC))
+          print("FILTERED_RECOVERY_GITHUB_METADATA_READBACK=PASS")
+          print("NON_SKIPPED_RECOVERY_RUNS_FOR_KST_DAY="+str(len(found)))
+          PY
       - name: Explicitly preserve public site, secrets, and payments
         run: echo 'PR REVIEW ONLY; NO PUBLISH; NO API KEYS; NO CUSTOMER POST'
   due:
