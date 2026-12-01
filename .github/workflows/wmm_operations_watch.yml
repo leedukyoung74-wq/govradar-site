@@ -100,13 +100,20 @@ jobs:
                       }
                       _grades={}
                       _sources_safe=True
+                      # Review-only future KONEPS contract: allow exactly two
+                      # official hosts. Unknown subdomains must be independently
+                      # verified before any Korean notices can pass health QA.
+                      _koneps_hosts=('g2b.go.kr','www.g2b.go.kr')
                       for _rec in _items if isinstance(_items,list) else []:
                           _grade=str(_rec.get('verify') or 'missing')
                           _grades[_grade]=_grades.get(_grade,0)+1
                           _link=urllib.parse.urlsplit(str(_rec.get('url') or ''))
+                          _name=_rec.get('source')
+                          _host_ok=(_link.hostname in _koneps_hosts
+                                    if _name=='KONEPS (Korea)'
+                                    else _link.hostname==_known_sources.get(_name))
                           _sources_safe=_sources_safe and (
-                              _link.scheme=='https' and
-                              _link.hostname==_known_sources.get(_rec.get('source')) and
+                              _link.scheme=='https' and _host_ok and
                               not _link.username and not _link.password and
                               _link.port is None and not _link.fragment)
                       good=good and _sources_safe
