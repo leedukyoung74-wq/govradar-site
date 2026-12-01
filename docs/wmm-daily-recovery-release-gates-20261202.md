@@ -1,6 +1,6 @@
 # WMM GOV RADAR — Daily AM/PM rescue: P0 release gates (2026-12-02 KST)
 
-**Status: DRAFT REVIEW, not deployed.** This document does not authorize paid APIs, customer actions or changes to billing. PR: https://github.com/leedukyoung74-wq/govradar-site/pull/430
+**Status: PR review and release checklist. After any merge, verify real scheduled jobs and published data before claiming 24/7 operation.** This document does not authorize paid APIs, customer actions or changes to billing. PR: https://github.com/leedukyoung74-wq/govradar-site/pull/430
 
 ## 1. What was observed, not inferred
 - Repository `leedukyoung74-wq/govradar-site` is **public** (GitHub repository metadata). GitHub standard hosted runners are currently free for public repositories, but GitHub itself documents that scheduled workflow dispatch may be **delayed or dropped**. No timetable or 24/7 guarantee follows from adding cron triggers.
@@ -24,10 +24,10 @@
 
 ## 3. Invariant checklist / release blockers
 
-1. **Before merge:** GitHub Actions `review_offline` = all deterministic tests pass (current PR head 43 tests at run 46688053634). Review YAML syntax and exact cron/KST mapping. No published data writes or external provider calls during PR test.
+1. **Before merge:** GitHub Actions `review_offline` = all deterministic tests pass (current PR head 47 tests at run 46769349013, plus live GET-only GitHub filtered-history schema check PASS). Review YAML syntax and exact cron/KST mapping. No published data writes or external provider calls during PR test.
 2. **Exclusive data writer:** production `src:.github/workflows/feeds.yml` keeps `concurrency: feeds-live` and `cancel-in-progress:false`, so primary/backup cannot both write `data` at the same time. Examine latest `src` before release.
 3. **True due proof:** both `data/feeds/tenders.json.updated` and `data/feeds/today.json.updated` are present, UTC aware, no future skew and agree on KST slot. Morning success does not suppress a missed PM attempt. Per-KST-day fallback cap = 2 actual refresh attempts, cooldown = 3h, deny overlapping active scheduled jobs. A workflow-shell success with `refresh:SKIPPED` is **not** a refresh attempt.
-4. **No blind metadata:** `get_runs` collects bounded pages and fails closed on GH metadata/clock/error/saturated history; validated completed fallback children require a bounded job-metadata readback. If issue-comment noise saturates these limits, report **blocked**, not success.
+4. **No blind metadata:** the schedule history is bounded; recovery history uses GitHub status/conclusion filters to exclude unrelated `SKIPPED` shells, with bounded page reads and fail-closed saturation handling. Completed fallback children require bounded job-metadata readback. If the filtered API fails, report **blocked**, not success.
 5. **Manual dry-run:** `workflow_dispatch` without `publish=true` can produce a positive due report but must **never** start `refresh`. Manual publish (if explicitly set) still consumes the same 2/day cap and cooldown; it cannot force an otherwise redundant run.
 6. **AM release proof:** by the first *actual* next-day successful completion, identify exact action run ID and check `preflight_daily` / `daily` / backup `due` / `refresh` job-level results. After an actual collector, compare published `tenders.json`, `today.json`, `cty/_summary.json`, `awards.json` timestamps and counts. **No inferred success from a green shell**.
 7. **PM release proof:** require actual PM `tenders.json` and `today.json` publication at or after 17:00 KST, not only a 17:10 schedule event or earlier AM output. Compare source-status `last_success` and agent data for age and provider errors.
@@ -39,7 +39,7 @@
 
 ## 4. Current evidence labels
 
-- **TESTED:** backup due-check and KST mapping logic with 43 offline no-network tests; review run https://github.com/leedukyoung74-wq/govradar-site/actions/runs/46688053634.
-- **DRAFT/NOT LIVE:** new independent 08:47/18:47 KST crons, manual default-OFF dispatch, isolated GitHub comment-noise lane; branch `review/pm-fallback-after-1830-20261201` base `main`.
+- **TESTED:** backup due-check and KST mapping logic with 47 offline no-network tests; GET-only filtered GitHub metadata probe PASS (0 real same-KST-day fallback runs); review run https://github.com/leedukyoung74-wq/govradar-site/actions/runs/46769349013.
+- **BEFORE MERGE:** new independent 08:47/18:47 KST crons, manual default-OFF dispatch, filtered GH run history, isolated GitHub comment-noise lane are in branch `review/pm-fallback-after-1830-20261201` targeting `main`. AFTER MERGE: confirm activated workflow, independently check each future scheduled run, and validate new data branch publications.
 - **DEPLOYED EXISTING:** original main schedules and owner-only recovery pathways, but historical event counts do not support a reliability guarantee.
 - **NOT VERIFIED:** a production post-merge automatic fallback firing, new `data` timestamp, any real future retry behavior, and an external Cloudflare recovery trigger.
