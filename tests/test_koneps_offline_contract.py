@@ -1,5 +1,6 @@
 """KONEPS normalization review uses fixed fixtures and zero network/keys."""
 import datetime as dt
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -65,6 +66,77 @@ class ContractTest(unittest.TestCase):
         a=K.parse_page(page([row(),row(),row(bidNtceOrd="01")]),"goods",now=NOW)
         self.assertEqual(len(a["rows"]),2)
         self.assertEqual(a["skipped"],1)
+
+    def test_xml_official_response_is_bounded_and_never_full_coverage(self):
+        xml = """<response><header><resultCode>00</resultCode></header>
+          <body><totalCount>1</totalCount><pageNo>1</pageNo>
+            <numOfRows>5</numOfRows><items><item>
+              <bidNtceNo>2026-012345678</bidNtceNo><bidNtceOrd>00</bidNtceOrd>
+              <bidNtceNm>입찰공고 시험</bidNtceNm>
+              <dminsttNm>한국 수요기관</dminsttNm>
+              <bidClseDt>2026-12-02 15:00:00</bidClseDt>
+              <bidNtceDtlUrl>https://www.g2b.go.kr/link/notice/2026</bidNtceDtlUrl>
+            </item></items></body></response>"""
+        out=K.parse_document(xml.encode("utf-8"),"works",now=NOW)
+        self.assertEqual(out["status"],"PARTIAL")
+        self.assertFalse(out["verified_live_api"])
+        self.assertEqual(len(out["rows"]),1)
+        self.assertEqual(out["rows"][0]["source"],"KONEPS (Korea)")
+        self.assertEqual(out["rows"][0]["type"],"construction")
+
+    def test_xml_gateway_and_nonzero_success_codes_never_mean_no_bids(self):
+        errors=[
+            "<OpenAPI_ServiceResponse><cmmMsgHeader><returnReasonCode>"
+            "SERVICE_KEY_IS_NOT_REGISTERED_ERROR</returnReasonCode></cmmMsgHeader></OpenAPI_ServiceResponse>",
+            "<response><header><resultCode>PERMISSION_DENIED</resultCode>"
+            "</header><body><totalCount>0</totalCount></body></response>",
+            "<response><header><resultCode>00</resultCode></header><body>",
+            "<!DOCTYPE response [<!ENTITY e SYSTEM 'file:///etc/passwd'>]>"
+            "<response><header><resultCode>00</resultCode></header>"
+            "<body><totalCount>0</totalCount></body></response>",
+        ]
+        for xml in errors:
+            with self.subTest(xml=xml[:26]):
+                with self.assertRaises(ValueError):
+                    K.parse_document(xml,"goods",now=NOW)
+
+    def test_bounded_payload_and_json_contract_match(self):
+        obj=page([row()])
+        out=K.parse_document(json.dumps(obj), "goods", now=NOW)
+        self.assertEqual(out["rows"], K.parse_page(obj,"goods",now=NOW)["rows"])
+        with self.assertRaisesRegex(ValueError,"response_too_large"):
+            K.parse_document("x" * 450001,"goods",now=NOW)
+        with self.assertRaisesRegex(ValueError,"response_not_text"):
+            K.parse_document({"response":obj},"goods",now=NOW)
+        with self.assertRaisesRegex(ValueError,"provider_json_invalid"):
+            K.parse_document("{bad","goods",now=NOW)
+
+    def test_xml_duplicate_fields_and_fake_totals_are_rejected(self):
+        xml="""<response><header><resultCode>00</resultCode></header>
+        <body><totalCount>0</totalCount><pageNo>1</pageNo>
+        <numOfRows>5</numOfRows><items><item><bidNtceNo>abcde12345</bidNtceNo>
+        <bidNtceNo>abcdef12345</bidNtceNo></item></items></body></response>"""
+        with self.assertRaisesRegex(ValueError,"provider_xml_duplicate_field"):
+            K.parse_document(xml,"goods",now=NOW)
+        bad=page([row()]);bad["response"]["body"]["totalCount"]=0
+        with self.assertRaisesRegex(ValueError,"zero_total_but_records_present"):
+            K.parse_page(bad,"goods",now=NOW)
+
+    def test_only_official_https_default_port_clean_urls_allowed(self):
+        for url in ("https://www.g2b.go.kr:4443/item/123",
+                    "https://www.g2b.go.kr/item/123#fragment",
+                    "https://who@www.g2b.go.kr/item/123",
+                    "https://www.g2b.go.kr:invalid/item/123",
+                    "http://www.g2b.go.kr/item/123"):
+            with self.subTest(url=url):
+                out=K.parse_page(page([row(bidNtceDtlUrl=url)]),
+                                 "goods",now=NOW)
+                self.assertEqual(out["rows"],[])
+                self.assertEqual(out["rejected"],1)
+        good=K.parse_page(page([row(bidNtceDtlUrl=
+                        "https://www.g2b.go.kr:443/item/123")]),
+                          "goods",now=NOW)
+        self.assertEqual(len(good["rows"]),1)
 
     def test_match_existing_main_probe_success_result_codes(self):
         for code in ("00","0","NORMAL_SERVICE"):
