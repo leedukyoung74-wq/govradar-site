@@ -26,6 +26,7 @@ WORKFLOWS = ("schedule.yml", "wmm_daily_gap_recovery.yml")
 RETRY_COOLDOWN = dt.timedelta(hours=3)
 FALLBACK_START = dt.time(8, 30)
 PM_SLOT_START = dt.time(17, 0)  # 13:37 KST AM publish must not suppress 18:23 PM collection
+PM_FALLBACK_START = dt.time(18, 30)  # Let the 17:10 timer finish; never race it at 17:01.
 MAX_FALLBACKS_PER_KST_DAY = 2
 
 
@@ -101,7 +102,14 @@ def decision(stamps, now, mode="fallback", scheduled=None, fallback=None,
         if all(x.date() == today and x.time() >= PM_SLOT_START for x in dates):
             return "PM_ALREADY_PUBLISHED", False
         return "SCHEDULED_PM_REFRESH_DUE", True
-    if all(x.date() == today for x in dates):
+    all_today = all(x.date() == today for x in dates)
+    # The owner requires TWO daily feed windows. A successful morning write
+    # must not hide a missing PM publication when the 17:10 timer is dropped.
+    # Delay any backup until 18:30 to avoid racing a legitimate late timer.
+    pm_missing = (mode == "fallback" and all_today and
+                  any(x.time() < PM_SLOT_START for x in dates) and
+                  now.time() >= PM_SLOT_START)
+    if all_today and not pm_missing:
         return "TODAY_ALREADY_PUBLISHED", False
     if any(x.date() > today for x in dates):
         return "BLOCKED_PUBLICATION_CLOCK_SKEW", False
@@ -109,8 +117,10 @@ def decision(stamps, now, mode="fallback", scheduled=None, fallback=None,
         return "SCHEDULED_DAILY_MISSING_FOR_TODAY", True
     if mode != "fallback":
         raise ValueError("unapproved mode")
-    if now.timetz().replace(tzinfo=None) < FALLBACK_START:
+    if now.time() < FALLBACK_START:
         return "DEFER_UNTIL_0830_KST", False
+    if pm_missing and now.time() < PM_FALLBACK_START:
+        return "DEFER_PM_FALLBACK_UNTIL_1830_KST", False
     if scheduled is None or fallback is None:
         return "BLOCKED_GITHUB_METADATA_MISSING", False
 
@@ -150,7 +160,8 @@ def decision(stamps, now, mode="fallback", scheduled=None, fallback=None,
         return "DAILY_FALLBACK_ATTEMPT_CAP", False
     if recent_fallback and now - max(recent_fallback) < RETRY_COOLDOWN:
         return "DAILY_FALLBACK_COOLDOWN", False
-    return "MISSING_TODAY_AND_SAFE_TO_COLLECT", True
+    return ("MISSING_PM_SLOT_AND_SAFE_TO_COLLECT" if pm_missing
+            else "MISSING_TODAY_AND_SAFE_TO_COLLECT"), True
 
 
 def main():
@@ -164,14 +175,13 @@ def main():
     if a.mode == "scheduled":
         reason, due = decision(stamps, now, "scheduled", scheduled_slot=a.slot)
     else:
-        # Do not query GH API if the feed has already been published today or
-        # the fallback time window has not started.
-        preliminary, _ = decision(stamps, now, "scheduled")
-        if preliminary == "TODAY_ALREADY_PUBLISHED":
-            reason, due = preliminary, False
-        elif now.astimezone(KST).time() < FALLBACK_START:
-            reason, due = "DEFER_UNTIL_0830_KST", False
-        elif preliminary.startswith("BLOCKED"):
+        # Local read-only preflight must use the fallback policy, including its
+        # PM slot. Applying scheduled AM dedup here was suppressing ALL PM backups.
+        # Empty metadata is only an eligibility check; actual publication still
+        # requires current GitHub run/cooldown metadata before we set due=true.
+        preliminary, eligible = decision(
+            stamps, now, "fallback", [], [], os.environ.get("GITHUB_RUN_ID"))
+        if not eligible:
             reason, due = preliminary, False
         else:
             try:
