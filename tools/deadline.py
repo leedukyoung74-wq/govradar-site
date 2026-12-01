@@ -3,18 +3,32 @@ A deadline_at with a time and offset closes at that instant. A date with no time
 ended everywhere (23:59:59 at UTC-12). Used by feed_cty.py and feed_today.py so server counts match the pages."""
 import datetime as dt, re
 
-RX = re.compile(r"^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})(?::\d{2}(?:\.\d+)?)?(Z|[+-]\d{2}:?\d{2})$")
+RX = re.compile(r"^(\d{4}-\d{2}-\d{2})(?:[T ](\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?))?(Z|[+-]\d{2}:?\d{2})?$")
 
 def closes_at(deadline_at="", deadline=""):
-    a = str(deadline_at or "")
-    if RX.match(a):
-        try: return dt.datetime.fromisoformat(a.replace("Z", "+00:00")), True
-        except ValueError: pass
-    m = re.match(r"^\d{4}-\d{2}-\d{2}", a or str(deadline or ""))
-    if not m: return None, False
-    try: d = dt.date.fromisoformat(m.group(0))
-    except ValueError: return None, False
-    return dt.datetime.combine(d, dt.time(23, 59, 59), dt.timezone(dt.timedelta(hours=-12))), False
+    a = str(deadline_at or deadline or "").strip()
+    m = RX.fullmatch(a)
+    if not m:
+        return None, False
+    try:
+        d = dt.date.fromisoformat(m.group(1))
+        t = dt.time.fromisoformat(m.group(2)) if m.group(2) else None
+        zone = m.group(3)
+        tz = None
+        if zone == "Z":
+            tz = dt.timezone.utc
+        elif zone:
+            h, minute = int(zone[1:3]), int(zone[-2:])
+            if h > 23 or minute > 59:
+                return None, False
+            tz = dt.timezone((1 if zone[0] == "+" else -1) * dt.timedelta(hours=h, minutes=minute))
+        if t is not None and tz is not None:
+            return dt.datetime.combine(d, t, tz), True
+        # Date or valid local clock without offset: no inferred timezone.
+        # Date with an explicit offset: close at the end of that local day.
+        return dt.datetime.combine(d, dt.time(23, 59, 59), tz or dt.timezone(dt.timedelta(hours=-12))), False
+    except (ValueError, OverflowError):
+        return None, False
 
 def state(x, now=None):
     """"open" (exact time ahead) | "date_only" (date without time, kept until the day ends at UTC-12) | "closed" | "unknown"."""
@@ -31,4 +45,4 @@ def is_open(x, now=None):
 def is_listed_open(x, now=None):
     """Open AND verified: items whose re-verification is delayed (stale) are shown with a label but kept out of
     open counts, new/urgent lists and alerts."""
-    return is_open(x, now) and not x.get("stale")
+    return is_open(x, now) and not x.get("stale") and x.get("verify") != "partial"
