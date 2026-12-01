@@ -65,6 +65,45 @@ class DailyMissedOnlyTests(unittest.TestCase):
                                     "scheduled",scheduled_slot="pm"),
                          ("PM_ALREADY_PUBLISHED",False))
 
+    def test_delayed_am_timer_1851_kst_is_not_silently_skipped(self):
+        # This actually happened 2026-12-01: scheduled job 46620779408
+        # started 09:51Z and used --slot am, returning TODAY_ALREADY_PUBLISHED.
+        # That does not prove the nominal event was the PM timer.
+        am_feed=stamps("2026-12-01T03:26:00Z")  # 12:26 KST
+        actual=dt.datetime(2026,12,1,18,51,tzinfo=P.KST)
+        self.assertEqual(P.decision(am_feed,actual,"scheduled",scheduled_slot="am"),
+                         ("TODAY_ALREADY_PUBLISHED",False))
+        self.assertEqual(P.decision(am_feed,actual,"scheduled",scheduled_slot="auto"),
+                         ("SCHEDULED_PM_REFRESH_DUE",True))
+        already_pm=stamps("2026-12-01T08:26:00Z")  # 17:26 KST
+        self.assertEqual(P.decision(already_pm,actual,"scheduled",scheduled_slot="auto"),
+                         ("PM_ALREADY_PUBLISHED",False))
+        before_pm=dt.datetime(2026,12,1,16,59,tzinfo=P.KST)
+        self.assertEqual(P.decision(am_feed,before_pm,"scheduled",scheduled_slot="auto"),
+                         ("TODAY_ALREADY_PUBLISHED",False))
+        at_pm=dt.datetime(2026,12,1,17,0,tzinfo=P.KST)
+        self.assertEqual(P.decision(am_feed,at_pm,"scheduled",scheduled_slot="auto"),
+                         ("SCHEDULED_PM_REFRESH_DUE",True))
+
+    def test_auto_slot_does_not_bypass_missing_or_future_timestamp(self):
+        now=dt.datetime(2026,12,1,20,0,tzinfo=P.KST)
+        missing=stamps("2026-12-01T03:26:00Z")
+        missing["today.json"]=None
+        self.assertEqual(P.decision(missing,now,"scheduled",scheduled_slot="auto")[1],False)
+        future=stamps("2026-12-02T14:00:00Z")
+        self.assertEqual(P.decision(future,now,"scheduled",scheduled_slot="auto"),
+                         ("BLOCKED_PUBLICATION_CLOCK_SKEW",False))
+
+    def test_workflow_schedule_uses_runtime_kst_slot_without_new_cron(self):
+        wf=(ROOT/".github"/"workflows"/"schedule.yml").read_text()
+        self.assertIn('--slot "auto"',wf)
+        self.assertNotIn("github.event.schedule == '10 8 * * *' && 'pm' || 'am'",wf)
+        self.assertIn('17:10 KST',wf)
+        self.assertEqual(wf.count('    - cron:'),3)
+        self.assertIn('daily:\n    needs: preflight_daily',wf)
+        self.assertIn('secrets.DAPA_KEY',wf)
+        self.assertIn('secrets.SAM_KEY',wf)
+
     def test_pm_slot_never_runs_in_morning_or_with_bad_stamps(self):
         morning=stamps("2026-11-27T22:00:00Z")
         self.assertEqual(P.decision(morning,NOW,"scheduled",scheduled_slot="pm"),
