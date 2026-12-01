@@ -39,5 +39,40 @@ class TenderVerificationRotation(unittest.TestCase):
             FT.verification_order({"sid": "1", "last_verified_at": "2026-12-01T04:00Z"}),
         )
 
+    def test_malformed_lookup_preserves_stale_not_verified(self):
+        now = dt.datetime(2026, 12, 1, 4, tzinfo=dt.timezone.utc)
+        stamp = "2026-12-01T04:00Z"
+        prior = "2026-11-30T04:00Z"
+        source = "UK Contracts Finder"
+        item = {"source": source, "sid": "x", "url": "https://example.org/x",
+                "title": "Fixture tender", "deadline": "2026-12-03",
+                "last_verified_at": prior}
+        base = {"ok": True, "status": "ACTIVE", "title": item["title"], "timed": True}
+        for response in (["unexpected"], base, dict(base, deadline_at=None),
+                         dict(base, deadline_at=123),
+                         dict(base, deadline_at="2026-12-03T99:00:00Z"),
+                         dict(base, deadline_at="2026-12-03")):
+            with self.subTest(response=response):
+                rows, counts = FT.carry(source, [], "SUCCESS", {"x": item},
+                                        now, stamp, lambda _: response, [1])
+                self.assertEqual(len(rows), 1)
+                self.assertTrue(rows[0]["stale"])
+                self.assertFalse(rows[0]["urgent"])
+                self.assertEqual(rows[0]["last_verified_at"], prior)
+                self.assertEqual(counts["carried_verified"], 0)
+                self.assertEqual(counts["dropped_closed"], 0)
+
+    def test_real_closed_official_deadline_is_not_carried(self):
+        now = dt.datetime(2026, 12, 1, 4, tzinfo=dt.timezone.utc)
+        source = "UK Contracts Finder"
+        item = {"source": source, "sid": "x", "url": "https://example.org/x",
+                "title": "Fixture tender", "deadline": "2026-12-03"}
+        response = {"ok": True, "status": "ACTIVE", "title": item["title"],
+                    "timed": True, "deadline_at": "2026-12-01T03:00:00Z"}
+        rows, counts = FT.carry(source, [], "SUCCESS", {"x": item}, now,
+                                "2026-12-01T04:00Z", lambda _: response, [1])
+        self.assertEqual(rows, [])
+        self.assertEqual(counts["dropped_closed"], 1)
+
 if __name__ == "__main__":
     unittest.main()
