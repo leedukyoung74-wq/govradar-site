@@ -170,6 +170,49 @@ class DailyMissedOnlyTests(unittest.TestCase):
         self.assertEqual(P.decision(stamps(),later,"fallback",[],prior,40),
                          ("DAILY_FALLBACK_ATTEMPT_CAP",False))
 
+    def test_missed_pm_slot_after_1830_eligible_with_morning_cache(self):
+        morning = stamps("2026-12-01T03:26:00Z")  # 12:26 KST, not PM.
+        now = dt.datetime(2026, 12, 1, 19, 1, tzinfo=P.KST)
+        self.assertEqual(
+            P.decision(morning, now, "fallback", [], [], 400),
+            ("MISSING_PM_SLOT_AND_SAFE_TO_COLLECT", True))
+
+    def test_pm_backup_waits_until_1830_and_never_fakes_a_refresh(self):
+        morning = stamps("2026-12-01T03:26:00Z")
+        now = dt.datetime(2026, 12, 1, 18, 29, tzinfo=P.KST)
+        self.assertEqual(
+            P.decision(morning, now, "fallback", [], [], 400),
+            ("DEFER_PM_FALLBACK_UNTIL_1830_KST", False))
+        fresh = stamps("2026-12-01T09:00:00Z")  # 18:00 KST
+        self.assertEqual(P.decision(fresh, dt.datetime(
+            2026, 12, 1, 19, 0, tzinfo=P.KST), "fallback", [], [], 400),
+            ("TODAY_ALREADY_PUBLISHED", False))
+
+    def test_pm_backup_respects_recent_scheduled_3h_cooldown(self):
+        morning = stamps("2026-12-01T03:26:00Z")
+        now = dt.datetime(2026, 12, 1, 19, 1, tzinfo=P.KST)
+        recent = [run("2026-12-01T09:51:53Z", 46620779408, event="schedule")]
+        self.assertEqual(P.decision(morning, now, "fallback", recent, [], 400),
+                         ("RECENT_PRIMARY_DAILY_ATTEMPT", False))
+
+    def test_pm_backup_respects_two_attempt_cap_and_owner_noise(self):
+        morning = stamps("2026-12-01T03:26:00Z")
+        now = dt.datetime(2026, 12, 1, 23, 30, tzinfo=P.KST)
+        prior = [run("2026-12-01T00:01:00Z", 30), run("2026-12-01T06:01:00Z", 31)]
+        noise = [run("2026-12-01T13:20:00Z", 45, event="issue_comment",
+                     conclusion="skipped")]
+        self.assertEqual(P.decision(morning, now, "fallback", [], prior + noise, 401),
+                         ("DAILY_FALLBACK_ATTEMPT_CAP", False))
+        self.assertEqual(P.decision(morning, now, "fallback", [], noise, 401),
+                         ("MISSING_PM_SLOT_AND_SAFE_TO_COLLECT", True))
+
+    def test_main_offline_preflight_uses_fallback_not_scheduled_am(self):
+        script = (ROOT/"ops"/"wmm_daily_gap_due.py").read_text(encoding="utf-8")
+        self.assertIn("preliminary, eligible = decision(", script)
+        self.assertIn('stamps, now, "fallback", [], []', script)
+        self.assertIn("PM_FALLBACK_START = dt.time(18, 30)", script)
+        self.assertNotIn('preliminary, _ = decision(stamps, now, "scheduled")', script)
+
     def test_different_day_recovery_does_not_block(self):
         older=[run("2026-11-27T01:15:00Z",10)]
         self.assertEqual(P.decision(stamps(),NOW,"fallback",[],older,20)[1],True)
