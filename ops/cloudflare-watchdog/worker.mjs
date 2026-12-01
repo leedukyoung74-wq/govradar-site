@@ -22,7 +22,7 @@ export function assess(data, now) {
     return { status: "UNKNOWN_MISSING_SOURCE_HEALTH" };
   const stamps = [
     parseStamp(data.official.usgs_fast_checked, true),
-    parseStamp(n.last_ok, false), parseStamp(c.last_ok, false)
+    parseStamp(n.last_ok, false), parseStamp(c.last_ok, false), parseStamp(h.last_ok, true)
   ];
   if (stamps.some(x => !Number.isFinite(x))) return { status: "UNKNOWN_SOURCE_TIMESTAMPS" };
   if (stamps.some(x => x > now + CLOCK_SKEW_MS))
@@ -32,8 +32,8 @@ export function assess(data, now) {
     status: "KNOWN_SOURCE_TIMESTAMPS",
     ages_minutes: { usgs: age[0], nws: age[1], cisa: age[2] },
     needs_recovery: {
-      usgs: age[0] >= 35 || h.ok !== true,
-      nws_cisa: age[1] >= 75 || age[2] >= 480 || n.ok !== true || c.ok !== true
+      usgs: age[0] >= 35 || age[3] >= 35 || h.ok !== true,
+      nws_cisa: age[1] >= 75 || age[2] >= 480 || n.ok !== true || c.ok !== true || n.stale === true || c.stale === true
     }
   };
 }
@@ -89,18 +89,34 @@ export async function run(env, fetcher = fetch, now = Date.now()) {
   const headers = jsonHeaders(token);
   let records;
   try {
-    const response = await jsonGet(API+"runs?per_page=10",fetcher,headers);
+    const response = await jsonGet(API+"runs?per_page=20",fetcher,headers);
     records = response.workflow_runs;
     if (!Array.isArray(records)) throw Error("invalid_metadata");
   } catch {
     report.status = "BLOCKED_NO_GITHUB_COOLDOWN_EVIDENCE";
     return report;
   }
-  const recents = records.filter(x => x && typeof x.created_at === "string")
-    .map(x => ({at:parseStamp(x.created_at,false), state:x.status}))
-    .filter(x => Number.isFinite(x.at) && x.at <= now + CLOCK_SKEW_MS);
-  if (recents.some(x => (now-x.at) >= 0 && (now-x.at) < MIN_REDISPATCH_MS
-                    || x.state === "in_progress" || x.state === "queued")) {
+  // Skipped issue_comment runs are NOT actual recovery attempts.
+  // Malformed history is not evidence that dispatch can safely proceed.
+  const acceptable = new Set(["completed","in_progress","queued","waiting","pending","requested"]);
+  const recents = records.map(x => ({
+    at:parseStamp(x?.created_at,false), state:x?.status, conclusion:x?.conclusion
+  }));
+  if (!recents.length || recents.some(x => !Number.isFinite(x.at) ||
+      x.at > now + CLOCK_SKEW_MS || !acceptable.has(x.state))) {
+    report.status = "BLOCKED_UNTRUSTED_GITHUB_RUN_HISTORY";
+    return report;
+  }
+  if (recents.some(x => x.state !== "completed")) {
+    report.status = "COOLDOWN_OR_ACTIVE_RUN";
+    return report;
+  }
+  const credible = recents.filter(x => x.conclusion && x.conclusion !== "skipped");
+  if (!credible.length) {
+    report.status = "BLOCKED_NO_ACTUAL_RECOVERY_HISTORY";
+    return report;
+  }
+  if (credible.some(x => now-x.at >= -CLOCK_SKEW_MS && now-x.at < MIN_REDISPATCH_MS)) {
     report.status = "COOLDOWN_OR_ACTIVE_RUN";
     return report;
   }
