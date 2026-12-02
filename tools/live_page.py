@@ -55,6 +55,24 @@ def flag(iso):
     return "".join(chr(0x1F1E6 + ord(c) - 65) for c in iso) if iso and len(iso) == 2 and iso.isalpha() else "🌐"
 
 
+
+def disaster_row(d):
+    """Normalize legacy USGS oceanic review flags in prebuilt /live/data.json.
+
+    The ComCat tsunami flag is metadata, not a NOAA warning. Do not
+    alter genuine non-USGS tsunami classification or dates/URLs.
+    """
+    legacy = d.get("src") == "USGS" and d.get("kind") == "tsunami"
+    kind = "quake" if legacy else d.get("kind")
+    ko = d.get("ko") or ""
+    en = d.get("en") or ""
+    if legacy:
+        ko = ko.replace("해일 경보 지진", "지진") + " [USGS 검토 플래그만으로 쓰나미 경보를 확인할 수 없음 · NOAA 확인]"
+        en += " [USGS oceanic review flag does not confirm a tsunami warning; check NOAA]"
+    return {"k": kind, "iso": d.get("iso") or "", "d": d.get("date"),
+            "ko": ko, "en": en, "u": d.get("url"), "src": d.get("src")}
+
+
 def data():
     import cyber_data as C
     cf = json.load(open(os.path.join(ROOT, "src", "conflict.json"), encoding="utf-8"))
@@ -91,7 +109,7 @@ def data():
         P(u.get("iso"), "unrest", u.get("ko"), u.get("en"), "un-%d" % n, 1)
     dis, epi, ast = [], [], []
     for d in hz.get("disasters") or []:
-        row = {"k": d.get("kind"), "iso": d.get("iso") or "", "d": d.get("date"), "ko": d.get("ko"), "en": d.get("en"), "u": d.get("url"), "src": d.get("src")}
+        row = disaster_row(d)
         if d.get("kind") == "asteroid":
             ast.append(row)
         elif d.get("kind") == "epidemic":
@@ -250,7 +268,7 @@ var D=a[0],W=topojson.feature(a[1],a[1].objects.countries);
  D.upd=H.disasters_checked||H.checked||H.updated;D.editorialUpdated=H.editorial_updated||H.updated||D.cupd||"";if(H.summary_ko)D.sum={ko:H.summary_ko,en:H.summary_en};
  var hot=H.hotspots.map(function(h){return{iso:h.iso,lv:h.level,ko:h.ko,en:h.en,sko:h.status_ko,sen:h.status_en,f:(h.facts||[]).slice(0,4).map(function(f){return{ko:f.ko,en:f.en}})}}),hs={};hot.forEach(function(h){hs[h.iso]=1});
  D.hot=hot.concat(D.hot.filter(function(h){return !hs[h.iso]}));
- var dis=[],epi=[],ast=[];(H.disasters||[]).forEach(function(d){var r={k:d.kind,iso:d.iso||"",d:d.date,ko:d.ko,en:d.en,u:d.url,src:d.src};(d.kind==="asteroid"?ast:d.kind==="epidemic"?epi:dis).push(r)});
+ var dis=[],epi=[],ast=[];(H.disasters||[]).forEach(function(d){var legacy=d.src==="USGS"&&d.kind==="tsunami",k=legacy?"quake":d.kind,ko=legacy?String(d.ko||"").replace(/해일 경보 지진/g,"지진")+" [USGS 검토 플래그는 쓰나미 경보를 증명하지 않음 · NOAA 확인]":d.ko,en=legacy?String(d.en||"")+" [USGS review flag does not confirm a tsunami warning; check NOAA]":d.en;var r={k:k,iso:d.iso||"",d:d.date,ko:ko,en:en,u:d.url,src:d.src};(k==="asteroid"?ast:k==="epidemic"?epi:dis).push(r)});
  if(Array.isArray(H.disasters)){D.dis=dis;D.epi=epi;D.ast=ast}
  if(H.countries&&H.countries.length)D.ctry=H.countries.map(function(c){return{iso:c.iso,lv:c.level,ck:c.checked||"",c:c.conflict||{},d:c.disaster||{},e:c.epidemic||{}}});
  var keep=D.pts.filter(function(p){return !/^(hot|dis|epi)-/.test(p.r||"")}),np=[];
