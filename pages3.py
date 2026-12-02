@@ -1268,6 +1268,16 @@ def _today_n():
     return {}, ""
 def today_band(L):
     s = TD.get(L) or TD["en"]; S = _json.dumps(s, ensure_ascii=False)
+    stale_copy = {
+        "ko": "현재 한국 날짜의 새 수집 자료가 아닙니다. 마지막 수집 시각을 확인하세요.",
+        "en": "No fresh collection for the current KST date. Check the last collected timestamp.",
+        "es": "No hay una recopilación nueva para la fecha actual de Corea. Compruebe la última actualización.",
+        "fr": "Aucune collecte pour la date actuelle en Corée. Vérifiez l'heure de la dernière collecte.",
+        "ar": "لا توجد بيانات جديدة لتاريخ اليوم بتوقيت كوريا. تحقق من وقت آخر جمع للبيانات.",
+        "vi": "Chưa có dữ liệu thu thập mới cho ngày hiện tại tại Hàn Quốc. Hãy xem thời điểm cập nhật cuối.",
+        "id": "Belum ada pengumpulan baru untuk tanggal Korea saat ini. Periksa waktu pengumpulan terakhir.",
+    }
+    ST = _json.dumps(stale_copy, ensure_ascii=False)
     n, up = _today_n(); fm = lambda k: f"{n[k]:,}" if isinstance(n.get(k), int) else "–"
     # Keep collection timestamp visible even with JS disabled or blocked.
     initial_update = (s[13] + " " + _html.escape(str(up).replace("T"," ").replace("Z"," UTC"), quote=True)) if up else ""
@@ -1283,7 +1293,7 @@ def today_band(L):
 .tdsec{{display:inline-block;font-size:12px;font-weight:700;color:#1d4ed8;background:rgba(59,130,246,.1);border-radius:6px;padding:2px 7px;margin-bottom:4px}}
 .tdc .cil li.tdf{{display:flex;gap:14px;align-items:flex-start}}.tdf>div{{min-width:0}}.tdfl{{flex:none;width:48px;height:36px;line-height:36px;background-size:cover;border-radius:5px;box-shadow:0 0 0 1px rgba(0,0,0,.1);margin-top:3px}}
 @media(max-width:760px){{.tdfl{{width:40px;height:30px;line-height:30px}}.tdk{{grid-template-columns:1fr 1fr;gap:8px}}.tdk a{{padding:14px 12px}}.tdk b{{font-size:26px}}.tdc{{grid-template-columns:1fr;gap:8px}}}}</style>
-<script>{DLJS}</script><script>{ATRJS}</script><script>(function(){{var S={S},L="{L}",sec=document.getElementById("today");if(!sec)return;var loc=L==="ar"?"ar-u-nu-latn":L;
+<script>{DLJS}</script><script>{ATRJS}</script><script src="/assets/today_freshness.js"></script><script>(function(){{var S={S},L="{L}",STALE={ST},sec=document.getElementById("today");if(!sec)return;var loc=L==="ar"?"ar-u-nu-latn":L;
 function E(x){{return String(x==null?"":x).replace(/[&<>"]/g,function(c){{return{{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}}[c]}})}}
 function $(i){{return document.getElementById(i)}}function F(n){{return new Intl.NumberFormat(loc).format(n||0)}}
 var SF={{"World Bank":"un","EU TED":"eu","UK Find a Tender":"gb","UK Contracts Finder":"gb","Prozorro (Ukraine)":"ua","DAPA (Korea)":"kr","SAM.gov (US)":"us",
@@ -1293,8 +1303,8 @@ var TT={{}},OT={{ko:"원문",en:"Original",es:"Original",fr:"Original",ar:"ال�
 var HS={{ko:"과거 자료만",en:"Archive only",es:"Solo histórico",fr:"Archives uniquement",ar:"أرشيف فقط",vi:"Chỉ dữ liệu cũ",id:"Hanya arsip"}}[L]||"Archive only";
 function li(x){{var I=GRDL.info(x.dla,x.dl);if(!I.open)return"";var c=(x.n&&(x.n[L]||x.n.en))||x.iso||"";return'<li dir="auto" class="tdf" data-gr="1" data-at="'+E(x.dla)+'" data-dl="'+E(x.dl)+'">'+F_(x.iso)+'<div>'+((x.sec||[]).length&&window.ATR?'<span class="tdsec">'+x.sec.map(function(k){{return E(ATR.sec(k,L))}}).join(" · ")+'</span>':'')+(function(){{var tr=TT[x.t],tl=tr&&(tr[L]||tr.en);if(tl&&tl!==x.t)return'<a href="'+E(x.url)+'" target="_blank" rel="noopener">'+E(tl)+'</a><small class="tdo" lang="'+E(tr.src||"")+'"><i>'+OT+'</i> '+E(x.t)+'</small>';return'<a href="'+E(x.url)+'" target="_blank" rel="noopener">'+E(x.t)+'</a>'}})()+'<small>'+E(c)+" · "+E(x.src)+' · <span class="grl">'+E(GRDL.label(I,L))+'</span></small></div></li>'}}
 fetch("https://raw.githubusercontent.com/leedukyoung74-wq/govradar-site/data/feeds/today.json",{{cache:"no-store"}}).then(function(r){{if(!r.ok)throw 0;return r.json()}}).then(function(d){{if(!d||!d.n)throw 0;var stamp=Date.parse(String(d.updated||"").replace(/Z$/,":00Z"));var age=Date.now()-stamp;if(!Number.isFinite(stamp)||age< -300000||age>108000000)throw 0;return fetch("https://raw.githubusercontent.com/leedukyoung74-wq/govradar-site/data/tr/titles.json",{{cache:"no-store"}}).then(function(r){{return r.ok?r.json():{{}}}}).then(function(j){{TT=(j&&j.items)||{{}};return d}},function(){{return d}})}}).then(function(d){{return new Promise(function(ok){{window.ATR?ATR.load(function(){{ok(d)}}):ok(d)}})}}).then(function(d){{
-var n=d.n||{{}};$("td-new").textContent=F(n.new);$("td-urg").textContent=F(n.urgent);$("td-open").textContent=F(n.open);$("td-c").textContent=F(n.countries)+" "+S[15];$("td-al").textContent=F(n.alerts);
-var no='<li>'+S[18]+'</li>';$("td-nl").innerHTML=(d.new||[]).map(li).join("")||no;$("td-ul").innerHTML=(d.urgent||[]).map(li).join("")||no;if(Object.keys(TT).length&&!$("td-trn")){{var q=document.createElement("p");q.id="td-trn";q.className="fine";q.textContent=TM;sec.querySelector(".tdc").after(q)}}
+var n=d.n||{{}},recent=!!(window.GovRadarTodayFreshness&&GovRadarTodayFreshness.isCurrent(d));$("td-new").textContent=recent?F(n.new):"—";$("td-urg").textContent=recent?F(n.urgent):"—";$("td-open").textContent=F(n.open);$("td-c").textContent=F(n.countries)+" "+S[15];$("td-al").textContent=F(n.alerts);
+var no='<li>'+S[18]+'</li>',outdated='<li>'+E(STALE[L]||STALE.en)+'</li>';$("td-nl").innerHTML=recent?((d.new||[]).map(li).join("")||no):outdated;$("td-ul").innerHTML=recent?((d.urgent||[]).map(li).join("")||no):outdated;if(Object.keys(TT).length&&!$("td-trn")){{var q=document.createElement("p");q.id="td-trn";q.className="fine";q.textContent=TM;sec.querySelector(".tdc").after(q)}}
 $("td-al2").innerHTML=(d.alerts||[]).map(function(a){{return'<li dir="auto" class="tdf">'+F_(SF[a.src]||SF[String(a.src).toUpperCase()]||"un")+'<div><a href="'+E(a.url)+'" target="_blank" rel="noopener" title="'+E(a.t)+'">'+E(window.ATR?ATR.t(a,L):a.t)+'</a><small>'+E(a.src)+" · "+E(a.date)+'</small></div></li>'}}).join("")||no;
 $("td-src").innerHTML=(d.src||[]).map(function(x){{var st=x.state,c=st==="SUCCESS"||st==="EMPTY_SUCCESS"?"":st==="PARTIAL"?"p":"f",w=st==="HISTORICAL_ONLY"?HS:c===""?S[10]:c==="p"?S[11]:S[12];return'<li class="'+c+'">'+F_(SF[x.name]||"un")+'<span>'+E(x.name)+'</span><b>'+w+(x.kept?" · "+F(x.kept):"")+'</b><i></i></li>'}}).join("");
 $("td-up").textContent=S[13]+" "+String(d.updated).replace("T"," ").replace("Z"," UTC");GRDL.watch(L);
