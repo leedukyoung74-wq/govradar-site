@@ -1,0 +1,312 @@
+{
+  "schema_version": 2,
+  "kind": "wmm_govradar_daily",
+  "date": "2026-12-02",
+  "by": "ChatGPT",
+  "country": {
+    "kind": "country",
+    "date": "2026-12-02",
+    "by": "ChatGPT",
+    "countries": {
+      "FI": {
+        "asof": "2026-12-02",
+        "summary": "2026년 11월 17일 핀란드 Business Finland는 차세대 원자력 솔루션의 개발·상용화를 촉진할 산업생태계 성장 프로젝트를 발표했다. 2026년 11월 19일 정부는 2027년 예산안에 총 4,900만 유로의 지출 증액과 Business Finland의 리야드 엑스포 2030 참여 준비 300만 유로를 포함한 수정안을 의회에 제출했다.",
+        "leader": "알렉산데르 스투브 대통령 · 페테리 오르포 총리",
+        "agenda": [
+          "11월 17일 차세대 원자력 성장 프로젝트 참여기업과 연구기관의 역할 분석",
+          "2027년 예산 수정안의 Business Finland 리야드 엑스포 준비재원 300만 유로 집행 일정 확인",
+          "예산 제안·의회 승인·실제 조달공고 단계의 차이를 추적"
+        ],
+        "needs": [
+          "핀란드 원자력 안전규제와 기술·산업 협력 자격 검토",
+          "리야드 엑스포 2030 관련 공식 기업 참여조건과 후속 공고 확인",
+          "2027년 정부 예산 증액안의 의회 심의·확정 여부 원문 추적"
+        ],
+        "biz": [
+          {
+            "title": "차세대 원자력 생태계 기술 파트너 조사",
+            "fit": "medium",
+            "why": "11월 17일 Business Finland의 성장 프로젝트는 차세대 원전 기술개발·상용화 생태계 협력 신호이지만 개별 보조금이나 공개입찰은 확인되지 않았다.",
+            "target": "Business Finland 참여 산업체·연구기관",
+            "basis": "https://www.businessfinland.fi/en/whats-new/news/2026/Business-Finland-launches-a-growth-project-to-accelerate-advanced-nuclear-solutions/"
+          },
+          {
+            "title": "리야드 엑스포 2030 진출 준비 수요 분석",
+            "fit": "low",
+            "why": "11월 19일 정부 예산 수정안의 Business Finland 운영비 300만 유로 증액은 엑스포 참여 준비를 위한 정부 재원 제안이며 즉시 발주된 계약이 아니다.",
+            "target": "Business Finland 및 핀란드 수출진흥 협력기업",
+            "basis": "https://valtioneuvosto.fi/en/-/government-proposes-amendments-to-2027-budget-proposal"
+          },
+          {
+            "title": "2027년 예산·산업정책 기회 모니터링",
+            "fit": "low",
+            "why": "정부가 2027년 지출액을 4,900만 유로 추가하는 수정안을 냈지만 의회 심의 이전에는 세부 사업의 공개조달 여부를 확정할 수 없다.",
+            "target": "핀란드 산업정책 담당기관과 적격 해외 협력사",
+            "basis": "https://valtioneuvosto.fi/en/-/government-proposes-amendments-to-2027-budget-proposal"
+          }
+        ],
+        "watch": [
+          "핵에너지 사업은 인허가·안전 요건의 충족 여부를 선행 확인",
+          "리야드 엑스포 재원은 제안된 예산으로 확정 공공계약으로 표시 금지",
+          "11월 19일 수정안의 의회 심의 결과와 공식 조달공고를 별개로 확인"
+        ],
+        "risk": {
+          "level": "medium",
+          "text": "차세대 원자력 성장 프로젝트와 2027년 예산 수정안은 정책 및 협력 신호입니다. 실제 경쟁입찰, 지원금 수혜 자격 또는 사업자 선정 확정을 뜻하지 않습니다."
+        },
+        "sources": [
+          {
+            "title": "Business Finland launches a growth project to accelerate advanced nuclear solutions",
+            "url": "https://www.businessfinland.fi/en/whats-new/news/2026/Business-Finland-launches-a-growth-project-to-accelerate-advanced-nuclear-solutions/",
+            "publisher": "Business Finland · 17 November 2026"
+          },
+          {
+            "title": "Government proposes amendments to 2027 budget proposal",
+            "url": "https://valtioneuvosto.fi/en/-/government-proposes-amendments-to-2027-budget-proposal",
+            "publisher": "Finnish Government · 19 November 2026"
+          },
+          {
+            "title": "Cai-Göran Alexander Stubb — President of Finland",
+            "url": "https://www.presidentti.fi/en/curriculum-vitae/cai-goran-alexander-stubb/",
+            "publisher": "Office of the President of Finland"
+          },
+          {
+            "title": "Petteri Orpo — Prime Minister",
+            "url": "https://valtioneuvosto.fi/ministers/-/min/petteri-orpo",
+            "publisher": "Finnish Government"
+          }
+        ],
+        "_change": "2026년 11월 17일 Business Finland 원자력 신사업 프로젝트와 11월 19일 2027년 예산 증액 4,900만 유로·리야드 엑스포 준비 300만 유로 제안을 별도 사실로 신규 반영",
+        "_change_en": "Added 17 Nov Business Finland advanced nuclear growth project and 19 Nov 2027 budget amendments (EUR49m rise including EUR3m Expo 2030 preparation).",
+        "en": {
+          "asof": "2026-12-02",
+          "summary": "On 17 November 2026 Business Finland launched an ecosystem growth project for advanced nuclear solutions. On 19 November Finland's Government proposed EUR 49 million in additional 2027 budget expenditure, including EUR 3 million for Business Finland's Expo 2030 Riyadh preparations; it was a proposal submitted to Parliament, not an awarded procurement contract.",
+          "leader": "President Alexander Stubb; Prime Minister Petteri Orpo",
+          "agenda": [
+            "Assess industry and research roles in Business Finland's 17 November advanced nuclear growth project",
+            "Track the proposed EUR 3m Business Finland Expo 2030 Riyadh preparation allocation",
+            "Distinguish the 2027 budget proposal from parliamentary approval and actual tenders"
+          ],
+          "needs": [
+            "Confirm Finnish nuclear safety regulation and partnership eligibility",
+            "Obtain official Expo 2030 participation criteria and any later procurement notice",
+            "Verify the parliamentary outcome of the proposed 2027 expenditure amendment"
+          ],
+          "watch": [
+            "Nuclear project participation depends on specific safety and licensing rules",
+            "Do not treat the Expo budget proposal as an approved contract",
+            "Check parliamentary appropriation and any resulting tender separately"
+          ],
+          "biz": [
+            {
+              "title": "Advanced nuclear ecosystem partner mapping",
+              "fit": "medium",
+              "why": "Business Finland's 17 November ecosystem project signals potential industrial and research partnerships but announces no specific open tender or grant.",
+              "target": "Business Finland industry and research partners",
+              "basis": "https://www.businessfinland.fi/en/whats-new/news/2026/Business-Finland-launches-a-growth-project-to-accelerate-advanced-nuclear-solutions/"
+            },
+            {
+              "title": "Expo 2030 Riyadh engagement analysis",
+              "fit": "low",
+              "why": "The proposed EUR3m 2027 budget addition concerns Business Finland's preparations; it does not award a contract.",
+              "target": "Business Finland and export-promotion collaborators",
+              "basis": "https://valtioneuvosto.fi/en/-/government-proposes-amendments-to-2027-budget-proposal"
+            },
+            {
+              "title": "2027 industry budget opportunity watch",
+              "fit": "low",
+              "why": "The proposed EUR49m increase needs parliamentary processing before any sector-specific award or notice can be verified.",
+              "target": "Finnish industry agencies and eligible foreign partners",
+              "basis": "https://valtioneuvosto.fi/en/-/government-proposes-amendments-to-2027-budget-proposal"
+            }
+          ]
+        }
+      }
+    },
+    "tr": {
+      "es": {
+        "FI": {
+          "s": "El 17 de noviembre de 2026 Business Finland lanzó un proyecto de crecimiento para soluciones nucleares avanzadas. El 19 de noviembre el Gobierno propuso aumentar en 49 millones de euros el presupuesto de 2027, incluidos 3 millones para preparar la Expo Riad 2030; no es una adjudicación.",
+          "l": "Presidente Alexander Stubb; primer ministro Petteri Orpo",
+          "a": [
+            "Analizar la cooperación nuclear avanzada de Business Finland",
+            "Revisar los 3 millones propuestos para la Expo Riad 2030",
+            "Distinguir la propuesta presupuestaria de una licitación"
+          ],
+          "n": [
+            "Verificar normas y licencias nucleares finlandesas",
+            "Comprobar criterios de participación en la Expo",
+            "Seguir la aprobación parlamentaria del presupuesto"
+          ],
+          "b": [
+            "Mapa de socios de energía nuclear avanzada",
+            "Análisis de preparación para Expo 2030",
+            "Observatorio del presupuesto industrial 2027"
+          ],
+          "w": [
+            "El proyecto nuclear del 17 de noviembre plantea cooperación técnica, sin licitación pública confirmada.",
+            "Los 3 millones de euros son una propuesta de preparación de la Expo, no un contrato adjudicado.",
+            "El aumento presupuestario propuesto requiere trámite parlamentario antes de identificar contratos."
+          ],
+          "t": [
+            "Empresas e institutos vinculados a Business Finland",
+            "Agencias y colaboradores de promoción exterior",
+            "Organismos industriales y socios autorizados"
+          ]
+        }
+      },
+      "fr": {
+        "FI": {
+          "s": "Le 17 novembre 2026, Business Finland a lancé un projet de croissance consacré aux solutions nucléaires avancées. Le 19 novembre, le gouvernement a proposé 49 millions d'euros de dépenses supplémentaires pour 2027, dont 3 millions pour l'Expo Riyad 2030 ; aucun marché n'est ainsi attribué.",
+          "l": "Président Alexander Stubb ; Premier ministre Petteri Orpo",
+          "a": [
+            "Étudier les partenaires du projet nucléaire avancé",
+            "Suivre les 3 millions prévus pour Expo Riyad 2030",
+            "Distinguer le budget proposé des appels d'offres"
+          ],
+          "n": [
+            "Vérifier les règles et licences nucléaires finlandaises",
+            "Consulter les critères officiels de participation à l'Expo",
+            "Contrôler la décision parlementaire sur le budget"
+          ],
+          "b": [
+            "Cartographie des partenaires nucléaires",
+            "Analyse de la préparation à Expo 2030",
+            "Veille sur le budget industriel 2027"
+          ],
+          "w": [
+            "Le projet nucléaire du 17 novembre ouvre des pistes de coopération, sans appel d'offres confirmé.",
+            "Les 3 millions d'euros concernent la préparation proposée de l'Expo et non un marché attribué.",
+            "La hausse budgétaire proposée doit être examinée au Parlement avant toute attribution éventuelle."
+          ],
+          "t": [
+            "Entreprises et laboratoires liés à Business Finland",
+            "Acteurs de la promotion des exportations",
+            "Agences industrielles et partenaires admissibles"
+          ]
+        }
+      },
+      "ar": {
+        "FI": {
+          "s": "في 17 نوفمبر 2026 أطلقت مؤسسة Business Finland مشروع نمو للحلول النووية المتقدمة. وفي 19 نوفمبر اقترحت الحكومة زيادة نفقات موازنة 2027 بمقدار 49 مليون يورو، منها 3 ملايين للتحضير لإكسبو الرياض 2030؛ وليس هذا عقدًا مُرسى.",
+          "l": "الرئيس ألكسندر ستوب؛ رئيس الوزراء بيتري أوربو",
+          "a": [
+            "بحث شركاء مشروع الحلول النووية المتقدمة",
+            "متابعة مبلغ 3 ملايين يورو المقترح لإكسبو الرياض",
+            "الفصل بين مقترح الميزانية والمناقصة الفعلية"
+          ],
+          "n": [
+            "التحقق من متطلبات الأمان والتراخيص النووية",
+            "تحديد شروط المشاركة الرسمية في إكسبو",
+            "متابعة موافقة البرلمان على ميزانية 2027"
+          ],
+          "b": [
+            "رسم خريطة شركاء الحلول النووية",
+            "تحليل الاستعداد لإكسبو 2030",
+            "رصد فرص السياسة الصناعية في ميزانية 2027"
+          ],
+          "w": [
+            "يشير مشروع 17 نوفمبر إلى تعاون بحثي وصناعي محتمل دون مناقصة مؤكدة.",
+            "مبلغ 3 ملايين يورو مقترح للتحضير لإكسبو وليس عقدًا مُرسى.",
+            "تحتاج زيادة الموازنة إلى دراسة البرلمان قبل إمكان التحقق من العقود."
+          ],
+          "t": [
+            "الشركات والمؤسسات البحثية المتعاونة مع Business Finland",
+            "الجهات المعنية بترويج الصادرات",
+            "الهيئات الصناعية والشركاء المؤهلون"
+          ]
+        }
+      },
+      "vi": {
+        "FI": {
+          "s": "Ngày 17/11/2026, Business Finland khởi động dự án hệ sinh thái công nghệ hạt nhân tiên tiến. Ngày 19/11, Chính phủ đề xuất tăng chi ngân sách 2027 thêm 49 triệu EUR, trong đó có 3 triệu EUR chuẩn bị Expo Riyadh 2030; đây chưa phải hợp đồng được trao.",
+          "l": "Tổng thống Alexander Stubb; Thủ tướng Petteri Orpo",
+          "a": [
+            "Xem xét đối tác trong dự án hạt nhân tiên tiến",
+            "Theo dõi khoản 3 triệu EUR cho Expo Riyadh",
+            "Phân biệt đề xuất ngân sách với gói thầu"
+          ],
+          "n": [
+            "Kiểm tra quy định và giấy phép an toàn hạt nhân",
+            "Xác minh điều kiện tham gia Expo chính thức",
+            "Theo dõi phê duyệt ngân sách tại Quốc hội"
+          ],
+          "b": [
+            "Lập bản đồ đối tác hạt nhân",
+            "Phân tích cơ hội Expo 2030",
+            "Theo dõi ngân sách công nghiệp 2027"
+          ],
+          "w": [
+            "Dự án ngày 17/11 gợi mở hợp tác nghiên cứu và công nghiệp, chưa xác nhận đấu thầu.",
+            "Khoản 3 triệu EUR mới được đề xuất cho Expo chứ không phải hợp đồng đã trao.",
+            "Khoản tăng chi phải qua Quốc hội trước khi xác định hợp đồng cụ thể."
+          ],
+          "t": [
+            "Doanh nghiệp và viện nghiên cứu liên kết Business Finland",
+            "Đơn vị xúc tiến xuất khẩu",
+            "Cơ quan công nghiệp và đối tác đủ điều kiện"
+          ]
+        }
+      },
+      "id": {
+        "FI": {
+          "s": "Pada 17 November 2026 Business Finland meluncurkan proyek pertumbuhan solusi nuklir maju. Pada 19 November pemerintah mengusulkan tambahan belanja 2027 sebesar EUR 49 juta, termasuk EUR 3 juta untuk persiapan Expo Riyadh 2030; ini bukan kontrak yang telah diberikan.",
+          "l": "Presiden Alexander Stubb; Perdana Menteri Petteri Orpo",
+          "a": [
+            "Tinjau mitra ekosistem nuklir maju",
+            "Pantau usulan EUR 3 juta untuk Expo Riyadh",
+            "Bedakan rancangan anggaran dari tender"
+          ],
+          "n": [
+            "Periksa aturan keselamatan dan izin nuklir Finlandia",
+            "Periksa syarat resmi partisipasi Expo",
+            "Lacak keputusan parlemen atas anggaran"
+          ],
+          "b": [
+            "Pemetaan mitra nuklir maju",
+            "Analisis persiapan Expo 2030",
+            "Pemantauan anggaran industri 2027"
+          ],
+          "w": [
+            "Proyek nuklir 17 November menawarkan peluang kemitraan, tetapi belum ada tender terbuka yang dipastikan.",
+            "Usulan EUR 3 juta digunakan untuk persiapan Expo dan bukan kontrak yang diberikan.",
+            "Tambahan anggaran yang diusulkan harus melalui parlemen sebelum kontrak dapat dipastikan."
+          ],
+          "t": [
+            "Perusahaan dan lembaga riset mitra Business Finland",
+            "Lembaga promosi ekspor",
+            "Instansi industri serta mitra yang memenuhi syarat"
+          ]
+        }
+      }
+    },
+    "tenders": []
+  },
+  "official_directory_updates": {
+    "items": []
+  },
+  "hazard": {
+    "items": []
+  },
+  "cyber": {
+    "items": []
+  },
+  "marketing": {
+    "items": []
+  },
+  "notes": {
+    "status": "REVIEW_ONLY_PARTIAL_NEXT6",
+    "publication": "NOT_EXECUTED",
+    "quality": "SOURCE_AND_NATIVE_TRANSLATION_FINAL_QA_PENDING",
+    "country_count": 1,
+    "expected_next6": [
+      "FI",
+      "IE",
+      "IL",
+      "IQ",
+      "JM",
+      "KR"
+    ],
+    "cost": "No new paid API, no credit purchase."
+  }
+}
