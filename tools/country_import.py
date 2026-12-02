@@ -6,7 +6,40 @@ D = pathlib.Path(__file__).resolve().parent.parent / "export" / "countries"
 RD = D.parent / "regions"  # 자치·특별지역(코드에 "-", 예: PH-BARMM)은 regions 에 저장, parent·type·status 보존
 for iso, v in json.load(open(sys.argv[1], encoding="utf-8")).items():
     f = (RD if "-" in iso else D) / f"{iso}.json"
-    d = json.load(open(f, encoding="utf-8")) if f.exists() else {}
+    previous_exists = f.exists()
+    d = json.load(open(f, encoding="utf-8")) if previous_exists else {}
+
+    # A scheduled re-check is not a new fact. Ignore editorial date, run
+    # history and default UI markers when deciding if a country truly changed.
+    # Do this BEFORE mutating risk or appending a history record.
+    if previous_exists:
+        volatile = {"asof", "updated", "history", "isNew", "checked",
+                    "_change", "_change_en"}
+
+        def meaningful(value):
+            if isinstance(value, dict):
+                return {key: meaningful(item) for key, item in value.items()
+                        if key not in volatile}
+            if isinstance(value, list):
+                return [meaningful(item) for item in value]
+            return value
+
+        modified = False
+        for field, incoming in v.items():
+            if field in volatile or field == "tenders":
+                continue  # Tenders are managed by official feed collectors.
+            old = d.get(field)
+            if field in ("risk", "risk_en") and isinstance(incoming, dict):
+                # Preserve previous risk subfields, then compare only real
+                # content changes (not a new checked heartbeat).
+                incoming = {**(old if isinstance(old, dict) else {}), **incoming}
+            if meaningful(old) != meaningful(incoming):
+                modified = True
+                break
+        if not modified:
+            print(iso, "SKIP_NO_SUBSTANTIVE_CHANGE")
+            continue
+
     risk = d.get("risk") or {}
     if "risk" in v:
         incoming_risk = dict(v.pop("risk"))
