@@ -99,6 +99,7 @@ class IndependentSourceClocks(unittest.TestCase):
 
     def test_valid_empty_hotspots_drops_old_editorial_only(self):
         h = {"editorial_updated": "2026-12-03T13:00+09:00",
+             "summary_ko": "해설 갱신 검증", "summary_en": "Verified new editorial",
              "hotspots": [], "disasters": None}
         d = overlay(h)
         self.assertEqual([x["iso"] for x in d["hot"]], ["JP"])
@@ -119,12 +120,22 @@ class IndependentSourceClocks(unittest.TestCase):
         h = {"disasters_checked": "2026-12-02T13:00",
              "disasters": [None],
              "editorial_updated": "2026-12-02T14:00+09:00",
-             "summary_ko": "근거 검증 새 해설",
+             "summary_ko": "근거 검증 새 해설", "summary_en": "Verified editorial",
              "hotspots": [{"iso": "US", "ko": "verified", "en": "verified"}]}
         d = overlay(h)
         self.assertEqual(d["dis"][0]["en"], "known source event")
         self.assertEqual(d["hot"][0]["iso"], "US")
         self.assertEqual(d["sum"]["ko"], "근거 검증 새 해설")
+
+    def test_untranslated_or_empty_summary_never_fakes_editorial_revision(self):
+        h = {"editorial_updated": "2026-12-02T15:00+09:00",
+             "summary_ko": "한국어만 바뀐 내용", "summary_en": "",
+             "hotspots": [{"iso": "US", "ko": "Verified hotspot", "en": "Verified hotspot"}]}
+        d = overlay(h)
+        self.assertEqual(d["hot"][0]["iso"], "US")
+        self.assertEqual(d["editorialUpdated"], "2026-12-02T12:00+09:00")
+        self.assertEqual(d["sum"]["ko"], "기존 근거 검증된 해설")
+        self.assertEqual(d["sum"]["en"], "Established editorial")
 
     def test_malformed_editorial_does_not_block_valid_events(self):
         h = {"disasters_checked": "2026-12-02T13:00",
