@@ -21,13 +21,39 @@ class UrgentFlag(unittest.TestCase):
         self.assertFalse(FT.urgent_flag("soon", self.R))
 
     def test_current_feed_has_no_expired_urgent_after_fix(self):
-        p = os.path.join(os.path.dirname(__file__), "..", "data_branch", "feeds", "tenders.json")
-        if not os.path.exists(p):
-            self.skipTest("data branch not checked out")
         import json
-        items = json.load(open(p, encoding="utf-8")).get("items", [])
-        bad = [x for x in items if FT.urgent_flag(x.get("deadline", ""), self.R) and x["deadline"][:10] < "2026-12-01"]
-        self.assertEqual(bad, [])
+        from pathlib import Path
+        p = Path(os.environ.get("WMM_TENDER_SNAPSHOT") or
+                 Path(__file__).resolve().parents[1] / "data_branch" / "feeds" / "tenders.json")
+        if not p.is_file():
+            if os.environ.get("WMM_REQUIRE_TENDER_SNAPSHOT") == "1":
+                self.fail("Required read-only tender snapshot missing")
+            self.skipTest("data branch not checked out")
+        with p.open(encoding="utf-8") as fp:
+            doc = json.load(fp)
+        items = doc.get("items")
+        self.assertIsInstance(items, list)
+        self.assertGreater(len(items), 0, "Empty snapshot cannot pass as verified")
+        self.assertEqual(doc.get("count"), len(items))
+        today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date()
+        invalid, bad = [], []
+        for i, x in enumerate(items):
+            try:
+                deadline = datetime.date.fromisoformat(str(x.get("deadline", ""))[:10])
+            except (ValueError, TypeError):
+                invalid.append(i)
+                continue
+            if type(x.get("urgent")) is not bool:
+                invalid.append(i)
+            if x.get("urgent") is True and (
+                deadline < today or not FT.urgent_flag(x["deadline"], today)
+                or x.get("stale") is True or x.get("verify") == "partial"
+            ):
+                bad.append(i)
+        self.assertEqual(invalid, [], "Invalid deadline or stored urgent field at row indices")
+        self.assertEqual(bad, [], "Invalid stored urgent flags at row indices")
+        print("Read-only stored tender flags checked:", len(items), "KST date:", today)
+
 
 
 if __name__ == "__main__":
