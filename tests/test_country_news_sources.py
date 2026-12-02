@@ -14,10 +14,10 @@ class NewsDirectoryQA(unittest.TestCase):
         self.assertEqual(len(self.sources),193)
         self.assertEqual(self.report["target_links"],579)
         self.assertEqual(len(self.report["country_counts"]),193)
-        self.assertEqual(self.report["registered_publisher_links"],557)
-        self.assertEqual(self.report["countries_with_at_least_three_recorded"],184)
-        self.assertEqual(self.report["remaining_minimum_link_slots"],22)
-        self.assertEqual(len(self.report["uncatalogued_countries"]),9)
+        self.assertEqual(self.report["registered_publisher_links"],560)
+        self.assertEqual(self.report["countries_with_at_least_three_recorded"],185)
+        self.assertEqual(self.report["remaining_minimum_link_slots"],19)
+        self.assertEqual(len(self.report["uncatalogued_countries"]),8)
 
     def test_publishers_distinct_and_not_gov_procurement_numbers(self):
         for iso,rows in self.sources.items():

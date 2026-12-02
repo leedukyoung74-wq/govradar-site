@@ -1640,6 +1640,17 @@
         "reviewed_on": "2026-12-02",
         "verification": "publisher_link_recorded",
         "access": "not_live_feed_verified"
+      },
+      {
+        "name_en": "Micronesia Sun",
+        "name_ko": "Micronesia Sun",
+        "publisher_type": "news_site",
+        "url": "https://micronesiasun.com/",
+        "evidence_url": "https://micronesiasun.com/?p=1150",
+        "reviewed_on": "2026-12-02",
+        "verification": "publisher_link_recorded",
+        "access": "not_live_feed_verified",
+        "note": "Pohnpei-based publisher launched 2026-07-01; regional coverage including FSM, Palau and Marshall Islands."
       }
     ],
     "FR": [
@@ -1884,6 +1895,28 @@
         "reviewed_on": "2026-12-02",
         "verification": "publisher_link_recorded",
         "access": "not_live_feed_verified"
+      },
+      {
+        "name_en": "La Gaceta de Guinea Ecuatorial",
+        "name_ko": "La Gaceta de Guinea Ecuatorial",
+        "publisher_type": "newspaper",
+        "url": "https://lagdeguinea.com/",
+        "evidence_url": "https://lagdeguinea.com/inicio/",
+        "reviewed_on": "2026-12-02",
+        "verification": "publisher_link_recorded",
+        "access": "not_live_feed_verified",
+        "note": "Publisher's current indexed news pages; direct fetch via research tool unavailable; not verified live."
+      },
+      {
+        "name_en": "Real Equatorial Guinea",
+        "name_ko": "Real Equatorial Guinea",
+        "publisher_type": "news_site",
+        "url": "https://www.realequatorialguinea.com/",
+        "evidence_url": "https://www.minfopressyculturage.com/los-medios-de-comunicacion-en-guinea-ecuatorial/",
+        "reviewed_on": "2026-12-02",
+        "verification": "publisher_link_recorded",
+        "access": "not_live_feed_verified",
+        "note": "Publisher identity documented by ministry; state-oriented coverage, editorial independence not verified; direct fetch unavailable."
       }
     ],
     "GR": [

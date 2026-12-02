@@ -545,3 +545,20 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
     }).catch(function () {});
   }, 250);
 })();
+
+
+/* Add the regional news widget to previously published region pages without
+   rebuilding or replacing their research data. Existing widgets are preserved. */
+(function(){
+  var allowed=["PH-BARMM","IQ-KRI","TZ-ZAN","ID-AC","ID-PP","PG-NSB","MY-SBH","MY-SWK","CN-HK","CN-MO","DK-GL","DK-FO","FI-AX","PT-20","PT-30","ES-PV","ES-CT","GB-SCT","GB-WLS","GB-NIR","FR-NC","US-PR","SO-SL"];
+  function run(){
+    var hero=document.querySelector("main .chero .ct .alt"),glance=document.querySelector("main section.glance");
+    if(!hero || !glance || document.querySelector("[data-newsbox]"))return;
+    var match=hero.textContent.trim().match(/(?:^|\s)([A-Z]{2}-[A-Z0-9]{2,6})$/);
+    if(!match || allowed.indexOf(match[1])<0 || !document.querySelector('[data-iso="'+match[1]+'"]'))return;
+    var box=document.createElement("div");box.setAttribute("data-newsbox","c:"+match[1]);box.setAttribute("data-n","8");box.style.margin="8px 0 34px";glance.parentNode.insertBefore(box,glance);
+    if(typeof window.NEWSBOX==="function")window.NEWSBOX(box);
+    else if(!document.querySelector('script[src^="/assets/newsbox.js"]')){var script=document.createElement("script");script.src="/assets/newsbox.js";script.defer=true;document.body.appendChild(script);}
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();
+})();
