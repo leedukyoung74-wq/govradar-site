@@ -55,6 +55,8 @@ jobs:
           PY
       - name: Verify seven-language unverified tender panel (offline JS DOM, 0 skip)
         run: node --test tests/test_tender_deadline_review.mjs
+      - name: Verify KST-midnight live homepage freshness guard (no publish)
+        run: node --test tests/test_today_freshness.mjs
       - name: Verify VAT-inclusive server pricing and GET-only form sentinel (OFFLINE)
         run: node --experimental-default-type=module --test tests/test_billing_form_route_offline.mjs
   generated-tender-qa:
