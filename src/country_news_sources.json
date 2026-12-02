@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_on": "2026-11-21",
+  "reviewed_on": "2026-12-02",
   "policy": "Only publisher-operated original news sites. State-owned and private publishers are distinct. A listed publisher is not confirmation of editorial independence, unrestricted article reuse, RSS/API access, or live availability. Official government announcements are a different class of source.",
   "countries": {
     "AD": [
@@ -873,6 +873,38 @@
         "verification": "publisher_link_recorded"
       }
     ],
+    "CF": [
+      {
+        "name_en": "Radio Ndeke Luka",
+        "name_ko": "Radio Ndeke Luka",
+        "publisher_type": "broadcaster",
+        "url": "https://www.radiondekeluka.org/actualites",
+        "evidence_url": "https://www.radiondekeluka.org/actualites",
+        "reviewed_on": "2026-12-02",
+        "verification": "publisher_link_recorded",
+        "access": "not_live_feed_verified"
+      },
+      {
+        "name_en": "Corbeau News Centrafrique",
+        "name_ko": "Corbeau News Centrafrique",
+        "publisher_type": "news_site",
+        "url": "https://corbeaunews-centrafrique.org/",
+        "evidence_url": "https://corbeaunews-centrafrique.org/",
+        "reviewed_on": "2026-12-02",
+        "verification": "publisher_link_recorded",
+        "access": "not_live_feed_verified"
+      },
+      {
+        "name_en": "Centra News",
+        "name_ko": "Centra News",
+        "publisher_type": "news_site",
+        "url": "https://centranews.org/",
+        "evidence_url": "https://centranews.org/",
+        "reviewed_on": "2026-12-02",
+        "verification": "publisher_link_recorded",
+        "access": "not_live_feed_verified"
+      }
+    ],
     "CG": [
       {
         "name_en": "Agence Congolaise d'Information",
@@ -1598,6 +1630,18 @@
         "verification": "publisher_link_recorded"
       }
     ],
+    "FM": [
+      {
+        "name_en": "The Kaselehlie Press",
+        "name_ko": "The Kaselehlie Press",
+        "publisher_type": "newspaper",
+        "url": "https://kpress.fm/",
+        "evidence_url": "https://kpress.fm/",
+        "reviewed_on": "2026-12-02",
+        "verification": "publisher_link_recorded",
+        "access": "not_live_feed_verified"
+      }
+    ],
     "FR": [
       {
         "name_en": "Agence France-Presse",
@@ -1830,6 +1874,18 @@
         "verification": "publisher_link_recorded"
       }
     ],
+    "GQ": [
+      {
+        "name_en": "Ahora EG",
+        "name_ko": "Ahora EG",
+        "publisher_type": "news_site",
+        "url": "https://ahoraeg.com/",
+        "evidence_url": "https://ahoraeg.com/",
+        "reviewed_on": "2026-12-02",
+        "verification": "publisher_link_recorded",
+        "access": "not_live_feed_verified"
+      }
+    ],
     "GR": [
       {
         "name_en": "Athens-Macedonian News Agency",
@@ -1886,6 +1942,38 @@
         "evidence_url": "https://www.guatevision.com/",
         "reviewed_on": "2026-11-21",
         "verification": "publisher_link_recorded"
+      }
+    ],
+    "GW": [
+      {
+        "name_en": "Agência de Notícias da Guiné",
+        "name_ko": "Agência de Notícias da Guiné",
+        "publisher_type": "state_news_agency",
+        "url": "https://ang.gw/",
+        "evidence_url": "https://ang.gw/",
+        "reviewed_on": "2026-12-02",
+        "verification": "publisher_link_recorded",
+        "access": "not_live_feed_verified"
+      },
+      {
+        "name_en": "O Democrata",
+        "name_ko": "O Democrata",
+        "publisher_type": "newspaper",
+        "url": "https://www.odemocratagb.com/",
+        "evidence_url": "https://www.odemocratagb.com/",
+        "reviewed_on": "2026-12-02",
+        "verification": "publisher_link_recorded",
+        "access": "not_live_feed_verified"
+      },
+      {
+        "name_en": "Radio Sol Mansi",
+        "name_ko": "Radio Sol Mansi",
+        "publisher_type": "broadcaster",
+        "url": "https://radiosolmansi.net/",
+        "evidence_url": "https://radiosolmansi.net/",
+        "reviewed_on": "2026-12-02",
+        "verification": "publisher_link_recorded",
+        "access": "not_live_feed_verified"
       }
     ],
     "GY": [
@@ -2437,6 +2525,38 @@
         "evidence_url": "https://www.khmertimeskh.com/",
         "reviewed_on": "2026-11-21",
         "verification": "publisher_link_recorded"
+      }
+    ],
+    "KM": [
+      {
+        "name_en": "Al-Watwan",
+        "name_ko": "Al-Watwan",
+        "publisher_type": "newspaper",
+        "url": "https://www.alwatwan.net/",
+        "evidence_url": "https://www.alwatwan.net/",
+        "reviewed_on": "2026-12-02",
+        "verification": "publisher_link_recorded",
+        "access": "not_live_feed_verified"
+      },
+      {
+        "name_en": "Comores Infos",
+        "name_ko": "Comores Infos",
+        "publisher_type": "news_site",
+        "url": "https://www.comoresinfos.net/",
+        "evidence_url": "https://www.comoresinfos.net/",
+        "reviewed_on": "2026-12-02",
+        "verification": "publisher_link_recorded",
+        "access": "not_live_feed_verified"
+      },
+      {
+        "name_en": "La Gazette des Comores",
+        "name_ko": "La Gazette des Comores",
+        "publisher_type": "newspaper",
+        "url": "https://lagazettedescomores.com/",
+        "evidence_url": "https://lagazettedescomores.com/",
+        "reviewed_on": "2026-12-02",
+        "verification": "publisher_link_recorded",
+        "access": "not_live_feed_verified"
       }
     ],
     "KN": [
@@ -3017,6 +3137,18 @@
         "evidence_url": "https://2424.mg/",
         "reviewed_on": "2026-11-21",
         "verification": "publisher_link_recorded"
+      }
+    ],
+    "MH": [
+      {
+        "name_en": "Marshall Islands Journal",
+        "name_ko": "Marshall Islands Journal",
+        "publisher_type": "newspaper",
+        "url": "https://marshallislandsjournal.com/",
+        "evidence_url": "https://marshallislandsjournal.com/",
+        "reviewed_on": "2026-12-02",
+        "verification": "publisher_link_recorded",
+        "access": "not_live_feed_verified"
       }
     ],
     "MK": [
@@ -3831,6 +3963,28 @@
         "verification": "publisher_link_recorded"
       }
     ],
+    "PW": [
+      {
+        "name_en": "Island Times",
+        "name_ko": "Island Times",
+        "publisher_type": "newspaper",
+        "url": "https://islandtimes.org/",
+        "evidence_url": "https://islandtimes.org/",
+        "reviewed_on": "2026-12-02",
+        "verification": "publisher_link_recorded",
+        "access": "not_live_feed_verified"
+      },
+      {
+        "name_en": "Tia Belau",
+        "name_ko": "Tia Belau",
+        "publisher_type": "newspaper",
+        "url": "https://www.tiabelaunews.com/",
+        "evidence_url": "https://www.tiabelaunews.com/",
+        "reviewed_on": "2026-12-02",
+        "verification": "publisher_link_recorded",
+        "access": "not_live_feed_verified"
+      }
+    ],
     "PY": [
       {
         "name_en": "ABC Color",
@@ -4409,6 +4563,39 @@
         "evidence_url": "https://www.sudanspost.com/",
         "reviewed_on": "2026-11-21",
         "verification": "publisher_link_recorded"
+      }
+    ],
+    "ST": [
+      {
+        "name_en": "Téla Nón",
+        "name_ko": "Téla Nón",
+        "publisher_type": "newspaper",
+        "url": "https://www.telanon.info/",
+        "evidence_url": "https://www.telanon.info/",
+        "reviewed_on": "2026-12-02",
+        "verification": "publisher_link_recorded",
+        "access": "not_live_feed_verified"
+      },
+      {
+        "name_en": "STP-Press",
+        "name_ko": "STP-Press",
+        "publisher_type": "state_news_agency",
+        "url": "https://www.stp-press.st/",
+        "evidence_url": "https://www.stp-press.st/",
+        "reviewed_on": "2026-12-02",
+        "verification": "publisher_link_recorded",
+        "access": "not_live_feed_verified",
+        "note": "Homepage indexed; feed probe redirected to suspended page in cached web result; direct feed not approved"
+      },
+      {
+        "name_en": "Jornal Tropical",
+        "name_ko": "Jornal Tropical",
+        "publisher_type": "news_site",
+        "url": "https://www.jornaltropical.st/",
+        "evidence_url": "https://www.jornaltropical.st/",
+        "reviewed_on": "2026-12-02",
+        "verification": "publisher_link_recorded",
+        "access": "not_live_feed_verified"
       }
     ],
     "SV": [
