@@ -104,3 +104,5 @@ jobs:
           python-version: '3.12'
       - name: One anonymous NASA EONET GET, no writes, no retry
         run: python3 tools/qa_eonet_status_readonly.py
+      - name: Anonymous GOV RADAR request API route status (GET only)
+        run: python3 tools/qa_anonymous_req_status.py
