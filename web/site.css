@@ -157,9 +157,9 @@ small,figcaption,caption,.note,.meta,.crumb,.alt,.eb,.kpis span,.byline,.corp,.r
 /* ---------- 2026-10-31: header, per-language type, sign-in ---------- */
 html[lang=en] body,html[lang=es] body,html[lang=fr] body,html[lang=id] body,html[lang=en] :is(button,input,select,textarea),html[lang=es] :is(button,input,select,textarea),html[lang=fr] :is(button,input,select,textarea),html[lang=id] :is(button,input,select,textarea){font-family:"WMM Cyr","WMM Nexon","NEXON Lv1 Gothic",system-ui,sans-serif}
 html[lang=vi] body,html[lang=vi] :is(button,input,select,textarea){font-family:"Be Vietnam Pro","WMM Nexon","NEXON Lv1 Gothic",system-ui,sans-serif}
-html[lang=ar] body,html[lang=ar] :is(button,input,select,textarea){font-family:"WMM Cyr","WMM Nexon","NEXON Lv1 Gothic","IBM Plex Sans Arabic",system-ui,sans-serif}
+html[lang=ar] body,html[lang=ar] :is(button,input,select,textarea){font-family:"IBM Plex Sans Arabic","WMM Nexon","NEXON Lv1 Gothic",Tahoma,system-ui,sans-serif}
 html[lang=ar] h1,html[lang=ar] h2{letter-spacing:0}
-html:is([lang=en],[lang=es],[lang=fr],[lang=id],[lang=vi]) h1{letter-spacing:-.025em;font-weight:800}
+html:is([lang=en],[lang=es],[lang=fr],[lang=id],[lang=vi]) h1{letter-spacing:-.025em;font-weight:700}
 .nav .in{gap:14px}
 .brand{flex:0 0 auto;min-width:0}
 .brand img{height:40px!important;width:120px!important;max-width:none;object-fit:contain;flex:0 0 auto;aspect-ratio:3/1}
@@ -332,7 +332,7 @@ a.card.locked{display:block;text-decoration:none;color:inherit;cursor:pointer}a.
 .tiers thead th{font-size:15px}.tiers thead th small{display:block;font-weight:400;color:var(--muted);font-size:12px}
 .tiers [data-t="m1"]{background:#fff8e6}.tiers .hit{background:#ffe9b0!important;font-weight:700}
 .needban{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:16px;border:2px solid var(--ink);border-radius:10px;margin-bottom:18px;background:#fff8e6}
-.needban .p{font-size:20px;font-weight:800}
+.needban .p{font-size:20px;font-weight:700}
 #tier,#order,#tenders,#biz{scroll-margin-top:80px}
 .tierbar i.lp{font-style:normal}
 .offer .itier{display:block;margin-top:6px;padding:6px 10px;border-left:3px solid var(--ink);background:#f6f4ee;font-size:14px}.offer .itier b{display:inline-block;min-width:72px}
@@ -433,7 +433,7 @@ details.faq{background:#fff;border:1px solid var(--line);border-radius:8px;paddi
 /* access tiers */
 .accs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:14px}
 .acc{border:1px solid #ddd9cf;border-radius:14px;padding:18px;background:#fff;display:flex;flex-direction:column}
-.acc-h{font-weight:700;margin:0 0 2px}.acc-p{font-size:22px;font-weight:800;margin:0 0 10px}
+.acc-h{font-weight:700;margin:0 0 2px}.acc-p{font-size:22px;font-weight:700;margin:0 0 10px}
 .acc ul{padding-left:18px;margin:0 0 14px;line-height:1.6;font-size:14.5px;flex:1}
 .acc .cta{margin:0}
 .acc-member{border:2px solid #111}.acc-open .acc-p{color:#2c6e3f}
@@ -896,3 +896,17 @@ html{scroll-padding-top:116px}
 /* my countries (2026-11-17) */
 .mycs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.myc{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--bg2,#f3f5f8);color:inherit;text-decoration:none;font-weight:700}.myc .fi{width:24px;height:18px;border-radius:3px}
 /*kw:start*/:lang(ko){word-break:keep-all;overflow-wrap:break-word}h1,h2,h3,h4,.lede{text-wrap:balance}p,li,dd,figcaption,blockquote{text-wrap:pretty}.code,pre,code{word-break:break-all;text-wrap:wrap}/*kw:end*/
+
+
+/* World Bank borrower-local deadline verification: separate from open tenders.
+   Locale direction is inherited; this panel has no new/urgent/watch action. */
+.tender-review{margin:20px 0 28px;border:1px solid var(--line,#a4a4a4);border-radius:12px;padding:12px 16px}
+.tender-review-details summary{cursor:pointer;font-weight:700;line-height:1.5}
+.tender-review-note{margin:10px 0;font-size:14px;line-height:1.65;color:var(--muted,#555)}
+.tender-review-list{margin:10px 0 0;padding-inline-start:25px}
+.tender-review-item{padding:10px 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;border-top:1px solid var(--line,#ddd);line-height:1.5}
+.tender-review-name{flex:1 1 260px;font-weight:700;overflow-wrap:anywhere}
+.tender-review-date{font-size:13px;color:var(--muted,#555);white-space:normal}
+.tender-review-link{font-size:13px;text-decoration:underline;text-underline-offset:2px}
+.tender-review-link:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(max-width:420px){.tender-review{padding:12px}.tender-review-item{display:block}.tender-review-date,.tender-review-link{display:block;margin-top:5px}}

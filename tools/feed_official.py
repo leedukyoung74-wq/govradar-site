@@ -7,11 +7,12 @@ NOAA SWPC space-weather scales.
 A source that fails keeps its last good items and is marked ok=false with its last success time,
 so the site can say "delayed" instead of showing old data as new.
 """
-import json, os, re, sys, time, urllib.error, urllib.request, datetime as dt, xml.etree.ElementTree as ET
+import json, os, re, sys, time, tempfile, urllib.error, urllib.request, datetime as dt, xml.etree.ElementTree as ET
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data_branch", "hz", "official.json")
-ISO3 = json.load(open(os.path.join(ROOT, "tools", "iso3.json")))
+with open(os.path.join(ROOT, "tools", "iso3.json"), "r", encoding="utf-8") as fp:
+    ISO3 = json.load(fp)
 KST = dt.timezone(dt.timedelta(hours=9))
 NOW = dt.datetime.now(dt.timezone.utc)
 UA = {"User-Agent": "GOV-RADAR-feed/1.0 (leedukyoung74@gmail.com)"}
@@ -78,18 +79,33 @@ EO = {"severeStorms": "storm", "volcanoes": "volcano", "floods": "flood", "wildf
 
 
 def eonet():
-    # NASA sometimes returns a transient HTTP 5xx. At most 3 GETs total,
-    # with short bounded delays; preserve prior-good data after final failure.
-    # Do not retry 4xx, schema problems, or non-EONET providers.
+    # NASA EONET v3's status/days/limit parameters are documented by NASA.
+    # Retry transient 5xx at most twice; for HTTP 429, honor Retry-After
+    # only when it fits the strictly bounded three-second total delay budget.
+    # Any long/unknown rate limit fails closed and preserves last-good items.
     url = "https://eonet.gsfc.nasa.gov/api/v3/events?status=open&days=10&limit=200"
+    remaining_delay = 3  # seconds total; up to three GETs
     for attempt in range(3):
         try:
             d = json.loads(get(url))
             break
         except urllib.error.HTTPError as exc:
-            if exc.code not in (500, 502, 503, 504) or attempt == 2:
+            if attempt == 2:
                 raise
-            time.sleep(attempt + 1)
+            if exc.code in (500, 502, 503, 504):
+                delay = attempt + 1
+                if delay > remaining_delay:
+                    raise
+                remaining_delay -= delay
+                time.sleep(delay)
+                continue
+            if exc.code == 429:
+                retry = str(exc.headers.get("Retry-After", "") or "").strip() if exc.headers else ""
+                if retry.isdecimal() and 0 < int(retry) <= min(2, remaining_delay):
+                    remaining_delay -= int(retry)
+                    time.sleep(int(retry))
+                    continue
+            raise
     out, wf = [], []
     for e in d["events"]:
         k = EO.get(e["categories"][0]["id"])
@@ -134,9 +150,35 @@ def swpc():
             "url": "https://www.swpc.noaa.gov/"}
 
 
+def _atomic_save(snapshot):
+    """Replace the prior official JSON only after a complete flushed write.
+
+    A runner crash or filesystem error before os.replace must not truncate
+    the last-good six-agency snapshot. Keep staging files in the same folder.
+    """
+    folder = os.path.dirname(OUT)
+    os.makedirs(folder, exist_ok=True)
+    temp_path = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w", encoding="utf-8", prefix=".official-",
+            suffix=".tmp", dir=folder, delete=False
+        ) as fp:
+            temp_path = fp.name
+            json.dump(snapshot, fp, ensure_ascii=False, separators=(",", ":"))
+            fp.flush()
+            os.fsync(fp.fileno())
+        os.replace(temp_path, OUT)
+        temp_path = None
+    finally:
+        if temp_path and os.path.exists(temp_path):
+            os.unlink(temp_path)
+
+
 def main():
     try:
-        old = json.load(open(OUT))
+        with open(OUT, "r", encoding="utf-8") as fp:
+            old = json.load(fp)
     except Exception:
         old = {"sources": {}, "items": {}}
     stamp = NOW.astimezone(KST).strftime("%Y-%m-%dT%H:%M")
@@ -159,12 +201,24 @@ def main():
             if name != "swpc":
                 res["items"][name] = old.get("items", {}).get(name, [])
             res["sources"][name] = {"ok": False, "last_ok": prev.get("last_ok"), "err": type(e).__name__, "n": prev.get("n", 0)}
-            print(f"{name} failed: {e}", file=sys.stderr)
-    os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    json.dump(res, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
+            # Keep machine-readable failure diagnostics without credentials or
+            # URLs. A global checked timestamp must never advance last_ok.
+            if isinstance(e, urllib.error.HTTPError):
+                res["sources"][name]["http_status"] = e.code
+            print(f"{name} failed: {type(e).__name__}" + (f" HTTP {e.code}" if isinstance(e, urllib.error.HTTPError) else ""), file=sys.stderr)
+    _atomic_save(res)
     ok = sum(1 for s in res["sources"].values() if s["ok"])
     print(f"official feed: {ok}/6 sources ok, " + ", ".join(f"{k} {v['n']}" for k, v in res["sources"].items()))
+    # A partial refresh is not a successful all-provider collection. The
+    # reusable workflow must preserve each provider\'s last-good snapshot but
+    # record a degraded optional collector and fail its end-of-run health gate.
+    # The wrapper around this command handles a nonzero status and continues
+    # collecting other independent feeds before publishing their valid data.
+    if ok != len(res["sources"]):
+        print(f"OFFICIAL_FEED_PARTIAL={ok}/6; last-good records retained", file=sys.stderr)
+        return 2
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

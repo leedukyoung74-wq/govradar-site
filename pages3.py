@@ -512,11 +512,11 @@ var lis=[].slice.call(ul.children),add=0,wk=new Date(t);wk.setDate(wk.getDate()-
 var li=document.createElement("li");li.className=(nw?"new ":"")+(n<=15?"hot":"");li.dataset.s=(x.sec||[]).join(" ")||"other";li.dataset.dl=x.deadline;li.dataset.gr="1";li.dataset.at=x.deadline_at||"";if(x.stale){li.dataset.stale=x.last_verified_at||"-";li.classList.add("stale")}li.dataset.pg=x.pg||"";li.dataset.pm=x.pm||"";li.dataset.est=x.est&&x.cur==="USD"?x.est:"";
 li.innerHTML='<span class="dd'+(n<=15?" soon":"")+'">'+x.deadline.slice(5).replace("-","/")+(nw?'<em class="nb">'+ul.dataset.nw+'</em>':'')+"<i>D-"+(n||"day")+'</i></span><span class="tt"><a href="/'+L+'/'+x.slug+'/#tenders"><span class="fi fi-'+x.iso.toLowerCase()+'" aria-hidden="true"></span> '+es((x.n||{})[L]||(x.n||{}).en||x.iso)+'</a><b>'+es(x.title)+'</b><small>'+es(x.buyer)+' · <span class="grl">'+es(GRDL.label(I,L,x.stale?(x.last_verified_at||'-'):''))+'</span> · ⚙ '+es((L=="ko"?{"World Bank":"세계은행","EU TED":"EU 조달공보(TED)","UK Find a Tender":"영국 정부조달","DAPA (Korea)":"방위사업청 해외입찰","UK Contracts Finder":"영국 Contracts Finder","CanadaBuys":"캐나다 CanadaBuys","Prozorro (Ukraine)":"우크라이나 Prozorro","SAM.gov (US)":"미국 SAM.gov"}[x.source]:x.source)||ul.dataset.au)+'</small></span><a class="src" href="'+es(x.url)+'" target="_blank" rel="noopener nofollow">'+ul.dataset.sr+' ↗</a>';
 var at=lis.find(function(o){return o.dataset.dl&&o.dataset.dl>x.deadline});ul.insertBefore(li,at||null);add++});
-GRDL.watch(L);var on=document.querySelector(".dlf .chip.on");if(on)f(on.dataset.s);var c=document.querySelector(".dfc");if(c&&add)c.textContent=c.dataset.t.replace("{n}",add).replace("{d}",String(j.updated||"").slice(0,10))}).catch(function(){})})();</script>'''
+if(window.GovRadarTenderDeadlineReview)window.GovRadarTenderDeadlineReview.render(ul,j,L);GRDL.watch(L);var on=document.querySelector(".dlf .chip.on");if(on)f(on.dataset.s);var c=document.querySelector(".dfc");if(c&&add)c.textContent=c.dataset.t.replace("{n}",add).replace("{d}",String(j.updated||"").slice(0,10))}).catch(function(){})})();</script>'''
     leg = '<p class="dleg"><span class="lg-new">' + pt("lg_new", L) + '</span><span class="lg-hot">' + pt("lg_hot", L) + "</span></p>"
     feed = "" if home else f' data-feed="1" data-l="{L}" data-nw="{pt("new", L)}" data-sr="{"원문" if ko else "Notice"}" data-au="{pt("auto", L)}"'
     leg += "" if home else f'<p class="note dfc" data-t="{e(pt("autoc", L))}"></p>'
-    return f'{chips}{leg}<ul class="dl"{feed}>{rows or "<li>—</li>"}</ul>' + ("" if home else lic_note(L)) + (tier_cta(L, "tenders", "", nlk) if nlk else "") + js + ("" if home else PREP_JS)
+    return f'{chips}{leg}<ul class="dl"{feed}>{rows or "<li>—</li>"}</ul>' + ("" if home else lic_note(L)) + (tier_cta(L, "tenders", "", nlk) if nlk else "") + ("" if home else '<script src="/assets/tender_deadline_review.js"></script>') + js + ("" if home else PREP_JS)
 
 
 PREP_JS = r"""<script>(function(){GRDL.watch(document.documentElement.lang||"en");var ul=document.querySelector(".dl[data-feed]");if(!ul)return;var L=ul.dataset.l,ko=L==="ko";
@@ -1266,11 +1266,46 @@ def _today_n():
             d = _json.load(open(f, encoding="utf-8")); return d.get("n") or {}, str(d.get("updated") or "")
         except Exception: pass
     return {}, ""
+def _static_today_is_current(updated, now=None):
+    """KST-day + bounded UTC freshness for pre-rendered HTML without JavaScript.
+
+    Never label yesterday's compiled counters as "today" when a static build
+    runs after midnight or a browser cannot load the dynamic JSON.
+    """
+    import datetime as _dt
+    try:
+        stamp = _dt.datetime.fromisoformat(str(updated).replace("Z", "+00:00"))
+        now = now if now is not None else _dt.datetime.now(_dt.timezone.utc)
+        if stamp.tzinfo is None or now.tzinfo is None:
+            return False
+        kst = _dt.timezone(_dt.timedelta(hours=9))
+        age = now.astimezone(_dt.timezone.utc) - stamp.astimezone(_dt.timezone.utc)
+        return (_dt.timedelta(minutes=-5) <= age <= _dt.timedelta(hours=36)
+                and stamp.astimezone(kst).date() == now.astimezone(kst).date())
+    except (ValueError, TypeError, OverflowError):
+        return False
+
 def today_band(L):
     s = TD.get(L) or TD["en"]; S = _json.dumps(s, ensure_ascii=False)
-    n, up = _today_n(); fm = lambda k: f"{n[k]:,}" if isinstance(n.get(k), int) else "–"
-    # Keep collection timestamp visible even with JS disabled or blocked.
+    stale_copy = {
+        "ko": "현재 한국 날짜의 새 수집 자료가 아닙니다. 마지막 수집 시각을 확인하세요.",
+        "en": "No fresh collection for the current KST date. Check the last collected timestamp.",
+        "es": "No hay una recopilación nueva para la fecha actual de Corea. Compruebe la última actualización.",
+        "fr": "Aucune collecte pour la date actuelle en Corée. Vérifiez l'heure de la dernière collecte.",
+        "ar": "لا توجد بيانات جديدة لتاريخ اليوم بتوقيت كوريا. تحقق من وقت آخر جمع للبيانات.",
+        "vi": "Chưa có dữ liệu thu thập mới cho ngày hiện tại tại Hàn Quốc. Hãy xem thời điểm cập nhật cuối.",
+        "id": "Belum ada pengumpulan baru untuk tanggal Korea saat ini. Periksa waktu pengumpulan terakhir.",
+    }
+    ST = _json.dumps(stale_copy, ensure_ascii=False)
+    n, up = _today_n()
+    static_today_ok = _static_today_is_current(up)
+    # Cached build-time "today" numbers are visible before JS loads and to
+    # clients with JS disabled. Do not advertise an old NEW/URGENT count.
+    fm = lambda k: (f"{n[k]:,}" if isinstance(n.get(k), int) else "–") if (static_today_ok or k not in ("new", "urgent")) else "–"
+    # Retain last-collection provenance, even if the summary is no longer today.
     initial_update = (s[13] + " " + _html.escape(str(up).replace("T"," ").replace("Z"," UTC"), quote=True)) if up else ""
+    if not static_today_ok:
+        initial_update += (" · " if initial_update else "") + _html.escape(stale_copy.get(L, stale_copy["en"]), quote=True)
     hz = f'/hazards/{"" if L == "ko" else "?l=en"}'
     return f'''<section class="band td" id="today"><div class="in"><h2>{s[0]}</h2><p class="note">{s[1]}</p>
 <div class="tdk"><a href="/{L}/win/"><b id="td-new">{fm("new")}</b><span>{s[2]}</span></a><a href="/{L}/win/"><b id="td-urg">{fm("urgent")}</b><span>{s[3]}</span></a><a href="/{L}/win/"><b id="td-open">{fm("open")}</b><span>{s[4]}</span><small id="td-c"></small></a><a href="{hz}"><b id="td-al">{fm("alerts")}</b><span>{s[5]}</span></a></div>
@@ -1283,7 +1318,7 @@ def today_band(L):
 .tdsec{{display:inline-block;font-size:12px;font-weight:700;color:#1d4ed8;background:rgba(59,130,246,.1);border-radius:6px;padding:2px 7px;margin-bottom:4px}}
 .tdc .cil li.tdf{{display:flex;gap:14px;align-items:flex-start}}.tdf>div{{min-width:0}}.tdfl{{flex:none;width:48px;height:36px;line-height:36px;background-size:cover;border-radius:5px;box-shadow:0 0 0 1px rgba(0,0,0,.1);margin-top:3px}}
 @media(max-width:760px){{.tdfl{{width:40px;height:30px;line-height:30px}}.tdk{{grid-template-columns:1fr 1fr;gap:8px}}.tdk a{{padding:14px 12px}}.tdk b{{font-size:26px}}.tdc{{grid-template-columns:1fr;gap:8px}}}}</style>
-<script>{DLJS}</script><script>{ATRJS}</script><script>(function(){{var S={S},L="{L}",sec=document.getElementById("today");if(!sec)return;var loc=L==="ar"?"ar-u-nu-latn":L;
+<script>{DLJS}</script><script>{ATRJS}</script><script src="/assets/today_freshness.js"></script><script>(function(){{var S={S},L="{L}",STALE={ST},sec=document.getElementById("today");if(!sec)return;var loc=L==="ar"?"ar-u-nu-latn":L;
 function E(x){{return String(x==null?"":x).replace(/[&<>"]/g,function(c){{return{{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}}[c]}})}}
 function $(i){{return document.getElementById(i)}}function F(n){{return new Intl.NumberFormat(loc).format(n||0)}}
 var SF={{"World Bank":"un","EU TED":"eu","UK Find a Tender":"gb","UK Contracts Finder":"gb","Prozorro (Ukraine)":"ua","DAPA (Korea)":"kr","SAM.gov (US)":"us",
@@ -1293,8 +1328,8 @@ var TT={{}},OT={{ko:"원문",en:"Original",es:"Original",fr:"Original",ar:"ال�
 var HS={{ko:"과거 자료만",en:"Archive only",es:"Solo histórico",fr:"Archives uniquement",ar:"أرشيف فقط",vi:"Chỉ dữ liệu cũ",id:"Hanya arsip"}}[L]||"Archive only";
 function li(x){{var I=GRDL.info(x.dla,x.dl);if(!I.open)return"";var c=(x.n&&(x.n[L]||x.n.en))||x.iso||"";return'<li dir="auto" class="tdf" data-gr="1" data-at="'+E(x.dla)+'" data-dl="'+E(x.dl)+'">'+F_(x.iso)+'<div>'+((x.sec||[]).length&&window.ATR?'<span class="tdsec">'+x.sec.map(function(k){{return E(ATR.sec(k,L))}}).join(" · ")+'</span>':'')+(function(){{var tr=TT[x.t],tl=tr&&(tr[L]||tr.en);if(tl&&tl!==x.t)return'<a href="'+E(x.url)+'" target="_blank" rel="noopener">'+E(tl)+'</a><small class="tdo" lang="'+E(tr.src||"")+'"><i>'+OT+'</i> '+E(x.t)+'</small>';return'<a href="'+E(x.url)+'" target="_blank" rel="noopener">'+E(x.t)+'</a>'}})()+'<small>'+E(c)+" · "+E(x.src)+' · <span class="grl">'+E(GRDL.label(I,L))+'</span></small></div></li>'}}
 fetch("https://raw.githubusercontent.com/leedukyoung74-wq/govradar-site/data/feeds/today.json",{{cache:"no-store"}}).then(function(r){{if(!r.ok)throw 0;return r.json()}}).then(function(d){{if(!d||!d.n)throw 0;var stamp=Date.parse(String(d.updated||"").replace(/Z$/,":00Z"));var age=Date.now()-stamp;if(!Number.isFinite(stamp)||age< -300000||age>108000000)throw 0;return fetch("https://raw.githubusercontent.com/leedukyoung74-wq/govradar-site/data/tr/titles.json",{{cache:"no-store"}}).then(function(r){{return r.ok?r.json():{{}}}}).then(function(j){{TT=(j&&j.items)||{{}};return d}},function(){{return d}})}}).then(function(d){{return new Promise(function(ok){{window.ATR?ATR.load(function(){{ok(d)}}):ok(d)}})}}).then(function(d){{
-var n=d.n||{{}};$("td-new").textContent=F(n.new);$("td-urg").textContent=F(n.urgent);$("td-open").textContent=F(n.open);$("td-c").textContent=F(n.countries)+" "+S[15];$("td-al").textContent=F(n.alerts);
-var no='<li>'+S[18]+'</li>';$("td-nl").innerHTML=(d.new||[]).map(li).join("")||no;$("td-ul").innerHTML=(d.urgent||[]).map(li).join("")||no;if(Object.keys(TT).length&&!$("td-trn")){{var q=document.createElement("p");q.id="td-trn";q.className="fine";q.textContent=TM;sec.querySelector(".tdc").after(q)}}
+var n=d.n||{{}},recent=!!(window.GovRadarTodayFreshness&&GovRadarTodayFreshness.isCurrent(d));$("td-new").textContent=recent?F(n.new):"—";$("td-urg").textContent=recent?F(n.urgent):"—";$("td-open").textContent=F(n.open);$("td-c").textContent=F(n.countries)+" "+S[15];$("td-al").textContent=F(n.alerts);
+var no='<li>'+S[18]+'</li>',outdated='<li>'+E(STALE[L]||STALE.en)+'</li>';$("td-nl").innerHTML=recent?((d.new||[]).map(li).join("")||no):outdated;$("td-ul").innerHTML=recent?((d.urgent||[]).map(li).join("")||no):outdated;if(Object.keys(TT).length&&!$("td-trn")){{var q=document.createElement("p");q.id="td-trn";q.className="fine";q.textContent=TM;sec.querySelector(".tdc").after(q)}}
 $("td-al2").innerHTML=(d.alerts||[]).map(function(a){{return'<li dir="auto" class="tdf">'+F_(SF[a.src]||SF[String(a.src).toUpperCase()]||"un")+'<div><a href="'+E(a.url)+'" target="_blank" rel="noopener" title="'+E(a.t)+'">'+E(window.ATR?ATR.t(a,L):a.t)+'</a><small>'+E(a.src)+" · "+E(a.date)+'</small></div></li>'}}).join("")||no;
 $("td-src").innerHTML=(d.src||[]).map(function(x){{var st=x.state,c=st==="SUCCESS"||st==="EMPTY_SUCCESS"?"":st==="PARTIAL"?"p":"f",w=st==="HISTORICAL_ONLY"?HS:c===""?S[10]:c==="p"?S[11]:S[12];return'<li class="'+c+'">'+F_(SF[x.name]||"un")+'<span>'+E(x.name)+'</span><b>'+w+(x.kept?" · "+F(x.kept):"")+'</b><i></i></li>'}}).join("");
 $("td-up").textContent=S[13]+" "+String(d.updated).replace("T"," ").replace("Z"," UTC");GRDL.watch(L);

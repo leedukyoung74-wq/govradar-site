@@ -11,7 +11,8 @@ feed_tenders can report SUCCESS / EMPTY_SUCCESS / PARTIAL / ERROR / SKIPPED per 
 import datetime, json, os, re, urllib.request, urllib.parse
 import xml.etree.ElementTree as ET
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ISO3 = json.load(open(os.path.join(ROOT, "src", "iso3.json")))
+with open(os.path.join(ROOT, "src", "iso3.json"), "r", encoding="utf-8") as fp:
+    ISO3 = json.load(fp)
 FEEDS = os.path.join(ROOT, "data_branch", "feeds")
 TODAY = datetime.date.today()
 MIN_DL = TODAY.isoformat()  # D-0 notices stay; still_open() drops those whose published deadline has passed
@@ -389,8 +390,11 @@ def prozorro():
     Checked tenders are cached in data_branch/feeds/prozorro_seen.json, so each daily run checks up to 400 NEW candidates
     and reuses earlier results — over a few days every candidate is checked instead of always the most recent 400."""
     S = "Prozorro (Ukraine)"; cache_p = os.path.join(FEEDS, "prozorro_seen.json")
-    try: cache = json.load(open(cache_p, encoding="utf8"))
-    except Exception: cache = {}
+    try:
+        with open(cache_p, "r", encoding="utf8") as fp:
+            cache = json.load(fp)
+    except Exception:
+        cache = {}
     cands, url = [], "https://public-api.prozorro.gov.ua/api/2.5/tenders?" + urllib.parse.urlencode(
         {"descending": 1, "limit": 1000, "opt_fields": "status,procurementMethodType,tenderPeriod,tenderID"})
     stop = (TODAY - datetime.timedelta(days=4)).isoformat()
@@ -456,7 +460,9 @@ def prozorro():
     # forget tenders that have closed
     cache = {k: v for k, v in cache.items() if still_open(v.get("dl"))}
     try:
-        os.makedirs(FEEDS, exist_ok=True); json.dump(cache, open(cache_p, "w", encoding="utf8"), ensure_ascii=False)
+        os.makedirs(FEEDS, exist_ok=True)
+        with open(cache_p, "w", encoding="utf8") as fp:
+            json.dump(cache, fp, ensure_ascii=False)
     except Exception: pass
     st = stat(S); st["candidates"] = len(cands); st["checked_now"] = len(todo); st["rechecked_changed"] = min(len(changed), 400); st["unchecked"] = sum(1 for x in cands if x["id"] not in cache)
     out.sort(key=lambda x: -float(x["est"] or 0))
