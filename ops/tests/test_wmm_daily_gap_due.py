@@ -437,6 +437,45 @@ class DailyMissedOnlyTests(unittest.TestCase):
         self.assertEqual(P.decision(morning,now,"fallback",[],verified,999),
                          ("DAILY_FALLBACK_ATTEMPT_CAP",False))
 
+    def test_independent_scheduled_fallback_counts_both_real_attempts(self):
+        now=dt.datetime(2026,12,1,22,10,tzinfo=P.KST)
+        shells=[run("2026-12-01T00:00:00Z",812,event="schedule"),
+                run("2026-12-01T09:47:00Z",813,event="schedule")]
+        def jobs(run_id, token):
+            return [{"name":"due","status":"completed","conclusion":"success"},
+                    {"name":"refresh","status":"completed","conclusion":"success"}]
+        good=P.classify_actual_fallback_attempts(
+            shells,"TEST",now,999,jobs)
+        self.assertEqual([x["id"] for x in good],[812,813])
+        self.assertEqual(P.decision(
+            stamps("2026-12-01T03:26:00Z"),now,"fallback",[],good,999),
+            ("DAILY_FALLBACK_ATTEMPT_CAP",False))
+
+    def test_scheduled_backup_due_without_refresh_does_not_use_attempt(self):
+        now=dt.datetime(2026,12,1,22,10,tzinfo=P.KST)
+        candidate=run("2026-12-01T09:47:00Z",814,event="schedule")
+        def jobs(run_id,token):
+            return [{"name":"due","status":"completed","conclusion":"success"},
+                    {"name":"refresh","status":"completed","conclusion":"skipped"}]
+        effective=P.classify_actual_fallback_attempts(
+            [candidate],"TEST",now,999,jobs)
+        self.assertEqual(effective,[])
+        self.assertEqual(P.decision(
+            stamps("2026-12-01T03:26:00Z"),now,"fallback",[],effective,999),
+            ("MISSING_PM_SLOT_AND_SAFE_TO_COLLECT",True))
+
+    def test_independent_scheduled_backup_in_progress_blocks_race(self):
+        now=dt.datetime(2026,12,1,22,10,tzinfo=P.KST)
+        active=run("2026-12-01T12:40:00Z",815,event="schedule")
+        active["status"]="in_progress";active["conclusion"]=None
+        out=P.classify_actual_fallback_attempts(
+            [active],"TEST",now,999,
+            lambda *a:self.fail("Active run must not read completed jobs"))
+        self.assertEqual([x["id"] for x in out],[815])
+        self.assertEqual(P.decision(
+            stamps("2026-12-01T03:26:00Z"),now,"fallback",[],out,999),
+            ("DAILY_FALLBACK_COOLDOWN",False))
+
     def test_manual_publish_dispatch_attempt_counts_toward_cap(self):
         now=dt.datetime(2026,12,1,22,10,tzinfo=P.KST)
         earlier=run("2026-12-01T08:40:00Z",710,event="workflow_dispatch")
