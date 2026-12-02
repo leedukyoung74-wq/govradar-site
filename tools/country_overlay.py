@@ -67,7 +67,7 @@ def apply_row(iso, value, tr, day):
             # The importer is intentionally fail-closed on date-only submissions.
             # A successful SKIP must not trigger translation writes or a
             # misleading LOCAL_READBACK_MISMATCH / BLOCKED_ROW.
-            if f"{iso} SKIP_NO_SUBSTANTIVE_CHANGE" in importer.stdout.splitlines():
+            if f"{iso} SKIP_NO_SUBSTANTIVE_CHANGE" in (getattr(importer, "stdout", "") or "").splitlines():
                 return "SKIPPED_NO_SUBSTANTIVE_CHANGE"
             for lang in LANGS:
                 b = Path(t) / ("tr_" + lang + ".json")
