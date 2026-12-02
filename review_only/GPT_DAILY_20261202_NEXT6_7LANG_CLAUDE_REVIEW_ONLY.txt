@@ -463,6 +463,115 @@
             }
           ]
         }
+      },
+      "JM": {
+        "asof": "2026-12-02",
+        "summary": "2026년 10월 28일 자메이카 총리실(OPM)은 앤드루 홀니스 총리의 10월 27일 허리케인 멜리사 복구와 국가 공공부문 개혁 방침을 발표했다. 2026년 11월 21일 국가도로청(NWA)은 Great River–Reading 약 5km 북해안 도로 구간을 SPARK 도로 개보수 프로그램으로 공사 중이며 일부 차로를 통제한다고 발표했다. 이는 기진행 공사·행정 개혁 소식으로 신규 입찰 공고는 아니다.",
+        "leader": "국가원수 찰스 3세 국왕 · 앤드루 홀니스 총리(총리실 공식 인물자료 확인)",
+        "agenda": [
+          "10월 27일 총리의 허리케인 멜리사 복구 행정 개혁에 따른 사업 집행 구조 분석",
+          "11월 21일 Great River–Reading 약 5km SPARK 도로공사 진행 단계와 현장 안전·교통정보 확인",
+          "총리실 정책 발표와 NWA의 실제 발주·낙찰·공사 진행 정보를 별개로 갱신"
+        ],
+        "needs": [
+          "허리케인 복구 예산과 부처별 지출 승인 원문 확보",
+          "NWA 도로공사의 기존 시공사·하도급 자격과 향후 별도 발주 여부 확인",
+          "공공부문 개혁 관련 민간 전자정부 용역 공고의 실제 존재 확인"
+        ],
+        "watch": [
+          "SPARK 도로구간은 이미 공사 중이므로 새로운 공개입찰로 재분류 금지",
+          "도로 안내의 통행 통제 시점과 사업 계약 체결일을 혼동하지 않음",
+          "허리케인 복구 정책발표만으로 특정 정부지원금 수혜를 확정하지 않음"
+        ],
+        "biz": [
+          {
+            "title": "SPARK 도로 개보수 참여 구조 조사",
+            "fit": "low",
+            "why": "11월 21일 NWA는 Great River–Reading 약 5km 구간의 진행 중인 도로 공사 및 교통 통제를 설명했으며 미발주 신규 계약으로 볼 수 없다.",
+            "target": "자메이카 NWA와 해당 SPARK 계약 수행업체",
+            "basis": "https://nwa.gov.jm/news/great-river-section-of-the-north-coast-highway-to-be-reduced-to-single-lane-access/"
+          },
+          {
+            "title": "허리케인 복구 사업지출 추적",
+            "fit": "medium",
+            "why": "10월 27일 홀니스 총리는 허리케인 멜리사 복구를 위한 자원집행·행정 개혁을 발표했지만 구체적인 신규 납품 입찰과 동일하지 않다.",
+            "target": "재건·복구 관련 정부 집행기관과 적격 현지기업",
+            "basis": "https://opm.gov.jm/prime-minister-announces-major-public-sector-reforms/"
+          },
+          {
+            "title": "공공기관 업무 효율화 사업 모니터링",
+            "fit": "low",
+            "why": "10월 28일 총리실 발표는 정부 서비스와 공공자원 효율화 개혁을 다루므로 전자정부 분야의 후속 실제 조달공고를 따로 추적해야 한다.",
+            "target": "자메이카 공공기관 혁신부서 및 현지 IT 협력사",
+            "basis": "https://opm.gov.jm/prime-minister-announces-major-public-sector-reforms/"
+          }
+        ],
+        "risk": {
+          "level": "medium",
+          "text": "도로공사는 진행 중이며 허리케인 복구는 정부정책 발표입니다. 발주기관이 공표한 별도의 신규 계약 문서가 확인되지 않으면 진행사업을 개방형 입찰로 표시하지 마십시오."
+        },
+        "sources": [
+          {
+            "title": "PRIME MINISTER ANNOUNCES MAJOR PUBLIC SECTOR REFORMS",
+            "url": "https://opm.gov.jm/prime-minister-announces-major-public-sector-reforms/",
+            "publisher": "Office of the Prime Minister of Jamaica · 28 October 2026"
+          },
+          {
+            "title": "Great River section of the North Coast Highway to be reduced to Single Lane Access",
+            "url": "https://nwa.gov.jm/news/great-river-section-of-the-north-coast-highway-to-be-reduced-to-single-lane-access/",
+            "publisher": "National Works Agency Jamaica · 21 November 2026"
+          },
+          {
+            "title": "The Prime Minister of Jamaica — Andrew Holness",
+            "url": "https://opm.gov.jm/your-government/the-prime-minister-of-jamaica/",
+            "publisher": "Office of the Prime Minister of Jamaica"
+          }
+        ],
+        "_change": "2026년 10월 27일 홀니스 총리의 허리케인 멜리사 복구·공공부문 개혁 정책과 11월 21일 NWA Great River–Reading 약 5km SPARK 기존 도로공사 현황을 구분해 신규 반영",
+        "_change_en": "Added 27 Oct Hurricane Melissa public-sector recovery reforms and 21 Nov NWA five-kilometre Great River–Reading SPARK road rehabilitation; no fresh open tender claimed.",
+        "en": {
+          "asof": "2026-12-02",
+          "summary": "On 28 October 2026 Jamaica's Office of the Prime Minister published Prime Minister Andrew Holness's 27 October plan for Hurricane Melissa recovery and public-sector reforms. On 21 November the National Works Agency announced lane restrictions on the roughly five-kilometre Great River–Reading section of the North Coast Highway during an existing SPARK road-rehabilitation project. Neither announcement itself opens a new tender.",
+          "leader": "Head of State King Charles III; Prime Minister Andrew Holness",
+          "agenda": [
+            "Map implementing agencies for the Prime Minister's Hurricane Melissa recovery and reforms",
+            "Check the construction and traffic status of NWA's five-kilometre Great River–Reading SPARK corridor",
+            "Distinguish policy statements and active works from published contract opportunities"
+          ],
+          "needs": [
+            "Obtain official hurricane recovery spending allocations by executing agency",
+            "Confirm SPARK prime contractors and whether any later tender is advertised",
+            "Look for actual public-sector digital services tender documents"
+          ],
+          "watch": [
+            "Ongoing SPARK works must not be shown as a newly open road contract",
+            "Do not treat traffic-restriction dates as tender or award dates",
+            "Recovery policy statements do not guarantee funding to a specific company"
+          ],
+          "biz": [
+            {
+              "title": "SPARK road rehabilitation supplier mapping",
+              "fit": "low",
+              "why": "NWA's 21 November notice describes traffic restrictions during already-running five-kilometre road works, not a newly issued procurement.",
+              "target": "NWA and the current SPARK road contractors",
+              "basis": "https://nwa.gov.jm/news/great-river-section-of-the-north-coast-highway-to-be-reduced-to-single-lane-access/"
+            },
+            {
+              "title": "Hurricane recovery public expenditure watch",
+              "fit": "medium",
+              "why": "The 27 October Holness reform briefing identifies recovery administration priorities but no supplier-specific tender award.",
+              "target": "Jamaican reconstruction agencies and eligible local firms",
+              "basis": "https://opm.gov.jm/prime-minister-announces-major-public-sector-reforms/"
+            },
+            {
+              "title": "Government service-efficiency follow-up watch",
+              "fit": "low",
+              "why": "The 28 October OPM report prioritises public resource use and service reform; any IT procurement needs a separate official notice.",
+              "target": "Jamaican public innovation offices and domestic IT partners",
+              "basis": "https://opm.gov.jm/prime-minister-announces-major-public-sector-reforms/"
+            }
+          ]
+        }
       }
     },
     "tr": {
@@ -582,6 +691,35 @@
             "Contratistas de TotalEnergies y proveedores locales",
             "Equipos de proyectos NIC y asesores de licencias"
           ]
+        },
+        "JM": {
+          "s": "El 28 de octubre de 2026 el Gobierno de Jamaica publicó reformas del sector público para la recuperación del huracán Melissa anunciadas el día 27. El 21 de noviembre la NWA informó de obras SPARK en unos 5 km entre Great River y Reading; no hay una licitación nueva confirmada.",
+          "l": "Jefe de Estado rey Carlos III; primer ministro Andrew Holness",
+          "a": [
+            "Estudiar ejecución pública de la recuperación tras el huracán",
+            "Revisar obras y restricciones en Great River–Reading",
+            "Distinguir reformas y contratos publicados"
+          ],
+          "n": [
+            "Obtener presupuestos oficiales de reconstrucción",
+            "Verificar contratistas de SPARK y futuros concursos",
+            "Buscar pliegos concretos de digitalización pública"
+          ],
+          "b": [
+            "Mapa de proveedores de carreteras SPARK",
+            "Seguimiento del gasto de recuperación",
+            "Vigilancia de eficiencia administrativa"
+          ],
+          "w": [
+            "La NWA informó de obras viales ya en marcha, no de una nueva contratación.",
+            "Las reformas del 27 de octubre describen prioridades sin adjudicar suministros.",
+            "La mejora de servicios públicos exige verificar cada futuro contrato tecnológico."
+          ],
+          "t": [
+            "NWA y contratistas SPARK vigentes",
+            "Organismos de reconstrucción y empresas elegibles",
+            "Oficinas públicas de innovación y empresas TI locales"
+          ]
         }
       },
       "fr": {
@@ -699,6 +837,35 @@
             "NIC et partenaires urbains admissibles",
             "Sous-traitants du projet TotalEnergies",
             "Équipes NIC et conseils en licences"
+          ]
+        },
+        "JM": {
+          "s": "Le 28 octobre 2026, le gouvernement jamaïcain a publié des réformes publiques liées à la reconstruction après l'ouragan Melissa, annoncées le 27 octobre. Le 21 novembre, la NWA a signalé des travaux SPARK sur environ 5 km entre Great River et Reading ; aucun nouvel appel d'offres n'est établi.",
+          "l": "Chef d'État le roi Charles III ; Premier ministre Andrew Holness",
+          "a": [
+            "Analyser l'exécution des réformes de reconstruction",
+            "Vérifier les travaux et la circulation Great River–Reading",
+            "Séparer politique publique et contrats annoncés"
+          ],
+          "n": [
+            "Obtenir les allocations officielles de reconstruction",
+            "Contrôler les entreprises du chantier SPARK",
+            "Chercher des appels d'offres numériques distincts"
+          ],
+          "b": [
+            "Cartographie des fournisseurs SPARK",
+            "Suivi des dépenses de reconstruction",
+            "Veille sur l'efficacité des services publics"
+          ],
+          "w": [
+            "L'avis NWA décrit des travaux routiers en cours et non un nouveau marché.",
+            "Les réformes du 27 octobre fixent des priorités, sans sélectionner de fournisseur.",
+            "Les futurs contrats informatiques doivent être étayés par une publication distincte."
+          ],
+          "t": [
+            "NWA et entreprises du chantier SPARK",
+            "Agences de reconstruction et sociétés admissibles",
+            "Services d'innovation et partenaires informatiques"
           ]
         }
       },
@@ -818,6 +985,35 @@
             "متعاقدو TotalEnergies وموردوهم المحليون",
             "فرق مشاريع المدن ومستشارو التراخيص"
           ]
+        },
+        "JM": {
+          "s": "في 28 أكتوبر 2026 نشر مكتب رئيس وزراء جامايكا إصلاحات لإعادة الإعمار بعد إعصار ميليسا أُعلنت يوم 27 أكتوبر. وفي 21 نوفمبر أعلنت هيئة الطرق NWA أعمال صيانة SPARK على نحو 5 كيلومترات بين Great River وReading؛ وليس ذلك مناقصة جديدة.",
+          "l": "رأس الدولة الملك تشارلز الثالث؛ رئيس الوزراء أندرو هولنس",
+          "a": [
+            "تحليل إدارة تمويل التعافي من الإعصار",
+            "مراجعة تقدم طريق Great River–Reading",
+            "التمييز بين الإصلاحات والعقود المعلنة"
+          ],
+          "n": [
+            "الحصول على ميزانيات إعادة الإعمار الرسمية",
+            "التحقق من مقاولي مشروع SPARK الحاليين",
+            "البحث عن مناقصات فعلية للخدمات الرقمية"
+          ],
+          "b": [
+            "خريطة موردي مشروعات طرق SPARK",
+            "متابعة إنفاق إعادة الإعمار",
+            "رصد تحسين الخدمات الحكومية"
+          ],
+          "w": [
+            "بيان NWA يصف أعمال طرق قائمة ولا يعلن عقدًا جديدًا.",
+            "إصلاحات 27 أكتوبر تحدد أولويات التعافي ولا تمنح عقد توريد.",
+            "تحتاج مشتريات تقنية المعلومات المستقبلية إلى إعلان رسمي مستقل."
+          ],
+          "t": [
+            "هيئة NWA ومقاولو SPARK",
+            "جهات إعادة الإعمار والشركات المؤهلة",
+            "وحدات التطوير الإداري وشركاء التقنية المحليون"
+          ]
         }
       },
       "vi": {
@@ -935,6 +1131,35 @@
             "NIC và đối tác phát triển đô thị đủ điều kiện",
             "Nhà thầu TotalEnergies và nhà cung cấp nội địa",
             "Nhóm dự án NIC và tư vấn giấy phép"
+          ]
+        },
+        "JM": {
+          "s": "Ngày 28/10/2026, Văn phòng Thủ tướng Jamaica đăng cải cách khu vực công phục hồi sau bão Melissa được công bố ngày 27/10. Ngày 21/11, NWA thông báo công trình SPARK dài khoảng 5 km giữa Great River và Reading; đây không phải đấu thầu mới.",
+          "l": "Nguyên thủ quốc gia Vua Charles III; Thủ tướng Andrew Holness",
+          "a": [
+            "Xem xét cơ quan điều hành phục hồi sau bão",
+            "Kiểm tra thi công và hạn chế giao thông Great River–Reading",
+            "Phân biệt chính sách với gói thầu đã công bố"
+          ],
+          "n": [
+            "Thu thập phân bổ ngân sách phục hồi chính thức",
+            "Kiểm tra nhà thầu SPARK và cơ hội phát sinh",
+            "Tìm hồ sơ đấu thầu dịch vụ số riêng biệt"
+          ],
+          "b": [
+            "Bản đồ nhà cung cấp đường SPARK",
+            "Theo dõi chi tiêu phục hồi bão",
+            "Giám sát cải cách hiệu quả hành chính"
+          ],
+          "w": [
+            "Thông báo NWA nói về công trình đang thực hiện, không phải hợp đồng mới.",
+            "Cải cách ngày 27/10 là chính sách phục hồi, chưa chọn nhà cung cấp.",
+            "Mọi mua sắm CNTT sau này phải có thông báo chính thức riêng."
+          ],
+          "t": [
+            "NWA và nhà thầu SPARK hiện hữu",
+            "Cơ quan phục hồi và doanh nghiệp đủ điều kiện",
+            "Đơn vị đổi mới công và đối tác CNTT địa phương"
           ]
         }
       },
@@ -1054,6 +1279,35 @@
             "Kontraktor TotalEnergies dan pemasok lokal",
             "Tim proyek NIC serta penasihat perizinan"
           ]
+        },
+        "JM": {
+          "s": "Pada 28 Oktober 2026 kantor PM Jamaika menerbitkan reformasi layanan publik untuk pemulihan Badai Melissa yang diumumkan 27 Oktober. Pada 21 November NWA melaporkan proyek SPARK sekitar 5 km antara Great River dan Reading yang sedang berjalan, bukan tender baru.",
+          "l": "Kepala negara Raja Charles III; Perdana Menteri Andrew Holness",
+          "a": [
+            "Pelajari lembaga pelaksana pemulihan badai",
+            "Periksa pekerjaan dan pembatasan jalan Great River–Reading",
+            "Pisahkan reformasi pemerintah dari tender yang diumumkan"
+          ],
+          "n": [
+            "Dapatkan alokasi anggaran pemulihan resmi",
+            "Periksa kontraktor SPARK yang sedang bekerja",
+            "Cari dokumen pengadaan layanan digital terpisah"
+          ],
+          "b": [
+            "Pemetaan pemasok jalan SPARK",
+            "Pelacakan belanja pemulihan badai",
+            "Pemantauan reformasi layanan publik"
+          ],
+          "w": [
+            "NWA melaporkan perbaikan jalan yang sudah berjalan, bukan kontrak baru.",
+            "Reformasi 27 Oktober menguraikan prioritas dan belum memilih pemasok.",
+            "Pengadaan TI mendatang perlu bukti pengumuman resmi tersendiri."
+          ],
+          "t": [
+            "NWA dan kontraktor SPARK saat ini",
+            "Instansi pemulihan dan perusahaan yang memenuhi syarat",
+            "Unit inovasi publik dan mitra TI lokal"
+          ]
         }
       }
     },
@@ -1075,7 +1329,7 @@
     "status": "REVIEW_ONLY_PARTIAL_NEXT6",
     "publication": "NOT_EXECUTED",
     "quality": "SOURCE_AND_NATIVE_TRANSLATION_FINAL_QA_PENDING",
-    "country_count": 4,
+    "country_count": 5,
     "expected_next6": [
       "FI",
       "IE",
