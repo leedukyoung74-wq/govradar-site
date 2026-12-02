@@ -155,7 +155,6 @@
   ],
   "policy": {
     "target_countries": 193,
-    "target_regions": 24,
     "target_sectors": 40,
     "default_status": "MISSING_EVIDENCE",
     "paid_api": false,
@@ -163,6 +162,8 @@
     "source_recheck_days": 3,
     "independent_review_required": true,
     "company_data": "PUBLIC_BUSINESS_RECORDS_ONLY",
-    "no_parent_substitution": true
+    "no_parent_substitution": true,
+    "region_scope": "DYNAMIC_REGISTERED_REGIONS",
+    "region_baseline_20261202": 23
   }
 }

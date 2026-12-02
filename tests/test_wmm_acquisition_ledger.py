@@ -17,7 +17,9 @@ class AcquisitionLedgerTests(unittest.TestCase):
         self.assertEqual(c["routes"],8640)
         self.assertEqual(c["fields"],216000)
         self.assertEqual(c["missing_fields"],216000)
-        self.assertEqual(c["unregistered_region_fields"],1000)
+        self.assertEqual(c["unregistered_region_fields"],0)
+        self.assertEqual(c["target_fields"],216000)
+        self.assertEqual(c["target_routes"],8640)
         self.assertEqual(c["verified_fields"],0)
         self.assertEqual(len({x["route"] for x in out["discovery_queue"]}),8640)
     def test_actual_candidates_do_not_create_verified_fields(self):
