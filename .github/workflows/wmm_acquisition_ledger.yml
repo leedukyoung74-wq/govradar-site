@@ -1,0 +1,40 @@
+name: WMM global acquisition ledger (NO DEPLOY)
+on:
+  pull_request:
+    branches: ['review/global-industry-routing-20261202', src]
+    paths:
+      - 'tools/wmm_acquisition_ledger.py'
+      - 'tests/test_wmm_acquisition_ledger.py'
+      - 'src/wmm_acquisition_dimensions.json'
+      - '.github/workflows/wmm_acquisition_ledger.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ledger:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Test evidence ledger
+        run: python3 -m unittest discover -s tests -p test_wmm_acquisition_ledger.py -v
+      - name: Read existing tender data without persisting credentials
+        uses: actions/checkout@v4
+        with:
+          ref: data
+          path: .qa-acquisition-snapshot
+          sparse-checkout: feeds/tenders.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Generate actual coverage and unresolved discovery queue
+        run: python3 tools/wmm_acquisition_ledger.py --tenders .qa-acquisition-snapshot/feeds/tenders.json --output "$RUNNER_TEMP/acquisition-ledger.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: acquisition-ledger
+          path: ${{ runner.temp }}/acquisition-ledger.json
+          retention-days: 3
