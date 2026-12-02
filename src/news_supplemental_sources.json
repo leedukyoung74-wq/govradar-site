@@ -1,0 +1,196 @@
+{
+  "schema": 1,
+  "reviewed_on": "2026-12-02",
+  "status": "REFERENCE_LINKS_ONLY_NOT_LIVE_OR_INDEPENDENTLY_VERIFIED",
+  "policy": "Do not count these as domestic publishers or independently corroborated news. Verify original article, lineage, dates and reuse terms per claim.",
+  "entries": {
+    "GQ": [
+      {
+        "name": "Diario Rombe",
+        "scope": "external_country_specialist",
+        "url": "https://diariorombe.es/",
+        "access": "not_live_feed_verified"
+      }
+    ],
+    "ER": [
+      {
+        "name": "ERISAT",
+        "scope": "diaspora_specialist",
+        "url": "https://erisat.org/",
+        "access": "not_live_feed_verified"
+      },
+      {
+        "name": "Eritrea Ministry of Information",
+        "scope": "official_statement",
+        "url": "https://shabait.com/",
+        "access": "not_live_feed_verified"
+      }
+    ],
+    "KP": [
+      {
+        "name": "NK News",
+        "scope": "external_country_specialist",
+        "url": "https://www.nknews.org/about-us/",
+        "access": "not_live_feed_verified"
+      },
+      {
+        "name": "Daily NK",
+        "scope": "external_country_specialist",
+        "url": "https://www.dailynk.com/english/how-we-report/",
+        "access": "not_live_feed_verified"
+      },
+      {
+        "name": "KCNA Watch",
+        "scope": "aggregator_not_independent",
+        "url": "https://kcna.watch/",
+        "access": "not_live_feed_verified"
+      }
+    ],
+    "KI": [
+      {
+        "name": "Broadcasting and Publications Authority",
+        "scope": "publisher_identity_only",
+        "url": "https://bpa.org.ki/broadcasting-and-publications-authority/",
+        "access": "not_live_feed_verified"
+      },
+      {
+        "name": "RNZ Pacific",
+        "scope": "regional_external_publisher",
+        "url": "https://www.rnz.co.nz/international",
+        "access": "not_live_feed_verified"
+      },
+      {
+        "name": "ABC Pacific",
+        "scope": "regional_external_publisher",
+        "url": "https://www.abc.net.au/pacific/about",
+        "access": "not_live_feed_verified"
+      },
+      {
+        "name": "PINA",
+        "scope": "regional_news_association",
+        "url": "https://pina.com.fj/",
+        "access": "not_live_feed_verified"
+      }
+    ],
+    "NR": [
+      {
+        "name": "Nauru Government Information Office",
+        "scope": "official_statement",
+        "url": "https://www.nauru.gov.nr/government-information-office/",
+        "access": "not_live_feed_verified"
+      },
+      {
+        "name": "RNZ Pacific",
+        "scope": "regional_external_publisher",
+        "url": "https://www.rnz.co.nz/international",
+        "access": "not_live_feed_verified"
+      },
+      {
+        "name": "ABC Pacific",
+        "scope": "regional_external_publisher",
+        "url": "https://www.abc.net.au/pacific/about",
+        "access": "not_live_feed_verified"
+      },
+      {
+        "name": "PINA",
+        "scope": "regional_news_association",
+        "url": "https://pina.com.fj/",
+        "access": "not_live_feed_verified"
+      }
+    ],
+    "TV": [
+      {
+        "name": "Tuvalu Broadcasting Corporation (PINA listing)",
+        "scope": "publisher_identity_only",
+        "url": "https://pina.com.fj/pina-members/tuvalu-broadcasting-corporation-tvbc/",
+        "access": "not_live_feed_verified"
+      },
+      {
+        "name": "RNZ Pacific",
+        "scope": "regional_external_publisher",
+        "url": "https://www.rnz.co.nz/international",
+        "access": "not_live_feed_verified"
+      },
+      {
+        "name": "ABC Pacific",
+        "scope": "regional_external_publisher",
+        "url": "https://www.abc.net.au/pacific/about",
+        "access": "not_live_feed_verified"
+      },
+      {
+        "name": "PINA",
+        "scope": "regional_news_association",
+        "url": "https://pina.com.fj/",
+        "access": "not_live_feed_verified"
+      }
+    ],
+    "DK-GL": [
+      {
+        "name": "ArcticToday",
+        "scope": "regional_external_publisher",
+        "url": "https://www.arctictoday.com/",
+        "access": "not_live_feed_verified"
+      }
+    ],
+    "MH": [
+      {
+        "name": "RNZ Pacific",
+        "scope": "regional_external_publisher",
+        "url": "https://www.rnz.co.nz/international",
+        "access": "not_live_feed_verified"
+      },
+      {
+        "name": "ABC Pacific",
+        "scope": "regional_external_publisher",
+        "url": "https://www.abc.net.au/pacific/about",
+        "access": "not_live_feed_verified"
+      },
+      {
+        "name": "PINA",
+        "scope": "regional_news_association",
+        "url": "https://pina.com.fj/",
+        "access": "not_live_feed_verified"
+      }
+    ],
+    "FM": [
+      {
+        "name": "RNZ Pacific",
+        "scope": "regional_external_publisher",
+        "url": "https://www.rnz.co.nz/international",
+        "access": "not_live_feed_verified"
+      },
+      {
+        "name": "ABC Pacific",
+        "scope": "regional_external_publisher",
+        "url": "https://www.abc.net.au/pacific/about",
+        "access": "not_live_feed_verified"
+      },
+      {
+        "name": "PINA",
+        "scope": "regional_news_association",
+        "url": "https://pina.com.fj/",
+        "access": "not_live_feed_verified"
+      }
+    ],
+    "PW": [
+      {
+        "name": "RNZ Pacific",
+        "scope": "regional_external_publisher",
+        "url": "https://www.rnz.co.nz/international",
+        "access": "not_live_feed_verified"
+      },
+      {
+        "name": "ABC Pacific",
+        "scope": "regional_external_publisher",
+        "url": "https://www.abc.net.au/pacific/about",
+        "access": "not_live_feed_verified"
+      },
+      {
+        "name": "PINA",
+        "scope": "regional_news_association",
+        "url": "https://pina.com.fj/",
+        "access": "not_live_feed_verified"
+      }
+    ]
+  }
+}

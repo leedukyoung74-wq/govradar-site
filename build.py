@@ -548,6 +548,17 @@ def country_page(iso, L):
 <div class="ct">{flag(iso, 'big')}<div><h1>{e(name)}</h1><p class="alt">{(e(c['en']) + ' · ') if L not in ('en','ko') else (e(c['en']) + ' · ' if L=='ko' else '')}{iso}{' · Commonwealth' if c.get('cw') else ''}</p></div></div>
 <p class="meta">{e(t['updated'])} {e(d.get('updated','—'))}{(' · '+e(t['asof'])+' '+e(_asof(d, L))) if _asof(d, L) else ''}{f" · <span class=lvl data-l={lv}>{e(t['rl'][lv])}</span>" if lv else ''}</p>
 </div></section>"""
+    if iso in NEWS_SUPPLEMENT:
+        _supp_labels = {"ko": ("보완 뉴스·공식 발표 출처", "국내 독립 언론사 수에 포함하지 않는 참고 출처입니다. 실시간 수집·기사 사실성은 미검증입니다."),
+                        "en": ("Supplemental news and official references", "Not counted as domestic independent publishers. Live collection and article accuracy are unverified."),
+                        "es": ("Fuentes complementarias", "Referencias adicionales, no verificadas en tiempo real."),
+                        "fr": ("Sources complémentaires", "Références supplémentaires, non vérifiées en direct."),
+                        "ar": ("مصادر تكميلية", "مراجع إضافية غير متحقق منها مباشرة."),
+                        "vi": ("Nguồn bổ sung", "Nguồn tham khảo bổ sung, chưa xác minh trực tiếp."),
+                        "id": ("Sumber tambahan", "Referensi tambahan, belum diverifikasi secara langsung.")}
+        _st, _sn = _supp_labels.get(L, _supp_labels["en"])
+        _scards = "".join(f'<a class="card" href="{e(r["url"])}" target="_blank" rel="noopener noreferrer nofollow"><b>{e(r["name"])}</b><p class="note">{e(r["scope"].replace("_"," "))}</p></a>' for r in NEWS_SUPPLEMENT[iso])
+        body.append(sec("supplemental-news-sources", _st, f'<p class="note">{e(_sn)}</p><div class="cards">{_scards}</div>'))
     return head(L, title, desc, path, alts, jl + crumbs) + hero + f'<div class="in cgrid"><article>{"".join(body)}</article>{side}</div>' + foot(L)
 
 _PHF = os.path.join(SRC, "photos.json")
@@ -564,6 +575,8 @@ GOV_BUSINESS_SITES, GOV_SITE_COVERAGE = _load_gov_sites(ROOT)
 # Independent news-publisher navigation, never mixed into official tenders.
 from country_news_sources import load_directory as _load_country_news
 COUNTRY_NEWS_SITES, COUNTRY_NEWS_COVERAGE = _load_country_news(ROOT)
+from news_supplemental_sources import load as _load_news_supplement
+NEWS_SUPPLEMENT = _load_news_supplement(ROOT)
 # Independent, curated candidate source directories (never live alert feeds).
 from territory_defence_sections import load as _load_territory_defence, render as _render_territory_defence
 TERRITORY_SOURCE_SITES, NATIONAL_DEFENCE_SITES = _load_territory_defence(ROOT)
@@ -1183,6 +1196,8 @@ def build():
     # News has its own denominator and never inflates government portal counts.
     with open(OUT + "/data/country-news-coverage.json", "w", encoding="utf-8") as _news_report:
         json.dump(COUNTRY_NEWS_COVERAGE, _news_report, ensure_ascii=False, indent=2)
+    with open(OUT + "/data/news-supplemental-sources.json", "w", encoding="utf-8") as _f:
+        json.dump({"status":"REFERENCE_LINKS_ONLY","entries":NEWS_SUPPLEMENT}, _f, ensure_ascii=False, indent=2)
     with open(OUT + "/data/environment-weather-emergency-coverage.json", "w", encoding="utf-8") as _f:
         json.dump(EWE_COVERAGE, _f, ensure_ascii=False, indent=2)
     with open(OUT + "/data/environment-weather-emergency-directory.json", "w", encoding="utf-8") as _f:
