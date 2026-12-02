@@ -589,7 +589,7 @@
         ],
         "watch": [
           "구미 시설자금 신청은 12월 7일 종료 예정이므로 그 이후 현재 모집으로 노출 금지",
-          "서울 물류지원금은 '서울 소재' 중소기업 및 피해 요건을 충족해야 하며 전국 기업에 일반 적용 금지",
+          "서울 물류지원금은 12월 31일 접수 종료 예정이며 '서울 소재' 중소기업 및 중동 관련 물류 피해 요건을 충족해야 하므로 전국 기업에 일반 적용 금지",
           "융자는 상환 조건이 있는 정책금융이고 물류지원금은 비용지원이므로 신규 입찰금액으로 계산하지 않음"
         ],
         "biz": [
@@ -659,7 +659,7 @@
           ],
           "watch": [
             "Gumi's 7 December application deadline must not be kept open indefinitely",
-            "Seoul support is only for eligible Seoul-based SMEs affected by specific logistics disruption",
+            "Seoul's logistics support closes on 31 December and is limited to eligible Seoul SMEs that can document Middle East-related shipping disruption",
             "A repayable loan and a logistics grant are not government purchasing contracts"
           ],
           "biz": [
@@ -1587,7 +1587,7 @@
   "notes": {
     "status": "ALL_NEXT_SIX_TRANSLATED_REVIEW_ONLY",
     "publication": "NOT_EXECUTED",
-    "quality": "SOURCE_AND_NATIVE_TRANSLATION_FINAL_QA_PENDING",
+    "quality": "REAL_NEXT_SIX_OFFLINE_QA_RERUN_PENDING__NATIVE_AND_EXTERNAL_QA_PENDING",
     "country_count": 6,
     "expected_next6": [
       "FI",
