@@ -45,7 +45,7 @@ class LiveBoardDegradedProviderTests(unittest.TestCase):
                     self.assertTrue(file.is_file(),"missing generated "+str(file))
                     html=file.read_text(encoding="utf-8")
                     self.assertIn('class="liveboard"',html)
-                    self.assertRegex(html,r'/assets/site\\.js\\?v=[a-f0-9]{8}')
+                    self.assertRegex(html,r'/assets/site\.js\?v=[a-f0-9]{8}')
 
     def test_javascript_parser_accepts_main_site_and_widget(self):
         node=shutil.which("node")
