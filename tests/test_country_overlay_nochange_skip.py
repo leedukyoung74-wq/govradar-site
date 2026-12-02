@@ -63,7 +63,7 @@ class OverlayUnchangedSkipTests(unittest.TestCase):
             def mock_subproc(args,**kwargs):
                 ran.append(args)
                 if "country_import.py" in args[1]:
-                    return subprocess.CompletedProcess(args,0,stdout="KE SKIP_NO_SUBSTANTIVE_CHANGE\\n")
+                    return subprocess.CompletedProcess(args,0,stdout="KE SKIP_NO_SUBSTANTIVE_CHANGE\n")
                 lang=args[2]
                 srcfile=pathlib.Path(args[3])
                 value=json.loads(srcfile.read_text(encoding="utf-8"))[iso]
