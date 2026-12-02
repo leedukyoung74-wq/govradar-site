@@ -29,12 +29,13 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def private_root(path):
     p = Path(path).resolve()
-    # Refuse public/build/checkout targets, including the public data branch.
-    if p == ROOT or (p.is_relative_to(ROOT) and not p.is_relative_to(ROOT/"private")):
+    # A private output directory must NOT be inside any Git worktree, even
+    # when called "private": git add -f can expose its contents later.
+    if p == ROOT or p.is_relative_to(ROOT):
         raise ValueError("USE_PRIVATE_DIRECTORY")
     if not p.is_dir() or (os.name != "nt" and p.stat().st_mode & 0o077):
         raise ValueError("PRIVATE_DIRECTORY_MUST_EXIST_AND_BE_RESTRICTED")
-    if any((parent/".git").exists() for parent in (p,*p.parents)) and not p.is_relative_to(ROOT/"private"):
+    if any((parent/".git").exists() for parent in (p,*p.parents)):
         raise ValueError("NO_OTHER_GIT_WORKTREE")
     return p
 

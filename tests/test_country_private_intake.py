@@ -42,4 +42,10 @@ class PrivateIntakeTests(unittest.TestCase):
     def test_public_worktree_rejected(self):
         with self.assertRaises(ValueError):intake.private_root(intake.ROOT/"data_branch")
 
+    def test_private_named_directory_inside_checkout_is_rejected(self):
+        # A repository-local private/ directory must never hold raw data/keys:
+        # ignored files can still be force-added with git add -f.
+        with self.assertRaises(ValueError):intake.private_root(intake.ROOT/"private")
+        with self.assertRaises(ValueError):intake.private_root(intake.ROOT/"private"/"nested")
+
 if __name__=="__main__":unittest.main()
