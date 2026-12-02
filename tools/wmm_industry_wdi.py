@@ -11,6 +11,7 @@ import os
 import time
 from pathlib import Path
 from urllib.request import Request, urlopen
+from urllib.error import HTTPError, URLError
 ROOT=Path(__file__).resolve().parents[1]
 # (indicator, exact label, unit, related WMM sectors; broader context, not sector size)
 INDICATORS={
@@ -68,6 +69,15 @@ def download(url):
         data=res.read(4*1024*1024+1)
         if len(data)>4*1024*1024: raise ValueError("response too large")
         return json.loads(data)
+def transient_error(ex):
+    """Only network/HTTP service faults are eligible for one bounded retry.
+    Invalid schema, unknown indicators or known missing observations must HOLD.
+    """
+    if isinstance(ex, HTTPError):
+        return ex.code in (408, 429, 500, 502, 503, 504)
+    return isinstance(ex, (TimeoutError, ConnectionError, URLError))
+
+
 def collect(mapping, old=None, fetch=download, pause=time.sleep, limit=12):
     prior=(old or {}).get("indicators",{})
     out={}
@@ -75,13 +85,30 @@ def collect(mapping, old=None, fetch=download, pause=time.sleep, limit=12):
         if index>=limit: break
         base={"label":label,"unit":unit,"related_industries":sectors,"relationship":"CONTEXT_INDICATOR_NOT_EXACT_INDUSTRY_SIZE",
               "source_url":endpoint(code),"checked_at":stamp()}
-        try:
-            values=parse(fetch(endpoint(code)),code,mapping,dt.datetime.now(dt.timezone.utc).year)
-            out[code]={**base,"status":"SOURCE_RESPONSE_OK","last_success":stamp(),"observations":values}
-        except Exception as ex:
+        attempts=0
+        last_error=None
+        for attempt in range(2):
+            attempts+=1
+            try:
+                values=parse(fetch(endpoint(code)),code,mapping,dt.datetime.now(dt.timezone.utc).year)
+                out[code]={**base,"status":"SOURCE_RESPONSE_OK","last_success":stamp(),
+                           "attempts":attempts,"observations":values}
+                last_error=None
+                break
+            except Exception as ex:
+                last_error=ex
+                if attempt == 0 and transient_error(ex):
+                    pause(2)
+                    continue
+                break
+        if last_error is not None:
             p=prior.get(code,{})
+            detail={"error":type(last_error).__name__}
+            if isinstance(last_error,HTTPError):
+                detail["http_status"]=last_error.code
             out[code]={**base,"status":"DELAYED" if p.get("observations") else "FAILED",
-                       "error":type(ex).__name__,"last_success":p.get("last_success"),"observations":p.get("observations",{})}
+                       **detail,"attempts":attempts,
+                       "last_success":p.get("last_success"),"observations":p.get("observations",{})}
         if index+1<limit: pause(1)
     return {"schema":1,"source":"World Bank WDI","status":"SOURCE_OBSERVATIONS_NOT_INDEPENDENTLY_VERIFIED",
             "checked_at":stamp(),"indicators":out,
@@ -99,6 +126,12 @@ def main():
     tmp.write_text(json.dumps(result,ensure_ascii=False,separators=(",",":")),encoding="utf-8")
     os.replace(tmp,a.output)
     print("World Bank indicators with valid response:",result["successful_indicators"],"/",len(result["indicators"]))
+    # Machine-readable artifact plus bounded public code/status logging:
+    # never imply 12/12 freshness when any source request or schema failed.
+    for code,row in result["indicators"].items():
+        if row["status"]!="SOURCE_RESPONSE_OK":
+            print("WDI SOURCE HOLD:",code,row["status"],row.get("error","UNKNOWN"),
+                  "HTTP",row.get("http_status","-"),"attempts",row.get("attempts",0))
     return 0 if result["successful_indicators"]==len(result["indicators"]) else 1
 if __name__=="__main__":
     raise SystemExit(main())
