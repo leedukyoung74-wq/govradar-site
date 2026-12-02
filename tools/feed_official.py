@@ -176,7 +176,8 @@ def _atomic_save(snapshot):
 
 def main():
     try:
-        old = json.load(open(OUT))
+        with open(OUT, "r", encoding="utf-8") as fp:
+            old = json.load(fp)
     except Exception:
         old = {"sources": {}, "items": {}}
     stamp = NOW.astimezone(KST).strftime("%Y-%m-%dT%H:%M")
