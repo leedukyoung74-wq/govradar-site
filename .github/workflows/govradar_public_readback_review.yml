@@ -1,0 +1,21 @@
+name: GOV RADAR public readback (review only)
+on:
+  push:
+    branches:
+      - review/govradar-p0-country-type-integration-20261202
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-readback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Anonymous GET of seven languages, CSS, WOFF, and public queue (no publish)
+        run: python3 tools/qa_public_readback.py
