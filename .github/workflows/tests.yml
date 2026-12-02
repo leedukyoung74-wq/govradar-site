@@ -89,3 +89,18 @@ jobs:
           assert not result['passed']
           assert any(x['code'] == 'SYNTHETIC_FIXTURE_IN_PUBLIC_OUTPUT' for x in result['issues'])
           PY
+
+  eonet-live-diagnostic-review:
+    if: github.head_ref == 'review/govradar-eonet-http-health-20261202' || github.ref == 'refs/heads/review/govradar-eonet-http-health-20261202'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: One anonymous NASA EONET GET, no writes, no retry
+        run: python3 tools/qa_eonet_status_readonly.py
