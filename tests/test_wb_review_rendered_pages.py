@@ -23,7 +23,7 @@ class GeneratedWorldBankReviewPanel(unittest.TestCase):
                 p = ROOT / "dist" / lang / "index.html"
                 self.assertTrue(p.is_file())
                 html = p.read_text(encoding="utf-8")
-                self.assertNotIn("GovRadarTenderDeadlineReview.render(ul,j,L)", html)
+                self.assertNotIn('<script src="/assets/tender_deadline_review.js"></script>', html)
 
 
 if __name__ == "__main__":
