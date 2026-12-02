@@ -18,10 +18,74 @@ jobs:
         run: |
           python3 build.py --base https://radar.wmm-hoa.com
           python3 tools/cf_variant.py dist cf/public
-      - name: Run offline unit suite against generated preview
-        run: python3 -m unittest discover -s tests -v
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Install required free AES test dependency
+        run: python3 -m pip install cryptography
+      - name: Read only the tender snapshot (no credentials persisted)
+        uses: actions/checkout@v4
+        with:
+          ref: data
+          path: .qa-tender-snapshot
+          sparse-checkout: feeds/tenders.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Run offline unit suite (generated tender tests run in separate mandatory job)
+        env:
+          WMM_REQUIRE_TENDER_SNAPSHOT: '1'
+          WMM_TENDER_SNAPSHOT: ${{ github.workspace }}/.qa-tender-snapshot/feeds/tenders.json
+        run: |
+          python3 - <<'PY'
+          import unittest
+          from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+          def flatten(suite):
+              for test in suite:
+                  if isinstance(test, unittest.TestSuite):
+                      yield from flatten(test)
+                  else:
+                      yield test
+          tests = list(flatten(unittest.defaultTestLoader.discover('tests')))
+          separate = [t for t in tests if t.id().startswith('test_tender_disclosure_generated.')]
+          assert len(separate) == 3, 'Expected three independently mandatory generated tests'
+          suite = unittest.TestSuite(t for t in tests if t not in separate)
+          result = unittest.TextTestRunner(verbosity=2).run(suite)
+          raise SystemExit(0 if result.wasSuccessful() and not result.skipped else 1)
+          PY
       - name: Verify VAT-inclusive server pricing and GET-only form sentinel (OFFLINE)
         run: node --experimental-default-type=module --test tests/test_billing_form_route_offline.mjs
+  generated-tender-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Inject synthetic tenders in isolated job (never publish)
+        run: python3 tests/fixtures/create_tender_fixture.py
+      - name: Verify fixture freshness
+        run: python3 tools/check_export_inputs.py --min-countries 1 --max-age-days 3
+      - name: Build isolated seven-language preview
+        run: python3 build.py --base https://radar.wmm-hoa.com
+      - name: Run all three rendered tender tests with no skip
+        env:
+          WMM_GENERATED_QA: '1'
+        run: |
+          python3 - <<'PY'
+          import unittest
+          suite = unittest.defaultTestLoader.discover('tests', pattern='test_tender_disclosure_generated.py')
+          assert suite.countTestCases() == 3
+          result = unittest.TextTestRunner(verbosity=2).run(suite)
+          raise SystemExit(0 if result.wasSuccessful() and not result.skipped else 1)
+          PY
+      - name: Confirm synthetic preview is rejected by production release gate
+        run: |
+          python3 - <<'PY'
+          from tools.check_public_fixture_leak import check_release_assets
+          result = check_release_assets('dist')
+          assert not result['passed']
+          assert any(x['code'] == 'SYNTHETIC_FIXTURE_IN_PUBLIC_OUTPUT' for x in result['issues'])
+          PY
