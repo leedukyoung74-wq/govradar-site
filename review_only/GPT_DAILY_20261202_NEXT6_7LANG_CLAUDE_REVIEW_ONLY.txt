@@ -359,6 +359,110 @@
             }
           ]
         }
+      },
+      "IQ": {
+        "asof": "2026-12-02",
+        "summary": "2026년 11월 26일 이라크 국가투자위원회(NIC)는 현대도시 15개 계획 중 5개 주요 도시의 부지 선정 완료와 바그다드 국제공항 인근 약 1만 두눔 부지 측량 진행을 발표했다. 2026년 11월 13일 NIC는 TotalEnergies의 바스라 태양광 프로젝트가 금융종결에 도달한 뒤 기존 투자허가를 수정했다고 발표했다. 두 발표는 각각 개발 준비와 기존 허가 변경이며 신규 경쟁입찰 확정을 뜻하지 않는다.",
+        "leader": "이라크 대통령·총리 최신 직함과 인명은 2026년 12월 공식 대통령실·총리실 원문 재확인 전까지 보류",
+        "agenda": [
+          "NIC 11월 26일 현대도시 5개 부지별 설계·측량 단계와 실제 분양·발주 차이 확인",
+          "바스라 태양광 TotalEnergies 투자허가 변경의 기존 계약 범위·협력사 자격 검토",
+          "국가투자위원회 발표와 실무 발주기관의 공식 입찰 공고를 분리 추적"
+        ],
+        "needs": [
+          "현대도시 5개 사업의 지역·공정·투자허가 관련 공식 문서 확보",
+          "TotalEnergies 태양광 사업의 계약당사자·현지 공급망 조건 확인",
+          "이라크 대통령·총리 2026년 12월 재직 인명을 별도 정부 원문으로 교차검증"
+        ],
+        "watch": [
+          "부지 선정과 측량 착수는 도시 건설의 공개 경쟁입찰 개시가 아님",
+          "TotalEnergies 태양광 허가 변경을 신규 수주·개방형 입찰로 표시 금지",
+          "기존 10월 국가별 지도자 이름은 12월 공식 교차검증 완료 전 무비판적으로 재게시하지 않음"
+        ],
+        "biz": [
+          {
+            "title": "NIC 현대도시 5개 사업 단계 지도",
+            "fit": "low",
+            "why": "11월 26일 NIC는 현대도시 15개 계획 중 5개 부지를 선정하고 바그다드 공항 인근 측량을 언급했으나 분야별 신규 발주공고를 공표하지 않았다.",
+            "target": "이라크 국가투자위원회·도시개발 적격 협력사",
+            "basis": "https://investpromo.gov.iq/nic-completes-site-selection-for-five-major-modern-cities-under-plan-to-build-15-cities-across-iraq/"
+          },
+          {
+            "title": "바스라 태양광 기존투자 협력 범위 조사",
+            "fit": "low",
+            "why": "11월 13일 NIC 발표는 TotalEnergies 태양광 사업의 금융종결 후 투자허가 수정이므로 신규 사업공고와 기존 권리변경을 구분해야 한다.",
+            "target": "TotalEnergies 사업 계약당사자와 적격 현지 공급업체",
+            "basis": "https://investpromo.gov.iq/national-investment-commission-announces-amendment-to-totalenergies-solar-project-licence-following-financial-close/"
+          },
+          {
+            "title": "현대도시 투자 승인·기반시설 수요 분류",
+            "fit": "low",
+            "why": "NIC의 5개 부지 발표는 설계·인허가 단계의 기반시설 수요를 시사하지만 공급계약 입찰 날짜와 발주자는 추가 검증이 필요하다.",
+            "target": "NIC 도시 프로젝트 담당기관과 현지 인허가 전문가",
+            "basis": "https://investpromo.gov.iq/nic-completes-site-selection-for-five-major-modern-cities-under-plan-to-build-15-cities-across-iraq/"
+          }
+        ],
+        "risk": {
+          "level": "high",
+          "text": "이라크의 도시 부지 선정과 태양광 투자허가 수정은 이미 발주된 공공조달이 아닙니다. 지도자 인명도 12월 독립 공식 출처 검증 전에는 게시 보류합니다."
+        },
+        "sources": [
+          {
+            "title": "NIC Completes Site Selection for Five Major Modern Cities Under Plan to Build 15 Cities Across Iraq",
+            "url": "https://investpromo.gov.iq/nic-completes-site-selection-for-five-major-modern-cities-under-plan-to-build-15-cities-across-iraq/",
+            "publisher": "Republic of Iraq National Investment Commission · 26 November 2026"
+          },
+          {
+            "title": "National Investment Commission Announces Amendment to TotalEnergies Solar Project Licence Following Financial Close",
+            "url": "https://investpromo.gov.iq/national-investment-commission-announces-amendment-to-totalenergies-solar-project-licence-following-financial-close/",
+            "publisher": "Republic of Iraq National Investment Commission · 13 November 2026"
+          }
+        ],
+        "_change": "2026년 11월 26일 NIC 현대도시 5개 사업 부지 선정·바그다드 공항 인근 약 1만 두눔 측량과 11월 13일 TotalEnergies 태양광 투자허가 변경 사실을 구체적으로 구분해 신규 반영",
+        "_change_en": "Added 26 Nov NIC five-of-fifteen modern city sites and Baghdad survey, plus 13 Nov TotalEnergies solar license amendment after financial close; leader publication held pending official verification.",
+        "en": {
+          "asof": "2026-12-02",
+          "summary": "On 26 November 2026 Iraq's National Investment Commission announced site selection for five of fifteen planned modern cities and surveying approximately 10,000 dunums near Baghdad International Airport. On 13 November NIC announced an amendment to TotalEnergies' existing Basra solar-project investment license after financial close. These are project-development and licensing steps, not notices of open competitive tenders.",
+          "leader": "Incumbent Iraqi President and Prime Minister: publication held pending independent December 2026 verification from official offices",
+          "agenda": [
+            "Separate site selection and design for five NIC modern cities from actual procurement notices",
+            "Analyse the existing TotalEnergies solar license amendment and supplier eligibility",
+            "Trace the legal issuer of any eventual competitive contract notice"
+          ],
+          "needs": [
+            "Obtain NIC location, survey and investment licensing records",
+            "Check TotalEnergies solar project contracting and local sourcing conditions",
+            "Independently verify December 2026 holders of the President and Prime Minister offices"
+          ],
+          "watch": [
+            "Site selection and surveying do not signal that a construction tender is open",
+            "The TotalEnergies amendment is not a new competitive award",
+            "Do not re-publish old leader names before official reconfirmation"
+          ],
+          "biz": [
+            {
+              "title": "NIC five-city development-stage mapping",
+              "fit": "low",
+              "why": "The 26 November NIC report identifies five sites and survey work, but no sector-specific public tender or bidder deadline.",
+              "target": "Iraq NIC and eligible urban-development partners",
+              "basis": "https://investpromo.gov.iq/nic-completes-site-selection-for-five-major-modern-cities-under-plan-to-build-15-cities-across-iraq/"
+            },
+            {
+              "title": "Basra solar existing-investment partnership review",
+              "fit": "low",
+              "why": "The 13 November statement amends an existing TotalEnergies investment license after financial close, rather than opening a fresh tender.",
+              "target": "TotalEnergies project contractors and eligible local vendors",
+              "basis": "https://investpromo.gov.iq/national-investment-commission-announces-amendment-to-totalenergies-solar-project-licence-following-financial-close/"
+            },
+            {
+              "title": "City infrastructure licensing intelligence",
+              "fit": "low",
+              "why": "NIC planning signals possible later infrastructure needs; separate contracting authority, tender and construction schedules remain unverified.",
+              "target": "NIC city teams and local licensing advisers",
+              "basis": "https://investpromo.gov.iq/nic-completes-site-selection-for-five-major-modern-cities-under-plan-to-build-15-cities-across-iraq/"
+            }
+          ]
+        }
       }
     },
     "tr": {
@@ -449,6 +553,35 @@
             "Universidades, hospitales y centros de investigación",
             "Investigadores de minerales y socios tecnológicos"
           ]
+        },
+        "IQ": {
+          "s": "El 26 de noviembre de 2026 la NIC de Irak anunció la selección de cinco emplazamientos para un plan de quince ciudades y estudios cerca del aeropuerto de Bagdad. El 13 de noviembre modificó una licencia existente del proyecto solar de TotalEnergies en Basora. No son licitaciones abiertas.",
+          "l": "Presidencia y jefatura del Gobierno de Irak pendientes de verificación oficial de diciembre",
+          "a": [
+            "Distinguir selección de terrenos y licitación urbana",
+            "Analizar la modificación de la licencia solar de TotalEnergies",
+            "Identificar futuros organismos de contratación"
+          ],
+          "n": [
+            "Obtener documentos de emplazamiento y licencias NIC",
+            "Verificar condiciones de proveedores solares locales",
+            "Confirmar cargos del presidente y primer ministro"
+          ],
+          "b": [
+            "Mapa de las cinco ciudades NIC",
+            "Análisis de cooperación solar en Basora",
+            "Seguimiento de permisos de infraestructura urbana"
+          ],
+          "w": [
+            "La selección de cinco emplazamientos en noviembre no anuncia concursos de construcción.",
+            "El cambio de licencia de TotalEnergies modifica una inversión previa, no abre nueva contratación.",
+            "Los estudios y permisos pueden anticipar necesidades, pero no establecen plazos de licitación."
+          ],
+          "t": [
+            "NIC y socios urbanísticos aptos",
+            "Contratistas de TotalEnergies y proveedores locales",
+            "Equipos de proyectos NIC y asesores de licencias"
+          ]
         }
       },
       "fr": {
@@ -537,6 +670,35 @@
             "Agences industrielles et fournisseurs admissibles",
             "Universités, hôpitaux et instituts de recherche",
             "Chercheurs minéraux et partenaires industriels"
+          ]
+        },
+        "IQ": {
+          "s": "Le 26 novembre 2026, la NIC irakienne a annoncé cinq sites choisis sur quinze villes projetées et des études près de l'aéroport de Bagdad. Le 13 novembre, elle a modifié un permis existant du solaire TotalEnergies à Bassora. Aucune nouvelle consultation n'est confirmée.",
+          "l": "Président et Premier ministre irakiens à confirmer auprès de sources officielles de décembre",
+          "a": [
+            "Distinguer choix de sites et marchés urbains",
+            "Étudier la modification du permis solaire TotalEnergies",
+            "Identifier les acheteurs des contrats futurs"
+          ],
+          "n": [
+            "Obtenir plans et autorisations de la NIC",
+            "Vérifier les critères des fournisseurs solaires",
+            "Reconfirmer les titulaires des fonctions de direction"
+          ],
+          "b": [
+            "Cartographie des cinq villes NIC",
+            "Analyse des partenariats solaires à Bassora",
+            "Veille sur les permis d'infrastructures urbaines"
+          ],
+          "w": [
+            "Le choix de cinq sites ne constitue pas un appel d'offres de travaux.",
+            "L'avenant à la licence TotalEnergies porte sur une opération existante et non un nouveau marché.",
+            "Les études de terrains n'établissent pas d'autorité adjudicatrice ni de date de soumission."
+          ],
+          "t": [
+            "NIC et partenaires urbains admissibles",
+            "Sous-traitants du projet TotalEnergies",
+            "Équipes NIC et conseils en licences"
           ]
         }
       },
@@ -627,6 +789,35 @@
             "الجامعات والمستشفيات ومراكز البحث",
             "باحثو المعادن والشركاء التقنيون"
           ]
+        },
+        "IQ": {
+          "s": "في 26 نوفمبر 2026 أعلنت هيئة الاستثمار العراقية اختيار مواقع خمس مدن ضمن خطة خمس عشرة مدينة ومسح أراض قرب مطار بغداد. وفي 13 نوفمبر عدلت رخصة مشروع شمسي قائم لشركة TotalEnergies في البصرة. ولا يُعد ذلك طرح مناقصات جديدة.",
+          "l": "هوية الرئيس ورئيس الوزراء في العراق قيد التحقق من مصادر رسمية في ديسمبر",
+          "a": [
+            "الفصل بين اختيار مواقع المدن والمناقصات",
+            "تحليل تعديل رخصة مشروع TotalEnergies الشمسي",
+            "تحديد جهات التعاقد الفعلية للمشاريع القادمة"
+          ],
+          "n": [
+            "الحصول على وثائق المواقع والتراخيص",
+            "التحقق من شروط الموردين المحليين للمشروع الشمسي",
+            "إعادة التحقق من المسؤولين الحاليين للدولة"
+          ],
+          "b": [
+            "خريطة مشاريع المدن الخمس",
+            "تحليل التعاون في الطاقة الشمسية بالبصرة",
+            "متابعة تراخيص البنية التحتية الحضرية"
+          ],
+          "w": [
+            "اختيار مواقع خمس مدن لا يعني طرح مناقصة للبناء.",
+            "تعديل رخصة TotalEnergies يتعلق باستثمار سابق وليس عقدًا جديدًا.",
+            "أعمال المسح والتخطيط لا تثبت مواعيد العقود أو الجهات المشتَرية."
+          ],
+          "t": [
+            "هيئة الاستثمار وشركاء التطوير المؤهلون",
+            "متعاقدو TotalEnergies وموردوهم المحليون",
+            "فرق مشاريع المدن ومستشارو التراخيص"
+          ]
         }
       },
       "vi": {
@@ -715,6 +906,35 @@
             "Cơ quan công nghiệp và nhà cung cấp đủ điều kiện",
             "Đại học, bệnh viện và viện nghiên cứu",
             "Nhà nghiên cứu khoáng sản và đối tác kỹ thuật"
+          ]
+        },
+        "IQ": {
+          "s": "Ngày 26/11/2026, NIC Iraq công bố chọn địa điểm cho 5 trong 15 thành phố dự kiến và khảo sát đất gần sân bay Baghdad. Ngày 13/11 cơ quan này điều chỉnh giấy phép dự án điện mặt trời TotalEnergies tại Basra; cả hai không phải gói thầu mới.",
+          "l": "Tên Tổng thống và Thủ tướng Iraq cần xác minh lại từ cơ quan chính thức tháng 12",
+          "a": [
+            "Phân biệt chọn đất với mời thầu đô thị",
+            "Phân tích sửa giấy phép điện mặt trời TotalEnergies",
+            "Xác định bên mua trong hợp đồng tương lai"
+          ],
+          "n": [
+            "Thu thập hồ sơ địa điểm và cấp phép NIC",
+            "Kiểm tra điều kiện nhà cung cấp địa phương",
+            "Xác minh chức vụ lãnh đạo Iraq mới nhất"
+          ],
+          "b": [
+            "Bản đồ 5 thành phố NIC",
+            "Nghiên cứu hợp tác điện mặt trời Basra",
+            "Theo dõi giấy phép hạ tầng đô thị"
+          ],
+          "w": [
+            "Chọn 5 địa điểm chưa có nghĩa mở thầu xây dựng.",
+            "Sửa giấy phép TotalEnergies là thay đổi đầu tư cũ, không phải hợp đồng mới.",
+            "Khảo sát và cấp phép chưa xác nhận cơ quan mua sắm hay hạn đấu thầu."
+          ],
+          "t": [
+            "NIC và đối tác phát triển đô thị đủ điều kiện",
+            "Nhà thầu TotalEnergies và nhà cung cấp nội địa",
+            "Nhóm dự án NIC và tư vấn giấy phép"
           ]
         }
       },
@@ -805,6 +1025,35 @@
             "Universitas, rumah sakit dan lembaga penelitian",
             "Peneliti mineral dan mitra teknologi"
           ]
+        },
+        "IQ": {
+          "s": "Pada 26 November 2026 NIC Irak mengumumkan lima lokasi dari rencana 15 kota serta survei dekat Bandara Baghdad. Pada 13 November NIC mengubah izin investasi proyek surya TotalEnergies di Basra yang sudah ada. Keduanya bukan pengumuman tender terbuka.",
+          "l": "Presiden dan Perdana Menteri Irak masih menunggu verifikasi resmi Desember",
+          "a": [
+            "Bedakan pemilihan lokasi dan tender kota",
+            "Tinjau perubahan izin surya TotalEnergies",
+            "Identifikasi instansi pengadaan di kemudian hari"
+          ],
+          "n": [
+            "Kumpulkan izin dan dokumen lokasi NIC",
+            "Periksa syarat pemasok lokal energi surya",
+            "Verifikasi kembali pejabat tertinggi Irak"
+          ],
+          "b": [
+            "Pemetaan lima lokasi kota NIC",
+            "Analisis kemitraan surya Basra",
+            "Pelacakan izin infrastruktur perkotaan"
+          ],
+          "w": [
+            "Pemilihan lima lokasi bukan pembukaan tender konstruksi.",
+            "Perubahan izin TotalEnergies menyangkut investasi lama dan bukan kontrak baru.",
+            "Survei lokasi belum memastikan pembeli atau batas waktu tender."
+          ],
+          "t": [
+            "NIC dan mitra pembangunan kota yang layak",
+            "Kontraktor TotalEnergies dan pemasok lokal",
+            "Tim proyek NIC serta penasihat perizinan"
+          ]
         }
       }
     },
@@ -826,7 +1075,7 @@
     "status": "REVIEW_ONLY_PARTIAL_NEXT6",
     "publication": "NOT_EXECUTED",
     "quality": "SOURCE_AND_NATIVE_TRANSLATION_FINAL_QA_PENDING",
-    "country_count": 3,
+    "country_count": 4,
     "expected_next6": [
       "FI",
       "IE",
@@ -835,6 +1084,9 @@
       "JM",
       "KR"
     ],
-    "cost": "No new paid API, no credit purchase."
+    "cost": "No new paid API, no credit purchase.",
+    "publication_holds": [
+      "IQ_LEADERS_REQUIRE_OFFICIAL_INDEPENDENT_CONFIRMATION"
+    ]
   }
 }
