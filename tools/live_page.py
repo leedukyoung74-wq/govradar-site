@@ -272,7 +272,7 @@ var D=a[0],W=topojson.feature(a[1],a[1].objects.countries);
  if(!H||typeof H!=="object")return;
  var C=D.cen||{},ts=function(raw){
    var s=String(raw||"");if(!s)return NaN;
-   return Date.parse(/(?:Z|[+-]\\d{2}:\\d{2})$/.test(s)?s:s+"+09:00");
+   return Date.parse(/(?:Z|[+-]\d{2}:\d{2})$/.test(s)?s:s+"+09:00");
  };
  // Disasters and editorial analysis have independent source clocks.
  // A stale/missing editorial payload must never block fresher agency events.
@@ -282,8 +282,8 @@ var D=a[0],W=topojson.feature(a[1],a[1].objects.countries);
      targetEditorialTime=D.editorialUpdated||D.cupd||"";
  var hd=ts(sourceDisasterTime),dd=ts(targetDisasterTime),
      he=ts(sourceEditorialTime),de=ts(targetEditorialTime);
- var canDisaster=Array.isArray(H.disasters)&&Number.isFinite(hd)&&(!Number.isFinite(dd)||hd>=dd);
- var canEditorial=Array.isArray(H.hotspots)&&Number.isFinite(he)&&(!Number.isFinite(de)||he>=de);
+ var canDisaster=Array.isArray(H.disasters)&&H.disasters.every(function(d){return d&&typeof d.kind==="string"&&typeof d.src==="string"})&&Number.isFinite(hd)&&(!Number.isFinite(dd)||hd>=dd);
+ var canEditorial=Array.isArray(H.hotspots)&&H.hotspots.every(function(h){return h&&typeof h.iso==="string"&&typeof h.ko==="string"})&&Number.isFinite(he)&&(!Number.isFinite(de)||he>=de);
  if(!canDisaster&&!canEditorial)return;
  if(canEditorial){
    D.editorialUpdated=sourceEditorialTime;
