@@ -16,8 +16,10 @@ OUT = os.path.join(ROOT, "data_branch", "feeds", "tenders.json")
 # and urgent date labels use KST to match the advertised 06:10 KST schedule.
 TODAY = utc_source_day(); MIN_DL = TODAY.isoformat()
 REPORT_DATE = reporting_day()
-NAMES = json.load(open(os.path.join(ROOT, "src", "names.json"), encoding="utf8"))
-META = json.load(open(os.path.join(ROOT, "src", "countries_meta.json"), encoding="utf8"))
+with open(os.path.join(ROOT, "src", "names.json"), "r", encoding="utf8") as fp:
+    NAMES = json.load(fp)
+with open(os.path.join(ROOT, "src", "countries_meta.json"), "r", encoding="utf8") as fp:
+    META = json.load(fp)
 try:
     from pages3 import classify
 except Exception:
@@ -261,7 +263,8 @@ def main():
     prev = {}
     if os.path.exists(OUT):
         try:
-            snapshot = json.load(open(OUT, encoding="utf8"))
+            with open(OUT, "r", encoding="utf8") as fp:
+                snapshot = json.load(fp)
             # Reviewed records still belong to the last published source
             # snapshot; retain them for bounded carry-verification/expiry.
             prev = {x["url"]: x for x in
@@ -269,8 +272,11 @@ def main():
         except Exception: prev = {}
     now = datetime.datetime.now(datetime.timezone.utc); stamp = now.strftime("%Y-%m-%dT%H:%MZ")
     stp = os.path.join(os.path.dirname(OUT), "sources_status.json")
-    try: status = json.load(open(stp, encoding="utf8"))
-    except Exception: status = {}
+    try:
+        with open(stp, "r", encoding="utf8") as fp:
+            status = json.load(fp)
+    except Exception:
+        status = {}
     groups = []
     import verify_samples as VS
     import time as _clock
