@@ -14,6 +14,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import feed_official as daily
+import wmm_fast_usgs_publish as fast
 
 KST = dt.timezone(dt.timedelta(hours=9))
 TODAY = dt.datetime.now(KST).date().isoformat()
@@ -65,6 +66,19 @@ class TsunamiFlagTruthTests(unittest.TestCase):
         self.assertTrue(tagged["t"].startswith("M5.2 "))
         self.assertEqual(tagged["src"], "USGS")
         self.assertNotIn("warning", tagged)
+
+    def test_fast_and_daily_agree_on_sub55_review_flag(self):
+        raw = {"features": [feature(5.2, 1, "sub55-oceanic"),
+                            feature(5.2, 0, "sub55-normal")]}
+        with patch.object(daily, "get", return_value=json.dumps(raw).encode()):
+            day_rows = daily.usgs()
+        fast_rows = fast.quake_rows(raw)
+        self.assertEqual(len(day_rows), 1)
+        self.assertEqual(len(fast_rows), 1)
+        self.assertEqual(day_rows[0]["k"], fast_rows[0]["k"])
+        self.assertTrue(day_rows[0]["tsu_flag_review"])
+        self.assertTrue(fast_rows[0]["tsu_flag_review"])
+        self.assertEqual(day_rows[0]["url"], fast_rows[0]["url"])
 
     def test_legacy_tsunami_k_is_demoted_without_dropping_event(self):
         legacy = {"k": "tsunami", "src": "USGS", "date": TODAY,
