@@ -7,7 +7,7 @@ NOAA SWPC space-weather scales.
 A source that fails keeps its last good items and is marked ok=false with its last success time,
 so the site can say "delayed" instead of showing old data as new.
 """
-import json, os, re, sys, urllib.request, datetime as dt, xml.etree.ElementTree as ET
+import json, os, re, sys, time, urllib.error, urllib.request, datetime as dt, xml.etree.ElementTree as ET
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data_branch", "hz", "official.json")
@@ -73,7 +73,18 @@ EO = {"severeStorms": "storm", "volcanoes": "volcano", "floods": "flood", "wildf
 
 
 def eonet():
-    d = json.loads(get("https://eonet.gsfc.nasa.gov/api/v3/events?status=open&days=10&limit=200"))
+    # NASA sometimes returns a transient HTTP 5xx. At most 3 GETs total,
+    # with short bounded delays; preserve prior-good data after final failure.
+    # Do not retry 4xx, schema problems, or non-EONET providers.
+    url = "https://eonet.gsfc.nasa.gov/api/v3/events?status=open&days=10&limit=200"
+    for attempt in range(3):
+        try:
+            d = json.loads(get(url))
+            break
+        except urllib.error.HTTPError as exc:
+            if exc.code not in (500, 502, 503, 504) or attempt == 2:
+                raise
+            time.sleep(attempt + 1)
     out, wf = [], []
     for e in d["events"]:
         k = EO.get(e["categories"][0]["id"])
