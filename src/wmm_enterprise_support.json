@@ -1,0 +1,420 @@
+{
+  "schema": 1,
+  "roles": [
+    {
+      "id": "procurement",
+      "ko": "정부조달·입찰",
+      "en": "Government procurement",
+      "query": "public procurement tender portal"
+    },
+    {
+      "id": "sme_policy",
+      "ko": "중소기업 정책",
+      "en": "SME policy",
+      "query": "ministry small medium enterprises policy"
+    },
+    {
+      "id": "sme_agency",
+      "ko": "중소기업 진흥기관",
+      "en": "SME development",
+      "query": "small business development agency"
+    },
+    {
+      "id": "grant",
+      "ko": "정부 보조금·지원금",
+      "en": "Grants",
+      "query": "government business grant funding portal"
+    },
+    {
+      "id": "startup",
+      "ko": "창업 육성",
+      "en": "Startup development",
+      "query": "government startup entrepreneurship support"
+    },
+    {
+      "id": "venture",
+      "ko": "벤처 투자·육성",
+      "en": "Venture support",
+      "query": "public venture capital startup investment"
+    },
+    {
+      "id": "policy_finance",
+      "ko": "정책자금·개발금융",
+      "en": "Policy finance",
+      "query": "government SME development bank loans"
+    },
+    {
+      "id": "guarantee",
+      "ko": "신용·기술보증",
+      "en": "Credit guarantees",
+      "query": "public SME credit guarantee scheme"
+    },
+    {
+      "id": "innovation",
+      "ko": "기술혁신·R&D",
+      "en": "Innovation and R&D",
+      "query": "government business innovation research funding"
+    },
+    {
+      "id": "incubator",
+      "ko": "보육·액셀러레이터",
+      "en": "Incubators and accelerators",
+      "query": "public startup incubator accelerator"
+    },
+    {
+      "id": "export",
+      "ko": "수출·무역진흥",
+      "en": "Export promotion",
+      "query": "national export promotion agency"
+    },
+    {
+      "id": "investment",
+      "ko": "투자유치",
+      "en": "Investment promotion",
+      "query": "official investment promotion agency"
+    },
+    {
+      "id": "registration",
+      "ko": "기업·법인등록",
+      "en": "Business registration",
+      "query": "official company register business registration"
+    },
+    {
+      "id": "chamber",
+      "ko": "상공회의소·기업협회",
+      "en": "Chambers and associations",
+      "query": "national chamber commerce SME association"
+    },
+    {
+      "id": "regional_support",
+      "ko": "지역 기업지원",
+      "en": "Regional business support",
+      "query": "local economic development business support"
+    }
+  ],
+  "entries": [
+    {
+      "geo": "KR",
+      "name": "중소벤처기업부",
+      "url": "https://www.mss.go.kr/site/smba/ex/bbs/View.do?bcIdx=1070863&cbIdx=86",
+      "evidence_url": "https://www.mss.go.kr/site/smba/ex/bbs/View.do?bcIdx=1070863&cbIdx=86",
+      "roles": [
+        "sme_policy",
+        "startup",
+        "venture",
+        "innovation"
+      ],
+      "authority_scope": "national",
+      "review_status": "OFFICIAL_PAGE_ROLE_REVIEWED",
+      "reviewed_on": "2026-12-02",
+      "access": "LIVE_COLLECTOR_NOT_TESTED"
+    },
+    {
+      "geo": "KR",
+      "name": "중소벤처기업진흥공단",
+      "url": "https://www.kosmes.or.kr/nsh/SH/SBI/SHSBI001M0.do",
+      "evidence_url": "https://www.kosmes.or.kr/nsh/SH/SBI/SHSBI001M0.do",
+      "roles": [
+        "sme_agency",
+        "policy_finance"
+      ],
+      "authority_scope": "national",
+      "review_status": "OFFICIAL_PAGE_ROLE_REVIEWED",
+      "reviewed_on": "2026-12-02",
+      "access": "LIVE_COLLECTOR_NOT_TESTED"
+    },
+    {
+      "geo": "US",
+      "name": "SBA Office of Investment and Innovation",
+      "url": "https://www.sba.gov/about-sba/sba-locations/headquarters/office-of-investment-and-innovation/",
+      "evidence_url": "https://www.sba.gov/about-sba/sba-locations/headquarters/office-of-investment-and-innovation/",
+      "roles": [
+        "sme_agency",
+        "innovation",
+        "startup",
+        "venture"
+      ],
+      "authority_scope": "national",
+      "review_status": "OFFICIAL_PAGE_ROLE_REVIEWED",
+      "reviewed_on": "2026-12-02",
+      "access": "LIVE_COLLECTOR_NOT_TESTED"
+    },
+    {
+      "geo": "GB",
+      "name": "GOV.UK Business finance and support",
+      "url": "https://www.gov.uk/business-finance-support?lang=en",
+      "evidence_url": "https://www.gov.uk/business-finance-support?lang=en",
+      "roles": [
+        "grant",
+        "startup",
+        "policy_finance",
+        "regional_support"
+      ],
+      "authority_scope": "national",
+      "review_status": "OFFICIAL_PAGE_ROLE_REVIEWED",
+      "reviewed_on": "2026-12-02",
+      "access": "LIVE_COLLECTOR_NOT_TESTED"
+    },
+    {
+      "geo": "GB",
+      "name": "Innovate UK Business Growth",
+      "url": "https://www.gov.uk/business-finance-support/innovate-uk-business-growth",
+      "evidence_url": "https://www.gov.uk/business-finance-support/innovate-uk-business-growth",
+      "roles": [
+        "innovation",
+        "sme_agency"
+      ],
+      "authority_scope": "national",
+      "review_status": "OFFICIAL_PAGE_ROLE_REVIEWED",
+      "reviewed_on": "2026-12-02",
+      "access": "LIVE_COLLECTOR_NOT_TESTED"
+    },
+    {
+      "geo": "JP",
+      "name": "Small and Medium Enterprise Agency startup support",
+      "url": "https://www.chusho.meti.go.jp/keiei/chiiki/index.html",
+      "evidence_url": "https://www.chusho.meti.go.jp/keiei/chiiki/index.html",
+      "roles": [
+        "sme_agency",
+        "startup",
+        "grant"
+      ],
+      "authority_scope": "national",
+      "review_status": "OFFICIAL_PAGE_ROLE_REVIEWED",
+      "reviewed_on": "2026-12-02",
+      "access": "LIVE_COLLECTOR_NOT_TESTED"
+    },
+    {
+      "geo": "IN",
+      "name": "Ministry of MSME schemes (Government Online Directory)",
+      "url": "https://igod.gov.in/organization/937/SPMA/list",
+      "evidence_url": "https://igod.gov.in/organization/937/SPMA/list",
+      "roles": [
+        "sme_policy",
+        "sme_agency",
+        "innovation"
+      ],
+      "authority_scope": "national",
+      "review_status": "OFFICIAL_PAGE_ROLE_REVIEWED",
+      "reviewed_on": "2026-12-02",
+      "access": "LIVE_COLLECTOR_NOT_TESTED"
+    },
+    {
+      "geo": "IN",
+      "name": "Startup India",
+      "url": "https://www.startupindia.gov.in/content/sih/en/government-schemes.html",
+      "evidence_url": "https://www.startupindia.gov.in/content/sih/en/government-schemes.html",
+      "roles": [
+        "startup",
+        "grant"
+      ],
+      "authority_scope": "national",
+      "review_status": "OFFICIAL_PAGE_ROLE_REVIEWED",
+      "reviewed_on": "2026-12-02",
+      "access": "LIVE_COLLECTOR_NOT_TESTED"
+    },
+    {
+      "geo": "SA",
+      "name": "Monshaat entrepreneurship and SME strategy",
+      "url": "https://www.monshaat.gov.sa/en/node/511643",
+      "evidence_url": "https://www.monshaat.gov.sa/en/node/511643",
+      "roles": [
+        "sme_policy",
+        "sme_agency",
+        "startup"
+      ],
+      "authority_scope": "national",
+      "review_status": "OFFICIAL_PAGE_ROLE_REVIEWED",
+      "reviewed_on": "2026-12-02",
+      "access": "LIVE_COLLECTOR_NOT_TESTED"
+    },
+    {
+      "geo": "AE",
+      "name": "Ministry of Economy and Tourism SME National Programme",
+      "url": "https://www.moet.gov.ae/en/national-programme",
+      "evidence_url": "https://www.moet.gov.ae/en/national-programme",
+      "roles": [
+        "sme_agency",
+        "sme_policy",
+        "startup"
+      ],
+      "authority_scope": "national",
+      "review_status": "OFFICIAL_PAGE_ROLE_REVIEWED",
+      "reviewed_on": "2026-12-02",
+      "access": "LIVE_COLLECTOR_NOT_TESTED"
+    },
+    {
+      "geo": "SG",
+      "name": "Startup SG programmes",
+      "url": "https://www.startupsg.gov.sg/programmes",
+      "evidence_url": "https://www.startupsg.gov.sg/programmes",
+      "roles": [
+        "startup",
+        "grant",
+        "innovation",
+        "incubator"
+      ],
+      "authority_scope": "national",
+      "review_status": "OFFICIAL_PAGE_ROLE_REVIEWED",
+      "reviewed_on": "2026-12-02",
+      "access": "LIVE_COLLECTOR_NOT_TESTED"
+    },
+    {
+      "geo": "CN-HK",
+      "name": "Trade and Industry Department SME policy",
+      "url": "https://www.tid.gov.hk/en/our_work/support_for_trade_industry/policy_supporting_trade_and_industry.html",
+      "evidence_url": "https://www.tid.gov.hk/en/our_work/support_for_trade_industry/policy_supporting_trade_and_industry.html",
+      "roles": [
+        "sme_policy",
+        "sme_agency",
+        "grant",
+        "export"
+      ],
+      "authority_scope": "local",
+      "review_status": "OFFICIAL_PAGE_ROLE_REVIEWED",
+      "reviewed_on": "2026-12-02",
+      "access": "LIVE_COLLECTOR_NOT_TESTED"
+    },
+    {
+      "geo": "CN-HK",
+      "name": "Commerce and Economic Development Bureau business support",
+      "url": "https://www.cedb.gov.hk/en/policies/industry-and-business-support.html",
+      "evidence_url": "https://www.cedb.gov.hk/en/policies/industry-and-business-support.html",
+      "roles": [
+        "sme_policy",
+        "guarantee"
+      ],
+      "authority_scope": "local",
+      "review_status": "OFFICIAL_PAGE_ROLE_REVIEWED",
+      "reviewed_on": "2026-12-02",
+      "access": "LIVE_COLLECTOR_NOT_TESTED"
+    },
+    {
+      "geo": "CN-HK",
+      "name": "HKSTP funding programmes",
+      "url": "https://www.hkstp.org/en/programmes/funding",
+      "evidence_url": "https://www.hkstp.org/en/programmes/funding",
+      "roles": [
+        "startup",
+        "venture",
+        "innovation"
+      ],
+      "authority_scope": "local",
+      "review_status": "OFFICIAL_PAGE_ROLE_REVIEWED",
+      "reviewed_on": "2026-12-02",
+      "access": "LIVE_COLLECTOR_NOT_TESTED"
+    },
+    {
+      "geo": "CA",
+      "name": "Canada business support and financing",
+      "url": "https://www.canada.ca/en/services/business/start/support-financing.html",
+      "evidence_url": "https://www.canada.ca/en/services/business/start/support-financing.html",
+      "roles": [
+        "sme_agency",
+        "startup",
+        "regional_support"
+      ],
+      "authority_scope": "national",
+      "review_status": "OFFICIAL_PAGE_ROLE_REVIEWED",
+      "reviewed_on": "2026-12-02",
+      "access": "LIVE_COLLECTOR_NOT_TESTED"
+    },
+    {
+      "geo": "CA",
+      "name": "NRC Industrial Research Assistance Program",
+      "url": "https://www.nrc.canada.ca/en/support-technology-innovation/about-nrc-industrial-research-assistance-program",
+      "evidence_url": "https://www.nrc.canada.ca/en/support-technology-innovation/about-nrc-industrial-research-assistance-program",
+      "roles": [
+        "innovation",
+        "sme_agency",
+        "grant"
+      ],
+      "authority_scope": "national",
+      "review_status": "OFFICIAL_PAGE_ROLE_REVIEWED",
+      "reviewed_on": "2026-12-02",
+      "access": "LIVE_COLLECTOR_NOT_TESTED"
+    },
+    {
+      "geo": "AU",
+      "name": "Australian Government grants and programs finder",
+      "url": "https://business.gov.au/Grants-and-Programs/",
+      "evidence_url": "https://business.gov.au/Grants-and-Programs/",
+      "roles": [
+        "grant",
+        "regional_support"
+      ],
+      "authority_scope": "national",
+      "review_status": "OFFICIAL_PAGE_ROLE_REVIEWED",
+      "reviewed_on": "2026-12-02",
+      "access": "LIVE_COLLECTOR_NOT_TESTED"
+    },
+    {
+      "geo": "DE",
+      "name": "Federal Ministry economic affairs financing for start-ups and growth",
+      "url": "https://www.bundeswirtschaftsministerium.de/Redaktion/EN/Dossier/financing-for-start-ups-company-growth-and-innovations.html",
+      "evidence_url": "https://www.bundeswirtschaftsministerium.de/Redaktion/EN/Dossier/financing-for-start-ups-company-growth-and-innovations.html",
+      "roles": [
+        "startup",
+        "policy_finance",
+        "venture",
+        "innovation"
+      ],
+      "authority_scope": "national",
+      "review_status": "OFFICIAL_PAGE_ROLE_REVIEWED",
+      "reviewed_on": "2026-12-02",
+      "access": "LIVE_COLLECTOR_NOT_TESTED"
+    },
+    {
+      "geo": "FR",
+      "name": "Bpifrance mission",
+      "url": "https://www.bpifrance.fr/nous-decouvrir/notre-mission",
+      "evidence_url": "https://www.bpifrance.fr/nous-decouvrir/notre-mission",
+      "roles": [
+        "policy_finance",
+        "guarantee",
+        "innovation",
+        "venture"
+      ],
+      "authority_scope": "national",
+      "review_status": "OFFICIAL_PAGE_ROLE_REVIEWED",
+      "reviewed_on": "2026-12-02",
+      "access": "LIVE_COLLECTOR_NOT_TESTED"
+    },
+    {
+      "geo": "KE",
+      "name": "State Department for MSMEs Development",
+      "url": "https://www.msme.go.ke/",
+      "evidence_url": "https://www.msme.go.ke/",
+      "roles": [
+        "sme_policy",
+        "sme_agency"
+      ],
+      "authority_scope": "national",
+      "review_status": "OFFICIAL_PAGE_ROLE_REVIEWED",
+      "reviewed_on": "2026-12-02",
+      "access": "LIVE_COLLECTOR_NOT_TESTED"
+    },
+    {
+      "geo": "KE",
+      "name": "Youth Enterprise Development Fund",
+      "url": "https://www.youthfund.go.ke/",
+      "evidence_url": "https://www.youthfund.go.ke/",
+      "roles": [
+        "policy_finance",
+        "startup"
+      ],
+      "authority_scope": "national",
+      "review_status": "OFFICIAL_PAGE_ROLE_REVIEWED",
+      "reviewed_on": "2026-12-02",
+      "access": "LIVE_COLLECTOR_NOT_TESTED"
+    }
+  ],
+  "research_directories": [
+    {
+      "name": "UN ESCAP MSME institutions",
+      "url": "https://msmepolicy.unescap.org/subsection-each-member-state",
+      "scope": "ASIA_PACIFIC_REFERENCE_ONLY",
+      "status": "DIRECTORY_NOT_NATIONAL_SOURCE"
+    }
+  ]
+}
