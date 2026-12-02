@@ -521,6 +521,7 @@ def country_page(iso, L):
     sc = G(d, "sanctions", L)
     if sc: body.append(sec("sanctions", t["sanctions"], f'<p>{e(", ".join(sc.get("programs") or []) or "—")}</p><p class="note">{e(sc.get("summary",""))}</p>'))
     body.extend(_dir_secs)
+    body.append(sec("diplomatic-network", "외교·경제통상 정보" if L == "ko" else "Diplomatic and trade information", _render_diplomatic_network(DIPLOMATIC_NETWORK,iso,L)))
     body.append(sec("enterprise-support", "기업·창업 지원기관" if L == "ko" else "Enterprise support institutions", _render_enterprise_support(ENTERPRISE_SUPPORT,iso,L)))
     # Public official-source candidate links, explicitly NOT live-verified.
     _official_section = _render_territory_defence(iso, bool(c.get("reg")), L, TERRITORY_SOURCE_SITES, NATIONAL_DEFENCE_SITES)
@@ -587,6 +588,8 @@ from environment_weather_emergency_sites import load_catalog as _load_ewe_catalo
 EWE_SITES, EWE_COVERAGE = _load_ewe_catalog(ROOT)
 from wmm_enterprise_support import make as _make_enterprise_support, render as _render_enterprise_support
 ENTERPRISE_SUPPORT = _make_enterprise_support(ROOT)
+from wmm_diplomatic_network import make as _make_diplomatic_network, render as _render_diplomatic_network
+DIPLOMATIC_NETWORK = _make_diplomatic_network(ROOT)
 for _iso, _d in DATA.items():
     if isinstance(_d.get("guide"), dict): GUIDES[_iso] = _d["guide"]
 MDBI = [("WB","World Bank","세계은행","https://projects.worldbank.org/en/projects-operations/procurement",["world bank","세계은행","ibrd"]),
@@ -1198,6 +1201,8 @@ def build():
         json.dump(GOV_SITE_COVERAGE, _f, ensure_ascii=False, indent=2)
     with open(OUT + "/data/enterprise-support-directory.json", "w", encoding="utf-8") as _f:
         json.dump(ENTERPRISE_SUPPORT, _f, ensure_ascii=False, separators=(",",":"))
+    with open(OUT + "/data/diplomatic-network-directory.json", "w", encoding="utf-8") as _f:
+        json.dump(DIPLOMATIC_NETWORK, _f, ensure_ascii=False, separators=(",",":"))
     # News has its own denominator and never inflates government portal counts.
     with open(OUT + "/data/country-news-coverage.json", "w", encoding="utf-8") as _news_report:
         json.dump(COUNTRY_NEWS_COVERAGE, _news_report, ensure_ascii=False, indent=2)
