@@ -365,6 +365,18 @@ window.gvLang = function (sel) {
   function tr(s) { return (s && TR[s]) || s; }
   function pick(o) { return ko ? (o.ko || o.en) : tr(o.en || o.ko); }
   function flag(iso) { return iso && iso.length === 2 ? String.fromCodePoint.apply(null, iso.toUpperCase().split("").map(function (c) { return 127397 + c.charCodeAt(0); })) : "🌐"; }
+  // This is the generated main site's live board (home and conflict pages),
+  // not the separately deployed livesum snippet. Show agency degradation here too.
+  var AGENCY_DELAY_LABEL = {
+    ko: "일부 공식기관 자료 갱신 지연",
+    en: "Some official-source updates delayed",
+    es: "Actualización retrasada de algunas fuentes oficiales",
+    fr: "Mise à jour retardée de certaines sources officielles",
+    ar: "تأخر تحديث بعض المصادر الرسمية",
+    vi: "Một số nguồn chính thức cập nhật chậm",
+    id: "Pembaruan beberapa sumber resmi tertunda"
+  };
+  var AGENCY_NAMES = { usgs: "USGS", gdacs: "GDACS", eonet: "NASA EONET", who: "WHO", cneos: "NASA JPL", swpc: "NOAA SWPC" };
   var RAW = "https://raw.githubusercontent.com/leedukyoung74-wq/govradar-site/data/hz/";
   var trP = (L === "ko" || L === "en") ? Promise.resolve({}) : fetch(RAW + "i18n/" + L + ".json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
   Promise.all([fetch(RAW + "hazards.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw 0; return r.json(); }), trP])
@@ -375,6 +387,15 @@ window.gvLang = function (sel) {
         var home = b.getAttribute("data-mode") === "home";
         function cn(iso) { var n = names[iso]; if (n && !n[1]) return flag(iso) + " " + esc(n[0]); return n ? '<a href="/' + L + "/" + n[1] + '/#risk">' + flag(iso) + " " + esc(n[0]) + "</a>" : flag(iso) + " " + esc(iso || ""); }
         var h = '<p class="lb-asof"><b>' + esc(editorialStatus(d, Date.now())) + "</b>" + (d.summary_ko ? " · " + esc(ko ? d.summary_ko : tr(d.summary_en || "")).slice(0, home ? 220 : 600) + (home ? "…" : "") : "") + "</p>";
+        var delayedAgencies = (Array.isArray(d.disasters_degraded_sources) ? d.disasters_degraded_sources : []).filter(function (s) {
+          return Object.prototype.hasOwnProperty.call(AGENCY_NAMES, s);
+        }).map(function (s) { return AGENCY_NAMES[s]; });
+        if (delayedAgencies.length) {
+          // Per-agency status must not be replaced by the aggregate checked time.
+          h += '<p class="note" role="status" data-agency-delay="true">⚠ ' +
+            esc(AGENCY_DELAY_LABEL[L] || AGENCY_DELAY_LABEL.en) + ' (' +
+            esc(delayedAgencies.join(", ")) + ')</p>';
+        }
         h += '<h3>' + t.hot + '</h3><div class="lb-grid">' + d.hotspots.map(function (x) {
           return '<div class="lb-card"><p><b>' + cn(x.iso) + "</b> <span class=\"lv " + esc(x.level) + '">' + (t[x.level] || "") + "</span></p><p><b>" + esc(pick(x)) + "</b></p>" +
             (home ? "" : "<ul>" + x.facts.map(function (f) { return "<li>" + esc(pick(f)) + (f.v === "official" ? ' <small class="note">(' + t.off + ")</small>" : "") + "</li>"; }).join("") + "</ul>") + "</div>";
