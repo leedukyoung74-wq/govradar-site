@@ -1266,6 +1266,25 @@ def _today_n():
             d = _json.load(open(f, encoding="utf-8")); return d.get("n") or {}, str(d.get("updated") or "")
         except Exception: pass
     return {}, ""
+def _static_today_is_current(updated, now=None):
+    """KST-day + bounded UTC freshness for pre-rendered HTML without JavaScript.
+
+    Never label yesterday's compiled counters as "today" when a static build
+    runs after midnight or a browser cannot load the dynamic JSON.
+    """
+    import datetime as _dt
+    try:
+        stamp = _dt.datetime.fromisoformat(str(updated).replace("Z", "+00:00"))
+        now = now if now is not None else _dt.datetime.now(_dt.timezone.utc)
+        if stamp.tzinfo is None or now.tzinfo is None:
+            return False
+        kst = _dt.timezone(_dt.timedelta(hours=9))
+        age = now.astimezone(_dt.timezone.utc) - stamp.astimezone(_dt.timezone.utc)
+        return (_dt.timedelta(minutes=-5) <= age <= _dt.timedelta(hours=36)
+                and stamp.astimezone(kst).date() == now.astimezone(kst).date())
+    except (ValueError, TypeError, OverflowError):
+        return False
+
 def today_band(L):
     s = TD.get(L) or TD["en"]; S = _json.dumps(s, ensure_ascii=False)
     stale_copy = {
@@ -1278,9 +1297,15 @@ def today_band(L):
         "id": "Belum ada pengumpulan baru untuk tanggal Korea saat ini. Periksa waktu pengumpulan terakhir.",
     }
     ST = _json.dumps(stale_copy, ensure_ascii=False)
-    n, up = _today_n(); fm = lambda k: f"{n[k]:,}" if isinstance(n.get(k), int) else "–"
-    # Keep collection timestamp visible even with JS disabled or blocked.
+    n, up = _today_n()
+    static_today_ok = _static_today_is_current(up)
+    # Cached build-time "today" numbers are visible before JS loads and to
+    # clients with JS disabled. Do not advertise an old NEW/URGENT count.
+    fm = lambda k: (f"{n[k]:,}" if isinstance(n.get(k), int) else "–") if (static_today_ok or k not in ("new", "urgent")) else "–"
+    # Retain last-collection provenance, even if the summary is no longer today.
     initial_update = (s[13] + " " + _html.escape(str(up).replace("T"," ").replace("Z"," UTC"), quote=True)) if up else ""
+    if not static_today_ok:
+        initial_update += (" · " if initial_update else "") + _html.escape(stale_copy.get(L, stale_copy["en"]), quote=True)
     hz = f'/hazards/{"" if L == "ko" else "?l=en"}'
     return f'''<section class="band td" id="today"><div class="in"><h2>{s[0]}</h2><p class="note">{s[1]}</p>
 <div class="tdk"><a href="/{L}/win/"><b id="td-new">{fm("new")}</b><span>{s[2]}</span></a><a href="/{L}/win/"><b id="td-urg">{fm("urgent")}</b><span>{s[3]}</span></a><a href="/{L}/win/"><b id="td-open">{fm("open")}</b><span>{s[4]}</span><small id="td-c"></small></a><a href="{hz}"><b id="td-al">{fm("alerts")}</b><span>{s[5]}</span></a></div>
