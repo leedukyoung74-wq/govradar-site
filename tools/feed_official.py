@@ -80,9 +80,10 @@ EO = {"severeStorms": "storm", "volcanoes": "volcano", "floods": "flood", "wildf
 def eonet():
     # NASA EONET v3's status/days/limit parameters are documented by NASA.
     # Retry transient 5xx at most twice; for HTTP 429, honor Retry-After
-    # only when it fits the strictly bounded two-second retry budget.
+    # only when it fits the strictly bounded three-second total delay budget.
     # Any long/unknown rate limit fails closed and preserves last-good items.
     url = "https://eonet.gsfc.nasa.gov/api/v3/events?status=open&days=10&limit=200"
+    remaining_delay = 3  # seconds total; up to three GETs
     for attempt in range(3):
         try:
             d = json.loads(get(url))
@@ -91,11 +92,16 @@ def eonet():
             if attempt == 2:
                 raise
             if exc.code in (500, 502, 503, 504):
-                time.sleep(attempt + 1)
+                delay = attempt + 1
+                if delay > remaining_delay:
+                    raise
+                remaining_delay -= delay
+                time.sleep(delay)
                 continue
             if exc.code == 429:
                 retry = str(exc.headers.get("Retry-After", "") or "").strip() if exc.headers else ""
-                if retry.isdecimal() and 0 < int(retry) <= 2:
+                if retry.isdecimal() and 0 < int(retry) <= min(2, remaining_delay):
+                    remaining_delay -= int(retry)
                     time.sleep(int(retry))
                     continue
             raise
