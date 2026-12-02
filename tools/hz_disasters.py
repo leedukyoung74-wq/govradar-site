@@ -71,7 +71,9 @@ def main():
     p = os.path.join(HZ, "hazards.json")
     hz = json.load(open(p, encoding="utf-8"))
     out, seen = [], set()
-    agency_sources = ("usgs", "gdacs", "eonet", "who", "cneos")
+    # NOAA SWPC has no hazard card rows but still contributes to the six-
+    # provider aggregate. Never hide its failed status from the main board.
+    agency_sources = ("usgs", "gdacs", "eonet", "who", "cneos", "swpc")
     agency_health = {}
     for src in agency_sources:
         info = (off.get("sources") or {}).get(src)
