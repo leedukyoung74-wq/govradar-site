@@ -68,7 +68,10 @@ def quake_rows(obj):
             continue
         if not (-180 <= lon <= 180 and -90 <= lat <= 90 and -2 <= mag <= 10):
             continue
-        if mag < 5.5:
+        # Keep the same selection as the six-agency daily USGS collector:
+        # significant quakes OR oceanic events flagged for review. The flag
+        # itself is never treated as an active tsunami warning.
+        if mag < 5.5 and not prop.get('tsunami'):
             continue
         source = prop.get('url') or ''
         if not safe_url(source) or source in seen:
