@@ -70,7 +70,8 @@ class KstReportingClockTests(unittest.TestCase):
         current_alert={"date":"2026-11-27","t":"UTC-today","src":"demo"}
         def fake_load(p):
             return {"feeds/tenders.json":{"items":[item]},
-                    "hz/official.json":{"items":{"obs":[future_alert,current_alert]}},
+                    "hz/official.json":{"sources":{"obs":{"ok":True,"last_ok":"2026-11-28T06:00"}},
+                                        "items":{"obs":[future_alert,current_alert]}},
                     "feeds/sources_status.json":{}}.get(p,{})
         with mock.patch.object(t,"NOW",now),mock.patch.object(t,"load",side_effect=fake_load),mock.patch.object(t,"is_open",return_value=True),mock.patch.object(t,"DLs",return_value="open"):
             result=t.build()

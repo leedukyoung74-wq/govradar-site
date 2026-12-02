@@ -30,6 +30,19 @@ class P0FeedIntegrationTests(unittest.TestCase):
             ]
             original_stamp = (now-dt.timedelta(minutes=10)).strftime("%Y-%m-%dT%H:%MZ")
             (feeds / "tenders.json").write_text(json.dumps({"updated":original_stamp,"count":2,"items":items}),encoding="utf-8")
+            # Integration fixture must supply the actual mandatory provider
+            # manifests, not make the production publish guard optional.
+            (feeds / "sources_status.json").write_text(json.dumps({
+                "World Bank":{"state":"SUCCESS","last_success":original_stamp}
+            }), encoding="utf-8")
+            hz = data / "hz"
+            hz.mkdir()
+            official_stamp = (now + dt.timedelta(hours=9)).strftime("%Y-%m-%dT%H:%M")
+            (hz / "official.json").write_text(json.dumps({
+                "checked":official_stamp,
+                "sources":{"usgs":{"ok":True,"last_ok":official_stamp}},
+                "items":{"usgs":[]}
+            }),encoding="utf-8")
             dropped = R.reconcile(data, now=now)
             tender = json.loads((feeds / "tenders.json").read_text(encoding="utf-8"))
             country = json.loads((cty / "CA.json").read_text(encoding="utf-8"))
