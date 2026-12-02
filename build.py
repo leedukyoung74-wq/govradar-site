@@ -521,6 +521,7 @@ def country_page(iso, L):
     sc = G(d, "sanctions", L)
     if sc: body.append(sec("sanctions", t["sanctions"], f'<p>{e(", ".join(sc.get("programs") or []) or "—")}</p><p class="note">{e(sc.get("summary",""))}</p>'))
     body.extend(_dir_secs)
+    body.append(sec("industry-discovery", "산업별 정보원" if L == "ko" else "Industry information sources", _industry_render(INDUSTRY_ROUTES, iso, L)))
     # Public official-source candidate links, explicitly NOT live-verified.
     _official_section = _render_territory_defence(iso, bool(c.get("reg")), L, TERRITORY_SOURCE_SITES, NATIONAL_DEFENCE_SITES)
     if _official_section: body.append(sec("official-source-directory", "공식기관 정보원" if L == "ko" else "Official-source directory", _official_section))
@@ -584,6 +585,8 @@ TERRITORY_SOURCE_SITES, NATIONAL_DEFENCE_SITES = _load_territory_defence(ROOT)
 # emergency/disaster office. Candidate links are NOT real-time integrations.
 from environment_weather_emergency_sites import load_catalog as _load_ewe_catalog
 EWE_SITES, EWE_COVERAGE = _load_ewe_catalog(ROOT)
+from wmm_industry_routes import make as _industry_make, render as _industry_render, classify_tenders as _industry_tenders
+INDUSTRY_ROUTES = _industry_make(ROOT)
 for _iso, _d in DATA.items():
     if isinstance(_d.get("guide"), dict): GUIDES[_iso] = _d["guide"]
 MDBI = [("WB","World Bank","세계은행","https://projects.worldbank.org/en/projects-operations/procurement",["world bank","세계은행","ibrd"]),
@@ -1198,6 +1201,16 @@ def build():
         json.dump(COUNTRY_NEWS_COVERAGE, _news_report, ensure_ascii=False, indent=2)
     with open(OUT + "/data/news-supplemental-sources.json", "w", encoding="utf-8") as _f:
         json.dump({"status":"REFERENCE_LINKS_ONLY","entries":NEWS_SUPPLEMENT}, _f, ensure_ascii=False, indent=2)
+    with open(OUT + "/data/industry-source-routes.json", "w", encoding="utf-8") as _f:
+        json.dump(INDUSTRY_ROUTES, _f, ensure_ascii=False, separators=(",",":"))
+    _industry_feed = os.path.join(ROOT, "data_branch", "feeds", "tenders.json")
+    if os.path.isfile(_industry_feed):
+        with open(_industry_feed, encoding="utf-8") as _f:
+            _industry_tags = _industry_tenders(json.load(_f), INDUSTRY_ROUTES)
+    else:
+        _industry_tags = {"status":"NO_SOURCE_SNAPSHOT","items":[]}
+    with open(OUT + "/data/industry-tender-candidates.json", "w", encoding="utf-8") as _f:
+        json.dump(_industry_tags, _f, ensure_ascii=False, separators=(",",":"))
     from news_reference_directory import make as _make_news_directory
     with open(OUT + "/data/news-reference-directory.json", "w", encoding="utf-8") as _f:
         json.dump(_make_news_directory(ROOT), _f, ensure_ascii=False, separators=(",",":"))
