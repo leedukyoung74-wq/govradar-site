@@ -78,18 +78,27 @@ EO = {"severeStorms": "storm", "volcanoes": "volcano", "floods": "flood", "wildf
 
 
 def eonet():
-    # NASA sometimes returns a transient HTTP 5xx. At most 3 GETs total,
-    # with short bounded delays; preserve prior-good data after final failure.
-    # Do not retry 4xx, schema problems, or non-EONET providers.
+    # NASA EONET v3's status/days/limit parameters are documented by NASA.
+    # Retry transient 5xx at most twice; for HTTP 429, honor Retry-After
+    # only when it fits the strictly bounded two-second retry budget.
+    # Any long/unknown rate limit fails closed and preserves last-good items.
     url = "https://eonet.gsfc.nasa.gov/api/v3/events?status=open&days=10&limit=200"
     for attempt in range(3):
         try:
             d = json.loads(get(url))
             break
         except urllib.error.HTTPError as exc:
-            if exc.code not in (500, 502, 503, 504) or attempt == 2:
+            if attempt == 2:
                 raise
-            time.sleep(attempt + 1)
+            if exc.code in (500, 502, 503, 504):
+                time.sleep(attempt + 1)
+                continue
+            if exc.code == 429:
+                retry = str(exc.headers.get("Retry-After", "") or "").strip() if exc.headers else ""
+                if retry.isdecimal() and 0 < int(retry) <= 2:
+                    time.sleep(int(retry))
+                    continue
+            raise
     out, wf = [], []
     for e in d["events"]:
         k = EO.get(e["categories"][0]["id"])
@@ -159,7 +168,11 @@ def main():
             if name != "swpc":
                 res["items"][name] = old.get("items", {}).get(name, [])
             res["sources"][name] = {"ok": False, "last_ok": prev.get("last_ok"), "err": type(e).__name__, "n": prev.get("n", 0)}
-            print(f"{name} failed: {e}", file=sys.stderr)
+            # Keep machine-readable failure diagnostics without credentials or
+            # URLs. A global checked timestamp must never advance last_ok.
+            if isinstance(e, urllib.error.HTTPError):
+                res["sources"][name]["http_status"] = e.code
+            print(f"{name} failed: {type(e).__name__}" + (f" HTTP {e.code}" if isinstance(e, urllib.error.HTTPError) else ""), file=sys.stderr)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump(res, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
     ok = sum(1 for s in res["sources"].values() if s["ok"])
