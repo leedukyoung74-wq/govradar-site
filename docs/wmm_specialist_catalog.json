@@ -1,0 +1,157 @@
+{
+  "schema": 1,
+  "status": "RESEARCH_CANDIDATES_NOT_INSTALLED_OR_APPROVED",
+  "stages": {
+    "facts": {
+      "label": "사실 정확성",
+      "models": [
+        "qwen3.5",
+        "gemma4",
+        "gpt-oss"
+      ],
+      "checks": [
+        "official_source_entailment",
+        "numbers_dates_entities"
+      ],
+      "tools": [
+        "official_source_readback",
+        "deterministic_comparison"
+      ]
+    },
+    "evidence": {
+      "label": "출처 및 근거",
+      "models": [
+        "bge-m3",
+        "qwen3-embedding",
+        "bge-reranker-v2-m3"
+      ],
+      "checks": [
+        "source_identity",
+        "citation_support"
+      ],
+      "tools": [
+        "official_link_readback",
+        "citation_mapping"
+      ]
+    },
+    "requirements": {
+      "label": "업무 요구사항 충족",
+      "models": [
+        "qwen3",
+        "qwen3.5",
+        "gpt-oss"
+      ],
+      "checks": [
+        "required_fields",
+        "user_constraints"
+      ],
+      "tools": [
+        "JSON Schema",
+        "acceptance_tests"
+      ]
+    },
+    "completeness": {
+      "label": "내용 완성도",
+      "models": [
+        "qwen3.5",
+        "gemma4"
+      ],
+      "checks": [
+        "missing_sections",
+        "duplicates"
+      ],
+      "tools": [
+        "required_section_check",
+        "duplicate_detection"
+      ]
+    },
+    "feasibility": {
+      "label": "전문성·실현 가능성",
+      "models": [
+        "gpt-oss",
+        "qwen3.5",
+        "chatgpt",
+        "claude"
+      ],
+      "checks": [
+        "assumptions",
+        "calculation_or_execution",
+        "domain_review"
+      ],
+      "tools": [
+        "calculation",
+        "simulation",
+        "domain_expert_review"
+      ]
+    },
+    "translation": {
+      "label": "번역 및 언어 정확성",
+      "models": [
+        "translategemma",
+        "qwen3"
+      ],
+      "checks": [
+        "meaning",
+        "numbers_dates",
+        "terminology",
+        "target_language"
+      ],
+      "tools": [
+        "COMET",
+        "glossary",
+        "bilingual_source_review"
+      ]
+    },
+    "design": {
+      "label": "디자인·가독성",
+      "models": [
+        "gemma4",
+        "qwen3.5"
+      ],
+      "checks": [
+        "layout",
+        "readability",
+        "accessibility"
+      ],
+      "tools": [
+        "Playwright",
+        "axe",
+        "visual_review"
+      ]
+    },
+    "security": {
+      "label": "보안 및 데이터 보호",
+      "models": [
+        "qwen2.5-coder",
+        "chatgpt",
+        "claude"
+      ],
+      "checks": [
+        "secrets",
+        "privacy",
+        "security_regression"
+      ],
+      "tools": [
+        "Semgrep",
+        "Gitleaks",
+        "authorization_tests"
+      ]
+    }
+  },
+  "sources": {
+    "qwen3.5": "https://registry.ollama.com/library/qwen3.5",
+    "gemma4": "https://ollama.com/library/gemma4",
+    "gpt-oss": "https://ollama.com/library/gpt-oss",
+    "qwen3": "https://ollama.com/library/qwen3",
+    "bge-m3": "https://github.com/FlagOpen/FlagEmbedding/tree/master/research/BGE_M3",
+    "qwen3-embedding": "https://ollama.com/library/qwen3-embedding",
+    "bge-reranker-v2-m3": "https://huggingface.co/BAAI/bge-reranker-v2-m3",
+    "translategemma": "https://ollama.com/library/translategemma",
+    "qwen2.5-coder": "https://ollama.com/library/qwen2.5-coder",
+    "COMET": "https://github.com/Unbabel/COMET",
+    "Playwright/axe": "https://playwright.dev/docs/accessibility-testing",
+    "Semgrep": "https://github.com/semgrep/semgrep",
+    "Gitleaks": "https://github.com/gitleaks/gitleaks",
+    "JSON Schema": "https://json-schema.org/"
+  }
+}
