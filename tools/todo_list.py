@@ -52,6 +52,18 @@ def _row(iso, name_ko, name_en, slug, pub, *, parent=None, kind=None):
     return row
 
 
+def freshness(row, today):
+    if row.get("missing_record"):
+        return "MISSING"
+    try:
+        day = datetime.date.fromisoformat(row.get("updated", ""))
+        if day.isoformat() != row["updated"] or day > today:
+            return "INVALID_DATE"
+    except (TypeError, ValueError):
+        return "INVALID_DATE"
+    return "STALE" if (today - day).days > 14 else "CURRENT"
+
+
 def main(pub):
     countries = _read_list(os.path.join(pub, "data", "countries.json"))
     regions = _read_list(os.path.join(pub, "data", "regions.json"))
@@ -77,19 +89,29 @@ def main(pub):
         region_rows.append(_row(iso, m.get("ko"), m.get("en"),
                                 m.get("slug"), pub, parent=m.get("parent"),
                                 kind=m.get("type")))
-    # Missing content gets priority without inventing an update timestamp.
-    country_rows.sort(key=lambda r: (r["updated"], r["iso"]))
-    region_rows.sort(key=lambda r: (r["updated"], r["iso"]))
     today = datetime.datetime.now(datetime.timezone(
         datetime.timedelta(hours=9))).date()
     threshold = (today - datetime.timedelta(days=14)).isoformat()
+    priority = {"MISSING": 0, "INVALID_DATE": 1, "STALE": 2, "CURRENT": 3}
+    for rows in (country_rows, region_rows):
+        for row in rows:
+            row["freshness_status"] = freshness(row, today)
+        rows.sort(key=lambda r: (priority[r["freshness_status"]], r["updated"], r["iso"]))
 
     def stale(rows):
-        return sum(1 for r in rows
-                   if r["updated"] and r["updated"] < threshold)
+        return sum(r["freshness_status"] == "STALE" for r in rows)
+
+    def backlog(rows):
+        return sum(r["freshness_status"] != "CURRENT" for r in rows)
 
     output = {
         "generated": today.isoformat(),
+        "freshness_as_of": today.isoformat(),
+        "stale_before": threshold,
+        "country_refresh_backlog": backlog(country_rows),
+        "region_refresh_backlog": backlog(region_rows),
+        "invalid_country_dates": sum(r["freshness_status"] == "INVALID_DATE" for r in country_rows),
+        "invalid_region_dates": sum(r["freshness_status"] == "INVALID_DATE" for r in region_rows),
         "how": ("Review every region and country separately; prioritize missing "
                 "records and country leader discrepancies. ChatGPT researches "
                 "source-backed changes, Claude validates before any publish. "

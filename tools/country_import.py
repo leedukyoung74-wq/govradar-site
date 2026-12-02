@@ -8,8 +8,20 @@ for iso, v in json.load(open(sys.argv[1], encoding="utf-8")).items():
     f = (RD if "-" in iso else D) / f"{iso}.json"
     d = json.load(open(f, encoding="utf-8")) if f.exists() else {}
     risk = d.get("risk") or {}
-    if "risk" in v: risk.update(v.pop("risk"))
-    risk["checked"] = TODAY; risk.setdefault("level", "low")
+    if "risk" in v:
+        incoming_risk = dict(v.pop("risk"))
+        checked = incoming_risk.pop("checked", None)
+        risk.update(incoming_risk)
+        # A country refresh is not evidence of a separate risk-source check.
+        if isinstance(checked, str):
+            try:
+                date = datetime.date.fromisoformat(checked)
+                previous = risk.get("checked") or ""
+                if date.isoformat() == checked and checked <= TODAY and checked >= previous:
+                    risk["checked"] = checked
+            except ValueError:
+                pass
+    risk.setdefault("level", "low")
     for k in ("conflict", "disaster", "epidemic"): risk.setdefault(k, [])
     ren = d.get("risk_en") or {}
     if "risk_en" in v: ren.update(v.pop("risk_en"))
