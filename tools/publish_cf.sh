@@ -68,7 +68,18 @@ fi
 # Mandatory release-output sanity check, even if optional country freshness gate is off.
 python3 tools/check_public_fixture_leak.py cf/public || { echo "STOP: invalid or synthetic public assets; live branch unchanged."; exit 1; }
 cd /home/claude/govradar-live
-git fetch -q origin live && git reset -q --soft origin/live
+git fetch -q origin live
+# Mandatory P0 compare against the JUST-FETCHED origin/live baseline.
+# The optional export freshness policy may be OFF, but losing 216 previously
+# published country/region briefs must never silently pass.
+python3 /home/claude/site/tools/check_country_release_parity.py \
+  --candidate /home/claude/site/cf/public \
+  --baseline-repo /home/claude/govradar-live \
+  --baseline-ref origin/live --min-baseline 193 || {
+    echo "STOP: country content loss / date rollback / unverifiable baseline; live worktree unchanged"
+    exit 1
+  }
+git reset -q --soft origin/live
 rm -rf public functions && cp -a /home/claude/site/cf/public /home/claude/site/cf/functions .
 git add -A
 # Guard (2026-11-21): live 브랜치에만 있는 파일(다른 작업이 live에 직접 올린 기능)이 지워지면 게시를 멈춘다.
