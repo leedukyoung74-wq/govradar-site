@@ -1,0 +1,1386 @@
+{
+  "schema": 1,
+  "review_date": "2026-12-02",
+  "status": "CANDIDATE_REGISTRY_NOT_APPROVED_RUNTIME",
+  "policy": {
+    "budget_krw": 0,
+    "cloud_api": false,
+    "auto_pull": false,
+    "auto_activate": false,
+    "refresh_every_days": 3,
+    "refresh_implemented": false,
+    "min_candidates_per_task": 20,
+    "independent_source_target": 50,
+    "distinct_provider_reviewers": 3,
+    "final_review": "ChatGPT existing subscription manual until supported integration",
+    "exception": "HOLD unless authorized",
+    "exact_digest_license_and_hardware_test_required": true
+  },
+  "counts": {
+    "research": 34,
+    "structured_extraction": 32,
+    "writing": 32,
+    "translation": 30,
+    "cross_review": 34,
+    "coding": 38,
+    "vision": 14,
+    "ocr": 6,
+    "embedding": 5,
+    "speech_to_text": 3,
+    "image": 2,
+    "reranking": 1
+  },
+  "models": [
+    {
+      "id": "qwen3:1.7b",
+      "family": "Qwen3",
+      "provider": "Qwen",
+      "roles": [
+        "research",
+        "structured_extraction",
+        "writing",
+        "translation",
+        "cross_review",
+        "coding"
+      ],
+      "priority": "P0",
+      "distribution_reference": "https://ollama.com/library/qwen3",
+      "distribution_evidence": "LISTED_FAMILY_AND_SIZE",
+      "license_status": "EXACT_ARTIFACT_REVIEW_REQUIRED",
+      "commercial_execution": "HOLD",
+      "local_benchmark": "NOT_RUN",
+      "independent_score": "NOT_MAPPED_TO_EXACT_VARIANT",
+      "auto_download": false,
+      "auto_activate": false
+    },
+    {
+      "id": "qwen3:4b",
+      "family": "Qwen3",
+      "provider": "Qwen",
+      "roles": [
+        "research",
+        "structured_extraction",
+        "writing",
+        "translation",
+        "cross_review",
+        "coding"
+      ],
+      "priority": "P0",
+      "distribution_reference": "https://ollama.com/library/qwen3",
+      "distribution_evidence": "LISTED_FAMILY_AND_SIZE",
+      "license_status": "UPSTREAM_APACHE_2_0_EXACT_DIGEST_PENDING",
+      "commercial_execution": "HOLD",
+      "local_benchmark": "NOT_RUN",
+      "independent_score": "NOT_MAPPED_TO_EXACT_VARIANT",
+      "auto_download": false,
+      "auto_activate": false,
+      "license_reference": "https://huggingface.co/Qwen/Qwen3-4B/blob/main/LICENSE",
+      "pilot": true
+    },
+    {
+      "id": "qwen3:8b",
+      "family": "Qwen3",
+      "provider": "Qwen",
+      "roles": [
+        "research",
+        "structured_extraction",
+        "writing",
+        "translation",
+        "cross_review",
+        "coding"
+      ],
+      "priority": "P1",
+      "distribution_reference": "https://ollama.com/library/qwen3",
+      "distribution_evidence": "LISTED_FAMILY_AND_SIZE",
+      "license_status": "EXACT_ARTIFACT_REVIEW_REQUIRED",
+      "commercial_execution": "HOLD",
+      "local_benchmark": "NOT_RUN",
+      "independent_score": "NOT_MAPPED_TO_EXACT_VARIANT",
+      "auto_download": false,
+      "auto_activate": false
+    },
+    {
+      "id": "qwen3:14b",
+      "family": "Qwen3",
+      "provider": "Qwen",
+      "roles": [
+        "research",
+        "structured_extraction",
+        "writing",
+        "translation",
+        "cross_review",
+        "coding"
+      ],
+      "priority": "P2",
+      "distribution_reference": "https://ollama.com/library/qwen3",
+      "distribution_evidence": "LISTED_FAMILY_AND_SIZE",
+      "license_status": "EXACT_ARTIFACT_REVIEW_REQUIRED",
+      "commercial_execution": "HOLD",
+      "local_benchmark": "NOT_RUN",
+      "independent_score": "NOT_MAPPED_TO_EXACT_VARIANT",
+      "auto_download": false,
+      "auto_activate": false
+    },
+    {
+      "id": "qwen3:32b",
+      "family": "Qwen3",
+      "provider": "Qwen",
+      "roles": [
+        "research",
+        "structured_extraction",
+        "writing",
+        "translation",
+        "cross_review",
+        "coding"
+      ],
+      "priority": "P2",
+      "distribution_reference": "https://ollama.com/library/qwen3",
+      "distribution_evidence": "LISTED_FAMILY_AND_SIZE",
+      "license_status": "EXACT_ARTIFACT_REVIEW_REQUIRED",
+      "commercial_execution": "HOLD",
+      "local_benchmark": "NOT_RUN",
+      "independent_score": "NOT_MAPPED_TO_EXACT_VARIANT",
+      "auto_download": false,
+      "auto_activate": false
+    },
+    {
+      "id": "qwen3.5:0.8b",
+      "family": "Qwen3.5",
+      "provider": "Qwen",
+      "roles": [
+        "research",
+        "structured_extraction",
+        "writing",
+        "translation",
+        "cross_review",
+        "coding",
+        "vision"
+      ],
+      "priority": "P0",
+      "distribution_reference": "https://ollama.com/library/qwen3.5",
+      "distribution_evidence": "LISTED_FAMILY_AND_SIZE",
+      "license_status": "EXACT_ARTIFACT_REVIEW_REQUIRED",
+      "commercial_execution": "HOLD",
+      "local_benchmark": "NOT_RUN",
+      "independent_score": "NOT_MAPPED_TO_EXACT_VARIANT",
+      "auto_download": false,
+      "auto_activate": false
+    },
+    {
+      "id": "qwen3.5:2b",
+      "family": "Qwen3.5",
+      "provider": "Qwen",
+      "roles": [
+        "research",
+        "structured_extraction",
+        "writing",
+        "translation",
+        "cross_review",
+        "coding",
+        "vision"
+      ],
+      "priority": "P0",
+      "distribution_reference": "https://ollama.com/library/qwen3.5",
+      "distribution_evidence": "LISTED_FAMILY_AND_SIZE",
+      "license_status": "EXACT_ARTIFACT_REVIEW_REQUIRED",
+      "commercial_execution": "HOLD",
+      "local_benchmark": "NOT_RUN",
+      "independent_score": "NOT_MAPPED_TO_EXACT_VARIANT",
+      "auto_download": false,
+      "auto_activate": false
+    },
+    {
+      "id": "qwen3.5:4b",
+      "family": "Qwen3.5",
+      "provider": "Qwen",
+      "roles": [
+        "research",
+        "structured_extraction",
+        "writing",
+        "translation",
+        "cross_review",
+        "coding",
+        "vision"
+      ],
+      "priority": "P1",
+      "distribution_reference": "https://ollama.com/library/qwen3.5",
+      "distribution_evidence": "LISTED_FAMILY_AND_SIZE",
+      "license_status": "EXACT_ARTIFACT_REVIEW_REQUIRED",
+      "commercial_execution": "HOLD",
+      "local_benchmark": "NOT_RUN",
+      "independent_score": "NOT_MAPPED_TO_EXACT_VARIANT",
+      "auto_download": false,
+      "auto_activate": false
+    },
+    {
+      "id": "qwen3.5:9b",
+      "family": "Qwen3.5",
+      "provider": "Qwen",
+      "roles": [
+        "research",
+        "structured_extraction",
+        "writing",
+        "translation",
+        "cross_review",
+        "coding",
+        "vision"
+      ],
+      "priority": "P2",
+      "distribution_reference": "https://ollama.com/library/qwen3.5",
+      "distribution_evidence": "LISTED_FAMILY_AND_SIZE",
+      "license_status": "EXACT_ARTIFACT_REVIEW_REQUIRED",
+      "commercial_execution": "HOLD",
+      "local_benchmark": "NOT_RUN",
+      "independent_score": "NOT_MAPPED_TO_EXACT_VARIANT",
+      "auto_download": false,
+      "auto_activate": false
+    },
+    {
+      "id": "qwen3.5:27b",
+      "family": "Qwen3.5",
+      "provider": "Qwen",
+      "roles": [
+        "research",
+        "structured_extraction",
+        "writing",
+        "translation",
+        "cross_review",
+        "coding",
+        "vision"
+      ],
+      "priority": "P2",
+      "distribution_reference": "https://ollama.com/library/qwen3.5",
+      "distribution_evidence": "LISTED_FAMILY_AND_SIZE",
+      "license_status": "EXACT_ARTIFACT_REVIEW_REQUIRED",
+      "commercial_execution": "HOLD",
+      "local_benchmark": "NOT_RUN",
+      "independent_score": "NOT_MAPPED_TO_EXACT_VARIANT",
+      "auto_download": false,
+      "auto_activate": false
+    },
+    {
+      "id": "qwen2.5:1.5b",
+      "family": "Qwen2.5",
+      "provider": "Qwen",
+      "roles": [
+        "research",
+        "structured_extraction",
+        "writing",
+        "translation",
+        "cross_review"
+      ],
+      "priority": "P0",
+      "distribution_reference": "https://ollama.com/library/qwen2.5",
+      "distribution_evidence": "LISTED_FAMILY_AND_SIZE",
+      "license_status": "EXACT_ARTIFACT_REVIEW_REQUIRED",
+      "commercial_execution": "HOLD",
+      "local_benchmark": "NOT_RUN",
+      "independent_score": "NOT_MAPPED_TO_EXACT_VARIANT",
+      "auto_download": false,
+      "auto_activate": false
+    },
+    {
+      "id": "qwen2.5:3b",
+      "family": "Qwen2.5",
+      "provider": "Qwen",
+      "roles": [
+        "research",
+        "structured_extraction",
+        "writing",
+        "translation",
+        "cross_review"
+      ],
+      "priority": "HOLD",
+      "distribution_reference": "https://ollama.com/library/qwen2.5",
+      "distribution_evidence": "LISTED_FAMILY_AND_SIZE",
+      "license_status": "RESEARCH_LICENSE_NONCOMMERCIAL",
+      "commercial_execution": "HOLD",
+      "local_benchmark": "NOT_RUN",
+      "independent_score": "NOT_MAPPED_TO_EXACT_VARIANT",
+      "auto_download": false,
+      "auto_activate": false,
+      "license_reference": "https://huggingface.co/Qwen/Qwen2.5-3B-Instruct/blob/main/LICENSE"
+    },
+    {
+      "id": "qwen2.5:7b",
+      "family": "Qwen2.5",
+      "provider": "Qwen",
+      "roles": [
+        "research",
+        "structured_extraction",
+        "writing",
+        "translation",
+        "cross_review"
+      ],
+      "priority": "P1",
+      "distribution_reference": "https://ollama.com/library/qwen2.5",
+      "distribution_evidence": "LISTED_FAMILY_AND_SIZE",
+      "license_status": "EXACT_ARTIFACT_REVIEW_REQUIRED",
+      "commercial_execution": "HOLD",
+      "local_benchmark": "NOT_RUN",
+      "independent_score": "NOT_MAPPED_TO_EXACT_VARIANT",
+      "auto_download": false,
+      "auto_activate": false
+    },
+    {
+      "id": "gemma3:1b",
+      "family": "Gemma3",
+      "provider": "Google",
+      "roles": [
+        "research",
+        "structured_extraction",
+        "writing",
+        "translation",
+        "cross_review",
+        "vision"
+      ],
+      "priority": "P0",
+      "distribution_reference": "https://ollama.com/library/gemma3",
+      "distribution_evidence": "LISTED_FAMILY_AND_SIZE",
+      "license_status": "EXACT_ARTIFACT_REVIEW_REQUIRED",
+      "commercial_execution": "HOLD",
+      "local_benchmark": "NOT_RUN",
+      "independent_score": "NOT_MAPPED_TO_EXACT_VARIANT",
+      "auto_download": false,
+      "auto_activate": false
+    },
+    {
+      "id": "gemma3:4b",
+      "family": "Gemma3",
+      "provider": "Google",
+      "roles": [
+        "research",
+        "structured_extraction",
+        "writing",
+        "translation",
+        "cross_review",
+        "vision"
+      ],
+      "priority": "P0",
+      "distribution_reference": "https://ollama.com/library/gemma3",
+      "distribution_evidence": "LISTED_FAMILY_AND_SIZE",
+      "license_status": "CUSTOM_TERMS_REVIEW_REQUIRED",
+      "commercial_execution": "HOLD",
+      "local_benchmark": "NOT_RUN",
+      "independent_score": "NOT_MAPPED_TO_EXACT_VARIANT",
+      "auto_download": false,
+      "auto_activate": false,
+      "license_reference": "https://ai.google.dev/gemma/terms"
+    },
+    {
+      "id": "gemma3:12b",
+      "family": "Gemma3",
+      "provider": "Google",
+      "roles": [
+        "research",
+        "structured_extraction",
+        "writing",
+        "translation",
+        "cross_review",
+        "vision"
+      ],
+      "priority": "P2",
+      "distribution_reference": "https://ollama.com/library/gemma3",
+      "distribution_evidence": "LISTED_FAMILY_AND_SIZE",
+      "license_status": "EXACT_ARTIFACT_REVIEW_REQUIRED",
+      "commercial_execution": "HOLD",
+      "local_benchmark": "NOT_RUN",
+      "independent_score": "NOT_MAPPED_TO_EXACT_VARIANT",
+      "auto_download": false,
+      "auto_activate": false
+    },
+    {
+      "id": "gemma4:e2b",
+      "family": "Gemma4",
+      "provider": "Google",
+      "roles": [
+        "research",
+        "structured_extraction",
+        "writing",
+        "translation",
+        "cross_review",
+        "coding",
+        "vision"
+      ],
+      "priority": "P1",
+      "distribution_reference": "https://ollama.com/library/gemma4",
+      "distribution_evidence": "LISTED_FAMILY_AND_SIZE",
+      "license_status": "EXACT_ARTIFACT_REVIEW_REQUIRED",
+      "commercial_execution": "HOLD",
+      "local_benchmark": "NOT_RUN",
+      "independent_score": "NOT_MAPPED_TO_EXACT_VARIANT",
+      "auto_download": false,
+      "auto_activate": false
+    },
+    {
+      "id": "gemma4:e4b",
+      "family": "Gemma4",
+      "provider": "Google",
+      "roles": [
+        "research",
+        "structured_extraction",
+        "writing",
+        "translation",
+        "cross_review",
+        "coding",
+        "vision"
+      ],
+      "priority": "P1",
+      "distribution_reference": "https://ollama.com/library/gemma4",
+      "distribution_evidence": "LISTED_FAMILY_AND_SIZE",
+      "license_status": "EXACT_ARTIFACT_REVIEW_REQUIRED",
+      "commercial_execution": "HOLD",
+      "local_benchmark": "NOT_RUN",
+      "independent_score": "NOT_MAPPED_TO_EXACT_VARIANT",
+      "auto_download": false,
+      "auto_activate": false
+    },
+    {
+      "id": "gemma4:12b",
+      "family": "Gemma4",
+      "provider": "Google",
+      "roles": [
+        "research",
+        "structured_extraction",
+        "writing",
+        "translation",
+        "cross_review",
+        "coding",
+        "vision"
+      ],
+      "priority": "P2",
+      "distribution_reference": "https://ollama.com/library/gemma4",
+      "distribution_evidence": "LISTED_FAMILY_AND_SIZE",
+      "license_status": "EXACT_ARTIFACT_REVIEW_REQUIRED",
+      "commercial_execution": "HOLD",
+      "local_benchmark": "NOT_RUN",
+      "independent_score": "NOT_MAPPED_TO_EXACT_VARIANT",
+      "auto_download": false,
+      "auto_activate": false
+    },
+    {
+      "id": "phi4-mini:latest",
+      "family": "Phi4 mini",
+      "provider": "Microsoft",
+      "roles": [
+        "research",
+        "structured_extraction",
+        "writing",
+        "translation",
+        "cross_review",
+        "coding"
+      ],
+      "priority": "P0",
+      "distribution_reference": "https://ollama.com/library/phi4-mini",
+      "distribution_evidence": "LISTED_FAMILY_AND_SIZE",
+      "license_status": "UPSTREAM_MIT_EXACT_DIGEST_PENDING",
+      "commercial_execution": "HOLD",
+      "local_benchmark": "NOT_RUN",
+      "independent_score": "NOT_MAPPED_TO_EXACT_VARIANT",
+      "auto_download": false,
+      "auto_activate": false,
+      "license_reference": "https://huggingface.co/microsoft/Phi-4-mini-instruct/blob/main/LICENSE",
+      "pilot": true
+    },
+    {
+      "id": "phi4:14b",
+      "family": "Phi4",
+      "provider": "Microsoft",
+      "roles": [
+        "research",
+        "structured_extraction",
+        "writing",
+        "translation",
+        "cross_review",
+        "coding"
+      ],
+      "priority": "P2",
+      "distribution_reference": "https://ollama.com/library/phi4",
+      "distribution_evidence": "LISTED_FAMILY_AND_SIZE",
+      "license_status": "EXACT_ARTIFACT_REVIEW_REQUIRED",
+      "commercial_execution": "HOLD",
+      "local_benchmark": "NOT_RUN",
+      "independent_score": "NOT_MAPPED_TO_EXACT_VARIANT",
+      "auto_download": false,
+      "auto_activate": false
+    },
+    {
+      "id": "granite3.3:2b",
+      "family": "Granite3.3",
+      "provider": "IBM",
+      "roles": [
+        "research",
+        "structured_extraction",
+        "writing",
+        "translation",
+        "cross_review",
+        "coding"
+      ],
+      "priority": "P0",
+      "distribution_reference": "https://ollama.com/library/granite3.3",
+      "distribution_evidence": "LISTED_FAMILY_AND_SIZE",
+      "license_status": "UPSTREAM_APACHE_2_0_EXACT_DIGEST_PENDING",
+      "commercial_execution": "HOLD",
+      "local_benchmark": "NOT_RUN",
+      "independent_score": "NOT_MAPPED_TO_EXACT_VARIANT",
+      "auto_download": false,
+      "auto_activate": false,
+      "license_reference": "https://huggingface.co/ibm-granite/granite-3.3-2b-instruct",
+      "pilot": true
+    },
+    {
+      "id": "granite3.3:8b",
+      "family": "Granite3.3",
+      "provider": "IBM",
+      "roles": [
+        "research",
+        "structured_extraction",
+        "writing",
+        "translation",
+        "cross_review",
+        "coding"
+      ],
+      "priority": "P1",
+      "distribution_reference": "https://ollama.com/library/granite3.3",
+      "distribution_evidence": "LISTED_FAMILY_AND_SIZE",
+      "license_status": "EXACT_ARTIFACT_REVIEW_REQUIRED",
+      "commercial_execution": "HOLD",
+      "local_benchmark": "NOT_RUN",
+      "independent_score": "NOT_MAPPED_TO_EXACT_VARIANT",
+      "auto_download": false,
+      "auto_activate": false
+    },
+    {
+      "id": "llama3.2:1b",
+      "family": "Llama3.2",
+      "provider": "Meta",
+      "roles": [
+        "research",
+        "structured_extraction",
+        "writing",
+        "translation",
+        "cross_review"
+      ],
+      "priority": "P0",
+      "distribution_reference": "https://ollama.com/library/llama3.2",
+      "distribution_evidence": "LISTED_FAMILY_AND_SIZE",
+      "license_status": "EXACT_ARTIFACT_REVIEW_REQUIRED",
+      "commercial_execution": "HOLD",
+      "local_benchmark": "NOT_RUN",
+      "independent_score": "NOT_MAPPED_TO_EXACT_VARIANT",
+      "auto_download": false,
+      "auto_activate": false
+    },
+    {
+      "id": "llama3.2:3b",
+      "family": "Llama3.2",
+      "provider": "Meta",
+      "roles": [
+        "research",
+        "structured_extraction",
+        "writing",
+        "translation",
+        "cross_review"
+      ],
+      "priority": "P0",
+      "distribution_reference": "https://ollama.com/library/llama3.2",
+      "distribution_evidence": "LISTED_FAMILY_AND_SIZE",
+      "license_status": "EXACT_ARTIFACT_REVIEW_REQUIRED",
+      "commercial_execution": "HOLD",
+      "local_benchmark": "NOT_RUN",
+      "independent_score": "NOT_MAPPED_TO_EXACT_VARIANT",
+      "auto_download": false,
+      "auto_activate": false
+    },
+    {
+      "id": "llama3.1:8b",
+      "family": "Llama3.1",
+      "provider": "Meta",
+      "roles": [
+        "research",
+        "structured_extraction",
+        "writing",
+        "translation",
+        "cross_review",
+        "coding"
+      ],
+      "priority": "P1",
+      "distribution_reference": "https://ollama.com/library/llama3.1",
+      "distribution_evidence": "LISTED_FAMILY_AND_SIZE",
+      "license_status": "EXACT_ARTIFACT_REVIEW_REQUIRED",
+      "commercial_execution": "HOLD",
+      "local_benchmark": "NOT_RUN",
+      "independent_score": "NOT_MAPPED_TO_EXACT_VARIANT",
+      "auto_download": false,
+      "auto_activate": false
+    },
+    {
+      "id": "mistral:7b",
+      "family": "Mistral",
+      "provider": "Mistral AI",
+      "roles": [
+        "research",
+        "structured_extraction",
+        "writing",
+        "translation",
+        "cross_review",
+        "coding"
+      ],
+      "priority": "P1",
+      "distribution_reference": "https://ollama.com/library/mistral",
+      "distribution_evidence": "LISTED_FAMILY_AND_SIZE",
+      "license_status": "EXACT_ARTIFACT_REVIEW_REQUIRED",
+      "commercial_execution": "HOLD",
+      "local_benchmark": "NOT_RUN",
+      "independent_score": "NOT_MAPPED_TO_EXACT_VARIANT",
+      "auto_download": false,
+      "auto_activate": false
+    },
+    {
+      "id": "mistral-nemo:12b",
+      "family": "Mistral",
+      "provider": "Mistral AI",
+      "roles": [
+        "research",
+        "structured_extraction",
+        "writing",
+        "translation",
+        "cross_review",
+        "coding"
+      ],
+      "priority": "P2",
+      "distribution_reference": "https://ollama.com/library/mistral-nemo",
+      "distribution_evidence": "LISTED_FAMILY_AND_SIZE",
+      "license_status": "EXACT_ARTIFACT_REVIEW_REQUIRED",
+      "commercial_execution": "HOLD",
+      "local_benchmark": "NOT_RUN",
+      "independent_score": "NOT_MAPPED_TO_EXACT_VARIANT",
+      "auto_download": false,
+      "auto_activate": false
+    },
+    {
+      "id": "deepseek-r1:1.5b",
+      "family": "DeepSeek-R1",
+      "provider": "DeepSeek",
+      "roles": [
+        "research",
+        "structured_extraction",
+        "cross_review",
+        "coding"
+      ],
+      "priority": "P0",
+      "distribution_reference": "https://ollama.com/library/deepseek-r1",
+      "distribution_evidence": "LISTED_FAMILY_AND_SIZE",
+      "license_status": "EXACT_ARTIFACT_REVIEW_REQUIRED",
+      "commercial_execution": "HOLD",
+      "local_benchmark": "NOT_RUN",
+      "independent_score": "NOT_MAPPED_TO_EXACT_VARIANT",
+      "auto_download": false,
+      "auto_activate": false
+    },
+    {
+      "id": "deepseek-r1:7b",
+      "family": "DeepSeek-R1",
+      "provider": "DeepSeek",
+      "roles": [
+        "research",
+        "structured_extraction",
+        "cross_review",
+        "coding"
+      ],
+      "priority": "P1",
+      "distribution_reference": "https://ollama.com/library/deepseek-r1",
+      "distribution_evidence": "LISTED_FAMILY_AND_SIZE",
+      "license_status": "EXACT_ARTIFACT_REVIEW_REQUIRED",
+      "commercial_execution": "HOLD",
+      "local_benchmark": "NOT_RUN",
+      "independent_score": "NOT_MAPPED_TO_EXACT_VARIANT",
+      "auto_download": false,
+      "auto_activate": false
+    },
+    {
+      "id": "deepseek-r1:8b",
+      "family": "DeepSeek-R1",
+      "provider": "DeepSeek",
+      "roles": [
+        "research",
+        "structured_extraction",
+        "cross_review",
+        "coding"
+      ],
+      "priority": "P1",
+      "distribution_reference": "https://ollama.com/library/deepseek-r1",
+      "distribution_evidence": "LISTED_FAMILY_AND_SIZE",
+      "license_status": "EXACT_ARTIFACT_REVIEW_REQUIRED",
+      "commercial_execution": "HOLD",
+      "local_benchmark": "NOT_RUN",
+      "independent_score": "NOT_MAPPED_TO_EXACT_VARIANT",
+      "auto_download": false,
+      "auto_activate": false
+    },
+    {
+      "id": "deepseek-r1:14b",
+      "family": "DeepSeek-R1",
+      "provider": "DeepSeek",
+      "roles": [
+        "research",
+        "structured_extraction",
+        "cross_review",
+        "coding"
+      ],
+      "priority": "P2",
+      "distribution_reference": "https://ollama.com/library/deepseek-r1",
+      "distribution_evidence": "LISTED_FAMILY_AND_SIZE",
+      "license_status": "EXACT_ARTIFACT_REVIEW_REQUIRED",
+      "commercial_execution": "HOLD",
+      "local_benchmark": "NOT_RUN",
+      "independent_score": "NOT_MAPPED_TO_EXACT_VARIANT",
+      "auto_download": false,
+      "auto_activate": false
+    },
+    {
+      "id": "qwen2.5-coder:0.5b",
+      "family": "Qwen2.5-Coder",
+      "provider": "Qwen",
+      "roles": [
+        "coding"
+      ],
+      "priority": "P0",
+      "distribution_reference": "https://ollama.com/library/qwen2.5-coder",
+      "distribution_evidence": "LISTED_FAMILY_AND_SIZE",
+      "license_status": "EXACT_ARTIFACT_REVIEW_REQUIRED",
+      "commercial_execution": "HOLD",
+      "local_benchmark": "NOT_RUN",
+      "independent_score": "NOT_MAPPED_TO_EXACT_VARIANT",
+      "auto_download": false,
+      "auto_activate": false
+    },
+    {
+      "id": "qwen2.5-coder:1.5b",
+      "family": "Qwen2.5-Coder",
+      "provider": "Qwen",
+      "roles": [
+        "coding"
+      ],
+      "priority": "P0",
+      "distribution_reference": "https://ollama.com/library/qwen2.5-coder",
+      "distribution_evidence": "LISTED_FAMILY_AND_SIZE",
+      "license_status": "EXACT_ARTIFACT_REVIEW_REQUIRED",
+      "commercial_execution": "HOLD",
+      "local_benchmark": "NOT_RUN",
+      "independent_score": "NOT_MAPPED_TO_EXACT_VARIANT",
+      "auto_download": false,
+      "auto_activate": false
+    },
+    {
+      "id": "qwen2.5-coder:3b",
+      "family": "Qwen2.5-Coder",
+      "provider": "Qwen",
+      "roles": [
+        "coding"
+      ],
+      "priority": "HOLD",
+      "distribution_reference": "https://ollama.com/library/qwen2.5-coder",
+      "distribution_evidence": "LISTED_FAMILY_AND_SIZE",
+      "license_status": "RESEARCH_LICENSE_NONCOMMERCIAL",
+      "commercial_execution": "HOLD",
+      "local_benchmark": "NOT_RUN",
+      "independent_score": "NOT_MAPPED_TO_EXACT_VARIANT",
+      "auto_download": false,
+      "auto_activate": false,
+      "license_reference": "https://huggingface.co/Qwen/Qwen2.5-3B-Instruct/blob/main/LICENSE"
+    },
+    {
+      "id": "qwen2.5-coder:7b",
+      "family": "Qwen2.5-Coder",
+      "provider": "Qwen",
+      "roles": [
+        "coding"
+      ],
+      "priority": "P1",
+      "distribution_reference": "https://ollama.com/library/qwen2.5-coder",
+      "distribution_evidence": "LISTED_FAMILY_AND_SIZE",
+      "license_status": "EXACT_ARTIFACT_REVIEW_REQUIRED",
+      "commercial_execution": "HOLD",
+      "local_benchmark": "NOT_RUN",
+      "independent_score": "NOT_MAPPED_TO_EXACT_VARIANT",
+      "auto_download": false,
+      "auto_activate": false
+    },
+    {
+      "id": "qwen2.5-coder:14b",
+      "family": "Qwen2.5-Coder",
+      "provider": "Qwen",
+      "roles": [
+        "coding"
+      ],
+      "priority": "P2",
+      "distribution_reference": "https://ollama.com/library/qwen2.5-coder",
+      "distribution_evidence": "LISTED_FAMILY_AND_SIZE",
+      "license_status": "EXACT_ARTIFACT_REVIEW_REQUIRED",
+      "commercial_execution": "HOLD",
+      "local_benchmark": "NOT_RUN",
+      "independent_score": "NOT_MAPPED_TO_EXACT_VARIANT",
+      "auto_download": false,
+      "auto_activate": false
+    },
+    {
+      "id": "qwen2.5-coder:32b",
+      "family": "Qwen2.5-Coder",
+      "provider": "Qwen",
+      "roles": [
+        "coding"
+      ],
+      "priority": "P2",
+      "distribution_reference": "https://ollama.com/library/qwen2.5-coder",
+      "distribution_evidence": "LISTED_FAMILY_AND_SIZE",
+      "license_status": "EXACT_ARTIFACT_REVIEW_REQUIRED",
+      "commercial_execution": "HOLD",
+      "local_benchmark": "NOT_RUN",
+      "independent_score": "NOT_MAPPED_TO_EXACT_VARIANT",
+      "auto_download": false,
+      "auto_activate": false
+    },
+    {
+      "id": "deepseek-coder-v2:16b",
+      "family": "DeepSeek-Coder-V2",
+      "provider": "DeepSeek",
+      "roles": [
+        "coding"
+      ],
+      "priority": "P2",
+      "distribution_reference": "https://ollama.com/library/deepseek-coder-v2",
+      "distribution_evidence": "LISTED_FAMILY_AND_SIZE",
+      "license_status": "EXACT_ARTIFACT_REVIEW_REQUIRED",
+      "commercial_execution": "HOLD",
+      "local_benchmark": "NOT_RUN",
+      "independent_score": "NOT_MAPPED_TO_EXACT_VARIANT",
+      "auto_download": false,
+      "auto_activate": false
+    },
+    {
+      "id": "codegemma:2b",
+      "family": "CodeGemma",
+      "provider": "Google",
+      "roles": [
+        "coding"
+      ],
+      "priority": "P1",
+      "distribution_reference": "https://ollama.com/library/codegemma",
+      "distribution_evidence": "LISTED_FAMILY_AND_SIZE",
+      "license_status": "EXACT_ARTIFACT_REVIEW_REQUIRED",
+      "commercial_execution": "HOLD",
+      "local_benchmark": "NOT_RUN",
+      "independent_score": "NOT_MAPPED_TO_EXACT_VARIANT",
+      "auto_download": false,
+      "auto_activate": false
+    },
+    {
+      "id": "codegemma:7b",
+      "family": "CodeGemma",
+      "provider": "Google",
+      "roles": [
+        "coding"
+      ],
+      "priority": "P1",
+      "distribution_reference": "https://ollama.com/library/codegemma",
+      "distribution_evidence": "LISTED_FAMILY_AND_SIZE",
+      "license_status": "EXACT_ARTIFACT_REVIEW_REQUIRED",
+      "commercial_execution": "HOLD",
+      "local_benchmark": "NOT_RUN",
+      "independent_score": "NOT_MAPPED_TO_EXACT_VARIANT",
+      "auto_download": false,
+      "auto_activate": false
+    },
+    {
+      "id": "devstral:24b",
+      "family": "Devstral",
+      "provider": "Mistral AI",
+      "roles": [
+        "coding"
+      ],
+      "priority": "P2",
+      "distribution_reference": "https://ollama.com/library/devstral",
+      "distribution_evidence": "LISTED_FAMILY_AND_SIZE",
+      "license_status": "EXACT_ARTIFACT_REVIEW_REQUIRED",
+      "commercial_execution": "HOLD",
+      "local_benchmark": "NOT_RUN",
+      "independent_score": "NOT_MAPPED_TO_EXACT_VARIANT",
+      "auto_download": false,
+      "auto_activate": false
+    },
+    {
+      "id": "qwen3-coder:30b",
+      "family": "Qwen3-Coder",
+      "provider": "Qwen",
+      "roles": [
+        "coding"
+      ],
+      "priority": "P2",
+      "distribution_reference": "https://ollama.com/library/qwen3-coder",
+      "distribution_evidence": "LISTED_FAMILY_AND_SIZE",
+      "license_status": "EXACT_ARTIFACT_REVIEW_REQUIRED",
+      "commercial_execution": "HOLD",
+      "local_benchmark": "NOT_RUN",
+      "independent_score": "NOT_MAPPED_TO_EXACT_VARIANT",
+      "auto_download": false,
+      "auto_activate": false
+    },
+    {
+      "id": "qwen3-coder:480b",
+      "family": "Qwen3-Coder",
+      "provider": "Qwen",
+      "roles": [
+        "coding"
+      ],
+      "priority": "P2",
+      "distribution_reference": "https://ollama.com/library/qwen3-coder",
+      "distribution_evidence": "LISTED_FAMILY_AND_SIZE",
+      "license_status": "EXACT_ARTIFACT_REVIEW_REQUIRED",
+      "commercial_execution": "HOLD",
+      "local_benchmark": "NOT_RUN",
+      "independent_score": "NOT_MAPPED_TO_EXACT_VARIANT",
+      "auto_download": false,
+      "auto_activate": false
+    },
+    {
+      "id": "gpt-oss:20b",
+      "family": "GPT-OSS",
+      "provider": "OpenAI",
+      "roles": [
+        "research",
+        "writing",
+        "cross_review",
+        "coding"
+      ],
+      "priority": "P2",
+      "distribution_reference": "https://ollama.com/library/gpt-oss",
+      "distribution_evidence": "LISTED_FAMILY_AND_SIZE",
+      "license_status": "EXACT_ARTIFACT_REVIEW_REQUIRED",
+      "commercial_execution": "HOLD",
+      "local_benchmark": "NOT_RUN",
+      "independent_score": "NOT_MAPPED_TO_EXACT_VARIANT",
+      "auto_download": false,
+      "auto_activate": false
+    },
+    {
+      "id": "gpt-oss:120b",
+      "family": "GPT-OSS",
+      "provider": "OpenAI",
+      "roles": [
+        "research",
+        "writing",
+        "cross_review",
+        "coding"
+      ],
+      "priority": "P2",
+      "distribution_reference": "https://ollama.com/library/gpt-oss",
+      "distribution_evidence": "LISTED_FAMILY_AND_SIZE",
+      "license_status": "EXACT_ARTIFACT_REVIEW_REQUIRED",
+      "commercial_execution": "HOLD",
+      "local_benchmark": "NOT_RUN",
+      "independent_score": "NOT_MAPPED_TO_EXACT_VARIANT",
+      "auto_download": false,
+      "auto_activate": false
+    },
+    {
+      "id": "aya-expanse:8b",
+      "family": "Aya Expanse",
+      "provider": "Cohere For AI",
+      "roles": [
+        "translation",
+        "writing"
+      ],
+      "priority": "P1",
+      "distribution_reference": "https://ollama.com/library/aya-expanse",
+      "distribution_evidence": "LISTED_FAMILY_AND_SIZE",
+      "license_status": "EXACT_ARTIFACT_REVIEW_REQUIRED",
+      "commercial_execution": "HOLD",
+      "local_benchmark": "NOT_RUN",
+      "independent_score": "NOT_MAPPED_TO_EXACT_VARIANT",
+      "auto_download": false,
+      "auto_activate": false
+    },
+    {
+      "id": "aya-expanse:32b",
+      "family": "Aya Expanse",
+      "provider": "Cohere For AI",
+      "roles": [
+        "translation",
+        "writing"
+      ],
+      "priority": "P2",
+      "distribution_reference": "https://ollama.com/library/aya-expanse",
+      "distribution_evidence": "LISTED_FAMILY_AND_SIZE",
+      "license_status": "EXACT_ARTIFACT_REVIEW_REQUIRED",
+      "commercial_execution": "HOLD",
+      "local_benchmark": "NOT_RUN",
+      "independent_score": "NOT_MAPPED_TO_EXACT_VARIANT",
+      "auto_download": false,
+      "auto_activate": false
+    },
+    {
+      "id": "qwen3-vl:2b",
+      "family": "Qwen3-VL",
+      "provider": "Qwen",
+      "roles": [
+        "vision",
+        "ocr"
+      ],
+      "priority": "P1",
+      "distribution_reference": "https://ollama.com/library/qwen3-vl",
+      "distribution_evidence": "LISTED_FAMILY_AND_SIZE",
+      "license_status": "EXACT_ARTIFACT_REVIEW_REQUIRED",
+      "commercial_execution": "HOLD",
+      "local_benchmark": "NOT_RUN",
+      "independent_score": "NOT_MAPPED_TO_EXACT_VARIANT",
+      "auto_download": false,
+      "auto_activate": false
+    },
+    {
+      "id": "qwen3-vl:4b",
+      "family": "Qwen3-VL",
+      "provider": "Qwen",
+      "roles": [
+        "vision",
+        "ocr"
+      ],
+      "priority": "P1",
+      "distribution_reference": "https://ollama.com/library/qwen3-vl",
+      "distribution_evidence": "LISTED_FAMILY_AND_SIZE",
+      "license_status": "EXACT_ARTIFACT_REVIEW_REQUIRED",
+      "commercial_execution": "HOLD",
+      "local_benchmark": "NOT_RUN",
+      "independent_score": "NOT_MAPPED_TO_EXACT_VARIANT",
+      "auto_download": false,
+      "auto_activate": false
+    },
+    {
+      "id": "qwen3-vl:8b",
+      "family": "Qwen3-VL",
+      "provider": "Qwen",
+      "roles": [
+        "vision",
+        "ocr"
+      ],
+      "priority": "P2",
+      "distribution_reference": "https://ollama.com/library/qwen3-vl",
+      "distribution_evidence": "LISTED_FAMILY_AND_SIZE",
+      "license_status": "EXACT_ARTIFACT_REVIEW_REQUIRED",
+      "commercial_execution": "HOLD",
+      "local_benchmark": "NOT_RUN",
+      "independent_score": "NOT_MAPPED_TO_EXACT_VARIANT",
+      "auto_download": false,
+      "auto_activate": false
+    },
+    {
+      "id": "glm-ocr:latest",
+      "family": "GLM-OCR",
+      "provider": "Z.ai",
+      "roles": [
+        "ocr"
+      ],
+      "priority": "P1",
+      "distribution_reference": "https://ollama.com/library/glm-ocr",
+      "distribution_evidence": "LISTED_FAMILY_AND_SIZE",
+      "license_status": "EXACT_ARTIFACT_REVIEW_REQUIRED",
+      "commercial_execution": "HOLD",
+      "local_benchmark": "NOT_RUN",
+      "independent_score": "NOT_MAPPED_TO_EXACT_VARIANT",
+      "auto_download": false,
+      "auto_activate": false
+    },
+    {
+      "id": "bge-m3:latest",
+      "family": "BGE-M3",
+      "provider": "BAAI",
+      "roles": [
+        "embedding"
+      ],
+      "priority": "P1",
+      "distribution_reference": "https://ollama.com/library/bge-m3",
+      "distribution_evidence": "LISTED_FAMILY_AND_SIZE",
+      "license_status": "EXACT_ARTIFACT_REVIEW_REQUIRED",
+      "commercial_execution": "HOLD",
+      "local_benchmark": "NOT_RUN",
+      "independent_score": "NOT_MAPPED_TO_EXACT_VARIANT",
+      "auto_download": false,
+      "auto_activate": false
+    },
+    {
+      "id": "nomic-embed-text:latest",
+      "family": "Nomic Embed",
+      "provider": "Nomic",
+      "roles": [
+        "embedding"
+      ],
+      "priority": "P1",
+      "distribution_reference": "https://ollama.com/library/nomic-embed-text",
+      "distribution_evidence": "LISTED_FAMILY_AND_SIZE",
+      "license_status": "EXACT_ARTIFACT_REVIEW_REQUIRED",
+      "commercial_execution": "HOLD",
+      "local_benchmark": "NOT_RUN",
+      "independent_score": "NOT_MAPPED_TO_EXACT_VARIANT",
+      "auto_download": false,
+      "auto_activate": false
+    },
+    {
+      "id": "mxbai-embed-large:latest",
+      "family": "Mixedbread",
+      "provider": "Mixedbread",
+      "roles": [
+        "embedding"
+      ],
+      "priority": "P1",
+      "distribution_reference": "https://ollama.com/library/mxbai-embed-large",
+      "distribution_evidence": "LISTED_FAMILY_AND_SIZE",
+      "license_status": "EXACT_ARTIFACT_REVIEW_REQUIRED",
+      "commercial_execution": "HOLD",
+      "local_benchmark": "NOT_RUN",
+      "independent_score": "NOT_MAPPED_TO_EXACT_VARIANT",
+      "auto_download": false,
+      "auto_activate": false
+    },
+    {
+      "id": "Whisper small",
+      "provider": "OpenAI",
+      "roles": [
+        "speech_to_text"
+      ],
+      "priority": "P1",
+      "distribution_reference": "https://github.com/openai/whisper",
+      "distribution_evidence": "OFFICIAL_PROJECT_OR_BENCHMARK_REFERENCE",
+      "license_status": "MIT_UPSTREAM",
+      "commercial_execution": "HOLD",
+      "local_benchmark": "NOT_RUN",
+      "independent_score": "NOT_MAPPED_TO_EXACT_VARIANT",
+      "auto_download": false,
+      "auto_activate": false
+    },
+    {
+      "id": "Whisper medium",
+      "provider": "OpenAI",
+      "roles": [
+        "speech_to_text"
+      ],
+      "priority": "P1",
+      "distribution_reference": "https://github.com/openai/whisper",
+      "distribution_evidence": "OFFICIAL_PROJECT_OR_BENCHMARK_REFERENCE",
+      "license_status": "MIT_UPSTREAM",
+      "commercial_execution": "HOLD",
+      "local_benchmark": "NOT_RUN",
+      "independent_score": "NOT_MAPPED_TO_EXACT_VARIANT",
+      "auto_download": false,
+      "auto_activate": false
+    },
+    {
+      "id": "Whisper large-v3",
+      "provider": "OpenAI",
+      "roles": [
+        "speech_to_text"
+      ],
+      "priority": "P1",
+      "distribution_reference": "https://github.com/openai/whisper",
+      "distribution_evidence": "OFFICIAL_PROJECT_OR_BENCHMARK_REFERENCE",
+      "license_status": "MIT_UPSTREAM",
+      "commercial_execution": "HOLD",
+      "local_benchmark": "NOT_RUN",
+      "independent_score": "NOT_MAPPED_TO_EXACT_VARIANT",
+      "auto_download": false,
+      "auto_activate": false
+    },
+    {
+      "id": "PaddleOCR-VL",
+      "provider": "Baidu",
+      "roles": [
+        "ocr"
+      ],
+      "priority": "P1",
+      "distribution_reference": "https://huggingface.co/datasets/PaddlePaddle/Real5-OmniDocBench",
+      "distribution_evidence": "OFFICIAL_PROJECT_OR_BENCHMARK_REFERENCE",
+      "license_status": "PENDING",
+      "commercial_execution": "HOLD",
+      "local_benchmark": "NOT_RUN",
+      "independent_score": "NOT_MAPPED_TO_EXACT_VARIANT",
+      "auto_download": false,
+      "auto_activate": false
+    },
+    {
+      "id": "olmOCR-2-7B-1025",
+      "provider": "Allen AI",
+      "roles": [
+        "ocr"
+      ],
+      "priority": "P1",
+      "distribution_reference": "https://github.com/allenai/olmocr",
+      "distribution_evidence": "OFFICIAL_PROJECT_OR_BENCHMARK_REFERENCE",
+      "license_status": "PENDING",
+      "commercial_execution": "HOLD",
+      "local_benchmark": "NOT_RUN",
+      "independent_score": "NOT_MAPPED_TO_EXACT_VARIANT",
+      "auto_download": false,
+      "auto_activate": false
+    },
+    {
+      "id": "FLUX.1 schnell",
+      "provider": "Black Forest Labs",
+      "roles": [
+        "image"
+      ],
+      "priority": "P2",
+      "distribution_reference": "https://github.com/black-forest-labs/flux/blob/main/model_cards/FLUX.1-schnell.md",
+      "distribution_evidence": "OFFICIAL_PROJECT_OR_BENCHMARK_REFERENCE",
+      "license_status": "APACHE_2_0_UPSTREAM",
+      "commercial_execution": "HOLD",
+      "local_benchmark": "NOT_RUN",
+      "independent_score": "NOT_MAPPED_TO_EXACT_VARIANT",
+      "auto_download": false,
+      "auto_activate": false
+    },
+    {
+      "id": "FLUX.2 klein 4B",
+      "provider": "Black Forest Labs",
+      "roles": [
+        "image"
+      ],
+      "priority": "P2",
+      "distribution_reference": "https://github.com/black-forest-labs/flux2",
+      "distribution_evidence": "OFFICIAL_PROJECT_OR_BENCHMARK_REFERENCE",
+      "license_status": "APACHE_2_0_UPSTREAM",
+      "commercial_execution": "HOLD",
+      "local_benchmark": "NOT_RUN",
+      "independent_score": "NOT_MAPPED_TO_EXACT_VARIANT",
+      "auto_download": false,
+      "auto_activate": false
+    },
+    {
+      "id": "Qwen3-Embedding-0.6B",
+      "provider": "Qwen",
+      "roles": [
+        "embedding"
+      ],
+      "priority": "P1",
+      "distribution_reference": "https://github.com/QwenLM/Qwen3-Embedding",
+      "distribution_evidence": "OFFICIAL_PROJECT_OR_BENCHMARK_REFERENCE",
+      "license_status": "PENDING",
+      "commercial_execution": "HOLD",
+      "local_benchmark": "NOT_RUN",
+      "independent_score": "NOT_MAPPED_TO_EXACT_VARIANT",
+      "auto_download": false,
+      "auto_activate": false
+    },
+    {
+      "id": "Qwen3-Embedding-4B",
+      "provider": "Qwen",
+      "roles": [
+        "embedding"
+      ],
+      "priority": "P1",
+      "distribution_reference": "https://github.com/QwenLM/Qwen3-Embedding",
+      "distribution_evidence": "OFFICIAL_PROJECT_OR_BENCHMARK_REFERENCE",
+      "license_status": "PENDING",
+      "commercial_execution": "HOLD",
+      "local_benchmark": "NOT_RUN",
+      "independent_score": "NOT_MAPPED_TO_EXACT_VARIANT",
+      "auto_download": false,
+      "auto_activate": false
+    },
+    {
+      "id": "Qwen3-Reranker-0.6B",
+      "provider": "Qwen",
+      "roles": [
+        "reranking"
+      ],
+      "priority": "P1",
+      "distribution_reference": "https://github.com/QwenLM/Qwen3-Embedding",
+      "distribution_evidence": "OFFICIAL_PROJECT_OR_BENCHMARK_REFERENCE",
+      "license_status": "PENDING",
+      "commercial_execution": "HOLD",
+      "local_benchmark": "NOT_RUN",
+      "independent_score": "NOT_MAPPED_TO_EXACT_VARIANT",
+      "auto_download": false,
+      "auto_activate": false
+    }
+  ],
+  "benchmarks": [
+    {
+      "name": "Arena Text",
+      "url": "https://arena.ai/leaderboard/chat/text",
+      "scope": "human preference",
+      "status": "REFERENCE_REVIEWED_NOT_MODEL_SCORE_VERIFIED"
+    },
+    {
+      "name": "Arena coding",
+      "url": "https://arena.ai/leaderboard/chat/text/coding",
+      "scope": "human preference coding",
+      "status": "REFERENCE_REVIEWED_NOT_MODEL_SCORE_VERIFIED"
+    },
+    {
+      "name": "Arena vision OCR",
+      "url": "https://arena.ai/leaderboard/chat/vision/ocr",
+      "scope": "vision",
+      "status": "REFERENCE_REVIEWED_NOT_MODEL_SCORE_VERIFIED"
+    },
+    {
+      "name": "Artificial Analysis v5",
+      "url": "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5/",
+      "scope": "general",
+      "status": "REFERENCE_REVIEWED_NOT_MODEL_SCORE_VERIFIED"
+    },
+    {
+      "name": "SWE-bench Verified",
+      "url": "https://www.swebench.com/verified",
+      "scope": "software engineering agent",
+      "status": "REFERENCE_REVIEWED_NOT_MODEL_SCORE_VERIFIED"
+    },
+    {
+      "name": "SWE-rebench",
+      "url": "https://swe-rebench.com/",
+      "scope": "software engineering",
+      "status": "REFERENCE_REVIEWED_NOT_MODEL_SCORE_VERIFIED"
+    },
+    {
+      "name": "Vals AI",
+      "url": "https://vals-ai.com/benchmarks/swebench",
+      "scope": "coding",
+      "status": "REFERENCE_REVIEWED_NOT_MODEL_SCORE_VERIFIED"
+    },
+    {
+      "name": "MTEB",
+      "url": "https://huggingface.co/mteb",
+      "scope": "embedding",
+      "status": "REFERENCE_REVIEWED_NOT_MODEL_SCORE_VERIFIED"
+    },
+    {
+      "name": "OmniDocBench",
+      "url": "https://github.com/opendatalab/OmniDocBench",
+      "scope": "document",
+      "status": "REFERENCE_REVIEWED_NOT_MODEL_SCORE_VERIFIED"
+    },
+    {
+      "name": "olmOCR-Bench",
+      "url": "https://github.com/allenai/olmocr",
+      "scope": "document",
+      "status": "REFERENCE_REVIEWED_NOT_MODEL_SCORE_VERIFIED"
+    },
+    {
+      "name": "Open ASR leaderboard",
+      "url": "https://github.com/huggingface/open_asr_leaderboard",
+      "scope": "speech",
+      "status": "REFERENCE_REVIEWED_NOT_MODEL_SCORE_VERIFIED"
+    },
+    {
+      "name": "Arena image data",
+      "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+      "scope": "image",
+      "status": "REFERENCE_REVIEWED_NOT_MODEL_SCORE_VERIFIED"
+    }
+  ],
+  "notes": [
+    "Family and advertised size listings are not exact installed artifact evidence. Tags and sizes may change; pin verified digest before use.",
+    "A candidate role is a test hypothesis, not demonstrated suitability. Distinct model sizes are not independent reviewers.",
+    "Qwen2.5 3B and Coder 3B blocked for commercial use absent separate license.",
+    "Pilot Qwen3 4B, Phi4 mini, Granite3.3 2B require exact artifact match and local evaluation. Sequential runs only.",
+    "No deployment, download, scheduled refresh or paid API performed. Specialized roles below target, no fabricated candidates."
+  ]
+}
