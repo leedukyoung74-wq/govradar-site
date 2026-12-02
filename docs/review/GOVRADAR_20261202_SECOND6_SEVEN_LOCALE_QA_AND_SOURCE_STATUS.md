@@ -46,10 +46,15 @@ Timing guard: 핵심광물 국가계획 승인 자체를 조달 발주로 표시
 
 ### IQ 이라크 — NIC city sites/solar existing investment; LEADER VERIFICATION HOLD
 Summary: 2026년 11월 26일 이라크 국가투자위원회(NIC)는 현대도시 15개 계획 중 5개 주요 도시의 부지 선정 완료와 바그다드 국제공항 인근 약 1만 두눔 부지 측량 진행을 발표했다. 2026년 11월 13일 NIC는 TotalEnergies의 바스라 태양광 프로젝트가 금융종결에 도달한 뒤 기존 투자허가를 수정했다고 발표했다. 두 발표는 각각 개발 준비와 기존 허가 변경이며 신규 경쟁입찰 확정을 뜻하지 않는다.
-Current leader field: 이라크 대통령·총리 최신 직함과 인명은 2026년 12월 공식 대통령실·총리실 원문 재확인 전까지 보류
+Current leader field (review only): 니자르 무함마드 사이드 아메디 대통령(Nizar Muhammad Said Amedi) · 알리 팔레 알자이디 총리(Ali Faleh al-Zaidi). 이라크 의회 2026-12-02 게시물 검색색인과 미국 CIA 2026-11-03 기준 공개명부가 일치한다. 의회 해당 본문 직접 접근 및 권한등록된 독립 QA가 완료되기 전 운영 필드 변경·게시 HOLD.
 Published sources, specific titles and direct URLs:
 - Republic of Iraq National Investment Commission · 26 November 2026 | NIC Completes Site Selection for Five Major Modern Cities Under Plan to Build 15 Cities Across Iraq | https://investpromo.gov.iq/nic-completes-site-selection-for-five-major-modern-cities-under-plan-to-build-15-cities-across-iraq/
 - Republic of Iraq National Investment Commission · 13 November 2026 | National Investment Commission Announces Amendment to TotalEnergies Solar Project Licence Following Financial Close | https://investpromo.gov.iq/national-investment-commission-announces-amendment-to-totalenergies-solar-project-licence-following-financial-close/
+Extra official leader references (verified status differs):
+- Iraqi Council of Representatives, 2 December 2026, official parliamentary search-index snapshot identifying Nizar Amedi (President) and Ali Faleh al-Zaidi (Prime Minister): https://iq.parliament.iq/en/2026/12/02/statement-28/ . Original page open was not possible in the available research browser; INDEX_ONLY, not direct-origin PASS.
+- US Central Intelligence Agency, World Leaders / Iraq, updated 3 November 2026, primary US government list explicitly identifying Nizar Muhammad Said AMEDI and Ali Falih Kadhim al-ZAYDI: https://www.cia.gov/resources/world-leaders/foreign-governments/iraq/ . Direct public text reviewed; different transliterations refer to the same roles.
+- Reuters, 1 December 2026, supports Ali al-Zaidi continuing as Prime Minister, but it is SECONDARY corroboration and not a substitute for original Iraqi executive publication: https://www.reuters.com/world/middle-east/iraqi-prime-minister-discusses-developments-iraq-with-trump-office-says-2026-12-01/ .
+- Release decision as of 2026-12-02: IQ_LEADER_CANDIDATE_CROSS_CHECKED / ORIGIN_DIRECT_REVIEW_PENDING / PRODUCTION_HOLD. Do not rewrite original `asof` or publish solely from this memo.
 Three research opportunities: NIC 현대도시 5개 사업 단계 지도 / 바스라 태양광 기존투자 협력 범위 조사 / 현대도시 투자 승인·기반시설 수요 분류
 Timing guard: 부지 선정과 측량 착수는 도시 건설의 공개 경쟁입찰 개시가 아님 / TotalEnergies 태양광 허가 변경을 신규 수주·개방형 입찰로 표시 금지 / 기존 10월 국가별 지도자 이름은 12월 공식 교차검증 완료 전 무비판적으로 재게시하지 않음
 
@@ -77,6 +82,6 @@ Timing guard: 구미 시설자금 신청은 12월 7일 종료 예정이므로 �
 ## QA and mandatory operator gates
 CI https://github.com/leedukyoung74-wq/govradar-site/actions/runs/46832017362: 682 tests, 677 PASS, 5 SKIP. This includes seven-locale `tr.w[i] == biz[i].why` index-count structure, 12-country Korean phrase duplicate detection, source-link count and static policy.
 Prior intermediate CI run 46831924919 FAILED because Korea's watch omitted Seoul's Dec31 closing date; the actual KR Korean/English watch text was corrected. CI re-run succeeded. This shows the gate is meaningful and flaws cannot be silently skipped.
-**Cross-review blocked:** IQ president/PM names need fresh independently verified official agency sources; do NOT publish stale existing names. Earlier CY planned-signing-date contradiction remains separately HOLD. Israel 18/25 Nov applied-research deadlines already CLOSED; never label current grant application. Gumi Dec7 and Seoul Dec31 are closing dates, not perpetual 'open'.
+**Cross-review blocked:** IQ 지도자 2개 독립 공식기관 근거 후보는 확보(이라크 의회 2026-12-02 색인, 미국 CIA 2026-11-03 직접 열람). 그러나 이라크 의회 본문 직접 열람과 원문 대조·권한등록·Claude 독립검수 및 7개 언어 동기화는 미완료이므로 국가정보 게시 HOLD; 기존 이름을 자동 재게시 금지. Earlier CY planned-signing-date contradiction remains separately HOLD. Israel 18/25 Nov applied-research deadlines already CLOSED; never label current grant application. Gumi Dec7 and Seoul Dec31 are closing dates, not perpetual 'open'.
 **Release-only controls:** Claude independent original fact/leader review; real data publication after owner accepted release; current source data 193 countries/23 regions with 184/22 metadata stale >14d as of Dec2; country release parity guard 216 files. GH source PR #452 remains DRAFT and not merged.
 **Cost:** no new paid AI API, no Work credit purchases, no auto-refill; GitHub Actions free quota is finite. Avoid unnecessarily repeating CI builds.
