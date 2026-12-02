@@ -43,6 +43,13 @@ class PostDailyTests(TestCase):
         self.assertFalse(P.verify(src(),jobs("success"),f("2026-12-01T10:10Z"),p,NOW)["ok"])
     def test_future_date_fails(self):
         self.assertFalse(P.verify(src(),jobs("success"),f("2026-12-03T10:10Z"),pages(),NOW)["ok"])
+    def test_failed_weekly_source_only_does_not_override_upstream_failure(self):
+        r=P.verify(src(conclusion="failure"),jobs("skipped","success"),
+                   f("2026-12-01T10:10Z"),pages(),NOW)
+        self.assertFalse(r["ok"])
+        self.assertEqual(r["result"],"FAILED_WORKFLOW_RUN")
+        self.assertTrue(r["public_feed_snapshot_fresh_for_slot"])
+
     def test_weekly_source_only_not_claimed_daily(self):
         self.assertEqual(P.verify(src(),jobs("skipped","success"),f(),pages(),NOW)["result"],"WEEKLY_SOURCE_ONLY_NOT_DAILY")
     def test_failed_run_fails(self):
