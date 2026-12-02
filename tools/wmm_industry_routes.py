@@ -68,12 +68,25 @@ def make(root):
                           "status":"DISCOVERY_ROUTE_ONLY","live_verified":False})
         out[iso]={"kind":"region" if regional else "country","ko":geo["ko"],"en":geo["en"],
                   "parent":geo.get("parent"),"local_references":local,"industries":links}
+    local_match_counts={
+        iso:sum(bool(route["local_specialist_candidates"]) for route in row["industries"])
+        for iso,row in out.items()
+    }
+    international_route_count=sum(
+        bool(route["international_references"]) for row in out.values() for route in row["industries"]
+    )
+    route_count=len(out)*len(sectors)
+    local_route_count=sum(local_match_counts.values())
     return {"schema":1,"status":"REFERENCE_ROUTING_NOT_LIVE_COLLECTION","sectors":sectors,
             "sector_labels":labels,"sector_labels_status":localized["status"],
             "international_reference_candidates":refs,"countries":out,
             "coverage":{"countries":193,"regions":23,"region_target":24,"region_pending":1,
-                        "industry_count":40,"routes":len(out)*40,"target_routes":217*40,
-                        "live_verified_routes":0}}
+                        "industry_count":40,"routes":route_count,"target_routes":217*40,
+                        "live_verified_routes":0,
+                        "local_specialist_reference_routes":local_route_count,
+                        "routes_without_local_specialist_reference":route_count-local_route_count,
+                        "international_reference_routes":international_route_count,
+                        "country_local_specialist_route_counts":local_match_counts}}
 
 def classify_tenders(doc, catalog):
     """Read existing public feed only; tags are candidates, not verified sector facts."""
