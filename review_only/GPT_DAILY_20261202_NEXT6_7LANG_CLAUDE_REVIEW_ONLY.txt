@@ -240,6 +240,125 @@
             }
           ]
         }
+      },
+      "IL": {
+        "asof": "2026-12-02",
+        "summary": "2026년 11월 11일 이스라엘 정부는 외교부가 제안한 국가 핵심광물 프로그램 추진을 승인했다. 같은 달 혁신·과학기술부의 2027년 국가 응용연구기금 예비제안은 연구자 11월 18일, 소속기관 11월 25일에 각각 마감돼 12월 2일 기준 신청기간이 종료됐다. 11월 8일 대통령은 가디 아이젠코트에게 신정부 구성 임무를 부여했다.",
+        "leader": "이츠하크 헤르초그 대통령 · 베냐민 네타냐후 현직 총리(11월 8일 가디 아이젠코트에게 신정부 구성 임무 부여, 이후 정부 구성 결과 별도 확인 필요)",
+        "agenda": [
+          "11월 11일 국가 핵심광물 프로그램의 담당부처·기업 참여 방식 조사",
+          "2027년 응용연구기금의 11월 18일·25일 기한 종료를 반영해 차기 공모 확인",
+          "11월 총선 이후 대통령의 정부 구성 위임과 현직 내각의 법적 역할 구분"
+        ],
+        "needs": [
+          "핵심광물 관련 산업·연구 협력 조건과 수출통제 요건 검토",
+          "응용연구기금의 참여 연구기관 적격성과 다음 공식 공모 확인",
+          "총리 및 신정부 구성 상태를 대통령실·총리실 발표로 교차확인"
+        ],
+        "watch": [
+          "핵심광물 국가계획 승인 자체를 조달 발주로 표시 금지",
+          "11월 18일 연구자·25일 기관 예비제안 마감 공고를 현재 접수 중으로 재게시 금지",
+          "11월 8일 정부 구성 임무 위임을 즉시 총리 교체로 오인하지 않도록 모니터링"
+        ],
+        "biz": [
+          {
+            "title": "핵심광물 산업 협력 규정 분석",
+            "fit": "low",
+            "why": "11월 11일 핵심광물 국가프로그램 승인은 산업 전략과 공급망 협력의 방향을 제시하지만 구체적 신규 입찰을 공고하지 않았다.",
+            "target": "이스라엘 산업·외교 관련기관과 적격 공급망 기업",
+            "basis": "https://www.gov.il/en/pages/government-of-israel-approves-fm-sa-ar-s-proposal-for-a-national-critical-minerals-program-11-nov-2026"
+          },
+          {
+            "title": "차기 응용연구 공동과제 사전 준비",
+            "fit": "low",
+            "why": "2027년 국가 응용연구기금 예비신청은 11월 18일·25일 이미 종료돼 현재 지원이 아니라 다음 모집 요건을 분석해야 한다.",
+            "target": "이스라엘 대학·병원·공인 연구소",
+            "basis": "https://www.gov.il/en/pages/call-for-proposals27"
+          },
+          {
+            "title": "핵심광물 연구-산업 컨소시엄 지도",
+            "fit": "low",
+            "why": "정부는 외교부 주도의 관계부처 협력틀을 승인해 광물 공급망 연구 협력 가능성을 시사했지만 업체선정 조건은 아직 따로 확인해야 한다.",
+            "target": "핵심광물 분야 연구기관과 산업기술 파트너",
+            "basis": "https://www.gov.il/en/pages/government-of-israel-approves-fm-sa-ar-s-proposal-for-a-national-critical-minerals-program-11-nov-2026"
+          }
+        ],
+        "risk": {
+          "level": "high",
+          "text": "연구기금 신청마감은 종료됐으며, 핵심광물 정책 승인은 조달·지원금 공고가 아닙니다. 총리·연정 변경도 11월 정부 구성 위임과 혼동해서는 안 됩니다."
+        },
+        "sources": [
+          {
+            "title": "Government of Israel approves FM Sa’ar’s proposal for a national critical minerals program",
+            "url": "https://www.gov.il/en/pages/government-of-israel-approves-fm-sa-ar-s-proposal-for-a-national-critical-minerals-program-11-nov-2026",
+            "publisher": "Israel Ministry of Foreign Affairs · 11 November 2026"
+          },
+          {
+            "title": "Advancing National Applied Research: The National Applied Research Fund Invites Pre-Proposals for 2027",
+            "url": "https://www.gov.il/en/pages/call-for-proposals27",
+            "publisher": "Israel Ministry of Innovation, Science and Technology · 2026"
+          },
+          {
+            "title": "President Herzog Tasks Gadi Eisenkot with Forming a Government",
+            "url": "https://www.president.gov.il/en/president-herzog-tasks-gadi-eisenkot-with-forming-a-government/",
+            "publisher": "Office of the President of Israel · 8 November 2026"
+          },
+          {
+            "title": "Prime Minister’s Office — official site",
+            "url": "https://www.gov.il/en/departments/prime_ministers_office",
+            "publisher": "Government of Israel · current office statements"
+          },
+          {
+            "title": "President of the State of Israel — Isaac Herzog",
+            "url": "https://www.president.gov.il/en/president/",
+            "publisher": "Office of the President of Israel"
+          }
+        ],
+        "_change": "2026년 11월 11일 핵심광물 국가계획 승인과 11월 18일·25일 응용연구기금 마감, 11월 8일 가디 아이젠코트 정부 구성 위임 등 10월 국가요약 이후 새로운 정부 사실과 종료 상태를 반영",
+        "_change_en": "Added 11 Nov critical-minerals government programme, expired 18/25 Nov applied-research deadlines, and 8 Nov Gadi Eisenkot government-formation mandate.",
+        "en": {
+          "asof": "2026-12-02",
+          "summary": "On 11 November 2026 Israel approved a national critical minerals programme. The Ministry of Innovation's 2027 applied-research pre-proposal window had already closed on 18 November for researchers and 25 November for institutions. On 8 November President Herzog tasked Gadi Eisenkot with forming a government, which was not itself an immediate change of prime minister.",
+          "leader": "President Isaac Herzog; incumbent Prime Minister Benjamin Netanyahu (President tasked Gadi Eisenkot with government formation on 8 November; subsequent formation outcome needs separate verification)",
+          "agenda": [
+            "Review responsible agencies and industry participation in the 11 November critical-minerals programme",
+            "Record the expired 18 and 25 November 2027 applied-research pre-proposal deadlines",
+            "Distinguish the post-election formation mandate from the incumbent cabinet's status"
+          ],
+          "needs": [
+            "Confirm critical-mineral research/industry terms and export controls",
+            "Identify eligible domestic institutions and any subsequent official research call",
+            "Corroborate the prime-minister and coalition transition on presidential and PMO records"
+          ],
+          "watch": [
+            "A government critical-minerals programme is not a procurement notice",
+            "The 18/25 November pre-proposal window is closed as of 2 December",
+            "Assigning Gadi Eisenkot to form a government did not itself transfer the PM office"
+          ],
+          "biz": [
+            {
+              "title": "Critical-minerals industry partnership rules",
+              "fit": "low",
+              "why": "The 11 November cross-ministry approval identifies potential supply-chain research areas but publishes no open purchase.",
+              "target": "Israeli industry and foreign-affairs agencies and eligible suppliers",
+              "basis": "https://www.gov.il/en/pages/government-of-israel-approves-fm-sa-ar-s-proposal-for-a-national-critical-minerals-program-11-nov-2026"
+            },
+            {
+              "title": "Next applied-research consortium planning",
+              "fit": "low",
+              "why": "The 2027 national applied-research pre-proposal window ended on 18 and 25 November, so only a subsequent call can be tracked.",
+              "target": "Eligible Israeli universities, hospitals and research institutes",
+              "basis": "https://www.gov.il/en/pages/call-for-proposals27"
+            },
+            {
+              "title": "Critical-minerals research-industry mapping",
+              "fit": "low",
+              "why": "The programme establishes inter-ministerial coordination around critical minerals; project selection and contractor access still require separate evidence.",
+              "target": "Minerals researchers and industrial technology partners",
+              "basis": "https://www.gov.il/en/pages/government-of-israel-approves-fm-sa-ar-s-proposal-for-a-national-critical-minerals-program-11-nov-2026"
+            }
+          ]
+        }
       }
     },
     "tr": {
@@ -301,6 +420,35 @@
             "Consorcios empresariales y académicos irlandeses",
             "CeADAR, IMR y socios industriales"
           ]
+        },
+        "IL": {
+          "s": "El 11 de noviembre de 2026 Israel aprobó un programa nacional de minerales críticos. Las prepropuestas de investigación aplicada para 2027 cerraron el 18 y el 25 de noviembre. El 8 de noviembre el presidente encargó a Gadi Eisenkot formar gobierno, sin cambio automático de primer ministro.",
+          "l": "Presidente Isaac Herzog; primer ministro en funciones Benjamin Netanyahu (formación de gobierno encargada a Gadi Eisenkot)",
+          "a": [
+            "Revisar organismos del programa de minerales críticos",
+            "Registrar los plazos de investigación ya vencidos",
+            "Distinguir formación de gobierno y cargo actual"
+          ],
+          "n": [
+            "Comprobar normas de minerales críticos y exportación",
+            "Identificar próximas convocatorias de investigación",
+            "Verificar el estado del gobierno en fuentes oficiales"
+          ],
+          "b": [
+            "Normas de cooperación en minerales críticos",
+            "Preparación de nuevos consorcios de investigación",
+            "Mapa de vínculos entre minerales e industria"
+          ],
+          "w": [
+            "El programa aprobado el 11 de noviembre marca una política industrial, no una compra abierta.",
+            "Las prepropuestas de 2027 cerraron el 18 y 25 de noviembre; solo cabe vigilar otra convocatoria.",
+            "La coordinación interministerial requiere pruebas específicas de acceso a futuros proyectos."
+          ],
+          "t": [
+            "Organismos industriales y proveedores aptos",
+            "Universidades, hospitales y centros de investigación",
+            "Investigadores de minerales y socios tecnológicos"
+          ]
         }
       },
       "fr": {
@@ -360,6 +508,35 @@
             "PME et exploitations agricoles admissibles",
             "Consortiums irlandais de recherche et d'industrie",
             "CeADAR, IMR et entreprises partenaires"
+          ]
+        },
+        "IL": {
+          "s": "Le 11 novembre 2026, Israël a approuvé un programme national sur les minéraux critiques. Les prépropositions de recherche appliquée 2027 ont fermé les 18 et 25 novembre. Le 8 novembre, le président a chargé Gadi Eisenkot de former un gouvernement, sans changement automatique de Premier ministre.",
+          "l": "Président Isaac Herzog ; Premier ministre en exercice Benjamin Netanyahu (mission de former un gouvernement confiée à Gadi Eisenkot)",
+          "a": [
+            "Examiner les organismes du programme minéral",
+            "Noter les échéances de recherche déjà closes",
+            "Distinguer formation du cabinet et titulaire du poste"
+          ],
+          "n": [
+            "Contrôler les règles sur les minéraux et l'export",
+            "Surveiller les futures sessions de recherche",
+            "Vérifier l'état gouvernemental par sources officielles"
+          ],
+          "b": [
+            "Analyse des partenariats en minéraux critiques",
+            "Préparation du prochain appel de recherche",
+            "Cartographie recherche-industrie minérale"
+          ],
+          "w": [
+            "Le programme du 11 novembre présente une stratégie, pas un appel d'offres.",
+            "Les prépropositions 2027 ont expiré les 18 et 25 novembre ; surveiller uniquement un prochain appel.",
+            "La coordination ministérielle n'atteste pas l'accès d'un fournisseur à un marché concret."
+          ],
+          "t": [
+            "Agences industrielles et fournisseurs admissibles",
+            "Universités, hôpitaux et instituts de recherche",
+            "Chercheurs minéraux et partenaires industriels"
           ]
         }
       },
@@ -421,6 +598,35 @@
             "اتحادات البحث والصناعة الأيرلندية",
             "CeADAR وIMR والشركات الشريكة"
           ]
+        },
+        "IL": {
+          "s": "في 11 نوفمبر 2026 أقرت إسرائيل برنامجًا وطنيًا للمعادن الحيوية. وانتهت مهل طلبات البحث التطبيقي لعام 2027 في 18 و25 نوفمبر. وفي 8 نوفمبر كلف الرئيس غادي آيزنكوت بتشكيل حكومة، دون تغيير تلقائي لرئيس الوزراء.",
+          "l": "الرئيس إسحاق هرتسوغ؛ رئيس الوزراء القائم بنيامين نتنياهو (تكليف غادي آيزنكوت بتشكيل حكومة)",
+          "a": [
+            "مراجعة الجهات المسؤولة عن برنامج المعادن",
+            "توثيق انتهاء مواعيد البحث التطبيقي",
+            "الفصل بين تكليف تشكيل الحكومة والمنصب القائم"
+          ],
+          "n": [
+            "التحقق من ضوابط المعادن والصادرات",
+            "مراقبة الدعوات البحثية المقبلة",
+            "التحقق من تطور الحكومة عبر البيانات الرسمية"
+          ],
+          "b": [
+            "تحليل شراكات المعادن الحيوية",
+            "التحضير لدعوات البحث المقبلة",
+            "رسم خريطة تعاون التعدين والبحث"
+          ],
+          "w": [
+            "إقرار برنامج المعادن في 11 نوفمبر سياسة عامة وليس مناقصة مفتوحة.",
+            "انتهت مواعيد طلبات البحث في 18 و25 نوفمبر ولا يجوز عرضها كفرص تقديم راهنة.",
+            "التنسيق بين الوزارات لا يثبت اختيار الموردين أو طرح العقود."
+          ],
+          "t": [
+            "الجهات الصناعية والموردون المؤهلون",
+            "الجامعات والمستشفيات ومراكز البحث",
+            "باحثو المعادن والشركاء التقنيون"
+          ]
         }
       },
       "vi": {
@@ -480,6 +686,35 @@
             "Doanh nghiệp nhỏ và nông nghiệp Ireland đủ điều kiện",
             "Liên danh nghiên cứu công nghiệp Ireland",
             "CeADAR, IMR và doanh nghiệp đối tác"
+          ]
+        },
+        "IL": {
+          "s": "Ngày 11/11/2026, Israel phê duyệt chương trình khoáng sản thiết yếu quốc gia. Hạn nộp đề xuất sơ bộ nghiên cứu ứng dụng 2027 đã kết thúc ngày 18 và 25/11. Ngày 8/11 Tổng thống giao Gadi Eisenkot thành lập chính phủ, không tự động đổi thủ tướng.",
+          "l": "Tổng thống Isaac Herzog; Thủ tướng đương nhiệm Benjamin Netanyahu (Gadi Eisenkot được giao lập chính phủ)",
+          "a": [
+            "Xác minh cơ quan quản lý chương trình khoáng sản",
+            "Đánh dấu hai hạn nghiên cứu đã đóng",
+            "Phân biệt nhiệm vụ lập chính phủ với chức vụ hiện tại"
+          ],
+          "n": [
+            "Kiểm tra quy định khoáng sản và xuất khẩu",
+            "Tìm đợt nghiên cứu mới sau hạn đã qua",
+            "Đối chiếu tình trạng chính phủ trên trang chính thức"
+          ],
+          "b": [
+            "Phân tích hợp tác khoáng sản thiết yếu",
+            "Chuẩn bị liên danh nghiên cứu kỳ sau",
+            "Bản đồ liên kết khoáng sản và công nghiệp"
+          ],
+          "w": [
+            "Chương trình ngày 11/11 là chính sách, không chứng minh gói thầu mở.",
+            "Hai hạn 18/11 và 25/11 đã qua nên không quảng bá là đang nhận hồ sơ.",
+            "Phối hợp liên bộ chưa xác nhận lựa chọn doanh nghiệp hoặc điều kiện hợp đồng."
+          ],
+          "t": [
+            "Cơ quan công nghiệp và nhà cung cấp đủ điều kiện",
+            "Đại học, bệnh viện và viện nghiên cứu",
+            "Nhà nghiên cứu khoáng sản và đối tác kỹ thuật"
           ]
         }
       },
@@ -541,6 +776,35 @@
             "Konsorsium riset dan industri Irlandia",
             "CeADAR, IMR dan mitra bisnis"
           ]
+        },
+        "IL": {
+          "s": "Pada 11 November 2026 Israel menyetujui program nasional mineral kritis. Tenggat prakualifikasi riset terapan 2027 pada 18 dan 25 November telah berakhir. Pada 8 November Presiden menugaskan Gadi Eisenkot membentuk pemerintahan, tidak otomatis mengganti perdana menteri.",
+          "l": "Presiden Isaac Herzog; Perdana Menteri yang menjabat Benjamin Netanyahu (Gadi Eisenkot ditugasi membentuk pemerintahan)",
+          "a": [
+            "Kajian instansi program mineral kritis",
+            "Catat berakhirnya tenggat riset terapan",
+            "Bedakan tugas membentuk kabinet dan jabatan saat ini"
+          ],
+          "n": [
+            "Periksa aturan mineral dan ekspor",
+            "Lacak pengumuman riset berikutnya",
+            "Verifikasi status pemerintahan dari situs resmi"
+          ],
+          "b": [
+            "Aturan kemitraan mineral kritis",
+            "Persiapan konsorsium riset lanjutan",
+            "Pemetaan kerja sama riset dan mineral"
+          ],
+          "w": [
+            "Persetujuan program 11 November adalah kebijakan, bukan tender terbuka.",
+            "Prausulan riset telah ditutup pada 18 dan 25 November; tunggu panggilan baru.",
+            "Koordinasi antarkementerian belum menetapkan akses pemasok ke proyek tertentu."
+          ],
+          "t": [
+            "Instansi industri serta pemasok yang memenuhi syarat",
+            "Universitas, rumah sakit dan lembaga penelitian",
+            "Peneliti mineral dan mitra teknologi"
+          ]
         }
       }
     },
@@ -562,7 +826,7 @@
     "status": "REVIEW_ONLY_PARTIAL_NEXT6",
     "publication": "NOT_EXECUTED",
     "quality": "SOURCE_AND_NATIVE_TRANSLATION_FINAL_QA_PENDING",
-    "country_count": 2,
+    "country_count": 3,
     "expected_next6": [
       "FI",
       "IE",
