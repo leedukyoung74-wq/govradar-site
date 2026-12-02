@@ -1,0 +1,168 @@
+{
+  "schema": 1,
+  "status": "TARGET_REQUIREMENTS_NOT_COVERAGE",
+  "dimensions": [
+    {
+      "id": "market_size",
+      "ko": "시장 규모",
+      "source_type": "national_statistics",
+      "cadence": "annual"
+    },
+    {
+      "id": "growth",
+      "ko": "산업 성장률",
+      "source_type": "national_statistics",
+      "cadence": "quarterly"
+    },
+    {
+      "id": "policy",
+      "ko": "산업정책",
+      "source_type": "government",
+      "cadence": "daily"
+    },
+    {
+      "id": "budget",
+      "ko": "정부 예산",
+      "source_type": "government",
+      "cadence": "daily_change"
+    },
+    {
+      "id": "grant",
+      "ko": "지원금",
+      "source_type": "government",
+      "cadence": "daily"
+    },
+    {
+      "id": "public_tender",
+      "ko": "공공입찰",
+      "source_type": "procurement",
+      "cadence": "6h"
+    },
+    {
+      "id": "private_tender",
+      "ko": "민간입찰",
+      "source_type": "company",
+      "cadence": "daily"
+    },
+    {
+      "id": "strategic_project",
+      "ko": "국가 전략사업",
+      "source_type": "government",
+      "cadence": "daily"
+    },
+    {
+      "id": "mega_project",
+      "ko": "메가·기가 프로젝트",
+      "source_type": "government",
+      "cadence": "daily"
+    },
+    {
+      "id": "major_company",
+      "ko": "주요 기업",
+      "source_type": "company_register",
+      "cadence": "weekly"
+    },
+    {
+      "id": "sme_startup",
+      "ko": "중소기업·스타트업",
+      "source_type": "company_register",
+      "cadence": "weekly"
+    },
+    {
+      "id": "buyer",
+      "ko": "해외 바이어",
+      "source_type": "company",
+      "cadence": "weekly"
+    },
+    {
+      "id": "supplier",
+      "ko": "공급·제조사",
+      "source_type": "company",
+      "cadence": "weekly"
+    },
+    {
+      "id": "imports",
+      "ko": "수입 품목",
+      "source_type": "customs",
+      "cadence": "monthly"
+    },
+    {
+      "id": "exports",
+      "ko": "수출 품목",
+      "source_type": "customs",
+      "cadence": "monthly"
+    },
+    {
+      "id": "technology",
+      "ko": "기술 동향",
+      "source_type": "patent_research",
+      "cadence": "weekly"
+    },
+    {
+      "id": "investment",
+      "ko": "투자 유치",
+      "source_type": "investment_agency",
+      "cadence": "daily"
+    },
+    {
+      "id": "industrial_zone",
+      "ko": "산업단지·특구",
+      "source_type": "government",
+      "cadence": "weekly"
+    },
+    {
+      "id": "regulation",
+      "ko": "법률·규제·인증",
+      "source_type": "official_gazette",
+      "cadence": "daily"
+    },
+    {
+      "id": "tax_tariff",
+      "ko": "세금·관세",
+      "source_type": "customs",
+      "cadence": "daily_change"
+    },
+    {
+      "id": "association",
+      "ko": "산업협회·기관",
+      "source_type": "association",
+      "cadence": "monthly"
+    },
+    {
+      "id": "event",
+      "ko": "전시회·포럼",
+      "source_type": "organizer",
+      "cadence": "weekly"
+    },
+    {
+      "id": "supply_chain",
+      "ko": "공급망",
+      "source_type": "official_trade",
+      "cadence": "daily"
+    },
+    {
+      "id": "news",
+      "ko": "산업 뉴스",
+      "source_type": "publisher",
+      "cadence": "6h"
+    },
+    {
+      "id": "risk",
+      "ko": "산업 위험",
+      "source_type": "official_alert",
+      "cadence": "1h"
+    }
+  ],
+  "policy": {
+    "target_countries": 193,
+    "target_regions": 24,
+    "target_sectors": 40,
+    "default_status": "MISSING_EVIDENCE",
+    "paid_api": false,
+    "auto_purchase": false,
+    "source_recheck_days": 3,
+    "independent_review_required": true,
+    "company_data": "PUBLIC_BUSINESS_RECORDS_ONLY",
+    "no_parent_substitution": true
+  }
+}
