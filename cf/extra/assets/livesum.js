@@ -5,6 +5,16 @@
   var L = (document.documentElement.lang || "ko").slice(0, 2), KO = L === "ko";
   var T = KO ? { h: "지금 상황 — 자동 갱신", upd: "해설 갱신", chk: "공식 자료 확인", more: "실시간 상황판에서 전체 보기 →", dis: "최근 재난·감염병 (공식 기관)", lv: { war: "전쟁", tension: "긴장", watch: "관찰", high: "높음" } }
     : { h: "Situation now — updated automatically", upd: "Briefing updated", chk: "Official data checked", more: "See everything on the live board →", dis: "Latest disasters and outbreaks (official agencies)", lv: { war: "War", tension: "Tension", watch: "Watch", high: "High" } };
+  var DELAYED_LABEL = {
+    ko: "일부 공식기관 자료 갱신 지연",
+    en: "Some official-source updates delayed",
+    es: "Actualización retrasada de algunas fuentes oficiales",
+    fr: "Mise à jour retardée de certaines sources officielles",
+    ar: "تأخر تحديث بعض المصادر الرسمية",
+    vi: "Một số nguồn chính thức cập nhật chậm",
+    id: "Pembaruan beberapa sumber resmi tertunda"
+  };
+  var SRC_LABEL = { usgs: "USGS", gdacs: "GDACS", eonet: "NASA EONET", who: "WHO", cneos: "NASA JPL" };
   var LIVE = KO ? "/live/" : "/live/" + L + "/";
   function e(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function fl(c) { return c && c.length === 2 ? String.fromCodePoint.apply(null, c.split("").map(function (x) { return 127397 + x.charCodeAt(0); })) : "🌐"; }
@@ -16,7 +26,15 @@
   function draw(el, H) {
     var hot = (H.hotspots || []).map(function (h) { return '<li><span class="lv' + (h.level === "war" ? "" : " t") + '">' + e(T.lv[h.level] || h.level) + '</span><b>' + fl(h.iso) + " " + e(pick(h, "")) + '</b>' + e(pick(h, "status")) + '</li>'; }).join("");
     var dis = (H.disasters || []).filter(function (d) { return d.kind !== "asteroid"; }).slice(0, 6).map(function (d) { return '<li>' + e(d.date) + " · " + fl(d.iso) + " " + (d.url ? '<a href="' + e(d.url) + '" target="_blank" rel="noopener">' + e(pick(d, "")) + '</a>' : e(pick(d, ""))) + '</li>'; }).join("");
-    el.innerHTML = '<div class="in"><h3><i></i>' + e(T.h) + '</h3><p class="m">' + e(T.upd) + " " + e((H.editorial_updated || H.updated || "").replace("T", " ")) + " · " + e(T.chk) + " " + e((H.checked || "").replace("T", " ")) + " KST</p>" +
+    // A fresh aggregate checked timestamp is not proof every provider succeeded.
+    // Render a 7-locale warning even when that provider's old event is outside
+    // the six preview cards, using a fixed allowlist of original agencies.
+    var bad = Array.isArray(H.disasters_degraded_sources) ? H.disasters_degraded_sources : [];
+    var lag = bad.filter(function (s) {
+      return Object.prototype.hasOwnProperty.call(SRC_LABEL, s);
+    }).map(function (s) { return SRC_LABEL[s]; }).join(", ");
+    var agencyNote = lag ? " · " + e(DELAYED_LABEL[L] || DELAYED_LABEL.en) + " (" + e(lag) + ")" : "";
+    el.innerHTML = '<div class="in"><h3><i></i>' + e(T.h) + '</h3><p class="m">' + e(T.upd) + " " + e((H.editorial_updated || H.updated || "").replace("T", " ")) + " · " + e(T.chk) + " " + e((H.checked || "").replace("T", " ")) + " KST" + agencyNote + "</p>" +
       '<p class="s">' + e(KO ? H.summary_ko : H.summary_en) + '</p><ul>' + hot + '</ul>' + (dis ? '<h4>' + e(T.dis) + '</h4><ul>' + dis + '</ul>' : "") + '<a class="go" href="' + LIVE + '">' + e(T.more) + '</a></div>';
   }
   function go() {

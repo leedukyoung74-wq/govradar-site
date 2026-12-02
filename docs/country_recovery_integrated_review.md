@@ -1,0 +1,10 @@
+# Country recovery integrated review
+- PRs #436, #440, #441, #442 are consolidated here. Do not merge overlapping drafts separately without reviewing the combined diff.
+- Existing quality checks and transient-network retry logic are both preserved.
+- On an authorized local workstation, export the existing GPT_DAILY Google Doc to private UTF-8 text. Keep it outside any public Git worktree. A restricted existing private directory is required (on Unix mode 0700; on Windows the operator must verify ACLs).
+- Run `python tools/country_private_intake.py <private-document.txt> --private-dir <restricted-directory>`. This is structural QA only, with no key or network. HOLD_REVIEW is not publication readiness.
+- Independent reviewers must compare the actual official sources, all translations and leader information, and confirm release authorization. Keep the local review JSON private: input_sha256 from the audit, reviewer identifier, reviewed_date (KST), countries mapping ISO to source_content, translation_content, leader and release_authorization each PASS. This is an operator attestation, not a cryptographic signature; access control must be enforced outside this script.
+- Only after approval, use the same input and add `--prepare-encrypted --review <private-review.json> --key-file <existing-authorized-key-file>`. Existing AES-GCM iv/c/n format; encrypted output remains in the private directory. No network or push. Do not paste a production key into chat or CI.
+- Validate compatibility with existing authorized vault and overlay on an isolated copy before approved handoff. Never send raw inputs, logs, or member data to public GitHub.
+- Use existing country_release_proof manifest and compare on approved staged public files and public snapshots. This is not independent content QA or actual browser verification.
+- Not implemented: remote Drive export credential, trusted scheduler, authorized transfer, production key management, public HTTP readback, deploy/rollback. Existing publisher and payment flags remain unchanged.
