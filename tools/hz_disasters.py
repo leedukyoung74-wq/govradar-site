@@ -105,7 +105,7 @@ def main():
             ko = f'{x.get("src")}: {KO[k]} — {t}'
             en = f'{x.get("src")}: {t}'
             if usgs_flag:
-                ko += " [USGS 해양 지진 플래그 · 현재 쓰나미 경보 아님 · 공식 경보 상태 별도 확인]"
+                ko += " [USGS 쓰나미 검토 플래그는 경보가 아님 · 현재 경보 상태는 공식 기관에서 별도 확인]"
                 en += " [USGS oceanic-event flag, not an active tsunami warning; check official alerts]"
             delayed = agency_health[src]["status"] != "PASS"
             last_ok = agency_health[src]["last_ok"]
