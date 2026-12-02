@@ -7,7 +7,7 @@ NOAA SWPC space-weather scales.
 A source that fails keeps its last good items and is marked ok=false with its last success time,
 so the site can say "delayed" instead of showing old data as new.
 """
-import json, os, re, sys, time, urllib.error, urllib.request, datetime as dt, xml.etree.ElementTree as ET
+import json, os, re, sys, time, tempfile, urllib.error, urllib.request, datetime as dt, xml.etree.ElementTree as ET
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data_branch", "hz", "official.json")
@@ -149,6 +149,31 @@ def swpc():
             "url": "https://www.swpc.noaa.gov/"}
 
 
+def _atomic_save(snapshot):
+    """Replace the prior official JSON only after a complete flushed write.
+
+    A runner crash or filesystem error before os.replace must not truncate
+    the last-good six-agency snapshot. Keep staging files in the same folder.
+    """
+    folder = os.path.dirname(OUT)
+    os.makedirs(folder, exist_ok=True)
+    temp_path = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w", encoding="utf-8", prefix=".official-",
+            suffix=".tmp", dir=folder, delete=False
+        ) as fp:
+            temp_path = fp.name
+            json.dump(snapshot, fp, ensure_ascii=False, separators=(",", ":"))
+            fp.flush()
+            os.fsync(fp.fileno())
+        os.replace(temp_path, OUT)
+        temp_path = None
+    finally:
+        if temp_path and os.path.exists(temp_path):
+            os.unlink(temp_path)
+
+
 def main():
     try:
         old = json.load(open(OUT))
@@ -179,8 +204,7 @@ def main():
             if isinstance(e, urllib.error.HTTPError):
                 res["sources"][name]["http_status"] = e.code
             print(f"{name} failed: {type(e).__name__}" + (f" HTTP {e.code}" if isinstance(e, urllib.error.HTTPError) else ""), file=sys.stderr)
-    os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    json.dump(res, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
+    _atomic_save(res)
     ok = sum(1 for s in res["sources"].values() if s["ok"])
     print(f"official feed: {ok}/6 sources ok, " + ", ".join(f"{k} {v['n']}" for k, v in res["sources"].items()))
     # A partial refresh is not a successful all-provider collection. The
