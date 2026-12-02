@@ -1198,6 +1198,9 @@ def build():
         json.dump(COUNTRY_NEWS_COVERAGE, _news_report, ensure_ascii=False, indent=2)
     with open(OUT + "/data/news-supplemental-sources.json", "w", encoding="utf-8") as _f:
         json.dump({"status":"REFERENCE_LINKS_ONLY","entries":NEWS_SUPPLEMENT}, _f, ensure_ascii=False, indent=2)
+    from news_reference_directory import make as _make_news_directory
+    with open(OUT + "/data/news-reference-directory.json", "w", encoding="utf-8") as _f:
+        json.dump(_make_news_directory(ROOT), _f, ensure_ascii=False, separators=(",",":"))
     with open(OUT + "/data/environment-weather-emergency-coverage.json", "w", encoding="utf-8") as _f:
         json.dump(EWE_COVERAGE, _f, ensure_ascii=False, indent=2)
     with open(OUT + "/data/environment-weather-emergency-directory.json", "w", encoding="utf-8") as _f:

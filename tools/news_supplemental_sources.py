@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 from country_news_sources import safe_url
-SCOPES={"external_country_specialist","diaspora_specialist","official_statement","aggregator_not_independent","publisher_identity_only","regional_external_publisher","regional_news_association"}
+SCOPES={"external_country_specialist","diaspora_specialist","official_statement","aggregator_not_independent","publisher_identity_only","regional_external_publisher","regional_news_association","country_focused_unverified_publisher"}
 def load(root):
     root=Path(root)
     d=json.loads((root/"src/news_supplemental_sources.json").read_text(encoding="utf-8"))

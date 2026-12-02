@@ -32,7 +32,7 @@ def main():
             if "<head" not in s: continue
             t = OLD.sub("", s)
             t = re.sub(r'(<head\b[^>]*>)', lambda m: m.group(1) + ICON, t, count=1)
-            mc = re.search(r'data-iso="([A-Z]{2})"', t)
+            mc = re.search(r'data-iso="([A-Z]{2}(?:-[A-Z0-9]{2,6})?)"', t)
             if mc and '<section class="glance">' in t and "data-newsbox" not in t:
                 t = t.replace('<section class="glance">', f'<div data-newsbox="c:{mc.group(1)}" data-n="8" style="margin:8px 0 34px"></div><section class="glance">', 1)
             rel = os.path.relpath(p, PUB).replace(os.sep, "/")
@@ -50,7 +50,7 @@ def main():
                 t = t.replace("</body>", '<script src="/assets/livesum.js" defer></script></body>', 1)
             if "data-newsbox" in t and "/assets/newsbox.js" not in t and "</body>" in t:
                 t = t.replace("</body>", '<script src="/assets/newsbox.js" defer></script></body>', 1)
-            if 'data-newsbox="c:' in t and "/assets/cfacts.js" not in t and "</body>" in t:  # 나라 페이지: 무료 공개 자료 자동 지표 (2026-11-29)
+            if re.search(r'data-newsbox="c:[A-Z]{2}"', t) and "/assets/cfacts.js" not in t and "</body>" in t:  # 나라 페이지: 무료 공개 자료 자동 지표 (2026-11-29)
                 t = t.replace("</body>", '<script src="/assets/cfacts.js" defer></script></body>', 1)
             if "/assets/flagfix.js" not in t and "default-src 'none'" not in t:  # 엄격한 보안 정책 페이지(고객지원)는 국기 꾸밈 생략
                 t = t.replace("</head>", FLAG + "</head>", 1) if "</head>" in t else t

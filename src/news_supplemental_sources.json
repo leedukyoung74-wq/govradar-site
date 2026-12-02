@@ -70,6 +70,12 @@
         "scope": "regional_news_association",
         "url": "https://pina.com.fj/",
         "access": "not_live_feed_verified"
+      },
+      {
+        "name": "Tungaru Press",
+        "scope": "country_focused_unverified_publisher",
+        "url": "https://www.tungarupress.com/channels/local-news",
+        "access": "not_live_feed_verified"
       }
     ],
     "NR": [
@@ -95,6 +101,12 @@
         "name": "PINA",
         "scope": "regional_news_association",
         "url": "https://pina.com.fj/",
+        "access": "not_live_feed_verified"
+      },
+      {
+        "name": "Naoero Bulletin 2026",
+        "scope": "official_statement",
+        "url": "https://www.nauru.gov.nr/government-information-office/naoero-bulletin/naoero-bulletin-2026.aspx",
         "access": "not_live_feed_verified"
       }
     ],
@@ -150,6 +162,12 @@
         "scope": "regional_news_association",
         "url": "https://pina.com.fj/",
         "access": "not_live_feed_verified"
+      },
+      {
+        "name": "Micronesia Sun",
+        "scope": "regional_external_publisher",
+        "url": "https://micronesiasun.com/",
+        "access": "not_live_feed_verified"
       }
     ],
     "FM": [
@@ -189,6 +207,12 @@
         "name": "PINA",
         "scope": "regional_news_association",
         "url": "https://pina.com.fj/",
+        "access": "not_live_feed_verified"
+      },
+      {
+        "name": "Micronesia Sun",
+        "scope": "regional_external_publisher",
+        "url": "https://micronesiasun.com/",
         "access": "not_live_feed_verified"
       }
     ]
