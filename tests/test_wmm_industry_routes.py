@@ -16,6 +16,20 @@ class IndustryRoutingTests(unittest.TestCase):
         self.assertEqual(c["coverage"]["target_routes"],8680)
         self.assertEqual(c["coverage"]["region_pending"],1)
         self.assertEqual(c["coverage"]["live_verified_routes"],0)
+    def test_country_sector_candidate_coverage_is_explicit_not_fabricated(self):
+        c=self.catalog
+        report=c["coverage"]
+        matches=report["country_local_specialist_route_counts"]
+        self.assertEqual(len(matches),216)
+        self.assertEqual(set(matches),set(c["countries"]))
+        self.assertEqual(sum(matches.values()),report["local_specialist_reference_routes"])
+        self.assertEqual(report["local_specialist_reference_routes"]
+                         +report["routes_without_local_specialist_reference"],8640)
+        self.assertEqual(report["international_reference_routes"],sum(
+            bool(t["international_references"])
+            for row in c["countries"].values() for t in row["industries"]))
+        self.assertTrue(all(0<=x<=40 for x in matches.values()))
+        self.assertEqual(report["live_verified_routes"],0)
     def test_every_route_is_unique_scoped_and_unverified(self):
         c=self.catalog
         for iso,row in c["countries"].items():
