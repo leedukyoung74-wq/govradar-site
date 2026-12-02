@@ -42,7 +42,9 @@ class StaticTodayFreshnessTests(unittest.TestCase):
                         self.assertIn('id="td-up"', html)
                         self.assertIn("2026-12-02 05:46 UTC", html)
                         self.assertIn(P3.TD[lang][13], html)
-                        self.assertIn(P3._json.dumps({lang:"test"}).split(':"')[0][:1] or "", html)
+                        explanation = html.split('id="td-up">', 1)[1].split("</p>", 1)[0]
+                        self.assertTrue(len(explanation) > len("2026-12-02 05:46 UTC") + 15)
+                        self.assertIn(" · ", explanation)
 
     def test_same_day_static_html_preserves_fresh_counters(self):
         old = {"new": 119, "urgent": 228}
