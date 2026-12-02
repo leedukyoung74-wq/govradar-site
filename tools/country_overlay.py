@@ -60,7 +60,15 @@ def apply_row(iso, value, tr, day):
         with tempfile.TemporaryDirectory() as t:
             a = Path(t) / "d1.json"
             a.write_text(json.dumps({iso:value}, ensure_ascii=False), encoding="utf-8")
-            subprocess.run([sys.executable, os.path.join(ROOT, "tools", "country_import.py"), str(a)], check=True, env={**os.environ, "CI_DATE": day}, stdout=subprocess.DEVNULL)
+            importer = subprocess.run(
+                [sys.executable, os.path.join(ROOT, "tools", "country_import.py"), str(a)],
+                check=True, env={**os.environ, "CI_DATE": day},
+                stdout=subprocess.PIPE, text=True)
+            # The importer is intentionally fail-closed on date-only submissions.
+            # A successful SKIP must not trigger translation writes or a
+            # misleading LOCAL_READBACK_MISMATCH / BLOCKED_ROW.
+            if f"{iso} SKIP_NO_SUBSTANTIVE_CHANGE" in importer.stdout.splitlines():
+                return "SKIPPED_NO_SUBSTANTIVE_CHANGE"
             for lang in LANGS:
                 b = Path(t) / ("tr_" + lang + ".json")
                 b.write_text(json.dumps({iso:tr[lang][iso]}, ensure_ascii=False), encoding="utf-8")
