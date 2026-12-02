@@ -1,4 +1,5 @@
 import sys,unittest
+from urllib.error import HTTPError, URLError
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"tools"))
@@ -33,5 +34,66 @@ class IndustryWDITests(unittest.TestCase):
         self.assertEqual(second["indicators"][code]["status"],"DELAYED")
         self.assertEqual(first["indicators"][code]["observations"],second["indicators"][code]["observations"])
         self.assertEqual(first["indicators"][code]["last_success"],second["indicators"][code]["last_success"])
+    def test_transient_503_once_then_recovered_with_provenance(self):
+        code=next(iter(INDICATORS))
+        calls=[]
+        waits=[]
+        def fetch(_):
+            calls.append(True)
+            if len(calls)==1:
+                raise HTTPError(endpoint(code),503,"temporary",None,None)
+            return sample(code,value=7.5)
+        out=collect({"KOR":"KR"},fetch=fetch,pause=waits.append,limit=1)
+        row=out["indicators"][code]
+        self.assertEqual(out["successful_indicators"],1)
+        self.assertEqual(row["status"],"SOURCE_RESPONSE_OK")
+        self.assertEqual(row["attempts"],2)
+        self.assertEqual(row["observations"]["KR"]["value"],7.5)
+        self.assertEqual(waits,[2])
+        self.assertEqual(len(calls),2)
+    def test_persistent_503_stays_failed_not_fake_success(self):
+        code=next(iter(INDICATORS))
+        calls=[]
+        def fetch(_):
+            calls.append(1)
+            raise HTTPError(endpoint(code),503,"unavailable",None,None)
+        out=collect({"KOR":"KR"},fetch=fetch,pause=lambda _:None,limit=1)
+        row=out["indicators"][code]
+        self.assertEqual(out["successful_indicators"],0)
+        self.assertEqual(row["status"],"FAILED")
+        self.assertEqual(row["attempts"],2)
+        self.assertEqual(row["error"],"HTTPError")
+        self.assertEqual(row["http_status"],503)
+        self.assertEqual(len(calls),2)
+    def test_non_retriable_404_or_bad_schema_not_replayed(self):
+        code=next(iter(INDICATORS))
+        for cause in ("404","schema"):
+            calls=[]
+            def fetch(_):
+                calls.append(1)
+                if cause=="404":
+                    raise HTTPError(endpoint(code),404,"unknown",None,None)
+                return {"error":"invalid source response"}
+            out=collect({"KOR":"KR"},fetch=fetch,pause=lambda _:None,limit=1)
+            row=out["indicators"][code]
+            self.assertEqual(row["status"],"FAILED")
+            self.assertEqual(row["attempts"],1)
+            self.assertEqual(len(calls),1)
+    def test_timeout_retry_does_not_advance_old_success_on_failure(self):
+        code=next(iter(INDICATORS))
+        original=collect({"KOR":"KR"},fetch=lambda _:sample(code,value=1),
+                         pause=lambda _:None,limit=1)
+        tries=[]
+        def timed_out(_):
+            tries.append(1)
+            raise TimeoutError("fixture")
+        updated=collect({"KOR":"KR"},old=original,fetch=timed_out,
+                        pause=lambda _:None,limit=1)
+        row=updated["indicators"][code]
+        self.assertEqual(updated["successful_indicators"],0)
+        self.assertEqual(row["status"],"DELAYED")
+        self.assertEqual(row["observations"],original["indicators"][code]["observations"])
+        self.assertEqual(row["last_success"],original["indicators"][code]["last_success"])
+        self.assertEqual(len(tries),2)
     def test_request_allowlist(self):
         with self.assertRaises(ValueError): endpoint("https://invalid.example")
