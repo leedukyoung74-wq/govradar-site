@@ -1,0 +1,62 @@
+name: WMM Industry official statistics smoke (NO DEPLOY)
+on:
+  pull_request:
+    branches: [src]
+    paths:
+      - 'tools/wmm_industry_wdi.py'
+      - 'tests/test_wmm_industry_wdi.py'
+      - 'tools/wmm_industry_evidence.py'
+      - 'tests/test_wmm_industry_evidence.py'
+      - 'src/wmm_industry_i18n.json'
+      - '.github/workflows/wmm_industry_statistics.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '17 21 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: wmm-industry-statistics-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  official-statistics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Offline tests
+        run: python3 -m unittest discover -s tests -p 'test_wmm_industry*.py' -v
+      - name: Fetch official public WDI observations without API key
+        run: python3 tools/wmm_industry_wdi.py --output "$RUNNER_TEMP/wmm-industry-statistics.json"
+      - name: Join WDI source observations into 8,640 country-sector review pairs (NO PUBLISH)
+        run: |
+          python3 tools/wmm_industry_evidence.py \
+            --statistics "$RUNNER_TEMP/wmm-industry-statistics.json" \
+            --output "$RUNNER_TEMP/wmm-country-sector-review.json"
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          f = Path(os.environ["RUNNER_TEMP"]) / "wmm-country-sector-review.json"
+          o = json.loads(f.read_text(encoding="utf-8"))
+          c = o["coverage"]
+          assert o["status"] == "OFFLINE_REVIEW_NOT_PUBLISHED"
+          assert (c["countries"], c["regions"], c["industry_count"]) == (193, 23, 40)
+          assert c["country_sector_pairs"] == 8640
+          assert c["independent_verified_sector_pairs"] == 0
+          assert c["pairs_with_official_wdi_context"] + c["pairs_without_wdi_context"] == 8640
+          print("PASS: 8,640 country-sector source-context pairs; 0 independent fact checks; no publish")
+          PY
+      - name: Retain source and country-sector evidence for review, not publication
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wmm-industry-statistics
+          path: |
+            ${{ runner.temp }}/wmm-industry-statistics.json
+            ${{ runner.temp }}/wmm-country-sector-review.json
+          if-no-files-found: warn
+          retention-days: 3
