@@ -11,7 +11,8 @@ import json, os, re, sys, time, tempfile, urllib.error, urllib.request, datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data_branch", "hz", "official.json")
-ISO3 = json.load(open(os.path.join(ROOT, "tools", "iso3.json")))
+with open(os.path.join(ROOT, "tools", "iso3.json"), "r", encoding="utf-8") as fp:
+    ISO3 = json.load(fp)
 KST = dt.timezone(dt.timedelta(hours=9))
 NOW = dt.datetime.now(dt.timezone.utc)
 UA = {"User-Agent": "GOV-RADAR-feed/1.0 (leedukyoung74@gmail.com)"}
