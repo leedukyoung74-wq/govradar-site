@@ -74,5 +74,10 @@ class DisasterSourceFreshness(unittest.TestCase):
         self.assertFalse(good["source_delayed"])
         self.assertNotIn("update delayed",good["en"])
 
+    def test_missing_swpc_heartbeat_is_degraded(self):
+        doc=audit(False)
+        self.assertEqual(doc["disasters_source_health"]["swpc"]["status"],"DELAYED")
+        self.assertIn("swpc",doc["disasters_degraded_sources"])
+
 if __name__=="__main__":
     unittest.main()

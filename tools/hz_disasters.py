@@ -71,7 +71,8 @@ def main():
     p = os.path.join(HZ, "hazards.json")
     hz = json.load(open(p, encoding="utf-8"))
     out, seen = [], set()
-    agency_sources = ("usgs", "gdacs", "eonet", "who", "cneos")
+    # Also report NOAA SWPC heartbeat even though it has no disaster cards.
+    agency_sources = ("usgs", "gdacs", "eonet", "who", "cneos", "swpc")
     agency_health = {}
     for src in agency_sources:
         info = (off.get("sources") or {}).get(src)
