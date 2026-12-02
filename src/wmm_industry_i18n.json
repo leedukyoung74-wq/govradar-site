@@ -1,0 +1,293 @@
+{
+  "schema": 1,
+  "status": "DRAFT_TRANSLATION_PENDING_INDEPENDENT_REVIEW",
+  "languages": [
+    "es",
+    "fr",
+    "ar",
+    "vi",
+    "id"
+  ],
+  "sector_labels": {
+    "10": {
+      "es": "Construcción e ingeniería civil",
+      "fr": "Construction et génie civil",
+      "ar": "البناء والهندسة المدنية",
+      "vi": "Xây dựng và kỹ thuật dân dụng",
+      "id": "Konstruksi dan teknik sipil"
+    },
+    "11": {
+      "es": "Arquitectura y desarrollo urbano",
+      "fr": "Architecture et aménagement urbain",
+      "ar": "العمارة والتطوير الحضري",
+      "vi": "Kiến trúc và phát triển đô thị",
+      "id": "Arsitektur dan pengembangan perkotaan"
+    },
+    "12": {
+      "es": "Carreteras y ferrocarriles",
+      "fr": "Routes et chemins de fer",
+      "ar": "الطرق والسكك الحديدية",
+      "vi": "Đường bộ và đường sắt",
+      "id": "Jalan raya dan perkeretaapian"
+    },
+    "13": {
+      "es": "Aviación y espacio",
+      "fr": "Aviation et spatial",
+      "ar": "الطيران والفضاء",
+      "vi": "Hàng không và vũ trụ",
+      "id": "Penerbangan dan antariksa"
+    },
+    "14": {
+      "es": "Transporte marítimo, puertos y construcción naval",
+      "fr": "Transport maritime, ports et construction navale",
+      "ar": "النقل البحري والموانئ وبناء السفن",
+      "vi": "Vận tải biển, cảng và đóng tàu",
+      "id": "Pelayaran, pelabuhan, dan galangan kapal"
+    },
+    "15": {
+      "es": "Automoción y movilidad",
+      "fr": "Automobile et mobilité",
+      "ar": "السيارات والتنقل",
+      "vi": "Ô tô và giao thông thông minh",
+      "id": "Otomotif dan mobilitas"
+    },
+    "16": {
+      "es": "Maquinaria y equipos industriales",
+      "fr": "Machines et équipements industriels",
+      "ar": "الآلات والمعدات الصناعية",
+      "vi": "Máy móc và thiết bị công nghiệp",
+      "id": "Mesin dan peralatan industri"
+    },
+    "17": {
+      "es": "Acero, materiales y productos químicos",
+      "fr": "Acier, matériaux et chimie",
+      "ar": "الصلب والمواد والكيماويات",
+      "vi": "Thép, vật liệu và hóa chất",
+      "id": "Baja, material, dan bahan kimia"
+    },
+    "18": {
+      "es": "Semiconductores y electrónica",
+      "fr": "Semi-conducteurs et électronique",
+      "ar": "أشباه الموصلات والإلكترونيات",
+      "vi": "Bán dẫn và điện tử",
+      "id": "Semikonduktor dan elektronika"
+    },
+    "19": {
+      "es": "TIC y centros de datos",
+      "fr": "TIC et centres de données",
+      "ar": "تقنية المعلومات والاتصالات ومراكز البيانات",
+      "vi": "CNTT, viễn thông và trung tâm dữ liệu",
+      "id": "TIK dan pusat data"
+    },
+    "20": {
+      "es": "IA, robótica y automatización",
+      "fr": "IA, robotique et automatisation",
+      "ar": "الذكاء الاصطناعي والروبوتات والأتمتة",
+      "vi": "AI, robot và tự động hóa",
+      "id": "AI, robotika, dan otomasi"
+    },
+    "21": {
+      "es": "Finanzas y banca",
+      "fr": "Finance et banque",
+      "ar": "التمويل والمصارف",
+      "vi": "Tài chính và ngân hàng",
+      "id": "Keuangan dan perbankan"
+    },
+    "22": {
+      "es": "Seguros",
+      "fr": "Assurance",
+      "ar": "التأمين",
+      "vi": "Bảo hiểm",
+      "id": "Asuransi"
+    },
+    "23": {
+      "es": "Bienes inmuebles",
+      "fr": "Immobilier",
+      "ar": "العقارات",
+      "vi": "Bất động sản",
+      "id": "Properti"
+    },
+    "24": {
+      "es": "Hotelería y turismo",
+      "fr": "Hôtellerie et tourisme",
+      "ar": "الضيافة والسياحة",
+      "vi": "Khách sạn và du lịch",
+      "id": "Perhotelan dan pariwisata"
+    },
+    "25": {
+      "es": "Salud y hospitales",
+      "fr": "Santé et hôpitaux",
+      "ar": "الرعاية الصحية والمستشفيات",
+      "vi": "Y tế và bệnh viện",
+      "id": "Layanan kesehatan dan rumah sakit"
+    },
+    "26": {
+      "es": "Productos farmacéuticos y biotecnología",
+      "fr": "Industrie pharmaceutique et biotechnologies",
+      "ar": "الصناعات الدوائية والتقنية الحيوية",
+      "vi": "Dược phẩm và công nghệ sinh học",
+      "id": "Farmasi dan bioteknologi"
+    },
+    "27": {
+      "es": "Cosmética y belleza",
+      "fr": "Cosmétiques et beauté",
+      "ar": "مستحضرات التجميل والعناية بالجمال",
+      "vi": "Mỹ phẩm và làm đẹp",
+      "id": "Kosmetik dan kecantikan"
+    },
+    "28": {
+      "es": "Educación e investigación",
+      "fr": "Éducation et recherche",
+      "ar": "التعليم والبحث العلمي",
+      "vi": "Giáo dục và nghiên cứu",
+      "id": "Pendidikan dan penelitian"
+    },
+    "29": {
+      "es": "Cultura y artes",
+      "fr": "Culture et arts",
+      "ar": "الثقافة والفنون",
+      "vi": "Văn hóa và nghệ thuật",
+      "id": "Budaya dan seni"
+    },
+    "30": {
+      "es": "Deporte y entretenimiento",
+      "fr": "Sport et divertissement",
+      "ar": "الرياضة والترفيه",
+      "vi": "Thể thao và giải trí",
+      "id": "Olahraga dan hiburan"
+    },
+    "31": {
+      "es": "Textiles y moda",
+      "fr": "Textile et mode",
+      "ar": "المنسوجات والأزياء",
+      "vi": "Dệt may và thời trang",
+      "id": "Tekstil dan fesyen"
+    },
+    "32": {
+      "es": "Bienes de consumo para el hogar",
+      "fr": "Biens de consommation ménagers",
+      "ar": "السلع الاستهلاكية المنزلية",
+      "vi": "Hàng tiêu dùng gia đình",
+      "id": "Barang konsumsi rumah tangga"
+    },
+    "33": {
+      "es": "Comercio minorista y comercio electrónico",
+      "fr": "Commerce de détail et commerce électronique",
+      "ar": "تجارة التجزئة والتجارة الإلكترونية",
+      "vi": "Bán lẻ và thương mại điện tử",
+      "id": "Ritel dan perdagangan elektronik"
+    },
+    "34": {
+      "es": "Comercio y logística",
+      "fr": "Commerce et logistique",
+      "ar": "التجارة والخدمات اللوجستية",
+      "vi": "Thương mại và logistics",
+      "id": "Perdagangan dan logistik"
+    },
+    "35": {
+      "es": "Medio ambiente, residuos y reciclaje",
+      "fr": "Environnement, déchets et recyclage",
+      "ar": "البيئة والنفايات وإعادة التدوير",
+      "vi": "Môi trường, chất thải và tái chế",
+      "id": "Lingkungan, limbah, dan daur ulang"
+    },
+    "36": {
+      "es": "Agua y tratamiento de aguas residuales",
+      "fr": "Eau et assainissement",
+      "ar": "المياه ومعالجة مياه الصرف",
+      "vi": "Cấp nước và xử lý nước thải",
+      "id": "Air bersih dan pengolahan air limbah"
+    },
+    "37": {
+      "es": "Defensa y seguridad",
+      "fr": "Défense et sécurité",
+      "ar": "الدفاع والأمن",
+      "vi": "Quốc phòng và an ninh",
+      "id": "Pertahanan dan keamanan"
+    },
+    "38": {
+      "es": "Gestión de desastres, seguridad y socorro",
+      "fr": "Gestion des catastrophes, sécurité et secours",
+      "ar": "إدارة الكوارث والسلامة والإغاثة",
+      "vi": "Phòng chống thiên tai, an toàn và cứu trợ",
+      "id": "Penanggulangan bencana, keselamatan, dan bantuan"
+    },
+    "39": {
+      "es": "Servicios profesionales y consultoría",
+      "fr": "Services professionnels et conseil",
+      "ar": "الخدمات المهنية والاستشارات",
+      "vi": "Dịch vụ chuyên nghiệp và tư vấn",
+      "id": "Jasa profesional dan konsultasi"
+    },
+    "40": {
+      "es": "Administración pública y bienestar social",
+      "fr": "Administration publique et protection sociale",
+      "ar": "الإدارة العامة والرعاية الاجتماعية",
+      "vi": "Hành chính công và phúc lợi xã hội",
+      "id": "Administrasi publik dan kesejahteraan sosial"
+    },
+    "01": {
+      "es": "Agricultura y agricultura inteligente",
+      "fr": "Agriculture et agriculture intelligente",
+      "ar": "الزراعة والزراعة الذكية",
+      "vi": "Nông nghiệp và nông nghiệp thông minh",
+      "id": "Pertanian dan pertanian cerdas"
+    },
+    "02": {
+      "es": "Ganadería y pesca",
+      "fr": "Élevage et pêche",
+      "ar": "تربية الماشية ومصايد الأسماك",
+      "vi": "Chăn nuôi và thủy sản",
+      "id": "Peternakan dan perikanan"
+    },
+    "03": {
+      "es": "Alimentos y bebidas",
+      "fr": "Alimentation et boissons",
+      "ar": "الأغذية والمشروبات",
+      "vi": "Thực phẩm và đồ uống",
+      "id": "Makanan dan minuman"
+    },
+    "04": {
+      "es": "Minería y minerales críticos",
+      "fr": "Mines et minéraux critiques",
+      "ar": "التعدين والمعادن الحيوية",
+      "vi": "Khai khoáng và khoáng sản chiến lược",
+      "id": "Pertambangan dan mineral kritis"
+    },
+    "05": {
+      "es": "Petróleo y gas",
+      "fr": "Pétrole et gaz",
+      "ar": "النفط والغاز",
+      "vi": "Dầu khí",
+      "id": "Minyak dan gas"
+    },
+    "06": {
+      "es": "Electricidad y energía",
+      "fr": "Électricité et énergie",
+      "ar": "الكهرباء والطاقة",
+      "vi": "Điện và năng lượng",
+      "id": "Kelistrikan dan tenaga listrik"
+    },
+    "07": {
+      "es": "Energías renovables",
+      "fr": "Énergies renouvelables",
+      "ar": "الطاقة المتجددة",
+      "vi": "Năng lượng tái tạo",
+      "id": "Energi terbarukan"
+    },
+    "08": {
+      "es": "Energía nuclear",
+      "fr": "Énergie nucléaire",
+      "ar": "الطاقة النووية",
+      "vi": "Năng lượng hạt nhân",
+      "id": "Energi nuklir"
+    },
+    "09": {
+      "es": "Energía del hidrógeno",
+      "fr": "Énergie hydrogène",
+      "ar": "طاقة الهيدروجين",
+      "vi": "Năng lượng hydro",
+      "id": "Energi hidrogen"
+    }
+  }
+}

@@ -1,0 +1,39 @@
+name: WMM Industry official statistics smoke (NO DEPLOY)
+on:
+  pull_request:
+    branches: [src]
+    paths:
+      - 'tools/wmm_industry_wdi.py'
+      - 'tests/test_wmm_industry_wdi.py'
+      - '.github/workflows/wmm_industry_statistics.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '17 21 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: wmm-industry-statistics-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  official-statistics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Offline tests
+        run: python3 -m unittest discover -s tests -p test_wmm_industry_wdi.py -v
+      - name: Fetch official public WDI observations without API key
+        run: python3 tools/wmm_industry_wdi.py --output "$RUNNER_TEMP/wmm-industry-statistics.json"
+      - name: Retain collection status for review, not publication
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wmm-industry-statistics
+          path: ${{ runner.temp }}/wmm-industry-statistics.json
+          if-no-files-found: warn
+          retention-days: 3
