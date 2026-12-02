@@ -68,14 +68,14 @@ fi
 # Mandatory release-output sanity check, even if optional country freshness gate is off.
 python3 tools/check_public_fixture_leak.py cf/public || { echo "STOP: invalid or synthetic public assets; live branch unchanged."; exit 1; }
 cd /home/claude/govradar-live
-git fetch -q origin live
+git fetch -q origin refs/heads/live:refs/remotes/origin/live
 # Mandatory P0 compare against the JUST-FETCHED origin/live baseline.
 # The optional export freshness policy may be OFF, but losing 216 previously
 # published country/region briefs must never silently pass.
 python3 /home/claude/site/tools/check_country_release_parity.py \
   --candidate /home/claude/site/cf/public \
   --baseline-repo /home/claude/govradar-live \
-  --baseline-ref origin/live --min-baseline 193 || {
+  --baseline-ref origin/live --min-baseline 216 || {
     echo "STOP: country content loss / date rollback / unverifiable baseline; live worktree unchanged"
     exit 1
   }

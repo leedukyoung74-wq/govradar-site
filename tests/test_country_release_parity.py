@@ -1,5 +1,6 @@
 """Offline fixture regression for published country inventory rollback prevention."""
 import importlib.util
+import datetime as dt
 import json
 from pathlib import Path
 import subprocess
@@ -70,6 +71,20 @@ class CountryReleaseParityTests(unittest.TestCase):
     def test_extra_valid_country_allowed(self):
         (self.cand/"data/c/CY.json").write_text(json.dumps(country("CY")))
         self.assertEqual(self.audit()["status"],"PASS")
+    def test_region_inventory_is_included_and_missing_region_blocks(self):
+        self.put("PH-BARMM",country("PH-BARMM"))
+        self.put("PT-20",country("PT-20"))
+        sh(self.git,"add",".")
+        sh(self.git,"commit","-qm","regions")
+        sh(self.git,"branch","-f","readback")
+        self.assertEqual(self.audit(4)["baselineCountryFiles"],4)
+        self.assertEqual(self.audit(4)["status"],"PASS")
+        (self.cand/"data/c/PH-BARMM.json").unlink()
+        self.assertIn("REMOVED_COUNTRY_FILES:PH-BARMM",self.audit(4)["issues"])
+    def test_actual_future_date_blocks(self):
+        future=(dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date()+dt.timedelta(days=1)).isoformat()
+        (self.cand/"data/c/BE.json").write_text(json.dumps(country("BE",updated=future)))
+        self.assertIn("COUNTRY_FUTURE_DATE:BE",self.audit()["issues"])
     def test_future_date_cannot_replace_valid_date(self):
         (self.cand/"data/c/BE.json").write_text(json.dumps(country("BE",updated="garbage")))
         self.assertIn("COUNTRY_DATE_ROLLBACK:BE",self.audit()["issues"])

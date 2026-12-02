@@ -12,7 +12,8 @@ import re
 import subprocess
 import sys
 
-COUNTRY = re.compile(r"^public/data/c/([A-Z]{2})\.json$")
+ISO = r"[A-Z]{2}(?:-[A-Z0-9]{2,6})?"
+COUNTRY = re.compile(r"^public/data/c/(" + ISO + r")\.json$")
 DAY = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 MAX_FILE = 2_000_000
 
@@ -35,7 +36,7 @@ def parsed_day(value):
     except ValueError:
         return None
 
-def audit(candidate, repository, ref="origin/live", minimum=193):
+def audit(candidate, repository, ref="origin/live", minimum=216):
     candidate = Path(candidate).resolve()
     repository = Path(repository).resolve()
     result = {"status": "BLOCKED", "scope": "RELEASE_PARITY_ONLY_NOT_OFFICIAL_FACT_QA",
@@ -52,7 +53,7 @@ def audit(candidate, repository, ref="origin/live", minimum=193):
         return result
     codes = {m.group(1) for name in names if (m := COUNTRY.fullmatch(name))}
     result["baselineCountryFiles"] = len(codes)
-    output = {p.stem for p in (candidate / "data" / "c").glob("*.json") if re.fullmatch(r"[A-Z]{2}", p.stem)}
+    output = {p.stem for p in (candidate / "data" / "c").glob("*.json") if re.fullmatch(ISO, p.stem)}
     result["candidateCountryFiles"] = len(output)
     if len(codes) < minimum:
         issues.append("BASELINE_TOO_SMALL_OR_NOT_FETCHED")
@@ -60,6 +61,7 @@ def audit(candidate, repository, ref="origin/live", minimum=193):
     missing = sorted(codes - output)
     if missing:
         issues.append("REMOVED_COUNTRY_FILES:" + ",".join(missing[:30]))
+    today = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date()
     for iso in sorted(codes & output):
         try:
             previous = read_json(git(repository, "show", f"{ref}:public/data/c/{iso}.json"))
@@ -73,7 +75,9 @@ def audit(candidate, repository, ref="origin/live", minimum=193):
         old_date, new_date = parsed_day(previous.get("updated")), parsed_day(proposed.get("updated"))
         if old_date and (not new_date or new_date < old_date):
             issues.append("COUNTRY_DATE_ROLLBACK:" + iso)
-        for field in ("summary", "agenda"):
+        if new_date and new_date > today:
+            issues.append("COUNTRY_FUTURE_DATE:" + iso)
+        for field in ("summary", "agenda", "biz", "needs", "watch", "sources", "en", "i18n", "leader", "parent"):
             old_value, new_value = previous.get(field), proposed.get(field)
             if old_value and not new_value:
                 issues.append("COUNTRY_CONTENT_REMOVED:" + iso + ":" + field)
@@ -86,7 +90,7 @@ def main(argv=None):
     p.add_argument("--candidate", required=True)
     p.add_argument("--baseline-repo", required=True)
     p.add_argument("--baseline-ref", default="origin/live")
-    p.add_argument("--min-baseline", type=int, default=193)
+    p.add_argument("--min-baseline", type=int, default=216)
     args = p.parse_args(argv)
     if args.min_baseline < 1:
         p.error("--min-baseline must be positive")
