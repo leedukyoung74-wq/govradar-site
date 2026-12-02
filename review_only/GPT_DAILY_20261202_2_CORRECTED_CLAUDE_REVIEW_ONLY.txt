@@ -1,0 +1,1584 @@
+{
+  "schema_version": 2,
+  "kind": "wmm_govradar_daily",
+  "date": "2026-12-02",
+  "by": "ChatGPT",
+  "country": {
+    "kind": "country",
+    "date": "2026-12-02",
+    "by": "ChatGPT",
+    "countries": {
+      "BE": {
+        "asof": "2026-12-02",
+        "summary": "2026년 11월 13일 벨기에 연방각료회의는 2026~2029년 NIS2 사이버보안 시행 예산 배분과 BOSA의 CISOaaS 지원체계 지속을 승인했다. 11월 27일에는 연방재무부(FOD Financiën)의 IT 서비스 조달 계약 한도 증액을 결정했다.",
+        "leader": "필리프 국왕 · 바르트 더 베버 총리",
+        "agenda": [
+          "NIS2 시행 예산 배분에 따른 연방기관 사이버 대응 수요 확인",
+          "BOSA CISOaaS 지원조직의 서비스 범위 및 조달 방식 파악",
+          "연방재무부 IT 서비스 기존 계약 증액의 실제 공급자 범위 확인"
+        ],
+        "needs": [
+          "NIS2 준수 항목과 기관별 적용 일정 비교표",
+          "CISOaaS 협력 시 공공기관 인증·보안책임 증빙",
+          "연방재무부 IT 서비스 계약 변경 조건 및 벤더 자격 확인"
+        ],
+        "biz": [
+          {
+            "title": "연방기관 NIS2 구현 점검표",
+            "fit": "medium",
+            "why": "11월 13일 사이버보안 예산 배분 승인은 기관별 이행 점검에 대한 실무 수요를 제시하지만 신규 입찰을 뜻하지는 않는다.",
+            "target": "벨기에 연방기관의 적격 보안 수행사",
+            "basis": "https://news.belgium.be/nl/verdeling-van-de-begroting-2026-2029-het-kader-van-de-europese-richtlijn-nis2"
+          },
+          {
+            "title": "CISOaaS 운영 지원 적합성 분석",
+            "fit": "medium",
+            "why": "BOSA의 공동 CISOaaS 지원조직 상설화 결정으로 조직별 통제·보고 체계 검토 필요성이 구체화됐다.",
+            "target": "FOD BOSA 또는 협력 보안 서비스 기업",
+            "basis": "https://news.belgium.be/nl/verduurzaming-van-de-coordinatie-en-ondersteuningscel-ciso-service"
+          },
+          {
+            "title": "연방재무부 IT 계약 변경 모니터링",
+            "fit": "low",
+            "why": "11월 27일 FOD Financiën의 IT 서비스 계약 한도가 늘어 기존 계약 내 추가 서비스 가능 범위를 구분해야 한다.",
+            "target": "재무부 기존 IT 계약업체 및 적격 하도급사",
+            "basis": "https://news.belgium.be/nl/verhoging-van-het-plafond-van-een-overheidsopdracht-voor-informaticadiensten-voor-de-fod-financien"
+          }
+        ],
+        "watch": [
+          "11월 27일 증액은 신규 경쟁입찰 공고가 아니므로 계약 상대방을 별도 확인",
+          "연방 예산 승인과 실제 신규 발주·공고 개시 시점의 차이 추적"
+        ],
+        "risk": {
+          "level": "medium",
+          "text": "NIS2 연방 예산과 재무부 IT 계약 상한 변경은 신규 경쟁입찰 확정을 뜻하지 않습니다. 기존 공급계약과 실제 공급자 자격 확인이 선행돼야 합니다."
+        },
+        "sources": [
+          {
+            "title": "Verdeling van de begroting 2026-2029 in het kader van de Europese richtlijn NIS2",
+            "url": "https://news.belgium.be/nl/verdeling-van-de-begroting-2026-2029-het-kader-van-de-europese-richtlijn-nis2",
+            "publisher": "News.belgium.be / Federale Regering"
+          },
+          {
+            "title": "Verhoging van het plafond van een overheidsopdracht voor informaticadiensten voor de FOD Financiën",
+            "url": "https://news.belgium.be/nl/verhoging-van-het-plafond-van-een-overheidsopdracht-voor-informaticadiensten-voor-de-fod-financien",
+            "publisher": "News.belgium.be / Federale Regering"
+          },
+          {
+            "title": "Verduurzaming van de coördinatie- en ondersteuningscel CISO as a Service",
+            "url": "https://news.belgium.be/nl/verduurzaming-van-de-coordinatie-en-ondersteuningscel-ciso-service",
+            "publisher": "News.belgium.be / Federale Regering"
+          }
+        ],
+        "_change": "11월 13일 NIS2 예산·CISOaaS 결정과 11월 27일 재무부 IT 계약 증액 사실 신규 반영",
+        "_change_en": "Added dated 13 November NIS2/CISOaaS and 27 November Finance IT ceiling decisions.",
+        "en": {
+          "asof": "2026-12-02",
+          "summary": "On 13 November 2026 Belgium’s Council of Ministers approved the allocation of the 2026–2029 NIS2 cybersecurity provision and continuation of BOSA CISOaaS coordination. On 27 November it approved raising the ceiling on an existing Federal Finance IT-services contract.",
+          "leader": "King Philippe; Prime Minister Bart De Wever",
+          "agenda": [
+            "Map federal cybersecurity needs arising from the NIS2 provision",
+            "Review BOSA CISOaaS support scope and contracting routes",
+            "Identify incumbent suppliers under the Finance IT contract ceiling increase"
+          ],
+          "needs": [
+            "Agency-by-agency NIS2 compliance matrix",
+            "CISOaaS security credentials and accountability evidence",
+            "Contract modification terms and vendor eligibility"
+          ],
+          "watch": [
+            "The Finance ceiling increase is not proof of a new open tender",
+            "Separate approved cybersecurity budgets from subsequent calls for bids"
+          ],
+          "biz": [
+            {
+              "title": "NIS2 federal compliance map",
+              "fit": "medium",
+              "why": "The 13 November allocation creates an implementation signal, not a newly verified tender.",
+              "target": "Eligible federal cybersecurity contractor",
+              "basis": "https://news.belgium.be/nl/verdeling-van-de-begroting-2026-2029-het-kader-van-de-europese-richtlijn-nis2"
+            },
+            {
+              "title": "CISOaaS support fit review",
+              "fit": "medium",
+              "why": "BOSA’s decision to continue central CISOaaS coordination points to concrete governance and reporting work.",
+              "target": "FOD BOSA or an eligible security services partner",
+              "basis": "https://news.belgium.be/nl/verduurzaming-van-de-coordinatie-en-ondersteuningscel-ciso-service"
+            },
+            {
+              "title": "Finance IT contract monitor",
+              "fit": "low",
+              "why": "The 27 November ceiling increase affects the scope of an existing IT service contract; incumbent access must be checked.",
+              "target": "Finance IT incumbent and eligible subcontractors",
+              "basis": "https://news.belgium.be/nl/verhoging-van-het-plafond-van-een-overheidsopdracht-voor-informaticadiensten-voor-de-fod-financien"
+            }
+          ]
+        }
+      },
+      "BN": {
+        "asof": "2026-12-02",
+        "summary": "브루나이 교육부는 2026년 11월 23일 DP/JKSH/144 체육교육 기자재 공급 공고를 게시하고 12월 7일 마감으로 안내했다. 같은 달 DP/JKSH/145에는 브루나이무아라·템부롱 지역 학교 소방설비 1년 유지관리 용역이 올라왔고, 보건부는 11월 30일 품질부서 데이터로거 7대 ISO 17025 교정 서비스를 공고했다.",
+        "leader": "술탄 하사날 볼키아",
+        "agenda": [
+          "교육부 DP/JKSH/144 체육교육 기자재 공급 자격과 12월 7일 마감 확인",
+          "교육부 DP/JKSH/145 학교 소방설비 1년 계약의 시설별 유지관리 범위 검토",
+          "보건부 데이터로거 7대 ISO 17025 교정 수행능력 및 등록요건 확인"
+        ],
+        "needs": [
+          "ROCBN 현지 사업자 등록 및 부처별 공급업체 등록자료",
+          "학교·보건시설 배송·설치·교정 품질보증 계획",
+          "보건부 봉인봉투 입찰·현장 서류 수령 수칙 숙지"
+        ],
+        "biz": [
+          {
+            "title": "학교 체육기자재 공급 파트너 조사",
+            "fit": "medium",
+            "why": "DP/JKSH/144는 정부 중등학교 체육기자재 공급 건으로 11월 23일 공개돼 품목별 제조사 승인 여부 검토가 필요하다.",
+            "target": "교육부의 현지 등록 기자재 납품업체",
+            "basis": "https://www.moe.gov.bn/tenders-and-quotations/"
+          },
+          {
+            "title": "학교 소방설비 관리 제휴 분석",
+            "fit": "low",
+            "why": "DP/JKSH/145는 두 지역 학교의 소방방재 서비스 계약이므로 현장 유지관리·안전 자격이 핵심이다.",
+            "target": "교육부 학교시설 조달 담당 및 적격 시설관리사",
+            "basis": "https://www.moe.gov.bn/tenders-and-quotations/"
+          },
+          {
+            "title": "의료 데이터로거 ISO 교정 공급자 분석",
+            "fit": "medium",
+            "why": "보건부 11월 30일 품질·규정준수 부서의 데이터로거 7대 교정 요청은 공인 ISO 17025 역량을 요구한다.",
+            "target": "보건부 연구·품질부서 등록 교정사업자",
+            "basis": "https://moh.gov.bn/tender/dss-aq-proc-b50k-2026-2027-054-qc/"
+          }
+        ],
+        "watch": [
+          "교육부 12월 7일 마감과 공고 정정 여부를 원본에서 재확인",
+          "보건부 DSS/AQ/PROC/B50K/2026-2027/054(QC)는 2026-11-30 개시·2027-01-09 마감·서류 수수료 BND 5로 안내되며 현지 등록·밀봉 제출·14:00 마감 조건을 공식 개별 페이지에서 재확인"
+        ],
+        "risk": {
+          "level": "medium",
+          "text": "교육부 장비·소방설비와 보건부 교정 용역은 서로 다른 공급자 자격·등록·현장 입찰 절차를 적용할 수 있어 각 부처 공고 원문을 다시 확인해야 합니다."
+        },
+        "sources": [
+          {
+            "title": "Tenders and Quotations",
+            "url": "https://www.moe.gov.bn/tenders-and-quotations/",
+            "publisher": "Ministry of Education, Brunei"
+          },
+          {
+            "title": "DSS/AQ/PROC/B50K/2026-2027/054 (QC) — ISO 17025 Accredited Calibration of Seven Data Loggers",
+            "url": "https://moh.gov.bn/tender/dss-aq-proc-b50k-2026-2027-054-qc/",
+            "publisher": "Ministry of Health Brunei — individual RFQ"
+          },
+          {
+            "title": "Tenders & Quotations — eligibility, document fee and sealed-bid procedure",
+            "url": "https://moh.gov.bn/about-us/tenders-quotations/",
+            "publisher": "Ministry of Health Brunei — process guidance"
+          }
+        ],
+        "_change": "11월 교육부 DP/JKSH/144·145 및 보건부 ISO17025 데이터로거 교정 공고 신규 반영 / MOH 개별 RFQ 링크·BND5·2027-01-09 마감 보완",
+        "_change_en": "Added current MOE DP/JKSH/144 and 145 tenders and MOH November calibration request. / Corrected individual MOH RFQ URL, BND5 fee and 9 Jan 2027 closing",
+        "en": {
+          "asof": "2026-12-02",
+          "summary": "On 23 November 2026 Brunei’s Ministry of Education listed DP/JKSH/144 for physical-education equipment, closing 7 December. DP/JKSH/145 concerns one-year school fire-protection maintenance in Brunei-Muara and Temburong; the Ministry of Health listed ISO 17025 calibration for seven data loggers on 30 November.",
+          "leader": "Sultan Hassanal Bolkiah",
+          "agenda": [
+            "Check MOE DP/JKSH/144 equipment eligibility and 7 December closing date",
+            "Review the one-year DP/JKSH/145 school fire-protection scope",
+            "Verify MOH ISO 17025 calibration and registration requirements for seven data loggers"
+          ],
+          "needs": [
+            "ROCBN and ministry-specific vendor registration",
+            "On-site delivery, maintenance and calibration quality plan",
+            "Sealed-envelope submission and in-person document collection checks"
+          ],
+          "watch": [
+            "Recheck MOE 7 December deadline and amendments",
+            "MOH RFQ DSS/AQ/PROC/B50K/2026-2027/054(QC) opens 30 Nov 2026, closes 9 Jan 2027, carries a BND 5 document fee and requires locally eligible sealed submission by 14:00; recheck addenda before bidding."
+          ],
+          "biz": [
+            {
+              "title": "School sports equipment partner screening",
+              "fit": "medium",
+              "why": "DP/JKSH/144 is a 23 November government-secondary-school equipment notice requiring manufacturer and delivery checks.",
+              "target": "Locally registered education-equipment suppliers",
+              "basis": "https://www.moe.gov.bn/tenders-and-quotations/"
+            },
+            {
+              "title": "School fire-protection maintenance fit",
+              "fit": "low",
+              "why": "DP/JKSH/145 covers two districts and requires qualified on-site fire-safety servicing.",
+              "target": "Education facilities buyers and licensed local contractors",
+              "basis": "https://www.moe.gov.bn/tenders-and-quotations/"
+            },
+            {
+              "title": "Medical data-logger calibration screening",
+              "fit": "medium",
+              "why": "The MOH 30 November request for seven loggers specifies ISO 17025-accredited calibration capability.",
+              "target": "Registered medical laboratory calibration providers",
+              "basis": "https://moh.gov.bn/tender/dss-aq-proc-b50k-2026-2027-054-qc/"
+            }
+          ]
+        }
+      },
+      "CO": {
+        "asof": "2026-12-02",
+        "summary": "2026년 11월 28일 콜롬비아 국가기획부(DNP)는 지진 피해 16개 주·409개 지방자치단체의 복구를 위해 로열티 재원 7,000억 COP를 재배정했다고 발표했다. 대통령실은 11월 19일 Airplan과 6개 공항 현대화에 15억 달러를 초과하는 투자약정을 발표했고, 11월 5일에는 아마존 지역의 42개 사업에 2조 6,000억 COP를 구상한다고 밝혔다.",
+        "leader": "아벨라르도 데 라 에스프리엘라 대통령",
+        "agenda": [
+          "DNP 지진 피해지역 409개 지방자치단체 복구 사업별 사업계획 확인",
+          "Airplan 6개 공항 현대화 투자약정의 발주·인허가 단계 구분",
+          "아마존 지역 42개 사업 구상 중 재원 확정 및 조달 대상 분리"
+        ],
+        "needs": [
+          "로열티 재배정 예산의 실제 집행기관과 계약번호 확인",
+          "공항 운영권자와 기존 EPC/설계사 참여 조건 조사",
+          "지역사회·환경영향·도로 접근성 검토자료 준비"
+        ],
+        "biz": [
+          {
+            "title": "지진 복구 사업 우선순위 분석",
+            "fit": "medium",
+            "why": "DNP의 11월 28일 로열티 재배정은 16개 주 피해지역 복구사업의 실행 순서를 분석할 근거다.",
+            "target": "DNP 및 지역 재난복구 시행기관",
+            "basis": "https://www.presidencia.gov.co/prensa/Paginas/100-dias-del-Gobierno-Nacional-Con-cuantiosos-recursos-de-regalias-y-de-la-banca-multilateral-DNP-garantizo-20261128.aspx"
+          },
+          {
+            "title": "6개 공항 현대화 파트너 조사",
+            "fit": "medium",
+            "why": "11월 19일 Airplan의 15억 달러 초과 투자약정은 공항별 확장·설비 수요를 시사하나 발주 여부는 따로 확인해야 한다.",
+            "target": "Airplan 및 적격 공항 인프라 협력기업",
+            "basis": "https://www.presidencia.gov.co/prensa/Paginas/Comunicado-Gobierno-Nacional-concreta-compromiso-de-inversion-superior-a-US-1-500-millones-para-modernizar-20261119.aspx"
+          },
+          {
+            "title": "아마존 지역 인프라 사업 지도화",
+            "fit": "low",
+            "why": "11월 5일 42개 사업·2.6조 COP 구상은 아직 사업별 예산 배정이 불균일하므로 우선순위 선별이 필요하다.",
+            "target": "국가기획부 및 아마존 지역 시행기관",
+            "basis": "https://www.presidencia.gov.co/prensa/Paginas/Gobierno-proyecta-42-iniciativas-por-2-6-billones-para-la-Amazonia-en-Plan-261105.aspx"
+          }
+        ],
+        "watch": [
+          "7,000억 COP 재배정은 개별 입찰 공고가 아님을 표시",
+          "15억 USD는 투자약정이며 즉시 입찰 가능한 예산과 구별"
+        ],
+        "risk": {
+          "level": "medium",
+          "text": "공항 15억 달러는 투자약정이며 재난복구 로열티 재원도 개별 입찰금액과 다릅니다. 공개 제안 전 발주기관·계약 개시 여부를 분리해야 합니다."
+        },
+        "sources": [
+          {
+            "title": "100 días del Gobierno Nacional: Con cuantiosos recursos de regalías y de la banca multilateral, DNP garantizó la ejecución de proyectos para la reconstrucción en los territorios",
+            "url": "https://www.presidencia.gov.co/prensa/Paginas/100-dias-del-Gobierno-Nacional-Con-cuantiosos-recursos-de-regalias-y-de-la-banca-multilateral-DNP-garantizo-20261128.aspx",
+            "publisher": "Presidencia de la República de Colombia"
+          },
+          {
+            "title": "Comunicado / Gobierno Nacional concreta compromiso de inversión superior a US$1.500 millones para modernizar seis aeropuertos del país",
+            "url": "https://www.presidencia.gov.co/prensa/Paginas/Comunicado-Gobierno-Nacional-concreta-compromiso-de-inversion-superior-a-US-1-500-millones-para-modernizar-20261119.aspx",
+            "publisher": "Presidencia de la República de Colombia"
+          },
+          {
+            "title": "Gobierno proyecta 42 iniciativas por $2,6 billones para la Amazonía en Plan Nacional de Desarrollo 2026-2030",
+            "url": "https://www.presidencia.gov.co/prensa/Paginas/Gobierno-proyecta-42-iniciativas-por-2-6-billones-para-la-Amazonia-en-Plan-261105.aspx",
+            "publisher": "Presidencia de la República de Colombia"
+          }
+        ],
+        "_change": "11월 28일 DNP 복구 재원 7,000억 COP, 19일 공항 15억 USD 투자약정 및 5일 아마존 사업 발표 추가",
+        "_change_en": "Added DNP disaster funding, Airplan airport commitment and Amazon infrastructure project figures.",
+        "en": {
+          "asof": "2026-12-02",
+          "summary": "On 28 November 2026 Colombia’s DNP announced reallocation of COP 700 billion in royalties for earthquake recovery across 409 municipalities in 16 departments. On 19 November the Presidency reported an investment commitment above USD 1.5 billion with Airplan for six airports, and on 5 November proposed 42 Amazon projects totalling COP 2.6 trillion.",
+          "leader": "President Abelardo De La Espriella",
+          "agenda": [
+            "Identify DNP recovery programmes for 409 earthquake-hit municipalities",
+            "Separate the Airplan six-airport investment commitment from actual procurement stages",
+            "Screen which of 42 Amazon initiatives have approved funding and tender plans"
+          ],
+          "needs": [
+            "Executing-agency and contract-number proof for the royalty allocation",
+            "Concessionaire, incumbent EPC and designer eligibility for airports",
+            "Community, environmental and access-road assessment documents"
+          ],
+          "watch": [
+            "The COP 700 billion reallocation is not a standalone open tender",
+            "The USD 1.5 billion commitment must not be reported as immediately bid-ready"
+          ],
+          "biz": [
+            {
+              "title": "Earthquake reconstruction pipeline",
+              "fit": "medium",
+              "why": "DNP’s 28 November royalty reallocation supports prioritising reconstruction work across 16 departments.",
+              "target": "DNP and regional reconstruction executing agencies",
+              "basis": "https://www.presidencia.gov.co/prensa/Paginas/100-dias-del-Gobierno-Nacional-Con-cuantiosos-recursos-de-regalias-y-de-la-banca-multilateral-DNP-garantizo-20261128.aspx"
+            },
+            {
+              "title": "Six-airport upgrade partner mapping",
+              "fit": "medium",
+              "why": "The 19 November Airplan commitment indicates airport expansion needs, but tender status is not confirmed.",
+              "target": "Airplan and eligible airport infrastructure partners",
+              "basis": "https://www.presidencia.gov.co/prensa/Paginas/Comunicado-Gobierno-Nacional-concreta-compromiso-de-inversion-superior-a-US-1-500-millones-para-modernizar-20261119.aspx"
+            },
+            {
+              "title": "Amazon infrastructure project map",
+              "fit": "low",
+              "why": "The 5 November 42-project COP 2.6 trillion concept needs project-level allocation and readiness screening.",
+              "target": "National Planning Department and Amazon regional agencies",
+              "basis": "https://www.presidencia.gov.co/prensa/Paginas/Gobierno-proyecta-42-iniciativas-por-2-6-billones-para-la-Amazonia-en-Plan-261105.aspx"
+            }
+          ]
+        }
+      },
+      "CY": {
+        "asof": "2026-12-02",
+        "summary": "키프로스 리마솔 지방행정기관은 2026년 11월 30일 아파이시아 아동 복합센터 공사(부가세 포함 총 €1,518,566) 관련 공지를 게시했다. 공지는 지난 11월 10일에 계약을 '서명할 예정'이라고 서술해 실제 체결 여부가 원문만으로는 확인되지 않는다. 별도로 내무부 유럽기금 담당국은 제3국 출신 미성년자 대상 그리스어 교육사업 AMIF/SO2/2026/15의 보조금 협약(예산 €279,929.87)을 발표했다.",
+        "leader": "니코스 크리스토둘리디스 대통령",
+        "agenda": [
+          "아파이시아 아동 복합센터 공사계약의 실제 체결 여부와 그 이후 시설 설비·운영 수요 확인",
+          "AMIF/SO2/2026/15 그리스어 교육사업의 수행기관·예산 구조 파악",
+          "농촌개발 기금과 AMIF 사업의 민간 공급자 참여 가능 구간 구분"
+        ],
+        "needs": [
+          "리마솔 공사계약의 기존 계약상대방 및 하도급 가능 범위",
+          "CARDET·Innovade LI·Frederick University 수행체계 대조",
+          "EU 공동재원 사업의 증빙·조달 규칙을 자금별로 분리 검토"
+        ],
+        "biz": [
+          {
+            "title": "아파이시아 아동센터 시설 서비스 조사",
+            "fit": "low",
+            "why": "정부 공지에는 €1,518,566(부가세 포함)의 아파이시아 아동센터 사업이 나오지만 11월 10일 실제 서명 여부가 불확실해 후속 서비스는 조사 후보에 불과하다.",
+            "target": "리마솔 지방행정기관 및 계약 시공사",
+            "basis": "https://www.gov.cy/moi-districtadm/documents/ypografi-tis-symvasis-kataskeyis-toy-ergoy-polydynamo-kentro-gia-paidia-stin-koinotita-apaisias-stis-10-noemvrioy-2026/"
+          },
+          {
+            "title": "AMIF 그리스어 교육 수행체계 분석",
+            "fit": "medium",
+            "why": "11월 10일 27만 9,929.87유로 갱신 사업은 CARDET 중심 공동수행 구조와 교육 수요를 입증한다.",
+            "target": "CARDET와 지정 교육 파트너",
+            "basis": "https://www.gov.cy/moi-eufundsdirectorate/mi-katigoriopoiimeno/ananeosi-ergoy-mathimata-ellinikon-se-anilikoys-ypikooys-triton-choron/"
+          },
+          {
+            "title": "EU 공동재원 사업 준수 점검",
+            "fit": "medium",
+            "why": "아동센터 농촌개발 기금과 언어교육 AMIF 기금은 서로 다른 지원규칙을 적용하므로 납품·협업 적격성을 나누어 검토해야 한다.",
+            "target": "키프로스 EU기금 관리기관 및 적격 수행사",
+            "basis": "https://www.gov.cy/moi-eufundsdirectorate/mi-katigoriopoiimeno/ananeosi-ergoy-mathimata-ellinikon-se-anilikoys-ypikooys-triton-choron/"
+          }
+        ],
+        "watch": [
+          "11월 30일 정부 공지의 '11월 10일 서명 예정'이라는 과거시점 미래형 표현이 모순되므로 계약 체결 확정 또는 신규 공개입찰로 표시 금지",
+          "AMIF 교육사업은 보조금 협약이며 교육 서비스 조달과 동일시 금지"
+        ],
+        "risk": {
+          "level": "medium",
+          "text": "아동센터 공사의 정부 공지는 게시일과 '서명 예정일' 표현이 충돌합니다. 실제 체결 여부 확인 전에는 계약 완료·신규 입찰로 표시하지 마십시오. AMIF 교육은 별도 체결된 보조금 협약입니다."
+        },
+        "sources": [
+          {
+            "title": "Υπογραφή της σύμβασης κατασκευής του έργου «Πολυδύναμο Κέντρο για Παιδιά στην Κοινότητα Απαισιάς»",
+            "url": "https://www.gov.cy/moi-districtadm/documents/ypografi-tis-symvasis-kataskeyis-toy-ergoy-polydynamo-kentro-gia-paidia-stin-koinotita-apaisias-stis-10-noemvrioy-2026/",
+            "publisher": "Gov.cy / Επαρχιακή Διοίκηση Λεμεσού"
+          },
+          {
+            "title": "Ανανέωση έργου «Μαθήματα Ελληνικών σε ανήλικους υπηκόους τρίτων χωρών»",
+            "url": "https://www.gov.cy/moi-eufundsdirectorate/mi-katigoriopoiimeno/ananeosi-ergoy-mathimata-ellinikon-se-anilikoys-ypikooys-triton-choron/",
+            "publisher": "Gov.cy / Διεύθυνση Ευρωπαϊκών Ταμείων"
+          }
+        ],
+        "_change": "2026-11-30 게시·2026-11-10 계약 서명 예정 원문의 내부 시간표현 충돌 확인: 서명 확정 주장 삭제, 검증 보류",
+        "_change_en": "Corrected contradictory government notice (published 30 Nov, refers to planned 10 Nov signing); execution and open procurement remain unverified.",
+        "en": {
+          "asof": "2026-12-02",
+          "summary": "On 30 November 2026 Limassol District Administration published a €1,518,566 VAT-inclusive notice for the Apaisia children's centre, phrased as an intended signing on 10 November; execution cannot be independently confirmed from that notice. The Interior Ministry's EU Funds Directorate separately announced an AMIF/SO2/2026/15 Greek-language tuition grant agreement worth €279,929.87.",
+          "leader": "President Nikos Christodoulides",
+          "agenda": [
+            "Verify whether the Apaisia construction contract was actually executed before reviewing follow-on facility services",
+            "Review implementing partners and funding for AMIF/SO2/2026/15",
+            "Distinguish EAFRD rural funding from AMIF education procurement"
+          ],
+          "needs": [
+            "Incumbent contractor and permitted subcontracting boundaries",
+            "CARDET, Innovade LI and Frederick University consortium evidence",
+            "Separate EU co-financing compliance checks for each fund"
+          ],
+          "watch": [
+            "The 30 Nov notice uses future tense for an expected signing on 10 Nov; do not mark the construction contract as executed or openly tendered without independent confirmation",
+            "An AMIF grant agreement must not be described as an open services bid"
+          ],
+          "biz": [
+            {
+              "title": "Apaisia centre service opportunities",
+              "fit": "low",
+              "why": "The government notice gives a VAT-inclusive €1,518,566 Apaisia project but does not independently establish that its stated 10 Nov contract signing actually occurred; only potential later services can be researched.",
+              "target": "Limassol district buyers and the contracted builder",
+              "basis": "https://www.gov.cy/moi-districtadm/documents/ypografi-tis-symvasis-kataskeyis-toy-ergoy-polydynamo-kentro-gia-paidia-stin-koinotita-apaisias-stis-10-noemvrioy-2026/"
+            },
+            {
+              "title": "AMIF Greek-language delivery review",
+              "fit": "medium",
+              "why": "The €279,929.87 renewal confirms the CARDET-led education partnership and its delivery needs.",
+              "target": "CARDET and named education partners",
+              "basis": "https://www.gov.cy/moi-eufundsdirectorate/mi-katigoriopoiimeno/ananeosi-ergoy-mathimata-ellinikon-se-anilikoys-ypikooys-triton-choron/"
+            },
+            {
+              "title": "EU co-financing compliance matrix",
+              "fit": "medium",
+              "why": "The rural centre and AMIF teaching grant use different co-funding rules and vendor eligibility conditions.",
+              "target": "EU fund managers and eligible Cyprus implementers",
+              "basis": "https://www.gov.cy/moi-eufundsdirectorate/mi-katigoriopoiimeno/ananeosi-ergoy-mathimata-ellinikon-se-anilikoys-ypikooys-triton-choron/"
+            }
+          ]
+        }
+      },
+      "DK": {
+        "asof": "2026-12-02",
+        "summary": "덴마크 사회주택청(Social- og Boligstyrelsen)은 2026년 11월 27일 인터뷰 주제 분석용 AI 도구 10개 라이선스 도입 공고를 게시했다(추정 375,000 DKK, 관심표명 12월 7일 10:00 CET 마감). 자연·동물복지부는 11월 27일 녹색 삼자협약(Grøn Trepart) 주민토론·홍보물 용역의 1,330만 DKK 계약 결과를 게시했다.",
+        "leader": "프레데리크 10세 국왕 · 메테 프레데릭센 총리",
+        "agenda": [
+          "사회주택청의 AI 인터뷰 분석 도구 10개 라이선스 기술·개인정보 조건 확인",
+          "12월 7일 CET 기준 관심표명 마감 및 공급자 현지 자격 점검",
+          "Grøn Trepart 1,330만 DKK 계약 결과의 후속 사업과 기존 수주업체 분석"
+        ],
+        "needs": [
+          "인터뷰 음성·전사 개인정보처리 및 EU 데이터 처리계약",
+          "AI 도구 라이선스 10개 제공과 설치·지원 견적 구성",
+          "녹색 삼자협약 주민참여 콘텐츠 실적 및 덴마크어 검토"
+        ],
+        "biz": [
+          {
+            "title": "AI 인터뷰 분석도구 적합도 조사",
+            "fit": "medium",
+            "why": "사회주택청의 11월 27일 공고는 10개 인터뷰 분석 AI 라이선스에 37만 5,000 DKK 추정가를 적시했다.",
+            "target": "사회주택청 및 EU/EEA 내 적격 AI 공급사",
+            "basis": "https://udbud.dk/detaljevisning?noticeId=39c44ca3-d827-4c91-8c9d-8389a50f17a1&noticeVersion=01"
+          },
+          {
+            "title": "AI 개인정보 준수 문서 비교",
+            "fit": "medium",
+            "why": "AI 인터뷰 분석 공고에 데이터처리계약서가 포함되어 GDPR·개인정보 흐름 설명자료가 별도 경쟁력 요소다.",
+            "target": "사회주택청 정보보호·구매 담당",
+            "basis": "https://udbud.dk/detaljevisning?noticeId=39c44ca3-d827-4c91-8c9d-8389a50f17a1&noticeVersion=01"
+          },
+          {
+            "title": "Grøn Trepart 계약 후속 파트너 조사",
+            "fit": "low",
+            "why": "11월 27일 공개된 1,330만 DKK 주민토론·홍보 용역은 Forte Advice가 낙찰했으므로 후속 협력 가능성만 검토한다.",
+            "target": "자연·동물복지부 및 낙찰 사업자",
+            "basis": "https://udbud.dk/detaljevisning?noticeId=af1e5805-6aee-42f5-b2cb-22c9e972cb6f&noticePublicationNumber=00824837-2026&noticeVersion=01"
+          }
+        ],
+        "watch": [
+          "AI 도구는 정식 최종 입찰이 아닌 관심표명 단계이므로 절차 지위 확인",
+          "Grøn Trepart 사업은 Forte Advice 낙찰된 건이므로 재입찰로 오인하지 않음"
+        ],
+        "risk": {
+          "level": "medium",
+          "text": "AI 도구는 관심표명 단계지만 Grøn Trepart 커뮤니케이션 용역은 낙찰 완료 상태입니다. 입찰 참여 가능성과 사후 협력 가능성을 구별해야 합니다."
+        },
+        "sources": [
+          {
+            "title": "AI-baseret værktøj til tematisk analyse af interviews",
+            "url": "https://udbud.dk/detaljevisning?noticeId=39c44ca3-d827-4c91-8c9d-8389a50f17a1&noticeVersion=01",
+            "publisher": "Udbud.dk / Social- og Boligstyrelsen"
+          },
+          {
+            "title": "Kontrakt vedrørende borgerdebat og kommunikationsmateriale til inddragelse i Grøn Trepart",
+            "url": "https://udbud.dk/detaljevisning?noticeId=af1e5805-6aee-42f5-b2cb-22c9e972cb6f&noticePublicationNumber=00824837-2026&noticeVersion=01",
+            "publisher": "Udbud.dk / Ministeriet for Natur og Dyrevelfærd"
+          }
+        ],
+        "_change": "11월 27일 사회주택청 AI 375,000 DKK 신규 공고 및 Grøn Trepart 13,300,000 DKK 낙찰 결과 신규 반영",
+        "_change_en": "Added Danish agency AI notice amount and Grøn Trepart awarded amount with distinct procurement stages.",
+        "en": {
+          "asof": "2026-12-02",
+          "summary": "On 27 November 2026 Denmark’s Social and Housing Agency advertised 10 licences for AI-assisted thematic interview analysis, estimated at DKK 375,000, with interest due 7 December at 10:00 CET. The Ministry of Nature and Animal Welfare also published the DKK 13.3 million Grøn Trepart public-debate and communications contract award.",
+          "leader": "King Frederik X; Prime Minister Mette Frederiksen",
+          "agenda": [
+            "Assess AI interview analysis licence and privacy requirements",
+            "Confirm the 7 December CET expression-of-interest deadline",
+            "Trace follow-on work after the DKK 13.3m Grøn Trepart award"
+          ],
+          "needs": [
+            "GDPR and data-processing agreement for recorded interviews",
+            "Implementation and support proposal for ten AI licences",
+            "Danish-language citizen-engagement content experience"
+          ],
+          "watch": [
+            "The AI notice is an expression-of-interest stage, not a final award",
+            "The Grøn Trepart communications contract was awarded to Forte Advice"
+          ],
+          "biz": [
+            {
+              "title": "Interview-analysis AI fit screening",
+              "fit": "medium",
+              "why": "The 27 November notice specifies ten licences and an estimated DKK 375,000 price.",
+              "target": "Social and Housing Agency and eligible EEA AI suppliers",
+              "basis": "https://udbud.dk/detaljevisning?noticeId=39c44ca3-d827-4c91-8c9d-8389a50f17a1&noticeVersion=01"
+            },
+            {
+              "title": "AI privacy documentation pack",
+              "fit": "medium",
+              "why": "The AI interview procurement includes a data-processing agreement, making privacy assurance a distinct qualification.",
+              "target": "Social and Housing Agency procurement/privacy officers",
+              "basis": "https://udbud.dk/detaljevisning?noticeId=39c44ca3-d827-4c91-8c9d-8389a50f17a1&noticeVersion=01"
+            },
+            {
+              "title": "Grøn Trepart post-award partner map",
+              "fit": "low",
+              "why": "Forte Advice won the DKK 13.3m citizen-engagement contract, so only secondary collaboration is a candidate.",
+              "target": "Nature Ministry and awarded communications firm",
+              "basis": "https://udbud.dk/detaljevisning?noticeId=af1e5805-6aee-42f5-b2cb-22c9e972cb6f&noticePublicationNumber=00824837-2026&noticeVersion=01"
+            }
+          ]
+        }
+      },
+      "EG": {
+        "asof": "2026-12-02",
+        "summary": "이집트 국가정보서비스에 따르면 2026년 11월 1일 외교부와 세계은행이 개발정책금융 2단계로 10억 달러의 금융협약을 체결했다. 11월 2일 농촌개발 지원을 위한 IFAD 협약 2건이 발표됐고 그중 남남·삼각협력 프로그램의 보조금은 47만 달러다. 11월 26일 투자무역부는 경제사업체 통합 디지털 플랫폼의 2027년 출시를 예고했다.",
+        "leader": "압델 파타 엘시시 대통령 · 모스타파 마드불리 총리",
+        "agenda": [
+          "세계은행 개발정책금융 10억 달러의 개혁조건과 사업발주 직접 연계 여부 구분",
+          "IFAD 농업·물 효율 사업과 47만 달러 협력보조금의 실제 수행기관 확인",
+          "2027 경제사업체 플랫폼의 정부 간 시스템 연계·인허가 준비 현황 추적"
+        ],
+        "needs": [
+          "DPF 정책자금과 개별 정부 구매예산의 회계적 구분",
+          "농업용수 효율·기후적응 프로젝트 수행 파트너 검증",
+          "경제사업체 플랫폼의 데이터 연계·보안·전자서비스 요구사항"
+        ],
+        "biz": [
+          {
+            "title": "IFAD 농업용수 프로젝트 협력 조사",
+            "fit": "medium",
+            "why": "11월 2일 두 협약 중 농업·농촌 사업은 물 이용 효율과 기후적응을 우선하므로 현장 실증·모니터링 역량이 중요하다.",
+            "target": "농업·관개 시행기관 및 IFAD 수행 파트너",
+            "basis": "https://sis.gov.eg/en/media-center/news/egypt-ifad-sign-two-agreements-to-support-agricultural-rural-development/"
+          },
+          {
+            "title": "남남협력 보조금 수행구조 검토",
+            "fit": "low",
+            "why": "같은 발표의 47만 달러 보조금은 중국 재무부 재원을 통한 SSTC 협력사업으로 일반 구매계약과 재원 구조가 다르다.",
+            "target": "IFAD SSTC 프로젝트 실행기관",
+            "basis": "https://sis.gov.eg/en/media-center/news/egypt-ifad-sign-two-agreements-to-support-agricultural-rural-development/"
+          },
+          {
+            "title": "경제사업체 플랫폼 연계 준비 분석",
+            "fit": "medium",
+            "why": "11월 26일 투자무역부가 2027년 통합 플랫폼 출시 목표를 제시해 인허가 데이터·전자서비스 통합 검토 수요가 있다.",
+            "target": "이집트 투자무역부 및 적격 전자정부 수행사",
+            "basis": "https://sis.gov.eg/en/media-center/news/egypt-to-launch-unified-digital-platform-for-economic-entities-in-2027/"
+          }
+        ],
+        "watch": [
+          "세계은행 10억 달러 협약을 미확정 민간 입찰금액으로 표시 금지",
+          "47만 달러는 IFAD 협약 전체가 아니라 협력보조금 항목임을 유지"
+        ],
+        "risk": {
+          "level": "medium",
+          "text": "세계은행 DPF는 정책금융, IFAD는 보조금·개발협력, 2027 디지털 플랫폼은 계획입니다. 확보된 조달 예산이나 수주 가능한 발주로 단정할 수 없습니다."
+        },
+        "sources": [
+          {
+            "title": "FM signs $1 billion financing agreement with World Bank",
+            "url": "https://sis.gov.eg/en/media-center/news/fm-signs-1-billion-financing-agreement-with-world-bank/",
+            "publisher": "Egypt State Information Service"
+          },
+          {
+            "title": "Egypt, IFAD sign two agreements to support agricultural, rural development",
+            "url": "https://sis.gov.eg/en/media-center/news/egypt-ifad-sign-two-agreements-to-support-agricultural-rural-development/",
+            "publisher": "Egypt State Information Service"
+          },
+          {
+            "title": "Egypt to launch unified digital platform for economic entities in 2027",
+            "url": "https://sis.gov.eg/en/media-center/news/egypt-to-launch-unified-digital-platform-for-economic-entities-in-2027/",
+            "publisher": "Egypt State Information Service"
+          }
+        ],
+        "_change": "11월 1일 세계은행 10억 달러 DPF, 2일 IFAD 47만 달러 SSTC 보조금, 26일 2027 플랫폼 계획 신규 반영",
+        "_change_en": "Added World Bank DPF, IFAD SSTC amount and dated economic-entities platform plan.",
+        "en": {
+          "asof": "2026-12-02",
+          "summary": "Egypt signed a USD 1 billion World Bank Development Policy Financing phase-two agreement on 1 November 2026. Two IFAD rural development agreements were reported on 2 November, including a USD 470,000 South-South and Triangular Cooperation grant. On 26 November the Investment Ministry described a unified economic-entities digital platform planned for 2027.",
+          "leader": "President Abdel Fattah el-Sisi; Prime Minister Mostafa Madbouly",
+          "agenda": [
+            "Differentiate World Bank DPF policy finance from procurable project contracts",
+            "Identify IFAD agriculture/water project implementers and the USD 470,000 grant scope",
+            "Track 2027 economic-entities platform licensing and system integration"
+          ],
+          "needs": [
+            "Accountability trail from DPF budget support to actual agency purchases",
+            "Validated agricultural water-efficiency and climate-adaptation partners",
+            "Government interoperability, cybersecurity and e-services specifications"
+          ],
+          "watch": [
+            "The World Bank USD 1bn agreement is not a private-sector tender budget",
+            "The USD 470,000 figure applies to the SSTC grant, not both IFAD agreements"
+          ],
+          "biz": [
+            {
+              "title": "IFAD farm-water efficiency partnership",
+              "fit": "medium",
+              "why": "The 2 November IFAD package targets water-use efficiency and adaptation, calling for monitoring and field-delivery capability.",
+              "target": "Agriculture and irrigation implementing agencies",
+              "basis": "https://sis.gov.eg/en/media-center/news/egypt-ifad-sign-two-agreements-to-support-agricultural-rural-development/"
+            },
+            {
+              "title": "SSTC grant structure review",
+              "fit": "low",
+              "why": "The USD 470,000 China-financed SSTC component has grant conditions distinct from open goods procurement.",
+              "target": "IFAD South-South cooperation implementers",
+              "basis": "https://sis.gov.eg/en/media-center/news/egypt-ifad-sign-two-agreements-to-support-agricultural-rural-development/"
+            },
+            {
+              "title": "Economic-entities platform readiness",
+              "fit": "medium",
+              "why": "The 26 November ministry statement targets 2027 launch and gives grounds to examine digital licensing integration.",
+              "target": "Investment Ministry and eligible e-government integrators",
+              "basis": "https://sis.gov.eg/en/media-center/news/egypt-to-launch-unified-digital-platform-for-economic-entities-in-2027/"
+            }
+          ]
+        }
+      }
+    },
+    "tr": {
+      "es": {
+        "BE": {
+          "s": "El 13 de noviembre de 2026 Bélgica distribuyó fondos para NIS2 y consolidó la asistencia CISOaaS de BOSA. El 27 de noviembre elevó el techo de un contrato informático de Finanzas.",
+          "l": "Rey Felipe; primer ministro Bart De Wever",
+          "a": [
+            "Examinar el despliegue federal de NIS2",
+            "Analizar los servicios CISOaaS de BOSA",
+            "Verificar el alcance ampliado del contrato informático de Finanzas"
+          ],
+          "n": [
+            "Matriz de cumplimiento NIS2 por organismo",
+            "Credenciales de ciberseguridad para la asistencia CISOaaS",
+            "Condiciones de cambio contractual y elegibilidad del proveedor"
+          ],
+          "b": [
+            "Mapa federal de cumplimiento NIS2",
+            "Análisis de apoyo CISOaaS",
+            "Seguimiento del contrato TI de Finanzas"
+          ],
+          "w": [
+            "La asignación del 13 de noviembre señala trabajo de implementación; no confirma una licitación nueva.",
+            "La continuidad de la unidad BOSA implica necesidades específicas de gobernanza y reportes.",
+            "La subida del límite del 27 de noviembre afecta un contrato vigente; hay que comprobar el acceso del proveedor."
+          ],
+          "t": [
+            "Contratistas federales de ciberseguridad autorizados",
+            "BOSA o socio de servicios de seguridad",
+            "Proveedor TI de Finanzas y subcontratistas habilitados"
+          ]
+        },
+        "BN": {
+          "s": "Brunéi publicó en noviembre de 2026 las licitaciones escolares DP/JKSH/144 y 145; la primera vence el 7 de diciembre. Salud anunció el 30 de noviembre calibración ISO 17025 para siete registradores de datos.",
+          "l": "Sultán Hassanal Bolkiah",
+          "a": [
+            "Comprobar equipos deportivos escolares y fecha límite",
+            "Examinar un año de mantenimiento contra incendios en colegios",
+            "Evaluar calibración de siete dispositivos para Salud"
+          ],
+          "n": [
+            "Registro comercial ROCBN y alta en ministerios",
+            "Plan de entrega y garantía de equipos e instalaciones",
+            "Cumplimiento de entrega física de ofertas en sobre"
+          ],
+          "b": [
+            "Estudio de proveedores de equipos deportivos",
+            "Colaboración en mantenimiento de incendios escolares",
+            "Selección de laboratorios de calibración médica"
+          ],
+          "w": [
+            "El aviso DP/JKSH/144 publicado el 23 de noviembre requiere equipos autorizados y logística local.",
+            "DP/JKSH/145 exige capacidad presencial en seguridad contra incendios en dos distritos.",
+            "Salud requiere acreditación ISO 17025 para calibrar siete registradores anunciados el 30 de noviembre."
+          ],
+          "t": [
+            "Proveedores escolares registrados en Brunéi",
+            "Contratistas autorizados de instalaciones escolares",
+            "Laboratorios de calibración registrados ante Salud"
+          ]
+        },
+        "CO": {
+          "s": "El DNP colombiano reasignó COP 700.000 millones para reconstrucción en 409 municipios el 28 de noviembre de 2026. El 19 de noviembre se anunció un compromiso superior a US$1.500 millones para seis aeropuertos y el 5 de noviembre 42 iniciativas amazónicas por COP 2,6 billones.",
+          "l": "Presidente Abelardo De La Espriella",
+          "a": [
+            "Identificar proyectos DNP de reconstrucción sísmica",
+            "Separar el compromiso de Airplan de licitaciones aeroportuarias",
+            "Examinar cuáles iniciativas amazónicas tienen financiación"
+          ],
+          "n": [
+            "Prueba del ejecutor y del número de contratación",
+            "Elegibilidad de concesionarios y contratistas aeroportuarios",
+            "Evaluaciones ambientales y de acceso de las comunidades"
+          ],
+          "b": [
+            "Priorización de reconstrucción tras el sismo",
+            "Mapa de socios para modernizar seis aeropuertos",
+            "Mapa de iniciativas de infraestructura amazónica"
+          ],
+          "w": [
+            "La reasignación del DNP del 28 de noviembre prioriza daños en 16 departamentos, sin anunciar una licitación particular.",
+            "El compromiso de Airplan del 19 de noviembre indica inversiones, pero faltan procesos contractuales.",
+            "Las 42 iniciativas del 5 de noviembre necesitan verificación individual de recursos y preparación."
+          ],
+          "t": [
+            "DNP y organismos regionales de reconstrucción",
+            "Airplan y socios habilitados de aeropuertos",
+            "DNP y entidades ejecutoras de la Amazonía"
+          ]
+        },
+        "CY": {
+          "s": "El 30 de noviembre de 2026, la administración de Limassol publicó un aviso sobre el centro infantil de Apaisia, de 1.518.566 € con IVA. El aviso alude en futuro a una firma prevista para el 10 de noviembre; no se ha confirmado su ejecución. Por separado se anunció una subvención AMIF/SO2/2026/15 de 279.929,87 € para clases de griego.",
+          "l": "Presidente Nikos Christodoulides",
+          "a": [
+            "Revisar servicios posteriores al contrato de Apaisia",
+            "Estudiar socios del programa AMIF/SO2/2026/15",
+            "Distinguir los fondos rurales de la subvención educativa"
+          ],
+          "n": [
+            "Condiciones del contratista y subcontratación en Limassol",
+            "Estructura CARDET, Innovade LI y Frederick University",
+            "Pruebas distintas de cofinanciación europea"
+          ],
+          "b": [
+            "Análisis de servicios para el centro infantil",
+            "Evaluación del programa educativo AMIF",
+            "Matriz de requisitos de fondos comunitarios"
+          ],
+          "w": [
+            "El aviso oficial no confirma si se firmó el contrato de Apaisia; los servicios posteriores son solo posibilidades por estudiar.",
+            "La renovación de 279.929,87 euros identifica una ejecución educativa liderada por CARDET.",
+            "Los proyectos rurales y de integración responden a normas de fondos diferentes."
+          ],
+          "t": [
+            "Administración distrital de Limassol y constructor contratado",
+            "CARDET y socios educativos identificados",
+            "Gestores de fondos de la UE y ejecutores admitidos"
+          ]
+        },
+        "DK": {
+          "s": "El 27 de noviembre de 2026, la Agencia Danesa de Asuntos Sociales y Vivienda publicó una solicitud para 10 licencias de IA que analicen entrevistas, por un valor estimado de 375.000 DKK; las manifestaciones de interés vencen el 7 de diciembre. El Ministerio de Naturaleza y Bienestar Animal publicó la adjudicación de comunicación Grøn Trepart por 13,3 millones DKK.",
+          "l": "Rey Federico X; primera ministra Mette Frederiksen",
+          "a": [
+            "Comprobar las diez licencias de análisis de entrevistas y sus requisitos de privacidad",
+            "Confirmar el plazo de interés del 7 de diciembre, hora CET",
+            "Distinguir contratos posteriores al premio de Grøn Trepart"
+          ],
+          "n": [
+            "Acuerdo de tratamiento de datos personales para las entrevistas",
+            "Oferta de instalación y soporte de diez licencias",
+            "Experiencia en comunicación pública y consulta ciudadana en danés"
+          ],
+          "b": [
+            "Análisis de idoneidad del software de entrevistas",
+            "Paquete documental de privacidad de IA",
+            "Mapeo de socios posteriores a la adjudicación Grøn Trepart"
+          ],
+          "w": [
+            "El aviso del 27 de noviembre solicita diez licencias y estima 375.000 DKK.",
+            "Los documentos incluyen un acuerdo de tratamiento de datos que exige garantías específicas.",
+            "Forte Advice ganó el contrato de 13,3 millones DKK; solo caben posibles colaboraciones posteriores."
+          ],
+          "t": [
+            "Agencia Social y de Vivienda y proveedores de IA admisibles",
+            "Responsables de compras y privacidad de la agencia",
+            "Ministerio de Naturaleza y empresa adjudicataria"
+          ]
+        },
+        "EG": {
+          "s": "Egipto firmó el 1 de noviembre de 2026 un acuerdo de financiación de políticas de desarrollo de 1.000 millones USD con el Banco Mundial. El 2 de noviembre se anunciaron dos acuerdos con FIDA, incluida una subvención de cooperación Sur-Sur de 470.000 USD. El 26 de noviembre el Ministerio de Inversiones anunció una plataforma digital unificada para entidades económicas en 2027.",
+          "l": "Presidente Abdel Fattah el-Sisi; primer ministro Mostafa Madbouly",
+          "a": [
+            "Separar financiación de políticas del Banco Mundial de licitaciones individuales",
+            "Identificar ejecutores de proyectos FIDA y el alcance de la subvención de 470.000 USD",
+            "Rastrear la integración de permisos de la plataforma económica prevista para 2027"
+          ],
+          "n": [
+            "Documentación que conecte financiación pública y adquisiciones concretas",
+            "Socios comprobados en eficiencia hídrica y adaptación agraria",
+            "Requisitos de interoperabilidad y seguridad de servicios públicos"
+          ],
+          "b": [
+            "Estudio de asociaciones en uso eficiente del agua FIDA",
+            "Análisis de condiciones de la subvención de cooperación Sur-Sur",
+            "Evaluación de preparación de la plataforma empresarial"
+          ],
+          "w": [
+            "Los acuerdos FIDA del 2 de noviembre prevén eficiencia hídrica y adaptación, no una oferta automática.",
+            "La subvención SSTC de 470.000 USD tiene condiciones propias, distintas de la compra abierta.",
+            "La meta ministerial de 2027 permite analizar permisos digitales, sin verificar contrato disponible."
+          ],
+          "t": [
+            "Organismos de agricultura y riego y ejecutores FIDA",
+            "Socios implementadores del programa SSTC",
+            "Ministerio de Inversiones y proveedores autorizados de gobierno digital"
+          ]
+        }
+      },
+      "fr": {
+        "BE": {
+          "s": "Le 13 novembre 2026, la Belgique a réparti des crédits NIS2 et pérennisé la coordination CISOaaS de BOSA. Le 27 novembre, elle a relevé le plafond d’un marché informatique des Finances.",
+          "l": "Roi Philippe ; Premier ministre Bart De Wever",
+          "a": [
+            "Identifier les besoins fédéraux liés à NIS2",
+            "Examiner le dispositif CISOaaS de BOSA",
+            "Contrôler la portée de l’avenant informatique des Finances"
+          ],
+          "n": [
+            "Tableau de conformité NIS2 par organisme",
+            "Justificatifs de sécurité pour intervenir auprès de BOSA",
+            "Conditions contractuelles et admissibilité des prestataires"
+          ],
+          "b": [
+            "Cartographie fédérale NIS2",
+            "Analyse de l’appui CISOaaS",
+            "Veille sur le contrat informatique des Finances"
+          ],
+          "w": [
+            "Les crédits du 13 novembre indiquent un besoin de mise en œuvre, sans appel d’offres vérifié.",
+            "La pérennisation de CISOaaS appelle une étude précise des besoins de gouvernance.",
+            "Le relèvement du 27 novembre concerne un contrat existant, pas forcément une nouvelle concurrence."
+          ],
+          "t": [
+            "Prestataire fédéral de cybersécurité qualifié",
+            "BOSA ou partenaire de sécurité admis",
+            "Titulaire du contrat informatique et sous-traitant autorisé"
+          ]
+        },
+        "BN": {
+          "s": "En novembre 2026, le Brunéi a annoncé les marchés scolaires DP/JKSH/144 et 145 ; le premier clôture le 7 décembre. La Santé a publié le 30 novembre une demande de calibration ISO 17025 pour sept enregistreurs.",
+          "l": "Sultan Hassanal Bolkiah",
+          "a": [
+            "Vérifier les équipements sportifs et l’échéance scolaire",
+            "Étudier l’entretien incendie annuel de deux districts",
+            "Évaluer la calibration de sept appareils pour la Santé"
+          ],
+          "n": [
+            "Immatriculation ROCBN et agréments ministériels",
+            "Plan de livraison et de garantie des fournitures",
+            "Procédure d’offre sous pli scellé"
+          ],
+          "b": [
+            "Repérage de fournisseurs sportifs scolaires",
+            "Étude d’entretien incendie des écoles",
+            "Sélection de laboratoires de calibration médicale"
+          ],
+          "w": [
+            "L’avis DP/JKSH/144 du 23 novembre nécessite une vérification des fabricants et de la logistique.",
+            "DP/JKSH/145 exige des techniciens incendie qualifiés présents sur site.",
+            "Le ministère de la Santé demande une calibration accréditée ISO 17025 de sept enregistreurs."
+          ],
+          "t": [
+            "Fournisseurs scolaires locaux immatriculés",
+            "Prestataires d’entretien des installations scolaires",
+            "Laboratoires agréés par la Santé"
+          ]
+        },
+        "CO": {
+          "s": "Le 28 novembre 2026, le DNP colombien a réaffecté 700 milliards COP à la reconstruction de 409 communes. Le 19 novembre, un engagement de plus de 1,5 milliard USD concernait six aéroports ; le 5 novembre, 42 projets amazoniens totalisaient 2,6 billions COP.",
+          "l": "Président Abelardo De La Espriella",
+          "a": [
+            "Identifier les projets de reconstruction du DNP",
+            "Distinguer l’engagement Airplan des appels d’offres aéroportuaires",
+            "Vérifier le financement des 42 initiatives amazoniennes"
+          ],
+          "n": [
+            "Preuve des agences d’exécution et références des marchés",
+            "Critères des concessionnaires et des entreprises de travaux",
+            "Études environnementales et de desserte des communautés"
+          ],
+          "b": [
+            "Priorisation des travaux après séisme",
+            "Cartographie des partenaires des six aéroports",
+            "Analyse des projets d’infrastructure amazonienne"
+          ],
+          "w": [
+            "Les fonds réaffectés par le DNP concernent 16 départements, pas un marché unique ouvert.",
+            "L’accord Airplan évoque des investissements sans prouver un appel d’offres actuel.",
+            "Les 42 projets du 5 novembre exigent une vérification projet par projet."
+          ],
+          "t": [
+            "DNP et agences territoriales de reconstruction",
+            "Airplan et entreprises aéroportuaires admissibles",
+            "Agences de planification et exécutants amazoniens"
+          ]
+        },
+        "CY": {
+          "s": "Le 30 novembre 2026, l'administration de Limassol a publié un avis sur le centre pour enfants d'Apaisia (1 518 566 € TTC). Le texte évoque au futur une signature prévue le 10 novembre; sa réalisation reste non vérifiée. Une convention distincte de subvention AMIF/SO2/2026/15 de 279 929,87 € concerne des cours de grec.",
+          "l": "Président Nikos Christodoulides",
+          "a": [
+            "Identifier les services futurs du centre d’Apaisia",
+            "Vérifier les partenaires du programme AMIF de langue grecque",
+            "Distinguer les règles du fonds rural et de l’aide éducative"
+          ],
+          "n": [
+            "Contrat existant et conditions de sous-traitance à Limassol",
+            "Justificatifs du groupement CARDET, Innovade LI, Frederick University",
+            "Contrôles de cofinancement propres à chaque fonds"
+          ],
+          "b": [
+            "Étude des services du centre pour enfants",
+            "Analyse de la formation linguistique AMIF",
+            "Tableau de conformité aux financements européens"
+          ],
+          "w": [
+            "L'avis ne confirme pas la signature du contrat d'Apaisia ; les services ultérieurs restent des pistes de recherche.",
+            "Le renouvellement de 279 929,87 € implique CARDET et ses partenaires éducatifs.",
+            "Les aides au développement rural et AMIF obéissent à deux cadres distincts."
+          ],
+          "t": [
+            "Administration de Limassol et entreprise titulaire",
+            "CARDET et partenaires pédagogiques désignés",
+            "Gestionnaires des fonds UE et bénéficiaires admissibles"
+          ]
+        },
+        "DK": {
+          "s": "Le 27 novembre 2026, l’Agence danoise des affaires sociales et du logement a publié une consultation pour dix licences d’IA d’analyse thématique d’entretiens, estimée à 375 000 DKK, avec manifestation d’intérêt avant le 7 décembre. Le ministère de la Nature a publié l’attribution d’un contrat Grøn Trepart de 13,3 millions DKK.",
+          "l": "Roi Frederik X ; Première ministre Mette Frederiksen",
+          "a": [
+            "Examiner les dix licences d’analyse d’entretiens et leurs règles de confidentialité",
+            "Vérifier l’échéance du 7 décembre à l’heure CET",
+            "Séparer les contrats futurs du marché Grøn Trepart déjà attribué"
+          ],
+          "n": [
+            "Accord de traitement de données personnelles pour les entretiens",
+            "Offre de mise en place et d’assistance de dix licences",
+            "Références en concertation citoyenne et communication danoise"
+          ],
+          "b": [
+            "Analyse de pertinence de l’IA d’entretien",
+            "Dossier de conformité des données de l’IA",
+            "Cartographie des partenaires après attribution Grøn Trepart"
+          ],
+          "w": [
+            "L’avis du 27 novembre prévoit dix licences, estimées à 375 000 DKK.",
+            "Le dossier contient un accord de traitement des données impliquant des garanties propres.",
+            "Forte Advice est attributaire des 13,3 millions DKK ; seule une collaboration en aval est à étudier."
+          ],
+          "t": [
+            "Agence sociale et fournisseurs d’IA éligibles",
+            "Responsables achats et protection des données",
+            "Ministère de la Nature et entreprise attributaire"
+          ]
+        },
+        "EG": {
+          "s": "L’Égypte a signé le 1er novembre 2026 un accord de financement de politique de développement d’un milliard USD avec la Banque mondiale. Le 2 novembre, deux accords avec le FIDA ont été annoncés, dont un don de coopération Sud-Sud de 470 000 USD. Le 26 novembre, le ministère de l’Investissement a évoqué une plateforme numérique unifiée pour 2027.",
+          "l": "Président Abdel Fattah al-Sissi ; Premier ministre Mostafa Madbouly",
+          "a": [
+            "Distinguer financement de réforme Banque mondiale et achats publics effectifs",
+            "Identifier les exécutants du FIDA et le don de 470 000 USD",
+            "Suivre les intégrations de permis de la plateforme économique prévue en 2027"
+          ],
+          "n": [
+            "Traçabilité entre appui budgétaire et commandes des agences",
+            "Partenaires avérés de l’efficacité de l’eau et de l’adaptation agricole",
+            "Spécifications d’interopérabilité et de cybersécurité de la plateforme"
+          ],
+          "b": [
+            "Étude de partenariat FIDA sur l’eau agricole",
+            "Analyse des modalités du don de coopération Sud-Sud",
+            "Diagnostic préparatoire de la plateforme des entreprises"
+          ],
+          "w": [
+            "Les accords FIDA du 2 novembre ciblent l’eau et l’adaptation, sans constituer des appels d’offres.",
+            "Le don SSTC de 470 000 USD obéit à des conditions différentes d’un achat ouvert.",
+            "L’objectif ministériel de 2027 justifie un suivi des permis numériques, pas une attribution immédiate."
+          ],
+          "t": [
+            "Organismes agricoles et partenaires de mise en œuvre FIDA",
+            "Exécutants du programme SSTC",
+            "Ministère de l’Investissement et intégrateurs publics éligibles"
+          ]
+        }
+      },
+      "ar": {
+        "BE": {
+          "s": "في 13 نوفمبر 2026 وافقت بلجيكا على توزيع مخصصات تنفيذ NIS2 واستمرار تنسيق CISOaaS لدى BOSA. وفي 27 نوفمبر رفعت سقف عقد خدمات تقنية المعلومات لوزارة المالية.",
+          "l": "الملك فيليب؛ رئيس الوزراء بارت دي ويفر",
+          "a": [
+            "تحديد احتياجات الجهات الاتحادية لتنفيذ NIS2",
+            "فحص نطاق دعم CISOaaS لدى BOSA",
+            "التحقق من تعديل سقف عقد تقنية المعلومات للمالية"
+          ],
+          "n": [
+            "مصفوفة امتثال NIS2 لكل جهة",
+            "إثباتات الاعتماد الأمني لخدمات CISOaaS",
+            "شروط تعديل العقد وأهلية الموردين"
+          ],
+          "b": [
+            "خريطة امتثال NIS2 الاتحادية",
+            "مراجعة فرص دعم CISOaaS",
+            "متابعة عقد تقنية المعلومات للمالية"
+          ],
+          "w": [
+            "تخصيص 13 نوفمبر مؤشر لتنفيذ الضوابط وليس إعلان مناقصة جديدة.",
+            "استمرار وحدة BOSA يتطلب دراسة حوكمة الأمن والتقارير.",
+            "زيادة سقف 27 نوفمبر تخص عقدا قائما ويجب التحقق من المورد الحالي."
+          ],
+          "t": [
+            "مقاولو أمن سيبراني مؤهلون للجهات الاتحادية",
+            "BOSA أو شريك خدمات أمنية معتمد",
+            "المورد الحالي لعقد المالية ومقاولوه المؤهلون"
+          ]
+        },
+        "BN": {
+          "s": "طرحت بروناي في نوفمبر 2026 إعلانَي المدارس DP/JKSH/144 و145، وينتهي الأول في 7 ديسمبر. وأعلنت وزارة الصحة في 30 نوفمبر طلب معايرة سبعة مسجلات بيانات وفق ISO 17025.",
+          "l": "السلطان حسن البلقية",
+          "a": [
+            "فحص توريد الأدوات الرياضية المدرسية وموعد الإغلاق",
+            "دراسة عقد صيانة الحماية من الحريق بالمدارس لمدة سنة",
+            "تقييم معايرة سبعة أجهزة تسجيل لوزارة الصحة"
+          ],
+          "n": [
+            "تسجيل ROCBN والموافقات الوزارية",
+            "خطة تسليم وضمان للمعدات والمرافق",
+            "الالتزام بتقديم عروض ورقية في مظاريف مختومة"
+          ],
+          "b": [
+            "دراسة موردي الرياضة المدرسية",
+            "تقييم صيانة أنظمة الحريق في المدارس",
+            "فحص مختبرات المعايرة الطبية"
+          ],
+          "w": [
+            "إعلان DP/JKSH/144 في 23 نوفمبر يتطلب موردا معتمدا وتسليما محليا.",
+            "DP/JKSH/145 يتطلب خبرة ميدانية في سلامة الحريق بمنطقتين.",
+            "طلب الصحة في 30 نوفمبر يشترط معايرة معتمدة ISO 17025 لسبعة مسجلات."
+          ],
+          "t": [
+            "مورّدو معدات تعليمية مسجلون محليا",
+            "مقاولو صيانة مدارس مرخصون",
+            "مختبرات معايرة مسجلة لدى وزارة الصحة"
+          ]
+        },
+        "CO": {
+          "s": "في 28 نوفمبر 2026 أعاد جهاز التخطيط الوطني الكولومبي تخصيص 700 مليار بيزو لإعادة إعمار 409 بلديات. وفي 19 نوفمبر أعلن التزام باستثمار يزيد على 1.5 مليار دولار لستة مطارات، وفي 5 نوفمبر طُرحت 42 مبادرة للأمازون بقيمة 2.6 تريليون بيزو.",
+          "l": "الرئيس أبيلاردو دي لا إسبرييلا",
+          "a": [
+            "تحديد مشروعات إعادة الإعمار لدى جهاز التخطيط",
+            "فصل التزام Airplan عن المناقصات الفعلية للمطارات",
+            "فحص التمويل المعتمد لمبادرات الأمازون"
+          ],
+          "n": [
+            "وثائق الجهة المنفذة ورقم العقد",
+            "أهلية أصحاب الامتياز ومقاولي المطارات",
+            "التقييم البيئي وطرق وصول المجتمعات"
+          ],
+          "b": [
+            "ترتيب أولويات إعادة الإعمار بعد الزلزال",
+            "خريطة شركاء تحديث ستة مطارات",
+            "خريطة مشروعات البنية التحتية بالأمازون"
+          ],
+          "w": [
+            "إعادة تخصيص 28 نوفمبر تدعم 16 مقاطعة ولا تمثل مناقصة محددة.",
+            "تعهد Airplan في 19 نوفمبر لا يثبت بدء التعاقد الفعلي.",
+            "تحتاج المبادرات الاثنتان والأربعون إلى إثبات التمويل والتنفيذ لكل مشروع."
+          ],
+          "t": [
+            "جهاز التخطيط ووكالات إعادة الإعمار المحلية",
+            "Airplan وشركات المطارات المؤهلة",
+            "هيئات التخطيط والتنفيذ في الأمازون"
+          ]
+        },
+        "CY": {
+          "s": "في 30 نوفمبر 2026 نشرت إدارة ليماسول إعلانًا عن مشروع مركز الأطفال في أباسيا بميزانية 1,518,566 يورو شاملة الضريبة. ويشير النص بصيغة المستقبل إلى توقيع متوقع في 10 نوفمبر، ولم يُؤكد وقوعه. وأُعلن بشكل منفصل عن اتفاقية منحة AMIF/SO2/2026/15 بقيمة 279,929.87 يورو لتعليم اليونانية.",
+          "l": "الرئيس نيكوس خريستودوليدس",
+          "a": [
+            "فحص احتياجات الخدمات اللاحقة لمركز أباسيا",
+            "مراجعة شركاء مشروع تعليم اليونانية AMIF",
+            "التمييز بين دعم التنمية الريفية ومنحة التعليم"
+          ],
+          "n": [
+            "شروط المقاول الحالي والتعاقد من الباطن في ليماسول",
+            "وثائق CARDET وشركائه Innovade LI وجامعة فريدريك",
+            "متطلبات إثبات التمويل الأوروبي لكل صندوق"
+          ],
+          "b": [
+            "تحليل خدمات مركز الأطفال",
+            "تقييم مشروع تعليم اللغة الممول من AMIF",
+            "مصفوفة الامتثال لتمويل الاتحاد الأوروبي"
+          ],
+          "w": [
+            "لا يثبت الإعلان الرسمي توقيع عقد أباسيا؛ والخدمات اللاحقة مجرد فرص تحتاج إلى تحقق مستقل.",
+            "تجديد المشروع بقيمة 279,929.87 يورو يثبت وجود شركاء تعليم محددين.",
+            "لكل من تمويل الريف ومنحة AMIF قواعد أهلية منفصلة."
+          ],
+          "t": [
+            "إدارة ليماسول ومقاول الإنشاء الحالي",
+            "CARDET والشركاء التعليميون المعينون",
+            "مديرو الصناديق الأوروبية والجهات المؤهلة"
+          ]
+        },
+        "DK": {
+          "s": "في 27 نوفمبر 2026 طرحت الهيئة الدنماركية للشؤون الاجتماعية والإسكان طلبا لعشر رخص لأداة ذكاء اصطناعي لتحليل المقابلات بقيمة تقديرية 375 ألف كرونة دنماركية، وآخر موعد لإبداء الاهتمام 7 ديسمبر. وأعلنت وزارة الطبيعة إرساء عقد تواصل Grøn Trepart بقيمة 13.3 مليون كرونة.",
+          "l": "الملك فريدريك العاشر؛ رئيسة الوزراء ميته فريدريكسن",
+          "a": [
+            "فحص مواصفات رخص تحليل المقابلات العشر وخصوصية البيانات",
+            "تأكيد موعد 7 ديسمبر بتوقيت وسط أوروبا",
+            "فصل الأعمال اللاحقة عن عقد Grøn Trepart الذي تمت ترسيته"
+          ],
+          "n": [
+            "اتفاق معالجة بيانات المقابلات الشخصية",
+            "عرض تثبيت ودعم عشر رخص",
+            "خبرة في التشاور المجتمعي والمحتوى الدنماركي"
+          ],
+          "b": [
+            "تحليل ملاءمة أداة المقابلات",
+            "ملف امتثال خصوصية أداة الذكاء الاصطناعي",
+            "خريطة الشركاء بعد ترسية Grøn Trepart"
+          ],
+          "w": [
+            "حدد إعلان 27 نوفمبر عشر رخص وقيمة تقديرية 375 ألف كرونة.",
+            "تتضمن وثائق المشروع اتفاق معالجة بيانات يفرض ضمانات محددة.",
+            "فازت Forte Advice بعقد 13.3 مليون كرونة، وتقتصر الفرص الممكنة على التعاون اللاحق."
+          ],
+          "t": [
+            "الهيئة الاجتماعية ومزودو الذكاء الاصطناعي المؤهلون",
+            "موظفو المشتريات وحماية البيانات في الهيئة",
+            "وزارة الطبيعة والشركة الفائزة"
+          ]
+        },
+        "EG": {
+          "s": "وقعت مصر في 1 نوفمبر 2026 اتفاق تمويل سياسات تنموية بقيمة مليار دولار مع البنك الدولي. وفي 2 نوفمبر أُعلن اتفاقان مع الصندوق الدولي للتنمية الزراعية، أحدهما منحة تعاون جنوب-جنوب بقيمة 470 ألف دولار. وفي 26 نوفمبر أعلنت وزارة الاستثمار خطة منصة رقمية موحدة للكيانات الاقتصادية في 2027.",
+          "l": "الرئيس عبد الفتاح السيسي؛ رئيس الوزراء مصطفى مدبولي",
+          "a": [
+            "الفصل بين تمويل إصلاحات البنك الدولي وعقود الشراء الفعلية",
+            "تحديد منفذي مشروعات إيفاد ونطاق منحة 470 ألف دولار",
+            "متابعة تكامل التراخيص في منصة الكيانات الاقتصادية المخطط لها عام 2027"
+          ],
+          "n": [
+            "سند يربط دعم الموازنة بمشتريات كل جهة",
+            "شركاء موثقون في كفاءة مياه الزراعة والتكيف المناخي",
+            "متطلبات الربط التقني وأمن البيانات للخدمات الحكومية"
+          ],
+          "b": [
+            "بحث شراكات كفاءة المياه الزراعية مع إيفاد",
+            "دراسة شروط منحة التعاون جنوب-جنوب",
+            "تقييم جاهزية منصة الكيانات الاقتصادية"
+          ],
+          "w": [
+            "اتفاقا 2 نوفمبر يتعلقان بالمياه والتكيف ولا يمثلان مناقصة مفتوحة تلقائيا.",
+            "منحة التعاون البالغة 470 ألف دولار تخضع لشروط تمويل تختلف عن شراء السلع.",
+            "هدف إطلاق المنصة في 2027 يبرر تحليل التكامل الرقمي لا ادعاء وجود عقد متاح."
+          ],
+          "t": [
+            "جهات الزراعة والري وشركاء تنفيذ إيفاد",
+            "منفذو برنامج التعاون جنوب-جنوب",
+            "وزارة الاستثمار وشركات الحكومة الإلكترونية المؤهلة"
+          ]
+        }
+      },
+      "vi": {
+        "BE": {
+          "s": "Ngày 13/11/2026, Bỉ phân bổ ngân sách triển khai NIS2 và duy trì bộ phận CISOaaS của BOSA. Ngày 27/11, chính phủ nâng hạn mức hợp đồng dịch vụ CNTT của Bộ Tài chính.",
+          "l": "Vua Philippe; Thủ tướng Bart De Wever",
+          "a": [
+            "Xác định nhu cầu tuân thủ NIS2 liên bang",
+            "Rà soát phạm vi hỗ trợ CISOaaS của BOSA",
+            "Kiểm tra sửa đổi hạn mức hợp đồng CNTT tài chính"
+          ],
+          "n": [
+            "Bảng tuân thủ NIS2 theo cơ quan",
+            "Hồ sơ chứng nhận an ninh cho CISOaaS",
+            "Điều kiện sửa hợp đồng và tư cách nhà cung cấp"
+          ],
+          "b": [
+            "Bản đồ tuân thủ NIS2 liên bang",
+            "Đánh giá hỗ trợ CISOaaS",
+            "Giám sát hợp đồng CNTT tài chính"
+          ],
+          "w": [
+            "Khoản phân bổ ngày 13/11 là tín hiệu triển khai, chưa phải gói thầu mới.",
+            "Duy trì đơn vị BOSA tạo nhu cầu kiểm soát và báo cáo chuyên biệt.",
+            "Tăng hạn mức ngày 27/11 thuộc hợp đồng hiện hữu; phải xác minh nhà thầu chính."
+          ],
+          "t": [
+            "Nhà thầu an ninh mạng liên bang đủ điều kiện",
+            "BOSA hoặc đối tác dịch vụ an ninh hợp lệ",
+            "Nhà thầu CNTT tài chính hiện tại và bên phụ đủ điều kiện"
+          ]
+        },
+        "BN": {
+          "s": "Tháng 11/2026, Brunei đăng gói thầu trường học DP/JKSH/144 và 145; gói 144 đóng ngày 7/12. Bộ Y tế thông báo ngày 30/11 việc hiệu chuẩn ISO 17025 cho bảy thiết bị ghi dữ liệu.",
+          "l": "Quốc vương Hassanal Bolkiah",
+          "a": [
+            "Kiểm tra thiết bị thể thao và hạn nộp của Bộ Giáo dục",
+            "Rà soát bảo trì phòng cháy trường học một năm",
+            "Đánh giá hiệu chuẩn bảy bộ ghi dữ liệu cho Bộ Y tế"
+          ],
+          "n": [
+            "Đăng ký ROCBN và nhà cung cấp cấp bộ",
+            "Kế hoạch giao hàng và bảo đảm thiết bị",
+            "Quy định hồ sơ giấy niêm phong"
+          ],
+          "b": [
+            "Sàng lọc nhà cung cấp thể thao trường học",
+            "Đối tác bảo dưỡng phòng cháy trường học",
+            "Đánh giá phòng hiệu chuẩn y tế"
+          ],
+          "w": [
+            "Gói DP/JKSH/144 ngày 23/11 đòi hỏi kiểm tra nhà sản xuất và hậu cần địa phương.",
+            "DP/JKSH/145 yêu cầu kỹ thuật phòng cháy tại hai địa bàn.",
+            "Bộ Y tế cần đơn vị ISO 17025 hiệu chuẩn bảy thiết bị theo thông báo 30/11."
+          ],
+          "t": [
+            "Nhà cung cấp giáo dục đăng ký tại Brunei",
+            "Nhà thầu bảo trì cơ sở giáo dục được phép",
+            "Phòng hiệu chuẩn đăng ký với Bộ Y tế"
+          ]
+        },
+        "CO": {
+          "s": "Ngày 28/11/2026 DNP Colombia chuyển 700 tỷ COP cho tái thiết tại 409 đô thị. Ngày 19/11 có cam kết hơn 1,5 tỷ USD nâng cấp sáu sân bay; ngày 5/11 công bố 42 dự án Amazon trị giá 2,6 nghìn tỷ COP.",
+          "l": "Tổng thống Abelardo De La Espriella",
+          "a": [
+            "Xác định chương trình tái thiết của DNP",
+            "Tách cam kết Airplan khỏi đấu thầu sân bay thực tế",
+            "Kiểm tra ngân sách cho 42 sáng kiến Amazon"
+          ],
+          "n": [
+            "Bằng chứng cơ quan thực hiện và số hợp đồng",
+            "Điều kiện nhà khai thác và nhà thầu sân bay",
+            "Tài liệu môi trường và tiếp cận cộng đồng"
+          ],
+          "b": [
+            "Ưu tiên tái thiết sau động đất",
+            "Lập bản đồ đối tác nâng cấp sáu sân bay",
+            "Đánh giá dự án hạ tầng Amazon"
+          ],
+          "w": [
+            "DNP phân bổ lại nguồn lực cho 16 tỉnh nhưng chưa xác nhận gói thầu cụ thể.",
+            "Cam kết Airplan ngày 19/11 chưa chứng minh đã mời thầu.",
+            "42 sáng kiến cần xác minh ngân sách và mức sẵn sàng riêng."
+          ],
+          "t": [
+            "DNP và cơ quan tái thiết vùng",
+            "Airplan và doanh nghiệp hạ tầng sân bay hợp lệ",
+            "Cơ quan quy hoạch và thực hiện vùng Amazon"
+          ]
+        },
+        "CY": {
+          "s": "Ngày 30/11/2026, chính quyền Limassol đăng thông báo về trung tâm trẻ em Apaisia trị giá 1.518.566 EUR gồm VAT. Văn bản dùng thì tương lai cho việc ký dự kiến ngày 10/11 nên chưa xác minh được việc ký thực tế. Một thỏa thuận tài trợ AMIF/SO2/2026/15 trị giá 279.929,87 EUR cho lớp tiếng Hy Lạp được công bố riêng.",
+          "l": "Tổng thống Nikos Christodoulides",
+          "a": [
+            "Rà soát dịch vụ tiếp theo của trung tâm Apaisia",
+            "Xác nhận đối tác chương trình dạy tiếng Hy Lạp AMIF",
+            "Phân biệt quỹ phát triển nông thôn và hỗ trợ giáo dục"
+          ],
+          "n": [
+            "Hợp đồng hiện tại và quyền thầu phụ ở Limassol",
+            "Hồ sơ CARDET, Innovade LI và Frederick University",
+            "Chứng từ đồng tài trợ riêng của từng quỹ EU"
+          ],
+          "b": [
+            "Phân tích dịch vụ trung tâm trẻ em",
+            "Đánh giá dự án đào tạo ngôn ngữ AMIF",
+            "Ma trận tuân thủ vốn tài trợ EU"
+          ],
+          "w": [
+            "Thông báo chưa xác nhận hợp đồng Apaisia đã được ký; dịch vụ tiếp theo chỉ là hướng nghiên cứu cần xác minh.",
+            "Gia hạn 279.929,87 EUR xác định CARDET và nhóm cung cấp giáo dục.",
+            "Quỹ nông thôn và AMIF áp dụng quy tắc khác nhau."
+          ],
+          "t": [
+            "Chính quyền Limassol và nhà thầu hiện tại",
+            "CARDET cùng các đối tác đào tạo",
+            "Cơ quan quản lý quỹ EU và đơn vị đủ điều kiện"
+          ]
+        },
+        "DK": {
+          "s": "Ngày 27/11/2026, Cơ quan Xã hội và Nhà ở Đan Mạch thông báo nhu cầu 10 giấy phép AI để phân tích chủ đề phỏng vấn, ước tính 375.000 DKK, nhận bày tỏ quan tâm đến 7/12. Bộ Thiên nhiên cũng công bố kết quả trao hợp đồng truyền thông Grøn Trepart trị giá 13,3 triệu DKK.",
+          "l": "Vua Frederik X; Thủ tướng Mette Frederiksen",
+          "a": [
+            "Kiểm tra điều kiện quyền riêng tư của mười giấy phép AI",
+            "Xác nhận hạn 7/12 theo giờ CET",
+            "Phân biệt việc tiếp nối và hợp đồng Grøn Trepart đã được trao"
+          ],
+          "n": [
+            "Thỏa thuận xử lý dữ liệu phỏng vấn cá nhân",
+            "Đề xuất triển khai và hỗ trợ mười giấy phép",
+            "Kinh nghiệm truyền thông công dân bằng tiếng Đan Mạch"
+          ],
+          "b": [
+            "Đánh giá độ phù hợp AI phân tích phỏng vấn",
+            "Hồ sơ tuân thủ bảo vệ dữ liệu AI",
+            "Khảo sát đối tác sau trao thầu Grøn Trepart"
+          ],
+          "w": [
+            "Thông báo ngày 27/11 nêu mười giấy phép và ước tính 375.000 DKK.",
+            "Hồ sơ kèm thỏa thuận xử lý dữ liệu và yêu cầu đảm bảo riêng tư.",
+            "Forte Advice đã thắng hợp đồng 13,3 triệu DKK, chỉ còn khả năng hợp tác tiếp theo."
+          ],
+          "t": [
+            "Cơ quan xã hội và nhà cung cấp AI đủ điều kiện",
+            "Cán bộ mua sắm và bảo vệ dữ liệu",
+            "Bộ Thiên nhiên và doanh nghiệp trúng thầu"
+          ]
+        },
+        "EG": {
+          "s": "Ngày 1/11/2026, Ai Cập ký khoản tài trợ chính sách phát triển 1 tỷ USD với Ngân hàng Thế giới. Ngày 2/11 có hai thỏa thuận IFAD, trong đó khoản tài trợ hợp tác Nam-Nam là 470.000 USD. Ngày 26/11 Bộ Đầu tư nói về nền tảng số thống nhất cho các thực thể kinh tế dự kiến năm 2027.",
+          "l": "Tổng thống Abdel Fattah el-Sisi; Thủ tướng Mostafa Madbouly",
+          "a": [
+            "Phân biệt tài trợ chính sách với các gói mua sắm riêng lẻ",
+            "Xác nhận đơn vị triển khai IFAD và phạm vi khoản 470.000 USD",
+            "Theo dõi tích hợp giấy phép cho nền tảng kinh tế năm 2027"
+          ],
+          "n": [
+            "Chứng từ nối hỗ trợ ngân sách với từng dự án mua sắm",
+            "Đối tác có hồ sơ hiệu quả sử dụng nước và thích ứng nông nghiệp",
+            "Yêu cầu liên thông hệ thống và an ninh dữ liệu công"
+          ],
+          "b": [
+            "Khảo sát đối tác IFAD về hiệu quả nước nông nghiệp",
+            "Phân tích điều kiện trợ cấp hợp tác Nam-Nam",
+            "Đánh giá sẵn sàng nền tảng doanh nghiệp"
+          ],
+          "w": [
+            "Hai thỏa thuận IFAD ngày 2/11 nhắm đến nước và thích ứng, không phải thầu mở.",
+            "Tài trợ SSTC 470.000 USD có quy định khác mua sắm công.",
+            "Mục tiêu nền tảng 2027 cần khảo sát liên thông giấy phép, không xác nhận hợp đồng."
+          ],
+          "t": [
+            "Cơ quan nông nghiệp và đơn vị thực hiện IFAD",
+            "Đơn vị thực thi hợp tác SSTC",
+            "Bộ Đầu tư và nhà tích hợp chính phủ số đủ điều kiện"
+          ]
+        }
+      },
+      "id": {
+        "BE": {
+          "s": "Pada 13 November 2026 Belgia membagi dana implementasi NIS2 dan memperpanjang koordinasi CISOaaS BOSA. Pada 27 November batas kontrak layanan TI Kementerian Keuangan dinaikkan.",
+          "l": "Raja Philippe; Perdana Menteri Bart De Wever",
+          "a": [
+            "Petakan kebutuhan NIS2 lembaga federal",
+            "Tinjau ruang lingkup CISOaaS BOSA",
+            "Periksa kenaikan plafon kontrak TI keuangan"
+          ],
+          "n": [
+            "Matriks kepatuhan NIS2 per lembaga",
+            "Bukti sertifikasi keamanan untuk CISOaaS",
+            "Syarat amandemen kontrak dan kelayakan pemasok"
+          ],
+          "b": [
+            "Peta kepatuhan NIS2 federal",
+            "Analisis dukungan CISOaaS",
+            "Pemantauan kontrak TI keuangan"
+          ],
+          "w": [
+            "Alokasi 13 November menunjukkan kebutuhan implementasi, bukan tender baru terverifikasi.",
+            "Keberlanjutan unit BOSA menimbulkan kebutuhan tata kelola dan pelaporan.",
+            "Kenaikan plafon 27 November mengubah kontrak yang ada; pemasok utama perlu diperiksa."
+          ],
+          "t": [
+            "Kontraktor keamanan siber federal yang memenuhi syarat",
+            "BOSA atau mitra keamanan yang sah",
+            "Pemasok TI keuangan saat ini dan subkontraktor yang disetujui"
+          ]
+        },
+        "BN": {
+          "s": "Pada November 2026 Brunei memuat pengadaan sekolah DP/JKSH/144 dan 145; DP/JKSH/144 ditutup 7 Desember. Kementerian Kesehatan pada 30 November meminta kalibrasi ISO 17025 untuk tujuh pencatat data.",
+          "l": "Sultan Hassanal Bolkiah",
+          "a": [
+            "Periksa pengadaan alat olahraga sekolah dan tenggat",
+            "Tinjau perawatan kebakaran sekolah selama satu tahun",
+            "Evaluasi kalibrasi tujuh pencatat data kesehatan"
+          ],
+          "n": [
+            "Registrasi ROCBN serta pemasok kementerian",
+            "Rencana pengiriman dan jaminan peralatan",
+            "Ketentuan penyerahan penawaran amplop tertutup"
+          ],
+          "b": [
+            "Survei pemasok olahraga sekolah",
+            "Seleksi mitra pemeliharaan kebakaran sekolah",
+            "Seleksi laboratorium kalibrasi medis"
+          ],
+          "w": [
+            "DP/JKSH/144 tanggal 23 November menuntut bukti produsen dan kemampuan distribusi lokal.",
+            "DP/JKSH/145 membutuhkan teknisi proteksi kebakaran untuk dua distrik.",
+            "Tender kesehatan 30 November meminta kalibrasi ISO 17025 atas tujuh perangkat."
+          ],
+          "t": [
+            "Pemasok peralatan sekolah yang terdaftar",
+            "Kontraktor pemeliharaan gedung sekolah berizin",
+            "Laboratorium kalibrasi yang terdaftar pada Kesehatan"
+          ]
+        },
+        "CO": {
+          "s": "Pada 28 November 2026 DNP Kolombia mengalihkan COP 700 miliar untuk rekonstruksi 409 kotamadya. Pada 19 November diumumkan komitmen lebih dari USD 1,5 miliar bagi enam bandara; pada 5 November direncanakan 42 inisiatif Amazon senilai COP 2,6 triliun.",
+          "l": "Presiden Abelardo De La Espriella",
+          "a": [
+            "Petakan proyek pemulihan gempa DNP",
+            "Bedakan komitmen Airplan dari pengadaan bandara",
+            "Uji pendanaan 42 inisiatif Amazon"
+          ],
+          "n": [
+            "Bukti badan pelaksana dan nomor kontrak",
+            "Persyaratan pemegang konsesi dan kontraktor bandara",
+            "Dokumen lingkungan dan akses masyarakat"
+          ],
+          "b": [
+            "Peta prioritas rekonstruksi gempa",
+            "Pemetaan mitra modernisasi enam bandara",
+            "Pemetaan proyek infrastruktur Amazon"
+          ],
+          "w": [
+            "Pengalihan dana DNP mencakup 16 departemen, bukan tender terbuka tunggal.",
+            "Komitmen Airplan bukan bukti kontrak baru sudah ditenderkan.",
+            "Setiap inisiatif Amazon harus diverifikasi kesiapan serta anggarannya."
+          ],
+          "t": [
+            "DNP dan lembaga pemulihan wilayah",
+            "Airplan dan mitra infrastruktur bandara yang memenuhi syarat",
+            "Lembaga perencanaan dan pelaksana di Amazon"
+          ]
+        },
+        "CY": {
+          "s": "Pada 30 November 2026 pemerintah distrik Limassol menerbitkan pengumuman proyek pusat anak Apaisia senilai EUR 1.518.566 termasuk PPN. Pengumuman memakai bentuk masa depan untuk penandatanganan yang dijadwalkan 10 November, sehingga pelaksanaannya belum terverifikasi. Secara terpisah diumumkan perjanjian hibah AMIF/SO2/2026/15 senilai EUR 279.929,87 untuk kelas bahasa Yunani.",
+          "l": "Presiden Nikos Christodoulides",
+          "a": [
+            "Identifikasi layanan lanjutan pusat Apaisia",
+            "Periksa mitra pendidikan bahasa Yunani AMIF",
+            "Pisahkan aturan dana desa dari hibah pendidikan"
+          ],
+          "n": [
+            "Syarat kontraktor dan subkontrak Limassol",
+            "Dokumen CARDET, Innovade LI serta Frederick University",
+            "Bukti pembiayaan bersama per dana Eropa"
+          ],
+          "b": [
+            "Analisis layanan pusat anak",
+            "Evaluasi program pengajaran AMIF",
+            "Matriks kepatuhan hibah Uni Eropa"
+          ],
+          "w": [
+            "Pengumuman tidak membuktikan bahwa kontrak Apaisia telah ditandatangani; layanan lanjutan masih sebatas kandidat riset.",
+            "Perpanjangan EUR 279.929,87 menegaskan jaringan pelaksana pendidikan.",
+            "Bantuan rural dan AMIF menerapkan syarat pendanaan berbeda."
+          ],
+          "t": [
+            "Otoritas Limassol serta kontraktor terpilih",
+            "CARDET dan mitra pendidikan terdaftar",
+            "Pengelola dana UE dan penerima yang memenuhi syarat"
+          ]
+        },
+        "DK": {
+          "s": "Pada 27 November 2026, Badan Sosial dan Perumahan Denmark meminta 10 lisensi AI untuk analisis tematik wawancara senilai taksiran DKK 375.000, dengan batas minat 7 Desember. Kementerian Alam juga menerbitkan hasil kontrak komunikasi Grøn Trepart senilai DKK 13,3 juta.",
+          "l": "Raja Frederik X; Perdana Menteri Mette Frederiksen",
+          "a": [
+            "Periksa syarat privasi untuk sepuluh lisensi analisis wawancara",
+            "Pastikan tenggat minat 7 Desember waktu CET",
+            "Pisahkan peluang lanjutan dari kontrak Grøn Trepart yang sudah diberikan"
+          ],
+          "n": [
+            "Perjanjian pengolahan data pribadi wawancara",
+            "Penawaran implementasi dan dukungan sepuluh lisensi",
+            "Rekam jejak konsultasi warga berbahasa Denmark"
+          ],
+          "b": [
+            "Penilaian kecocokan AI analisis wawancara",
+            "Paket kepatuhan privasi AI",
+            "Pemetaan mitra pascapenunjukan Grøn Trepart"
+          ],
+          "w": [
+            "Pengumuman 27 November menetapkan sepuluh lisensi dengan nilai estimasi DKK 375.000.",
+            "Dokumen berisi perjanjian pengolahan data yang memerlukan jaminan khusus.",
+            "Forte Advice telah memenangi DKK 13,3 juta; peluang hanya kerja sama lanjutan."
+          ],
+          "t": [
+            "Badan Sosial dan penyedia AI memenuhi syarat",
+            "Tim pengadaan dan perlindungan data",
+            "Kementerian Alam dan kontraktor terpilih"
+          ]
+        },
+        "EG": {
+          "s": "Mesir menandatangani pendanaan kebijakan pembangunan USD 1 miliar dengan Bank Dunia pada 1 November 2026. Dua perjanjian IFAD diumumkan pada 2 November, termasuk hibah kerja sama Selatan-Selatan USD 470.000. Pada 26 November Kementerian Investasi menguraikan platform digital terpadu bagi entitas ekonomi yang ditargetkan pada 2027.",
+          "l": "Presiden Abdel Fattah el-Sisi; Perdana Menteri Mostafa Madbouly",
+          "a": [
+            "Bedakan pembiayaan kebijakan Bank Dunia dan pengadaan per proyek",
+            "Identifikasi pelaksana IFAD serta lingkup hibah USD 470.000",
+            "Pantau integrasi perizinan platform entitas ekonomi 2027"
+          ],
+          "n": [
+            "Bukti kaitan dukungan anggaran dengan pembelian tiap lembaga",
+            "Mitra pertanian yang teruji dalam efisiensi air dan adaptasi",
+            "Persyaratan interoperabilitas dan keamanan layanan pemerintah"
+          ],
+          "b": [
+            "Penjajakan kemitraan efisiensi air IFAD",
+            "Kajian aturan hibah kerja sama Selatan-Selatan",
+            "Analisis kesiapan platform layanan entitas ekonomi"
+          ],
+          "w": [
+            "Dua perjanjian IFAD tanggal 2 November berfokus pada air dan adaptasi, bukan tender terbuka.",
+            "Hibah SSTC USD 470.000 memiliki syarat berbeda dari pengadaan barang biasa.",
+            "Target platform pada 2027 memerlukan kajian izin digital, bukan klaim kontrak tersedia."
+          ],
+          "t": [
+            "Lembaga pertanian dan mitra pelaksana IFAD",
+            "Pelaksana program SSTC",
+            "Kementerian Investasi dan integrator pemerintah digital yang memenuhi syarat"
+          ]
+        }
+      }
+    },
+    "tenders": []
+  },
+  "official_directory_updates": {
+    "sovereign": {},
+    "territories": {}
+  },
+  "hazard": {
+    "kind": "hazard",
+    "date": "2026-12-02",
+    "summary_ko": "이번 나라별 조사본에서는 재난 경보를 별도 조사하지 않았습니다.",
+    "summary_en": "No separate hazard alert was researched for this country batch.",
+    "hotspots": [],
+    "disasters": []
+  },
+  "cyber": {
+    "source_advisories": [],
+    "note": "별도 사이버 권고 조사 없음"
+  },
+  "marketing": {
+    "kind": "copy",
+    "items": [],
+    "publication_status": "review_only"
+  },
+  "notes": {
+    "countries_researched": 6,
+    "regions_researched": 0,
+    "source_window": "2026-09-03..2026-12-02",
+    "selection_basis": "LIVE todo.json actual queue readback at 2026-12-02; first six BE BN CO CY DK EG, then FI IE IL IQ JM KR.",
+    "submission": "CORRECTED_BUT_ALL_COUNTRIES_CLAUDE_FINAL_QA_PENDING",
+    "approval": "Claude formal QA and source fact/link readback before public site publication",
+    "cost_usd": 0,
+    "publication": "NOT_EXECUTED_BY_CHATGPT__REVIEW_ONLY",
+    "no_change_policy": "Only countries with substantive newly documented facts relative to the rejected morning submission are included; no date-only refresh.",
+    "translation_mapping": "tr.w[i] = biz[i].why; watch translated only as en.watch; five tr languages also carry s,l,a,n,b,w,t.",
+    "no_guarantee": "Awards, financing approvals and invitations for interest are NOT automatically currently open tenders.",
+    "primary_source_corrections": [
+      {
+        "iso": "BN",
+        "status": "SOURCE_LINK_FIXED",
+        "note": "MOH basis now points to individual 2026-11-30 RFQ with 2027-01-09 closing, BND5 document fee and tender ID."
+      },
+      {
+        "iso": "CY",
+        "status": "PUBLISH_HOLD_DATE_CONTRADICTION",
+        "note": "Government document dated 2026-11-30 says contract will be signed on 2026-11-10. Actual signature not independently verified. KO/EN and five other locale summaries and first why translations corrected."
+      },
+      {
+        "iso": "DK",
+        "status": "INTEREST_ONLY_NOT_FINAL_BID",
+        "note": "2026-12-07 10:00 CET expression of interest, separate awarded DKK13.3m contract."
+      },
+      {
+        "iso": "EG",
+        "status": "DEVELOPMENT_FINANCE_NOT_TENDER",
+        "note": "WB $1bn DPF financing and IFAD $470k grant must not be tender amounts."
+      }
+    ]
+  }
+}
