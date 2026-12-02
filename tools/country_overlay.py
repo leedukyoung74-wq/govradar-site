@@ -4,7 +4,9 @@
 - apply: 게시 준비(daily_setup) 때 금고를 푼 뒤 쌓인 통과분을 날짜 순으로 export/·src/i18n_data 에 반영한다.
   금고에 같은 날짜 이후 자료가 이미 있으면 그 나라는 건너뛴다(더 새 자료를 덮지 않음).
 게시(빌드)는 13:37·18:37 자동 게시가 한다. 키는 어디에도 출력하지 않는다."""
-import base64, datetime, json, os, secrets, subprocess, sys, tempfile
+import base64, datetime, json, os, re, secrets, subprocess, sys, tempfile
+from pathlib import Path
+from inbox_check import check_country, LANGS
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KEY = os.path.join(ROOT, "private", "master.key")
@@ -20,16 +22,75 @@ def kst():
     return datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9)))
 
 
+def research_day(value, envelope_day):
+    """Never substitute encryption/storage time for a missing research date."""
+    if not isinstance(value, dict):
+        raise ValueError("INVALID_ROW")
+    day = value.get("asof")
+    if not isinstance(day, str) or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", day):
+        raise ValueError("INVALID_RESEARCH_DATE")
+    if datetime.date.fromisoformat(day) > datetime.date.fromisoformat(envelope_day):
+        raise ValueError("FUTURE_RESEARCH_DATE")
+    en = value.get("en")
+    if isinstance(en, dict) and en.get("asof") not in (None, day):
+        raise ValueError("TRANSLATION_DATE_MISMATCH")
+    return day
+
+
+def apply_row(iso, value, tr, day):
+    if not re.fullmatch(r"[A-Z]{2}(?:-[A-Z0-9]{2,6})?", iso):
+        raise ValueError("INVALID_ISO")
+    if check_country(iso, value, tr, net=False):
+        raise ValueError("STRUCTURAL_QA_FAIL")
+    for lang in LANGS:
+        row = tr[lang][iso]
+        if not all(isinstance(row.get(k), str) and row[k].strip() for k in ("s", "l")):
+            raise ValueError("TRANSLATION_TEXT_MISSING")
+    current = Path(ROOT) / "export" / ("regions" if "-" in iso else "countries") / (iso + ".json")
+    # Existing catalogue membership only; no unknown country creation.
+    if not current.is_file():
+        raise ValueError("MISSING_BASE_RECORD")
+    existing = json.loads(current.read_text(encoding="utf-8"))
+    old = existing.get("updated") or ""
+    if old and datetime.date.fromisoformat(old) >= datetime.date.fromisoformat(day):
+        return "SKIPPED_SAME_OR_NEWER"
+    targets = [current] + [Path(ROOT) / "src" / "i18n_data" / lang / (iso + ".json") for lang in LANGS]
+    backups = {p: p.read_bytes() if p.exists() else None for p in targets}
+    try:
+        with tempfile.TemporaryDirectory() as t:
+            a = Path(t) / "d1.json"
+            a.write_text(json.dumps({iso:value}, ensure_ascii=False), encoding="utf-8")
+            subprocess.run([sys.executable, os.path.join(ROOT, "tools", "country_import.py"), str(a)], check=True, env={**os.environ, "CI_DATE": day}, stdout=subprocess.DEVNULL)
+            for lang in LANGS:
+                b = Path(t) / ("tr_" + lang + ".json")
+                b.write_text(json.dumps({iso:tr[lang][iso]}, ensure_ascii=False), encoding="utf-8")
+                subprocess.run([sys.executable, os.path.join(ROOT, "tools", "tr_import.py"), lang, str(b)], check=True, stdout=subprocess.DEVNULL)
+            if json.loads(current.read_text(encoding="utf-8")).get("updated") != day:
+                raise ValueError("LOCAL_READBACK_MISMATCH")
+    except Exception:
+        for target, data in backups.items():
+            if data is None:
+                target.unlink(missing_ok=True)
+            else:
+                target.write_bytes(data)
+        raise
+    return "APPLIED_LOCAL"
+
+
 def save(d1p, trp):
     d1 = json.load(open(d1p, encoding="utf-8"))
     tr = json.load(open(trp, encoding="utf-8")) if os.path.exists(trp) else {}
     if not d1:
         print("country_overlay: 저장할 나라 없음"); return 0
     now = kst()
-    payload = json.dumps({"date": now.date().isoformat(), "d1": d1, "tr": tr}, ensure_ascii=False).encode("utf-8")
+    for iso, value in d1.items():
+        research_day(value, now.date().isoformat())
+        if check_country(iso, value, tr, net=False):
+            raise ValueError("STRUCTURAL_QA_FAIL")
+    payload = json.dumps({"date": now.date().isoformat(), "saved_at": now.isoformat(), "d1": d1, "tr": tr}, ensure_ascii=False).encode("utf-8")
     iv = secrets.token_bytes(12)
     os.makedirs(DIR, exist_ok=True)
-    name = now.strftime("%Y%m%d-%H%M%S") + ".json"
+    name = now.strftime("%Y%m%d-%H%M%S-%f") + ".json"
     json.dump({"iv": base64.b64encode(iv).decode(), "c": base64.b64encode(aes().encrypt(iv, payload, None)).decode(), "n": len(d1)},
               open(os.path.join(DIR, name), "w"))
     db = os.path.join(ROOT, "data_branch")
@@ -44,39 +105,40 @@ def save(d1p, trp):
 
 
 def apply():
-    if not os.path.isdir(DIR) or not os.path.exists(KEY):
-        print("country_overlay: 반영할 자료 없음"); return 0
-    n = 0
-    for f in sorted(os.listdir(DIR)):
-        if not f.endswith(".json"):
-            continue
+    if not os.path.isdir(DIR):
+        print("country_overlay: no queue"); return 0
+    files = sorted(f for f in os.listdir(DIR) if f.endswith(".json"))
+    if not files:
+        print("country_overlay: no queue"); return 0
+    if not os.path.exists(KEY):
+        print("country_overlay: BLOCKED_KEY"); return 1
+    n, failures = 0, 0
+    for f in files:
         try:
             j = json.load(open(os.path.join(DIR, f)))
             p = json.loads(aes().decrypt(base64.b64decode(j["iv"]), base64.b64decode(j["c"]), None))
+            envelope = p["date"]
+            if datetime.date.fromisoformat(envelope) > kst().date():
+                raise ValueError("FUTURE_ENVELOPE")
+            rows = p["d1"]
+            tr = p.get("tr") or {}
+            if not isinstance(rows, dict) or not isinstance(tr, dict):
+                raise ValueError("INVALID_PAYLOAD")
         except Exception as e:
-            print("country_overlay: 건너뜀", f, type(e).__name__); continue
-        day, d1, tr = p["date"], {}, p.get("tr") or {}
-        for iso, v in (p.get("d1") or {}).items():
-            cur = os.path.join(ROOT, "export", "regions" if "-" in iso else "countries", f"{iso}.json")
-            try:
-                if json.load(open(cur, encoding="utf-8")).get("updated", "") >= day:
-                    continue
-            except Exception:
-                pass
-            d1[iso] = v
-        if not d1:
+            failures += 1
+            print("country_overlay: BLOCKED_ENVELOPE", type(e).__name__)
             continue
-        with tempfile.TemporaryDirectory() as t:
-            a = os.path.join(t, "d1.json"); json.dump(d1, open(a, "w", encoding="utf-8"), ensure_ascii=False)
-            subprocess.run([sys.executable, os.path.join(ROOT, "tools", "country_import.py"), a], check=True, env={**os.environ, "CI_DATE": day}, stdout=subprocess.DEVNULL)
-            for L, rows in tr.items():
-                rows = {k: v for k, v in rows.items() if k in d1}
-                if not rows: continue
-                b = os.path.join(t, f"tr_{L}.json"); json.dump(rows, open(b, "w", encoding="utf-8"), ensure_ascii=False)
-                subprocess.run([sys.executable, os.path.join(ROOT, "tools", "tr_import.py"), L, b], check=True, stdout=subprocess.DEVNULL)
-        n += len(d1)
-    print(f"country_overlay: {n}개국 반영")
-    return 0
+        for iso, value in rows.items():
+            try:
+                day = research_day(value, envelope)
+                status = apply_row(iso, value, tr, day)
+                n += status == "APPLIED_LOCAL"
+                print("country_overlay:", iso, status)
+            except Exception as e:
+                failures += 1
+                print("country_overlay: BLOCKED_ROW", type(e).__name__)
+    print("country_overlay: APPLIED_LOCAL", n, "BLOCKED", failures, "LIVE_NOT_VERIFIED")
+    return 1 if failures else 0
 
 
 if __name__ == "__main__":

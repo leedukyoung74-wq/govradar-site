@@ -71,7 +71,15 @@ def main():
     p = os.path.join(HZ, "hazards.json")
     hz = json.load(open(p, encoding="utf-8"))
     out, seen = [], set()
-    for src in ("usgs", "gdacs", "eonet", "who", "cneos"):
+    agency_sources = ("usgs", "gdacs", "eonet", "who", "cneos")
+    agency_health = {}
+    for src in agency_sources:
+        info = (off.get("sources") or {}).get(src)
+        info = info if isinstance(info, dict) else {}
+        agency_health[src] = {
+            "status": "PASS" if info.get("ok") is True else "DELAYED",
+            "last_ok": str(info.get("last_ok") or ""),
+        }
         for x in (off.get("items") or {}).get(src) or []:
             k = KIND.get(x.get("k"))
             d = day(x.get("date"))
@@ -87,10 +95,25 @@ def main():
             seen.add(key)
             iso = "" if k == "asteroid" else (x.get("iso") or iso_of(t))
             ko = f'{x.get("src")}: {KO[k]} — {t}'
+            en = f'{x.get("src")}: {t}'
+            delayed = agency_health[src]["status"] != "PASS"
+            last_ok = agency_health[src]["last_ok"]
+            if delayed:
+                # The aggregate hazards.checked timestamp advances when OTHER
+                # agencies succeed. Never present a retained event as freshly
+                # corroborated when its own original feed failed.
+                ko += f" [기관 자료 갱신 지연 · 마지막 성공: {last_ok or '기록 없음'} KST]"
+                en += f" [Source update delayed · last success: {last_ok or 'unknown'} KST]"
             out.append({"kind": k, "iso": iso or "", "date": d.strftime("%m-%d") if k != "asteroid" else d.isoformat(),
-                        "ko": ko, "en": f'{x.get("src")}: {t}', "url": x.get("url") or "", "src": x.get("src"), "_d": d.isoformat()})
+                        "ko": ko, "en": en, "url": x.get("url") or "", "src": x.get("src"),
+                        "source_delayed": delayed, "source_last_ok": last_ok,
+                        "_d": d.isoformat()})
     if not out:
-        print("hz_disasters: official feed empty — hazards.json left unchanged")
+        # Retain prior content, but never suppress a new provider failure.
+        hz["disasters_source_health"] = agency_health
+        hz["disasters_degraded_sources"] = [s for s, info in agency_health.items() if info["status"] != "PASS"]
+        json.dump(hz, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        print("hz_disasters: no eligible events; prior event timestamps preserved")
         return
     out.sort(key=lambda r: (r["kind"] == "asteroid", r["_d"]), reverse=False)
     out = sorted([r for r in out if r["kind"] != "asteroid"], key=lambda r: r["_d"], reverse=True) + \
@@ -98,6 +121,9 @@ def main():
     for r in out:
         r.pop("_d")
     hz["disasters"] = out
+    # Per-source provenance is separate from the overall feed heartbeat.
+    hz["disasters_source_health"] = agency_health
+    hz["disasters_degraded_sources"] = [s for s, info in agency_health.items() if info["status"] != "PASS"]
     ck = (off.get("checked") or "").strip()
     if ck:
         hz["checked"] = ck
