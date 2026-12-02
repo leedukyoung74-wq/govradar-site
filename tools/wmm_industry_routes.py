@@ -21,6 +21,12 @@ def make(root):
     root=Path(root)
     tax=read(root,"src/wmm_industry_taxonomy.json")
     sectors=tax["sectors"]
+    localized=read(root,"src/wmm_industry_i18n.json")
+    labels=localized.get("sector_labels",{})
+    if localized.get("status")!="DRAFT_TRANSLATION_PENDING_INDEPENDENT_REVIEW" or set(labels)!={s["id"] for s in sectors}:
+        raise ValueError("industry localization coverage must be reviewed")
+    if any(set(labels[s["id"]])!={"es","fr","ar","vi","id"} or any(not v.strip() for v in labels[s["id"]].values()) for s in sectors):
+        raise ValueError("missing industry translation candidate")
     refs=tax["international_reference_candidates"]
     if len(sectors)!=40 or {s["id"] for s in sectors}!={f"{i:02d}" for i in range(1,41)}:
         raise ValueError("industry taxonomy mismatch")
@@ -63,6 +69,7 @@ def make(root):
         out[iso]={"kind":"region" if regional else "country","ko":geo["ko"],"en":geo["en"],
                   "parent":geo.get("parent"),"local_references":local,"industries":links}
     return {"schema":1,"status":"REFERENCE_ROUTING_NOT_LIVE_COLLECTION","sectors":sectors,
+            "sector_labels":labels,"sector_labels_status":localized["status"],
             "international_reference_candidates":refs,"countries":out,
             "coverage":{"countries":193,"regions":23,"region_target":24,"region_pending":1,
                         "industry_count":40,"routes":len(out)*40,"target_routes":217*40,
@@ -83,13 +90,23 @@ def classify_tenders(doc, catalog):
 def render(catalog, iso, lang):
     from html import escape
     if iso not in catalog["countries"]: return ""
-    row=catalog["countries"][iso]
-    ko=lang=="ko"
-    title="산업별 웹 출처 및 검색" if ko else "Industry source discovery"
-    note=("40개 산업군의 조사 경로입니다. 자동 수집 및 사실 검증 완료를 의미하지 않습니다." if ko else
-          "40 industry discovery routes. Links do not establish automated collection or factual verification.")
+    # These are language-localized discovery *links*. They are neither
+    # authenticated collectors nor country-specific, verified industry facts.
+    ui={
+        "ko":("산업별 웹 출처 및 검색","40개 산업군의 조사 경로입니다. 실제 자동 수집이나 사실 검증 완료를 의미하지 않습니다."),
+        "en":("Industry source discovery","40 industry discovery links. Not a live data feed or verified country-sector coverage."),
+        "es":("Fuentes por sector y búsqueda","40 enlaces de investigación sectorial. No son datos recopilados en tiempo real ni información verificada por país."),
+        "fr":("Sources par secteur et recherche","40 liens de recherche sectorielle. Ils ne constituent ni une collecte en direct ni une couverture nationale vérifiée."),
+        "ar":("مصادر المعلومات والبحث حسب القطاع","٤٠ رابطًا للبحث حسب القطاع. لا تعني جمع بيانات مباشرًا أو معلومات قطاعية موثقة لكل بلد."),
+        "vi":("Nguồn thông tin và tìm kiếm theo ngành","40 liên kết tra cứu theo ngành. Đây không phải nguồn dữ liệu thu thập trực tiếp hoặc thông tin đã xác minh theo quốc gia."),
+        "id":("Sumber dan pencarian per sektor","40 tautan penelusuran sektor. Ini bukan pengumpulan data langsung atau cakupan negara-sektor yang telah diverifikasi."),
+    }
+    if lang not in ui: lang="en"
+    title,note=ui[lang]
+    labels=catalog.get("sector_labels") or {}
     items=[]
-    for sector,route in zip(catalog["sectors"],row["industries"]):
-        label=sector["ko" if ko else "en"]
-        items.append('<li><a rel="noopener noreferrer nofollow" target="_blank" href="'+escape(route["discovery_url"],quote=True)+'">'+escape(label)+'</a></li>')
-    return '<details><summary>'+title+'</summary><p class="note">'+note+'</p><ul>'+"".join(items)+'</ul></details>'
+    for sector,route in zip(catalog["sectors"],catalog["countries"][iso]["industries"]):
+        translated=sector["ko" if lang=="ko" else "en"] if lang in ("ko","en") else labels.get(sector["id"],{}).get(lang,sector["en"])
+        items.append('<li><a rel="noopener noreferrer nofollow" target="_blank" href="'+escape(route["discovery_url"],quote=True)+'">'+escape(translated)+'</a></li>')
+    direction=' dir="rtl"' if lang=="ar" else ""
+    return '<details lang="'+lang+'"'+direction+'><summary>'+escape(title)+'</summary><p class="note">'+escape(note)+'</p><ul>'+"".join(items)+"</ul></details>"
