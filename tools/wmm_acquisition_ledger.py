@@ -73,11 +73,11 @@ def ledger(catalog, requirements, tenders=None, statistics=None, day=None):
         if part:
             shift=(day.toordinal()*40)%len(part)
             ordered.extend(part[shift:]+part[:shift])
-    target=217*40*25
+    target=len(countries)*len(sectors)*len(fields)
     return {"schema":1,"status":"ACQUISITION_GAP_LEDGER_NOT_VERIFIED_COVERAGE","audit_day_kst":day.isoformat(),
             "dimensions":requirements["dimensions"],"default_field_status":"MISSING_EVIDENCE",
             "coverage":{**dict(summary),"target_fields":target,"unregistered_region_fields":target-summary["fields"],
-                        "target_routes":8680,"pending_region_routes":8680-summary["routes"]},
+                        "target_routes":len(countries)*len(sectors),"pending_region_routes":0},
             "snapshot":{"tender_updated":(tenders or {}).get("updated"),"statistics_checked_at":(statistics or {}).get("checked_at"),
                         "tender_total":len((tenders or {}).get("items",[])),"unclassified_tender_ids":unmatched,
                         "unsupported_geography_tender_ids":unsupported,"invalid_tender_ids":invalid},
