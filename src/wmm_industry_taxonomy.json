@@ -1,0 +1,590 @@
+{
+  "schema": 1,
+  "status": "WMM_BUSINESS_TAXONOMY_NOT_ISIC_CROSSWALK",
+  "sectors": [
+    {
+      "id": "01",
+      "ko": "농업·스마트팜",
+      "en": "Agriculture and smart farming",
+      "terms": [
+        "agriculture",
+        "smart farming",
+        "crop",
+        "irrigation"
+      ],
+      "international": [
+        "FAO"
+      ]
+    },
+    {
+      "id": "02",
+      "ko": "축산·수산업",
+      "en": "Livestock and fisheries",
+      "terms": [
+        "livestock",
+        "fisheries",
+        "aquaculture",
+        "animal husbandry"
+      ],
+      "international": [
+        "FAO"
+      ]
+    },
+    {
+      "id": "03",
+      "ko": "식품·음료",
+      "en": "Food and beverages",
+      "terms": [
+        "food processing",
+        "beverage",
+        "food manufacturing"
+      ],
+      "international": [
+        "FAO",
+        "UNIDO"
+      ]
+    },
+    {
+      "id": "04",
+      "ko": "광업·희소금속",
+      "en": "Mining and critical minerals",
+      "terms": [
+        "mining",
+        "critical minerals",
+        "rare earth",
+        "mineral resources"
+      ],
+      "international": [
+        "UNIDO",
+        "USGS"
+      ]
+    },
+    {
+      "id": "05",
+      "ko": "석유·가스",
+      "en": "Oil and gas",
+      "terms": [
+        "oil and gas",
+        "petroleum",
+        "natural gas",
+        "refinery"
+      ],
+      "international": [
+        "IEA",
+        "UNIDO"
+      ]
+    },
+    {
+      "id": "06",
+      "ko": "전력·전기",
+      "en": "Electricity and power",
+      "terms": [
+        "electricity",
+        "power grid",
+        "transmission line",
+        "substation"
+      ],
+      "international": [
+        "IEA",
+        "UNIDO"
+      ]
+    },
+    {
+      "id": "07",
+      "ko": "신재생에너지",
+      "en": "Renewable energy",
+      "terms": [
+        "renewable energy",
+        "solar power",
+        "wind power",
+        "photovoltaic"
+      ],
+      "international": [
+        "IRENA",
+        "IEA"
+      ]
+    },
+    {
+      "id": "08",
+      "ko": "원자력",
+      "en": "Nuclear energy",
+      "terms": [
+        "nuclear energy",
+        "nuclear power",
+        "reactor"
+      ],
+      "international": [
+        "IAEA",
+        "IEA"
+      ]
+    },
+    {
+      "id": "09",
+      "ko": "수소에너지",
+      "en": "Hydrogen energy",
+      "terms": [
+        "hydrogen energy",
+        "green hydrogen",
+        "electrolyzer"
+      ],
+      "international": [
+        "IEA",
+        "IRENA"
+      ]
+    },
+    {
+      "id": "10",
+      "ko": "건설·토목",
+      "en": "Construction and civil engineering",
+      "terms": [
+        "construction",
+        "civil engineering",
+        "infrastructure works"
+      ],
+      "international": [
+        "WB",
+        "ILO"
+      ]
+    },
+    {
+      "id": "11",
+      "ko": "건축·도시개발",
+      "en": "Architecture and urban development",
+      "terms": [
+        "urban development",
+        "urban planning",
+        "architecture"
+      ],
+      "international": [
+        "UNHABITAT",
+        "WB"
+      ]
+    },
+    {
+      "id": "12",
+      "ko": "도로·철도",
+      "en": "Roads and railways",
+      "terms": [
+        "railway",
+        "railroad",
+        "highway",
+        "road construction"
+      ],
+      "international": [
+        "WB",
+        "ITF"
+      ]
+    },
+    {
+      "id": "13",
+      "ko": "항공·우주",
+      "en": "Aviation and space",
+      "terms": [
+        "aviation",
+        "airport",
+        "aerospace",
+        "satellite"
+      ],
+      "international": [
+        "ICAO",
+        "UNIDO"
+      ]
+    },
+    {
+      "id": "14",
+      "ko": "해운·항만·조선",
+      "en": "Shipping ports and shipbuilding",
+      "terms": [
+        "shipping",
+        "seaport",
+        "shipbuilding",
+        "maritime"
+      ],
+      "international": [
+        "IMO",
+        "UNCTAD"
+      ]
+    },
+    {
+      "id": "15",
+      "ko": "자동차·모빌리티",
+      "en": "Automotive and mobility",
+      "terms": [
+        "automotive",
+        "electric vehicle",
+        "mobility"
+      ],
+      "international": [
+        "UNIDO",
+        "ITF"
+      ]
+    },
+    {
+      "id": "16",
+      "ko": "기계·산업장비",
+      "en": "Machinery and industrial equipment",
+      "terms": [
+        "machinery",
+        "industrial equipment",
+        "machine tool"
+      ],
+      "international": [
+        "UNIDO"
+      ]
+    },
+    {
+      "id": "17",
+      "ko": "철강·소재·화학",
+      "en": "Steel materials and chemicals",
+      "terms": [
+        "steel",
+        "chemical industry",
+        "industrial materials"
+      ],
+      "international": [
+        "UNIDO"
+      ]
+    },
+    {
+      "id": "18",
+      "ko": "반도체·전자",
+      "en": "Semiconductors and electronics",
+      "terms": [
+        "semiconductor",
+        "electronics",
+        "microchip"
+      ],
+      "international": [
+        "UNIDO",
+        "ITU"
+      ]
+    },
+    {
+      "id": "19",
+      "ko": "정보통신·데이터센터",
+      "en": "ICT and data centres",
+      "terms": [
+        "telecommunication",
+        "data center",
+        "data centre",
+        "broadband"
+      ],
+      "international": [
+        "ITU"
+      ]
+    },
+    {
+      "id": "20",
+      "ko": "AI·로봇·자동화",
+      "en": "AI robotics and automation",
+      "terms": [
+        "artificial intelligence",
+        "robotics",
+        "industrial automation"
+      ],
+      "international": [
+        "WIPO",
+        "UNIDO"
+      ]
+    },
+    {
+      "id": "21",
+      "ko": "금융·은행",
+      "en": "Finance and banking",
+      "terms": [
+        "banking",
+        "financial services",
+        "central bank"
+      ],
+      "international": [
+        "IMF",
+        "WB"
+      ]
+    },
+    {
+      "id": "22",
+      "ko": "보험",
+      "en": "Insurance",
+      "terms": [
+        "insurance",
+        "reinsurance"
+      ],
+      "international": [
+        "OECD",
+        "WB"
+      ]
+    },
+    {
+      "id": "23",
+      "ko": "부동산",
+      "en": "Real estate",
+      "terms": [
+        "real estate",
+        "property development"
+      ],
+      "international": [
+        "WB",
+        "UNHABITAT"
+      ]
+    },
+    {
+      "id": "24",
+      "ko": "호텔·관광",
+      "en": "Hospitality and tourism",
+      "terms": [
+        "tourism",
+        "hotel",
+        "hospitality"
+      ],
+      "international": [
+        "UNTOURISM"
+      ]
+    },
+    {
+      "id": "25",
+      "ko": "의료·병원",
+      "en": "Healthcare and hospitals",
+      "terms": [
+        "healthcare",
+        "hospital",
+        "medical services"
+      ],
+      "international": [
+        "WHO"
+      ]
+    },
+    {
+      "id": "26",
+      "ko": "제약·바이오",
+      "en": "Pharmaceuticals and biotech",
+      "terms": [
+        "pharmaceutical",
+        "biotechnology",
+        "vaccine"
+      ],
+      "international": [
+        "WHO",
+        "WIPO"
+      ]
+    },
+    {
+      "id": "27",
+      "ko": "화장품·뷰티",
+      "en": "Cosmetics and beauty",
+      "terms": [
+        "cosmetics",
+        "beauty products",
+        "personal care"
+      ],
+      "international": [
+        "UNIDO"
+      ]
+    },
+    {
+      "id": "28",
+      "ko": "교육·연구",
+      "en": "Education and research",
+      "terms": [
+        "education",
+        "university",
+        "research institute"
+      ],
+      "international": [
+        "UNESCO",
+        "WIPO"
+      ]
+    },
+    {
+      "id": "29",
+      "ko": "문화·예술",
+      "en": "Culture and arts",
+      "terms": [
+        "cultural heritage",
+        "creative industries",
+        "visual arts"
+      ],
+      "international": [
+        "UNESCO"
+      ]
+    },
+    {
+      "id": "30",
+      "ko": "스포츠·엔터테인먼트",
+      "en": "Sports and entertainment",
+      "terms": [
+        "sports facility",
+        "entertainment",
+        "sports industry"
+      ],
+      "international": [
+        "UNESCO"
+      ]
+    },
+    {
+      "id": "31",
+      "ko": "섬유·패션",
+      "en": "Textiles and fashion",
+      "terms": [
+        "textile",
+        "garment",
+        "apparel"
+      ],
+      "international": [
+        "UNIDO",
+        "ILO"
+      ]
+    },
+    {
+      "id": "32",
+      "ko": "생활용품",
+      "en": "Consumer household goods",
+      "terms": [
+        "household goods",
+        "furniture",
+        "consumer goods"
+      ],
+      "international": [
+        "UNIDO"
+      ]
+    },
+    {
+      "id": "33",
+      "ko": "유통·전자상거래",
+      "en": "Retail and ecommerce",
+      "terms": [
+        "retail",
+        "e-commerce",
+        "ecommerce"
+      ],
+      "international": [
+        "UNCTAD",
+        "WTO"
+      ]
+    },
+    {
+      "id": "34",
+      "ko": "무역·물류",
+      "en": "Trade and logistics",
+      "terms": [
+        "logistics",
+        "freight",
+        "international trade",
+        "customs"
+      ],
+      "international": [
+        "WTO",
+        "UNCTAD",
+        "COMTRADE"
+      ]
+    },
+    {
+      "id": "35",
+      "ko": "환경·폐기물·재활용",
+      "en": "Environment waste and recycling",
+      "terms": [
+        "waste management",
+        "recycling",
+        "environmental protection"
+      ],
+      "international": [
+        "UNEP"
+      ]
+    },
+    {
+      "id": "36",
+      "ko": "수자원·수처리",
+      "en": "Water and wastewater",
+      "terms": [
+        "water treatment",
+        "wastewater",
+        "water supply"
+      ],
+      "international": [
+        "UNWATER",
+        "WB"
+      ]
+    },
+    {
+      "id": "37",
+      "ko": "방위·보안",
+      "en": "Defence and security",
+      "terms": [
+        "defence",
+        "defense",
+        "security services"
+      ],
+      "international": [
+        "UNODA"
+      ]
+    },
+    {
+      "id": "38",
+      "ko": "재난·안전·구호",
+      "en": "Disaster safety and relief",
+      "terms": [
+        "disaster risk",
+        "emergency response",
+        "humanitarian relief"
+      ],
+      "international": [
+        "UNDRR"
+      ]
+    },
+    {
+      "id": "39",
+      "ko": "전문서비스·컨설팅",
+      "en": "Professional services and consulting",
+      "terms": [
+        "consulting",
+        "professional services",
+        "technical assistance"
+      ],
+      "international": [
+        "ILO",
+        "WTO"
+      ]
+    },
+    {
+      "id": "40",
+      "ko": "공공행정·복지",
+      "en": "Public administration and welfare",
+      "terms": [
+        "public administration",
+        "social protection",
+        "social welfare"
+      ],
+      "international": [
+        "ILO",
+        "WB"
+      ]
+    }
+  ],
+  "international_reference_candidates": {
+    "FAO": "https://www.fao.org/faostat/en/",
+    "UNIDO": "https://stat.unido.org/",
+    "USGS": "https://www.usgs.gov/centers/national-minerals-information-center",
+    "IEA": "https://www.iea.org/data-and-statistics",
+    "IRENA": "https://www.irena.org/Data",
+    "IAEA": "https://www.iaea.org/",
+    "WB": "https://data.worldbank.org/",
+    "ILO": "https://ilostat.ilo.org/",
+    "UNHABITAT": "https://unhabitat.org/",
+    "ITF": "https://www.itf-oecd.org/",
+    "ICAO": "https://www.icao.int/",
+    "IMO": "https://www.imo.org/",
+    "UNCTAD": "https://unctad.org/statistics",
+    "ITU": "https://datahub.itu.int/",
+    "WIPO": "https://www.wipo.int/",
+    "IMF": "https://www.imf.org/en/Data",
+    "OECD": "https://www.oecd.org/",
+    "UNTOURISM": "https://www.unwto.org/",
+    "WHO": "https://www.who.int/data/gho",
+    "UNESCO": "https://uis.unesco.org/",
+    "WTO": "https://www.wto.org/",
+    "COMTRADE": "https://comtrade.un.org/",
+    "UNEP": "https://www.unep.org/",
+    "UNWATER": "https://www.unwater.org/",
+    "UNODA": "https://disarmament.unoda.org/",
+    "UNDRR": "https://www.undrr.org/"
+  }
+}

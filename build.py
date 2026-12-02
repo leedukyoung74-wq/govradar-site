@@ -521,6 +521,9 @@ def country_page(iso, L):
     sc = G(d, "sanctions", L)
     if sc: body.append(sec("sanctions", t["sanctions"], f'<p>{e(", ".join(sc.get("programs") or []) or "—")}</p><p class="note">{e(sc.get("summary",""))}</p>'))
     body.extend(_dir_secs)
+    body.append(sec("industry-discovery", "산업별 정보원" if L == "ko" else "Industry information sources", _industry_render(INDUSTRY_ROUTES, iso, L)))
+    body.append(sec("enterprise-support", "기업·창업 지원기관" if L == "ko" else "Enterprise support institutions", _render_enterprise_support(ENTERPRISE_SUPPORT,iso,L)))
+    body.append(sec("diplomatic-network", "외교·경제통상 정보" if L == "ko" else "Diplomatic and trade information", _render_diplomatic_network(DIPLOMATIC_NETWORK,iso,L)))
     # Public official-source candidate links, explicitly NOT live-verified.
     _official_section = _render_territory_defence(iso, bool(c.get("reg")), L, TERRITORY_SOURCE_SITES, NATIONAL_DEFENCE_SITES)
     if _official_section: body.append(sec("official-source-directory", "공식기관 정보원" if L == "ko" else "Official-source directory", _official_section))
@@ -584,6 +587,12 @@ TERRITORY_SOURCE_SITES, NATIONAL_DEFENCE_SITES = _load_territory_defence(ROOT)
 # emergency/disaster office. Candidate links are NOT real-time integrations.
 from environment_weather_emergency_sites import load_catalog as _load_ewe_catalog
 EWE_SITES, EWE_COVERAGE = _load_ewe_catalog(ROOT)
+from wmm_industry_routes import make as _industry_make, render as _industry_render, classify_tenders as _industry_tenders
+INDUSTRY_ROUTES = _industry_make(ROOT)
+from wmm_enterprise_support import make as _make_enterprise_support, render as _render_enterprise_support
+ENTERPRISE_SUPPORT = _make_enterprise_support(ROOT)
+from wmm_diplomatic_network import make as _make_diplomatic_network, render as _render_diplomatic_network
+DIPLOMATIC_NETWORK = _make_diplomatic_network(ROOT)
 for _iso, _d in DATA.items():
     if isinstance(_d.get("guide"), dict): GUIDES[_iso] = _d["guide"]
 MDBI = [("WB","World Bank","세계은행","https://projects.worldbank.org/en/projects-operations/procurement",["world bank","세계은행","ibrd"]),
@@ -1193,11 +1202,25 @@ def build():
     # This is a source directory count, never an actual live tender count.
     with open(OUT + "/data/government-business-sites-coverage.json", "w", encoding="utf-8") as _f:
         json.dump(GOV_SITE_COVERAGE, _f, ensure_ascii=False, indent=2)
+    with open(OUT + "/data/enterprise-support-directory.json", "w", encoding="utf-8") as _f:
+        json.dump(ENTERPRISE_SUPPORT, _f, ensure_ascii=False, separators=(",",":"))
+    with open(OUT + "/data/diplomatic-network-directory.json", "w", encoding="utf-8") as _f:
+        json.dump(DIPLOMATIC_NETWORK, _f, ensure_ascii=False, separators=(",",":"))
     # News has its own denominator and never inflates government portal counts.
     with open(OUT + "/data/country-news-coverage.json", "w", encoding="utf-8") as _news_report:
         json.dump(COUNTRY_NEWS_COVERAGE, _news_report, ensure_ascii=False, indent=2)
     with open(OUT + "/data/news-supplemental-sources.json", "w", encoding="utf-8") as _f:
         json.dump({"status":"REFERENCE_LINKS_ONLY","entries":NEWS_SUPPLEMENT}, _f, ensure_ascii=False, indent=2)
+    with open(OUT + "/data/industry-source-routes.json", "w", encoding="utf-8") as _f:
+        json.dump(INDUSTRY_ROUTES, _f, ensure_ascii=False, separators=(",",":"))
+    _industry_feed = os.path.join(ROOT, "data_branch", "feeds", "tenders.json")
+    if os.path.isfile(_industry_feed):
+        with open(_industry_feed, encoding="utf-8") as _f:
+            _industry_tags = _industry_tenders(json.load(_f), INDUSTRY_ROUTES)
+    else:
+        _industry_tags = {"status":"NO_SOURCE_SNAPSHOT","items":[]}
+    with open(OUT + "/data/industry-tender-candidates.json", "w", encoding="utf-8") as _f:
+        json.dump(_industry_tags, _f, ensure_ascii=False, separators=(",",":"))
     from news_reference_directory import make as _make_news_directory
     with open(OUT + "/data/news-reference-directory.json", "w", encoding="utf-8") as _f:
         json.dump(_make_news_directory(ROOT), _f, ensure_ascii=False, separators=(",",":"))
