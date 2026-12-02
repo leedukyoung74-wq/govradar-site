@@ -183,7 +183,16 @@ def main():
     json.dump(res, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
     ok = sum(1 for s in res["sources"].values() if s["ok"])
     print(f"official feed: {ok}/6 sources ok, " + ", ".join(f"{k} {v['n']}" for k, v in res["sources"].items()))
+    # A partial refresh is not a successful all-provider collection. The
+    # reusable workflow must preserve each provider\'s last-good snapshot but
+    # record a degraded optional collector and fail its end-of-run health gate.
+    # The wrapper around this command handles a nonzero status and continues
+    # collecting other independent feeds before publishing their valid data.
+    if ok != len(res["sources"]):
+        print(f"OFFICIAL_FEED_PARTIAL={ok}/6; last-good records retained", file=sys.stderr)
+        return 2
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
