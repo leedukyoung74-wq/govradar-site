@@ -338,14 +338,16 @@ def main():
         source_eligible = sum(1 for x in items if x["source"] == nm_)
         st["eligible_after_deadline_review"] = source_eligible
         st["omitted_by_publish_cap"] = max(0, source_eligible - st["published"])
-    json.dump({"updated": stamp, "count": len(published), "eligible_count": len(items),
-               "raw_eligible_count": len(items) + len(deadline_review),
-               "deadline_review_count": len(deadline_review),
-               "deadline_review": deadline_review,
-               "deadline_review_note": "World Bank borrower-local deadline lacks UTC offset; check original notice before bidding",
-               "omitted_by_publish_cap": len(items) - len(published), "items": published},
-              open(OUT, "w", encoding="utf8"), ensure_ascii=False)
-    json.dump(status, open(stp, "w", encoding="utf8"), ensure_ascii=False, indent=1)
+    with open(OUT, "w", encoding="utf8") as fp:
+        json.dump({"updated": stamp, "count": len(published), "eligible_count": len(items),
+                   "raw_eligible_count": len(items) + len(deadline_review),
+                   "deadline_review_count": len(deadline_review),
+                   "deadline_review": deadline_review,
+                   "deadline_review_note": "World Bank borrower-local deadline lacks UTC offset; check original notice before bidding",
+                   "omitted_by_publish_cap": len(items) - len(published), "items": published},
+                  fp, ensure_ascii=False)
+    with open(stp, "w", encoding="utf8") as fp:
+        json.dump(status, fp, ensure_ascii=False, indent=1)
     print("tenders", len(items), "countries", len({x["iso"] for x in items}))
     print("source | state | requests | failed | raw | filtered | in | rejected | duplicates | similar(flagged) | kept")
     for k, v in status.items():
