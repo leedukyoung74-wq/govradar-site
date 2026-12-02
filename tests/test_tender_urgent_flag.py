@@ -20,6 +20,15 @@ class UrgentFlag(unittest.TestCase):
         self.assertFalse(FT.urgent_flag("", self.R))
         self.assertFalse(FT.urgent_flag("soon", self.R))
 
+    def test_kst_rollover_does_not_relabel_a_just_collected_snapshot(self):
+        kst = datetime.timezone(datetime.timedelta(hours=9))
+        stamp = datetime.datetime(2026, 12, 2, 5, 42, tzinfo=datetime.timezone.utc)
+        after_midnight = datetime.datetime(2026, 12, 2, 15, 1, tzinfo=datetime.timezone.utc)
+        self.assertEqual(stamp.astimezone(kst).date(), datetime.date(2026, 12, 2))
+        self.assertEqual(after_midnight.astimezone(kst).date(), datetime.date(2026, 12, 3))
+        self.assertTrue(FT.urgent_flag("2026-12-02", stamp.astimezone(kst).date()))
+        self.assertFalse(FT.urgent_flag("2026-12-02", after_midnight.astimezone(kst).date()))
+
     def test_current_feed_has_no_expired_urgent_after_fix(self):
         import json
         from pathlib import Path
@@ -35,7 +44,21 @@ class UrgentFlag(unittest.TestCase):
         self.assertIsInstance(items, list)
         self.assertGreater(len(items), 0, "Empty snapshot cannot pass as verified")
         self.assertEqual(doc.get("count"), len(items))
-        today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date()
+        # Stored flags describe the verified snapshot's KST reporting day,
+        # not whatever day the CI happens to run (e.g. 00:01 KST after rollover).
+        # Freshness is checked independently, so an old feed cannot pass.
+        now_utc = datetime.datetime.now(datetime.timezone.utc)
+        stamp_raw = doc.get("updated")
+        self.assertIsInstance(stamp_raw, str, "Required source update timestamp missing")
+        try:
+            stamp = datetime.datetime.fromisoformat(stamp_raw.replace("Z", "+00:00"))
+        except ValueError:
+            self.fail("Malformed source update timestamp")
+        self.assertIsNotNone(stamp.tzinfo, "Naive source update timestamp")
+        age = now_utc - stamp.astimezone(datetime.timezone.utc)
+        self.assertGreaterEqual(age, datetime.timedelta(seconds=-300), "Future snapshot must fail")
+        self.assertLessEqual(age, datetime.timedelta(hours=36), "Snapshot too stale for verified QA")
+        today = stamp.astimezone(datetime.timezone(datetime.timedelta(hours=9))).date()
         invalid, bad = [], []
         for i, x in enumerate(items):
             try:
