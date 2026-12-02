@@ -101,7 +101,7 @@ def main():
             fp.write(f"### GOV RADAR public readback: {ok}/{len(rows)} PASS\n")
             fp.write("| URL | Status | HTTP | Type |\n|---|---|---|---|\n")
             for r in rows:
-                fp.write(f"| \`{r['path']}\` | {'PASS' if r['ok'] else 'FAIL'} | {r.get('http_status', '-')} | {r.get('content_type', '-')} |\n")
+                fp.write(f"| `{r['path']}` | {'PASS' if r['ok'] else 'FAIL'} | {r.get('http_status', '-')} | {r.get('content_type', '-')} |\n")
             fp.write("\nThis test is read-only; it does not prove deployed candidate or browser layout.\n")
     return 0 if ok == len(rows) else 1
 
