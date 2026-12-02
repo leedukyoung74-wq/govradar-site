@@ -104,9 +104,39 @@ def render(catalog, iso, lang):
     if lang not in ui: lang="en"
     title,note=ui[lang]
     labels=catalog.get("sector_labels") or {}
+    legend={
+        "ko":("현지 기관 후보","국제기관 참고","현지 전문기관 후보 미확인"),
+        "en":("Local source candidates","International references","No matching local specialist yet"),
+        "es":("Fuentes locales candidatas","Referencias internacionales","Aún sin fuente local especializada"),
+        "fr":("Sources locales candidates","Références internationales","Pas encore de source locale spécialisée"),
+        "ar":("مصادر محلية مرشحة","مراجع دولية","لم يُحدَّد مصدر محلي متخصص بعد"),
+        "vi":("Nguồn địa phương tham khảo","Nguồn tham khảo quốc tế","Chưa tìm thấy nguồn chuyên ngành địa phương"),
+        "id":("Kandidat sumber lokal","Referensi internasional","Belum ada sumber lokal khusus yang teridentifikasi"),
+    }[lang]
+    row=catalog["countries"][iso]
+    refmap=catalog["international_reference_candidates"]
     items=[]
-    for sector,route in zip(catalog["sectors"],catalog["countries"][iso]["industries"]):
+    for sector,route in zip(catalog["sectors"],row["industries"]):
         translated=sector["ko" if lang=="ko" else "en"] if lang in ("ko","en") else labels.get(sector["id"],{}).get(lang,sector["en"])
-        items.append('<li><a rel="noopener noreferrer nofollow" target="_blank" href="'+escape(route["discovery_url"],quote=True)+'">'+escape(translated)+'</a></li>')
+        discover='<a rel="noopener noreferrer nofollow" target="_blank" href="'+escape(route["discovery_url"],quote=True)+'">'+escape(translated)+'</a>'
+        # Show the real mapped source candidates, rather than forcing users
+        # to use a generic Google discovery query for every sector.
+        candidates=[]
+        for index in route["local_specialist_candidates"][:5]:
+            if not isinstance(index,int) or not 0<=index<len(row["local_references"]):
+                continue
+            src=row["local_references"][index]
+            if safe_https(src["url"]):
+                candidates.append('<a rel="noopener noreferrer nofollow" target="_blank" href="'+escape(src["url"],quote=True)+'">'+escape(src["name"])+'</a>')
+        intl=[]
+        for org in route["international_references"][:5]:
+            target=refmap.get(org)
+            if isinstance(target,str) and safe_https(target):
+                intl.append('<a rel="noopener noreferrer nofollow" target="_blank" href="'+escape(target,quote=True)+'">'+escape(org)+'</a>')
+        extra='<span class="note"> · '+escape(legend[0])+": "+(", ".join(candidates) if candidates else escape(legend[2]))
+        if intl:
+            extra+=' · '+escape(legend[1])+": "+", ".join(intl)
+        extra+="</span>"
+        items.append('<li>'+discover+extra+'</li>')
     direction=' dir="rtl"' if lang=="ar" else ""
     return '<details lang="'+lang+'"'+direction+'><summary>'+escape(title)+'</summary><p class="note">'+escape(note)+'</p><ul>'+"".join(items)+"</ul></details>"
