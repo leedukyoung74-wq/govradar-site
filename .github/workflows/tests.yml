@@ -53,6 +53,8 @@ jobs:
           result = unittest.TextTestRunner(verbosity=2).run(suite)
           raise SystemExit(0 if result.wasSuccessful() and not result.skipped else 1)
           PY
+      - name: Verify seven-language unverified tender panel (offline JS DOM, 0 skip)
+        run: node --test tests/test_tender_deadline_review.mjs
       - name: Verify VAT-inclusive server pricing and GET-only form sentinel (OFFLINE)
         run: node --experimental-default-type=module --test tests/test_billing_form_route_offline.mjs
   generated-tender-qa:
