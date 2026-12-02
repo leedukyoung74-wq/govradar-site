@@ -11,7 +11,8 @@ feed_tenders can report SUCCESS / EMPTY_SUCCESS / PARTIAL / ERROR / SKIPPED per 
 import datetime, json, os, re, urllib.request, urllib.parse
 import xml.etree.ElementTree as ET
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ISO3 = json.load(open(os.path.join(ROOT, "src", "iso3.json")))
+with open(os.path.join(ROOT, "src", "iso3.json"), "r", encoding="utf-8") as fp:
+    ISO3 = json.load(fp)
 FEEDS = os.path.join(ROOT, "data_branch", "feeds")
 TODAY = datetime.date.today()
 MIN_DL = TODAY.isoformat()  # D-0 notices stay; still_open() drops those whose published deadline has passed
