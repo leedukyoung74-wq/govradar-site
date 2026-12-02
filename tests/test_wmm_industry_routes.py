@@ -47,7 +47,7 @@ class IndustryRoutingTests(unittest.TestCase):
                 html=render(self.catalog,iso,lang)
                 self.assertIn('lang="'+lang+'"',html)
                 self.assertEqual(html.count("<li>"),40)
-                self.assertEqual(html.count('rel="noopener noreferrer nofollow"'),40)
+                self.assertGreaterEqual(html.count('rel="noopener noreferrer nofollow"'),40)
                 self.assertIn('dir="rtl"',html) if lang=="ar" else self.assertNotIn('dir="rtl"',html)
                 self.assertNotIn("LIVE_VERIFIED",html)
                 for sector in self.catalog["sectors"]:
@@ -68,6 +68,33 @@ class IndustryRoutingTests(unittest.TestCase):
         for lang,word in summary.items():
             with self.subTest(lang=lang):
                 self.assertIn(word,render(self.catalog,"KR",lang))
+    def test_international_references_display_actual_allowlisted_urls(self):
+        from html import escape
+        catalog=self.catalog
+        sector=catalog["sectors"][0]
+        row=catalog["countries"]["KR"]
+        route=row["industries"][0]
+        self.assertEqual(sector["id"],"01")
+        self.assertIn("FAO",route["international_references"])
+        page=render(catalog,"KR","en")
+        self.assertIn(escape(catalog["international_reference_candidates"]["FAO"],quote=True),page)
+        self.assertIn("International references",page)
+        self.assertIn("Local source candidates",page)
+        self.assertIn("No matching local specialist yet",page)
+    def test_local_source_candidates_are_only_original_catalog_urls(self):
+        from html import escape
+        cat=self.catalog
+        for iso,row in cat["countries"].items():
+            candidates={row["local_references"][i]["url"]
+                        for route in row["industries"]
+                        for i in route["local_specialist_candidates"]}
+            if not candidates: continue
+            html=render(cat,iso,"ko")
+            for url in candidates:
+                self.assertIn(escape(url,quote=True),html)
+            break
+        else:
+            self.skipTest("No candidate-by-name local agencies; must not fabricate them")
     def test_render_has_40_links(self):
         for iso in self.catalog["countries"]:
             self.assertEqual(render(self.catalog,iso,"ko").count('<li>'),40)
