@@ -286,8 +286,13 @@ var D=a[0],W=topojson.feature(a[1],a[1].objects.countries);
  var canEditorial=Array.isArray(H.hotspots)&&H.hotspots.every(function(h){return h&&typeof h.iso==="string"&&typeof h.ko==="string"})&&Number.isFinite(he)&&(!Number.isFinite(de)||he>=de);
  if(!canDisaster&&!canEditorial)return;
  if(canEditorial){
-   D.editorialUpdated=sourceEditorialTime;
-   if(typeof H.summary_ko==="string"&&H.summary_ko.trim())D.sum={ko:H.summary_ko,en:H.summary_en||""};
+   // Do not advance the displayed editorial revision when the summary
+   // itself is empty or untranslated. Hotspot refresh has its own gate.
+   if(typeof H.summary_ko==="string"&&H.summary_ko.trim()&&
+      typeof H.summary_en==="string"&&H.summary_en.trim()){
+     D.sum={ko:H.summary_ko,en:H.summary_en};
+     D.editorialUpdated=sourceEditorialTime;
+   }
    var hot=H.hotspots.map(function(h){return{iso:h.iso,lv:h.level,ko:h.ko,en:h.en,sko:h.status_ko,sen:h.status_en,
      f:(Array.isArray(h.facts)?h.facts:[]).slice(0,4).map(function(f){return{ko:f.ko,en:f.en}}),origin:"editorial"}}),
      hs={};
