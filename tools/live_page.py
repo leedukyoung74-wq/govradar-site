@@ -55,6 +55,24 @@ def flag(iso):
     return "".join(chr(0x1F1E6 + ord(c) - 65) for c in iso) if iso and len(iso) == 2 and iso.isalpha() else "🌐"
 
 
+
+def disaster_row(d):
+    """Normalize legacy USGS oceanic review flags in prebuilt /live/data.json.
+
+    The ComCat tsunami flag is metadata, not a NOAA warning. Do not
+    alter genuine non-USGS tsunami classification or dates/URLs.
+    """
+    legacy = d.get("src") == "USGS" and d.get("kind") == "tsunami"
+    kind = "quake" if legacy else d.get("kind")
+    ko = d.get("ko") or ""
+    en = d.get("en") or ""
+    if legacy:
+        ko = ko.replace("해일 경보 지진", "지진") + " [USGS 검토 플래그만으로 쓰나미 경보를 확인할 수 없음 · NOAA 확인]"
+        en += " [USGS oceanic review flag does not confirm a tsunami warning; check NOAA]"
+    return {"k": kind, "iso": d.get("iso") or "", "d": d.get("date"),
+            "ko": ko, "en": en, "u": d.get("url"), "src": d.get("src")}
+
+
 def data():
     import cyber_data as C
     cf = json.load(open(os.path.join(ROOT, "src", "conflict.json"), encoding="utf-8"))
@@ -72,13 +90,16 @@ def data():
 
     hot = []
     seen = set()
-    for h in (hz.get("hotspots") or []) + (cf.get("hotspots") or []):
+    editorial_hotspots = hz.get("hotspots") or []
+    conflict_hotspots = cf.get("hotspots") or []
+    for hot_index, h in enumerate(editorial_hotspots + conflict_hotspots):
         key = (h.get("iso"), h.get("ko"))
         if key in seen:
             continue
         seen.add(key)
         facts = [{"ko": f.get("ko"), "en": f.get("en")} for f in (h.get("facts") or [])[:4] if isinstance(f, dict)]
-        hot.append({"iso": h.get("iso"), "lv": h.get("level"), "ko": h.get("ko"), "en": h.get("en"), "sko": h.get("status_ko"), "sen": h.get("status_en"), "f": facts})
+        hot.append({"iso": h.get("iso"), "lv": h.get("level"), "ko": h.get("ko"), "en": h.get("en"), "sko": h.get("status_ko"), "sen": h.get("status_en"), "f": facts,
+                    "origin": "editorial" if hot_index < len(editorial_hotspots) else "conflict"})
         P(h.get("iso"), "war" if h.get("level") == "war" else "conflict", h.get("ko"), h.get("en"), "hot-%d" % (len(hot) - 1), 3)
     allc = []
     for n, c in enumerate(cf.get("all_conflicts", {}).get("items") or []):
@@ -91,7 +112,7 @@ def data():
         P(u.get("iso"), "unrest", u.get("ko"), u.get("en"), "un-%d" % n, 1)
     dis, epi, ast = [], [], []
     for d in hz.get("disasters") or []:
-        row = {"k": d.get("kind"), "iso": d.get("iso") or "", "d": d.get("date"), "ko": d.get("ko"), "en": d.get("en"), "u": d.get("url"), "src": d.get("src")}
+        row = disaster_row(d)
         if d.get("kind") == "asteroid":
             ast.append(row)
         elif d.get("kind") == "epidemic":
@@ -110,7 +131,9 @@ def data():
             pts.append({"x": lo, "y": la, "l": "cyber", "ko": r[5][0], "en": r[5][1], "r": "cy-%d" % n, "s": 2 if r[3] == "atk" else 1, "i": ""})
     hist = [{"d": h[0], "w": list(h[1]), "v": h[2], "ko": h[4][0], "en": h[4][1]} for h in C.HIST]
     srcs = [{"t": s.get("t"), "u": s.get("u")} for s in (cf.get("sources") or []) if isinstance(s, dict) and s.get("u")]
-    return {"upd": hz.get("checked") or hz.get("updated") or cf.get("updated"), "cupd": cf.get("updated"),
+    return {"upd": hz.get("disasters_checked") or hz.get("checked") or hz.get("updated") or cf.get("updated"),
+            "editorialUpdated": hz.get("editorial_updated") or hz.get("updated") or cf.get("updated"),
+            "cupd": cf.get("updated"),
             "sum": {"ko": hz.get("summary_ko") or cf.get("summary_ko"), "en": hz.get("summary_en") or cf.get("summary_en")},
             "adv": {"ko": cf.get("advice_ko"), "en": cf.get("advice_en")},
             "hot": hot, "all": allc, "un": un, "dis": dis, "epi": epi, "ast": ast, "ctry": ctry, "cy": cy, "hist": hist, "src": srcs, "pts": pts, "nm": nm, "cen": {k: [round(v[0], 1), round(v[1], 1)] for k, v in cen.items()}}
@@ -245,18 +268,63 @@ var RAW="https://raw.githubusercontent.com/leedukyoung74-wq/govradar-site/data/h
 Promise.all([fetch("/live/data.json").then(function(r){return r.json()}),fetch("/map/world.json").then(function(r){return r.json()}),fetch(RAW,{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})]).then(function(a){
 var D=a[0],W=topojson.feature(a[1],a[1].objects.countries);
 // 매일 자동 수집·해설 갱신된 최신 자료(data 브랜치)를 열 때마다 직접 반영 — 사이트를 다시 게시하지 않아도 최신
-(function(H){if(!H||!H.hotspots)return;var C=D.cen||{};
- if((H.checked||H.updated||"")<(D.upd||""))return;
- D.upd=H.disasters_checked||H.checked||H.updated;D.editorialUpdated=H.editorial_updated||H.updated||D.cupd||"";if(H.summary_ko)D.sum={ko:H.summary_ko,en:H.summary_en};
- var hot=H.hotspots.map(function(h){return{iso:h.iso,lv:h.level,ko:h.ko,en:h.en,sko:h.status_ko,sen:h.status_en,f:(h.facts||[]).slice(0,4).map(function(f){return{ko:f.ko,en:f.en}})}}),hs={};hot.forEach(function(h){hs[h.iso]=1});
- D.hot=hot.concat(D.hot.filter(function(h){return !hs[h.iso]}));
- var dis=[],epi=[],ast=[];(H.disasters||[]).forEach(function(d){var r={k:d.kind,iso:d.iso||"",d:d.date,ko:d.ko,en:d.en,u:d.url,src:d.src};(d.kind==="asteroid"?ast:d.kind==="epidemic"?epi:dis).push(r)});
- if(dis.length||epi.length){D.dis=dis;D.epi=epi;D.ast=ast}
- if(H.countries&&H.countries.length)D.ctry=H.countries.map(function(c){return{iso:c.iso,lv:c.level,ck:c.checked||"",c:c.conflict||{},d:c.disaster||{},e:c.epidemic||{}}});
+(function(H){
+ if(!H||typeof H!=="object")return;
+ var C=D.cen||{},ts=function(raw){
+   var s=String(raw||"");if(!s)return NaN;
+   return Date.parse(/(?:Z|[+-]\d{2}:\d{2})$/.test(s)?s:s+"+09:00");
+ };
+ // Disasters and editorial analysis have independent source clocks.
+ // A stale/missing editorial payload must never block fresher agency events.
+ var sourceDisasterTime=H.disasters_checked||H.checked||"",
+     targetDisasterTime=D.upd||"",
+     sourceEditorialTime=H.editorial_updated||H.updated||"",
+     targetEditorialTime=D.editorialUpdated||D.cupd||"";
+ var hd=ts(sourceDisasterTime),dd=ts(targetDisasterTime),
+     he=ts(sourceEditorialTime),de=ts(targetEditorialTime);
+ // Reject clearly future-dated source snapshots instead of claiming
+ // they have already been verified; allow 15 minutes of clock skew.
+ var latestAcceptable=Date.now()+15*60*1000;
+ var canDisaster=Array.isArray(H.disasters)&&H.disasters.every(function(d){return d&&typeof d.kind==="string"&&typeof d.src==="string"})&&Number.isFinite(hd)&&hd<=latestAcceptable&&(!Number.isFinite(dd)||hd>=dd);
+ var canEditorial=Array.isArray(H.hotspots)&&H.hotspots.every(function(h){return h&&typeof h.iso==="string"&&typeof h.ko==="string"})&&Number.isFinite(he)&&he<=latestAcceptable&&(!Number.isFinite(de)||he>=de);
+ if(!canDisaster&&!canEditorial)return;
+ if(canEditorial){
+   // Do not advance the displayed editorial revision when the summary
+   // itself is empty or untranslated. Hotspot refresh has its own gate.
+   if(typeof H.summary_ko==="string"&&H.summary_ko.trim()&&
+      typeof H.summary_en==="string"&&H.summary_en.trim()){
+     D.sum={ko:H.summary_ko,en:H.summary_en};
+     D.editorialUpdated=sourceEditorialTime;
+   }
+   var hot=H.hotspots.map(function(h){return{iso:h.iso,lv:h.level,ko:h.ko,en:h.en,sko:h.status_ko,sen:h.status_en,
+     f:(Array.isArray(h.facts)?h.facts:[]).slice(0,4).map(function(f){return{ko:f.ko,en:f.en}}),origin:"editorial"}}),
+     hs={};
+   hot.forEach(function(h){hs[h.iso]=1});
+   // Replace only the older editorial snapshot; preserve independent
+   // conflict.json baseline events unless superseded by a new same-ISO row.
+   D.hot=hot.concat(D.hot.filter(function(h){return h.origin==="conflict"&&!hs[h.iso]}));
+   if(Array.isArray(H.countries))D.ctry=H.countries.map(function(c){return{
+     iso:c.iso,lv:c.level,ck:c.checked||"",c:c.conflict||{},d:c.disaster||{},e:c.epidemic||{}}});
+ }
+ if(canDisaster){
+   D.upd=sourceDisasterTime;
+   var dis=[],epi=[],ast=[];
+   H.disasters.forEach(function(d){
+     var legacy=d.src==="USGS"&&d.kind==="tsunami",k=legacy?"quake":d.kind,
+         ko=legacy?String(d.ko||"").replace(/해일 경보 지진/g,"지진")+" [USGS 검토 플래그는 쓰나미 경보를 증명하지 않음 · NOAA 확인]":d.ko,
+         en=legacy?String(d.en||"")+" [USGS review flag does not confirm a tsunami warning; check NOAA]":d.en;
+     var row={k:k,iso:d.iso||"",d:d.date,ko:ko,en:en,u:d.url,src:d.src};
+     (k==="asteroid"?ast:k==="epidemic"?epi:dis).push(row)
+   });
+   D.dis=dis;D.epi=epi;D.ast=ast;
+ }
  var keep=D.pts.filter(function(p){return !/^(hot|dis|epi)-/.test(p.r||"")}),np=[];
- function P(iso,l,ko,en,r,s){var c=C[iso];if(c)np.push({x:c[1],y:c[0],l:l,ko:ko,en:en,r:r,s:s,i:iso})}
- D.hot.forEach(function(h,i){P(h.iso,h.lv==="war"?"war":"conflict",h.ko,h.en,"hot-"+i,3)});D.dis.forEach(function(d,i){P(d.iso,"disaster",d.ko,d.en,"dis-"+i,2)});D.epi.forEach(function(d,i){P(d.iso,"epidemic",d.ko,d.en,"epi-"+i,2)});
- D.pts=np.concat(keep)})(a[2]);
+ function P(iso,l,ko,en,r,sev){var c=C[iso];if(c)np.push({x:c[1],y:c[0],l:l,ko:ko,en:en,r:r,s:sev,i:iso})}
+ D.hot.forEach(function(h,i){P(h.iso,h.lv==="war"?"war":"conflict",h.ko,h.en,"hot-"+i,3)});
+ D.dis.forEach(function(d,i){P(d.iso,"disaster",d.ko,d.en,"dis-"+i,2)});
+ D.epi.forEach(function(d,i){P(d.iso,"epidemic",d.ko,d.en,"epi-"+i,2)});
+ D.pts=np.concat(keep)
+})(a[2]);
 document.getElementById("upd").textContent=(D.upd||"").replace("T"," ")+" KST";
 // ---------- lists ----------
 var S=U.S,html="";
@@ -339,7 +407,7 @@ var tl=tk.map(function(t){return '<span style="--c:'+t[0]+'"><i>●</i><b>'+e(t[
 draw();var rt;addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(function(){draw()},200)});
 // ---------- live feeds straight from the source ----------
 var feed=[],ko=LG==="ko",fhours=24,fseen={},plannedExcluded=0,sourceErrors=0;
-function feedRender(){var now=Date.now(),items=feed.filter(function(f){return f.ts>=now-fhours*3600000&&f.ts<=now+300000});document.getElementById("fc").textContent=items.length;document.getElementById("feed").innerHTML=items.length?items.slice(0,60).map(function(f){var d=new Date(f.ts+9*3600e3).toISOString().slice(5,16).replace("T"," ");return '<div class="row" style="--c:'+COL.disaster+'"><span class="d">'+e(d)+' KST</span><span class="t"><a href="'+e(f.u)+'" target="_blank" rel="noopener noreferrer">'+e(f.t)+'</a></span><span class="b">'+e(f.src)+'</span></div>'}).join(""):'<p class="gl">'+e(F0[5])+'</p>';document.getElementById("feed-note").textContent=F0[10]+(plannedExcluded?" · "+F0[6]+" ("+plannedExcluded+")":"")+(sourceErrors?" · "+F0[7]+" ("+sourceErrors+")":"")}
+function feedRender(){var now=Date.now(),items=feed.filter(function(f){return f.ts>=now-fhours*3600000&&f.ts<=now+300000});document.getElementById("fc").textContent=items.length;document.getElementById("feed").innerHTML=items.length?items.slice(0,60).map(function(f){var d=new Date(f.ts+9*3600e3).toISOString().slice(5,16).replace("T"," ");return '<div class="row" style="--c:'+COL.disaster+'"><span class="d">'+e(d)+' KST</span><span class="t"><a href="'+e(f.u)+'" target="_blank" rel="noopener noreferrer">'+e(f.t)+'</a></span><span class="b">'+e(f.src)+'</span></div>'}).join(""):'<p class="gl">'+e(sourceErrors?F0[9]+" · "+F0[7]:F0[5])+'</p>';document.getElementById("feed-note").textContent=F0[10]+(plannedExcluded?" · "+F0[6]+" ("+plannedExcluded+")":"")+(sourceErrors?" · "+F0[7]+" ("+sourceErrors+")":"")}
 document.getElementById("feed-controls").addEventListener("click",function(ev){var b=ev.target.closest("button[data-hours]");if(!b)return;fhours=Number(b.dataset.hours);document.querySelectorAll("#feed-controls button").forEach(function(t){t.setAttribute("aria-pressed",t===b?"true":"false")});feedRender()});
 function addFeed(items){var newMap=false;items.forEach(function(f){if(!f||!Number.isFinite(f.ts)||f.ts>Date.now()+300000||f.ts<Date.now()-10*86400000||!Number.isFinite(f.x)||!Number.isFinite(f.y)||!String(f.u||"").startsWith("https://"))return;var id=f.src+"|"+f.u+"|"+f.ts;if(fseen[id])return;fseen[id]=true;feed.push(f);if(f.ts>=Date.now()-86400000){pts.push({x:f.x,y:f.y,l:"disaster",ko:f.t,en:f.t,r:"",s:f.s,i:"",u:f.u});newMap=true}});feed.sort(function(a,b){return b.ts-a.ts});feedRender();if(newMap)draw(true)}
 var QK=ko?"지진":"Earthquake";
