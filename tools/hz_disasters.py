@@ -83,6 +83,13 @@ def main():
         }
         for x in (off.get("items") or {}).get(src) or []:
             k = KIND.get(x.get("k"))
+            # Legacy daily-USGS rows used "tsunami" for the USGS flag.
+            # The flag is not a current NOAA Tsunami Warning Center alert.
+            usgs_flag = src == "usgs" and (
+                x.get("k") == "tsunami" or x.get("tsu_flag_review") is True
+            )
+            if src == "usgs" and k == "tsunami":
+                k = "quake"
             d = day(x.get("date"))
             if not k or not d:
                 continue
@@ -97,6 +104,9 @@ def main():
             iso = "" if k == "asteroid" else (x.get("iso") or iso_of(t))
             ko = f'{x.get("src")}: {KO[k]} — {t}'
             en = f'{x.get("src")}: {t}'
+            if usgs_flag:
+                ko += " [USGS 해양 지진 플래그 · 현재 쓰나미 경보 아님 · 공식 경보 상태 별도 확인]"
+                en += " [USGS oceanic-event flag, not an active tsunami warning; check official alerts]"
             delayed = agency_health[src]["status"] != "PASS"
             last_ok = agency_health[src]["last_ok"]
             if delayed:
@@ -108,6 +118,8 @@ def main():
             out.append({"kind": k, "iso": iso or "", "date": d.strftime("%m-%d") if k != "asteroid" else d.isoformat(),
                         "ko": ko, "en": en, "url": x.get("url") or "", "src": x.get("src"),
                         "source_delayed": delayed, "source_last_ok": last_ok,
+                        "tsu_flag_review": bool(usgs_flag),
+                        "tsunami_warning_source": "https://www.tsunami.gov/" if usgs_flag else "",
                         "_d": d.isoformat()})
     degraded = [s for s, info in agency_health.items() if info["status"] != "PASS"]
     # An agency failure must not be misrepresented as a global all-clear.
