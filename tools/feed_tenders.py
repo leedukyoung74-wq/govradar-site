@@ -10,6 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, ROOT)
 from reporting_clock import reporting_day, utc_source_day
 from tender_stale_guard import carry_since, allow_urgent
+from tender_deadline_review import split_deadline_review
 OUT = os.path.join(ROOT, "data_branch", "feeds", "tenders.json")
 # Upstream official API windows stay on UTC. Korean user-facing 'new today'
 # and urgent date labels use KST to match the advertised 06:10 KST schedule.
@@ -259,7 +260,12 @@ def main():
     import feed_more as FM
     prev = {}
     if os.path.exists(OUT):
-        try: prev = {x["url"]: x for x in json.load(open(OUT, encoding="utf8")).get("items", [])}
+        try:
+            snapshot = json.load(open(OUT, encoding="utf8"))
+            # Reviewed records still belong to the last published source
+            # snapshot; retain them for bounded carry-verification/expiry.
+            prev = {x["url"]: x for x in
+                    (snapshot.get("items", []) + snapshot.get("deadline_review", []))}
         except Exception: prev = {}
     now = datetime.datetime.now(datetime.timezone.utc); stamp = now.strftime("%Y-%m-%dT%H:%MZ")
     stp = os.path.join(os.path.dirname(OUT), "sources_status.json")
@@ -292,8 +298,14 @@ def main():
         x["sec"] = classify(x["title"] + " " + x["buyer"] + " " + x.get("project", ""))
         x["n"] = {L: v for L, v in (NAMES.get(x["iso"]) or {}).items()}; x["slug"] = SLUG.get(x["iso"], "")
         x["urgent"] = allow_urgent(x, urgent_flag(x["deadline"], REPORT_DATE))
+    # World Bank's published deadline clock can be local to the borrower,
+    # with no timezone offset. An old calendar date is not a confirmed open
+    # opportunity merely because today's search returned it. Keep its source
+    # record in deadline_review, not in the customer-facing open list.
+    items, deadline_review = split_deadline_review(items, REPORT_DATE)
     for nm_, c in counts.items():
         st = dict(FM.stat(nm_)); st.update(c); st["checked"] = stamp
+        st["deadline_review_count"] = sum(1 for x in deadline_review if x["source"] == nm_)
         st["new_today"] = sum(1 for x in items if x["source"] == nm_ and
                               x.get("added") == REPORT_DATE.isoformat() and
                               not x.get("stale") and x.get("verify") != "partial")
@@ -322,8 +334,15 @@ def main():
     for nm_, _ in groups:
         st = status[nm_]
         st["published"] = published_by_source.get(nm_, 0)
-        st["omitted_by_publish_cap"] = max(0, st["kept"] - st["published"])
+        # 'kept' includes independently preserved review-only notices.
+        source_eligible = sum(1 for x in items if x["source"] == nm_)
+        st["eligible_after_deadline_review"] = source_eligible
+        st["omitted_by_publish_cap"] = max(0, source_eligible - st["published"])
     json.dump({"updated": stamp, "count": len(published), "eligible_count": len(items),
+               "raw_eligible_count": len(items) + len(deadline_review),
+               "deadline_review_count": len(deadline_review),
+               "deadline_review": deadline_review,
+               "deadline_review_note": "World Bank borrower-local deadline lacks UTC offset; check original notice before bidding",
                "omitted_by_publish_cap": len(items) - len(published), "items": published},
               open(OUT, "w", encoding="utf8"), ensure_ascii=False)
     json.dump(status, open(stp, "w", encoding="utf8"), ensure_ascii=False, indent=1)
