@@ -109,13 +109,32 @@ def main():
                         "ko": ko, "en": en, "url": x.get("url") or "", "src": x.get("src"),
                         "source_delayed": delayed, "source_last_ok": last_ok,
                         "_d": d.isoformat()})
+    degraded = [s for s, info in agency_health.items() if info["status"] != "PASS"]
+    # An agency failure must not be misrepresented as a global all-clear.
+    # Equally, events outside the allowed event window must not live forever.
+    hz["disasters_source_health"] = agency_health
+    hz["disasters_degraded_sources"] = degraded
+    hz["disasters_incomplete"] = bool(degraded)
+    ck = (off.get("checked") or "").strip()
     if not out:
-        # Retain prior content, but never suppress a new provider failure.
-        hz["disasters_source_health"] = agency_health
-        hz["disasters_degraded_sources"] = [s for s, info in agency_health.items() if info["status"] != "PASS"]
-        json.dump(hz, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-        print("hz_disasters: no eligible events; prior event timestamps preserved")
+        # No *eligible* rows in the current official snapshot. Keeping the
+        # old disaster cards would falsely present old events as current.
+        # Preserve the separate editorial text/date, but clear expired cards.
+        hz["disasters"] = []
+        hz["disasters_empty_reason"] = (
+            "DEGRADED_NO_ELIGIBLE_EVENTS_IN_SNAPSHOT" if degraded
+            else "NO_ELIGIBLE_EVENTS_IN_SNAPSHOT"
+        )
+        if ck:
+            hz["checked"] = ck
+            hz["disasters_checked"] = ck
+        hz.setdefault("editorial_updated", hz.get("updated", ""))
+        with open(p, "w", encoding="utf-8") as fh:
+            json.dump(hz, fh, ensure_ascii=False, indent=1)
+        print("hz_disasters: no eligible events in official snapshot; "
+              "old event cards cleared; source health preserved")
         return
+    hz.pop("disasters_empty_reason", None)
     out.sort(key=lambda r: (r["kind"] == "asteroid", r["_d"]), reverse=False)
     out = sorted([r for r in out if r["kind"] != "asteroid"], key=lambda r: r["_d"], reverse=True) + \
           sorted([r for r in out if r["kind"] == "asteroid"], key=lambda r: r["_d"])
@@ -123,9 +142,6 @@ def main():
         r.pop("_d")
     hz["disasters"] = out
     # Per-source provenance is separate from the overall feed heartbeat.
-    hz["disasters_source_health"] = agency_health
-    hz["disasters_degraded_sources"] = [s for s, info in agency_health.items() if info["status"] != "PASS"]
-    ck = (off.get("checked") or "").strip()
     if ck:
         hz["checked"] = ck
         hz["disasters_checked"] = ck
