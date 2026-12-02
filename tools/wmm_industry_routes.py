@@ -9,6 +9,7 @@ from urllib.parse import urlencode, urlsplit
 from government_business_sites import load_directory, safe_https
 from news_reference_directory import make as news_directory
 from environment_weather_emergency_sites import load_catalog
+from wmm_geography_scope import scope, counts
 
 def read(root, path):
     return json.loads((Path(root)/path).read_text(encoding="utf-8"))
@@ -32,14 +33,11 @@ def make(root):
         raise ValueError("industry taxonomy mismatch")
     if not all(safe_https(x) for x in refs.values()):
         raise ValueError("unsafe reference")
-    meta=read(root,"src/countries_meta.json")
-    regions=read(root,"src/regions.json")
+    meta,regions=scope(root)
     govt,_=load_directory(root)
     news=news_directory(root)["countries"]
     ewe,_=load_catalog(root)
     territory=read(root,"src/territory_official_sources.json")["territories"]
-    if len(meta)!=193 or len(regions)!=23 or len({r["iso"] for r in meta+regions})!=216:
-        raise ValueError("geography scope changed: review before routing")
     out={}
     for geo in meta+regions:
         iso=geo["iso"]; regional="parent" in geo
@@ -52,7 +50,7 @@ def make(root):
                               "scope":row.get("authority_scope") or ("regional" if regional else "national")})
         if regional:
             for category in ("government_business","environment","meteorology","emergency","defence_security","public_health","critical_infrastructure"):
-                for row in territory[iso].get(category,[]): add(row,category)
+                for row in territory.get(iso,{}).get(category,[]): add(row,category)
         else:
             for row in govt[iso]: add(row,"government_"+row["category"])
             for category,row in ewe[iso].items(): add(row,category)
@@ -71,8 +69,8 @@ def make(root):
     return {"schema":1,"status":"REFERENCE_ROUTING_NOT_LIVE_COLLECTION","sectors":sectors,
             "sector_labels":labels,"sector_labels_status":localized["status"],
             "international_reference_candidates":refs,"countries":out,
-            "coverage":{"countries":193,"regions":23,"region_target":24,"region_pending":1,
-                        "industry_count":40,"routes":len(out)*40,"target_routes":217*40,
+            "coverage":{**counts(meta,regions),
+                        "routes":len(out)*40,
                         "live_verified_routes":0}}
 
 def classify_tenders(doc, catalog):
