@@ -13,8 +13,10 @@ class IndustryRoutingTests(unittest.TestCase):
         c=self.catalog
         self.assertEqual(len(c["countries"]),216)
         self.assertEqual(c["coverage"]["routes"],8640)
-        self.assertEqual(c["coverage"]["target_routes"],8680)
-        self.assertEqual(c["coverage"]["region_pending"],1)
+        self.assertEqual(c["coverage"]["target_routes"],8640)
+        self.assertEqual(c["coverage"]["regions"],23)
+        self.assertEqual(c["coverage"]["target_fields"],216000)
+        self.assertNotIn("region_pending",c["coverage"])
         self.assertEqual(c["coverage"]["live_verified_routes"],0)
     def test_every_route_is_unique_scoped_and_unverified(self):
         c=self.catalog
