@@ -94,8 +94,6 @@ def verify(source,jobs,feeds,pages,now,sources=None):
     # Inspect independent public-feed freshness even when the upstream workflow
     # failed after publishing. A red provider gate must remain red, but must
     # not erase valid readback evidence or imply no data was published.
-    if d["daily_job"]=="skipped" and d["source_job"]=="success":
-        return result("WEEKLY_SOURCE_ONLY_NOT_DAILY",True)
     good=True
     counts={}
     for f in FILES:
@@ -119,6 +117,10 @@ def verify(source,jobs,feeds,pages,now,sources=None):
     d["source_run_write_attribution_proven"]=False
     if source.get("conclusion")!="success":return result("FAILED_WORKFLOW_RUN")
     if d["daily_job"]=="failure":return result("FAILED_DAILY_COLLECTOR")
+    # A weekly source-only outcome can be green only if the entire upstream
+    # workflow succeeded. Keep the failed-run guard ahead of this exception.
+    if d["daily_job"]=="skipped" and d["source_job"]=="success":
+        return result("WEEKLY_SOURCE_ONLY_NOT_DAILY",True)
     if not d["html_shells_ok"]:return result("FAILED_PUBLIC_HTML_FEED_WIRING")
     if not good:return result("FAILED_PUBLISHED_DATA_FOR_SLOT")
     if d["daily_job"]=="skipped":
