@@ -335,7 +335,13 @@ window.gvLang = function (sel) {
       });
       if (f.space) rows += '<div class="lb-card"><p><b>NOAA SWPC</b> <small class="note">' + o[6] + '</small></p><p><a href="' + esc(f.space.url) + '" target="_blank" rel="noopener">' + esc(f.space.r + " · " + f.space.s + " · " + f.space.g) + "</a></p></div>";
       var cards = [], AK = { usgs: "quake", gdacs: "storm", eonet: "wildfire", who: "epidemic", cneos: "impact" };
-      Object.keys(S).forEach(function (k) { (f.items[k] || []).slice(0, 2).forEach(function (x) { cards.push({ src: S[k], k: x.k || AK[k], t: x.t, date: x.date, url: x.url, iso: x.iso }); }); });
+      Object.keys(S).forEach(function (k) { (f.items[k] || []).slice(0, 2).forEach(function (x) {
+        // Old USGS records used tsunami=1 to set k="tsunami", but USGS
+        // explicitly says this flag does not establish any tsunami warning.
+        var flagged = k === "usgs" && (x.k === "tsunami" || x.tsu_flag_review === true);
+        cards.push({ src: S[k], k: k === "usgs" && x.k === "tsunami" ? "quake" : x.k || AK[k],
+          t: x.t, date: x.date, url: x.url, iso: x.iso, usgsTsunamiFlag: flagged });
+      }); });
       var OC = { ko: ["공식 기관 최신 경보 — 움직이는 화면", "기관마다 가장 최근 경보 2건씩, 매일 아침 자동으로 받아 표시합니다."], en: ["Latest official alerts, in motion", "The two most recent alerts from each agency, collected automatically every morning."],
         es: ["Últimas alertas oficiales, en movimiento", "Las dos alertas más recientes de cada agencia, recogidas cada mañana."], fr: ["Dernières alertes officielles, en mouvement", "Les deux alertes les plus récentes de chaque agence, collectées chaque matin."],
         ar: ["أحدث التنبيهات الرسمية بالحركة", "أحدث تنبيهين من كل جهة، تُجمع تلقائيًا كل صباح."], vi: ["Cảnh báo chính thức mới nhất, dạng chuyển động", "Hai cảnh báo mới nhất của mỗi cơ quan, thu thập tự động mỗi sáng."],
@@ -343,7 +349,7 @@ window.gvLang = function (sel) {
       var draw = function () { var X = window.HZFX, N = X ? (X.NM[L] || X.NM.en) : {};
         return '<h3 id="official-motion">' + esc((OC || [])[0] || "Latest official alerts") + '</h3><p class="note">' + esc((OC || [])[1] || "") + '</p><div class="lb-hzgrid">' + cards.map(function (c) {
           var kk = KM[c.k] || "quake", txt = window.ATR ? ATR.t(c, L) : c.t;
-          return '<div class="lb-hz hz-' + kk + '" data-hzk="' + kk + '" data-hzl="' + L + '"><div class="hz-vis">' + clip(c.k) + '<span class="hz-tag">' + esc(N[kk] || t.k[c.k] || c.k) + '</span></div><div class="hz-txt"><p><b>' + (c.iso ? flag(c.iso) + " " : "") + esc(c.src) + '</b> <small class="note">' + esc(c.date || "") + '</small></p><p>' + (c.url ? '<a href="' + esc(c.url) + '" target="_blank" rel="noopener" title="' + esc(c.t) + '">' + esc(txt) + '</a>' : esc(txt)) + '</p></div></div>'; }).join("") + "</div>"; };
+          return '<div class="lb-hz hz-' + kk + '" data-hzk="' + kk + '" data-hzl="' + L + '"><div class="hz-vis">' + clip(c.k) + '<span class="hz-tag">' + esc(N[kk] || t.k[c.k] || c.k) + '</span></div><div class="hz-txt"><p><b>' + (c.iso ? flag(c.iso) + " " : "") + esc(c.src) + '</b> <small class="note">' + esc(c.date || "") + '</small></p><p>' + (c.url ? '<a href="' + esc(c.url) + '" target="_blank" rel="noopener" title="' + esc(c.t) + '">' + esc(txt) + '</a>' : esc(txt)) + (c.usgsTsunamiFlag ? ' <a href="https://www.tsunami.gov/" target="_blank" rel="noopener noreferrer">NOAA</a>' : '') + '</p></div></div>'; }).join("") + "</div>"; };
       if (cards.length) { hzLoad(); var go = function () { body.insertAdjacentHTML("beforeend", draw()); body.insertAdjacentHTML("beforeend", '<h3 id="official">' + o[0] + '</h3><p class="note">' + o[1] + '</p><div class="lb-grid">' + rows + "</div>"); };
         var need = []; if (!window.ATR) need.push("/assets/atr.js");
         var wait = function (n) { if ((window.HZFX || n > 40) && (window.ATR || n > 40)) { if (window.ATR) ATR.load(go); else go(); } else setTimeout(function () { wait(n + 1); }, 100); };
@@ -358,7 +364,16 @@ window.gvLang = function (sel) {
   function clip(k) { return '<div class="hzc-v v2 lb-clip"><i class="hzc-sw"></i><i class="hzc-rg"></i><canvas class="hzcv" data-k="' + (KM[k] || "quake") + '" aria-hidden="true"></canvas></div>'; }
   function hzCard(x, cn, label, home) {
     hzLoad();
-    return '<div class="lb-hz hz-' + x.kind + '" data-hzk="' + (KM[x.kind] || "quake") + '" data-hzl="' + L + '"><div class="hz-vis">' + clip(x.kind) + '<span class="hz-tag">' + esc(label) + '</span></div><div class="hz-txt"><p><b>' + (x.iso ? cn(x.iso) : (x.kind === "asteroid" ? "🌍 " + (window.__gvT && window.__gvT.ne || "Near Earth") : "🌍")) + '</b> <small class="note">' + esc(x.date || "") + '</small></p><p>' + esc(pick(x)) + (x.url && !home ? ' <a href="' + esc(x.url) + '" target="_blank" rel="noopener">↗</a>' : "") + '</p></div></div>';
+    // Normalize already-published USGS k=tsunami cards before the next feed
+    // publication. The USGS flag is NOT an official NOAA warning message.
+    var flagged = x.src === "USGS" && (x.kind === "tsunami" || x.tsu_flag_review === true);
+    var kind = (x.src === "USGS" && x.kind === "tsunami") ? "quake" : x.kind;
+    var name = flagged ? (t.k.quake || "Earthquake") : label;
+    var caption = pick(x);
+    if (flagged && x.kind === "tsunami") {
+      caption = String(caption).replace(/해일 경보 지진/g, "지진 (USGS 검토 플래그 · 공식 쓰나미 경보 별도 확인)");
+    }
+    return '<div class="lb-hz hz-' + kind + '" data-hzk="' + (KM[kind] || "quake") + '" data-hzl="' + L + '"><div class="hz-vis">' + clip(kind) + '<span class="hz-tag">' + esc(name) + '</span></div><div class="hz-txt"><p><b>' + (x.iso ? cn(x.iso) : (kind === "asteroid" ? "🌍 " + (window.__gvT && window.__gvT.ne || "Near Earth") : "🌍")) + '</b> <small class="note">' + esc(x.date || "") + '</small></p><p>' + esc(caption) + (x.url && !home ? ' <a href="' + esc(x.url) + '" target="_blank" rel="noopener">↗</a>' : "") + (flagged ? ' <a href="https://www.tsunami.gov/" target="_blank" rel="noopener noreferrer">NOAA</a>' : "") + '</p></div></div>';
   }
 
   var TR = {};
