@@ -34,7 +34,12 @@ def usgs():
         p = f["properties"]
         if (p.get("mag") or 0) < 5.5 and not p.get("tsunami"):
             continue
-        out.append({"k": "tsunami" if p.get("tsunami") else "quake", "t": f"M{p['mag']:.1f} {p.get('place') or ''}".strip(),
+        # USGS ComCat defines "tsunami" as an oceanic-event flag, not an
+        # active warning or even evidence that a tsunami occurred. NOAA/NWS
+        # Tsunami Warning Centers alone issue the authoritative alerts.
+        # Match the independent fast-USGS collector's quake classification.
+        out.append({"k": "quake", "tsu_flag_review": bool(p.get("tsunami")),
+                    "t": f"M{p['mag']:.1f} {p.get('place') or ''}".strip(),
                     "date": dt.datetime.fromtimestamp(p["time"] / 1000, dt.timezone.utc).strftime("%Y-%m-%d"),
                     "lvl": {"red": "red", "orange": "orange"}.get(p.get("alert") or "", ""), "url": p.get("url"),
                     "x": f["geometry"]["coordinates"][0], "y": f["geometry"]["coordinates"][1], "src": "USGS", "mag": p["mag"]})
