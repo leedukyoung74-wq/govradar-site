@@ -69,13 +69,31 @@
     var head = el.getAttribute("data-title") || (cur.indexOf("c:") === 0 ? T.c : tabs ? T.live : T[cur.slice(2)] || T.live);
     el.innerHTML = (el.hasAttribute("data-nohead") ? "" : '<p class="nbh"><i></i>' + e(head) + '</p>') + (tabs ? '<div class="nbt">' + tabs.map(function (k, i) { return '<button type="button" data-k="' + k + '" aria-pressed="' + (i === 0) + '">' + e(T[k] || k) + '</button>'; }).join("") + '</div>' : "") + '<ul></ul><p class="nbn"></p>';
     var ul = el.querySelector("ul"), nb = el.querySelector(".nbn");
+    var requestSerial = 0;
+    var unavailable = {ko:"표시할 적격 뉴스가 없거나 수집 연결을 확인하지 못했습니다.",en:"No eligible headlines, or collection could not be confirmed.",es:"No hay titulares válidos o no se pudo confirmar la recopilación.",fr:"Aucun titre admissible ou collecte non confirmée.",ar:"لا توجد عناوين مؤهلة أو تعذر تأكيد الجمع.",vi:"Không có tiêu đề phù hợp hoặc chưa xác nhận được việc thu thập.",id:"Tidak ada judul yang memenuhi syarat atau pengumpulan belum dapat dikonfirmasi."}[L] || "No eligible headlines, or collection could not be confirmed.";
     function load() {
-      var q = cur.indexOf("c:") === 0 ? "c=" + cur.slice(2) : "t=" + cur.slice(2);
-      fetch("/api/news?" + q + "&l=" + L).then(function (r) { return r.json(); }).then(function (j) {
-        var it = (Array.isArray(j.items) ? j.items : []).filter(function(x){return x && httpsURL(x.u) && Number.isFinite(x.d) && x.d > 0 && x.d <= Date.now()+300000;}).slice(0, +(el.getAttribute("data-n") || 12));
-        ul.innerHTML = it.length ? it.map(function (x) { return '<li><a href="' + e(x.u) + '" target="_blank" rel="noopener">' + e(x.t) + '</a><span>' + e(x.s) + (x.d ? " · " + ago(x.d) : "") + '</span></li>'; }).join("") : '<li><small>' + e(T.none) + '</small></li>';
-        var stamp=Date.parse(j.at);nb.textContent = T.note + " " + R[5] + (Number.isFinite(stamp) ? " " + T.at + " " + new Date(stamp).toLocaleTimeString(L, { hour: "2-digit", minute: "2-digit" }) : "");
-      }).catch(function () { ul.innerHTML = '<li><small>' + e(T.none) + '</small></li>'; });
+      var serial = ++requestSerial, selected = cur;
+      var q = selected.indexOf("c:") === 0 ? "c=" + encodeURIComponent(selected.slice(2)) : "t=" + encodeURIComponent(selected.slice(2));
+      function fail() {
+        if (serial !== requestSerial) return;
+        ul.innerHTML = '<li><small>' + e(unavailable) + '</small></li>';
+        nb.textContent = T.note + " " + R[5];
+      }
+      ul.innerHTML = '<li><small>…</small></li>';
+      nb.textContent = T.note + " " + R[5];
+      fetch("/api/news?" + q + "&l=" + encodeURIComponent(L)).then(function (r) {
+        if (!r.ok) throw Error("news response");
+        return r.json();
+      }).then(function (j) {
+        if (serial !== requestSerial) return;
+        if (!j || j.ok !== true || j.verification !== "SEARCH_HEADLINES_NOT_FACT_CHECKED" || !Array.isArray(j.items)) { fail(); return; }
+        var now = Date.now(), cutoff = now - (selected.indexOf("c:") === 0 ? 7 : 3) * 86400000;
+        var it = j.items.filter(function(x){return x && typeof x.t === "string" && x.t.trim() && httpsURL(x.u) && Number.isFinite(x.d) && x.d > cutoff && x.d <= now+300000;}).slice(0, +(el.getAttribute("data-n") || 12));
+        if (!it.length) { fail(); return; }
+        ul.innerHTML = it.map(function (x) { return '<li><a href="' + e(httpsURL(x.u)) + '" target="_blank" rel="noopener noreferrer">' + e(x.t) + '</a><span>' + e(x.s) + " · " + ago(x.d) + '</span></li>'; }).join("");
+        var stamp = Date.parse(j.at);
+        nb.textContent = T.note + " " + R[5] + (Number.isFinite(stamp) && stamp > 0 && stamp <= now + 300000 ? " " + T.at + " " + new Date(stamp).toLocaleString(L) : "");
+      }).catch(fail);
     }
     if (tabs) el.querySelector(".nbt").addEventListener("click", function (ev) { var b = ev.target.closest("button"); if (!b) return; cur = "t:" + b.dataset.k; el.querySelectorAll(".nbt button").forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); load(); });
     if (spec.indexOf("c:")===0) references(el,spec.slice(2));
