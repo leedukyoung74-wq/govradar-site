@@ -44,11 +44,11 @@ class LivePageUSGSFlagTruth(unittest.TestCase):
 
     def test_actual_dynamic_overlay_js_normalizes_only_legacy_usgs(self):
         js = MOD.JS
-        start = js.index(" var dis=[],epi=[],ast=[];")
-        end = js.index("\n if(Array.isArray(H.disasters))", start)
-        snippet = js[start:end]
+        begin = js.index("(function(H){")
+        finish = js.index("})(a[2]);", begin) + len("})(a[2]);")
+        snippet = js[begin:finish]
         self.assertIn('d.src==="USGS"&&d.kind==="tsunami"', snippet)
-        self.assertIn('var r={k:k,iso:', snippet)
+        self.assertIn("D.dis=dis;D.epi=epi;D.ast=ast", snippet)
         if not shutil.which("node"):
             self.skipTest("Node unavailable: source assertion complete")
         cases = [
@@ -61,10 +61,17 @@ class LivePageUSGSFlagTruth(unittest.TestCase):
                 "en": "GDACS tsunami", "date": "12-02", "iso": "JP"
             },
         ]
+        d = {
+            "upd": "2026-12-01T09:00", "editorialUpdated": "2026-12-01T09:00+09:00",
+            "hot": [], "dis": [], "epi": [], "ast": [], "ctry": [],
+            "cen": {}, "pts": [], "sum": {"ko": "prior", "en": "prior"}
+        }
+        h = {"disasters_checked": "2026-12-02T15:00", "disasters": cases}
         code = (
-            "var H=" + json.dumps({"disasters": cases}, ensure_ascii=False) + ";"
+            "var D=" + json.dumps(d, ensure_ascii=False) + ";"
+            "var a=[null,null," + json.dumps(h, ensure_ascii=False) + "];"
             + snippet +
-            "console.log(JSON.stringify({dis:dis,epi:epi,ast:ast}));"
+            "console.log(JSON.stringify({dis:D.dis,epi:D.epi,ast:D.ast}));"
         )
         p = subprocess.run(["node", "-e", code], capture_output=True,
                            text=True, timeout=15, check=True)
