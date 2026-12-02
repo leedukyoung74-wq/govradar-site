@@ -87,5 +87,33 @@ class OfficialProviderExitHealth(unittest.TestCase):
         self.assertEqual(data["items"]["eonet"], [{"t": "previous verified NASA event"}])
 
 
+
+class AtomicOfficialSnapshotTests(unittest.TestCase):
+    def test_success_replaces_original_only_with_complete_utf8_json(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = pathlib.Path(tmp) / "hz" / "official.json"
+            target.parent.mkdir(parents=True)
+            target.write_text('{"old":true}', encoding="utf-8")
+            payload = {"items": {"eonet": [{"t": "정상 재난 기록"}]}, "sources": {"eonet": {"ok": True}}}
+            with patch.object(F, "OUT", str(target)):
+                F._atomic_save(payload)
+            self.assertEqual(json.loads(target.read_text(encoding="utf-8")), payload)
+            self.assertFalse(list(target.parent.glob(".official-*.tmp")))
+
+    def test_failed_atomic_replace_never_truncates_last_good_json(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = pathlib.Path(tmp) / "hz" / "official.json"
+            target.parent.mkdir(parents=True)
+            original = '{"sources":{"eonet":{"ok":true,"last_ok":"2026-12-01T22:53"}}}'
+            target.write_text(original, encoding="utf-8")
+            with patch.object(F, "OUT", str(target)):
+                with patch.object(F.os, "replace", side_effect=OSError("synthetic interrupted filesystem")):
+                    with self.assertRaises(OSError):
+                        F._atomic_save({"sources": {"eonet": {"ok": False}}})
+            self.assertEqual(target.read_text(encoding="utf-8"), original)
+            self.assertFalse(list(target.parent.glob(".official-*.tmp")))
+
+
+
 if __name__ == "__main__":
     unittest.main()
