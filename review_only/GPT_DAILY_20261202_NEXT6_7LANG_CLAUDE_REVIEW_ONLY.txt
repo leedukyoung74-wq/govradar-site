@@ -572,6 +572,120 @@
             }
           ]
         }
+      },
+      "KR": {
+        "asof": "2026-12-02",
+        "summary": "2026년 11월 27일 기업마당에 경북 구미시 '2026년 12월 중소기업 시설자금 융자지원 계획' 공고(PBLN_000000000128167)가 등록됐으며 신청기간은 12월 1~7일이다. 2026년 11월 25일에는 서울 소재 중소기업 대상 중동상황 대응 수출물류지원금 추가 모집(PBLN_000000000128124)이 게시돼 12월 31일까지 신청을 안내한다. 두 공고는 지역별 금융·수출지원이며 공공물품 경쟁입찰이 아니다.",
+        "leader": "이재명 대통령 · 한성숙 국무총리(2026년 12월 1일 청와대 국무회의 및 국무총리실 공식 인물자료 확인)",
+        "agenda": [
+          "구미시 12월 시설자금 융자 공고번호 PBLN_000000000128167의 신청기간 12월 1~7일과 사업장 자격 확인",
+          "서울 수출위기 물류지원 공고번호 PBLN_000000000128124의 11월 25일~12월 31일 접수 조건 조사",
+          "경북·서울 지방정부 지원사업과 중앙정부 나라장터 경쟁입찰을 분리해 지도에 반영"
+        ],
+        "needs": [
+          "구미 소재 중소기업의 제조·시설투자·금융기관별 융자심사 및 사업자등록 증빙",
+          "서울 소재 수출 중소기업의 중동 정세로 인한 국제운송 경로·일정·비용 변동 증빙",
+          "두 공고 각각의 원본 첨부서식·모집자격 및 예산 소진·정정사항 확인"
+        ],
+        "watch": [
+          "구미 시설자금 신청은 12월 7일 종료 예정이므로 그 이후 현재 모집으로 노출 금지",
+          "서울 물류지원금은 '서울 소재' 중소기업 및 피해 요건을 충족해야 하며 전국 기업에 일반 적용 금지",
+          "융자는 상환 조건이 있는 정책금융이고 물류지원금은 비용지원이므로 신규 입찰금액으로 계산하지 않음"
+        ],
+        "biz": [
+          {
+            "title": "구미시 12월 시설투자 융자자격 진단",
+            "fit": "medium",
+            "why": "11월 27일 구미시 시설자금 융자지원 공고는 12월 1~7일 접수하므로 구미 사업장 요건과 금융 심사조건을 확인할 필요가 있다.",
+            "target": "구미 소재 적격 중소기업 및 지정 금융기관",
+            "basis": "https://bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128167"
+          },
+          {
+            "title": "서울 중동상황 수출물류지원 적격성 분석",
+            "fit": "medium",
+            "why": "11월 25일 서울 수출물류지원 추가모집은 중동 정세로 국제 운송비·항로가 변동된 서울 소재 중소기업의 증빙과 비용 요건이 중요하다.",
+            "target": "서울 소재 수출 중소기업 및 지원사업 수행기관",
+            "basis": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128124"
+          },
+          {
+            "title": "지방지원 사업별 금융·보조금 비교표",
+            "fit": "low",
+            "why": "구미 12월 지원은 상환 가능한 시설자금 융자이고 서울 11월 추가모집은 수출물류비 지원으로 두 제도의 지역·지원방식 차이를 비교해야 한다.",
+            "target": "경북 제조 중소기업·서울 수출 중소기업 지원 상담기관",
+            "basis": "https://bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128167"
+          }
+        ],
+        "risk": {
+          "level": "medium",
+          "text": "구미 공고는 12월 7일 신청 종료, 서울 공고는 12월 31일 안내되어 있습니다. 각 지역·기업 적격성을 반드시 확인하고 융자와 지원금을 조달 입찰로 계산하지 않아야 합니다."
+        },
+        "sources": [
+          {
+            "title": "[경북] 구미시 2026년 12월 중소기업 시설자금 융자지원 계획 공고",
+            "url": "https://bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128167",
+            "publisher": "기업마당 / 구미시 · 27 November 2026 · PBLN_000000000128167"
+          },
+          {
+            "title": "[서울] 2026년 중동상황 대응 수출위기 극복 물류지원금 지원사업 추가 모집 공고",
+            "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128124",
+            "publisher": "기업마당 / 서울 소재 중소기업 대상 · 25 November 2026 · PBLN_000000000128124"
+          },
+          {
+            "title": "제51회 국무회의 결과 관련 김성완 대변인 서면 브리핑",
+            "url": "https://www.president.go.kr/briefings/tNcDidHE",
+            "publisher": "대한민국 청와대 · 1 December 2026"
+          },
+          {
+            "title": "국무총리 한성숙 — 공식 약력",
+            "url": "https://www.opm.go.kr/opm/prime/profile.do",
+            "publisher": "국무조정실·국무총리비서실"
+          }
+        ],
+        "_change": "2026년 11월 27일 기업마당 구미 시설자금 융자 PBLN_000000000128167 12월 1~7일 접수와 11월 25일 서울 수출물류지원 PBLN_000000000128124 12월 31일까지 접수 공고를 신규 사업별·지역별로 구분",
+        "_change_en": "Added Nov27 Gumi SME facility-loan notice PBLN_000000000128167 (Dec1–7) and Nov25 Seoul export logistics support PBLN_000000000128124 (through Dec31); regional finance/support, not tenders.",
+        "en": {
+          "asof": "2026-12-02",
+          "summary": "On 27 November 2026 South Korea's Bizinfo portal posted Gumi City's December SME facility-loan support notice PBLN_000000000128167, open for applications from 1 to 7 December. On 25 November it posted additional Seoul export-logistics cost support PBLN_000000000128124 in response to Middle East disruption, with applications indicated through 31 December. Both are geographically restricted financing or assistance schemes, not public procurement tenders.",
+          "leader": "President Lee Jae-myung; Prime Minister Han Seong-sook (confirmed in 1 December presidential briefing and official Prime Minister profile)",
+          "agenda": [
+            "Check Gumi notice PBLN_000000000128167, local eligibility and 1–7 Dec closing dates",
+            "Verify Seoul export-logistics notice PBLN_000000000128124 and 25 Nov–31 Dec application criteria",
+            "Separate regional SME finance and aid programmes from central competitive procurement"
+          ],
+          "needs": [
+            "Proof of Gumi business presence, facility investment and lender underwriting requirements",
+            "Evidence of Middle East disruption to shipping costs or routes for Seoul-based exporters",
+            "Check attached forms, eligibility and any closure or correction notices for both programmes"
+          ],
+          "watch": [
+            "Gumi's 7 December application deadline must not be kept open indefinitely",
+            "Seoul support is only for eligible Seoul-based SMEs affected by specific logistics disruption",
+            "A repayable loan and a logistics grant are not government purchasing contracts"
+          ],
+          "biz": [
+            {
+              "title": "Gumi December facility-loan eligibility",
+              "fit": "medium",
+              "why": "Gumi's 27 November facility-loan notice offers applications on 1–7 December; business-location and lending eligibility must be checked.",
+              "target": "Eligible Gumi SMEs and approved lenders",
+              "basis": "https://bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128167"
+            },
+            {
+              "title": "Seoul export-logistics relief eligibility",
+              "fit": "medium",
+              "why": "The 25 November additional Seoul logistics call requires proof of Middle East-related international shipping disruption and local SME eligibility.",
+              "target": "Seoul SME exporters and the designated programme agency",
+              "basis": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128124"
+            },
+            {
+              "title": "Regional finance versus grant comparison",
+              "fit": "low",
+              "why": "Gumi's repayable investment loan differs from Seoul's logistics cost support, requiring separate geographic and funding-status screening.",
+              "target": "Gyeongbuk manufacturing and Seoul export-SME advisers",
+              "basis": "https://bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128167"
+            }
+          ]
+        }
       }
     },
     "tr": {
@@ -720,6 +834,35 @@
             "Organismos de reconstrucción y empresas elegibles",
             "Oficinas públicas de innovación y empresas TI locales"
           ]
+        },
+        "KR": {
+          "s": "El 27 de noviembre de 2026 Corea del Sur publicó el préstamo para instalaciones de pymes de Gumi (PBLN_000000000128167), con solicitudes del 1 al 7 de diciembre. El 25 de noviembre anunció ayudas logísticas a exportadores de Seúl (PBLN_000000000128124) hasta el 31 de diciembre. No son licitaciones.",
+          "l": "Presidente Lee Jae-myung; primera ministra Han Seong-sook",
+          "a": [
+            "Verificar préstamo de Gumi y plazo del 7 de diciembre",
+            "Comprobar ayuda logística de Seúl y requisitos",
+            "Separar ayudas regionales de compras públicas"
+          ],
+          "n": [
+            "Acreditar sede y financiación de empresas de Gumi",
+            "Demostrar alteraciones de transporte en exportadoras de Seúl",
+            "Revisar formularios y modificaciones de los avisos"
+          ],
+          "b": [
+            "Elegibilidad de préstamo a instalaciones de Gumi",
+            "Ayuda logística a exportadores de Seúl",
+            "Comparativa de préstamos y subvenciones regionales"
+          ],
+          "w": [
+            "El préstamo de Gumi abrió del 1 al 7 de diciembre y requiere domicilio y evaluación financiera.",
+            "La ayuda de Seúl exige pruebas de cambios de rutas y costes logísticos por Oriente Medio.",
+            "Un crédito reembolsable de Gumi no equivale a la ayuda logística de Seúl."
+          ],
+          "t": [
+            "Pymes y entidades financieras de Gumi",
+            "Exportadores pymes y gestores del programa de Seúl",
+            "Asesores empresariales de Gyeongbuk y Seúl"
+          ]
         }
       },
       "fr": {
@@ -866,6 +1009,35 @@
             "NWA et entreprises du chantier SPARK",
             "Agences de reconstruction et sociétés admissibles",
             "Services d'innovation et partenaires informatiques"
+          ]
+        },
+        "KR": {
+          "s": "Le 27 novembre 2026, la Corée du Sud a publié un prêt d'investissement pour PME à Gumi (PBLN_000000000128167), ouvert du 1er au 7 décembre. Le 25 novembre, Séoul a proposé une aide aux coûts logistiques d'exportation (PBLN_000000000128124) jusqu'au 31 décembre. Aucun de ces dispositifs n'est un marché public.",
+          "l": "Président Lee Jae-myung ; Première ministre Han Seong-sook",
+          "a": [
+            "Vérifier l'emprunt de Gumi et la clôture du 7 décembre",
+            "Examiner l'aide logistique de Séoul et ses conditions",
+            "Distinguer aides régionales et marchés publics"
+          ],
+          "n": [
+            "Attester l'implantation et le dossier bancaire à Gumi",
+            "Prouver la perturbation des routes d'exportation à Séoul",
+            "Vérifier les formulaires et mises à jour des deux avis"
+          ],
+          "b": [
+            "Éligibilité au prêt d'équipement de Gumi",
+            "Soutien logistique aux exportateurs de Séoul",
+            "Comparatif des prêts et aides locales"
+          ],
+          "w": [
+            "Le prêt de Gumi est ouvert du 1er au 7 décembre sous conditions d'implantation et de crédit.",
+            "L'aide de Séoul exige des preuves de surcoûts ou de changements de routes liés au Moyen-Orient.",
+            "Le financement remboursable de Gumi ne doit pas être assimilé à l'aide logistique de Séoul."
+          ],
+          "t": [
+            "PME de Gumi et banques agréées",
+            "PME exportatrices de Séoul et organisme gestionnaire",
+            "Conseillers aux entreprises à Gyeongbuk et Séoul"
           ]
         }
       },
@@ -1014,6 +1186,35 @@
             "جهات إعادة الإعمار والشركات المؤهلة",
             "وحدات التطوير الإداري وشركاء التقنية المحليون"
           ]
+        },
+        "KR": {
+          "s": "في 27 نوفمبر 2026 نشرت كوريا الجنوبية إعلان قرض تجهيزات الشركات الصغيرة في غومي برقم PBLN_000000000128167 للتقديم من 1 إلى 7 ديسمبر. وفي 25 نوفمبر أعلنت سيول دعم تكاليف شحن الصادرات برقم PBLN_000000000128124 حتى 31 ديسمبر؛ ولا يعد أي منهما مناقصة.",
+          "l": "الرئيس لي جاي ميونغ؛ رئيسة الوزراء هان سونغ سوك",
+          "a": [
+            "التحقق من قرض غومي ومهلة 7 ديسمبر",
+            "فحص دعم شحن الصادرات في سيول",
+            "الفصل بين الدعم المحلي والمشتريات العامة"
+          ],
+          "n": [
+            "إثبات موقع الشركة ومتطلبات التمويل في غومي",
+            "إثبات تضرر شحن الشركات المصدرة في سيول",
+            "مراجعة الوثائق وأي تعديلات للإعلانين"
+          ],
+          "b": [
+            "تقييم أهلية قرض تجهيزات غومي",
+            "دعم تكاليف شحن صادرات سيول",
+            "مقارنة القروض والمنح الإقليمية"
+          ],
+          "w": [
+            "يستقبل قرض غومي الطلبات من 1 إلى 7 ديسمبر ويتطلب أهلية الموقع والائتمان.",
+            "يتطلب دعم سيول إثبات تغير المسارات أو زيادة كلفة الشحن بسبب أزمة الشرق الأوسط.",
+            "قرض غومي القابل للسداد يختلف عن دعم نفقات الشحن في سيول."
+          ],
+          "t": [
+            "الشركات الصغيرة المؤهلة في غومي والمصارف",
+            "شركات سيول المصدرة والجهة المنفذة",
+            "مستشارو المؤسسات في غيونغبوك وسيول"
+          ]
         }
       },
       "vi": {
@@ -1160,6 +1361,35 @@
             "NWA và nhà thầu SPARK hiện hữu",
             "Cơ quan phục hồi và doanh nghiệp đủ điều kiện",
             "Đơn vị đổi mới công và đối tác CNTT địa phương"
+          ]
+        },
+        "KR": {
+          "s": "Ngày 27/11/2026, Hàn Quốc công bố khoản vay đầu tư cơ sở cho SME ở Gumi, mã PBLN_000000000128167, nhận hồ sơ từ 1–7/12. Ngày 25/11, Seoul mở thêm hỗ trợ chi phí logistics xuất khẩu, mã PBLN_000000000128124, đến 31/12. Cả hai không phải gói thầu.",
+          "l": "Tổng thống Lee Jae-myung; Thủ tướng Han Seong-sook",
+          "a": [
+            "Kiểm tra điều kiện khoản vay Gumi trước 7/12",
+            "Xem hỗ trợ logistics Seoul và điều kiện nhận",
+            "Phân biệt hỗ trợ địa phương với mua sắm nhà nước"
+          ],
+          "n": [
+            "Chứng minh doanh nghiệp đặt tại Gumi và đủ điều kiện vay",
+            "Chứng minh thiệt hại vận tải xuất khẩu của SME Seoul",
+            "Kiểm tra biểu mẫu và thay đổi của cả hai thông báo"
+          ],
+          "b": [
+            "Đánh giá đủ điều kiện vay đầu tư Gumi",
+            "Hỗ trợ logistics xuất khẩu Seoul",
+            "So sánh vay và trợ cấp theo địa phương"
+          ],
+          "w": [
+            "Khoản vay Gumi nhận hồ sơ 1–7/12 và phải đáp ứng điều kiện địa bàn, tín dụng.",
+            "Hỗ trợ Seoul yêu cầu chứng cứ chi phí hoặc tuyến vận tải thay đổi do Trung Đông.",
+            "Khoản vay phải hoàn trả ở Gumi khác với hỗ trợ chi phí logistics của Seoul."
+          ],
+          "t": [
+            "SME đủ điều kiện ở Gumi và ngân hàng",
+            "Doanh nghiệp xuất khẩu Seoul và cơ quan chương trình",
+            "Tư vấn doanh nghiệp Gyeongbuk và Seoul"
           ]
         }
       },
@@ -1308,6 +1538,35 @@
             "Instansi pemulihan dan perusahaan yang memenuhi syarat",
             "Unit inovasi publik dan mitra TI lokal"
           ]
+        },
+        "KR": {
+          "s": "Pada 27 November 2026 Korea Selatan mengumumkan pinjaman fasilitas UKM Gumi PBLN_000000000128167, pendaftaran 1–7 Desember. Pada 25 November Seoul membuka tambahan bantuan logistik ekspor PBLN_000000000128124 hingga 31 Desember. Keduanya bukan tender pengadaan.",
+          "l": "Presiden Lee Jae-myung; Perdana Menteri Han Seong-sook",
+          "a": [
+            "Periksa kelayakan pinjaman Gumi dan batas 7 Desember",
+            "Tinjau syarat bantuan logistik ekspor Seoul",
+            "Pisahkan dukungan daerah dari tender pemerintah"
+          ],
+          "n": [
+            "Buktikan lokasi usaha Gumi dan kelayakan kredit",
+            "Buktikan gangguan biaya atau rute ekspor UKM Seoul",
+            "Periksa dokumen serta perubahan kedua pengumuman"
+          ],
+          "b": [
+            "Kelayakan pinjaman fasilitas Gumi",
+            "Dukungan logistik eksportir Seoul",
+            "Perbandingan kredit dan subsidi daerah"
+          ],
+          "w": [
+            "Pengajuan pinjaman Gumi 1–7 Desember mensyaratkan lokasi usaha dan penilaian kredit.",
+            "Bantuan Seoul memerlukan bukti perubahan rute atau kenaikan biaya akibat kondisi Timur Tengah.",
+            "Pinjaman Gumi yang wajib dibayar kembali berbeda dengan bantuan biaya logistik Seoul."
+          ],
+          "t": [
+            "UKM Gumi dan lembaga pembiayaan yang memenuhi syarat",
+            "Eksportir UKM Seoul dan pengelola program",
+            "Konsultan perusahaan Gyeongbuk dan Seoul"
+          ]
         }
       }
     },
@@ -1326,10 +1585,10 @@
     "items": []
   },
   "notes": {
-    "status": "REVIEW_ONLY_PARTIAL_NEXT6",
+    "status": "ALL_NEXT_SIX_TRANSLATED_REVIEW_ONLY",
     "publication": "NOT_EXECUTED",
     "quality": "SOURCE_AND_NATIVE_TRANSLATION_FINAL_QA_PENDING",
-    "country_count": 5,
+    "country_count": 6,
     "expected_next6": [
       "FI",
       "IE",
@@ -1340,7 +1599,8 @@
     ],
     "cost": "No new paid API, no credit purchase.",
     "publication_holds": [
-      "IQ_LEADERS_REQUIRE_OFFICIAL_INDEPENDENT_CONFIRMATION"
-    ]
+      "IQ_LEADERS_REQUIRE_OFFICIAL_CONFIRMATION"
+    ],
+    "source_originals": "Public government/agency citations checked; independent Claude review and Korean applicant eligibility readback still required"
   }
 }
