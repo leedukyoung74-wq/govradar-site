@@ -131,7 +131,22 @@ def main(argv):
     today = (datetime.date.fromisoformat(argv[argv.index("--today") + 1]) if "--today" in argv
              else kst_now().date())
     try:
-        g = extract(open(doc, encoding="utf-8").read())
+        with open(doc, encoding="utf-8") as source:
+            g = extract(source.read())
+        if not isinstance(g, dict):
+            raise ValueError("최상위 JSON은 객체여야 함")
+        for section in ("records", "updates", "scenarios", "latest_ko", "latest_en"):
+            entries = g.get(section, [])
+            if not isinstance(entries, list):
+                raise ValueError(f"{section}: 목록이어야 함")
+            if section in ("records", "updates", "scenarios") and any(
+                not isinstance(item, dict) for item in entries
+            ):
+                raise ValueError(f"{section}: 목록 항목은 객체여야 함")
+            if section in ("latest_ko", "latest_en") and any(
+                not isinstance(item, str) for item in entries
+            ):
+                raise ValueError(f"{section}: 목록 항목은 문자열이어야 함")
     except Exception as e:
         print("SCHEMA_FAIL", e)
         if rep_path:
@@ -141,7 +156,10 @@ def main(argv):
         cur = json.load(open(out, encoding="utf-8"))
     except Exception:
         cur = {"v": 1, "records": [], "updates": [], "latest_ko": [], "latest_en": [], "scenarios": {}}
-    rep = {"records": [], "updates": [], "scenarios": [], "latest": ""}
+    submitted = sum(len(g.get(section, [])) for section in
+                    ("records", "updates", "scenarios", "latest_ko", "latest_en"))
+    rep = {"records": [], "updates": [], "scenarios": [], "latest": "",
+           "submitted": submitted}
     seen = {(r["i"], r["date"], r["ko"][:30]) for r in cur.get("records", [])}
     added = 0
 
@@ -237,10 +255,23 @@ def main(argv):
         cur["asof_ko"] = f"{today.year}년 {today.month}월 {today.day}일"
         cur["asof_en"] = today.strftime("%-d %B %Y")
         json.dump(cur, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    fails = sum(1 for sec in ("records", "updates", "scenarios") for x in rep[sec] if not x["ok"])
+    rejected = sum(1 for sec in ("records", "updates", "scenarios")
+                   for x in rep[sec] if not x["ok"] and x.get("why") != "이미 있음")
+    if rep["latest"] and rep["latest"] not in {"ok", "이미 있음"}:
+        rejected += 1
+    if added:
+        rep["result"] = "APPLIED"
+    elif submitted == 0:
+        rep["result"] = "EMPTY_FILE"
+    elif rejected:
+        rep["result"] = "REJECTED_ITEMS"
+    else:
+        rep["result"] = "NO_NEW_VERIFIED_ITEMS"
     if rep_path:
         json.dump(rep, open(rep_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    fails = sum(1 for sec in ("records", "updates", "scenarios") for x in rep[sec] if not x["ok"])
-    print(f"{'APPLIED' if added else 'NOTHING'} applied={added} failed={fails}")
+    print(f"{'APPLIED' if added else 'NOTHING'} applied={added} failed={fails}"
+          f" status={rep['result']} submitted={submitted}")
     return 0 if added else 3
 
 
