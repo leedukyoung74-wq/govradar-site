@@ -2,6 +2,7 @@
 Execute the exact live JS overlay in Node with offline fixtures.
 No external API calls, downloads, deployment or production mutation.
 """
+import datetime as dt
 import importlib.util
 import json
 from pathlib import Path
@@ -98,13 +99,13 @@ class IndependentSourceClocks(unittest.TestCase):
         self.assertEqual(d["upd"], "2026-12-02T10:00")
 
     def test_valid_empty_hotspots_drops_old_editorial_only(self):
-        h = {"editorial_updated": "2026-12-03T13:00+09:00",
+        h = {"editorial_updated": "2026-12-02T14:30+09:00",
              "summary_ko": "해설 갱신 검증", "summary_en": "Verified new editorial",
              "hotspots": [], "disasters": None}
         d = overlay(h)
         self.assertEqual([x["iso"] for x in d["hot"]], ["JP"])
         self.assertEqual(d["dis"][0]["en"], "known source event")
-        self.assertEqual(d["editorialUpdated"], "2026-12-03T13:00+09:00")
+        self.assertEqual(d["editorialUpdated"], "2026-12-02T14:30+09:00")
 
     def test_newer_valid_empty_disasters_clears_static_events(self):
         h = {"disasters_checked": "2026-12-02T13:30+09:00",
@@ -151,6 +152,18 @@ class IndependentSourceClocks(unittest.TestCase):
              "disasters": []}
         d = overlay(h)
         self.assertEqual(d["dis"][0]["en"], "known source event")
+        self.assertEqual(d["upd"], "2026-12-02T10:00")
+
+    def test_future_dated_source_cannot_invent_completion(self):
+        future = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(days=1)
+                  ).isoformat().replace("+00:00", "Z")
+        h = {"disasters_checked": future, "disasters": [],
+             "editorial_updated": future, "hotspots": [],
+             "summary_ko": "미래 확정 아님", "summary_en": "Unverified future"}
+        d = overlay(h)
+        self.assertEqual(d["dis"][0]["en"], "known source event")
+        self.assertEqual(d["hot"][0]["iso"], "KR")
+        self.assertEqual(d["sum"]["en"], "Established editorial")
         self.assertEqual(d["upd"], "2026-12-02T10:00")
 
     def test_bad_clock_cannot_freshen_either_stream(self):
