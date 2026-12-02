@@ -50,12 +50,10 @@ class BrandTypographyContractTests(unittest.TestCase):
     def test_generated_fonts_have_valid_signature_when_built(self):
         # Offline source checkout may have no dist; the generated preview requires valid WOFF assets if present.
         folder = ROOT / "dist" / "assets" / "fonts"
-        if not folder.exists():
-            self.skipTest("Generated preview not available in this checkout")
+        self.assertTrue(folder.is_dir(), "Generated preview font directory is missing")
         for filename in ("NEXONLv1GothicOTFLight.woff", "NEXONLv1GothicOTF.woff", "NEXONLv1GothicOTFBold.woff"):
             p = folder / filename
-            if not p.is_file():
-                self.skipTest("Font unavailable in generated preview; CDN fallback must be reviewed: " + filename)
+            self.assertTrue(p.is_file(), filename + " missing: fail closed; do not silently use CDN")
             self.assertGreater(p.stat().st_size, 1024, filename + " looks truncated")
             self.assertIn(p.read_bytes()[:4], (b"wOFF", b"wOF2"), filename + " invalid font signature")
 
