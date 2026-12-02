@@ -33,6 +33,20 @@ class LiveBoardDegradedProviderTests(unittest.TestCase):
         for lang,txt in phrases.items():
             with self.subTest(lang=lang):
                 self.assertIn(lang+": \""+txt+"\"",s)
+    def test_generated_seven_locale_html_loads_the_patched_site_js(self):
+        dist=ROOT/"dist"
+        out=dist/"assets"/"site.js"
+        self.assertTrue(out.is_file(),"build.py must copy web/site.js into dist/assets/site.js")
+        self.assertIn("disasters_degraded_sources",out.read_text(encoding="utf-8"))
+        for lang in ("ko","en","es","fr","ar","vi","id"):
+            for route in ("index.html","conflict/index.html"):
+                with self.subTest(lang=lang,route=route):
+                    file=dist/lang/route
+                    self.assertTrue(file.is_file(),"missing generated "+str(file))
+                    html=file.read_text(encoding="utf-8")
+                    self.assertIn('class="liveboard"',html)
+                    self.assertRegex(html,r'/assets/site\\.js\\?v=[a-f0-9]{8}')
+
     def test_javascript_parser_accepts_main_site_and_widget(self):
         node=shutil.which("node")
         if not node:self.skipTest("Node.js not installed in runner")
