@@ -282,8 +282,11 @@ var D=a[0],W=topojson.feature(a[1],a[1].objects.countries);
      targetEditorialTime=D.editorialUpdated||D.cupd||"";
  var hd=ts(sourceDisasterTime),dd=ts(targetDisasterTime),
      he=ts(sourceEditorialTime),de=ts(targetEditorialTime);
- var canDisaster=Array.isArray(H.disasters)&&H.disasters.every(function(d){return d&&typeof d.kind==="string"&&typeof d.src==="string"})&&Number.isFinite(hd)&&(!Number.isFinite(dd)||hd>=dd);
- var canEditorial=Array.isArray(H.hotspots)&&H.hotspots.every(function(h){return h&&typeof h.iso==="string"&&typeof h.ko==="string"})&&Number.isFinite(he)&&(!Number.isFinite(de)||he>=de);
+ // Reject clearly future-dated source snapshots instead of claiming
+ // they have already been verified; allow 15 minutes of clock skew.
+ var latestAcceptable=Date.now()+15*60*1000;
+ var canDisaster=Array.isArray(H.disasters)&&H.disasters.every(function(d){return d&&typeof d.kind==="string"&&typeof d.src==="string"})&&Number.isFinite(hd)&&hd<=latestAcceptable&&(!Number.isFinite(dd)||hd>=dd);
+ var canEditorial=Array.isArray(H.hotspots)&&H.hotspots.every(function(h){return h&&typeof h.iso==="string"&&typeof h.ko==="string"})&&Number.isFinite(he)&&he<=latestAcceptable&&(!Number.isFinite(de)||he>=de);
  if(!canDisaster&&!canEditorial)return;
  if(canEditorial){
    // Do not advance the displayed editorial revision when the summary
