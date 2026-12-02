@@ -1,0 +1,195 @@
+{
+  "schema": 1,
+  "status": "OFFICIAL_REFERENCE_SEEDS_NOT_FULL_MISSION_DIRECTORY",
+  "directories": [
+    {
+      "id": "KR_MOFA_OUTBOUND",
+      "name": "대한민국 외교부 재외공관 설치현황",
+      "url": "https://www.mofa.go.kr/www/wpge/m_4178/contents.do",
+      "scope": "KR_OUTBOUND_DIRECTORY",
+      "access": "OFFICIAL_DIRECTORY_REFERENCE"
+    },
+    {
+      "id": "KR_MOFA_INBOUND",
+      "name": "외교부 주한공관주소록",
+      "url": "https://www.mofa.go.kr/www/pgm/m_4073/uss/cnsrshp/inKoEmblgbdAdres.do",
+      "scope": "KR_INBOUND_DIRECTORY",
+      "access": "OFFICIAL_DIRECTORY_REFERENCE"
+    },
+    {
+      "id": "KR_MOFA_API",
+      "name": "외교부 국가·지역별 재외공관 정보 API",
+      "url": "https://www.data.go.kr/data/15075354/openapi.do",
+      "scope": "KR_OUTBOUND_DIRECTORY",
+      "access": "FREE_KEY_REQUIRED_NOT_CONFIGURED"
+    },
+    {
+      "id": "KR_MOFA_WEB_CSV",
+      "name": "외교부 재외공관 홈페이지 목록",
+      "url": "https://www.data.go.kr/data/15040209/fileData.do",
+      "scope": "KR_OUTBOUND_DIRECTORY",
+      "access": "FILE_IMPORT_NOT_EXECUTED"
+    },
+    {
+      "id": "KR_MOFA_RELATIONS",
+      "name": "대한민국 외교관계 수립국 목록",
+      "url": "https://www.mofa.go.kr/eng/wpge/m_5750/contents.do",
+      "scope": "DIPLOMATIC_RELATIONS_REFERENCE",
+      "access": "OFFICIAL_DIRECTORY_REFERENCE"
+    },
+    {
+      "id": "KR_KOTRA",
+      "name": "KOTRA 해외무역관",
+      "url": "https://kotra.or.kr/subList/20000005998",
+      "scope": "TRADE_SUPPORT_DIRECTORY",
+      "access": "OFFICIAL_DIRECTORY_REFERENCE"
+    },
+    {
+      "id": "GB_FCDO_OUTBOUND",
+      "name": "FCDO overseas posts",
+      "url": "https://www.gov.uk/government/publications/list-of-foreign-office-posts",
+      "scope": "GB_OUTBOUND_DIRECTORY",
+      "access": "OFFICIAL_DIRECTORY_REFERENCE"
+    },
+    {
+      "id": "GB_FCDO_INBOUND",
+      "name": "Foreign embassies in the UK",
+      "url": "https://www.gov.uk/government/publications/foreign-embassies-in-the-uk",
+      "scope": "GB_INBOUND_DIRECTORY",
+      "access": "OFFICIAL_DIRECTORY_REFERENCE"
+    },
+    {
+      "id": "US_STATE_JURISDICTION",
+      "name": "US Department of State consular districts",
+      "url": "https://fam.state.gov/fam/02fam/02fam0460.html",
+      "scope": "US_CONSULAR_JURISDICTION_REFERENCE",
+      "access": "OFFICIAL_DIRECTORY_REFERENCE"
+    }
+  ],
+  "missions": [
+    {
+      "geo": "GB",
+      "sending": "KR",
+      "host": "GB",
+      "type": "embassy",
+      "name": "주영국 대한민국 대사관",
+      "url": "https://overseas.mofa.go.kr/gb-ko/wpge/m_8365/contents.do",
+      "evidence_url": "https://overseas.mofa.go.kr/gb-ko/wpge/m_8365/contents.do",
+      "functions": [
+        "economy_trade"
+      ],
+      "direction": "KR_OUTBOUND",
+      "review_status": "OFFICIAL_FUNCTION_PAGE_REFERENCE",
+      "reviewed_on": "2026-12-02",
+      "contact_status": "DIRECT_CONTACT_NOT_TESTED",
+      "relationship": "NO_WMM_RELATIONSHIP_ESTABLISHED"
+    },
+    {
+      "geo": "SA",
+      "sending": "KR",
+      "host": "SA",
+      "type": "embassy",
+      "name": "주사우디아라비아 대한민국 대사관",
+      "url": "https://overseas.mofa.go.kr/sa-ko/wpge/m_10988/contents.do",
+      "evidence_url": "https://overseas.mofa.go.kr/sa-ko/wpge/m_10988/contents.do",
+      "functions": [
+        "economy_trade"
+      ],
+      "direction": "KR_OUTBOUND",
+      "review_status": "OFFICIAL_FUNCTION_PAGE_REFERENCE",
+      "reviewed_on": "2026-12-02",
+      "contact_status": "DIRECT_CONTACT_NOT_TESTED",
+      "relationship": "NO_WMM_RELATIONSHIP_ESTABLISHED"
+    },
+    {
+      "geo": "AE",
+      "sending": "KR",
+      "host": "AE",
+      "type": "embassy",
+      "name": "주아랍에미리트 대한민국 대사관",
+      "url": "https://overseas.mofa.go.kr/ae-ko/wpge/m_11107/contents.do",
+      "evidence_url": "https://overseas.mofa.go.kr/ae-ko/wpge/m_11107/contents.do",
+      "functions": [
+        "economy_trade"
+      ],
+      "direction": "KR_OUTBOUND",
+      "review_status": "OFFICIAL_FUNCTION_PAGE_REFERENCE",
+      "reviewed_on": "2026-12-02",
+      "contact_status": "DIRECT_CONTACT_NOT_TESTED",
+      "relationship": "NO_WMM_RELATIONSHIP_ESTABLISHED"
+    },
+    {
+      "geo": "US",
+      "sending": "KR",
+      "host": "US",
+      "type": "embassy",
+      "name": "주미국 대한민국 대사관",
+      "url": "https://overseas.mofa.go.kr/us-ko/wpge/m_4473/contents.do",
+      "evidence_url": "https://overseas.mofa.go.kr/us-ko/wpge/m_4473/contents.do",
+      "functions": [
+        "economy_trade"
+      ],
+      "direction": "KR_OUTBOUND",
+      "review_status": "OFFICIAL_FUNCTION_PAGE_REFERENCE",
+      "reviewed_on": "2026-12-02",
+      "contact_status": "DIRECT_CONTACT_NOT_TESTED",
+      "relationship": "NO_WMM_RELATIONSHIP_ESTABLISHED"
+    },
+    {
+      "geo": "GB",
+      "sending": "GB",
+      "host": "KR",
+      "type": "embassy",
+      "name": "British Embassy Seoul",
+      "url": "https://www.gov.uk/world/organisations/british-embassy-seoul",
+      "evidence_url": "https://www.gov.uk/world/organisations/british-embassy-seoul",
+      "functions": [],
+      "direction": "KR_INBOUND",
+      "review_status": "OFFICIAL_FUNCTION_PAGE_REFERENCE",
+      "reviewed_on": "2026-12-02",
+      "contact_status": "DIRECT_CONTACT_NOT_TESTED",
+      "relationship": "NO_WMM_RELATIONSHIP_ESTABLISHED"
+    },
+    {
+      "geo": "GB",
+      "sending": "GB",
+      "host": "KR",
+      "type": "trade_office",
+      "name": "Department for Business and Trade South Korea",
+      "url": "https://www.gov.uk/world/organisations/department-for-business-and-trade-south-korea",
+      "evidence_url": "https://www.gov.uk/world/organisations/department-for-business-and-trade-south-korea",
+      "functions": [
+        "economy_trade"
+      ],
+      "direction": "KR_INBOUND",
+      "review_status": "OFFICIAL_FUNCTION_PAGE_REFERENCE",
+      "reviewed_on": "2026-12-02",
+      "contact_status": "DIRECT_CONTACT_NOT_TESTED",
+      "relationship": "NO_WMM_RELATIONSHIP_ESTABLISHED"
+    },
+    {
+      "geo": "US",
+      "sending": "US",
+      "host": "KR",
+      "type": "trade_office",
+      "name": "U.S. Commercial Service South Korea",
+      "url": "https://www.trade.gov/south-korea-contact-us",
+      "evidence_url": "https://www.trade.gov/south-korea-contact-us",
+      "functions": [
+        "economy_trade"
+      ],
+      "direction": "KR_INBOUND",
+      "review_status": "OFFICIAL_FUNCTION_PAGE_REFERENCE",
+      "reviewed_on": "2026-12-02",
+      "contact_status": "DIRECT_CONTACT_NOT_TESTED",
+      "relationship": "NO_WMM_RELATIONSHIP_ESTABLISHED"
+    }
+  ],
+  "policy": {
+    "paid_api": false,
+    "automatic_outreach": false,
+    "emergency_contact_for_business": false,
+    "official_endorsement_inference": false,
+    "private_contacts_public": false
+  }
+}
