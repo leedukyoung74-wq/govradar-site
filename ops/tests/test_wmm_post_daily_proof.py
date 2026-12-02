@@ -47,6 +47,22 @@ class PostDailyTests(TestCase):
         self.assertEqual(P.verify(src(),jobs("skipped","success"),f(),pages(),NOW)["result"],"WEEKLY_SOURCE_ONLY_NOT_DAILY")
     def test_failed_run_fails(self):
         self.assertFalse(P.verify(src(conclusion="failure"),jobs("success"),f("2026-12-01T10:10Z"),pages(),NOW)["ok"])
+    def test_failed_workflow_can_have_fresh_published_snapshot_but_stays_red(self):
+        record=P.verify(src(conclusion="failure"),jobs("failure"),
+                        f("2026-12-01T10:10Z"),pages(),NOW)
+        self.assertEqual(record["result"],"FAILED_WORKFLOW_RUN")
+        self.assertFalse(record["ok"])
+        self.assertTrue(record["public_feed_snapshot_fresh_for_slot"])
+        self.assertTrue(record["all_feeds_current"])
+        self.assertFalse(record["source_run_write_attribution_proven"])
+        self.assertEqual(record["data_writes"],0)
+
+    def test_failed_workflow_with_old_snapshot_is_still_old(self):
+        record=P.verify(src(conclusion="failure"),jobs("failure"),f(),pages(),NOW)
+        self.assertEqual(record["result"],"FAILED_WORKFLOW_RUN")
+        self.assertFalse(record["public_feed_snapshot_fresh_for_slot"])
+        self.assertFalse(record["ok"])
+
     def test_missing_job_fails(self):
         self.assertFalse(P.verify(src(),[],f("2026-12-01T10:10Z"),pages(),NOW)["ok"])
     def test_conservative_utc_minus_12_deadline_boundary(self):
