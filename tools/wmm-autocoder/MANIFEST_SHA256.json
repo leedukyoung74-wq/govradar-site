@@ -1,13 +1,18 @@
 {
   "artifact": null,
-  "version": "0.14.1",
-  "offline_tests_passed": 239,
+  "version": "0.14.2",
+  "offline_tests_passed": 252,
   "synthetic_local_http_e2e_verified": false,
   "real_windows_local_ollama_verified": false,
   "windows_powershell_execution_verified": false,
   "native_turnkey_queue_attached": false,
   "production_deployed": false,
   "files": [
+    {
+      "path": "ACKNOWLEDGE_PREVIOUS_SUPERVISOR_HOLD.cmd",
+      "bytes": 1174,
+      "sha256": "18948daa33e9dc680aab3fd648c263f377ed8c8dc4b69dc39c9e0bc39037db2c"
+    },
     {
       "path": "AUDIT_LOCAL_COMMITS.cmd",
       "bytes": 460,
@@ -80,8 +85,8 @@
     },
     {
       "path": "README_KO.md",
-      "bytes": 37649,
-      "sha256": "0e8c1afd71e6181f75585a8d80e38412a01087109a800bd51cb2940b61312941"
+      "bytes": 38311,
+      "sha256": "acde76805cca443880b0f110e7a7fb7e819270ed9d9405bb4a934e43c1bf77ae"
     },
     {
       "path": "REPOSITORY_BOUND_QUEUE_KO.md",
@@ -125,8 +130,8 @@
     },
     {
       "path": "SUPERVISED_RECOVERY_KO.md",
-      "bytes": 5412,
-      "sha256": "7d1b86ff0b39d8d35d58a4aa264f9432d3ac27b2a299734112f1279bd7ea0112"
+      "bytes": 7114,
+      "sha256": "a303e4325cde48a433076bb3021242e1b234a70503de33e17c2e6cc082ed96c6"
     },
     {
       "path": "VERIFY_PACKAGE_INTEGRITY.cmd",
@@ -237,6 +242,11 @@
       "path": "tests/test_wmm_v0141_supervisor_shutdown.py",
       "bytes": 5173,
       "sha256": "0a4b866652016b13a8212feacd24d7d54839462c712c1368381c5d2b0847c783"
+    },
+    {
+      "path": "tests/test_wmm_v0142_persistent_recovery_gate.py",
+      "bytes": 7983,
+      "sha256": "f7d23a85e8acff847beb593e23b0b175e3cce2f1d5bbc6b5a44585ac5db7172b"
     },
     {
       "path": "tests/test_wmm_v014_live_binding.py",
@@ -350,8 +360,8 @@
     },
     {
       "path": "tools/wmm_supervisor.py",
-      "bytes": 10330,
-      "sha256": "18d525cf943160fe48fe51dbed42891fe1d6d8360ba917b8c9fc3b56eec1f6e5"
+      "bytes": 15740,
+      "sha256": "93a30a4a12eb85076c2f7c38e0ced3d08a4da4b211f95dbc88da51e6b014c7da"
     }
   ],
   "commercial_approved": false,

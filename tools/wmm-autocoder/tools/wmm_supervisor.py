@@ -18,7 +18,7 @@ from contextlib import contextmanager
 
 from wmm_local_autocoder import (
     Blocked, assert_current_repo_binding, db_connect, json_dump,
-    single_runner_lock, worker_lock_held,
+    single_runner_lock, worker_lock_held, mark_interrupted_holds, now,
 )
 
 MAX_LAUNCHES = 3
@@ -137,6 +137,89 @@ def stop_active_child_tree(child, *, windows=None, run=subprocess.run) -> None:
         raise Blocked('CHILD_PROCESS_STILL_ALIVE')
 
 
+# An unclean prior supervisor run is NOT proof that its child tree exited.
+# A second supervisor might otherwise launch a duplicate worker after reboot.
+# These states persist across independent launches (including Windows login).
+PRIOR_HOLD_STATES = frozenset({
+    'WORKER_CHILD_ACTIVE', 'UNEXPECTED_EXIT_RESTART_PENDING',
+    'HOLD_RESTART_BUDGET_EXHAUSTED', 'HOLD_WORKER_EXIT_2_NO_RETRY',
+    'HOLD_UNKNOWN_CHILD_EXIT_NO_RETRY', 'HOLD_CHILD_SHUTDOWN_UNCERTAIN',
+    'HOLD_SUPERVISOR_UNEXPECTED', 'HOLD_SUPERVISOR_SAFETY_GATE',
+    'HOLD_PREVIOUS_SESSION_UNACKNOWLEDGED',
+})
+PRIOR_CLEAN_STATES = frozenset({
+    'STOPPED_CLEAN_NO_RESTART', 'STOPPED_BY_OPERATOR',
+    'ACKNOWLEDGED_PRIOR_SESSION_HOLD',
+})
+
+
+def prior_supervisor_status(state: Path) -> dict | None:
+    path = state / 'supervisor_status.json'
+    if not path.exists() and not path.is_symlink():
+        return None
+    if path.is_symlink() or not path.is_file() or path.stat().st_size > 16384:
+        raise Blocked('SUPERVISOR_PRIOR_STATUS_UNSAFE_OR_OVERSIZED')
+    try:
+        result = json.loads(path.read_text(encoding='utf-8-sig'))
+    except (UnicodeError, ValueError, OSError) as exc:
+        raise Blocked('SUPERVISOR_PRIOR_STATUS_CORRUPT') from exc
+    if (not isinstance(result, dict) or
+            result.get('schema') != 'WMM_LOCAL_SUPERVISOR_V1' or
+            not isinstance(result.get('status'), str) or
+            result['status'] not in PRIOR_HOLD_STATES | PRIOR_CLEAN_STATES):
+        raise Blocked('SUPERVISOR_PRIOR_STATUS_UNKNOWN')
+    return result
+
+
+def assert_previous_session_clear(state: Path) -> None:
+    old = prior_supervisor_status(state)
+    if old is not None and old['status'] in PRIOR_HOLD_STATES:
+        raise Blocked('SUPERVISOR_PRIOR_SESSION_REQUIRES_ACK:' + old['status'])
+
+
+def acknowledge_prior_session(state: Path) -> dict:
+    """Explicit operator-only reset; quarantine running tasks, never replay them.
+
+    Called only by --acknowledge-prior-session --confirm REVIEWED. It neither
+    starts a worker nor modifies files in a Git worktree, nor downloads models.
+    """
+    with exclusive_supervisor_lock(state):
+        repo, _ = read_pc_config(state)
+        # Require the original repo binding AND absence of a running worker.
+        assert_safe_launch(state, repo)
+        old = prior_supervisor_status(state)
+        if old is None or old['status'] not in PRIOR_HOLD_STATES:
+            raise Blocked('SUPERVISOR_NO_PRIOR_HOLD_TO_ACKNOWLEDGE')
+        db = db_connect(state)
+        try:
+            # The interrupted work may have edited an isolated worktree.
+            # Quarantine it, even when the prior supervisor itself disappeared.
+            held = mark_interrupted_holds(db)
+        finally:
+            db.close()
+        receipt = {
+            'schema': 'WMM_LOCAL_SUPERVISOR_ACK_V1',
+            'prior_status': old['status'],
+            'quarantined_running_orders': held,
+            'acknowledged_at_utc': now(),
+            'replayed_orders': 0,
+            'worker_started': False,
+            'production_deployed': False,
+            'native_turnkey_attached': False,
+        }
+        json_dump(state / 'supervisor_ack.json', receipt)
+        json_dump(state / 'supervisor_status.json', {
+            'schema': 'WMM_LOCAL_SUPERVISOR_V1',
+            'attempts': 0, 'restart_count': 0,
+            'status': 'ACKNOWLEDGED_PRIOR_SESSION_HOLD',
+            'acknowledged_at_utc': receipt['acknowledged_at_utc'],
+            'quarantined_running_orders': held,
+            'production_deployed': False,
+            'native_turnkey_attached': False,
+        })
+        return receipt
+
+
 def supervise(state: Path, *, spawn, sleep=time.sleep, verify=assert_safe_launch) -> dict:
     """Monitor a foreground child until exit; bounded crash-only retries.
 
@@ -150,6 +233,9 @@ def supervise(state: Path, *, spawn, sleep=time.sleep, verify=assert_safe_launch
     with exclusive_supervisor_lock(state):
         active_child = None
         try:
+            # An earlier abrupt parent death must not be cleared by a reboot.
+            # A user must explicitly acknowledge and quarantine prior RUNNING work.
+            assert_previous_session_clear(state)
             for attempt in range(MAX_LAUNCHES):
                 # Never allow an operator/other process to change repo or
                 # queue mode between successive crash-recovery attempts.
@@ -172,6 +258,12 @@ def supervise(state: Path, *, spawn, sleep=time.sleep, verify=assert_safe_launch
                     # become restart storms or automatic repeated work.
                     result['status'] = 'HOLD_WORKER_EXIT_2_NO_RETRY'
                     break
+                if code != 1:
+                    # Exit codes 3, 4, 3221225477, etc have unknown meaning.
+                    # Only a specifically classified exit 1 is retryable.
+                    result['status'] = 'HOLD_UNKNOWN_CHILD_EXIT_NO_RETRY'
+                    result['last_worker_exit_code'] = code
+                    break
                 result['last_unexpected_exit_code'] = code
                 if attempt + 1 == MAX_LAUNCHES:
                     result['status'] = 'HOLD_RESTART_BUDGET_EXHAUSTED'
@@ -183,8 +275,14 @@ def supervise(state: Path, *, spawn, sleep=time.sleep, verify=assert_safe_launch
         except KeyboardInterrupt:
             result['status'] = 'STOPPED_BY_OPERATOR'
         except (Blocked, OSError, ValueError) as exc:
-            result['status'] = 'HOLD_SUPERVISOR_SAFETY_GATE'
-            result['reason_code'] = str(exc)[:120] if isinstance(exc, Blocked) else type(exc).__name__
+            reason = str(exc)[:120] if isinstance(exc, Blocked) else type(exc).__name__
+            # A second login-start must not overwrite this persistent HOLD
+            # with an ordinary one that would become eligible on next start.
+            result['status'] = ('HOLD_PREVIOUS_SESSION_UNACKNOWLEDGED'
+                                if isinstance(exc, Blocked) and
+                                reason.startswith('SUPERVISOR_PRIOR_')
+                                else 'HOLD_SUPERVISOR_SAFETY_GATE')
+            result['reason_code'] = reason
         except Exception as exc:
             # Unexpected supervisor exceptions are held and never retried.
             result['status'] = 'HOLD_SUPERVISOR_UNEXPECTED'
@@ -207,9 +305,24 @@ def main(argv=None) -> int:
                         default=Path(os.environ.get('LOCALAPPDATA') or Path.home())/'WMM'/'LocalAutoCoder')
     parser.add_argument('--start-script', type=Path,
                         default=Path(__file__).resolve().parents[1]/'scripts'/'START_WMM_AUTOCODER.ps1')
+    parser.add_argument('--acknowledge-prior-session', action='store_true',
+                        help='operator-only: quarantine RUNNING work after checking old session')
+    parser.add_argument('--confirm', default='',
+                        help='must be REVIEWED for explicit hold acknowledgement')
     args = parser.parse_args(argv)
     state = args.state.resolve()
     script = args.start_script.resolve()
+    if args.acknowledge_prior_session:
+        if args.confirm != 'REVIEWED':
+            print('HOLD: SUPERVISOR_EXPLICIT_REVIEW_CONFIRMATION_REQUIRED', file=sys.stderr)
+            return 2
+        try:
+            receipt = acknowledge_prior_session(state)
+        except (Blocked, OSError, ValueError) as exc:
+            print('HOLD:', type(exc).__name__, str(exc)[:120], file=sys.stderr)
+            return 2
+        print(json.dumps(receipt, ensure_ascii=False, sort_keys=True))
+        return 0
     if os.name != 'nt':
         print('HOLD: SUPERVISOR_WINDOWS_ONLY', file=sys.stderr)
         return 2

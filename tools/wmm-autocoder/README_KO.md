@@ -286,3 +286,7 @@ v0.7 수정 내용:
 - Linux 및 Windows 모의 테스트만으로 사용자 PC에서 모든 하위 프로세스가 사라짐을 보증하지 않습니다. Windows Job Objects 등 더 강한 프로세스 격리/감시는 향후 실기기 검증이 필요합니다.
 
 **이 패키지는 운영 배포가 아닌 검토용입니다.** 사용자 PC의 Ollama 첫 시험 및 TURNKEY 중앙 큐 통합은 아직 검증되지 않았습니다.
+
+## v0.14.2: 재부팅 이후 불확실한 감독자 세션 격리
+
+이전 실행이 `WORKER_CHILD_ACTIVE`, `UNEXPECTED_EXIT_RESTART_PENDING`, 반복 재시작 예산 소진 또는 미확인 종료 오류로 끝났다면 자동 재로그온이 **같은 작업을 다시 실행하지 못하게 차단**합니다. 작업자가 종료됐는지 현장에서 확인한 후, 명시적 절차 `ACKNOWLEDGE_PREVIOUS_SUPERVISOR_HOLD.cmd`로 보류 상태를 확인할 수 있습니다. 확인 과정은 이전 `RUNNING` 작업을 `HOLD_INTERRUPTED`로 격리할 뿐 다시 코딩하지 않습니다. 자세한 절차는 `SUPERVISED_RECOVERY_KO.md`를 참조하십시오.
