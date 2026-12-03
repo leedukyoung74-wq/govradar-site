@@ -1,5 +1,5 @@
 """Offline discovery ledger; discovered models cannot become runnable here."""
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from urllib.parse import urlsplit
 import re
 
@@ -52,3 +52,43 @@ def build_ledger(records, now):
         rows[key]=row
     return {"records":[rows[k] for k in sorted(rows)],"discovered_count":len(rows),
             "verified_count":0,"execution_requested":False}
+
+
+def import_seed(seed, now):
+    """Import a manual date-precision catalog snapshot as unverified discovery only."""
+    if not isinstance(seed,dict) or seed.get("schema")!="WMM_DISCOVERY_SEED_V1" or seed.get("date_precision")!="day":
+        raise ValueError("invalid seed schema")
+    day=seed.get("observed_date")
+    if not isinstance(day,str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}",day):
+        raise ValueError("invalid observation day")
+    # Conservative day boundary, not a claim of the exact discovery time.
+    stamp=datetime.fromisoformat(day).replace(tzinfo=timezone.utc).isoformat()
+    candidates=seed.get("candidates")
+    sources=seed.get("sources")
+    if not isinstance(candidates,list) or len(candidates)>5000 or not isinstance(sources,list) or len(sources)>500:
+        raise ValueError("invalid seed lists")
+    observed=set()
+    for src in sources:
+        if not isinstance(src,dict):
+            raise ValueError("invalid source")
+        url=src.get("url")
+        if not isinstance(url,str):
+            raise ValueError("invalid source URL")
+        host=urlsplit(url).hostname
+        if host not in OFFICIAL_ROOTS.values():
+            raise ValueError("unapproved catalog host")
+        _source(url,host)
+        if url in observed:
+            raise ValueError("duplicate source")
+        observed.add(url)
+    records=[]
+    for row in candidates:
+        if not isinstance(row,dict) or row.get("observed_on") not in observed:
+            raise ValueError("unlinked candidate source")
+        if row.get("category") not in ("coding","language","vision","embedding"):
+            raise ValueError("unknown research category")
+        records.append({**row,"discovered_at":stamp})
+    result=build_ledger(records,now)
+    result["observation_precision"]="day"
+    result["source_page_count"]=len(observed)
+    return result
