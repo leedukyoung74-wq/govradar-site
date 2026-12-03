@@ -52,6 +52,14 @@ class SyntheticOllamaHandler(BaseHTTPRequestHandler):
 
 
 class LocalHttpWire(unittest.TestCase):
+    def test_legacy_research_models_rejected_before_network(self):
+        self.assertEqual((M.CODER,M.REVIEWER),("qwen2.5-coder:1.5b","granite3.3:2b"))
+        for tag in ("qwen2.5-coder:3b","qwen2.5:3b","llama3.2:3b","unknown"):
+            with self.subTest(tag=tag),patch.object(M,"_read_local_ollama") as read:
+                with self.assertRaisesRegex(M.Blocked,"MODEL_TAG_NOT_APPROVED_FOR_EVALUATION"):
+                    M.ollama_json(tag,"test",{})
+                read.assert_not_called()
+
     def test_synthetic_ollama_api_to_real_local_git_commit(self):
         SyntheticOllamaHandler.received=[]
         with tempfile.TemporaryDirectory() as folder:
