@@ -25,21 +25,40 @@ def inspect_candidate(path, baseline, candidate, *, allowed_paths, expected_base
             raise ValueError("invalid source text")
     if digest(baseline)!=expected_baseline_sha256:
         raise ValueError("baseline hash mismatch")
+    # ast.parse alone accepts invalid top-level return/break/nonlocal.
+    # Compile only; never execute the resulting code object.
+    compile(baseline,path,"exec",dont_inherit=True)
+    compile(candidate,path,"exec",dont_inherit=True)
     before=ast.parse(baseline,filename=path)
     after=ast.parse(candidate,filename=path)
     if ast.dump(before,include_attributes=False)==ast.dump(after,include_attributes=False):
-        raise ValueError("no semantic AST change")
-    lines=list(difflib.unified_diff(baseline.splitlines(),candidate.splitlines(),
+        raise ValueError("no structural AST change")
+    def physical_lines(text):
+        return text.replace("\r\n","\n").replace("\r","\n").split("\n")
+    lines=list(difflib.unified_diff(physical_lines(baseline),physical_lines(candidate),
                                     fromfile="a/"+path,tofile="b/"+path,lineterm=""))
-    changed=sum(line.startswith(("+","-")) and not line.startswith(("+++ ","--- ")) for line in lines)
+    # Skip only the two diff header lines, not source lines resembling headers.
+    changed=sum(line.startswith(("+","-")) for line in lines[2:])
     if not 0<changed<=MAX_CHANGED_LINES:
         raise ValueError("change size outside limit")
     def symbols(tree):
         return {node.name for node in tree.body if isinstance(node,(ast.FunctionDef,ast.AsyncFunctionDef,ast.ClassDef))}
     removed=sorted(symbols(before)-symbols(after))
-    return {"status":"HOLD_SYMBOL_REMOVAL" if removed else "STATIC_CANDIDATE_INSPECTED",
+    def interfaces(tree):
+        result={}
+        for node in tree.body:
+            if isinstance(node,(ast.FunctionDef,ast.AsyncFunctionDef)):
+                result.setdefault(node.name,[]).append((type(node).__name__,ast.dump(node.args,include_attributes=False)))
+            elif isinstance(node,ast.ClassDef):
+                result.setdefault(node.name,[]).append(("ClassDef",None))
+        return result
+    old,new=interfaces(before),interfaces(after)
+    changed_interfaces=sorted(name for name in old.keys() & new.keys() if old[name]!=new[name])
+    return {"status":"HOLD_SYMBOL_REMOVAL" if removed else
+                     "HOLD_INTERFACE_CHANGE" if changed_interfaces else "STATIC_CANDIDATE_INSPECTED",
             "path":path,"baseline_sha256":digest(baseline),"candidate_sha256":digest(candidate),
             "diff_sha256":digest("\n".join(lines)),"changed_lines":changed,
-            "removed_top_level_symbols":removed,"diff":"\n".join(lines),
+            "removed_top_level_symbols":removed,"changed_top_level_interfaces":changed_interfaces,
+            "compiled_without_execution":True,"diff":"\n".join(lines),
             "independent_review_verified":False,"tests_executed":False,
             "apply_authorized":False,"native_queue_attached":False}
