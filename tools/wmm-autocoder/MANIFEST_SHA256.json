@@ -129,6 +129,11 @@
       "sha256": "99a23ddb071d4df294b4616f5a3d02e5cf5638c06b0e2b73053da6b9a8992cf3"
     },
     {
+      "path": "tests/test_wmm_git_signing_gate.py",
+      "bytes": 2955,
+      "sha256": "2b954d721c65b3c58317e32889c1e467d0d3b60b03e793fb96c1f779570a4c5d"
+    },
+    {
       "path": "tests/test_wmm_local_autocoder.py",
       "bytes": 10170,
       "sha256": "2ad1919198bac3eb5b4714a3ee266f6a4959697f29c99812f1b97e82757576ad"
@@ -235,8 +240,8 @@
     },
     {
       "path": "tools/wmm_local_autocoder.py",
-      "bytes": 73634,
-      "sha256": "88737ed82b6c83c253699e58019c1f3b80db9847b77ce240341fbcceecd1b5b0"
+      "bytes": 73795,
+      "sha256": "a0cbfd32ad54fbaf126630674323f7c1588d91e42bf87b443f39e7946962dec5"
     }
   ],
   "commercial_approved": false,

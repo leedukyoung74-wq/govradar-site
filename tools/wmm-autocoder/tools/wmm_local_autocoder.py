@@ -118,7 +118,9 @@ def git(*args, cwd: Path, timeout: int = 90, check: bool = True) -> str:
     # a configured external command even for read-only git status.
     result = subprocess.run(["git", "-c", "core.hooksPath=" + os.devnull,
                              "-c", "core.fsmonitor=false",
-                             "-c", "core.attributesFile=" + os.devnull, *args],
+                             "-c", "core.attributesFile=" + os.devnull,
+                             # Local commits must never run repo-configured GPG/SSH signing programs.
+                             "-c", "commit.gpgSign=false", *args],
                             cwd=str(cwd), stdin=subprocess.DEVNULL,
                             capture_output=True, text=True, encoding="utf-8",
                             errors="replace", timeout=timeout, env=env)
