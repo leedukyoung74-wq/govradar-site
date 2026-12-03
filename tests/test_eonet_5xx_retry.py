@@ -140,5 +140,53 @@ class OfficialSnapshotSafetyTests(unittest.TestCase):
                 self.assertEqual(M.load_previous(),{"sources":{},"items":{}})
 
 
+class ProviderContractTests(unittest.TestCase):
+    def payload(self, fn, value):
+        with patch.object(M,"get",return_value=json.dumps(value).encode()):
+            return fn()
+
+    def test_who_missing_list_not_zero(self):
+        for value in ({}, {"value":None}, {"value":[],"error":"fixture"}, {"value":[{}]}):
+            with self.subTest(value=value),self.assertRaises(ValueError):
+                self.payload(M.who,value)
+        self.assertEqual(self.payload(M.who,{"value":[]}),[])
+
+    def test_cad_documented_zero_and_positive(self):
+        signature={"source":"NASA/JPL SBDB Close Approach Data API","version":"1.5"}
+        self.assertEqual(self.payload(M.cneos,{"signature":signature,"count":0}),[])
+        rows=self.payload(M.cneos,{"signature":signature,"count":1,
+            "fields":["des","cd","dist"],"data":[["fixture","2026-Dec-04 09:00","0.001"]]})
+        self.assertEqual(rows[0]["date"],"2026-12-04")
+        self.assertEqual(rows[0]["event_type"],"close_approach")
+        self.assertFalse(rows[0]["is_impact_warning"])
+
+    def test_cad_malformed_not_zero(self):
+        sig={"source":"NASA/JPL SBDB Close Approach Data API","version":"1.5"}
+        for value in ({},{"signature":sig,"count":True},
+            {"signature":sig,"count":0,"data":[[]]},
+            {"signature":sig,"count":1,"fields":["des","cd","dist"],"data":[]},
+            {"signature":sig,"count":1,"fields":["des","cd","dist"],"data":[["fixture","2026-Dec-04 09:00","nan"]]}):
+            with self.subTest(value=value),self.assertRaises(ValueError):
+                self.payload(M.cneos,value)
+
+    def test_swpc_unknown_not_zero(self):
+        good={"0":{"R":{"Scale":"0"},"S":{"Scale":0},"G":{"Scale":2}}}
+        self.assertEqual(self.payload(M.swpc,good)["g"],"G2")
+        for value in ({},{"0":{}},{"0":{"R":{"Scale":None},"S":{"Scale":0},"G":{"Scale":2}}},
+                      {"0":{"R":{"Scale":False},"S":{"Scale":0},"G":{"Scale":2}}}):
+            with self.subTest(value=value),self.assertRaises(ValueError):
+                self.payload(M.swpc,value)
+
+    def test_official_response_read_limit(self):
+        from unittest.mock import MagicMock
+        response=MagicMock()
+        response.__enter__.return_value=response
+        for raw in (b"",b"x"*9):
+            with self.subTest(raw=raw),patch.object(M,"MAX_RESPONSE_BYTES",8),patch.object(M.urllib.request,"urlopen",return_value=response):
+                response.read.return_value=raw
+                with self.assertRaises(ValueError): M.get("https://example.invalid")
+                response.read.assert_called_with(9)
+
+
 if __name__ == "__main__":
     unittest.main()
