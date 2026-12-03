@@ -10,22 +10,22 @@
     "total": 216,
     "sovereign": 193,
     "special_regions": 23,
-    "country_candidates": 151,
+    "country_candidates": 156,
     "region_candidates": 2,
     "connector_verified": 0
   },
   "states": {
-    "ACCESS_HOLD": 22,
+    "ACCESS_HOLD": 23,
     "PRIOR_LIST_READBACK": 32,
-    "LIST_READBACK": 17,
-    "PARTIAL_LIST_READBACK": 7,
+    "LIST_READBACK": 18,
+    "PARTIAL_LIST_READBACK": 8,
     "HISTORICAL_2014_ONLY": 6,
-    "HISTORICAL_REGISTER_HOLD": 9,
-    "NOT_RESEARCHED": 29,
-    "DATE_OR_VERSION_REVIEW": 12,
+    "HISTORICAL_REGISTER_HOLD": 10,
+    "NOT_RESEARCHED": 22,
+    "DATE_OR_VERSION_REVIEW": 14,
     "DISCOVERED": 38,
     "PARTIAL_ROUTE": 30,
-    "NATIONAL_REGISTER_UNRESOLVED": 4,
+    "NATIONAL_REGISTER_UNRESOLVED": 5,
     "AUTHORITY_ONLY": 3,
     "PARENT_ROUTE_LEAD": 7
   },
@@ -580,15 +580,22 @@
       "kind": "sovereign",
       "name_ko": "리비아",
       "name_en": "Libya",
-      "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
-      "batch": null,
-      "evidence_ref": null,
+      "candidate": true,
+      "source_urls": [
+        "https://cbl.gov.ly/en/banks/",
+        "https://cbl.gov.ly/banks/",
+        "https://cbl.gov.ly/en/representative_offices_of_foreign_banks/"
+      ],
+      "evidence_status": "PARTIAL_LIST_READBACK",
+      "batch": 19,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Direct official English and Arabic commercial directory excerpts compared. Arabic includes Arab Islamic Investment Bank entry not apparent in corresponding English portion; full row reconciliation not completed. English site footer 2026-11-30 and Arabic 2026-12-02 are website-wide update dates, not licence effective dates. Foreign representative offices separate. No transaction clearance or exact full count asserted.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null
     },
     {
       "id": "MG",
@@ -596,14 +603,19 @@
       "name_ko": "마다가스카르",
       "name_en": "Madagascar",
       "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
-      "batch": null,
-      "evidence_ref": null,
+      "source_urls": [
+        "https://www.banky-foibe.mg/"
+      ],
+      "evidence_status": "NATIONAL_REGISTER_UNRESOLVED",
+      "batch": 19,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Official central bank site indexed and bank-code list mentioned; payment codes not legal licence registry. Search returned 2007 supervisory report; not current. No current individual licence list found.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null
     },
     {
       "id": "MW",
@@ -688,14 +700,19 @@
       "name_ko": "모로코",
       "name_en": "Morocco",
       "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
-      "batch": null,
-      "evidence_ref": null,
+      "source_urls": [
+        "https://www.bkam.ma/fr/content/download/828688/9035256/Rapport%20DSB%202024.pdf"
+      ],
+      "evidence_status": "HISTORICAL_REGISTER_HOLD",
+      "batch": 19,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Official 2024 supervisory report indexed, includes named institution appendix. Current 2025 report only located through secondary coverage during this pass; not treated as official current source. PDF not opened or visually examined, no row count asserted.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null
     },
     {
       "id": "MZ",
@@ -992,15 +1009,19 @@
       "name_en": "Tunisia",
       "candidate": false,
       "source_urls": [
-        "https://www.bct.gov.tn/bct/siteprod/Tunibor_archive.jsp"
+        "https://www.bct.gov.tn/bct/siteprod/Tunibor_archive.jsp",
+        "https://www.bct.gov.tn/bct/siteprod/documents/2024_Reglementation_Bancaire.pdf"
       ],
       "evidence_status": "NATIONAL_REGISTER_UNRESOLVED",
-      "batch": null,
-      "evidence_ref": null,
+      "batch": 19,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Official TUNIBOR contributor panel is not full licensed bank register. 2024 banking regulation search extract describes duty to publish register; current register not located. PDF not visually inspected; no legal conclusion from search snippet.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null
     },
     {
       "id": "UG",
@@ -3216,15 +3237,22 @@
       "kind": "sovereign",
       "name_ko": "아이티",
       "name_en": "Haiti",
-      "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
-      "batch": null,
-      "evidence_ref": null,
+      "candidate": true,
+      "source_urls": [
+        "https://www.brh.ht/supervision-bancaire/liste-des-banques/",
+        "https://www.citigroup.com/global/news/press-release/2024/citi-announces-it-will-cease-its-operations-in-haiti",
+        "https://www.elibrary.imf.org/view/journals/002/2025/337/article-A001-en.xml"
+      ],
+      "evidence_status": "DATE_OR_VERSION_REVIEW",
+      "batch": 19,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Official directory nine named rows includes Citibank Haiti branch. Citi announced exit 2024-07-08; IMF 2025 report confirms exit complete pending surrender of licence. Do not equate operational exit with legal licence termination. Final surrender not verified. Website FX date 2026-12-02 is not register as-of date.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null
     },
     {
       "id": "HN",
@@ -3269,15 +3297,21 @@
       "kind": "sovereign",
       "name_ko": "니카라과",
       "name_en": "Nicaragua",
-      "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
-      "batch": null,
-      "evidence_ref": null,
+      "candidate": true,
+      "source_urls": [
+        "https://www.siboif.gob.ni/supervision/intendencia-bancos/instituciones",
+        "https://www.bcn.gob.ni/bancos-y-financieras"
+      ],
+      "evidence_status": "LIST_READBACK",
+      "batch": 19,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Official supervised bank table directly read. Resolution identifiers and dates are distinct; Banco de Fomento a la Produccion resolution field explicitly not applicable because established by Law 640, date blank. Do not invent licence number. Central bank statistical directory includes Financiera FDL and system aggregate; neither should be added to bank count. Registry as-of unspecified.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null
     },
     {
       "id": "PA",
@@ -3410,15 +3444,20 @@
       "kind": "sovereign",
       "name_ko": "수리남",
       "name_en": "Suriname",
-      "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
-      "batch": null,
-      "evidence_ref": null,
+      "candidate": true,
+      "source_urls": [
+        "https://www.cbvs.sr/images/content/2026/DTZ2026/Ondertoezichtstaande_Instellingen/Ondertoezichtstaande_kredietinstellingen_31dec2025.pdf"
+      ],
+      "evidence_status": "DATE_OR_VERSION_REVIEW",
+      "batch": 19,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Official statutory register as of 2025-12-31. First two PDF pages visually verified: 10 primary banks, 2 secondary banks, 4 investment/finance companies, credit unions separate. Former names of GODO Bank and Trustbank Amanah not new entities. Further document pages not visually examined, no complete current registry claim. Subsequent licence changes pending.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": "2025-12-31"
     },
     {
       "id": "TT",
@@ -3467,15 +3506,20 @@
       "kind": "sovereign",
       "name_ko": "베네수엘라",
       "name_en": "Venezuela",
-      "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
-      "batch": null,
-      "evidence_ref": null,
+      "candidate": true,
+      "source_urls": [
+        "https://sudeban.gob.ve/index.php/bancario/"
+      ],
+      "evidence_status": "ACCESS_HOLD",
+      "batch": 19,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Official SUDEBAN indexed bank directory, direct open inaccessible. No full row count, current licences, or transaction eligibility established. No personal officers collected.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null
     },
     {
       "id": "AU",
@@ -4108,7 +4152,7 @@
       "publish_allowed": false
     }
   ],
-  "revision": 8,
-  "last_batch": 18,
-  "previous_blob": "339c81cfe56665e02dd165cdf4be85d584fcc156"
+  "revision": 9,
+  "last_batch": 19,
+  "previous_blob": "36c74ad86170c6f263e650290cc6d6801ce00d6c"
 }
