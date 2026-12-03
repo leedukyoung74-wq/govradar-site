@@ -121,6 +121,44 @@ class IntakeTests(unittest.TestCase):
         self.assertFalse(r["execution_requested"])
         self.assertFalse(r["paid_api_enabled"])
 
+    def test_visibility_must_be_boolean(self):
+        for value in (0, 1, "false", None):
+            x = issue_event()
+            x["repository"]["private"] = value
+            with self.subTest(value=value), self.assertRaises(IntakeError):
+                receipt_from_github(x)
+
+    def test_falsey_nontext_body_rejected(self):
+        for value in (False, 0, [], {}):
+            x = issue_event()
+            x["issue"]["body"] = value
+            with self.subTest(value=value), self.assertRaises(IntakeError):
+                receipt_from_github(x)
+
+    def test_null_body_allowed(self):
+        x = issue_event()
+        x["issue"]["body"] = None
+        self.assertFalse(receipt_from_github(x)["execution_requested"])
+
+    def test_bad_receipt_sort_fields_rejected(self):
+        for key, value in (("priority", "P9"), ("priority", None), ("work_id", 482)):
+            x = receipt_from_github(issue_event())
+            x[key] = value
+            with self.subTest(key=key, value=value), self.assertRaises(IntakeError):
+                dedupe_receipts([x])
+
+    def test_truthy_strings_not_model_evidence(self):
+        self.assertEqual(evidence_status({"native_runtime_verified": "false",
+                                         "native_queue_attached": True}),
+                         "HOLD_NATIVE_QUEUE_NOT_ATTACHED")
+
+    def test_invalid_diff_evidence_rejected(self):
+        e = dict.fromkeys(("native_runtime_verified", "native_queue_attached",
+                           "coder_model_called", "reviewer_model_called"), True)
+        for files, sha in (("tools/a.py", "a"*40), ([""], "a"*40), (["a.py"], "fake")):
+            e.update(changed_files=files, commit_sha=sha)
+            self.assertEqual(evidence_status(e), "HOLD_NO_CODE_CHANGE")
+
     def test_large_body_rejected(self):
         x = issue_event()
         x["issue"]["body"] = "x" * 200001
