@@ -11,23 +11,23 @@
     "sovereign": 193,
     "special_regions": 23,
     "country_candidates": 164,
-    "region_candidates": 2,
+    "region_candidates": 3,
     "connector_verified": 0
   },
   "states": {
-    "ACCESS_HOLD": 21,
+    "ACCESS_HOLD": 22,
     "PRIOR_LIST_READBACK": 31,
     "LIST_READBACK": 22,
-    "PARTIAL_LIST_READBACK": 11,
+    "PARTIAL_LIST_READBACK": 12,
     "HISTORICAL_2014_ONLY": 6,
     "HISTORICAL_REGISTER_HOLD": 8,
-    "NOT_RESEARCHED": 7,
+    "NOT_RESEARCHED": 5,
     "DATE_OR_VERSION_REVIEW": 15,
-    "DISCOVERED": 38,
-    "PARTIAL_ROUTE": 31,
+    "DISCOVERED": 37,
+    "PARTIAL_ROUTE": 32,
     "NATIONAL_REGISTER_UNRESOLVED": 5,
-    "AUTHORITY_ONLY": 3,
-    "PARENT_ROUTE_LEAD": 18
+    "AUTHORITY_ONLY": 2,
+    "PARENT_ROUTE_LEAD": 19
   },
   "policy": {
     "candidate_definition": "Existing batch convention; includes access and partial holds. Not verified completeness.",
@@ -2868,17 +2868,20 @@
       "name_en": "United States",
       "candidate": true,
       "source_urls": [
-        "https://banks.data.fdic.gov/bankfind-suite/bankfind/"
+        "https://banks.data.fdic.gov/bankfind-suite/bankfind/",
+        "https://api.fdic.gov/banks/docs/"
       ],
       "authority_group": null,
-      "evidence_status": "DISCOVERED",
-      "batch": 1,
+      "evidence_status": "PARTIAL_ROUTE",
+      "batch": 23,
       "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
-      "notes": "Transcribed from prior research log; not independently re-fetched in batch 11.",
+      "notes": "Official FDIC API docs directly read: no registration/key currently required; institution and branch endpoints separate. Bounded public GET https://api.fdic.gov/banks/institutions?filters=STALP%3APR%20AND%20ACTIVE%3A1&fields=NAME%2CCERT%2CSTALP%2CACTIVE&limit=3&format=json failed tool access. Not proof API downtime, no parsed response. FDIC insurance scope not all licences. No automated fetch approval.",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "source_as_of": null,
+      "reviewed_on": "2026-12-03"
     },
     {
       "id": "MX",
@@ -4083,12 +4086,21 @@
       "name_ko": "올란드 제도",
       "name_en": "Åland Islands",
       "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
+      "source_urls": [
+        "https://www.bankingsupervision.europa.eu/ecb/pub/pdf/ssm.listofsupervisedentities202610.en.pdf",
+        "https://oam.fi/view/475956?lang=en"
+      ],
+      "evidence_status": "PARENT_ROUTE_LEAD",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "parent_route": "FI",
+      "notes": "ECB PDF p27 (zero-based 26) screenshot directly inspected, group-structure cut-off 2026-09-01; Andelsbanken för Åland, CI, Finland, LEI 74370027F0X7YDR8AQ33, under OP Osuuskunta group. Entity example only, no complete regional list. OAM filing dated 2026-10-23 for Bank of Åland corroborates Finnish disclosure framework; subsequent correction indexed, financial metrics not imported. No separate supervisory jurisdiction inferred.",
+      "source_as_of": "2026-09-01",
+      "batch": 23,
+      "reviewed_on": "2026-12-03",
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491"
     },
     {
       "id": "PT-20",
@@ -4256,15 +4268,21 @@
       "parent": "US",
       "name_ko": "푸에르토리코",
       "name_en": "Puerto Rico",
-      "candidate": false,
+      "candidate": true,
       "source_urls": [
-        "https://ocif.pr.gov/en"
+        "https://ocif.pr.gov/en",
+        "https://concesionarios.ocif.pr.gov/es/License/Index?LicenseTypeFilter=ENTIDAD+FINANCIERA+INTERNACIONAL&Local=true&Page=1&PageSize=10"
       ],
-      "evidence_status": "AUTHORITY_ONLY",
+      "evidence_status": "PARTIAL_LIST_READBACK",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "OCIF official local international financial entity filter: 41 results, first 10 rows directly read, 5 pages. Status counts on first page only: 5 ACTIVA, 2 PENDIENTE DE LIQUIDACION, 1 ACTIVA PENDIENTE DE RENOVAR, 2 ACTIVA PENDIENTE DE TRAMITE ADMINISTRATIVO. Preserve exact status and licence identifiers as strings. Not 41 active banks; export JSON link https://concesionarios.ocif.pr.gov/es/License/Json failed direct access; CSV/Excel export buttons observed, payload unverified. No personal contact data retained. OCIF FIRE phase 2 starts 2026-12-01, 18 additional sectors; Q3 filing deadline 2027-01-15 for phase 2 only. Source list effective date unknown. Separate FDIC insurance, local licence and transaction eligibility.",
+      "source_as_of": null,
+      "batch": 23,
+      "reviewed_on": "2026-12-03",
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491"
     },
     {
       "id": "SO-SL",
@@ -4273,15 +4291,24 @@
       "name_ko": "소말릴란드 (사실상 독립)",
       "name_en": "Somaliland (de facto)",
       "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
+      "source_urls": [
+        "https://sef.govsomaliland.org/article/central-bank-cb",
+        "https://bankofsomaliland.com/",
+        "https://www.slnbank.com/licensed-banks"
+      ],
+      "evidence_status": "ACCESS_HOLD",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Government central bank directory indexed, direct open failed. Candidate .com and slnbank.com current register direct access failed; ownership not independently established. REJECT https://bankofsomaliland.net/banks/ from official licence evidence: direct page footer explicitly identifies independent archived-content project; four names not current evidence. Do not equate archive with official regulator or allege fraud. Maintain existing WMM special-region scope.",
+      "source_as_of": null,
+      "batch": 23,
+      "reviewed_on": "2026-12-03",
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491"
     }
   ],
-  "revision": 12,
-  "last_batch": 22,
-  "previous_blob": "a826124d8a139ee3a4858197dec5da211755efba"
+  "revision": 13,
+  "last_batch": 23,
+  "previous_blob": "6a81203d0bf96bec467af124d11bfe4b235df477"
 }
