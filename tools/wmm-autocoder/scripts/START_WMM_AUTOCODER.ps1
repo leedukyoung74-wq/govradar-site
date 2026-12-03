@@ -79,15 +79,34 @@ if (-not (Test-Path (Join-Path $RepoPath '.git'))) {
     throw "Not a Git repository root: $RepoPath"
 }
 $RepoPath = (Resolve-Path $RepoPath).Path
+if ($PilotOnce) {
+    # Verify the exact offline code base and the intended official Git origin
+    # BEFORE downloading model weights or creating a local Git worktree.
+    $PilotBranch = (& git -C $RepoPath symbolic-ref --quiet --short HEAD | Out-String).Trim()
+    if ($LASTEXITCODE -ne 0 -or $PilotBranch -ne 'src') {
+        throw 'PILOT_REQUIRES_SRC_BRANCH: use the approved GOV RADAR src checkout; refusing model pulls.'
+    }
+    $PilotOrigin = (& git -C $RepoPath config --get remote.origin.url | Out-String).Trim().TrimEnd('/')
+    $OfficialOrigins = @(
+        'https://github.com/leedukyoung74-wq/govradar-site',
+        'https://github.com/leedukyoung74-wq/govradar-site.git',
+        'git@github.com:leedukyoung74-wq/govradar-site',
+        'git@github.com:leedukyoung74-wq/govradar-site.git',
+        'ssh://git@github.com/leedukyoung74-wq/govradar-site',
+        'ssh://git@github.com/leedukyoung74-wq/govradar-site.git'
+    )
+    if ($LASTEXITCODE -ne 0 -or $OfficialOrigins -notcontains $PilotOrigin) {
+        throw 'PILOT_ORIGIN_MISMATCH: no downloads or coding will be started.'
+    }
+}
 @{ repo = $RepoPath; mode = $(if ($LocalInboxOnly) {'local_inbox_only'} else {'github_approved_issues'}) } |
     ConvertTo-Json | Set-Content -Path $Config -Encoding UTF8
 
 if ($InstallFreeModels) {
-    Write-Host 'Requesting FREE LOCAL Ollama models (network downloads, no cloud billing)...' -ForegroundColor Yellow
-    & ollama pull 'qwen2.5-coder:1.5b'
-    if ($LASTEXITCODE -ne 0) { throw 'Coder model download failed.' }
-    & ollama pull 'granite3.3:2b'
-    if ($LASTEXITCODE -ne 0) { throw 'Reviewer model download failed.' }
+    # Installed local models should also work when the PC is offline.
+    # Never pull multi-GB weights unless a required model is genuinely missing.
+    & (Join-Path $PSScriptRoot 'ENSURE_FREE_OLLAMA_MODELS.ps1')
+    if ($LASTEXITCODE -ne 0) { throw 'LOCAL_MODEL_CHECK_OR_INSTALL_FAILED' }
 }
 Write-Host 'Checking Python / Git / Ollama local models...' -ForegroundColor Cyan
 & $Python @Arguments $Engine doctor --repo $RepoPath --state $State

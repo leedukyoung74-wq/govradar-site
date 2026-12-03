@@ -45,8 +45,8 @@
     },
     {
       "path": "ONE_CLICK_PILOT_KO.md",
-      "bytes": 2116,
-      "sha256": "fc00f8312661d58799e413d671981f85dbb9196d77c0e3e7e9651ae1c61d4391"
+      "bytes": 2865,
+      "sha256": "0bfe6438d5375942d7767a5a42309b75efd8eb23b3164ab7b79d2b16584ccf7e"
     },
     {
       "path": "ONE_CLICK_REAL_PILOT_AND_EVIDENCE.cmd",
@@ -114,14 +114,19 @@
       "sha256": "315003c18451adbdd86df6b2cd8fd1690225397334bc0fc76aaa7ea28f2e4923"
     },
     {
+      "path": "scripts/ENSURE_FREE_OLLAMA_MODELS.ps1",
+      "bytes": 1540,
+      "sha256": "bb290068885c438b7bd0d4ea1ee83f7464196d7eff4efaa95510cbeef2cc1437"
+    },
+    {
       "path": "scripts/REGISTER_WMM_AUTOSTART.ps1",
       "bytes": 1705,
       "sha256": "264ccfbed8ed0e8e6d82f571c4bfdebbbc7ed15b23a5385190d004468708c52e"
     },
     {
       "path": "scripts/START_WMM_AUTOCODER.ps1",
-      "bytes": 6231,
-      "sha256": "c1cdb83706affcf0212432eb1968807e08a72fd002254bd4e67e6a9db195d8d1"
+      "bytes": 7295,
+      "sha256": "cda4cce49422ccfe6fd526cdd6feadf7465d469d67424b1ec19983e3006f90bd"
     },
     {
       "path": "scripts/STATUS_WMM_AUTOCODER.ps1",
@@ -147,6 +152,11 @@
       "path": "tests/test_wmm_local_autocoder.py",
       "bytes": 10170,
       "sha256": "2ad1919198bac3eb5b4714a3ee266f6a4959697f29c99812f1b97e82757576ad"
+    },
+    {
+      "path": "tests/test_wmm_model_install_contract.py",
+      "bytes": 1971,
+      "sha256": "cd630983335133117ef6e41c61eea86c64de68ab128f4df967ad6354a0a9ef2b"
     },
     {
       "path": "tests/test_wmm_oneclick_real_pilot_contract.py",
@@ -247,6 +257,11 @@
       "path": "tools/export_first_pilot_receipt.py",
       "bytes": 7009,
       "sha256": "db7a1daa2bae5361d514a79f6d55ec9504f1da50a251435751ffb9da919f023b"
+    },
+    {
+      "path": "tools/test_model_pull_windows.py",
+      "bytes": 2320,
+      "sha256": "830e65900e6c625cdaf6e675f2717ba94931eeedb5171018abcece9f54e134eb"
     },
     {
       "path": "tools/verify_package_integrity.py",

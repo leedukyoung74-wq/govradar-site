@@ -68,6 +68,9 @@ jobs:
             exit 2
           }
           Write-Output "PowerShell syntax parsed; NOT executed; real PC Ollama still unverified."
+      - name: Windows model installer mock integration (NO downloads)
+        working-directory: tools/wmm-autocoder
+        run: python tools/test_model_pull_windows.py
 
   review-zip:
     name: Build QA-gated review ZIP (NO DEPLOY)
