@@ -10,6 +10,8 @@ on:
       - 'tools/wmm_ollama_probe.py'
       - 'tools/wmm_candidate_inspection.py'
       - 'tools/wmm_local_repair_trial.py'
+      - 'tools/wmm_fixture_oracle.py'
+      - 'tests/test_wmm_fixture_oracle.py'
       - 'tests/test_wmm_local_repair_trial.py'
       - 'tests/test_wmm_candidate_inspection.py'
       - 'tests/test_wmm_ollama_probe.py'
@@ -54,5 +56,7 @@ jobs:
         run: python -m unittest discover -s tests -p test_wmm_candidate_inspection.py -v
       - name: Validate local repair trial offline
         run: python -m unittest discover -s tests -p test_wmm_local_repair_trial.py -v
+      - name: Validate fixture behavioral oracle offline
+        run: python -m unittest discover -s tests -p test_wmm_fixture_oracle.py -v
       - name: Syntax check
-        run: python -m py_compile tools/wmm_turnkey_intake.py tools/wmm_model_policy.py tools/wmm_model_discovery.py tools/wmm_model_benchmark.py tools/wmm_public_model_collect.py tools/wmm_ollama_inventory.py tools/wmm_ollama_probe.py tools/wmm_candidate_inspection.py tools/wmm_local_repair_trial.py
+        run: python -m py_compile tools/wmm_turnkey_intake.py tools/wmm_model_policy.py tools/wmm_model_discovery.py tools/wmm_model_benchmark.py tools/wmm_public_model_collect.py tools/wmm_ollama_inventory.py tools/wmm_ollama_probe.py tools/wmm_candidate_inspection.py tools/wmm_local_repair_trial.py tools/wmm_fixture_oracle.py
