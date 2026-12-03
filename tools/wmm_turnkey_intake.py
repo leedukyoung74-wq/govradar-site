@@ -48,7 +48,7 @@ def receipt_from_github(event: dict, *, trusted_comment_author: str | None = Non
     repository = event.get("repository")
     if not isinstance(repository, dict) or repository.get("full_name") != REPO:
         raise IntakeError("UNTRUSTED_REPOSITORY")
-    if repository.get("private") not in (True, False):
+    if type(repository.get("private")) is not bool:
         raise IntakeError("MISSING_REPOSITORY_VISIBILITY")
     issue = event.get("issue")
     if not isinstance(issue, dict):
@@ -63,7 +63,9 @@ def receipt_from_github(event: dict, *, trusted_comment_author: str | None = Non
     state = issue.get("state")
     if state not in ("open", "closed"):
         raise IntakeError("INVALID_ISSUE_STATE")
-    body = issue.get("body") or ""
+    body = issue.get("body")
+    if body is None:
+        body = ""
     if not isinstance(body, str) or len(body) > 200000:
         raise IntakeError("INVALID_BODY")
     action = _text(event.get("action"), "ACTION", 40)
@@ -146,6 +148,10 @@ def dedupe_receipts(receipts: list[dict]) -> list[dict]:
     for receipt in receipts:
         if not isinstance(receipt, dict) or receipt.get("schema") != SCHEMA:
             raise IntakeError("BAD_RECEIPT_SCHEMA")
+        if receipt.get("priority") not in ("P0", "P1", "P2", "P3"):
+            raise IntakeError("BAD_RECEIPT_PRIORITY")
+        if not isinstance(receipt.get("work_id"), str) or not re.fullmatch(r"WMM-GH-[1-9][0-9]*", receipt["work_id"]):
+            raise IntakeError("BAD_RECEIPT_WORK_ID")
         digest = receipt.get("revision_sha256")
         if not isinstance(digest, str) or not re.fullmatch("[0-9a-f]{64}", digest):
             raise IntakeError("BAD_RECEIPT_DIGEST")
@@ -159,17 +165,21 @@ def evidence_status(evidence: dict) -> str:
     """Do not mistake untrusted status flags for verified running automation."""
     if not isinstance(evidence, dict):
         raise IntakeError("BAD_EVIDENCE")
-    if not evidence.get("native_runtime_verified") or not evidence.get("native_queue_attached"):
+    if evidence.get("native_runtime_verified") is not True or evidence.get("native_queue_attached") is not True:
         return "HOLD_NATIVE_QUEUE_NOT_ATTACHED"
-    if not evidence.get("coder_model_called") or not evidence.get("reviewer_model_called"):
+    if evidence.get("coder_model_called") is not True or evidence.get("reviewer_model_called") is not True:
         return "HOLD_REAL_MODEL_E2E_UNVERIFIED"
-    if not evidence.get("changed_files") or not evidence.get("commit_sha"):
+    files = evidence.get("changed_files")
+    sha = evidence.get("commit_sha")
+    if (not isinstance(files, list) or not files or
+            any(not isinstance(f, str) or not f.strip() for f in files) or
+            not isinstance(sha, str) or not re.fullmatch(r"[0-9a-f]{40}", sha)):
         return "HOLD_NO_CODE_CHANGE"
-    if not evidence.get("independent_review_approved"):
+    if evidence.get("independent_review_approved") is not True:
         return "HOLD_REVIEW_NOT_APPROVED"
-    if not evidence.get("focused_tests_pass"):
+    if evidence.get("focused_tests_pass") is not True:
         return "HOLD_FOCUSED_TESTS_NOT_PASS"
-    if not evidence.get("full_ci_pass"):
+    if evidence.get("full_ci_pass") is not True:
         return "LOCAL_CODE_FOCUSED_PASS_CI_PENDING"
     if evidence.get("production_deployed"):
         return "HOLD_PRODUCTION_DEPLOYMENT_REQUIRES_APPROVAL"
