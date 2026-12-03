@@ -10,24 +10,23 @@
     "total": 216,
     "sovereign": 193,
     "special_regions": 23,
-    "country_candidates": 113,
+    "country_candidates": 119,
     "region_candidates": 2,
     "connector_verified": 0
   },
   "states": {
-    "ACCESS_HOLD": 16,
-    "NOT_RESEARCHED": 75,
+    "ACCESS_HOLD": 19,
+    "NOT_RESEARCHED": 67,
     "PRIOR_LIST_READBACK": 32,
     "HISTORICAL_2014_ONLY": 6,
+    "DATE_OR_VERSION_REVIEW": 7,
     "DISCOVERED": 38,
-    "PARTIAL_ROUTE": 22,
+    "PARTIAL_ROUTE": 23,
+    "PARTIAL_LIST_READBACK": 4,
     "NATIONAL_REGISTER_UNRESOLVED": 3,
-    "DATE_OR_VERSION_REVIEW": 5,
-    "AUTHORITY_ONLY": 2,
+    "HISTORICAL_REGISTER_HOLD": 7,
     "LIST_READBACK": 2,
-    "PARTIAL_LIST_READBACK": 2,
-    "ACCESS_UNVERIFIED": 1,
-    "HISTORICAL_REGISTER_HOLD": 6,
+    "AUTHORITY_ONLY": 2,
     "PARENT_ROUTE_LEAD": 6
   },
   "policy": {
@@ -348,15 +347,22 @@
       "kind": "sovereign",
       "name_ko": "에스와티니",
       "name_en": "Eswatini",
-      "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
-      "batch": null,
-      "evidence_ref": null,
+      "candidate": true,
+      "source_urls": [
+        "https://www.centralbank.org.sz/bank-supervision/",
+        "https://www.centralbank.org.sz/public-statement-provisional-bank-licensing/",
+        "https://www.centralbank.org.sz/licensing-of-letshego-eswatini-bank-leb/"
+      ],
+      "evidence_status": "DATE_OR_VERSION_REVIEW",
+      "batch": 13,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Direct banking supervision overview lists four named commercial banks. Separate provisional licences for SBS Bank Eswatini and Letshego Eswatini Bank; provisional not final operating authorization. Do not count additional active banks absent evidence.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null
     },
     {
       "id": "ET",
@@ -482,15 +488,20 @@
       "kind": "sovereign",
       "name_ko": "레소토",
       "name_en": "Lesotho",
-      "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
-      "batch": null,
-      "evidence_ref": null,
+      "candidate": true,
+      "source_urls": [
+        "https://centralbank.org.ls/other-financial-institutions-2/wpbdp_category/commercial-banks-and-forex-agencies/"
+      ],
+      "evidence_status": "PARTIAL_LIST_READBACK",
+      "batch": 13,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Direct official category page combines commercial banks and forex agencies; individual bank rows reached. No complete current licence list or as-of established. Exclude personal contact information.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null
     },
     {
       "id": "LR",
@@ -1013,15 +1024,21 @@
       "kind": "sovereign",
       "name_ko": "브루나이",
       "name_en": "Brunei",
-      "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
-      "batch": null,
-      "evidence_ref": null,
+      "candidate": true,
+      "source_urls": [
+        "https://www.bdcb.gov.bn/regulatory/list-of-bdcb-licensees",
+        "https://www.bdcb.gov.bn/regulatory/banking"
+      ],
+      "evidence_status": "PARTIAL_LIST_READBACK",
+      "batch": 13,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Direct registry and filtered results inspected. All-category 1093 records includes persons, ceased/withdrawn entries; filtered 716 mixes insurance and banking, NOT bank counts. Official overview says 8 banks (1 Islamic/7 conventional); first filtered 10 rows include 8 bank-category rows including State Street restricted licence and 2 finance companies. Preserve restrictions; no completeness guarantee.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null
     },
     {
       "id": "KH",
@@ -1189,15 +1206,20 @@
       "kind": "sovereign",
       "name_ko": "라오스",
       "name_en": "Laos",
-      "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
-      "batch": null,
-      "evidence_ref": null,
+      "candidate": true,
+      "source_urls": [
+        "https://www.bol.gov.la/en/comercial_bank"
+      ],
+      "evidence_status": "ACCESS_HOLD",
+      "batch": 13,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Indexed official banks list located; direct open fails. Do not infer number from row ordinals, current licence or active status.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null
     },
     {
       "id": "MY",
@@ -1261,15 +1283,22 @@
       "kind": "sovereign",
       "name_ko": "미얀마",
       "name_en": "Myanmar (Burma)",
-      "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
-      "batch": null,
-      "evidence_ref": null,
+      "candidate": true,
+      "source_urls": [
+        "https://cbm.gov.mm/content/46?q=node%2F53",
+        "https://www.cbm.gov.mm/node/1228",
+        "https://www.cbm.gov.mm/index.php/content/state-owned-banks"
+      ],
+      "evidence_status": "PARTIAL_ROUTE",
+      "batch": 13,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Direct private bank branch directory lists 27 numbered rows; multiple detail links reused and first row has no detail link. Not a complete current licence register. Foreign branches and state-owned banks separate sources; sanctions/transaction review mandatory.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null
     },
     {
       "id": "NP",
@@ -1372,14 +1401,21 @@
       "name_ko": "타지키스탄",
       "name_en": "Tajikistan",
       "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
-      "batch": null,
-      "evidence_ref": null,
+      "source_urls": [
+        "https://nbt.tj/en/banking_system/credit_list.php",
+        "https://www.nbt.tj/en/news/587942/",
+        "https://www.nbt.tj/en/payment_system/reference.php"
+      ],
+      "evidence_status": "HISTORICAL_REGISTER_HOLD",
+      "batch": 13,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Legacy HTML credit organization directory indexed as old; 2025-06-30 aggregate 65 institutions, not current list. Current category-specific register not verified. Keep outside candidate count pending modern source.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null
     },
     {
       "id": "TH",
@@ -1405,15 +1441,21 @@
       "kind": "sovereign",
       "name_ko": "동티모르",
       "name_en": "Timor-Leste",
-      "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
-      "batch": null,
-      "evidence_ref": null,
+      "candidate": true,
+      "source_urls": [
+        "https://www.bancocentral.tl/stats/fin_inst/",
+        "https://bancocentral.tl/news/public/detail/8e296a067a37563370ded05f5a3bf3ec/"
+      ],
+      "evidence_status": "DATE_OR_VERSION_REVIEW",
+      "batch": 13,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Direct HTML 30 institutions, categories 6 commercial banks+5 forex+1 finance+3 fintech+3 insurance+10 money transfer+2 ODTI. Intro says four foreign branches+one local bank, older scope. 2026-09-09 definitive Level C licence for Banco Kaebauk, absent from six commercial-bank names shown; check operation/registry lag, do not claim 7 active banks. Preserve event date and snapshot separately.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null
     },
     {
       "id": "TM",
@@ -1473,15 +1515,18 @@
       "name_en": "Bahrain",
       "candidate": false,
       "source_urls": [
-        "https://www.cbb.gov.bh/"
+        "https://www.cbb.gov.bh/licensing-directory/"
       ],
-      "evidence_status": "AUTHORITY_ONLY",
-      "batch": null,
-      "evidence_ref": null,
+      "evidence_status": "ACCESS_HOLD",
+      "batch": 13,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Direct directory route identified from secondary source; direct open failed. Secondary aggregator counts not copied. Candidate flag remains false because official current directory not read.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null
     },
     {
       "id": "IR",
@@ -1614,14 +1659,20 @@
       "name_ko": "카타르",
       "name_en": "Qatar",
       "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
-      "batch": null,
-      "evidence_ref": null,
+      "source_urls": [
+        "https://www.qcb.gov.qa/en/Supervision/Pages/LicensingDepartment.aspx",
+        "https://www.qcb.gov.qa/en/Pages/Retail-payment-systems.aspx"
+      ],
+      "evidence_status": "AUTHORITY_ONLY",
+      "batch": 13,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Official licensing department and payment systems route; payment participant list not licence register. Current national licence list unresolved.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null
     },
     {
       "id": "SA",
@@ -1976,15 +2027,19 @@
       "name_en": "Finland",
       "candidate": false,
       "source_urls": [
-        "https://www.finanssivalvonta.fi/en/registers/supervised-entities/"
+        "https://www.finanssivalvonta.fi/en/registers/supervised-entities/",
+        "https://www.finanssivalvonta.fi/en/financial-market-participants/banks/authorisations-registrations-and-notifications/credit-institutions/"
       ],
-      "evidence_status": "ACCESS_UNVERIFIED",
-      "batch": null,
-      "evidence_ref": null,
+      "evidence_status": "ACCESS_HOLD",
+      "batch": 13,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Official domain WAF restriction observed; do not use untrusted proxy or beta host; EBA supplemental only. No circumvention.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null
     },
     {
       "id": "FR",
@@ -3818,7 +3873,7 @@
       "publish_allowed": false
     }
   ],
-  "revision": 2,
-  "last_batch": 12,
-  "previous_blob": "1155869788588972097af0a3701b07a87aff24d8"
+  "revision": 3,
+  "last_batch": 13,
+  "previous_blob": "17cb9ad1cb143d848e8c22257e50a1f81ed24f49"
 }
