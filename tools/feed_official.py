@@ -158,7 +158,14 @@ def main():
         except Exception as e:
             if name != "swpc":
                 res["items"][name] = old.get("items", {}).get(name, [])
-            res["sources"][name] = {"ok": False, "last_ok": prev.get("last_ok"), "err": type(e).__name__, "n": prev.get("n", 0)}
+            error_status = {"ok": False, "last_ok": prev.get("last_ok"),
+                            "err": type(e).__name__, "n": prev.get("n", 0)}
+            # The generic HTTPError label cannot distinguish 403/429 from
+            # upstream 5xx. Record only the status code, never URL credentials
+            # or response-body text. Old verified items remain retained.
+            if isinstance(e, urllib.error.HTTPError):
+                error_status["http_status"] = int(e.code)
+            res["sources"][name] = error_status
             print(f"{name} failed: {e}", file=sys.stderr)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump(res, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
