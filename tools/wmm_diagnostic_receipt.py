@@ -44,6 +44,8 @@ def inspect_report(report, *, expected_commit, expected_manifest_sha256, now, se
     for key in ("native_queue_attached","production_deployed","apply_authorized","evidence_authenticated"):
         if report.get(key) is not False:
             return finish("HOLD_UNSUPPORTED_AUTHORITY_CLAIM")
+    if report.get("evaluation_models")!={"coder":MODEL,"reviewer":REVIEWER} or report.get("commercial_approved") is not False:
+        return finish("HOLD_EVALUATION_PROFILE")
     p=report.get("package_identity")
     if (not isinstance(p,dict) or p.get("source_commit")!=expected_commit
             or p.get("manifest_sha256")!=expected_manifest_sha256
