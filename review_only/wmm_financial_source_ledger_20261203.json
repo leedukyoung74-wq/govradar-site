@@ -10,21 +10,21 @@
     "total": 216,
     "sovereign": 193,
     "special_regions": 23,
-    "country_candidates": 141,
+    "country_candidates": 147,
     "region_candidates": 2,
     "connector_verified": 0
   },
   "states": {
-    "ACCESS_HOLD": 21,
+    "ACCESS_HOLD": 20,
     "PRIOR_LIST_READBACK": 32,
-    "LIST_READBACK": 14,
+    "LIST_READBACK": 16,
     "PARTIAL_LIST_READBACK": 7,
     "HISTORICAL_2014_ONLY": 6,
     "HISTORICAL_REGISTER_HOLD": 9,
-    "NOT_RESEARCHED": 38,
+    "NOT_RESEARCHED": 33,
     "DATE_OR_VERSION_REVIEW": 10,
     "DISCOVERED": 38,
-    "PARTIAL_ROUTE": 25,
+    "PARTIAL_ROUTE": 29,
     "NATIONAL_REGISTER_UNRESOLVED": 5,
     "AUTHORITY_ONLY": 4,
     "PARENT_ROUTE_LEAD": 7
@@ -1157,15 +1157,21 @@
       "kind": "sovereign",
       "name_ko": "중국",
       "name_en": "China",
-      "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
-      "batch": null,
-      "evidence_ref": null,
+      "candidate": true,
+      "source_urls": [
+        "https://www.nfra.gov.cn/cn/view/pages/governmentDetail.html?docId=1268142",
+        "https://www.nfra.gov.cn/cn/view/pages/ItemDetail.html?docId=1264679"
+      ],
+      "evidence_status": "PARTIAL_ROUTE",
+      "batch": 17,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Official indexed nationwide legal-entity list as of 2025-12-31, issued 2026-08-14; Shanghai regional list as of 2026-06-30 indexed separately. Direct nationwide page shows unresolved template variables, attachment not read. No count or data import. NFRA original-work attribution notice observed, third-party rights separate; no unrestricted commercial reuse claim.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": "2025-12-31"
     },
     {
       "id": "IN",
@@ -1263,17 +1269,23 @@
       "kind": "sovereign",
       "name_ko": "대한민국",
       "name_en": "South Korea",
-      "candidate": false,
+      "candidate": true,
       "source_urls": [
+        "https://www.fsc.go.kr/in060301",
+        "https://www.data.go.kr/tcs/dss/selectApiDataDetailView.do?publicDataPk=15043232",
+        "https://www.fcsc.kr/",
         "https://fine.fss.or.kr/"
       ],
-      "evidence_status": "ACCESS_HOLD",
-      "batch": null,
-      "evidence_ref": null,
+      "evidence_status": "PARTIAL_ROUTE",
+      "batch": 17,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "FSC official catalogue and corporate-profile API specification directly read. Free, unrestricted reuse label, automatic approval, development traffic 10000 (do not infer period), service key required, JSON/XML. Endpoint https://apis.data.go.kr/1160100/service/GetFnCoBasiInfoService/getFnCoOutl . Metadata calls it real-time but detailed description says once daily next business day after 13:00. Corporate profile not licence registry. FCSC returned zero readable lines; FINE prior access hold retained. No authenticated response or current licence count. Exclude representative personal names.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null
     },
     {
       "id": "KG",
@@ -1878,15 +1890,20 @@
       "kind": "sovereign",
       "name_ko": "안도라",
       "name_en": "Andorra",
-      "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
-      "batch": null,
-      "evidence_ref": null,
+      "candidate": true,
+      "source_urls": [
+        "https://www.afa.ad/en/entitats-supervisades/entitats-financeres/entitats-bancaries/registre-dentitats-autoritzades?set_language=en"
+      ],
+      "evidence_status": "LIST_READBACK",
+      "batch": 17,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Direct official list 3 bank entries before inactive section, 6 inactive entries (1 liquidation, 5 absorbed). Andorra Banc AgricOl Reig registration EB 01/95 preserve as string. Inactive Mora Banc SAU displays two conflicting authorization end dates 01/12/1970 and 30/09/2019; do not infer first is start date; BSA raw date 1 0/04/2000 and Credit Capital Immobiliari year-only 1934 preserve raw/precision. Source as-of unknown.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null
     },
     {
       "id": "AM",
@@ -2405,15 +2422,21 @@
       "kind": "sovereign",
       "name_ko": "모나코",
       "name_en": "Monaco",
-      "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
-      "batch": null,
-      "evidence_ref": null,
+      "candidate": true,
+      "source_urls": [
+        "https://ccaf.mc/en/list-of-authorised-firms-and-credit-institutions-2/",
+        "https://ccaf.mc/en/investors/investor-protection/a-regulated-financial-centre/"
+      ],
+      "evidence_status": "PARTIAL_ROUTE",
+      "batch": 17,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Direct CCAF landing announces list as at 2026-09-30, individual document not read. 2025 overview 25 credit institutions, 24 CCAF-authorised, 74 management companies; not current bank count. Strict banking supervised by French ACPR, financial activities by CCAF; separate licence scope.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": "2026-09-30"
     },
     {
       "id": "ME",
@@ -2564,15 +2587,21 @@
       "kind": "sovereign",
       "name_ko": "산마리노",
       "name_en": "San Marino",
-      "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
-      "batch": null,
-      "evidence_ref": null,
+      "candidate": true,
+      "source_urls": [
+        "https://www.bcsm.sm/en/functions/statutory-functions/payment-system/operating-banks",
+        "https://www.bcsm.sm/en/functions/other-functions/guarantee-fund-for-depositors/participating-banks"
+      ],
+      "evidence_status": "LIST_READBACK",
+      "batch": 17,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Direct official operating list and deposit guarantee member list both show same 4 bank names. ABI 03034/08540/03287/06067 preserve leading zeros; SWIFT BIC separate from licence. No licence ID completeness or current solvency verification.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null
     },
     {
       "id": "RS",
@@ -2693,15 +2722,21 @@
       "kind": "sovereign",
       "name_ko": "우크라이나",
       "name_en": "Ukraine",
-      "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
-      "batch": null,
-      "evidence_ref": null,
+      "candidate": true,
+      "source_urls": [
+        "https://data.gov.ua/dataset/962846a2-4c2e-4483-84da-f024e3be6435",
+        "https://bank.gov.ua/NBU_BankInfo/get_data_branch?typ=0&json"
+      ],
+      "evidence_status": "PARTIAL_ROUTE",
+      "batch": 17,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Official NBU open-data metadata directly read, Creative Commons Attribution label and portal default CC BY 4.0; information directory explicitly NOT state register. Metadata contradictory on liquidated banks: says absent yet typ=0 description includes liquidation/exclusion process. Updates within five business days of changes, portal metadata last updated 2025-10-09, daily frequency label. Direct endpoint failed in research tool; no records or current count. Keep dataset-specific reuse candidate only, not jurisdiction-wide approval.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null
     },
     {
       "id": "GB",
@@ -4042,7 +4077,7 @@
       "publish_allowed": false
     }
   ],
-  "revision": 6,
-  "last_batch": 16,
-  "previous_blob": "712533d8393d6b05aac662a9aa8ce0a04083944d"
+  "revision": 7,
+  "last_batch": 17,
+  "previous_blob": "bd4206156e34b19764562c40bd40fd53c8170ae9"
 }
