@@ -93,6 +93,50 @@ def assert_safe_launch(state: Path, repo: Path) -> None:
         db.close()
 
 
+def stop_active_child_tree(child, *, windows=None, run=subprocess.run) -> None:
+    """Do not leave a live Python grandchild after the PowerShell parent stops.
+
+    On Windows taskkill /T targets the complete child tree. Terminating only
+    powershell.exe can orphan its Python worker and retain the Git queue lease.
+    A failed /T request is a HOLD, not a confirmed successful operator stop.
+    """
+    if child.poll() is not None:
+        return
+    if windows is None:
+        windows = os.name == 'nt'
+    if windows:
+        pid = getattr(child, 'pid', None)
+        if type(pid) is not int or pid <= 0:
+            raise Blocked('CHILD_PROCESS_TREE_PID_UNAVAILABLE')
+        try:
+            result = run(['taskkill', '/PID', str(pid), '/T', '/F'],
+                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                         timeout=15, check=False)
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            raise Blocked('CHILD_PROCESS_TREE_KILL_FAILED') from exc
+        if result.returncode != 0:
+            raise Blocked('CHILD_PROCESS_TREE_KILL_FAILED')
+        try:
+            child.wait(timeout=15)
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            raise Blocked('CHILD_PROCESS_TREE_WAIT_UNCERTAIN') from exc
+        if child.poll() is None:
+            raise Blocked('CHILD_PROCESS_TREE_STILL_ALIVE')
+        return
+    # Synthetic/Linux tests and other local environments: no PowerShell child.
+    try:
+        child.terminate()
+        try:
+            child.wait(timeout=10)
+        except subprocess.TimeoutExpired:
+            child.kill()
+            child.wait(timeout=5)
+    except (OSError, subprocess.TimeoutExpired, RuntimeError) as exc:
+        raise Blocked('CHILD_PROCESS_TERMINATION_UNCERTAIN') from exc
+    if child.poll() is None:
+        raise Blocked('CHILD_PROCESS_STILL_ALIVE')
+
+
 def supervise(state: Path, *, spawn, sleep=time.sleep, verify=assert_safe_launch) -> dict:
     """Monitor a foreground child until exit; bounded crash-only retries.
 
@@ -137,24 +181,22 @@ def supervise(state: Path, *, spawn, sleep=time.sleep, verify=assert_safe_launch
                 json_dump(state/'supervisor_status.json', result)
                 sleep(RETRY_BACKOFF_SECONDS[attempt])
         except KeyboardInterrupt:
-            # On Windows Ctrl+C may interrupt this supervisor while the worker
-            # subprocess is still alive. Never detach an untracked child.
             result['status'] = 'STOPPED_BY_OPERATOR'
-            if active_child is not None:
-                try:
-                    if active_child.poll() is None:
-                        active_child.terminate()
-                        try:
-                            active_child.wait(timeout=10)
-                        except subprocess.TimeoutExpired:
-                            active_child.kill()
-                            active_child.wait(timeout=5)
-                except (OSError, subprocess.TimeoutExpired):
-                    result['status'] = 'HOLD_CHILD_SHUTDOWN_UNCERTAIN'
         except (Blocked, OSError, ValueError) as exc:
             result['status'] = 'HOLD_SUPERVISOR_SAFETY_GATE'
             result['reason_code'] = str(exc)[:120] if isinstance(exc, Blocked) else type(exc).__name__
+        except Exception as exc:
+            # Unexpected supervisor exceptions are held and never retried.
+            result['status'] = 'HOLD_SUPERVISOR_UNEXPECTED'
+            result['reason_code'] = type(exc).__name__
         finally:
+            if active_child is not None:
+                try:
+                    stop_active_child_tree(active_child)
+                except (Blocked, OSError, ValueError) as exc:
+                    result['status'] = 'HOLD_CHILD_SHUTDOWN_UNCERTAIN'
+                    result['reason_code'] = (str(exc)[:120] if isinstance(exc, Blocked)
+                                             else type(exc).__name__)
             json_dump(state/'supervisor_status.json', result)
     return result
 

@@ -71,6 +71,9 @@ jobs:
       - name: Windows model installer mock integration (NO downloads)
         working-directory: tools/wmm-autocoder
         run: python tools/test_model_pull_windows.py
+      - name: Windows startup safety HOLD exit-code (no models)
+        working-directory: tools/wmm-autocoder
+        run: python tools/test_startup_exit_windows.py
 
   review-zip:
     name: Build QA-gated review ZIP (NO DEPLOY)

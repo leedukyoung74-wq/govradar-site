@@ -8,6 +8,12 @@ param(
     [switch]$PilotOnce
 )
 $ErrorActionPreference = 'Stop'
+# Terminating launch/approval/configuration errors are safety HOLDs, not crashes.
+# The supervisor must not keep restarting a worker blocked by policy.
+trap {
+    Write-Host ('WMM_START_SAFETY_HOLD: ' + $_.Exception.GetType().Name) -ForegroundColor Red
+    exit 2
+}
 $Root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $Engine = Join-Path $Root 'tools\wmm_local_autocoder.py'
 $State = Join-Path $env:LOCALAPPDATA 'WMM\LocalAutoCoder'
@@ -141,4 +147,12 @@ if (-not $LocalInboxOnly) {
     Write-Host 'READ ONLY Github issue intake enabled for owner-authored approved JSON orders.' -ForegroundColor Cyan
 }
 & $Python @Arguments @Cmd
-if ($LASTEXITCODE -ne 0) { throw "Worker exited with code $LASTEXITCODE" }
+# 0 = normal operator stop. 2 = known safety HOLD; NEVER restart.
+# 1 = worker's genuinely unhandled exception; supervisor may try a bounded restart.
+$WorkerExitCode = [int]$LASTEXITCODE
+if ($WorkerExitCode -eq 1) {
+    Write-Host 'WMM_WORKER_UNEXPECTED_EXIT_1' -ForegroundColor Red
+    exit 1
+}
+if ($WorkerExitCode -ne 0) { throw "WMM_WORKER_HOLD_EXIT_$WorkerExitCode" }
+
