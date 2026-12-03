@@ -334,6 +334,11 @@
       "sha256": "711d1bdcb71efe930bdbaad3db1c7f301a306fcf2fe6174416d51de9d84b96cc"
     },
     {
+      "path": "tools/test_windows_real_process_tree.py",
+      "bytes": 3187,
+      "sha256": "1080b5e2a3c6ea8a2559e1efbb09aee3a2927117e2a61bbbb3d35b4640dc2ee6"
+    },
+    {
       "path": "tools/verify_package_integrity.py",
       "bytes": 3640,
       "sha256": "62dfb6d0cbc95af86bf51a8d29c38f307c42a9082721cdb4247aef6ce2703ce0"

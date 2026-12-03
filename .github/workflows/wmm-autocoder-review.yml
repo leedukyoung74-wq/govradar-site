@@ -74,6 +74,9 @@ jobs:
       - name: Windows startup safety HOLD exit-code (no models)
         working-directory: tools/wmm-autocoder
         run: python tools/test_startup_exit_windows.py
+      - name: Windows synthetic process-tree termination (NO WMM worker)
+        working-directory: tools/wmm-autocoder
+        run: python tools/test_windows_real_process_tree.py
 
   review-zip:
     name: Build QA-gated review ZIP (NO DEPLOY)
