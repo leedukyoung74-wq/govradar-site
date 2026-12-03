@@ -1,0 +1,4 @@
+# Preserve byte-identical WMM AutoCoder files on Windows and Linux.
+# The package SHA-256 manifest is invalid if Git rewrites LF to CRLF.
+# No automatic encoding or end-of-line normalization under this path.
+tools/wmm-autocoder/** -text
