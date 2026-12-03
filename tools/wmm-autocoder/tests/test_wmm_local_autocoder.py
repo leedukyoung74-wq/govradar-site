@@ -115,7 +115,7 @@ class WorkOrderTests(unittest.TestCase):
             M.validate_order({**self.order, 'commands': ['powershell', 'whoami']})
 
     def test_ollama_json_http_contract_is_local_and_structured(self):
-        response = {'done': True, 'response': json.dumps({'approved': True, 'reason': 'reviewed'})}
+        response = {'model':M.REVIEWER,'done': True, 'response': json.dumps({'approved': True, 'reason': 'reviewed'})}
         stream = io.BytesIO(json.dumps(response).encode('utf-8'))
         def open_request(req, timeout, limit):
             self.assertEqual(req.full_url, 'http://127.0.0.1:11434/api/generate')
@@ -125,7 +125,8 @@ class WorkOrderTests(unittest.TestCase):
             self.assertIs(body['stream'], False)
             self.assertNotIn('api_key', body)
             return stream.read()
-        with patch.object(M, '_read_local_ollama', side_effect=open_request):
+        identity={M.CODER:'a'*64,M.REVIEWER:'b'*64}
+        with patch.object(M, 'screen_model_metadata',return_value=identity),patch.object(M,'evaluation_model_digests',return_value=identity),patch.object(M, '_read_local_ollama', side_effect=open_request):
             output = M.ollama_json(M.REVIEWER, 'Review this diff', M.REVIEW_SCHEMA)
         self.assertEqual(output['approved'], True)
 
