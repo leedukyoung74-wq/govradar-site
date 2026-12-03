@@ -1,0 +1,8 @@
+WMM LOCAL AI AUTOCODER v0.10 | OFFLINE REGRESSION EVIDENCE
+Date 2026-12-03. Python 144 tests PASS, 0 skipped, 0 errors.
+Command: python -m unittest discover -s tests -p "test_*.py" -q
+Environment: isolated Linux container, synthetic GitHub/Ollama HTTP; actual temporary Git commits.
+Actual v0.9 invalid-JS acceptance reproduced; v0.10 blocks, Node check parser is parse-only.
+GitHub outage now protects pending GH jobs; local inbox can continue.
+Windows PowerShell execution and actual user-PC Ollama model inference: NOT VERIFIED.
+TURNKEY v0.24 native queue: NOT ATTACHED. No remote push/merge/deploy or new scheduler.

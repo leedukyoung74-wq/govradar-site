@@ -1,0 +1,207 @@
+{
+  "artifact": "WMM_LOCAL_AI_AUTOCODER_v0.10_20261203.zip",
+  "version": "0.10.0",
+  "offline_tests_passed": 144,
+  "synthetic_local_http_e2e_verified": true,
+  "real_windows_local_ollama_verified": false,
+  "windows_powershell_execution_verified": false,
+  "native_turnkey_queue_attached": false,
+  "production_deployed": false,
+  "files": [
+    {
+      "path": "AUDIT_LOCAL_COMMITS.cmd",
+      "bytes": 460,
+      "sha256": "58c192933b3e5430a0898467dcac7dc3e4b428ab98bb9e5aa37974b39a945106"
+    },
+    {
+      "path": "CANCEL_AUTOCODER_TASK.cmd",
+      "bytes": 342,
+      "sha256": "5ee229f4356c96b9ef77dab6befcf22b01331d673c457292ecd812b48a8c2ee2"
+    },
+    {
+      "path": "CHECK_AUTOCODER_STATUS.cmd",
+      "bytes": 152,
+      "sha256": "a8e1641e02a80e83c73ab191f9de53887beaef144e1b67b93b0ba681b681e72f"
+    },
+    {
+      "path": "CHECK_REAL_OLLAMA_MODELS.cmd",
+      "bytes": 428,
+      "sha256": "33ec527ab023882684180c77d10cdfedb9ec363fd3ebce2d8c1e57c858f484f5"
+    },
+    {
+      "path": "INSTALL_FREE_OLLAMA_MODELS.cmd",
+      "bytes": 268,
+      "sha256": "a85b2611e6fdb018ca1b1c56402b4e76af825f2c3bc2ccd4295122621c01fe46"
+    },
+    {
+      "path": "ONE_CLICK_INSTALL_AND_START.cmd",
+      "bytes": 1113,
+      "sha256": "94f6652fa1af670a9264254f6fbd202b2f6222d8bf1a71e564c1a9c7087d3117"
+    },
+    {
+      "path": "OPTIONAL_DISABLE_AT_LOGIN.cmd",
+      "bytes": 157,
+      "sha256": "cad40e3bbe33c50f2c93d8d488d37944838870817cc3779b95879c5d242daf51"
+    },
+    {
+      "path": "OPTIONAL_ENABLE_AT_LOGIN.cmd",
+      "bytes": 372,
+      "sha256": "e5b9f7ff17f84dd648c26e8b34650d337b173e541426a5bb44eecfd072f183e5"
+    },
+    {
+      "path": "README_KO.md",
+      "bytes": 34551,
+      "sha256": "3dab495b107d950537b14f33fa0dbb20a9cde3d6ebaa7edb03152d0d5c1c2fa0"
+    },
+    {
+      "path": "RUN_FIRST_REAL_AUTOCODE_TEST.cmd",
+      "bytes": 702,
+      "sha256": "a21b1804a8863444d636d0f18a77ae4be785483aa1ef1acb9bdac23c693eb039"
+    },
+    {
+      "path": "RUN_SELF_TEST.cmd",
+      "bytes": 489,
+      "sha256": "143ff082900200708a4130f9d8d739f94a9aa13783d710da740147dc6656ca83"
+    },
+    {
+      "path": "SELFTEST_RESULT.txt",
+      "bytes": 620,
+      "sha256": "deb83cda7173960a9fe72136e53e664cf2a653df2aa33a31f37dad96e4763e6a"
+    },
+    {
+      "path": "START_LOCAL_INBOX_ONLY.cmd",
+      "bytes": 219,
+      "sha256": "3d4a02f50b76922d7677f8e24330ed4145f62e494e992bb9dea04b3e38816924"
+    },
+    {
+      "path": "START_WMM_AUTOCODER.cmd",
+      "bytes": 470,
+      "sha256": "aeea0f561db93b25f4af7765c3cbbe7b8bcecfdef0c43470e549f611f024c13b"
+    },
+    {
+      "path": "VERIFY_PACKAGE_INTEGRITY.cmd",
+      "bytes": 354,
+      "sha256": "8191720b3832a45de7ce0e1b5aaee5e4c36b290d3fc07bf892092ad252746590"
+    },
+    {
+      "path": "sample_workorder.json",
+      "bytes": 389,
+      "sha256": "7601cb20a59ab11b2903977f02b3aac4588ae23eec49d12a950e6043202fe894"
+    },
+    {
+      "path": "scripts/CANCEL_WMM_TASK.ps1",
+      "bytes": 1591,
+      "sha256": "315003c18451adbdd86df6b2cd8fd1690225397334bc0fc76aaa7ea28f2e4923"
+    },
+    {
+      "path": "scripts/REGISTER_WMM_AUTOSTART.ps1",
+      "bytes": 1705,
+      "sha256": "264ccfbed8ed0e8e6d82f571c4bfdebbbc7ed15b23a5385190d004468708c52e"
+    },
+    {
+      "path": "scripts/START_WMM_AUTOCODER.ps1",
+      "bytes": 6226,
+      "sha256": "678aa08df35b1308c66c5f70d21b3d78b1e2181e14eaf29147bb20932411fce5"
+    },
+    {
+      "path": "scripts/STATUS_WMM_AUTOCODER.ps1",
+      "bytes": 4300,
+      "sha256": "661b8f2cb07578791e18a1bf6bfc2471f90ffa3c7eaa8dc538ea2351c529cb52"
+    },
+    {
+      "path": "scripts/VERIFY_WMM_AUTOCODER.ps1",
+      "bytes": 1679,
+      "sha256": "30a5241c592a55afc03c3976e81940dc59dd6c30c002155448b2e0fe25431000"
+    },
+    {
+      "path": "tests/test_wmm_local_autocoder.py",
+      "bytes": 9971,
+      "sha256": "f7363832ccd24c2eecf7d32120696577f3eb14846bf7c6fa512b208874ef55b0"
+    },
+    {
+      "path": "tests/test_wmm_v010_js_syntax_gate.py",
+      "bytes": 6091,
+      "sha256": "635e9f6d72a41f6889fe5279d1a1d19a42111d8f85286825f83c5bc965d11c23"
+    },
+    {
+      "path": "tests/test_wmm_v010_remote_outage_queue.py",
+      "bytes": 5151,
+      "sha256": "cfd4ecc190d56209838b21069a85c1b4e38ea8be7a15e6646e1b10c772ba4f6c"
+    },
+    {
+      "path": "tests/test_wmm_v02_guards.py",
+      "bytes": 11534,
+      "sha256": "2ea080d950ab36551b0eec810430f491ea1991e2c7c77a9760362070745e5b24"
+    },
+    {
+      "path": "tests/test_wmm_v02_http_loopback.py",
+      "bytes": 3918,
+      "sha256": "d310ee01fdb827ed92178c588b6c9074d8a04f63d5be20907d5287d2959303e1"
+    },
+    {
+      "path": "tests/test_wmm_v02_remote_gate.py",
+      "bytes": 6154,
+      "sha256": "74cf1e8e8b5c5d9c44b1541a4f86af0c1a6aaab67a8bc99cba163c4ab41a6343"
+    },
+    {
+      "path": "tests/test_wmm_v03_audit_and_test_gate.py",
+      "bytes": 8590,
+      "sha256": "c03648259d85d30e91ffcdced79e810be856ab0b32c615761551ba7b752f4915"
+    },
+    {
+      "path": "tests/test_wmm_v04_package_integrity.py",
+      "bytes": 2867,
+      "sha256": "ccba189a97eda5da969fb10b94cb2bbdd6368dd73c2f9a46e0805e077408635c"
+    },
+    {
+      "path": "tests/test_wmm_v04_recovery_and_proxy.py",
+      "bytes": 12002,
+      "sha256": "54dba258e269fcb7f6029b4ce7ab43384793b19263c5940ea9d92afa97208588"
+    },
+    {
+      "path": "tests/test_wmm_v05_cancel.py",
+      "bytes": 9606,
+      "sha256": "202eed19c1f1db6a9139276cc0918d043a744769c1a185caa7280f99c965e395"
+    },
+    {
+      "path": "tests/test_wmm_v06_targeted.py",
+      "bytes": 9028,
+      "sha256": "a3dc6d98a3f1ada9224874f36607dd98f4a06727cf47f8d525680dc4f58d9118"
+    },
+    {
+      "path": "tests/test_wmm_v07_provenance.py",
+      "bytes": 7528,
+      "sha256": "d2305e8784adf4b7b409cf4dc8cda20045cdf96619ed40a1899607e04079f429"
+    },
+    {
+      "path": "tests/test_wmm_v08_watch_reliability.py",
+      "bytes": 8064,
+      "sha256": "5e4ee55202a0d92f5c39c7aaab750d98c179fade8e072e38834ab73638d13c3d"
+    },
+    {
+      "path": "tests/test_wmm_v08_windows_status_contract.py",
+      "bytes": 978,
+      "sha256": "29e76d874634b38513ed7f3d4ce26c26b3a1404eaf0a56bedecd5c3123b64ad5"
+    },
+    {
+      "path": "tests/test_wmm_v09_live_lock.py",
+      "bytes": 3261,
+      "sha256": "9316faa0aeed5b1eb4d738abfdf059bd0460c48aef254137d887487233bf77b7"
+    },
+    {
+      "path": "tests/test_wmm_v09_windows_status_gate.py",
+      "bytes": 1035,
+      "sha256": "61a8a178276618ff77dd24aa7a3923e3949b34add8fe4694f2367e16c3c0660e"
+    },
+    {
+      "path": "tools/verify_package_integrity.py",
+      "bytes": 3640,
+      "sha256": "62dfb6d0cbc95af86bf51a8d29c38f307c42a9082721cdb4247aef6ce2703ce0"
+    },
+    {
+      "path": "tools/wmm_local_autocoder.py",
+      "bytes": 67574,
+      "sha256": "6d6b7f550b3371fa5d8581538be6ddf67071a728d75038a0124413a21108ce30"
+    }
+  ]
+}

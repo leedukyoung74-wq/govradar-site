@@ -1,0 +1,86 @@
+"""Actual local HTTP wire/isolated Git E2E with a SYNTHETIC model server.
+
+This is NOT a real Ollama-model inference test. No external network, accounts
+or paid APIs are used. It proves URL, JSON contract, staged diff and commit.
+"""
+import importlib.util
+import json
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+import subprocess
+import tempfile
+import threading
+import unittest
+from unittest.mock import patch
+
+FILE=Path(__file__).resolve().parents[1]/"tools/wmm_local_autocoder.py"
+spec=importlib.util.spec_from_file_location("wmm_loopback",FILE)
+M=importlib.util.module_from_spec(spec)
+spec.loader.exec_module(M)
+
+
+def git(repo,*args):
+    return subprocess.run(["git",*args],cwd=repo,capture_output=True,text=True,check=True).stdout.strip()
+
+
+class SyntheticOllamaHandler(BaseHTTPRequestHandler):
+    received=[]
+    def log_message(self,*args):
+        return
+    def reply(self,data):
+        blob=json.dumps(data).encode()
+        self.send_response(200)
+        self.send_header("Content-Type","application/json")
+        self.send_header("Content-Length",str(len(blob)))
+        self.end_headers()
+        self.wfile.write(blob)
+    def do_GET(self):
+        assert self.path=="/api/tags",self.path
+        self.reply({"models":[{"name":M.CODER},{"name":M.REVIEWER}]})
+    def do_POST(self):
+        assert self.path=="/api/generate",self.path
+        size=int(self.headers["Content-Length"])
+        data=json.loads(self.rfile.read(size))
+        self.received.append({"model":data["model"],"stream":data["stream"],"prompt":data["prompt"]})
+        if data["model"]==M.CODER:
+            output={"summary":"Make smoke code change", "edits":[{"path":"tools/demo.py","content":"VALUE = 42\n"}]}
+        elif data["model"]==M.REVIEWER:
+            output={"approved":True,"reason":"Offline synthetic independent review"}
+        else:
+            self.send_response(400);self.end_headers();return
+        self.reply({"done":True,"response":json.dumps(output)})
+
+
+class LocalHttpWire(unittest.TestCase):
+    def test_synthetic_ollama_api_to_real_local_git_commit(self):
+        SyntheticOllamaHandler.received=[]
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder)
+            repo=root/"repo"
+            repo.mkdir()
+            git(repo,"init","-q")
+            (repo/"tools").mkdir()
+            (repo/"tools/demo.py").write_text("VALUE = 1\n",encoding="utf-8")
+            git(repo,"add",".")
+            git(repo,"-c","user.name=QA","-c","user.email=qa@localhost","commit","-qm","seed")
+            server=ThreadingHTTPServer(("127.0.0.1",0),SyntheticOllamaHandler)
+            thread=threading.Thread(target=server.serve_forever,daemon=True)
+            thread.start()
+            try:
+                with patch.object(M,"API",f"http://127.0.0.1:{server.server_port}"):
+                    report=M.execute({"id":"WMM-HTTP-DEMO-001",
+                                      "instruction":"Update VALUE variable from one to forty two.",
+                                      "allowed_files":["tools/demo.py"],"test_mode":"static"},
+                                     repo,root/"state")
+            finally:
+                server.shutdown()
+                server.server_close()
+                thread.join(timeout=3)
+            self.assertEqual(report["status"],"LOCAL_REVIEWED_STATIC_ONLY",report)
+            self.assertEqual([m["model"] for m in SyntheticOllamaHandler.received],[M.CODER,M.REVIEWER])
+            self.assertTrue(all(m["stream"] is False for m in SyntheticOllamaHandler.received))
+            self.assertIn("VALUE = 42",SyntheticOllamaHandler.received[1]["prompt"])
+            self.assertEqual(git(Path(report["worktree"]),"show","HEAD:tools/demo.py"),"VALUE = 42")
+            self.assertEqual((repo/"tools/demo.py").read_text(encoding="utf-8"),"VALUE = 1\n")
+
+if __name__=="__main__":unittest.main()

@@ -1,0 +1,121 @@
+# WMM Local AutoCoder v0.10 — GitHub intake; no deployment or hidden schedules.
+[CmdletBinding()]
+param(
+    [string]$RepoPath = "",
+    [switch]$LocalInboxOnly,
+    [switch]$InstallFreeModels,
+    [switch]$AllowUnittest,
+    [switch]$PilotOnce
+)
+$ErrorActionPreference = 'Stop'
+$Root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
+$Engine = Join-Path $Root 'tools\wmm_local_autocoder.py'
+$State = Join-Path $env:LOCALAPPDATA 'WMM\LocalAutoCoder'
+$Config = Join-Path $State 'pc-config.json'
+New-Item -ItemType Directory -Force -Path $State | Out-Null
+
+function Get-PythonExecutable {
+    if (Get-Command python -ErrorAction SilentlyContinue) {
+        $v = & python -c 'import sys; print(sys.version_info.major, sys.version_info.minor)'
+        if ($LASTEXITCODE -eq 0 -and [int]($v -split ' ')[0] -eq 3 -and [int]($v -split ' ')[1] -ge 10) { return 'python' }
+    }
+    if (Get-Command py -ErrorAction SilentlyContinue) {
+        $v = & py -3 -c 'import sys; print(sys.version_info.major,sys.version_info.minor)'
+        if ($LASTEXITCODE -eq 0 -and [int]($v -split ' ')[0] -eq 3 -and [int]($v -split ' ')[1] -ge 10) { return 'py' }
+    }
+    throw 'Python 3 not found. Install Python 3.10+ and retry.'
+}
+
+# Refuse to start a second coder when an existing WMM native/legacy
+# Task Scheduler runner is enabled. Read-only inspection; never disable jobs.
+if (Get-Command Get-ScheduledTask -ErrorAction SilentlyContinue) {
+    try {
+        $Competing = @(Get-ScheduledTask -ErrorAction Stop | Where-Object {
+            $_.TaskName -match 'WMM.*(TURNKEY|Night Local AutoCode|Local AutoCoder)' -and
+            $_.State -ne 'Disabled'
+        })
+        if ($Competing.Count -gt 0) {
+            $Names = ($Competing | ForEach-Object { $_.TaskName }) -join ', '
+            throw "NATIVE_OR_LEGACY_AUTOCODE_TASK_ENABLED: $Names. Avoid two queues."
+        }
+    } catch {
+        if ($_.Exception.Message -match 'NATIVE_OR_LEGACY_AUTOCODE_TASK_ENABLED') { throw }
+        Write-Warning 'Could not fully inspect Windows Scheduled Tasks. Check for existing TURNKEY workers before proceeding.'
+    }
+}
+if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
+    throw 'Git not installed or missing from PATH.'
+}
+if (-not (Get-Command ollama -ErrorAction SilentlyContinue)) {
+    throw 'Ollama not installed or missing from PATH.'
+}
+$Python = Get-PythonExecutable
+$Arguments = @()
+if ($Python -eq 'py') { $Arguments += '-3' }
+if (-not $RepoPath -and (Test-Path $Config)) {
+    try { $RepoPath = (Get-Content $Config -Raw -Encoding UTF8 | ConvertFrom-Json).repo } catch { }
+}
+if (-not $RepoPath) {
+    $Candidates = @(
+        (Join-Path $env:USERPROFILE 'govradar-site'),
+        (Join-Path $env:USERPROFILE 'Documents\govradar-site'),
+        (Join-Path $env:USERPROFILE 'Desktop\govradar-site'),
+        (Join-Path $env:USERPROFILE 'Downloads\govradar-site')
+    )
+    $RepoPath = $Candidates | Where-Object { Test-Path (Join-Path $_ '.git') } | Select-Object -First 1
+}
+if (-not $RepoPath) {
+    try {
+        Add-Type -AssemblyName System.Windows.Forms
+        $FolderDialog = New-Object System.Windows.Forms.FolderBrowserDialog
+        $FolderDialog.Description = 'Choose the LOCAL govradar-site Git repository folder (contains .git).'
+        if ($FolderDialog.ShowDialog() -eq [System.Windows.Forms.DialogResult]::OK) {
+            $RepoPath = $FolderDialog.SelectedPath
+        }
+    } catch { }
+}
+if (-not $RepoPath) { throw 'No repository selected. Supply -RepoPath "C:\path\to\govradar-site".' }
+if (-not (Test-Path (Join-Path $RepoPath '.git'))) {
+    throw "Not a Git repository root: $RepoPath"
+}
+$RepoPath = (Resolve-Path $RepoPath).Path
+@{ repo = $RepoPath; mode = $(if ($LocalInboxOnly) {'local_inbox_only'} else {'github_approved_issues'}) } |
+    ConvertTo-Json | Set-Content -Path $Config -Encoding UTF8
+
+if ($InstallFreeModels) {
+    Write-Host 'Requesting FREE LOCAL Ollama models (network downloads, no cloud billing)...' -ForegroundColor Yellow
+    & ollama pull 'qwen2.5-coder:3b'
+    if ($LASTEXITCODE -ne 0) { throw 'Coder model download failed.' }
+    & ollama pull 'qwen2.5:3b'
+    if ($LASTEXITCODE -ne 0) { throw 'Reviewer model download failed.' }
+}
+Write-Host 'Checking Python / Git / Ollama local models...' -ForegroundColor Cyan
+& $Python @Arguments $Engine doctor --repo $RepoPath --state $State
+if ($LASTEXITCODE -ne 0) { throw 'Doctor failed. Start Ollama and install the free local models.' }
+if ($PilotOnce) {
+    Write-Host 'PILOT: testing BOTH REAL local Ollama models (not a mock)...' -ForegroundColor Cyan
+    & $Python @Arguments $Engine probe --repo $RepoPath --state $State
+    if ($LASTEXITCODE -ne 0) { throw 'REAL_OLLAMA_MODEL_PROBE_FAILED' }
+    Write-Host 'PILOT: claiming only GitHub #487, never other queue work...' -ForegroundColor Cyan
+    & $Python @Arguments $Engine once --repo $RepoPath --state $State --github-repo 'leedukyoung74-wq/govradar-site' --task-id 'GH-000487'
+    if ($LASTEXITCODE -ne 0) { throw 'REAL_AUTOCODE_PILOT_FAILED_OR_HELD' }
+    Write-Host 'PILOT: auditing the real local Git commit and changed file scope...' -ForegroundColor Cyan
+    & $Python @Arguments $Engine audit --repo $RepoPath --state $State --task-id 'GH-000487'
+    if ($LASTEXITCODE -ne 0) { throw 'REAL_AUTOCODE_PILOT_COMMIT_AUDIT_HOLD' }
+    Write-Host 'LOCAL E2E PILOT AUDIT SUCCESS. NO REMOTE PUSH OR DEPLOY.' -ForegroundColor Green
+    return
+}
+Write-Host "WMM Local AutoCoder starting. Repo: $RepoPath" -ForegroundColor Green
+Write-Host "Queue/Reports: $State" -ForegroundColor Cyan
+Write-Host 'No automatic push, merge, DNS, payments, hosting or deployment. Ctrl+C to stop.' -ForegroundColor Yellow
+$Cmd = @($Engine, 'watch', '--repo', $RepoPath, '--state', $State, '--interval', '30')
+if ($AllowUnittest) {
+    Write-Warning 'UNSAFE OPT-IN: unittest executes repository Python code as your Windows user. No OS sandbox.'
+    $Cmd += '--allow-unittest'
+}
+if (-not $LocalInboxOnly) {
+    $Cmd += @('--github-repo', 'leedukyoung74-wq/govradar-site')
+    Write-Host 'READ ONLY Github issue intake enabled for owner-authored approved JSON orders.' -ForegroundColor Cyan
+}
+& $Python @Arguments @Cmd
+if ($LASTEXITCODE -ne 0) { throw "Worker exited with code $LASTEXITCODE" }

@@ -1,0 +1,6 @@
+{
+  "id": "WMM-EXAMPLE-001",
+  "instruction": "In the specified source file, improve the reliability of one small, existing function without adding dependencies or touching any other files. Add an explanation in code comments. If no safe change is possible, return an empty edits list and allow the worker to HOLD.",
+  "allowed_files": ["tools/hazards_feed.py"],
+  "test_mode": "static"
+}
