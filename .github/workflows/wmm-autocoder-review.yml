@@ -80,6 +80,9 @@ jobs:
       - name: Windows Job Object kill-on-close smoke (NO WMM worker)
         working-directory: tools/wmm-autocoder
         run: python tools/test_windows_job_lifecycle.py
+      - name: Windows Job Object supervisor hard-kill smoke (NO WMM worker)
+        working-directory: tools/wmm-autocoder
+        run: python tools/test_windows_job_supervisor_crash.py
 
   review-zip:
     name: Build QA-gated review ZIP (NO DEPLOY)

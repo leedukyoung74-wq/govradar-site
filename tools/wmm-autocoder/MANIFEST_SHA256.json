@@ -1,6 +1,6 @@
 {
   "artifact": null,
-  "version": "0.15.0",
+  "version": "0.15.1",
   "offline_tests_passed": null,
   "synthetic_local_http_e2e_verified": false,
   "real_windows_local_ollama_verified": false,
@@ -86,7 +86,7 @@
     {
       "path": "README_KO.md",
       "bytes": 40156,
-      "sha256": "f3d988ee36eae6b71de04a2551d29a562b20c7b4080dee5c218ba4d89db0f1ab"
+      "sha256": "29a2fc944d4057096a84d997277b0b20ef8270bdaeae89eaa92a22d12df96172"
     },
     {
       "path": "REPOSITORY_BOUND_QUEUE_KO.md",
@@ -111,7 +111,7 @@
     {
       "path": "SELFTEST_RESULT.txt",
       "bytes": 174,
-      "sha256": "e4770c97c02b2bab322b5882826aa94576796b90c005e63faccda7d6f628f8be"
+      "sha256": "a6d3a493360c52f85dc688ff01ad0c20cf654b06b0f600d0d6ba6fd7ad68a1eb"
     },
     {
       "path": "START_LOCAL_INBOX_ONLY.cmd",
@@ -130,8 +130,8 @@
     },
     {
       "path": "SUPERVISED_RECOVERY_KO.md",
-      "bytes": 9450,
-      "sha256": "e483827fa51eeb5c9f3e5c3927c46956930b600595af3ce14636ab75846f5a30"
+      "bytes": 9989,
+      "sha256": "5799bb5f83f100e01c9d0bf10e8b807a883bb0fef95a5a7b83ed938b836b8fb8"
     },
     {
       "path": "VERIFY_PACKAGE_INTEGRITY.cmd",
@@ -359,6 +359,11 @@
       "sha256": "baae892e287fa69a9bae9f1fa0506cffafb8bf5a50e5b2571d3bea020cc0a46b"
     },
     {
+      "path": "tools/test_windows_job_supervisor_crash.py",
+      "bytes": 4301,
+      "sha256": "f1b1082a6a4617bf557fa1900b3e8d898ec3868262efb4eb943290d86d196630"
+    },
+    {
       "path": "tools/test_windows_real_process_tree.py",
       "bytes": 3187,
       "sha256": "1080b5e2a3c6ea8a2559e1efbb09aee3a2927117e2a61bbbb3d35b4640dc2ee6"
@@ -371,7 +376,7 @@
     {
       "path": "tools/wmm_local_autocoder.py",
       "bytes": 91096,
-      "sha256": "2eb0cbf147b350a79c8098fc74e549b916ae7f0607e6da3d3e42559da8c832bd"
+      "sha256": "29671015681a456796c7ed00c3b9834c842a712dd86ba1afbd54599afad3ca31"
     },
     {
       "path": "tools/wmm_supervisor.py",

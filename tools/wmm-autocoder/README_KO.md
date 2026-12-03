@@ -1,4 +1,4 @@
-# WMM Local AI AutoCoder v0.15.0 — Windows 감독자 프로세스 보호 검토본
+# WMM Local AI AutoCoder v0.15.1 — Windows 감독자 프로세스 보호 검토본
 
 이 버전은 감독자 비정상 종료 뒤 Python 하위 프로세스가 남는 위험을 줄이기 위해 Windows Job Object 기반 보호를 추가했습니다. JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE를 사용하지만 Popen 직후 Job에 넣는 매우 짧은 연결 경쟁 구간이 있으며, 그 경우 이전 `WORKER_LAUNCH_INTENT` 기록으로 중복 실행을 차단합니다. GitHub Windows 합성 프로세스 검증이 통과하기 전에는 검토본만 사용하십시오.
 
