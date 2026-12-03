@@ -39,3 +39,23 @@ class CandidateTests(unittest.TestCase):
         r=check()
         self.assertEqual(r["candidate_sha256"],digest(CAND))
         self.assertEqual(r["diff_sha256"],digest(r["diff"]))
+
+    def test_compile_context_errors(self):
+        for text in ("return 1\n","break\n","continue\n","nonlocal x\n"):
+            with self.subTest(text=text),self.assertRaises(SyntaxError): check(text)
+    def test_diff_header_like_lines_counted(self):
+        with self.assertRaises(ValueError): check(CAND+"++ x\n"*201)
+        r=check(CAND+"++ x\n-- x\n")
+        self.assertEqual(r["changed_lines"],4)
+    def test_top_level_interface_changes(self):
+        for text in ("def answer(x):\n    return x\n","async def answer():\n    return 2\n","class answer:\n    pass\n"):
+            with self.subTest(text=text):
+                r=check(text)
+                self.assertEqual(r["status"],"HOLD_INTERFACE_CHANGE")
+                self.assertEqual(r["changed_top_level_interfaces"],["answer"])
+                self.assertFalse(r["apply_authorized"])
+    def test_windows_line_endings(self):
+        r=check(CAND.replace("\n","\r\n"),baseline=BASE.replace("\n","\r\n"),
+                expected_baseline_sha256=digest(BASE.replace("\n","\r\n")))
+        self.assertEqual(r["changed_lines"],2)
+        self.assertTrue(r["compiled_without_execution"])
