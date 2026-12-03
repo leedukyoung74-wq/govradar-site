@@ -10,24 +10,24 @@
     "total": 216,
     "sovereign": 193,
     "special_regions": 23,
-    "country_candidates": 163,
+    "country_candidates": 164,
     "region_candidates": 2,
     "connector_verified": 0
   },
   "states": {
     "ACCESS_HOLD": 21,
-    "PRIOR_LIST_READBACK": 32,
-    "LIST_READBACK": 21,
-    "PARTIAL_LIST_READBACK": 10,
+    "PRIOR_LIST_READBACK": 31,
+    "LIST_READBACK": 22,
+    "PARTIAL_LIST_READBACK": 11,
     "HISTORICAL_2014_ONLY": 6,
-    "HISTORICAL_REGISTER_HOLD": 9,
-    "NOT_RESEARCHED": 12,
+    "HISTORICAL_REGISTER_HOLD": 8,
+    "NOT_RESEARCHED": 7,
     "DATE_OR_VERSION_REVIEW": 15,
     "DISCOVERED": 38,
     "PARTIAL_ROUTE": 31,
     "NATIONAL_REGISTER_UNRESOLVED": 5,
     "AUTHORITY_ONLY": 3,
-    "PARENT_ROUTE_LEAD": 13
+    "PARENT_ROUTE_LEAD": 18
   },
   "policy": {
     "candidate_definition": "Existing batch convention; includes access and partial holds. Not verified completeness.",
@@ -699,18 +699,20 @@
       "kind": "sovereign",
       "name_ko": "모로코",
       "name_en": "Morocco",
-      "candidate": false,
+      "candidate": true,
       "source_urls": [
-        "https://www.bkam.ma/fr/content/download/828688/9035256/Rapport%20DSB%202024.pdf"
+        "https://www.sgfg.ma/fr/garantie-des-depots/liste-des-banques-membres",
+        "https://www.sgfg.ma/ar/%D9%84%D8%A7%D8%A6%D8%AD%D8%A9-%D8%A7%D9%84%D8%A8%D9%86%D9%88%D9%83-%D8%A7%D9%84%D9%85%D9%86%D8%AE%D8%B1%D8%B7%D8%A9/%D9%86%D8%B8%D8%A7%D9%85-%D8%B6%D9%85%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9",
+        "https://sgfg.ma/fr/foire-aux-question"
       ],
-      "evidence_status": "HISTORICAL_REGISTER_HOLD",
-      "batch": 21,
+      "evidence_status": "PARTIAL_LIST_READBACK",
+      "batch": 22,
       "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
       "publish_allowed": false,
-      "notes": "Search-only evidence again locates 2024 supervisory report appendix; no newer official register obtained. PDF not opened or visually inspected in batch21; no fresh count.",
+      "notes": "FR and AR official deposit insurance lists directly read and manually compared: 16 conventional-category and 5 participatory banks, same 21 displayed names in same order. FAQ states membership compulsory for authorized credit institutions. List as-of unspecified; coverage is deposit guarantee, not full legal register. Preserve raw SABADEL spelling without inferring legal identity.",
       "reviewed_on": "2026-12-03",
       "source_as_of": null
     },
@@ -1331,17 +1333,20 @@
       "name_en": "Kyrgyzstan",
       "candidate": true,
       "source_urls": [
+        "https://www.nbkr.kg/index1.jsp?item=71&lang=RUS",
         "https://nbkr.kg/printver.jsp?item=71&lang=ENG"
       ],
       "authority_group": null,
-      "evidence_status": "PRIOR_LIST_READBACK",
-      "batch": 7,
-      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491#issuecomment-7367273020",
-      "notes": "Transcribed from prior research log; not independently re-fetched in batch 11.",
+      "evidence_status": "LIST_READBACK",
+      "batch": 22,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
+      "notes": "Russian official HTML directly read, commercial bank section and separate licence register explicitly as at 2026-12-01; 26 commercial-bank rows numbered 1–26. Prior English 2026-11-02 discrepancy documented in batch07; use distinct snapshot dates. Footnote: EcoIslamicBank licence 01-ИБ issued 2025-06-03 replacing 040 dated 2017-06-22 on conversion to Islamic bank. Preserve Unicode identifiers and predecessor. No personal contacts retained.",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "reviewed_on": "2026-12-03",
+      "source_as_of": "2026-12-01"
     },
     {
       "id": "LA",
@@ -3864,12 +3869,20 @@
       "name_ko": "쿠르디스탄 지역",
       "name_en": "Kurdistan Region",
       "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
+      "source_urls": [
+        "https://cbi.iq/page/113"
+      ],
+      "evidence_status": "PARENT_ROUTE_LEAD",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Direct Arabic CBI Islamic bank table shows Erbil rows 3 and 8 with explicit licence number/date fields. Table also contains liquidation and judicial custody status rows elsewhere; do not interpret all rows as active. Two examples are not a complete regional register. Exclude personal officers/contact details; no transaction clearance.",
+      "batch": 22,
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
+      "parent_route": "IQ"
     },
     {
       "id": "TZ-ZAN",
@@ -4084,12 +4097,21 @@
       "name_ko": "아소르스 자치지역",
       "name_en": "Azores",
       "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
+      "source_urls": [
+        "https://clientebancario.bportugal.pt/en/contactos",
+        "https://clientebancario.bportugal.pt/en/institutions"
+      ],
+      "evidence_status": "PARENT_ROUTE_LEAD",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Direct Banco de Portugal official contact page identifies Azores regional delegation and banking account database service. This is authority service presence, not bank or branch list; national register route from batch03; region-wide licence completeness unresolved.",
+      "batch": 22,
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
+      "parent_route": "PT"
     },
     {
       "id": "PT-30",
@@ -4098,12 +4120,21 @@
       "name_ko": "마데이라 자치지역",
       "name_en": "Madeira",
       "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
+      "source_urls": [
+        "https://clientebancario.bportugal.pt/en/contactos",
+        "https://clientebancario.bportugal.pt/en/institutions"
+      ],
+      "evidence_status": "PARENT_ROUTE_LEAD",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Direct Banco de Portugal identifies Madeira regional delegation and banking account database service. Not a bank branch list or separate regulator; national register route from batch03; no current regional bank count.",
+      "batch": 22,
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
+      "parent_route": "PT"
     },
     {
       "id": "ES-PV",
@@ -4112,12 +4143,21 @@
       "name_ko": "바스크 자치지방",
       "name_en": "Basque Country",
       "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
+      "source_urls": [
+        "https://www.bde.es/wbe/es/punto-informacion/contenidos/registros/registro-oficinas-entidades-supervisadas/",
+        "https://www.bde.es/webbe/es/estadisticas/temas/instituciones-financieras.html"
+      ],
+      "evidence_status": "PARENT_ROUTE_LEAD",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Direct Banco de España registry help: public-facing offices searchable by institution, province, postcode, municipality and reference date; Excel/PDF report options. Regional statistics index also offers geographical office table. Actual Basque regional export not downloaded; national licence is distinct from office geography.",
+      "batch": 22,
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
+      "parent_route": "ES"
     },
     {
       "id": "ES-CT",
@@ -4126,12 +4166,21 @@
       "name_ko": "카탈루냐",
       "name_en": "Catalonia",
       "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
+      "source_urls": [
+        "https://www.bde.es/wbe/es/punto-informacion/contenidos/registros/registro-oficinas-entidades-supervisadas/",
+        "https://www.bde.es/webbe/es/estadisticas/temas/instituciones-financieras.html"
+      ],
+      "evidence_status": "PARENT_ROUTE_LEAD",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Direct Banco de España registry and statistics help; regional office search/export available. Actual Catalonia regional export not downloaded, no current regional office count verified. Not independent licence jurisdiction.",
+      "batch": 22,
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
+      "parent_route": "ES"
     },
     {
       "id": "GB-SCT",
@@ -4232,7 +4281,7 @@
       "publish_allowed": false
     }
   ],
-  "revision": 11,
-  "last_batch": 21,
-  "previous_blob": "76bd684abc5757fcfda9d1db1fc4222cb0242982"
+  "revision": 12,
+  "last_batch": 22,
+  "previous_blob": "a826124d8a139ee3a4858197dec5da211755efba"
 }
