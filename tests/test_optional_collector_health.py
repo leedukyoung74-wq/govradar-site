@@ -1,5 +1,6 @@
 """Offline regression for honest optional-collector and provider flags."""
 import importlib.util
+import datetime as dt
 import json
 import os
 from pathlib import Path
@@ -116,6 +117,45 @@ class CollectorHealthTests(unittest.TestCase):
             fail=subprocess.run([sys.executable,str(SCRIPT),"gate",str(out)],
                                 capture_output=True,text=True,timeout=5)
             self.assertEqual(fail.returncode,1)
+
+    def test_collection_clock_is_separate_from_success_flags(self):
+        now=dt.datetime(2026,12,3,3,tzinfo=dt.timezone.utc)
+        with tempfile.TemporaryDirectory() as tmp:
+            fixtures(tmp)
+            for group,(rel,parent,names) in MOD.PROVIDER_FEEDS.items():
+                p=Path(tmp)/rel
+                doc=json.loads(p.read_text(encoding="utf-8"))
+                for info in doc[parent].values():
+                    info["last_ok" if group=="official" else "at"]="2026-12-03T09:00" if group=="official" else "2026-12-03T00:00Z"
+                p.write_text(json.dumps(doc),encoding="utf-8")
+            r=MOD.report(events(),tmp,now=now)
+            self.assertEqual(r["collection_clock_state"],"WITHIN_AGE_LIMIT")
+            self.assertEqual(r["provider_collection_clock"]["official.usgs"]["age_seconds"],10800)
+            self.assertFalse(r["source_freshness_verified"])
+            p=Path(tmp)/"hz/official.json"
+            doc=json.loads(p.read_text(encoding="utf-8"))
+            doc["sources"]["eonet"]["last_ok"]="2026-11-30T09:00"
+            p.write_text(json.dumps(doc),encoding="utf-8")
+            r=MOD.report(events(),tmp,now=now)
+            self.assertEqual(r["state"],"PASS") # flag-only result, not freshness
+            self.assertEqual(r["collection_clock_state"],"STALE")
+            self.assertEqual(r["stale_collection_sources"],["official.eonet"])
+
+    def test_collection_clock_missing_invalid_future(self):
+        now=dt.datetime(2026,12,3,3,tzinfo=dt.timezone.utc)
+        for raw in (None,"bad","2026-12-04T00:00Z","2026-12-03T00:00"):
+            self.assertEqual(MOD.collection_clock({"at":raw},"econ",now)["status"],"UNKNOWN")
+        self.assertEqual(MOD.report(events(),None,now=now)["collection_clock_state"],"UNKNOWN")
+
+    def test_gate_rejects_substituted_provider_id(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            fixtures(tmp)
+            r=MOD.report(events(),tmp)
+            r["provider_status_only"].pop("official.eonet")
+            r["provider_status_only"]["unregistered.provider"]="PASS"
+            p=Path(tmp)/"report.json"
+            p.write_text(json.dumps(r),encoding="utf-8")
+            self.assertEqual(MOD.main(["gate",str(p)]),1)
 
     def test_workflow_preserves_publication_then_fails_on_degradation(self):
         s=(ROOT/".github"/"workflows"/"feeds.yml").read_text(encoding="utf-8")

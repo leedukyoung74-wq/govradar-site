@@ -20,7 +20,9 @@ def kst_stamp(value):
         return ""
     if not isinstance(value, str):
         raise ValueError("invalid official feed timestamp")
-    dt.datetime.strptime(value, "%Y-%m-%dT%H:%M")
+    parsed=dt.datetime.strptime(value, "%Y-%m-%dT%H:%M")
+    if parsed.strftime("%Y-%m-%dT%H:%M") != value:
+        raise ValueError("noncanonical official timestamp")
     return value
 
 
@@ -45,26 +47,44 @@ def merge(remote, collected):
     for source, status in collected["sources"].items():
         if not isinstance(status, dict):
             raise ValueError("invalid source status")
+        remote_status = remote["sources"].get(source)
+        if remote_status is not None and not isinstance(remote_status, dict):
+            raise ValueError("invalid remote source status")
+        previous = remote_status or {}
+        remote_ok = kst_stamp(previous.get("last_ok"))
+        daily_ok = kst_stamp(status.get("last_ok"))
         if source == "usgs":
-            remote_status = remote["sources"].get(source) or {}
-            if not isinstance(remote_status, dict):
-                raise ValueError("invalid remote USGS status")
-            remote_seen = max(kst_stamp(remote.get("usgs_fast_checked")),
-                              kst_stamp(remote_status.get("last_ok")))
-            daily_seen = max(kst_stamp(collected.get("usgs_fast_checked")),
-                             kst_stamp(status.get("last_ok")))
-            use_daily = daily_seen > remote_seen
+            # The heartbeat describes an attempt; it cannot select data by itself.
+            remote_seen = max(kst_stamp(remote.get("usgs_fast_checked")), remote_ok, remote_checked if previous.get("ok") is False else "")
+            daily_seen = max(kst_stamp(collected.get("usgs_fast_checked")), daily_ok, daily_checked if status.get("ok") is False else "")
+            use_daily = daily_seen > remote_seen or remote_status is None
         else:
-            use_daily = new_daily or source not in remote["sources"]
+            use_daily = new_daily or remote_status is None
 
-        if use_daily:
-            result["sources"][source] = copy.deepcopy(status)
-            if source in collected["items"]:
+        # Pick attempt status and last successful payload independently. A failed
+        # daily poll may have retained an old local copy while the remote fast
+        # publisher obtained a newer result. Never replace that newer payload.
+        newer_payload = daily_ok > remote_ok or remote_status is None
+        if newer_payload:
+            if source != "swpc":
+                if not isinstance(collected["items"].get(source), list):
+                    raise ValueError(f"invalid or missing items for {source}")
                 result["items"][source] = copy.deepcopy(collected["items"][source])
-            elif source != "swpc":
-                raise ValueError(f"missing items for {source}")
-            if source == "swpc":
+            else:
                 result["space"] = copy.deepcopy(collected.get("space"))
+        if use_daily or newer_payload:
+            chosen = copy.deepcopy(status if use_daily else previous)
+            data_status = status if newer_payload else previous
+            chosen["last_ok"] = data_status.get("last_ok")
+            if "n" in data_status:
+                chosen["n"] = data_status["n"]
+            # An older success cannot supersede newer known-good evidence.
+            # Ambiguous status is deliberately not promoted to success.
+            if use_daily and status.get("ok") is True and daily_ok < remote_ok:
+                chosen["ok"] = previous.get("ok")
+                for key in ("err", "http_status"):
+                    if key in previous: chosen[key] = previous[key]
+            result["sources"][source] = chosen
     # Never erase a fast-update heartbeat during a slower daily collection.
     result["usgs_fast_checked"] = max(
         kst_stamp(remote.get("usgs_fast_checked")),
@@ -77,8 +97,10 @@ def write_atomic(path, result):
     fd, temp = tempfile.mkstemp(prefix=".govradar-merge-", suffix=".json", dir=path.parent)
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as out:
-            json.dump(result, out, ensure_ascii=False, separators=(",", ":"))
+            json.dump(result, out, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
             out.write("\n")
+            out.flush()
+            os.fsync(out.fileno())
         os.replace(temp, path)
     finally:
         if os.path.exists(temp):

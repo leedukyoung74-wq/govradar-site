@@ -37,6 +37,22 @@ def research_day(value, envelope_day):
     return day
 
 
+def translated_record(row):
+    """Mirror tr_import.py's public translation fields for no-change detection."""
+    return {
+        "summary": row["s"],
+        "leader": row["l"],
+        "agenda": row["a"],
+        "needs": row["n"],
+        "biz": [
+            dict({"title": title},
+                 **({"why": row["w"][i]} if i < len(row.get("w") or []) and row["w"][i] else {}),
+                 **({"target": row["t"][i]} if i < len(row.get("t") or []) and row["t"][i] else {}))
+            for i, title in enumerate(row["b"])
+        ],
+    }
+
+
 def apply_row(iso, value, tr, day):
     if not re.fullmatch(r"[A-Z]{2}(?:-[A-Z0-9]{2,6})?", iso):
         raise ValueError("INVALID_ISO")
@@ -52,7 +68,10 @@ def apply_row(iso, value, tr, day):
         raise ValueError("MISSING_BASE_RECORD")
     existing = json.loads(current.read_text(encoding="utf-8"))
     old = existing.get("updated") or ""
-    if old and datetime.date.fromisoformat(old) >= datetime.date.fromisoformat(day):
+    # A second verified update on the same day may contain new facts.
+    # Strictly newer dates are protected; equality is resolved by the importer's
+    # substantive-content comparison to avoid date-only refreshes.
+    if old and datetime.date.fromisoformat(old) > datetime.date.fromisoformat(day):
         return "SKIPPED_SAME_OR_NEWER"
     targets = [current] + [Path(ROOT) / "src" / "i18n_data" / lang / (iso + ".json") for lang in LANGS]
     backups = {p: p.read_bytes() if p.exists() else None for p in targets}
@@ -60,12 +79,36 @@ def apply_row(iso, value, tr, day):
         with tempfile.TemporaryDirectory() as t:
             a = Path(t) / "d1.json"
             a.write_text(json.dumps({iso:value}, ensure_ascii=False), encoding="utf-8")
-            subprocess.run([sys.executable, os.path.join(ROOT, "tools", "country_import.py"), str(a)], check=True, env={**os.environ, "CI_DATE": day}, stdout=subprocess.DEVNULL)
+            importer = subprocess.run(
+                [sys.executable, os.path.join(ROOT, "tools", "country_import.py"), str(a)],
+                check=True, env={**os.environ, "CI_DATE": day},
+                stdout=subprocess.PIPE, text=True)
+            # Preserve the country update timestamp when there is no genuine
+            # national fact change, but still allow real corrected translations.
+            skipped = f"{iso} SKIP_NO_SUBSTANTIVE_CHANGE" in (getattr(importer, "stdout", "") or "").splitlines()
+            if skipped:
+                translation_diff = False
+                for lang in LANGS:
+                    prior = targets[1 + LANGS.index(lang)]
+                    try:
+                        actual = json.loads(prior.read_text(encoding="utf-8")) if prior.exists() else None
+                    except (ValueError, OSError, UnicodeError):
+                        actual = None
+                    if actual != translated_record(tr[lang][iso]):
+                        translation_diff = True
+                        break
+                if not translation_diff:
+                    return "SKIPPED_NO_SUBSTANTIVE_CHANGE"
             for lang in LANGS:
                 b = Path(t) / ("tr_" + lang + ".json")
                 b.write_text(json.dumps({iso:tr[lang][iso]}, ensure_ascii=False), encoding="utf-8")
                 subprocess.run([sys.executable, os.path.join(ROOT, "tools", "tr_import.py"), lang, str(b)], check=True, stdout=subprocess.DEVNULL)
-            if json.loads(current.read_text(encoding="utf-8")).get("updated") != day:
+            refreshed = json.loads(current.read_text(encoding="utf-8"))
+            if skipped:
+                # Translating does not renew the official-country evidence date.
+                if refreshed.get("updated") != old:
+                    raise ValueError("TRANSLATION_ONLY_CHANGED_COUNTRY_DATE")
+            elif refreshed.get("updated") != day:
                 raise ValueError("LOCAL_READBACK_MISMATCH")
     except Exception:
         for target, data in backups.items():
@@ -74,7 +117,7 @@ def apply_row(iso, value, tr, day):
             else:
                 target.write_bytes(data)
         raise
-    return "APPLIED_LOCAL"
+    return "TRANSLATION_ONLY_APPLIED" if skipped else "APPLIED_LOCAL"
 
 
 def save(d1p, trp):

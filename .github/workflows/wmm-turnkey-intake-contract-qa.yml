@@ -1,0 +1,117 @@
+name: WMM TURNKEY intake contract QA (NO DEPLOY)
+on:
+  pull_request:
+    paths:
+      - 'tools/wmm_turnkey_intake.py'
+      - 'tools/wmm_model_policy.py'
+      - 'docs/wmm_ai_license_observations_20261203.json'
+      - 'tools/wmm_model_discovery.py'
+      - 'docs/wmm_ai_discovery_seed_20261203.json'
+      - 'tools/wmm_public_model_collect.py'
+      - 'tools/wmm_ollama_inventory.py'
+      - 'tools/wmm_registry_manifest.py'
+      - 'tools/wmm_fdic_failures.py'
+      - 'tools/wmm_financial_scope.py'
+      - 'tools/wmm_editorial_freshness.py'
+      - 'tests/test_wmm_editorial_freshness.py'
+      - 'tests/test_wmm_financial_scope.py'
+      - 'src/countries_meta.json'
+      - 'src/regions.json'
+      - 'tools/wmm_sec_distress_review.py'
+      - 'tests/test_wmm_sec_distress_review.py'
+      - 'tests/test_wmm_fdic_failures.py'
+      - 'docs/wmm_financial_radar_seed_20261203.json'
+      - 'tests/test_wmm_registry_manifest.py'
+      - 'tools/wmm_ollama_probe.py'
+      - 'tools/wmm_candidate_inspection.py'
+      - 'tools/wmm_local_repair_trial.py'
+      - 'tools/wmm_fixture_oracle.py'
+      - 'tools/wmm_local_review_trial.py'
+      - 'tools/wmm_local_diagnostic.py'
+      - 'tools/wmm_diagnostic_receipt.py'
+      - 'tests/test_wmm_diagnostic_receipt.py'
+      - 'tools/wmm_diagnostic_package.py'
+      - 'tests/test_wmm_diagnostic_package.py'
+      - 'tests/test_wmm_local_diagnostic.py'
+      - 'tests/test_wmm_local_review_trial.py'
+      - 'tests/test_wmm_fixture_oracle.py'
+      - 'tests/test_wmm_local_repair_trial.py'
+      - 'tests/test_wmm_candidate_inspection.py'
+      - 'tests/test_wmm_ollama_probe.py'
+      - 'tests/test_wmm_ollama_inventory.py'
+      - 'tests/test_wmm_public_model_collect.py'
+      - 'tools/wmm_model_benchmark.py'
+      - 'tests/test_wmm_model_benchmark.py'
+      - 'tests/test_wmm_model_discovery.py'
+      - 'tests/test_wmm_model_policy.py'
+      - 'tests/test_wmm_turnkey_intake.py'
+      - 'docs/WMM_TURNKEY_INTAKE_V03_KO.md'
+      - '.github/workflows/wmm-turnkey-intake-contract-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate stateless intake contract
+        run: python -m unittest discover -s tests -p test_wmm_turnkey_intake.py -v
+      - name: Validate offline model selection policy
+        run: python -m unittest discover -s tests -p test_wmm_model_policy.py -v
+      - name: Validate discovery ledger
+        run: python -m unittest discover -s tests -p test_wmm_model_discovery.py -v
+      - name: Validate benchmark evidence aggregation
+        run: python -m unittest discover -s tests -p test_wmm_model_benchmark.py -v
+      - name: Validate public discovery collector offline
+        run: python -m unittest discover -s tests -p test_wmm_public_model_collect.py -v
+      - name: Validate local model inventory offline
+        run: python -m unittest discover -s tests -p test_wmm_ollama_inventory.py -v
+      - name: Validate local smoke probe offline
+        run: python -m unittest discover -s tests -p test_wmm_ollama_probe.py -v
+      - name: Validate candidate inspection offline
+        run: python -m unittest discover -s tests -p test_wmm_candidate_inspection.py -v
+      - name: Validate local repair trial offline
+        run: python -m unittest discover -s tests -p test_wmm_local_repair_trial.py -v
+      - name: Validate fixture behavioral oracle offline
+        run: python -m unittest discover -s tests -p test_wmm_fixture_oracle.py -v
+      - name: Validate integrated fixture review offline
+        run: python -m unittest discover -s tests -p test_wmm_local_review_trial.py -v
+      - name: Validate unified local diagnostic offline
+        run: python -m unittest discover -s tests -p test_wmm_local_diagnostic.py -v
+      - name: Validate diagnostic package builder offline
+        run: python -m unittest discover -s tests -p test_wmm_diagnostic_package.py -v
+      - name: Validate diagnostic receipts offline
+        run: python -m unittest discover -s tests -p test_wmm_diagnostic_receipt.py -v
+      - name: Validate registry manifest comparison offline
+        run: python -m unittest discover -s tests -p test_wmm_registry_manifest.py -v
+      - name: Validate financial radar offline
+        run: python -m unittest discover -s tests -p test_wmm_fdic_failures.py -v
+      - name: Validate SEC distress disclosure classification offline
+        run: python -m unittest discover -s tests -p test_wmm_sec_distress_review.py -v
+      - name: Validate exact 216 jurisdiction financial scope
+        run: |
+          python -m unittest discover -s tests -p test_wmm_financial_scope.py -v
+          python tools/wmm_financial_scope.py --root . > "$RUNNER_TEMP/wmm-financial-scope.json"
+      - name: Validate 216 jurisdiction editorial freshness audit
+        run: |
+          python -m unittest discover -s tests -p test_wmm_editorial_freshness.py -v
+          python tools/wmm_editorial_freshness.py --root . > "$RUNNER_TEMP/wmm-editorial-freshness.json"
+      - name: Syntax check
+        run: python -m py_compile tools/wmm_turnkey_intake.py tools/wmm_model_policy.py tools/wmm_model_discovery.py tools/wmm_model_benchmark.py tools/wmm_public_model_collect.py tools/wmm_ollama_inventory.py tools/wmm_ollama_probe.py tools/wmm_candidate_inspection.py tools/wmm_local_repair_trial.py tools/wmm_fixture_oracle.py tools/wmm_local_review_trial.py tools/wmm_local_diagnostic.py tools/wmm_diagnostic_package.py tools/wmm_diagnostic_receipt.py tools/wmm_registry_manifest.py tools/wmm_fdic_failures.py tools/wmm_sec_distress_review.py tools/wmm_financial_scope.py tools/wmm_editorial_freshness.py
+      - name: Build diagnostic-only ZIP from tested checkout
+        shell: bash
+        run: python tools/wmm_diagnostic_package.py --commit "$(git rev-parse HEAD)" --output "$RUNNER_TEMP/WMM_LOCAL_AI_DIAGNOSTIC.zip"
+      - name: Retain diagnostic package for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: WMM-local-ai-diagnostic
+          path: ${{ runner.temp }}/WMM_LOCAL_AI_DIAGNOSTIC.zip
+          retention-days: 7
+          if-no-files-found: error

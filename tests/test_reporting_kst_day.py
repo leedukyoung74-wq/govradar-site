@@ -70,7 +70,8 @@ class KstReportingClockTests(unittest.TestCase):
         current_alert={"date":"2026-11-27","t":"UTC-today","src":"demo"}
         def fake_load(p):
             return {"feeds/tenders.json":{"items":[item]},
-                    "hz/official.json":{"items":{"obs":[future_alert,current_alert]}},
+                    "hz/official.json":{"items":{"obs":[future_alert,current_alert]},
+                                        "sources":{"obs":{"ok":True,"last_ok":"2026-11-28T06:00"}}},
                     "feeds/sources_status.json":{}}.get(p,{})
         with mock.patch.object(t,"NOW",now),mock.patch.object(t,"load",side_effect=fake_load),mock.patch.object(t,"is_open",return_value=True),mock.patch.object(t,"DLs",return_value="open"):
             result=t.build()
@@ -85,7 +86,14 @@ class KstReportingClockTests(unittest.TestCase):
         self.assertIn("today = reporting_day().isoformat()",s)
         t=(ROOT/"tools"/"feed_today.py").read_text(encoding="utf-8")
         self.assertIn("today = reporting_day(NOW).isoformat()",t)
-        self.assertIn("alert_utc_today = NOW.date().isoformat()",t)
+        # Exercise the date boundary instead of depending on a local variable name.
+        mod=load_tool("feed_today")
+        now=dt.datetime(2026,11,27,23,59,tzinfo=dt.timezone.utc)
+        source={"sources":{"obs":{"ok":True,"last_ok":"2026-11-28T08:50"}},
+                "items":{"obs":[{"date":"2026-11-28"},{"date":"2026-11-27"}]}}
+        with mock.patch.object(mod,"NOW",now):
+            alerts,_=mod.recent_hazard_alerts(source)
+        self.assertEqual([a["date"] for a in alerts],["2026-11-27"])
 
 
 if __name__ == "__main__":

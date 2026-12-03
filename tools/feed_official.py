@@ -7,7 +7,7 @@ NOAA SWPC space-weather scales.
 A source that fails keeps its last good items and is marked ok=false with its last success time,
 so the site can say "delayed" instead of showing old data as new.
 """
-import json, os, re, sys, time, urllib.error, urllib.request, datetime as dt, xml.etree.ElementTree as ET
+import json, math, os, re, sys, time, tempfile, urllib.error, urllib.request, datetime as dt, xml.etree.ElementTree as ET
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data_branch", "hz", "official.json")
@@ -17,9 +17,15 @@ NOW = dt.datetime.now(dt.timezone.utc)
 UA = {"User-Agent": "GOV-RADAR-feed/1.0 (leedukyoung74@gmail.com)"}
 
 
+MAX_RESPONSE_BYTES = 8 * 1024 * 1024
+
+
 def get(url, t=40):
     with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=t) as r:
-        return r.read()
+        raw = r.read(MAX_RESPONSE_BYTES + 1)
+    if not raw or len(raw) > MAX_RESPONSE_BYTES:
+        raise ValueError("invalid official response size")
+    return raw
 
 
 def iso_from_text(s):
@@ -90,24 +96,85 @@ def eonet():
             if exc.code not in (500, 502, 503, 504) or attempt == 2:
                 raise
             time.sleep(attempt + 1)
-    out, wf = [], []
-    for e in d["events"]:
-        k = EO.get(e["categories"][0]["id"])
-        if not k:
-            continue
-        g = e["geometry"][-1]
-        it = {"k": k, "t": e["title"], "date": g["date"][:10], "url": (e.get("sources") or [{}])[0].get("url"), "src": "NASA EONET"}
-        if g.get("type") == "Point":
-            it["x"], it["y"] = g["coordinates"][0], g["coordinates"][1]
-        (wf if k == "wildfire" else out).append(it)
-    return out[:14] + wf[:6]
+    return parse_eonet(d)
 
+
+def parse_eonet(d):
+    """Select supported categories and the newest dated geometry, not array order."""
+    events = d["events"]
+    if not isinstance(events, list):
+        raise ValueError("invalid EONET event list")
+    out, wf = [], []
+    seen = {}
+    for e in events:
+        if not isinstance(e, dict):
+            raise ValueError("invalid EONET event row")
+        if e.get("closed") is not None:
+            raise ValueError("closed EONET event in open-only response")
+        categories = e.get("categories")
+        if not isinstance(categories, list) or not categories or any(
+                not isinstance(c, dict) or "id" not in c for c in categories):
+            raise ValueError("invalid EONET categories")
+        kinds = list(dict.fromkeys(EO[c["id"]] for c in categories
+                                   if isinstance(c["id"], str) and c["id"] in EO))
+        if not kinds:
+            continue
+        title, geometries = e.get("title"), e.get("geometry")
+        if not isinstance(title, str) or not title.strip() or not isinstance(geometries, list) or not geometries:
+            raise ValueError("invalid EONET title or geometry")
+        points = []
+        for g in geometries:
+            if not isinstance(g, dict) or not isinstance(g.get("date"), str):
+                raise ValueError("invalid EONET geometry date")
+            when = dt.datetime.fromisoformat(g["date"].replace("Z", "+00:00"))
+            if when.tzinfo is None or when.utcoffset() is None or when > NOW + dt.timedelta(minutes=5):
+                raise ValueError("unverified EONET observation time")
+            if g.get("type") not in ("Point", "Polygon"):
+                raise ValueError("unsupported EONET geometry type")
+            points.append((when, g))
+        when, g = max(points, key=lambda pair: pair[0])
+        sources = e.get("sources")
+        if not isinstance(sources, list) or not sources:
+            raise ValueError("missing EONET source list")
+        urls = [v.get("url") for v in sources if isinstance(v, dict)
+                and isinstance(v.get("url"), str)
+                and v["url"].startswith(("https://", "http://"))]
+        if not urls:
+            raise ValueError("missing EONET source URL")
+        k = kinds[0]
+        it = {"k": k, "categories": kinds, "t": title.strip(),
+              "date": when.astimezone(dt.timezone.utc).date().isoformat(),
+              "observed_at": when.astimezone(dt.timezone.utc).isoformat(),
+              "url": urls[0], "src": "NASA EONET"}
+        if g["type"] == "Point":
+            xy = g.get("coordinates")
+            if not isinstance(xy, list) or len(xy) < 2 or any(
+                    type(v) not in (int, float) or not math.isfinite(v) for v in xy[:2]):
+                raise ValueError("invalid EONET coordinates")
+            if not -180 <= xy[0] <= 180 or not -90 <= xy[1] <= 90:
+                raise ValueError("EONET coordinates outside range")
+            it["x"], it["y"] = xy[:2]
+        event_id = e.get("id")
+        if isinstance(event_id, str) and event_id:
+            it["event_id"] = event_id
+            if event_id in seen:
+                if seen[event_id] != it:
+                    raise ValueError("conflicting duplicate EONET event")
+                continue
+            seen[event_id] = it
+        (wf if k == "wildfire" else out).append(it)
+    order = lambda item: (item["observed_at"], item["t"])
+    return sorted(out, key=order, reverse=True)[:14] + sorted(wf, key=order, reverse=True)[:6]
 
 def who():
     q = "https://www.who.int/api/news/diseaseoutbreaknews?sf_culture=en&$top=8&$orderby=PublicationDateAndTime%20desc"
     d = json.loads(get(q))
     out = []
-    for v in d.get("value", []):
+    if not isinstance(d, dict) or d.get("error") is not None or not isinstance(d.get("value"), list):
+        raise ValueError("invalid WHO outbreak response")
+    for v in d["value"]:
+        if not isinstance(v, dict) or not isinstance(v.get("Title"), str) or not v["Title"].strip():
+            raise ValueError("invalid WHO outbreak row")
         date = (v.get("PublicationDateAndTime") or "")[:10]
         u = v.get("ItemDefaultUrl") or ""
         out.append({"k": "epidemic", "t": (v.get("Title") or "").strip(), "date": date,
@@ -117,28 +184,96 @@ def who():
 
 def cneos():
     d = json.loads(get("https://ssd-api.jpl.nasa.gov/cad.api?dist-max=0.05&date-min=now&date-max=%2B60&sort=dist"))
-    f = d.get("fields", [])
+    # Documented CAD API v1.5: successful zero count may omit data/fields.
+    if not isinstance(d, dict) or d.get("error") is not None:
+        raise ValueError("invalid CAD response")
+    signature = d.get("signature")
+    if not isinstance(signature, dict) or signature.get("version") != "1.5" or signature.get("source") != "NASA/JPL SBDB Close Approach Data API":
+        raise ValueError("unrecognized CAD API signature")
+    count = d.get("count")
+    if type(count) is not int or count < 0:
+        raise ValueError("invalid CAD count")
+    if count == 0:
+        if d.get("data") not in (None, []):
+            raise ValueError("CAD zero count contradicts rows")
+        return []
+    f, rows = d.get("fields"), d.get("data")
+    if not isinstance(f, list) or not all(isinstance(x, str) for x in f) or len(set(f)) != len(f) or not {"des", "cd", "dist"} <= set(f):
+        raise ValueError("invalid CAD field definitions")
+    if not isinstance(rows, list) or len(rows) != count or any(not isinstance(r, list) or len(r) != len(f) for r in rows):
+        raise ValueError("invalid CAD row count or width")
     out = []
-    for r in d.get("data", [])[:6]:
+    for r in rows[:6]:
         o = dict(zip(f, r))
-        ld = float(o["dist"]) * 389.17
-        out.append({"k": "impact", "t": f"{o['des']} — {ld:.1f} LD", "date": o["cd"][:11].strip().replace(" ", ""), "ld": round(ld, 1),
+        if not isinstance(o["des"], str) or not o["des"].strip() or not isinstance(o["cd"], str):
+            raise ValueError("invalid CAD designation or date")
+        when = dt.datetime.strptime(o["cd"], "%Y-%b-%d %H:%M")
+        distance = float(o["dist"])
+        if not math.isfinite(distance) or not 0 <= distance <= 0.05:
+            raise ValueError("invalid CAD approach distance")
+        ld = distance * 389.17
+        # Preserve the legacy UI category for compatibility; never claim impact.
+        out.append({"k": "impact", "is_impact_warning": False, "event_type": "close_approach",
+                    "t": f"{o['des']} — {ld:.1f} LD", "date": when.date().isoformat(),
+                    "date_time_scale": "TDB", "ld": round(ld, 1),
                     "url": "https://cneos.jpl.nasa.gov/ca/", "src": "NASA JPL"})
     return out
 
 
 def swpc():
     d = json.loads(get("https://services.swpc.noaa.gov/products/noaa-scales.json"))
-    c = d.get("0", {})
-    return {"r": "R" + str(c.get("R", {}).get("Scale") or 0), "s": "S" + str(c.get("S", {}).get("Scale") or 0), "g": "G" + str(c.get("G", {}).get("Scale") or 0),
-            "url": "https://www.swpc.noaa.gov/"}
+    if not isinstance(d, dict) or not isinstance(d.get("0"), dict):
+        raise ValueError("missing current SWPC scales")
+    c = d["0"]
+    scales = {}
+    for name in ("R", "S", "G"):
+        entry = c.get(name)
+        scale = entry.get("Scale") if isinstance(entry, dict) else None
+        if type(scale) is int and 0 <= scale <= 5:
+            value = str(scale)
+        elif isinstance(scale, str) and re.fullmatch("[0-5]", scale):
+            value = scale
+        else:
+            raise ValueError("missing or invalid SWPC scale")
+        scales[name.lower()] = name + value
+    return {**scales, "url": "https://www.swpc.noaa.gov/"}
+
+
+def load_previous():
+    # A missing file is an initial run. A corrupt existing file is not.
+    try:
+        with open(OUT, encoding="utf-8") as fp:
+            old = json.load(fp)
+    except FileNotFoundError:
+        return {"sources": {}, "items": {}}
+    if not isinstance(old, dict) or not isinstance(old.get("sources"), dict) or not isinstance(old.get("items"), dict):
+        raise ValueError("invalid previous official snapshot")
+    if any(not isinstance(v, dict) for v in old["sources"].values()):
+        raise ValueError("invalid previous source status")
+    if any(not isinstance(v, list) for v in old["items"].values()):
+        raise ValueError("invalid previous source items")
+    return old
+
+
+def save_snapshot(res):
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    tmp = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8",
+                                         dir=os.path.dirname(OUT), delete=False) as fp:
+            tmp = fp.name
+            json.dump(res, fp, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+            fp.flush()
+            os.fsync(fp.fileno())
+        os.replace(tmp, OUT)
+        tmp = None
+    finally:
+        if tmp is not None:
+            os.unlink(tmp)
 
 
 def main():
-    try:
-        old = json.load(open(OUT))
-    except Exception:
-        old = {"sources": {}, "items": {}}
+    old = load_previous()
     stamp = NOW.astimezone(KST).strftime("%Y-%m-%dT%H:%M")
     res = {"v": 1, "checked": stamp, "sources": {}, "items": {}, "space": old.get("space")}
     # The fast USGS publisher owns this independent heartbeat. A daily
@@ -150,6 +285,10 @@ def main():
         prev = old.get("sources", {}).get(name, {})
         try:
             data = fn()
+            if name == "swpc" and not isinstance(data, dict):
+                raise ValueError("invalid space weather payload")
+            if name != "swpc" and (not isinstance(data, list) or any(not isinstance(x, dict) for x in data)):
+                raise ValueError("invalid official source payload")
             if name == "swpc":
                 res["space"] = data
             else:
@@ -158,10 +297,16 @@ def main():
         except Exception as e:
             if name != "swpc":
                 res["items"][name] = old.get("items", {}).get(name, [])
-            res["sources"][name] = {"ok": False, "last_ok": prev.get("last_ok"), "err": type(e).__name__, "n": prev.get("n", 0)}
-            print(f"{name} failed: {e}", file=sys.stderr)
-    os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    json.dump(res, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
+            error_status = {"ok": False, "last_ok": prev.get("last_ok"),
+                            "err": type(e).__name__, "n": prev.get("n", 0)}
+            # The generic HTTPError label cannot distinguish 403/429 from
+            # upstream 5xx. Record only the status code, never URL credentials
+            # or response-body text. Old verified items remain retained.
+            if isinstance(e, urllib.error.HTTPError):
+                error_status["http_status"] = int(e.code)
+            res["sources"][name] = error_status
+            print(f"{name} failed: {type(e).__name__}" + (f" HTTP {e.code}" if isinstance(e, urllib.error.HTTPError) else ""), file=sys.stderr)
+    save_snapshot(res)
     ok = sum(1 for s in res["sources"].values() if s["ok"])
     print(f"official feed: {ok}/6 sources ok, " + ", ".join(f"{k} {v['n']}" for k, v in res["sources"].items()))
 

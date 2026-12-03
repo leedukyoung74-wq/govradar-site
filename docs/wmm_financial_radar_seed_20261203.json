@@ -1,0 +1,253 @@
+{
+  "schema": "WMM_FINANCIAL_RADAR_SEED_V1",
+  "observed_date": "2026-12-03",
+  "coverage": "INITIAL_DATED_EVIDENCE_NOT_LIVE",
+  "source_registry": [
+    {
+      "id": "fdic_closed",
+      "country": "US",
+      "scope": "bank_closures",
+      "url": "https://www.fdic.gov/bank-failures/failed-bank-list",
+      "mode": "CSV_ADAPTER_UNVERIFIED",
+      "cadence_target_minutes": 60
+    },
+    {
+      "id": "fdic_bankfind",
+      "country": "US",
+      "scope": "bank_financial_reports_and_resolution",
+      "url": "https://api.fdic.gov/banks/docs/",
+      "mode": "DOCUMENTED_ONLY",
+      "cadence_target_minutes": 1440
+    },
+    {
+      "id": "sec_edgar",
+      "country": "US",
+      "scope": "issuer_disclosures_8k_1_03_2_04",
+      "url": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+      "mode": "DOCUMENTED_ONLY",
+      "cadence_target_minutes": 60
+    },
+    {
+      "id": "kr_dart",
+      "country": "KR",
+      "scope": "issuer_disclosures",
+      "url": "https://opendart.fss.or.kr/guide/detail.do?apiGrpCd=DS001&apiId=2019001",
+      "mode": "KEY_REQUIRED_NOT_CONNECTED",
+      "cadence_target_minutes": 60
+    },
+    {
+      "id": "kr_fsc",
+      "country": "KR",
+      "scope": "supervision_resolution",
+      "url": "https://www.fsc.go.kr/",
+      "mode": "RESEARCH_TARGET",
+      "cadence_target_minutes": 60
+    },
+    {
+      "id": "bis_cbdc",
+      "country": null,
+      "scope": "aggregate_survey",
+      "url": "https://www.bis.org/publications/paper-159-advancing-tandem-results-2024-bis-survey-central-bank-digital-currencies-and-crypto",
+      "mode": "DATED_REPORT",
+      "cadence_target_minutes": 4320
+    },
+    {
+      "id": "ecb_cbdc",
+      "country": null,
+      "scope": "euro_area_project",
+      "url": "https://www.ecb.europa.eu/euro/digital_euro/progress/html/index.en.html",
+      "mode": "DATED_REPORT",
+      "cadence_target_minutes": 4320
+    },
+    {
+      "id": "bok_cbdc",
+      "country": "KR",
+      "scope": "wholesale_pilot",
+      "url": "https://www.bok.or.kr/eng/bbs/E0000654/view.do?menuNo=400048&nttId=10095216",
+      "mode": "DATED_REPORT",
+      "cadence_target_minutes": 4320
+    },
+    {
+      "id": "boe_cbdc",
+      "country": "GB",
+      "scope": "retail_design",
+      "url": "https://www.bankofengland.co.uk/digital-pound",
+      "mode": "DATED_REPORT",
+      "cadence_target_minutes": 4320
+    },
+    {
+      "id": "cbn_cbdc",
+      "country": "NG",
+      "scope": "issued_retail_cbdc",
+      "url": "https://www.cbn.gov.ng/currency/enaira.html",
+      "mode": "PUBLIC_PAGE_OBSERVED",
+      "cadence_target_minutes": 4320
+    },
+    {
+      "id": "boj_cbdc",
+      "country": "JM",
+      "scope": "retail_legal_tender",
+      "url": "https://boj.org.jm/jam-dex-phased-rollout-progresses/",
+      "mode": "DATED_REPORT",
+      "cadence_target_minutes": 4320
+    },
+    {
+      "id": "cbb_cbdc",
+      "country": "BS",
+      "scope": "retail_rollout",
+      "url": "https://www.centralbankbahamas.com/index.php/news/press-releases/central-bank-of-the-bahamas-and-the-bahamas-chamber-of-commerce-to-co-host-a-virtual-presentation-14th-october-2020",
+      "mode": "DATED_REPORT",
+      "cadence_target_minutes": 4320
+    }
+  ],
+  "events": [
+    {
+      "id": "us-fdic-community-bank-west-georgia-2026-05-01",
+      "country": "US",
+      "entity": "Community Bank and Trust - West Georgia",
+      "industry": "banking",
+      "event_type": "REGULATOR_CLOSURE_RECEIVERSHIP",
+      "event_date": "2026-05-01",
+      "source": "FDIC",
+      "source_url": "https://www.fdic.gov/news/press-releases/2026/anchor-bank-assumes-insured-deposits-community-bank-and-trust-west-georgia",
+      "evidence_status": "OFFICIAL_DATED_NOTICE",
+      "note_ko": "조지아 감독기관이 은행을 폐쇄하고 FDIC를 관리인으로 지정. 현재 새 경보가 아닌 과거 사례."
+    }
+  ],
+  "cbdc": [
+    {
+      "jurisdiction": "KR",
+      "project": "Project Hangang",
+      "scope": "WHOLESALE",
+      "stage": "LIVE_PILOT_REPORTED",
+      "milestone_date": "2025-12-18",
+      "date_kind": "REPORT_PUBLICATION",
+      "source_url": "https://www.bok.or.kr/eng/bbs/E0000654/view.do?menuNo=400048&nttId=10095216",
+      "note_ko": "기관용 CBDC와 토큰화 예금을 통합한 실증 보고. 일반 국민 대상 CBDC 발행으로 집계하지 않음.",
+      "current_stage_verified": false,
+      "centralization": {
+        "ledger_operator": null,
+        "intermediary_role": null,
+        "transaction_visibility": null,
+        "programmability": null,
+        "holding_limits": null,
+        "cash_replacement_mandated": null,
+        "legal_safeguards": null
+      },
+      "live_verified": false
+    },
+    {
+      "jurisdiction": "EURO_AREA",
+      "project": "Digital euro",
+      "scope": "RETAIL",
+      "stage": "NEXT_PHASE_APPROVED",
+      "milestone_date": "2025-10-30",
+      "date_kind": "DECISION",
+      "source_url": "https://www.ecb.europa.eu/press/pr/date/2025/html/ecb.pr251030~8c5b5beef0.en.html",
+      "note_ko": "다음 준비 단계 승인. 2029년 잠재 발행 목표는 입법 및 별도 결정에 의존.",
+      "current_stage_verified": false,
+      "centralization": {
+        "ledger_operator": null,
+        "intermediary_role": null,
+        "transaction_visibility": null,
+        "programmability": null,
+        "holding_limits": null,
+        "cash_replacement_mandated": null,
+        "legal_safeguards": null
+      },
+      "live_verified": false
+    },
+    {
+      "jurisdiction": "GB",
+      "project": "Digital pound",
+      "scope": "RETAIL",
+      "stage": "DESIGN",
+      "milestone_date": "2025-10",
+      "date_kind": "REPORT_MONTH",
+      "source_url": "https://www.bankofengland.co.uk/report/2025/digital-pound-update-october",
+      "note_ko": "설계 단계 보고. 발행 확정 아님. 최신 결정 추가 확인 필요.",
+      "current_stage_verified": false,
+      "centralization": {
+        "ledger_operator": null,
+        "intermediary_role": null,
+        "transaction_visibility": null,
+        "programmability": null,
+        "holding_limits": null,
+        "cash_replacement_mandated": null,
+        "legal_safeguards": null
+      },
+      "live_verified": false
+    },
+    {
+      "jurisdiction": "JM",
+      "project": "JAM-DEX",
+      "scope": "RETAIL",
+      "stage": "LEGAL_TENDER_ROLLOUT",
+      "milestone_date": "2022-06-14",
+      "date_kind": "LAW",
+      "source_url": "https://boj.org.jm/jam-dex-phased-rollout-progresses/",
+      "note_ko": "법 개정으로 중앙은행 발행 CBDC를 법정통화로 지정. 현재 사용률 미확인.",
+      "current_stage_verified": false,
+      "centralization": {
+        "ledger_operator": null,
+        "intermediary_role": null,
+        "transaction_visibility": null,
+        "programmability": null,
+        "holding_limits": null,
+        "cash_replacement_mandated": null,
+        "legal_safeguards": null
+      },
+      "live_verified": false
+    },
+    {
+      "jurisdiction": "NG",
+      "project": "eNaira",
+      "scope": "RETAIL",
+      "stage": "ISSUED_LEGAL_TENDER",
+      "milestone_date": null,
+      "date_kind": "UNDATED_OFFICIAL_PAGE",
+      "source_url": "https://www.cbn.gov.ng/currency/enaira.html",
+      "note_ko": "중앙은행이 발행한 법정통화로 설명. 현재 유통량 및 사용률 미확인.",
+      "current_stage_verified": false,
+      "centralization": {
+        "ledger_operator": null,
+        "intermediary_role": null,
+        "transaction_visibility": null,
+        "programmability": null,
+        "holding_limits": null,
+        "cash_replacement_mandated": null,
+        "legal_safeguards": null
+      },
+      "live_verified": false
+    },
+    {
+      "jurisdiction": "BS",
+      "project": "Sand Dollar",
+      "scope": "RETAIL",
+      "stage": "NATIONAL_ROLLOUT_ANNOUNCED",
+      "milestone_date": "2020-10-20",
+      "date_kind": "PLANNED_START",
+      "source_url": "https://www.centralbankbahamas.com/index.php/news/press-releases/central-bank-of-the-bahamas-and-the-bahamas-chamber-of-commerce-to-co-host-a-virtual-presentation-14th-october-2020",
+      "note_ko": "인가 금융기관을 통한 전국 단계적 배포 예정일 공지. 최신 운용 상태는 별도 확인.",
+      "current_stage_verified": false,
+      "centralization": {
+        "ledger_operator": null,
+        "intermediary_role": null,
+        "transaction_visibility": null,
+        "programmability": null,
+        "holding_limits": null,
+        "cash_replacement_mandated": null,
+        "legal_safeguards": null
+      },
+      "live_verified": false
+    }
+  ],
+  "policy": {
+    "no_rumor_based_bankruptcy": true,
+    "unknown_is_not_safe": true,
+    "no_cbdc_progress_percentage_without_basis": true,
+    "no_automatic_causal_link_between_cbdc_and_insolvency": true,
+    "scheduled": false,
+    "production_deployed": false
+  }
+}
