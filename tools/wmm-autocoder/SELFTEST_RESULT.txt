@@ -1,2 +1,2 @@
-WMM LOCAL AI AUTOCODER v0.10.1 | REVIEW SOURCE ONLY
-New regression results pending CI. Previous v0.10: 144 offline tests passed. No Windows inference, provenance, commercial approval, native queue attachment, package publication or deployment verified.
+WMM LOCAL AI AUTOCODER v0.10.2 | REVIEW SOURCE ONLY
+New regression results pending CI. No Windows inference, provenance, commercial approval, native queue attachment, package publication or deployment verified.
