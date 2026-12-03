@@ -648,14 +648,18 @@ def reviewer_prompt(order, diff):
             + json.dumps({"task": order, "diff": diff}, ensure_ascii=False))
 
 
-def assert_no_external_checkout_filters(repo: Path):
+def assert_no_external_checkout_filters(repo: Path, extra_paths=()):
     """Reject HEAD Git filters before checkout can run a custom smudge process.
 
     Global attributes are disabled by the Git wrapper; committed and local
     info attributes are inspected with built-in, nonexecuting check-attr.
     """
-    paths = [s for s in git("ls-tree", "-r", "--name-only", "-z", "HEAD",
-                          cwd=repo).split("\x00") if s]
+    tracked = [s for s in git("ls-tree", "-r", "--name-only", "-z", "HEAD",
+                            cwd=repo).split("\x00") if s]
+    # Filters can target future AI-created files absent from Git HEAD.
+    # Git add can invoke such a filter's external clean program.
+    new_paths = [relative_path(name) for name in extra_paths]
+    paths = sorted(set(tracked).union(new_paths))
     if len(paths) > 100000 or sum(map(len, paths)) > 4000000:
         raise Blocked("GIT_TRACKED_FILE_SCAN_TOO_LARGE")
     for j in range(0, len(paths), 256):
@@ -687,10 +691,11 @@ def assert_no_external_checkout_filters(repo: Path):
                 raise Blocked("GIT_EXTERNAL_CHECKOUT_FILTER_DENIED:" + name[:100])
 
 
-def prepare_workspace(repo: Path, workspace: Path, task_id: str):
+def prepare_workspace(repo: Path, workspace: Path, task_id: str,
+                      extra_paths=()):
     if workspace.exists():
         raise Blocked("WORKSPACE_ALREADY_EXISTS")
-    assert_no_external_checkout_filters(repo)
+    assert_no_external_checkout_filters(repo, extra_paths=extra_paths)
     workspace.parent.mkdir(parents=True, exist_ok=True)
     token = hashlib.sha256(task_id.encode()).hexdigest()[:14]
     branch = "wmm-auto/" + token
@@ -714,7 +719,8 @@ def execute(order: dict[str, Any], repo: Path, state: Path,
     if (state / "workspaces").is_dir() and len(list((state / "workspaces").iterdir())) >= MAX_WORKSPACES:
         raise Blocked("WORKSPACE_LIMIT_REQUIRES_MANUAL_REVIEW")
     base_sha = git("rev-parse", "HEAD", cwd=repo).strip()
-    branch = prepare_workspace(repo, worktree, order["id"])
+    branch = prepare_workspace(repo, worktree, order["id"],
+                               extra_paths=order["allowed_files"])
     evidence = {"task": order["id"], "branch": branch, "worktree": str(worktree),
                 "base_sha": base_sha, "engine_version": VERSION,
                 "model_backend": "ollama_local" if model_call is ollama_json and require_models else "offline_test_double",

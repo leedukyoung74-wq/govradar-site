@@ -58,3 +58,37 @@ class GitExternalProcessGate(unittest.TestCase):
         target = self.root / "good_worktree"
         M.prepare_workspace(self.repo, target, "WMM-GIT-GATE-002")
         self.assertTrue((target / "src" / "demo.py").is_file())
+
+    def test_filter_only_on_new_allowed_file_is_blocked(self):
+        (self.repo / ".gitattributes").write_text("tests/future.py filter=evil\n")
+        subprocess.run(["git", "add", ".gitattributes"], cwd=self.repo, check=True)
+        self.commit()
+        M.assert_no_external_checkout_filters(self.repo)
+        target = self.root / "new_future"
+        with self.assertRaisesRegex(M.Blocked, "GIT_EXTERNAL_CHECKOUT_FILTER_DENIED"):
+            M.prepare_workspace(self.repo, target, "WMM-GIT-FUTURE",
+                                extra_paths=["tests/future.py"])
+        self.assertFalse(target.exists())
+
+    def test_wildcard_filter_on_untracked_file_is_blocked(self):
+        (self.repo / ".gitattributes").write_text("tests/*.py filter=evil\n")
+        subprocess.run(["git", "add", ".gitattributes"], cwd=self.repo, check=True)
+        self.commit()
+        with self.assertRaisesRegex(M.Blocked, "GIT_EXTERNAL_CHECKOUT_FILTER_DENIED"):
+            M.assert_no_external_checkout_filters(self.repo, ["tests/future.py"])
+
+    def test_normal_future_file_allowed(self):
+        (self.repo / ".gitattributes").write_text("*.py text eol=lf\n")
+        subprocess.run(["git", "add", ".gitattributes"], cwd=self.repo, check=True)
+        self.commit()
+        target = self.root / "normal_future"
+        M.prepare_workspace(self.repo, target, "WMM-GIT-SAFE",
+                            extra_paths=["tests/future.py"])
+        self.assertTrue((target / "src" / "demo.py").exists())
+
+    def test_future_path_escape_rejected(self):
+        target = self.root / "invalid_future"
+        with self.assertRaisesRegex(M.Blocked, "PATH_ESCAPE"):
+            M.prepare_workspace(self.repo, target, "WMM-GIT-ESCAPE",
+                                extra_paths=["tests/../future.py"])
+        self.assertFalse(target.exists())
