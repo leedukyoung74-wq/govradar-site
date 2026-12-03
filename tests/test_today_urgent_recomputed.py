@@ -1,6 +1,8 @@
 """KST report-day urgency must not reuse historical snapshot urgency flags."""
 import datetime as dt
 import sys
+import tempfile
+import json
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -69,6 +71,64 @@ class KSTUrgencyRecomputeTests(unittest.TestCase):
         b = F.is_urgent_for_report(item, REPORT_DAY)
         self.assertTrue(a)
         self.assertEqual(a, b)
+
+
+class TodayInputSafetyTests(unittest.TestCase):
+    def test_missing_or_invalid_snapshot(self):
+        for data in ({}, {"items":None}, {"items":[None]}, {"items":[]},
+                     {"items":[],"count":1}, {"items":[],"count":False}):
+            with self.subTest(data=data), self.assertRaises(ValueError):
+                F.tender_snapshot(data)
+
+    def test_valid_zero_snapshot(self):
+        items, meta = F.tender_snapshot({"items":[],"count":0})
+        self.assertEqual(items, [])
+        self.assertEqual(meta["source_count"],0)
+        self.assertEqual(meta["freshness"],"UNKNOWN")
+
+    def test_source_age_not_refresh_date(self):
+        with patch.object(F,"NOW",NOW):
+            _,meta=F.tender_snapshot({"items":[tender("2026-12-05")],"count":1,
+                                       "updated":"2026-12-02T00:00Z"})
+            self.assertEqual(meta["age_seconds"],86400)
+            self.assertEqual(meta["source_updated"],"2026-12-02T00:00Z")
+            _,future=F.tender_snapshot({"items":[],"count":0,"updated":"2026-12-04T00:00Z"})
+            self.assertIsNone(future["age_seconds"])
+
+    def test_missing_input_preserves_last_report(self):
+        with tempfile.TemporaryDirectory() as folder:
+            target=Path(folder)/"feeds/today.json"
+            target.parent.mkdir()
+            target.write_text('{"last_valid":true}',encoding="utf8")
+            with patch.object(F,"D",folder):
+                with self.assertRaises(ValueError): F.write_today()
+            self.assertEqual(target.read_text(encoding="utf8"),'{"last_valid":true}')
+
+    def test_failed_serialization_preserves_last_report(self):
+        with tempfile.TemporaryDirectory() as folder:
+            target=Path(folder)/"feeds/today.json"
+            target.parent.mkdir()
+            target.write_text('{"last_valid":true}',encoding="utf8")
+            with patch.object(F,"D",folder),patch.object(F,"build",return_value={"bad":float("nan")}):
+                with self.assertRaises(ValueError): F.write_today()
+            self.assertEqual(target.read_text(encoding="utf8"),'{"last_valid":true}')
+            self.assertEqual(list(target.parent.iterdir()),[target])
+
+    def test_atomic_write_and_hazard_status(self):
+        with tempfile.TemporaryDirectory() as folder:
+            target=Path(folder)/"feeds/today.json"
+            target.parent.mkdir()
+            (target.parent/"tenders.json").write_text(json.dumps({"items":[],"count":0,"updated":"2026-12-02T00:00Z"}))
+            hz=Path(folder)/"hz"
+            hz.mkdir()
+            (hz/"official.json").write_text(json.dumps({"sources":{"eonet":{"ok":False,"last_ok":"2026-12-01T22:53","err":"HTTPError","http_status":503,"n":4}}}))
+            with patch.object(F,"D",folder),patch.object(F,"NOW",NOW):
+                report=F.write_today()
+            self.assertEqual(json.loads(target.read_text(encoding="utf8")),report)
+            self.assertEqual(report["tender_snapshot"]["age_seconds"],86400)
+            self.assertEqual(report["src"][0]["state"],"ERROR")
+            self.assertEqual(report["src"][0]["http_status"],503)
+            self.assertEqual(report["src"][0]["last_ok"],"2026-12-01T22:53")
 
 
 if __name__ == "__main__":
