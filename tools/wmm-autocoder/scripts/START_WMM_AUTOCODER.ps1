@@ -84,9 +84,9 @@ $RepoPath = (Resolve-Path $RepoPath).Path
 
 if ($InstallFreeModels) {
     Write-Host 'Requesting FREE LOCAL Ollama models (network downloads, no cloud billing)...' -ForegroundColor Yellow
-    & ollama pull 'qwen2.5-coder:3b'
+    & ollama pull 'qwen2.5-coder:1.5b'
     if ($LASTEXITCODE -ne 0) { throw 'Coder model download failed.' }
-    & ollama pull 'qwen2.5:3b'
+    & ollama pull 'granite3.3:2b'
     if ($LASTEXITCODE -ne 0) { throw 'Reviewer model download failed.' }
 }
 Write-Host 'Checking Python / Git / Ollama local models...' -ForegroundColor Cyan
