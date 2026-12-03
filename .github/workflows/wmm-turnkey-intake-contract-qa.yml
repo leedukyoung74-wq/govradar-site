@@ -7,6 +7,8 @@ on:
       - 'tools/wmm_model_discovery.py'
       - 'tools/wmm_public_model_collect.py'
       - 'tools/wmm_ollama_inventory.py'
+      - 'tools/wmm_ollama_probe.py'
+      - 'tests/test_wmm_ollama_probe.py'
       - 'tests/test_wmm_ollama_inventory.py'
       - 'tests/test_wmm_public_model_collect.py'
       - 'tools/wmm_model_benchmark.py'
@@ -42,5 +44,7 @@ jobs:
         run: python -m unittest discover -s tests -p test_wmm_public_model_collect.py -v
       - name: Validate local model inventory offline
         run: python -m unittest discover -s tests -p test_wmm_ollama_inventory.py -v
+      - name: Validate local smoke probe offline
+        run: python -m unittest discover -s tests -p test_wmm_ollama_probe.py -v
       - name: Syntax check
-        run: python -m py_compile tools/wmm_turnkey_intake.py tools/wmm_model_policy.py tools/wmm_model_discovery.py tools/wmm_model_benchmark.py tools/wmm_public_model_collect.py tools/wmm_ollama_inventory.py
+        run: python -m py_compile tools/wmm_turnkey_intake.py tools/wmm_model_policy.py tools/wmm_model_discovery.py tools/wmm_model_benchmark.py tools/wmm_public_model_collect.py tools/wmm_ollama_inventory.py tools/wmm_ollama_probe.py
