@@ -1,3 +1,7 @@
+# v0.10.1 검토용 모델 전환 (운영 승인 전)
+
+코딩 후보 qwen2.5-coder:1.5b, 교차검수 후보 granite3.3:2b. 기존 연구용 3B 조합은 새 실행기에서 허용하지 않습니다. 두 모델의 배포 라이선스 표시는 Apache 2.0이나 실제 설치 파일 출처·오프라인 설정·성능·상업용 승인 모두 미확인입니다. 기존 자동 시작 또는 업무 실행 금지 상태를 유지하며, 아래 v0.10 검사 기록은 이전 버전의 기록입니다. 새 ZIP은 아직 발행하지 않았습니다.
+
 # WMM 로컬 AI 자동코딩 엔진 v0.10 (2026-12-03)
 
 **검증 범위:** 이 패키지는 실제 Windows 실행용 코드입니다. 오프라인 단위·통합검사 성공과 사용자 PC의 실제 Ollama 추론 성공은 다릅니다. 운영 배포, 원격 Git push/merge, TURNKEY v0.24 네이티브 큐 연결은 하지 않았습니다.
@@ -51,9 +55,9 @@
 
 1. **GitHub Issue 자동수신**: 4분마다 `leedukyoung74-wq/govradar-site`의 사용자 계정이 작성한, 정확한 JSON 승인 지시 `[WMM-AUTOCODE]`를 읽습니다. 요청 변경 시 기존 대기 작업을 격리하고, 검증된 Issue만 작업 ID로 등록합니다. 기존 응답을 반복해서 조회하지 않도록 갱신 시각 커서를 저장합니다. **또는** 로컬 `inbox` 폴더의 JSON을 30초마다 확인합니다.
 2. **단일 작업 실행**: SQLite 대기열에 등록하고 단일 실행 잠금으로 중복 로컬 워커를 막습니다. 비정상 종료로 `RUNNING`이 남으면 자동 성공 처리하지 않고 `HOLD_INTERRUPTED`로 분류합니다.
-3. **로컬 코딩 모델**: Ollama의 `qwen2.5-coder:3b`를 `127.0.0.1:11434`로 호출하고 허용 파일에 대한 완전한 새 내용 JSON을 받습니다.
+3. **로컬 코딩 모델**: Ollama의 `qwen2.5-coder:1.5b`를 `127.0.0.1:11434`로 호출하고 허용 파일에 대한 완전한 새 내용 JSON을 받습니다.
 4. **Git 격리 작업**: 로컬 Git 저장소 `HEAD`에서 `wmm-auto/<작업 해시>` 독립 worktree를 만들고 최대 5개 지정 파일만 수정합니다. 운영 브랜치와 파일은 직접 변경하지 않습니다.
-5. **독립 검토 모델**: `qwen2.5:3b`가 변경 diff를 검토합니다. 거절·부적절한 JSON·미수정·범위 이탈·키 패턴은 HOLD합니다. 별도 모델을 사용하지만 보안 인증/독립 전문가 감사와 동일하지는 않습니다.
+5. **독립 검토 모델**: `granite3.3:2b`가 변경 diff를 검토합니다. 거절·부적절한 JSON·미수정·범위 이탈·키 패턴은 HOLD합니다. 별도 모델을 사용하지만 보안 인증/독립 전문가 감사와 동일하지는 않습니다.
 6. **검사·커밋**: Python 구문검사, `git diff --check`, 승인 변경 파일 범위, 테스트 전후 실제 바이트 일치 검사를 수행합니다. GitHub 지시는 작업 시작과 커밋 직전에 재확인합니다. 이후 **로컬 격리 브랜치에만 Git 커밋**합니다.
 7. **증거 보고**: `health.json` 주기 보고서, `orders.sqlite` 상태, `reports/<작업ID>.json` 결과를 저장합니다. 실제 diff SHA, base SHA, commit SHA, 코더·검토자 호출 여부, 테스트 종류, 반려 이유를 구분합니다.
 
@@ -77,7 +81,7 @@
 
 1. Windows PC에 ZIP 파일을 압축 해제합니다. **기존 v0.1이 실행 중이면 먼저 종료**해야 합니다.
 2. Python 3.10 이상, Git, Ollama를 설치·실행합니다. 설치가 이미 되어 있으면 새로 설치할 필요 없습니다.
-3. `INSTALL_FREE_OLLAMA_MODELS.cmd`를 한 번 실행해 `qwen2.5-coder:3b`와 `qwen2.5:3b` 두 모델을 확보합니다. Ollama의 모델 다운로드가 성공해야 합니다.
+3. `INSTALL_FREE_OLLAMA_MODELS.cmd`를 한 번 실행해 `qwen2.5-coder:1.5b`와 `granite3.3:2b` 두 모델을 확보합니다. Ollama의 모델 다운로드가 성공해야 합니다.
 4. GOV RADAR **기존 로컬 Git 저장소 폴더**(폴더에 `.git` 포함)가 있는지 확인합니다. 없다면 콘솔에서 다음 명령으로 **최초 한 번만** 복제할 수 있습니다. 저장소가 크므로 여유 공간이 필요합니다.
 
    ```powershell
@@ -152,7 +156,7 @@ Windows에 로그인할 때 자동으로 시작하고 싶으면 **기존 네이�
 - **0건 테스트 차단**: Python 버전에 따라 `unittest`가 0건 실행에서 성공 종료코드 0 또는 오류코드 5를 돌려줄 수 있습니다. v0.3은 실제 `Ran N tests` 수를 확인하고 0건이면 `UNITTEST_ZERO_TESTS`로 HOLD합니다.
 - **skip 및 예상 실패 차단**: 최종 unittest 결과가 정확한 `OK`가 아니면 HOLD합니다. `OK (skipped=1)`, `OK (expected failures=1)` 등은 전면 품질 PASS가 아닙니다. 테스트 스크립트가 stdout에 결과를 위조해도 runner의 stderr 결과로 판정합니다.
 - **로컬 Git 커밋 교차확인**: `AUDIT_LOCAL_COMMITS.cmd`를 실행하면 `reports/*.json`의 커밋 SHA, 부모 SHA, 실제 변경 파일, Git 상태, diff SHA256를 로컬 Git에서 다시 읽어 대조합니다. 실패·보류 결과는 PASS로 전환되지 않습니다. **모델의 실제 추론/검수 신원을 암호학적으로 증명하는 수단은 아닙니다.**
-- **Ollama 2모델 LIVE 진단**: Windows에서 `CHECK_REAL_OLLAMA_MODELS.cmd`를 실행하면 `qwen2.5-coder:3b`, `qwen2.5:3b`에 각각 구조화 JSON으로 실제 추론을 요청합니다. `local_model_probe.json`을 저장합니다. 이는 파일을 수정하지 않는 연결 시험이며 자동코딩 작업 성공과는 별도입니다.
+- **Ollama 2모델 LIVE 진단**: Windows에서 `CHECK_REAL_OLLAMA_MODELS.cmd`를 실행하면 `qwen2.5-coder:1.5b`, `granite3.3:2b`에 각각 구조화 JSON으로 실제 추론을 요청합니다. `local_model_probe.json`을 저장합니다. 이는 파일을 수정하지 않는 연결 시험이며 자동코딩 작업 성공과는 별도입니다.
 - **긴 요청 시 상태 표시**: 각 Ollama 응답 최대 180초 × 2 및 테스트 최대 240초 등을 고려해 heartbeat 미갱신 판정 한도를 11분으로 수정했습니다. 실제 성공 여부는 `reports/`와 `AUDIT_LOCAL_COMMITS.cmd`로 확인해야 합니다.
 - 새 Windows Scheduler/서비스 등록, 유료 API, GitHub 자동 PR/merge, 운영 배포는 구현하지 않았습니다.
 
@@ -223,7 +227,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\CANCEL_WMM_TAS
 1. 패키지 SHA-256 무결성 확인.
 2. 기존 TURNKEY/구형 작업 스케줄러 중복 가동 여부 검사.
 3. Ollama 두 모델 존재 검사.
-4. `qwen2.5-coder:3b`와 `qwen2.5:3b`에 각각 **실제 추론** 요청(`probe`). 모의 응답이 아닙니다.
+4. `qwen2.5-coder:1.5b`와 `granite3.3:2b`에 각각 **실제 추론** 요청(`probe`). 모의 응답이 아닙니다.
 5. GitHub 공개 Issue #487의 실제 열림/계정/JSON 승인 상태를 검사해 **그 작업 한 건만** `once` 실행.
 6. 생성된 `GH-000487.json` 보고서와 Git worktree의 파일 범위·diff SHA256·커밋 부모를 `audit`로 확인.
 
