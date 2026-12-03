@@ -7,6 +7,7 @@ import datetime as dt, json, os, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from deadline import is_listed_open as is_open, state as DLs
 from reporting_clock import reporting_day
+from optional_collector_health import collection_clock, PROVIDER_FEEDS, MAX_COLLECTION_AGE_SECONDS
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "data_branch")
@@ -145,6 +146,40 @@ def recent_hazard_alerts(off):
     return sorted(out, key=lambda row: row["date"], reverse=True), excluded
 
 
+def source_public_health(record, group):
+    """Never equate a prior ok flag with a current successful collection."""
+    record = record if isinstance(record, dict) else {}
+    clock = collection_clock(record, group, NOW)
+    flag = record.get("ok")
+    ingestion = "SUCCESS" if flag is True else "ERROR" if flag is False else "UNKNOWN"
+    state = ingestion
+    if ingestion == "SUCCESS" and clock["status"] != "WITHIN_AGE_LIMIT":
+        state = "PARTIAL" if clock["status"] == "STALE" else "UNKNOWN"
+    return {"state": state, "ingestion_state": ingestion,
+            "collection_clock": clock["status"],
+            "last_success_utc": clock["last_success_utc"],
+            "last_success_age_seconds": clock["age_seconds"],
+            "collection_clock_max_age_seconds": MAX_COLLECTION_AGE_SECONDS,
+            "event_freshness_verified": False}
+
+
+def grouped_public_health(document, group):
+    _, parent, expected = PROVIDER_FEEDS[group]
+    rows = document.get(parent) if isinstance(document, dict) else None
+    rows = rows if isinstance(rows, dict) else {}
+    providers = {key: source_public_health(rows.get(key), group) for key in expected}
+    states = [x["state"] for x in providers.values()]
+    raw = [x["ingestion_state"] for x in providers.values()]
+    def aggregate(values):
+        if all(v == "SUCCESS" for v in values): return "SUCCESS"
+        if all(v == "ERROR" for v in values): return "ERROR"
+        if all(v == "UNKNOWN" for v in values): return "UNKNOWN"
+        return "PARTIAL"
+    return {"state": aggregate(states), "ingestion_state": aggregate(raw),
+            "providers": providers, "event_freshness_verified": False,
+            "kept": None, "new": None}
+
+
 def build():
     today = reporting_day(NOW).isoformat()
     report_date = dt.date.fromisoformat(today)
@@ -169,13 +204,20 @@ def build():
                     "coverage": v.get("coverage"),
                     "data_freshness": v.get("data_freshness"),
                     "kept": v.get("kept", 0), "new": v.get("new_today", 0)})
-    for k, v in (off.get("sources") or {}).items():
-        src.append({"name": k.upper(), "state": "SUCCESS" if v.get("ok") is True else "ERROR", "kept": v.get("n", 0), "new": None,
-                    "last_ok": v.get("last_ok"), "last_ok_age_seconds": hazard_source_age(v), "error_type": v.get("err"),
+    official = off.get("sources") if isinstance(off, dict) else None
+    official = official if isinstance(official, dict) else {}
+    expected = PROVIDER_FEEDS["official"][2]
+    # Keep known source order for existing consumers; add absent expected sources.
+    for k in dict.fromkeys([key for key in official if key in expected] + list(expected)):
+        v = official.get(k)
+        v = v if isinstance(v, dict) else {}
+        src.append({"name": k.upper(), **source_public_health(v, "official"),
+                    "kept": v.get("n"), "new": None, "last_ok": v.get("last_ok"),
+                    "last_ok_age_seconds": hazard_source_age(v), "error_type": v.get("err"),
                     "http_status": v.get("http_status") if type(v.get("http_status")) is int else None})
-    for f, nm in (("feeds/econ.json", "World Bank indicators / FX"), ("feeds/sanctions.json", "Sanctions lists")):
-        s = load(f).get("src") or {}
-        if s: src.append({"name": nm, "state": "SUCCESS" if all(x.get("ok") for x in s.values()) else ("PARTIAL" if any(x.get("ok") for x in s.values()) else "ERROR"), "kept": None, "new": None})
+    for f, nm, group in (("feeds/econ.json", "World Bank indicators / FX", "econ"),
+                         ("feeds/sanctions.json", "Sanctions lists", "sanctions")):
+        src.append({"name": nm, **grouped_public_health(load(f), group)})
     return {"updated": NOW.strftime("%Y-%m-%dT%H:%MZ"), "date": today,
             "tender_snapshot": snapshot,
             "hazard_snapshot": {"excluded_recent_rows": excluded_alerts,
