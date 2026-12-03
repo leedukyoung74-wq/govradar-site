@@ -24,7 +24,8 @@ MAX_ARCHIVE_BYTES = 10_000_000
 
 def build_archive(root: Path, destination: Path) -> dict:
     root = root.resolve(strict=True)
-    destination = destination.absolute()
+    # Normalize Windows junctions, casing and symlinked parent directories.
+    destination = destination.resolve(strict=False)
     if destination.is_relative_to(root):
         raise ValueError("OUTPUT_MUST_BE_OUTSIDE_SOURCE_ROOT")
     check(root)

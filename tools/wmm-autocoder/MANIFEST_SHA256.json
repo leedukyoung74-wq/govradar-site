@@ -205,8 +205,8 @@
     },
     {
       "path": "tools/build_review_zip.py",
-      "bytes": 4355,
-      "sha256": "a9854c5ef79a8dcb2744c9e3258b90d3cc8565dd17e457ff33b3331cb7d9c724"
+      "bytes": 4442,
+      "sha256": "ca46acfd84f59eb2d80332d1664d17174a7596cead2400fd28d987d8e8117b50"
     },
     {
       "path": "tools/verify_package_integrity.py",
