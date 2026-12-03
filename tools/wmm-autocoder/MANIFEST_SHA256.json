@@ -1,6 +1,6 @@
 {
   "artifact": null,
-  "version": "0.11.0",
+  "version": "0.12.0",
   "offline_tests_passed": null,
   "synthetic_local_http_e2e_verified": false,
   "real_windows_local_ollama_verified": false,
@@ -15,8 +15,8 @@
     },
     {
       "path": "AUTO_REPAIR_OPERATIONS_KO.md",
-      "bytes": 3093,
-      "sha256": "babc92208f2e0fc0c243435ad3c0be3265568deedb54c9f89f5744331c7d8495"
+      "bytes": 4641,
+      "sha256": "57e96471cbd3941fcb7219b00fb10ad7dea9156175bdbbd25ad6243622b197af"
     },
     {
       "path": "CANCEL_AUTOCODER_TASK.cmd",
@@ -90,8 +90,8 @@
     },
     {
       "path": "SELFTEST_RESULT.txt",
-      "bytes": 211,
-      "sha256": "d23bfb4fda1b5e506c7eec9c3aec9703550039a68d394741f70181f0d0960ee0"
+      "bytes": 456,
+      "sha256": "7a5321b90df326c3bb71b99e59264c57a12002b055f712408e62018874eb69aa"
     },
     {
       "path": "START_LOCAL_INBOX_ONLY.cmd",
@@ -194,6 +194,11 @@
       "sha256": "a5a5cc68416cac1d37e19d9a1a4350335a9f8587a538368c0130f39b7c338d5b"
     },
     {
+      "path": "tests/test_wmm_v012_transient_and_source_drift.py",
+      "bytes": 8085,
+      "sha256": "eaa43dad3fc39d46e7c0b5729acdc3a250203124e079c360b2d2129ef05530ec"
+    },
+    {
       "path": "tests/test_wmm_v02_guards.py",
       "bytes": 11534,
       "sha256": "2ea080d950ab36551b0eec810430f491ea1991e2c7c77a9760362070745e5b24"
@@ -280,8 +285,8 @@
     },
     {
       "path": "tools/wmm_local_autocoder.py",
-      "bytes": 80280,
-      "sha256": "b40450d22c06ad8239d943b221b1be49ac8b5d3a774930ebe80ebb6309410764"
+      "bytes": 83460,
+      "sha256": "b452d4aa2faaf5baa20ecf09caadfdf37e1d2fd599f4049c988e2f4c19945d0f"
     }
   ],
   "commercial_approved": false,

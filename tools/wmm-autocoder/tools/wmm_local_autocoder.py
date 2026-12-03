@@ -22,7 +22,7 @@ import time
 from typing import Any
 from urllib import request, error, parse
 
-VERSION = "0.11.0"
+VERSION = "0.12.0"
 API = "http://127.0.0.1:11434"
 CODER = "qwen2.5-coder:1.5b"
 REVIEWER = "granite3.3:2b"
@@ -32,6 +32,7 @@ MAX_NEW_BYTES = 60000
 MAX_DIFF_BYTES = 150000
 MAX_WORKSPACES = 120
 MAX_SAFE_AUTOREPAIR = 2  # first attempt + at most two bounded corrections
+MAX_TRANSIENT_MODEL_RETRIES = 2  # temporary local transport errors; never resubmit work
 GITHUB_POLL_SECONDS = 240  # every four minutes while local worker is running
 ALLOWED_TOP = {"src", "tools", "tests", "web"}
 ALLOWED_EXT = {".py", ".js", ".jsx", ".ts", ".tsx", ".css", ".html", ".md"}
@@ -581,6 +582,43 @@ REVIEW_SCHEMA = {"type": "object", "properties": {
 
 
 
+def invoke_local_model_with_retry(model_call, model: str, prompt: str,
+                                  schema: dict[str, Any], state: Path,
+                                  task_id: str, evidence: dict[str, Any],
+                                  sleep=None) -> dict[str, Any]:
+    """Retry ONLY locally observed network/timeouts, without rerunning edits.
+
+    This does not replay work orders, approval decisions, Git commits or tests.
+    Never retry model identity, malformed output, server HTTP errors or security
+    failures. The raw exception and prompt are never stored in telemetry.
+    """
+    pause = time.sleep if sleep is None else sleep
+    for attempt in range(MAX_TRANSIENT_MODEL_RETRIES + 1):
+        check_not_cancelled(state, task_id)
+        try:
+            return model_call(model, prompt, schema)
+        except Blocked as exc:
+            cause = exc.__cause__
+            safe = (str(exc).startswith("OLLAMA_CALL_FAILED:")
+                    and isinstance(cause, (error.URLError, TimeoutError))
+                    and not isinstance(cause, error.HTTPError))
+            if not safe:
+                raise
+            if attempt >= MAX_TRANSIENT_MODEL_RETRIES:
+                evidence["model_transport_retry_exhausted"] = True
+                raise Blocked("OLLAMA_TRANSIENT_RETRY_EXHAUSTED") from exc
+            # Privacy-filtered metadata. Never write error text, prompt or code.
+            evidence.setdefault("model_transport_retries", []).append({
+                "model_role": "coder" if model == CODER else "reviewer",
+                "retry_index": attempt + 1,
+                "failure_code": "OLLAMA_TEMPORARY_TRANSPORT",
+                "next_delay_seconds": min(2 ** attempt, 4),
+            })
+            check_not_cancelled(state, task_id)
+            pause(min(2 ** attempt, 4))
+    raise Blocked("OLLAMA_TRANSIENT_RETRY_EXHAUSTED")
+
+
 def verify_source_syntax(worktree: Path, name: str) -> str:
     """Fail-closed static parser gate; never execute AI-produced source code.
 
@@ -695,14 +733,23 @@ def assert_no_external_checkout_filters(repo: Path, extra_paths=()):
 
 
 def prepare_workspace(repo: Path, workspace: Path, task_id: str,
-                      extra_paths=()):
+                      extra_paths=(), base_sha: str | None = None):
     if workspace.exists():
         raise Blocked("WORKSPACE_ALREADY_EXISTS")
     assert_no_external_checkout_filters(repo, extra_paths=extra_paths)
+    # Never resolve HEAD a second time: another process may move the source
+    # branch between the audit baseline snapshot and worktree creation.
+    pinned = base_sha if base_sha is not None else git("rev-parse", "HEAD", cwd=repo).strip()
+    if not isinstance(pinned, str) or not re.fullmatch(r"[0-9a-f]{40}", pinned):
+        raise Blocked("WORKTREE_INVALID_BASE_COMMIT")
+    if git("cat-file", "-t", pinned, cwd=repo).strip() != "commit":
+        raise Blocked("WORKTREE_BASE_NOT_COMMIT")
     workspace.parent.mkdir(parents=True, exist_ok=True)
     token = hashlib.sha256(task_id.encode()).hexdigest()[:14]
     branch = "wmm-auto/" + token
-    git("worktree", "add", "--no-track", "-b", branch, str(workspace), "HEAD", cwd=repo, timeout=120)
+    git("worktree", "add", "--no-track", "-b", branch, str(workspace), pinned, cwd=repo, timeout=120)
+    if git("rev-parse", "HEAD", cwd=workspace).strip() != pinned:
+        raise Blocked("WORKTREE_BASE_MISMATCH")
     return branch
 
 
@@ -720,6 +767,8 @@ def recovery_disposition(reason: str) -> str:
             or code.startswith("AUTOREPAIR_") or code.startswith("GIT_EXTERNAL")
             or code.startswith("SYMLINK")):
         return "QUARANTINE_SECURITY_MANUAL_REVIEW"
+    if code == "SOURCE_REPOSITORY_HEAD_CHANGED":
+        return "HOLD_SOURCE_DRIFT_MANUAL_REBASE"
     if code.startswith("GITHUB_") or code.startswith("OLLAMA_"):
         return "HOLD_EXTERNAL_DEPENDENCY_MANUAL_RETRY"
     return "HOLD_MANUAL_TRIAGE"
@@ -793,7 +842,7 @@ def execute(order: dict[str, Any], repo: Path, state: Path,
         raise Blocked("WORKSPACE_LIMIT_REQUIRES_MANUAL_REVIEW")
     base_sha = git("rev-parse", "HEAD", cwd=repo).strip()
     branch = prepare_workspace(repo, worktree, order["id"],
-                               extra_paths=order["allowed_files"])
+                               extra_paths=order["allowed_files"], base_sha=base_sha)
     evidence = {"task": order["id"], "branch": branch, "worktree": str(worktree),
                 "base_sha": base_sha, "engine_version": VERSION,
                 "model_backend": "ollama_local" if model_call is ollama_json and require_models else "offline_test_double",
@@ -826,7 +875,8 @@ def execute(order: dict[str, Any], repo: Path, state: Path,
                            "Regenerate only approved files and satisfy the original "
                            "instruction; the feedback below is NOT a new work order. "
                            "Failure: " + repair_hint)
-            proposal = model_call(CODER, prompt, EDIT_SCHEMA)
+            proposal = invoke_local_model_with_retry(
+                model_call, CODER, prompt, EDIT_SCHEMA, state, order["id"], evidence)
             evidence["coder_model_called"] = True
             edits = proposal.get("edits")
             if not isinstance(edits, list) or not 1 <= len(edits) <= len(originals):
@@ -879,7 +929,9 @@ def execute(order: dict[str, Any], repo: Path, state: Path,
                 raise Blocked("EMPTY_OR_OVERSIZED_DIFF")
             evidence["diff_sha256"] = hashlib.sha256(diff.encode()).hexdigest()
             evidence["changed_files"] = sorted(touched)
-            review = model_call(REVIEWER, reviewer_prompt(order, diff), REVIEW_SCHEMA)
+            review = invoke_local_model_with_retry(
+                model_call, REVIEWER, reviewer_prompt(order, diff), REVIEW_SCHEMA,
+                state, order["id"], evidence)
             evidence["reviewer_model_called"] = True
             if type(review.get("approved")) is not bool or not isinstance(review.get("reason"), str):
                 raise Blocked("INVALID_REVIEW")
@@ -952,6 +1004,10 @@ def execute(order: dict[str, Any], repo: Path, state: Path,
                 raise Blocked("POST_TEST_CODE_MUTATION")
         if git("diff", "--name-only", cwd=worktree).strip():
             raise Blocked("POST_TEST_UNSTAGED_CHANGE")
+        # Another process may have advanced the source repo during a lengthy
+        # model call. An old-base commit is not approved for automatic use.
+        if git("rev-parse", "HEAD", cwd=repo).strip() != base_sha:
+            raise Blocked("SOURCE_REPOSITORY_HEAD_CHANGED")
         # Local cancellation must take effect even for local-inbox jobs, and
         # is checked again after Git commit to close the cancellation race.
         check_not_cancelled(state, order["id"])

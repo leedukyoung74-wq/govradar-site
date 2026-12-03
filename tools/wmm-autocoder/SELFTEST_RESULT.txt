@@ -1,2 +1,6 @@
-WMM LOCAL AI AUTOCODER v0.10.2 | REVIEW SOURCE ONLY
-New regression results pending CI. No Windows inference, provenance, commercial approval, native queue attachment, package publication or deployment verified.
+WMM LOCAL AI AUTOCODER v0.12.0 | REVIEW SOURCE ONLY / NO DEPLOY
+203 offline Python unit/integration regression tests targeted (prior 192 plus 11 new).
+Includes transient Ollama call and pinned Git SHA drift checks.
+No actual user Windows inference, OS sandbox attestation, native TURNKEY queue attachment,
+24-hour uninterrupted service, provenance or commercial approval verified.
+Windows cross-platform CI required before publishing a QA-gated installer.
