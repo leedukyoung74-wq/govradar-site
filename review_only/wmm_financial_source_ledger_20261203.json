@@ -10,24 +10,24 @@
     "total": 216,
     "sovereign": 193,
     "special_regions": 23,
-    "country_candidates": 156,
+    "country_candidates": 159,
     "region_candidates": 2,
     "connector_verified": 0
   },
   "states": {
     "ACCESS_HOLD": 23,
     "PRIOR_LIST_READBACK": 32,
-    "LIST_READBACK": 18,
+    "LIST_READBACK": 20,
     "PARTIAL_LIST_READBACK": 8,
     "HISTORICAL_2014_ONLY": 6,
-    "HISTORICAL_REGISTER_HOLD": 10,
-    "NOT_RESEARCHED": 22,
-    "DATE_OR_VERSION_REVIEW": 14,
+    "HISTORICAL_REGISTER_HOLD": 9,
+    "NOT_RESEARCHED": 14,
+    "DATE_OR_VERSION_REVIEW": 15,
     "DISCOVERED": 38,
     "PARTIAL_ROUTE": 30,
     "NATIONAL_REGISTER_UNRESOLVED": 5,
     "AUTHORITY_ONLY": 3,
-    "PARENT_ROUTE_LEAD": 7
+    "PARENT_ROUTE_LEAD": 13
   },
   "policy": {
     "candidate_definition": "Existing batch convention; includes access and partial holds. Not verified completeness.",
@@ -939,30 +939,41 @@
       "kind": "sovereign",
       "name_ko": "남수단",
       "name_en": "South Sudan",
-      "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
-      "batch": null,
-      "evidence_ref": null,
+      "candidate": true,
+      "source_urls": [
+        "https://boss.gov.ss/list-of-banks/"
+      ],
+      "evidence_status": "LIST_READBACK",
+      "batch": 20,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Direct official 31 numbered commercial bank rows. STATUS denotes ownership type (National/Foreign/Joint Venture), not active licence status. Start of operations year not licence date. Charter One labelled foreign with South Sudan as origin; preserve original fields without guessing ownership. Effective date not shown.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null
     },
     {
       "id": "SD",
       "kind": "sovereign",
       "name_ko": "수단",
       "name_en": "Sudan",
-      "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
-      "batch": null,
-      "evidence_ref": null,
+      "candidate": true,
+      "source_urls": [
+        "https://cbos.gov.sd/en/node/24143",
+        "https://cbos.gov.sd/en/content/operating-banks-sudan"
+      ],
+      "evidence_status": "DATE_OR_VERSION_REVIEW",
+      "batch": 20,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Direct Arabic authorization list 38 bank entries. English operating-bank list 37 rows with Saudi Sudanese Bank repeated at 15 and 35; 36 distinct exact displayed names, not unique legal entities. Scope and snapshot dates differ or unknown; no automatic reconciliation or current active count. Separate FX and remittance sections; no transaction eligibility conclusion.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null
     },
     {
       "id": "TZ",
@@ -1531,20 +1542,20 @@
       "kind": "sovereign",
       "name_ko": "타지키스탄",
       "name_en": "Tajikistan",
-      "candidate": false,
+      "candidate": true,
       "source_urls": [
-        "https://nbt.tj/en/banking_system/credit_list.php",
-        "https://www.nbt.tj/en/news/587942/",
-        "https://www.nbt.tj/en/payment_system/reference.php"
+        "https://www.nbt.tj/en/banking_system/banks.php",
+        "https://www.nbt.tj/en/banking_system/organizations/",
+        "https://www.nbt.tj/en/news/618354/"
       ],
-      "evidence_status": "HISTORICAL_REGISTER_HOLD",
-      "batch": 13,
+      "evidence_status": "LIST_READBACK",
+      "batch": 20,
       "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
       "publish_allowed": false,
-      "notes": "Legacy HTML credit organization directory indexed as old; 2025-06-30 aggregate 65 institutions, not current list. Current category-specific register not verified. Keep outside candidate count pending modern source.",
+      "notes": "New bank-specific directory directly read, numbered to 19; as-of date unspecified. Separate official year-end 2025 overview reports 18 conventional and 1 Islamic bank within 69 credit/financial institutions. Matching totals do not establish same date or exact membership. Legacy directory remains historical; do not collect officers or infer licence IDs from ordinal. Some malformed website strings; do not auto-follow. NBT attribution required; commercial reuse not verified.",
       "reviewed_on": "2026-12-03",
       "source_as_of": null
     },
@@ -3814,12 +3825,20 @@
       "name_ko": "방사모로 자치지역 (BARMM)",
       "name_en": "Bangsamoro Autonomous Region in Muslim Mindanao (BARMM)",
       "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
+      "source_urls": [
+        "https://www.bsp.gov.ph/Statistics/Banking%20Statistics/Physical%20Network/2.1_data.aspx"
+      ],
+      "evidence_status": "PARENT_ROUTE_LEAD",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Direct BSP geographic statistics: March 2026 48 bank offices, June 2026 50, all other offices and zero head offices. June breakdown 33 universal/commercial,10 thrift,7 rural/cooperative. Other offices include branches and other service outlets; no claim of 50 independent banks or separate licensing authority.",
+      "batch": 20,
+      "reviewed_on": "2026-12-03",
+      "source_as_of": "2026-06-30",
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
+      "parent_route": "PH"
     },
     {
       "id": "IQ-KRI",
@@ -3857,12 +3876,22 @@
       "name_ko": "아체 특별자치주",
       "name_en": "Aceh",
       "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
+      "source_urls": [
+        "https://ojk.go.id/id/berita-dan-kegiatan/siaran-pers/Pages/siaran-pers-kantor-ojk-beroperasi-dari-aceh-sampai-jayapura.aspx",
+        "https://ojk.go.id/id/kanal/perbankan/data-dan-statistik/statistik-perbankan-indonesia/default.aspx",
+        "https://data.ojk.go.id/SJKPublic"
+      ],
+      "evidence_status": "PARENT_ROUTE_LEAD",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "2014 OJK regional office announcement indexed; current OJK statistics landing directly confirms migration from July 2025 to integrated portal. Aceh current regional dataset not obtained; regional Sharia rules not independently assessed. Not independent licence registry.",
+      "batch": 20,
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
+      "parent_route": "ID"
     },
     {
       "id": "ID-PP",
@@ -3871,12 +3900,21 @@
       "name_ko": "파푸아 특별자치 지역",
       "name_en": "Papua special autonomy provinces",
       "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
+      "source_urls": [
+        "https://ojk.go.id/id/berita-dan-kegiatan/siaran-pers/Pages/siaran-pers-kantor-ojk-beroperasi-dari-aceh-sampai-jayapura.aspx",
+        "https://data.ojk.go.id/SJKPublic"
+      ],
+      "evidence_status": "PARENT_ROUTE_LEAD",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "2014 OJK regional announcement indexed including Jayapura. Current regional dataset and revised provincial geography not verified; do not equate old Papua province with current WMM region. National source lead only.",
+      "batch": 20,
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
+      "parent_route": "ID"
     },
     {
       "id": "PG-NSB",
@@ -3907,12 +3945,20 @@
       "name_ko": "사바",
       "name_en": "Sabah",
       "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
+      "source_urls": [
+        "https://www.bnm.gov.my/directories/financial-service-providers-fsp-directory/ez-money-sdn-bhd/"
+      ],
+      "evidence_status": "PARENT_ROUTE_LEAD",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Direct BNM entry for licensed money services provider shows Sabah HQ. Not a bank or complete regional register. Search index branch details not reproduced in direct view; no branch count.",
+      "batch": 20,
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
+      "parent_route": "MY"
     },
     {
       "id": "MY-SWK",
@@ -3921,12 +3967,20 @@
       "name_ko": "사라왁",
       "name_en": "Sarawak",
       "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
+      "source_urls": [
+        "https://www.bnm.gov.my/regulations/fsp-directory/msb-licensees"
+      ],
+      "evidence_status": "PARENT_ROUTE_LEAD",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Indexed BNM money services directory contains Sarawak branch rows; direct rendering redirected and showed only initial entries, no Sarawak row confirmed. Regional source lead only; do not count as bank licence registry.",
+      "batch": 20,
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
+      "parent_route": "MY"
     },
     {
       "id": "CN-HK",
@@ -4114,12 +4168,21 @@
       "name_ko": "뉴칼레도니아",
       "name_en": "New Caledonia",
       "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
+      "source_urls": [
+        "https://www.ieom.fr/Evolutions-bancaires-et-monetaires-en-Nouvelle-Caledonie-au-30-juin-2026?lang=en",
+        "https://www.ieom.fr/IMG/rapport_annuel_ieom_nouvelle-caledonie_2022/files/basic-html/page166.html"
+      ],
+      "evidence_status": "PARENT_ROUTE_LEAD",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Direct IEOM regional monetary report dated 2026-09-18, data as of 2026-06-30. Historical IEOM regulatory explanation indexed for French ACPR licensing; current regional bank register not verified. Statistical data not licence evidence.",
+      "batch": 20,
+      "reviewed_on": "2026-12-03",
+      "source_as_of": "2026-06-30",
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
+      "parent_route": "FR"
     },
     {
       "id": "US-PR",
@@ -4152,7 +4215,7 @@
       "publish_allowed": false
     }
   ],
-  "revision": 9,
-  "last_batch": 19,
-  "previous_blob": "36c74ad86170c6f263e650290cc6d6801ce00d6c"
+  "revision": 10,
+  "last_batch": 20,
+  "previous_blob": "5808b0779cfd4e794af2dcf64390578908c197b8"
 }
