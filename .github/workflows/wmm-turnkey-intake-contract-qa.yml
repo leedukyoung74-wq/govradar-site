@@ -11,6 +11,10 @@ on:
       - 'tools/wmm_ollama_inventory.py'
       - 'tools/wmm_registry_manifest.py'
       - 'tools/wmm_fdic_failures.py'
+      - 'tools/wmm_financial_scope.py'
+      - 'tests/test_wmm_financial_scope.py'
+      - 'src/countries_meta.json'
+      - 'src/regions.json'
       - 'tools/wmm_sec_distress_review.py'
       - 'tests/test_wmm_sec_distress_review.py'
       - 'tests/test_wmm_fdic_failures.py'
@@ -89,8 +93,12 @@ jobs:
         run: python -m unittest discover -s tests -p test_wmm_fdic_failures.py -v
       - name: Validate SEC distress disclosure classification offline
         run: python -m unittest discover -s tests -p test_wmm_sec_distress_review.py -v
+      - name: Validate exact 216 jurisdiction financial scope
+        run: |
+          python -m unittest discover -s tests -p test_wmm_financial_scope.py -v
+          python tools/wmm_financial_scope.py --root . > "$RUNNER_TEMP/wmm-financial-scope.json"
       - name: Syntax check
-        run: python -m py_compile tools/wmm_turnkey_intake.py tools/wmm_model_policy.py tools/wmm_model_discovery.py tools/wmm_model_benchmark.py tools/wmm_public_model_collect.py tools/wmm_ollama_inventory.py tools/wmm_ollama_probe.py tools/wmm_candidate_inspection.py tools/wmm_local_repair_trial.py tools/wmm_fixture_oracle.py tools/wmm_local_review_trial.py tools/wmm_local_diagnostic.py tools/wmm_diagnostic_package.py tools/wmm_diagnostic_receipt.py tools/wmm_registry_manifest.py tools/wmm_fdic_failures.py tools/wmm_sec_distress_review.py
+        run: python -m py_compile tools/wmm_turnkey_intake.py tools/wmm_model_policy.py tools/wmm_model_discovery.py tools/wmm_model_benchmark.py tools/wmm_public_model_collect.py tools/wmm_ollama_inventory.py tools/wmm_ollama_probe.py tools/wmm_candidate_inspection.py tools/wmm_local_repair_trial.py tools/wmm_fixture_oracle.py tools/wmm_local_review_trial.py tools/wmm_local_diagnostic.py tools/wmm_diagnostic_package.py tools/wmm_diagnostic_receipt.py tools/wmm_registry_manifest.py tools/wmm_fdic_failures.py tools/wmm_sec_distress_review.py tools/wmm_financial_scope.py
       - name: Build diagnostic-only ZIP from tested checkout
         shell: bash
         run: python tools/wmm_diagnostic_package.py --commit "$(git rev-parse HEAD)" --output "$RUNNER_TEMP/WMM_LOCAL_AI_DIAGNOSTIC.zip"
