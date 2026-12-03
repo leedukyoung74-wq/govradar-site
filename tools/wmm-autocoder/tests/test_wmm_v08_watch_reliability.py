@@ -24,6 +24,21 @@ def git(repo, *args):
 
 
 class BackoffTests(unittest.TestCase):
+    def test_initial_poll_is_due_for_arbitrary_negative_monotonic_origin(self):
+        b = M.RemotePollBackoff()
+        self.assertTrue(b.due(-10**10))
+        self.assertTrue(b.due(-1.0))
+        self.assertEqual(b.remaining(-10**10), 0)
+        # After the first real request, the configured backoff still applies.
+        self.assertEqual(b.record(False, -1000.0), 240)
+        self.assertFalse(b.due(-760.001))
+        self.assertTrue(b.due(-760.0))
+
+    def test_initial_remaining_is_zero_without_prior_poll(self):
+        b = M.RemotePollBackoff()
+        self.assertEqual(b.remaining(0.0), 0)
+        self.assertTrue(b.due(0.0))
+
     def test_first_failure_waits_at_least_four_minutes(self):
         b = M.RemotePollBackoff()
         self.assertTrue(b.due(0.0))

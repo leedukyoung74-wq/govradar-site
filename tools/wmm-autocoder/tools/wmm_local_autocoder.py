@@ -60,12 +60,17 @@ class RemotePollBackoff:
         self.base_seconds = base_seconds
         self.max_seconds = max_seconds
         self.consecutive_failures = 0
-        self.next_due_at = 0.0
+        # A monotonic clock has an unspecified origin; its first reading can
+        # be negative. A numeric zero would then skip the *first* GitHub poll.
+        # None explicitly means no poll has occurred and is always due.
+        self.next_due_at = None
 
     def due(self, monotonic_time: float) -> bool:
-        return monotonic_time >= self.next_due_at
+        return self.next_due_at is None or monotonic_time >= self.next_due_at
 
     def remaining(self, monotonic_time: float) -> int:
+        if self.next_due_at is None:
+            return 0
         return max(0, int(self.next_due_at - monotonic_time + 0.999))
 
     def record(self, success: bool, monotonic_time: float) -> int:

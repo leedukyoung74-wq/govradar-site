@@ -85,8 +85,8 @@
     },
     {
       "path": "README_KO.md",
-      "bytes": 38897,
-      "sha256": "5af8cf6fee066e2a46ce06ccd7dc2e9ec618af3096f7812229af48509f118a0a"
+      "bytes": 39454,
+      "sha256": "0bacfdba30d078049e3202def2475ac4a841d2990e0c64d85d1d5293a0500457"
     },
     {
       "path": "REPOSITORY_BOUND_QUEUE_KO.md",
@@ -305,8 +305,8 @@
     },
     {
       "path": "tests/test_wmm_v08_watch_reliability.py",
-      "bytes": 8246,
-      "sha256": "094ee10828b6c3cfd78013e55f695ebb4455c0403ac90523a947b9c9dad560e0"
+      "bytes": 8885,
+      "sha256": "7f324c04639d0ec4800e1b9a90ebaa706829862bb936a68e9da33d9e0d26e9fb"
     },
     {
       "path": "tests/test_wmm_v08_windows_status_contract.py",
@@ -355,8 +355,8 @@
     },
     {
       "path": "tools/wmm_local_autocoder.py",
-      "bytes": 90781,
-      "sha256": "fccde4f5e4fcccdbfd05f732374a452990ada4f94954fcd8defc318a764dbafb"
+      "bytes": 91096,
+      "sha256": "28af84aecfe45e8b214a9f3aad809487c71635bfa9f306dce059c5195eb67eb9"
     },
     {
       "path": "tools/wmm_supervisor.py",
