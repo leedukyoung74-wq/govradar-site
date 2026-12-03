@@ -70,6 +70,11 @@ class WatchAndHealthTests(unittest.TestCase):
             'commit', '-qm', 'initial')
         git(self.repo, 'remote', 'add', 'origin', 'https://github.com/' + REMOTE + '.git')
         self.state = self.root / 'state'
+        binding_db = M.db_connect(self.state)
+        try:
+            M.ensure_state_repo_binding(binding_db, self.repo, self.state)
+        finally:
+            binding_db.close()
         self.args = ['watch', '--repo', str(self.repo), '--state', str(self.state),
                      '--interval', '30', '--github-repo', REMOTE]
 

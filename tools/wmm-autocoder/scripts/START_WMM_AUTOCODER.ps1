@@ -99,6 +99,10 @@ if ($PilotOnce) {
         throw 'PILOT_ORIGIN_MISMATCH: no downloads or coding will be started.'
     }
 }
+# Check persistent queue/repository identity BEFORE overwriting pc-config.json
+# or downloading model weights. Legacy queues require explicit, reviewed adoption.
+& $Python @Arguments $Engine verify-state-repo --repo $RepoPath --state $State
+if ($LASTEXITCODE -ne 0) { throw 'STATE_REPOSITORY_BINDING_HOLD: wrong repo or legacy queue; no model pull/coding.' }
 @{ repo = $RepoPath; mode = $(if ($LocalInboxOnly) {'local_inbox_only'} else {'github_approved_issues'}) } |
     ConvertTo-Json | Set-Content -Path $Config -Encoding UTF8
 

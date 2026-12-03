@@ -1,6 +1,10 @@
-WMM LOCAL AI AUTOCODER v0.12.0 | REVIEW SOURCE ONLY / NO DEPLOY
-203 offline Python unit/integration regression tests targeted (prior 192 plus 11 new).
-Includes transient Ollama call and pinned Git SHA drift checks.
-No actual user Windows inference, OS sandbox attestation, native TURNKEY queue attachment,
-24-hour uninterrupted service, provenance or commercial approval verified.
-Windows cross-platform CI required before publishing a QA-gated installer.
+WMM LOCAL AI AUTOCODER v0.13.0 - Offline QA
+Date: 2026-12-03
+Tests: 214 / 214 PASS (Linux container, synthetic Ollama + temporary Git repositories)
+New: persistent SQLite repository binding and explicit quarantine-based legacy adoption
+Windows: PowerShell static parse / native runner tests pending GitHub CI
+Real Windows PC Ollama: NOT VERIFIED
+Real native TURNKEY queue: NOT CONNECTED
+Production publish / remote push / merged source: NO
+Background execution: NONE
+Publisher identity cryptographic attestation: NO

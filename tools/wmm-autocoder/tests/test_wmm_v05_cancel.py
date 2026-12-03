@@ -38,6 +38,7 @@ class CancellationTests(unittest.TestCase):
                       'instruction': 'Set tools/demo.py VALUE to the integer forty two.',
                       'allowed_files': ['tools/demo.py'], 'test_mode': 'static'}
         self.db = M.db_connect(self.state)
+        M.ensure_state_repo_binding(self.db, self.repo, self.state)
 
     def tearDown(self):
         self.db.close()

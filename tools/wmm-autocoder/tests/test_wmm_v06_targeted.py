@@ -36,6 +36,7 @@ class TargetedGitHubTests(unittest.TestCase):
         git(self.repo, 'remote', 'add', 'origin', f'https://github.com/{REMOTE}.git')
         self.state = root / 'state'
         self.db = M.db_connect(self.state)
+        M.ensure_state_repo_binding(self.db, self.repo, self.state)
         self.work = {'id': 'WMM-PILOT-20261203-001',
                      'instruction': 'Change ANSWER to the numeric value 42 in a single safe file.',
                      'allowed_files': ['tools/smoke.py'], 'test_mode': 'static'}

@@ -26,6 +26,7 @@ class LockLivenessTests(unittest.TestCase):
         subprocess.run(['git','init','-q'],cwd=self.repo,check=True)
         self.state = self.base / 'state'
         self.db = M.db_connect(self.state)
+        M.ensure_state_repo_binding(self.db, self.repo, self.state)
         self.addCleanup(self.db.close)
         self.argv = ['health','--repo',str(self.repo),'--state',str(self.state)]
 

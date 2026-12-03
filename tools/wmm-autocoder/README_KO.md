@@ -267,3 +267,8 @@ v0.7 수정 내용:
 - 새로운 원격 GitHub push, PR, deploy, 스케줄러, 유료 모델 API는 생성·실행하지 않았습니다.
 - 기존 v0.6을 실행 중이면 먼저 종료한 다음 v0.7을 사용하세요. 기존 작업 DB나 reports는 자동 삭제하지 않습니다.
 - 첫 실행에서는 `RUN_FIRST_REAL_AUTOCODE_TEST.cmd`로 `GH-000487` 하나를 시험하고, 정상 보고서·로컬 Git 커밋을 감사한 뒤에만 전체 워커를 시작하세요. 이것은 실제 PC에서 사용자가 실행해야 합니다.
+
+
+## v0.13 저장소 혼동 방지
+
+새 SQLite 대기열은 Git 원본 저장소의 위치·공통 Git 디렉터리·원격 주소 지문에 고정됩니다. 기존 기록을 새 저장소에 자동 연결하지 않습니다. `REPOSITORY_BOUND_QUEUE_KO.md`에 신규 설치·이전 대기열 `HOLD_LEGACY_REVIEW` 및 **사용자 승인형** `REVIEW_AND_BIND_LEGACY_QUEUE.cmd` 절차가 있습니다. 재부팅/Windows 실제 모델 검증은 아직 진행되지 않았습니다.

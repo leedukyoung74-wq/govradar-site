@@ -22,6 +22,7 @@ class RemoteOutageQueueTests(unittest.TestCase):
         subprocess.run(['git', 'init', '-q'], cwd=self.repo, check=True)
         self.state = base / 'state'
         self.db = M.db_connect(self.state)
+        M.ensure_state_repo_binding(self.db, self.repo, self.state)
         self.addCleanup(self.db.close)
         self.remote = 'leedukyoung74-wq/govradar-site'
         self.remote_job = {'id': 'GH-000487', 'instruction': 'Add one safe Python unittest smoke module',

@@ -22,7 +22,7 @@ import time
 from typing import Any
 from urllib import request, error, parse
 
-VERSION = "0.12.0"
+VERSION = "0.13.0"
 API = "http://127.0.0.1:11434"
 CODER = "qwen2.5-coder:1.5b"
 REVIEWER = "granite3.3:2b"
@@ -394,7 +394,105 @@ def db_connect(state: Path) -> sqlite3.Connection:
         report TEXT NOT NULL DEFAULT '' )""")
     db.execute("""CREATE TABLE IF NOT EXISTS sync_state (
         source TEXT PRIMARY KEY, checked_at TEXT NOT NULL)""")
+    db.execute("""CREATE TABLE IF NOT EXISTS repo_binding (
+        id INTEGER PRIMARY KEY CHECK(id=1),
+        repo_root TEXT NOT NULL,
+        git_common TEXT NOT NULL,
+        origin_sha256 TEXT NOT NULL,
+        bound_at TEXT NOT NULL)""")
     return db
+
+
+def _canonical_local_path(path: Path) -> str:
+    """Stable identity for the actual repository, not user-entered aliases."""
+    return os.path.normcase(str(path.expanduser().resolve(strict=True)))
+
+
+def repository_identity(repo: Path) -> tuple[str, str, str]:
+    """Bind a queue to one Git checkout and one underlying Git object store.
+
+    Origin URL is stored only as a SHA-256 digest, not a possibly credentialed
+    remote URL. Git remote identity is not cryptographic authentication.
+    """
+    root = _canonical_local_path(repo)
+    top = _canonical_local_path(Path(git("rev-parse", "--show-toplevel", cwd=repo).strip()))
+    if root != top:
+        raise Blocked("REPO_BINDING_REQUIRES_GIT_ROOT")
+    raw_common = git("rev-parse", "--git-common-dir", cwd=repo).strip()
+    if not raw_common:
+        raise Blocked("REPO_BINDING_GIT_COMMON_DIR_UNKNOWN")
+    common = Path(raw_common)
+    if not common.is_absolute():
+        common = repo / common
+    common_id = _canonical_local_path(common)
+    remote = git("config", "--get", "remote.origin.url", cwd=repo, check=False).strip()
+    remote_digest = hashlib.sha256(remote.encode("utf-8")).hexdigest()
+    return root, common_id, remote_digest
+
+
+def _legacy_queue_exists(db: sqlite3.Connection, state: Path) -> bool:
+    """Unknown historical jobs must NOT silently become authorized in a new repo."""
+    if db.execute("SELECT count(*) FROM orders").fetchone()[0]:
+        return True
+    if db.execute("SELECT count(*) FROM sync_state").fetchone()[0]:
+        return True
+    for name in ("workspaces", "reports", "inbox", "accepted", "rejected", "cancellations"):
+        directory = state / name
+        if directory.is_symlink():
+            return True
+        if directory.is_dir() and any(directory.iterdir()):
+            return True
+    return False
+
+
+def ensure_state_repo_binding(db: sqlite3.Connection, repo: Path, state: Path,
+                              *, adopt_legacy: bool = False) -> str:
+    """SQLite-atomic, fail-closed queue identity; never replay unknown old work.
+
+    A prior release could reuse one LOCALAPPDATA queue for a different Git
+    repository. Bind a new/empty queue automatically; legacy queues need an
+    explicit adoption command. All pending/running legacy jobs are quarantined.
+    """
+    identity = repository_identity(repo)
+    db.execute("BEGIN IMMEDIATE")
+    try:
+        bound = db.execute("SELECT repo_root,git_common,origin_sha256 FROM repo_binding WHERE id=1").fetchone()
+        if bound is not None:
+            if tuple(bound) != identity:
+                raise Blocked("STATE_BOUND_TO_DIFFERENT_REPOSITORY")
+            outcome = "REPOSITORY_BINDING_MATCH"
+        else:
+            lock_path = state / "worker.lock"
+            if lock_path.is_symlink():
+                raise Blocked("STATE_WORKER_LOCK_SYMLINK_UNSAFE")
+            if worker_lock_held(state):
+                raise Blocked("STATE_BINDING_WORKER_ACTIVE")
+            legacy = _legacy_queue_exists(db, state)
+            if legacy and not adopt_legacy:
+                raise Blocked("LEGACY_STATE_REQUIRES_EXPLICIT_ADOPTION")
+            if legacy:
+                config = state / "pc-config.json"
+                if config.is_symlink() or not config.is_file() or config.stat().st_size > 5000:
+                    raise Blocked("LEGACY_ADOPTION_REPO_CONFIG_REQUIRED")
+                try:
+                    saved_repo = json.loads(config.read_text(encoding="utf-8-sig"))["repo"]
+                    if not isinstance(saved_repo, str) or _canonical_local_path(Path(saved_repo)) != identity[0]:
+                        raise Blocked("LEGACY_ADOPTION_CONFIG_REPO_MISMATCH")
+                except (ValueError, KeyError, TypeError, OSError) as exc:
+                    raise Blocked("LEGACY_ADOPTION_CONFIG_REPO_INVALID") from exc
+                if worker_lock_held(state):
+                    raise Blocked("LEGACY_ADOPTION_WORKER_STILL_RUNNING")
+                # Never resurrect old orders just because the operator binds a queue.
+                db.execute("UPDATE orders SET state='HOLD_LEGACY_REVIEW',updated=? "
+                           "WHERE state IN ('PENDING','RUNNING','HOLD_INTERRUPTED')", (now(),))
+            db.execute("INSERT INTO repo_binding(id,repo_root,git_common,origin_sha256,bound_at) "
+                       "VALUES(1,?,?,?,?)", (*identity, now()))
+            outcome = "LEGACY_BOUND_JOBS_QUARANTINED" if legacy else "REPOSITORY_BOUND_NEW"
+        db.execute("COMMIT")
+        return outcome
+    except Exception:
+        db.execute("ROLLBACK")
+        raise
 
 
 def submit(db: sqlite3.Connection, order: dict[str, Any]) -> str:
@@ -1387,7 +1485,7 @@ def once(db: sqlite3.Connection, repo: Path, state: Path, allow_unittest: bool =
 
 def main(argv=None):
     p = argparse.ArgumentParser(description="WMM local AI auto-coding fallback worker (NO DEPLOY)")
-    p.add_argument("command", choices=("doctor", "probe", "audit", "submit", "cancel", "once", "watch", "status", "health"))
+    p.add_argument("command", choices=("doctor", "probe", "audit", "submit", "cancel", "once", "watch", "status", "health", "verify-state-repo", "adopt-legacy-state"))
     p.add_argument("--repo", required=True, help="Existing LOCAL Git repository path")
     p.add_argument("--state", default=None, help="Default: LOCALAPPDATA/WMM/LocalAutoCoder")
     p.add_argument("--order", help="JSON work order for submit")
@@ -1395,6 +1493,8 @@ def main(argv=None):
     p.add_argument("--interval", type=int, default=30)
     p.add_argument("--github-repo", default=None, help="Opt-in read-only GitHub Issue intake: owner/repo")
     p.add_argument("--allow-unittest", action="store_true", help="Opt-in to executing repository Python test code on this PC")
+    p.add_argument("--confirm-legacy-state-adoption", action="store_true",
+                   help="Explicitly bind a legacy queue; quarantine all unfinished jobs")
     args = p.parse_args(argv)
     repo = Path(args.repo).expanduser().resolve()
     state = Path(args.state or (Path(os.environ.get("LOCALAPPDATA") or Path.home()) / "WMM" / "LocalAutoCoder")).resolve()
@@ -1405,13 +1505,8 @@ def main(argv=None):
     # Avoid writing temporary worker state into the repository itself.
     if state == repo or state.is_relative_to(repo):
         raise Blocked("STATE_MUST_BE_OUTSIDE_REPO")
-    if args.command in ("doctor", "probe"):
+    if args.command == "doctor":
         git("rev-parse", "--is-inside-work-tree", cwd=repo)
-        if args.command == "probe":
-            proof = probe_real_local_models()
-            json_dump(state / "local_model_probe.json", proof)
-            print(json.dumps(proof, ensure_ascii=False, indent=2))
-            return 0
         installed = available_models()
         print(json.dumps({"version": VERSION, "models": sorted(installed),
                           "coder_installed": CODER in installed,
@@ -1419,6 +1514,25 @@ def main(argv=None):
                           "repo": str(repo), "state": str(state), "production_deploy": False},
                          ensure_ascii=False, indent=2))
         return 0 if CODER in installed and REVIEWER in installed else 2
+    if args.command == "adopt-legacy-state" and not args.confirm_legacy_state_adoption:
+        raise Blocked("LEGACY_ADOPTION_REQUIRES_OPERATOR_CONFIRMATION")
+    # Never read/write queue rows or previous reports against an unbound or
+    # different repository. Explicitly reject legacy queues before any work.
+    binding_db = db_connect(state)
+    try:
+        binding_status = ensure_state_repo_binding(
+            binding_db, repo, state, adopt_legacy=(args.command == "adopt-legacy-state"))
+    finally:
+        binding_db.close()
+    if args.command in ("verify-state-repo", "adopt-legacy-state"):
+        print(json.dumps({"status": binding_status, "verified_repo_binding": True,
+                          "production_deployed": False}, ensure_ascii=False))
+        return 0
+    if args.command == "probe":
+        proof = probe_real_local_models()
+        json_dump(state / "local_model_probe.json", proof)
+        print(json.dumps(proof, ensure_ascii=False, indent=2))
+        return 0
     if args.command == "audit":
         if args.task_id:
             ids = [args.task_id]
