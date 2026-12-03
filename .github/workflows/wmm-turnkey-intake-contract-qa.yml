@@ -4,6 +4,7 @@ on:
     paths:
       - 'tools/wmm_turnkey_intake.py'
       - 'tools/wmm_model_policy.py'
+      - 'docs/wmm_ai_license_observations_20261203.json'
       - 'tools/wmm_model_discovery.py'
       - 'docs/wmm_ai_discovery_seed_20261203.json'
       - 'tools/wmm_public_model_collect.py'
