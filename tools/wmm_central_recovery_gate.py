@@ -11,6 +11,9 @@ from wmm_central_pilot_receipt_gate import unique_object
 MAX_BYTES = 32768
 VERSION = "0.10.2"
 REPO = "leedukyoung74-wq/govradar-site"
+QUEUE_STATES = frozenset({"PENDING", "RUNNING", "HOLD", "HOLD_CANCELLED",
+                         "HOLD_CONFLICTING_REVISION", "HOLD_INTERRUPTED",
+                         "LOCAL_REVIEWED_TESTED", "LOCAL_REVIEWED_STATIC_ONLY"})
 
 
 def result(status, action):
@@ -47,7 +50,7 @@ def classify(data, now=None, interval_seconds=240):
         return result("HOLD_UNSUPPORTED_CLAIM", "MANUAL_SCOPE_AUDIT")
     counts = data.get("queue_counts")
     if not isinstance(counts, dict) or any(
-            not isinstance(k, str) or type(v) is not int or v < 0
+            k not in QUEUE_STATES or type(v) is not int or v < 0
             for k, v in counts.items()):
         return result("HOLD_INVALID_COUNTS", "READ_QUEUE_LEDGER")
     try:
@@ -60,6 +63,10 @@ def classify(data, now=None, interval_seconds=240):
         return result("HOLD_NOT_RUNNING", "CHECK_STOP_OR_FAILURE_AND_NATIVE_QUEUE")
     if data.get("worker_lock_held") is not True:
         return result("HOLD_LOCK_UNVERIFIED", "RUN_LOCAL_HEALTH_COMMAND_NOT_RAW_FILE")
+    if counts.get("RUNNING", 0) > 1:
+        return result("HOLD_MULTIPLE_RUNNING", "AUDIT_SINGLE_WORKER_QUEUE_NO_RESTART")
+    if counts.get("HOLD_CONFLICTING_REVISION", 0):
+        return result("HOLD_CONFLICTING_REVISION", "REVALIDATE_APPROVAL_NO_REPLAY")
     if counts.get("HOLD_INTERRUPTED", 0):
         return result("HOLD_INTERRUPTED_WORK", "AUDIT_COMMIT_AND_APPROVAL_NO_REPLAY")
     source = data.get("github_source")
@@ -74,6 +81,8 @@ def classify(data, now=None, interval_seconds=240):
         return result("HOLD_BAD_REMOTE_TIMESTAMP", "CHECK_CLOCK_AND_REMOTE_RECEIPT")
     if data.get("worker_and_github_ingest_healthy") is not True:
         return result("HOLD_INCONSISTENT_HEALTH", "RUN_LOCAL_HEALTH_COMMAND")
+    if counts.get("HOLD", 0):
+        return result("HOLD_TASK_FAILURES", "REVIEW_HELD_TASKS_NO_REPLAY")
     return result("REPORTED_HEALTHY_FALLBACK_ONLY", "MONITOR_EXISTING_WORKER")
 
 
