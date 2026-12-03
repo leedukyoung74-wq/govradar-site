@@ -159,6 +159,34 @@ class IntakeTests(unittest.TestCase):
             e.update(changed_files=files, commit_sha=sha)
             self.assertEqual(evidence_status(e), "HOLD_NO_CODE_CHANGE")
 
+    def test_priority_change_is_new_revision(self):
+        a = issue_event()
+        a["issue"]["title"] = "Review"
+        b = copy.deepcopy(a)
+        b["issue"]["labels"] = [{"name": "P1"}]
+        x, y = receipt_from_github(a), receipt_from_github(b)
+        self.assertNotEqual(x["revision_sha256"], y["revision_sha256"])
+        self.assertEqual(len(dedupe_receipts([x, y])), 2)
+
+    def test_comment_state_and_author_changes_are_new_revisions(self):
+        a = issue_event()
+        a["action"] = "created"
+        a["comment"] = {"id": 31, "body": "review", "user": {"login": "owner"}}
+        b = copy.deepcopy(a)
+        b["issue"]["state"] = "closed"
+        c = copy.deepcopy(a)
+        c["comment"]["user"]["login"] = "outsider"
+        receipts = [receipt_from_github(x, trusted_comment_author="owner") for x in (a, b, c)]
+        self.assertEqual(len(dedupe_receipts(receipts)), 3)
+
+    def test_deployed_before_ci_is_still_hold(self):
+        e = dict.fromkeys(("native_runtime_verified", "native_queue_attached",
+                           "coder_model_called", "reviewer_model_called",
+                           "independent_review_approved", "focused_tests_pass",
+                           "production_deployed"), True)
+        e.update(changed_files=["a.py"], commit_sha="a"*40, full_ci_pass=False)
+        self.assertEqual(evidence_status(e), "HOLD_PRODUCTION_DEPLOYMENT_REQUIRES_APPROVAL")
+
     def test_large_body_rejected(self):
         x = issue_event()
         x["issue"]["body"] = "x" * 200001
