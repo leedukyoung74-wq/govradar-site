@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"tools"))
 from wmm_ollama_probe import probe, generate_local, URL
-MODEL="qwen2.5:3b"
+from wmm_local_repair_trial import MODEL
 def listed(_):
     return {"models":[{"id":MODEL,"model_digest":"a"*64}]}
 def reply(_):
@@ -19,7 +19,7 @@ class ProbeTests(unittest.TestCase):
         self.assertEqual(r["status"],"HOLD_MODEL_NOT_LISTED")
         self.assertFalse(r["actual_call"])
     def test_unapproved(self):
-        for model in ("cloud:latest","unknown","https://example.org",None):
+        for model in ("cloud:latest","unknown","https://example.org","qwen2.5:3b","qwen2.5-coder:3b",None):
             with self.assertRaises(ValueError):
                 probe(model,inventory_reader=lambda _:self.fail("unexpected inventory"))
     def test_generation_allowlist(self):
