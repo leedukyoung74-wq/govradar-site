@@ -7,7 +7,7 @@ NOAA SWPC space-weather scales.
 A source that fails keeps its last good items and is marked ok=false with its last success time,
 so the site can say "delayed" instead of showing old data as new.
 """
-import json, os, re, sys, time, tempfile, urllib.error, urllib.request, datetime as dt, xml.etree.ElementTree as ET
+import json, math, os, re, sys, time, tempfile, urllib.error, urllib.request, datetime as dt, xml.etree.ElementTree as ET
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data_branch", "hz", "official.json")
@@ -17,9 +17,15 @@ NOW = dt.datetime.now(dt.timezone.utc)
 UA = {"User-Agent": "GOV-RADAR-feed/1.0 (leedukyoung74@gmail.com)"}
 
 
+MAX_RESPONSE_BYTES = 8 * 1024 * 1024
+
+
 def get(url, t=40):
     with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=t) as r:
-        return r.read()
+        raw = r.read(MAX_RESPONSE_BYTES + 1)
+    if not raw or len(raw) > MAX_RESPONSE_BYTES:
+        raise ValueError("invalid official response size")
+    return raw
 
 
 def iso_from_text(s):
@@ -112,7 +118,11 @@ def who():
     q = "https://www.who.int/api/news/diseaseoutbreaknews?sf_culture=en&$top=8&$orderby=PublicationDateAndTime%20desc"
     d = json.loads(get(q))
     out = []
-    for v in d.get("value", []):
+    if not isinstance(d, dict) or d.get("error") is not None or not isinstance(d.get("value"), list):
+        raise ValueError("invalid WHO outbreak response")
+    for v in d["value"]:
+        if not isinstance(v, dict) or not isinstance(v.get("Title"), str) or not v["Title"].strip():
+            raise ValueError("invalid WHO outbreak row")
         date = (v.get("PublicationDateAndTime") or "")[:10]
         u = v.get("ItemDefaultUrl") or ""
         out.append({"k": "epidemic", "t": (v.get("Title") or "").strip(), "date": date,
@@ -122,21 +132,59 @@ def who():
 
 def cneos():
     d = json.loads(get("https://ssd-api.jpl.nasa.gov/cad.api?dist-max=0.05&date-min=now&date-max=%2B60&sort=dist"))
-    f = d.get("fields", [])
+    # Documented CAD API v1.5: successful zero count may omit data/fields.
+    if not isinstance(d, dict) or d.get("error") is not None:
+        raise ValueError("invalid CAD response")
+    signature = d.get("signature")
+    if not isinstance(signature, dict) or signature.get("version") != "1.5" or signature.get("source") != "NASA/JPL SBDB Close Approach Data API":
+        raise ValueError("unrecognized CAD API signature")
+    count = d.get("count")
+    if type(count) is not int or count < 0:
+        raise ValueError("invalid CAD count")
+    if count == 0:
+        if d.get("data") not in (None, []):
+            raise ValueError("CAD zero count contradicts rows")
+        return []
+    f, rows = d.get("fields"), d.get("data")
+    if not isinstance(f, list) or not all(isinstance(x, str) for x in f) or len(set(f)) != len(f) or not {"des", "cd", "dist"} <= set(f):
+        raise ValueError("invalid CAD field definitions")
+    if not isinstance(rows, list) or len(rows) != count or any(not isinstance(r, list) or len(r) != len(f) for r in rows):
+        raise ValueError("invalid CAD row count or width")
     out = []
-    for r in d.get("data", [])[:6]:
+    for r in rows[:6]:
         o = dict(zip(f, r))
-        ld = float(o["dist"]) * 389.17
-        out.append({"k": "impact", "t": f"{o['des']} — {ld:.1f} LD", "date": o["cd"][:11].strip().replace(" ", ""), "ld": round(ld, 1),
+        if not isinstance(o["des"], str) or not o["des"].strip() or not isinstance(o["cd"], str):
+            raise ValueError("invalid CAD designation or date")
+        when = dt.datetime.strptime(o["cd"], "%Y-%b-%d %H:%M")
+        distance = float(o["dist"])
+        if not math.isfinite(distance) or not 0 <= distance <= 0.05:
+            raise ValueError("invalid CAD approach distance")
+        ld = distance * 389.17
+        # Preserve the legacy UI category for compatibility; never claim impact.
+        out.append({"k": "impact", "is_impact_warning": False, "event_type": "close_approach",
+                    "t": f"{o['des']} — {ld:.1f} LD", "date": when.date().isoformat(),
+                    "date_time_scale": "TDB", "ld": round(ld, 1),
                     "url": "https://cneos.jpl.nasa.gov/ca/", "src": "NASA JPL"})
     return out
 
 
 def swpc():
     d = json.loads(get("https://services.swpc.noaa.gov/products/noaa-scales.json"))
-    c = d.get("0", {})
-    return {"r": "R" + str(c.get("R", {}).get("Scale") or 0), "s": "S" + str(c.get("S", {}).get("Scale") or 0), "g": "G" + str(c.get("G", {}).get("Scale") or 0),
-            "url": "https://www.swpc.noaa.gov/"}
+    if not isinstance(d, dict) or not isinstance(d.get("0"), dict):
+        raise ValueError("missing current SWPC scales")
+    c = d["0"]
+    scales = {}
+    for name in ("R", "S", "G"):
+        entry = c.get(name)
+        scale = entry.get("Scale") if isinstance(entry, dict) else None
+        if type(scale) is int and 0 <= scale <= 5:
+            value = str(scale)
+        elif isinstance(scale, str) and re.fullmatch("[0-5]", scale):
+            value = scale
+        else:
+            raise ValueError("missing or invalid SWPC scale")
+        scales[name.lower()] = name + value
+    return {**scales, "url": "https://www.swpc.noaa.gov/"}
 
 
 def load_previous():
