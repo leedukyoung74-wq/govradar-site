@@ -5,6 +5,7 @@ on:
     paths:
       - 'tools/wmm-autocoder/**'
       - '.github/workflows/wmm-autocoder-review.yml'
+      - '.gitattributes'
 
 permissions:
   contents: read
