@@ -7,7 +7,7 @@ NOAA SWPC space-weather scales.
 A source that fails keeps its last good items and is marked ok=false with its last success time,
 so the site can say "delayed" instead of showing old data as new.
 """
-import json, os, re, sys, time, urllib.error, urllib.request, datetime as dt, xml.etree.ElementTree as ET
+import json, os, re, sys, time, tempfile, urllib.error, urllib.request, datetime as dt, xml.etree.ElementTree as ET
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data_branch", "hz", "official.json")
@@ -91,7 +91,12 @@ def eonet():
                 raise
             time.sleep(attempt + 1)
     out, wf = [], []
-    for e in d["events"]:
+    events = d["events"]
+    if not isinstance(events, list):
+        raise ValueError("invalid EONET event list")
+    for e in events:
+        if not isinstance(e, dict):
+            raise ValueError("invalid EONET event row")
         k = EO.get(e["categories"][0]["id"])
         if not k:
             continue
@@ -134,11 +139,41 @@ def swpc():
             "url": "https://www.swpc.noaa.gov/"}
 
 
-def main():
+def load_previous():
+    # A missing file is an initial run. A corrupt existing file is not.
     try:
-        old = json.load(open(OUT))
-    except Exception:
-        old = {"sources": {}, "items": {}}
+        with open(OUT, encoding="utf-8") as fp:
+            old = json.load(fp)
+    except FileNotFoundError:
+        return {"sources": {}, "items": {}}
+    if not isinstance(old, dict) or not isinstance(old.get("sources"), dict) or not isinstance(old.get("items"), dict):
+        raise ValueError("invalid previous official snapshot")
+    if any(not isinstance(v, dict) for v in old["sources"].values()):
+        raise ValueError("invalid previous source status")
+    if any(not isinstance(v, list) for v in old["items"].values()):
+        raise ValueError("invalid previous source items")
+    return old
+
+
+def save_snapshot(res):
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    tmp = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8",
+                                         dir=os.path.dirname(OUT), delete=False) as fp:
+            tmp = fp.name
+            json.dump(res, fp, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+            fp.flush()
+            os.fsync(fp.fileno())
+        os.replace(tmp, OUT)
+        tmp = None
+    finally:
+        if tmp is not None:
+            os.unlink(tmp)
+
+
+def main():
+    old = load_previous()
     stamp = NOW.astimezone(KST).strftime("%Y-%m-%dT%H:%M")
     res = {"v": 1, "checked": stamp, "sources": {}, "items": {}, "space": old.get("space")}
     # The fast USGS publisher owns this independent heartbeat. A daily
@@ -150,6 +185,10 @@ def main():
         prev = old.get("sources", {}).get(name, {})
         try:
             data = fn()
+            if name == "swpc" and not isinstance(data, dict):
+                raise ValueError("invalid space weather payload")
+            if name != "swpc" and (not isinstance(data, list) or any(not isinstance(x, dict) for x in data)):
+                raise ValueError("invalid official source payload")
             if name == "swpc":
                 res["space"] = data
             else:
@@ -166,9 +205,8 @@ def main():
             if isinstance(e, urllib.error.HTTPError):
                 error_status["http_status"] = int(e.code)
             res["sources"][name] = error_status
-            print(f"{name} failed: {e}", file=sys.stderr)
-    os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    json.dump(res, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
+            print(f"{name} failed: {type(e).__name__}" + (f" HTTP {e.code}" if isinstance(e, urllib.error.HTTPError) else ""), file=sys.stderr)
+    save_snapshot(res)
     ok = sum(1 for s in res["sources"].values() if s["ok"])
     print(f"official feed: {ok}/6 sources ok, " + ", ".join(f"{k} {v['n']}" for k, v in res["sources"].items()))
 
