@@ -10,16 +10,15 @@ from datetime import datetime, timezone
 from wmm_ollama_inventory import inventory
 from wmm_ollama_probe import probe
 from wmm_local_repair_trial import MODEL
-from wmm_local_review_trial import run
-
-REVIEWER="llama3.2:3b"
+from wmm_local_review_trial import run, REVIEWER
 def diagnose(*, live=False, reader=inventory, smoke=probe, review=run):
     report={"schema":"WMM_LOCAL_DIAGNOSTIC_V1","run_id":uuid.uuid4().hex,
             "observed_at":datetime.now(timezone.utc).isoformat(),
             "mode":"OPT_IN_LOCAL_TRIAL" if live else "READ_ONLY_INVENTORY",
             "native_queue_attached":False,"production_deployed":False,
             "apply_authorized":False,"evidence_authenticated":False,
-            "steps":[]}
+            "evaluation_models":{"coder":MODEL,"reviewer":REVIEWER},
+            "commercial_approved":False,"steps":[]}
     def step(name,status,**details):
         report["steps"].append({"name":name,"status":status,**details})
     def finish(status):
