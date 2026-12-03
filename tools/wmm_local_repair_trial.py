@@ -6,7 +6,7 @@ import json
 import time
 from datetime import datetime, timezone
 from urllib.request import Request, build_opener, ProxyHandler
-from wmm_ollama_inventory import inventory, NoRedirect
+from wmm_ollama_inventory import inventory, NoRedirect, require_metadata
 from wmm_candidate_inspection import inspect_candidate, digest
 
 MODEL = "qwen2.5-coder:1.5b"
@@ -19,6 +19,7 @@ PROMPT = ("Return a JSON object with exactly one key candidate containing the co
 MAX_RESPONSE = 32768
 
 def local_generate():
+    require_metadata(MODEL)
     body=json.dumps({"model":MODEL,"prompt":PROMPT,"format":"json","stream":False,
                      "keep_alive":0,"options":{"temperature":0,"num_predict":256,"num_ctx":2048}}).encode()
     req=Request(URL,data=body,headers={"Content-Type":"application/json","Accept":"application/json"})
