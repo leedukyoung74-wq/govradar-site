@@ -131,5 +131,42 @@ class TodayInputSafetyTests(unittest.TestCase):
             self.assertEqual(report["src"][0]["last_ok"],"2026-12-01T22:53")
 
 
+class HazardFreshnessTests(unittest.TestCase):
+    def test_recent_rows_require_success_and_fresh_source(self):
+        row={"date":"2026-12-02","k":"wildfire","t":"fixture"}
+        sources={"eonet":{"ok":False,"last_ok":"2026-12-02T09:00"},
+                 "gdacs":{"ok":True,"last_ok":"2026-11-30T08:00"},
+                 "who":{"ok":True,"last_ok":"2026-12-03T08:00"},
+                 "cneos":{"ok":True,"last_ok":"2026-12-03T08:00"}}
+        items={key:[row] for key in (*sources,"unknown")}
+        with patch.object(F,"NOW",NOW):
+            alerts,excluded=F.recent_hazard_alerts({"sources":sources,"items":items})
+        self.assertEqual(alerts,[row])
+        self.assertEqual(excluded,4)
+
+    def test_usgs_legacy_tsunami_flag_not_warning(self):
+        row={"date":"2026-12-03","k":"tsunami","t":"M5.2 fixture"}
+        off={"sources":{"usgs":{"ok":True,"last_ok":"2026-12-03T09:00"}},
+             "items":{"usgs":[row]}}
+        with patch.object(F,"NOW",NOW):
+            alerts,excluded=F.recent_hazard_alerts(off)
+        self.assertEqual(excluded,0)
+        self.assertEqual(alerts[0]["k"],"quake")
+        self.assertTrue(alerts[0]["tsu_flag_review"])
+        self.assertEqual(row["k"],"tsunami")
+
+    def test_bad_or_future_last_ok_is_not_fresh(self):
+        with patch.object(F,"NOW",NOW):
+            for stamp in ("invalid","2026-12-03T09:01",None):
+                self.assertIsNone(F.hazard_source_age({"last_ok":stamp}))
+            self.assertEqual(F.hazard_source_age({"last_ok":"2026-12-03T08:00"}),3600)
+
+    def test_future_events_and_missing_date_excluded(self):
+        off={"sources":{"who":{"ok":True,"last_ok":"2026-12-03T08:00"}},
+             "items":{"who":[{"date":"2026-12-04"},{"date":None},{"date":"2026-11-29"}]}}
+        with patch.object(F,"NOW",NOW):
+            self.assertEqual(F.recent_hazard_alerts(off),([],0))
+
+
 if __name__ == "__main__":
     unittest.main()
