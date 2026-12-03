@@ -22,7 +22,7 @@ import time
 from typing import Any
 from urllib import request, error, parse
 
-VERSION = "0.10.1"
+VERSION = "0.10.2"
 API = "http://127.0.0.1:11434"
 CODER = "qwen2.5-coder:1.5b"
 REVIEWER = "granite3.3:2b"
@@ -466,7 +466,7 @@ def _read_local_ollama(req: request.Request, timeout: int, limit: int) -> bytes:
     destination = parse.urlsplit(req.full_url)
     if (destination.scheme != "http" or destination.hostname != "127.0.0.1"
             or destination.username is not None or destination.password is not None
-            or destination.path not in ("/api/tags", "/api/generate")
+            or destination.path not in ("/api/tags", "/api/show", "/api/generate")
             or destination.query or destination.fragment):
         raise Blocked("OLLAMA_NONLOCAL_ENDPOINT")
     try:
@@ -488,9 +488,62 @@ def _read_local_ollama(req: request.Request, timeout: int, limit: int) -> bytes:
     return data
 
 
+def evaluation_model_digests():
+    """Daemon-reported identity only, not publisher authentication."""
+    try:
+        req=request.Request(API+"/api/tags",method="GET")
+        rows=json.loads(_read_local_ollama(req,timeout=5,limit=1024*1024))["models"]
+        if not isinstance(rows,list): raise ValueError("inventory")
+        result={}
+        for tag in (CODER,REVIEWER):
+            matches=[r for r in rows if isinstance(r,dict) and r.get("name")==tag]
+            if len(matches)!=1: raise ValueError("model missing or duplicate")
+            row=matches[0]
+            if any(row.get(k) not in (None,"") for k in ("remote_model","remote_host")):
+                raise ValueError("remote model indicated")
+            digest=row.get("digest")
+            if not isinstance(digest,str) or not re.fullmatch(r"(?:sha256:)?[0-9a-f]{64}",digest):
+                raise ValueError("missing digest")
+            result[tag]=digest.removeprefix("sha256:")
+        if len(set(result.values()))!=2: raise ValueError("identical digests")
+        return result
+    except (error.URLError,TimeoutError,ValueError,KeyError,TypeError) as exc:
+        raise Blocked("OLLAMA_MODEL_IDENTITY_HOLD") from exc
+
+
+def screen_model_metadata(model):
+    if model not in (CODER,REVIEWER):
+        raise Blocked("MODEL_TAG_NOT_APPROVED_FOR_EVALUATION")
+    before=evaluation_model_digests()
+    try:
+        req=request.Request(API+"/api/show",data=json.dumps({"model":model,"verbose":False}).encode("utf-8"),
+                            headers={"Content-Type":"application/json"},method="POST")
+        info=json.loads(_read_local_ollama(req,timeout=5,limit=2*1024*1024))
+        if not isinstance(info,dict) or info.get("error") is not None or any(info.get(k) not in (None,"") for k in ("remote_model","remote_host")):
+            raise ValueError("invalid local metadata")
+        details=info.get("details")
+        if not isinstance(details,dict) or details.get("family")!={CODER:"qwen2",REVIEWER:"granite"}[model] or details.get("format")!="gguf":
+            raise ValueError("family or format mismatch")
+        license_text=info.get("license")
+        if not isinstance(license_text,str) or not 1000<=len(license_text)<=100000:
+            raise ValueError("license unavailable")
+        normalized=" ".join(license_text.casefold().split())
+        if ("apache license version 2.0, january 2004" not in normalized
+                or "terms and conditions for use" not in normalized
+                or "qwen research license" in normalized
+                or "non-commercial" in normalized or "noncommercial" in normalized):
+            raise ValueError("license policy mismatch")
+    except (error.URLError,TimeoutError,ValueError,KeyError,TypeError) as exc:
+        raise Blocked("OLLAMA_MODEL_METADATA_HOLD") from exc
+    if evaluation_model_digests()!=before:
+        raise Blocked("OLLAMA_MODEL_CHANGED")
+    return before
+
+
 def ollama_json(model: str, prompt: str, schema: dict[str, Any], timeout: int = 180) -> dict[str, Any]:
     if model not in (CODER, REVIEWER):
         raise Blocked("MODEL_TAG_NOT_APPROVED_FOR_EVALUATION")
+    identity=screen_model_metadata(model)
     payload = {"model": model, "prompt": prompt, "stream": False, "format": schema,
                "options": {"temperature": 0, "num_predict": 4096}, "keep_alive": "2m"}
     req = request.Request(API + "/api/generate", data=json.dumps(payload).encode("utf-8"),
@@ -499,8 +552,11 @@ def ollama_json(model: str, prompt: str, schema: dict[str, Any], timeout: int = 
         body = json.loads(_read_local_ollama(req, timeout=timeout, limit=MAX_NEW_BYTES * 8))
     except (error.URLError, TimeoutError, ValueError) as exc:
         raise Blocked("OLLAMA_CALL_FAILED:" + type(exc).__name__) from exc
-    if body.get("done") is not True or not isinstance(body.get("response"), str):
-        raise Blocked("OLLAMA_INCOMPLETE")
+    if (not isinstance(body,dict) or body.get("error") is not None or body.get("model")!=model
+            or body.get("done") is not True or not isinstance(body.get("response"), str)):
+        raise Blocked("OLLAMA_RESPONSE_IDENTITY_OR_COMPLETION_HOLD")
+    if evaluation_model_digests()!=identity:
+        raise Blocked("OLLAMA_MODEL_CHANGED")
     try:
         value = json.loads(body["response"])
     except ValueError as exc:
