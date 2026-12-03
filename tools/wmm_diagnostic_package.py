@@ -15,6 +15,10 @@ README="""WMM LOCAL AI DIAGNOSTIC (not TURNKEY installer)
 2. Run CHECK_WMM_AI.cmd for read-only local inventory.
 3. Run TEST_WMM_AI.cmd only if you want the fixed synthetic AI test.
 Requires Python 3.10+ and existing Ollama. No models are downloaded.
+Evaluation candidates: qwen2.5-coder:1.5b and granite3.3:2b.
+Old research-license models are not used by this revision.
+Local digest provenance, license compliance and performance remain unverified.
+This package is not approval for commercial operation.
 Both commands save a new, uniquely named JSON report in the extraction folder.\nThe report path is printed only after successful write.
 The report is local, not uploaded. Share it manually for verification.
 Do not interpret advisory PASS as native queue activation or general code quality.
