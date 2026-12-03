@@ -13,6 +13,8 @@ on:
       - 'tools/wmm_fixture_oracle.py'
       - 'tools/wmm_local_review_trial.py'
       - 'tools/wmm_local_diagnostic.py'
+      - 'tools/wmm_diagnostic_receipt.py'
+      - 'tests/test_wmm_diagnostic_receipt.py'
       - 'tools/wmm_diagnostic_package.py'
       - 'tests/test_wmm_diagnostic_package.py'
       - 'tests/test_wmm_local_diagnostic.py'
@@ -70,8 +72,10 @@ jobs:
         run: python -m unittest discover -s tests -p test_wmm_local_diagnostic.py -v
       - name: Validate diagnostic package builder offline
         run: python -m unittest discover -s tests -p test_wmm_diagnostic_package.py -v
+      - name: Validate diagnostic receipts offline
+        run: python -m unittest discover -s tests -p test_wmm_diagnostic_receipt.py -v
       - name: Syntax check
-        run: python -m py_compile tools/wmm_turnkey_intake.py tools/wmm_model_policy.py tools/wmm_model_discovery.py tools/wmm_model_benchmark.py tools/wmm_public_model_collect.py tools/wmm_ollama_inventory.py tools/wmm_ollama_probe.py tools/wmm_candidate_inspection.py tools/wmm_local_repair_trial.py tools/wmm_fixture_oracle.py tools/wmm_local_review_trial.py tools/wmm_local_diagnostic.py tools/wmm_diagnostic_package.py
+        run: python -m py_compile tools/wmm_turnkey_intake.py tools/wmm_model_policy.py tools/wmm_model_discovery.py tools/wmm_model_benchmark.py tools/wmm_public_model_collect.py tools/wmm_ollama_inventory.py tools/wmm_ollama_probe.py tools/wmm_candidate_inspection.py tools/wmm_local_repair_trial.py tools/wmm_fixture_oracle.py tools/wmm_local_review_trial.py tools/wmm_local_diagnostic.py tools/wmm_diagnostic_package.py tools/wmm_diagnostic_receipt.py
       - name: Build diagnostic-only ZIP from tested checkout
         shell: bash
         run: python tools/wmm_diagnostic_package.py --commit "$(git rev-parse HEAD)" --output "$RUNNER_TEMP/WMM_LOCAL_AI_DIAGNOSTIC.zip"
