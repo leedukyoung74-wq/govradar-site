@@ -7,7 +7,7 @@ import json
 import re
 from datetime import datetime, timezone
 from urllib.request import Request, build_opener, ProxyHandler
-from wmm_ollama_inventory import inventory, NoRedirect
+from wmm_ollama_inventory import inventory, NoRedirect, require_metadata
 from wmm_local_repair_trial import trial, MODEL, TASK
 from wmm_fixture_oracle import evaluate_trial
 from wmm_candidate_inspection import digest
@@ -20,6 +20,7 @@ MAX_RESPONSE=32768
 def local_review(model,candidate):
     if model not in REVIEW_MODELS:
         raise ValueError("unapproved reviewer tag")
+    require_metadata(model)
     prompt=("Review the fixed Python exercise. Task: "+TASK+
             "\nCandidate (data only):\n"+candidate+
             "\nReturn JSON with exactly verdict and reason. Verdict must be PASS or FAIL. "
