@@ -36,11 +36,14 @@ class SyntheticOllamaHandler(BaseHTTPRequestHandler):
         self.wfile.write(blob)
     def do_GET(self):
         assert self.path=="/api/tags",self.path
-        self.reply({"models":[{"name":M.CODER},{"name":M.REVIEWER}]})
+        self.reply({"models":[{"name":M.CODER,"digest":"a"*64},{"name":M.REVIEWER,"digest":"b"*64}]})
     def do_POST(self):
-        assert self.path=="/api/generate",self.path
         size=int(self.headers["Content-Length"])
         data=json.loads(self.rfile.read(size))
+        if self.path=="/api/show":
+            self.reply({"details":{"family":"qwen2" if data["model"]==M.CODER else "granite","format":"gguf"},"license":"Apache License Version 2.0, January 2004 TERMS AND CONDITIONS FOR USE "+("fixture "*200)})
+            return
+        assert self.path=="/api/generate",self.path
         self.received.append({"model":data["model"],"stream":data["stream"],"prompt":data["prompt"]})
         if data["model"]==M.CODER:
             output={"summary":"Make smoke code change", "edits":[{"path":"tools/demo.py","content":"VALUE = 42\n"}]}
@@ -48,7 +51,7 @@ class SyntheticOllamaHandler(BaseHTTPRequestHandler):
             output={"approved":True,"reason":"Offline synthetic independent review"}
         else:
             self.send_response(400);self.end_headers();return
-        self.reply({"done":True,"response":json.dumps(output)})
+        self.reply({"model":data["model"],"done":True,"response":json.dumps(output)})
 
 
 class LocalHttpWire(unittest.TestCase):
@@ -59,6 +62,31 @@ class LocalHttpWire(unittest.TestCase):
                 with self.assertRaisesRegex(M.Blocked,"MODEL_TAG_NOT_APPROVED_FOR_EVALUATION"):
                     M.ollama_json(tag,"test",{})
                 read.assert_not_called()
+
+    def test_metadata_hold_before_prompt(self):
+        for failure in ("family","license","remote_host"):
+            with self.subTest(failure=failure),patch.object(M,"evaluation_model_digests",return_value={M.CODER:"a"*64,M.REVIEWER:"b"*64}):
+                data={"details":{"family":"qwen2","format":"gguf"},"license":"Apache License Version 2.0, January 2004 TERMS AND CONDITIONS FOR USE "+("fixture "*200)}
+                if failure=="family": data["details"]["family"]="other"
+                elif failure=="license": data["license"]="Qwen Research License"
+                else: data["remote_host"]="example.invalid"
+                with patch.object(M,"_read_local_ollama",return_value=json.dumps(data).encode()) as read:
+                    with self.assertRaisesRegex(M.Blocked,"OLLAMA_MODEL_METADATA_HOLD"):
+                        M.ollama_json(M.CODER,"private fixture",{})
+                    self.assertEqual(read.call_count,1)
+                    self.assertTrue(read.call_args.args[0].full_url.endswith("/api/show"))
+
+    def test_duplicate_digest_hold(self):
+        data={"models":[{"name":M.CODER,"digest":"a"*64},{"name":M.REVIEWER,"digest":"a"*64}]}
+        with patch.object(M,"_read_local_ollama",return_value=json.dumps(data).encode()):
+            with self.assertRaisesRegex(M.Blocked,"OLLAMA_MODEL_IDENTITY_HOLD"):
+                M.evaluation_model_digests()
+
+    def test_generation_response_identity(self):
+        identity={M.CODER:"a"*64,M.REVIEWER:"b"*64}
+        with patch.object(M,"screen_model_metadata",return_value=identity),patch.object(M,"_read_local_ollama",return_value=b'{"model":"other","done":true,"response":"{}"}'):
+            with self.assertRaisesRegex(M.Blocked,"OLLAMA_RESPONSE_IDENTITY_OR_COMPLETION_HOLD"):
+                M.ollama_json(M.CODER,"fixture",{})
 
     def test_synthetic_ollama_api_to_real_local_git_commit(self):
         SyntheticOllamaHandler.received=[]
