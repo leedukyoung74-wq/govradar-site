@@ -44,6 +44,16 @@
       "sha256": "94f6652fa1af670a9264254f6fbd202b2f6222d8bf1a71e564c1a9c7087d3117"
     },
     {
+      "path": "ONE_CLICK_PILOT_KO.md",
+      "bytes": 2115,
+      "sha256": "aca462a922cfee4bd6b7d772e839e7a2c707fc80a01ecf4b3fd008c1b5c74c9e"
+    },
+    {
+      "path": "ONE_CLICK_REAL_PILOT_AND_EVIDENCE.cmd",
+      "bytes": 1623,
+      "sha256": "afab5a8d18592a0b6b3f0714ce4b5db19ca6adb806b526ec97f45eefd292fcf7"
+    },
+    {
       "path": "OPTIONAL_DISABLE_AT_LOGIN.cmd",
       "bytes": 157,
       "sha256": "cad40e3bbe33c50f2c93d8d488d37944838870817cc3779b95879c5d242daf51"
@@ -137,6 +147,11 @@
       "path": "tests/test_wmm_local_autocoder.py",
       "bytes": 10170,
       "sha256": "2ad1919198bac3eb5b4714a3ee266f6a4959697f29c99812f1b97e82757576ad"
+    },
+    {
+      "path": "tests/test_wmm_oneclick_real_pilot_contract.py",
+      "bytes": 1236,
+      "sha256": "e26e49282f23791934cc9f4c29172c40783ff49f7613a9433178221a94e12f6f"
     },
     {
       "path": "tests/test_wmm_pilot_receipt.py",
