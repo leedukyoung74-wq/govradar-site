@@ -17,7 +17,7 @@ README="""WMM LOCAL AI DIAGNOSTIC (not TURNKEY installer)
 Requires Python 3.10+ and existing Ollama. No models are downloaded.
 Evaluation candidates: qwen2.5-coder:1.5b and granite3.3:2b.
 Old research-license models are not used by this revision.
-Local digest provenance, license compliance and performance remain unverified.
+Before generation, the diagnostic checks local model family, GGUF format,\nApache license text and reported remote indicators. Missing metadata blocks the trial.\nLocal digest provenance, actual offline operation, license compliance and performance remain unverified.\nFor offline operation, independently verify Ollama server cloud settings; see https://docs.ollama.com/faq.
 This package is not approval for commercial operation.
 Both commands save a new, uniquely named JSON report in the extraction folder.\nThe report path is printed only after successful write.
 The report is local, not uploaded. Share it manually for verification.
