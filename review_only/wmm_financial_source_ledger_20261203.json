@@ -10,21 +10,21 @@
     "total": 216,
     "sovereign": 193,
     "special_regions": 23,
-    "country_candidates": 159,
+    "country_candidates": 163,
     "region_candidates": 2,
     "connector_verified": 0
   },
   "states": {
-    "ACCESS_HOLD": 23,
+    "ACCESS_HOLD": 21,
     "PRIOR_LIST_READBACK": 32,
-    "LIST_READBACK": 20,
-    "PARTIAL_LIST_READBACK": 8,
+    "LIST_READBACK": 21,
+    "PARTIAL_LIST_READBACK": 10,
     "HISTORICAL_2014_ONLY": 6,
     "HISTORICAL_REGISTER_HOLD": 9,
-    "NOT_RESEARCHED": 14,
+    "NOT_RESEARCHED": 12,
     "DATE_OR_VERSION_REVIEW": 15,
     "DISCOVERED": 38,
-    "PARTIAL_ROUTE": 30,
+    "PARTIAL_ROUTE": 31,
     "NATIONAL_REGISTER_UNRESOLVED": 5,
     "AUTHORITY_ONLY": 3,
     "PARENT_ROUTE_LEAD": 13
@@ -704,13 +704,13 @@
         "https://www.bkam.ma/fr/content/download/828688/9035256/Rapport%20DSB%202024.pdf"
       ],
       "evidence_status": "HISTORICAL_REGISTER_HOLD",
-      "batch": 19,
+      "batch": 21,
       "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
       "publish_allowed": false,
-      "notes": "Official 2024 supervisory report indexed, includes named institution appendix. Current 2025 report only located through secondary coverage during this pass; not treated as official current source. PDF not opened or visually examined, no row count asserted.",
+      "notes": "Search-only evidence again locates 2024 supervisory report appendix; no newer official register obtained. PDF not opened or visually inspected in batch21; no fresh count.",
       "reviewed_on": "2026-12-03",
       "source_as_of": null
     },
@@ -1604,15 +1604,20 @@
       "kind": "sovereign",
       "name_ko": "투르크메니스탄",
       "name_en": "Turkmenistan",
-      "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
-      "batch": null,
-      "evidence_ref": null,
+      "candidate": true,
+      "source_urls": [
+        "https://infotrade.gov.tm/menu/19?l=en"
+      ],
+      "evidence_status": "PARTIAL_LIST_READBACK",
+      "batch": 21,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Direct Ministry of Trade and Foreign Economic Relations trade portal lists eight banks in internet banking section (rows 1–8). Branches may exist. Directory is service-oriented, not central bank legal licence register. Page effective date unknown, disclaimer disclaims accuracy. No transaction clearance or current bank licence completeness.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null
     },
     {
       "id": "UZ",
@@ -1638,17 +1643,22 @@
       "kind": "sovereign",
       "name_ko": "베트남",
       "name_en": "Vietnam",
-      "candidate": false,
+      "candidate": true,
       "source_urls": [
+        "https://div.gov.vn/danh-sach-to-chuc-tham-gia-BHTG",
+        "https://div.gov.vn/identify-credit-institutions-that-have-participated-in-deposit-insurance-to-ensure-the-safety-of-your-deposits.1",
         "https://dichvucong.sbv.gov.vn/"
       ],
-      "evidence_status": "ACCESS_HOLD",
-      "batch": null,
-      "evidence_ref": null,
+      "evidence_status": "PARTIAL_ROUTE",
+      "batch": 21,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Direct Deposit Insurance of Vietnam insured-institutions search shell reached, no individual rows displayed. Official 2025-07-31 explanatory notice says policy banks exempt; membership is not full SBV licence list. Official report describes 1273 certificates reissued in first nine months of 2026, not bank count or current total. Primary SBV current licence register unresolved; candidate only.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null
     },
     {
       "id": "BH",
@@ -1882,15 +1892,21 @@
       "kind": "sovereign",
       "name_ko": "예멘",
       "name_en": "Yemen",
-      "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
-      "batch": null,
-      "evidence_ref": null,
+      "candidate": true,
+      "source_urls": [
+        "https://english.cby-ye.com/pages/14",
+        "https://english.cby-ye.com/files/688782e11e864.pdf"
+      ],
+      "evidence_status": "LIST_READBACK",
+      "batch": 21,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Aden central bank official bilingual one-page licensed banks PDF, 25 numbered rows verified visually and against extraction. Commercial, Islamic, microfinance names mixed; no visible effective date or licence IDs. Two similarly named Al-Kuraimi entries at 11/12 cannot be merged by name alone. No nationwide completeness or active status assertion; divided supervisory context and separate sanctions review. Exclude personal emails.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null
     },
     {
       "id": "TR",
@@ -2185,21 +2201,22 @@
       "kind": "sovereign",
       "name_ko": "핀란드",
       "name_en": "Finland",
-      "candidate": false,
+      "candidate": true,
       "source_urls": [
-        "https://www.finanssivalvonta.fi/en/registers/supervised-entities/",
-        "https://www.finanssivalvonta.fi/en/financial-market-participants/banks/authorisations-registrations-and-notifications/credit-institutions/"
+        "https://www.bankingsupervision.europa.eu/framework/supervised-banks/html/index.en.html",
+        "https://www.bankingsupervision.europa.eu/ecb/pub/pdf/ssm.listofsupervisedentities202610.en.pdf",
+        "https://www.finanssivalvonta.fi/en/registers/supervised-entities/"
       ],
-      "evidence_status": "ACCESS_HOLD",
-      "batch": 18,
+      "evidence_status": "PARTIAL_LIST_READBACK",
+      "batch": 21,
       "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
       "publish_allowed": false,
-      "notes": "Search returned official-looking betatest WAF restriction page; excluded as nonproduction route. No circumvention; current national register unresolved.",
+      "notes": "ECB official supervised entities list published 2026-10-23, group-structure cut-off 2026-09-01. PDF 96 pages; visually inspected pages 28,93,94 only, Finnish CI/FH/BR rows present. 109 significant directly supervised entities is ECB-wide, not Finland bank count. Full national register and licence completeness not verified. FIN-FSA WAF hold retained; EBA register landing access also failed. No circumvention.",
       "reviewed_on": "2026-12-03",
-      "source_as_of": null
+      "source_as_of": "2026-09-01"
     },
     {
       "id": "FR",
@@ -2533,17 +2550,17 @@
       "name_en": "North Macedonia",
       "candidate": false,
       "source_urls": [
-        "https://fodsk.org.mk/index.php/en/who-insured",
+        "https://fodsk.org.mk/en/where-insured",
         "https://fodsk.org.mk/en/fund-members"
       ],
       "evidence_status": "NATIONAL_REGISTER_UNRESOLVED",
-      "batch": 18,
+      "batch": 21,
       "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
       "publish_allowed": false,
-      "notes": "Official deposit insurer confirms compulsory membership for banks/foreign branches/savings houses; member-list link direct open failed. Current national register not established. Private association membership not substituted.",
+      "notes": "Direct official deposit insurance scope page read; linked Fund members page inaccessible. Current national licence list not confirmed. Statistical data not substitute.",
       "reviewed_on": "2026-12-03",
       "source_as_of": null
     },
@@ -4215,7 +4232,7 @@
       "publish_allowed": false
     }
   ],
-  "revision": 10,
-  "last_batch": 20,
-  "previous_blob": "5808b0779cfd4e794af2dcf64390578908c197b8"
+  "revision": 11,
+  "last_batch": 21,
+  "previous_blob": "76bd684abc5757fcfda9d1db1fc4222cb0242982"
 }
