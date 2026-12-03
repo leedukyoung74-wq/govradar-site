@@ -114,6 +114,11 @@
       "sha256": "30a5241c592a55afc03c3976e81940dc59dd6c30c002155448b2e0fe25431000"
     },
     {
+      "path": "tests/test_wmm_git_external_process_gate.py",
+      "bytes": 2688,
+      "sha256": "4c65276d4b4ff119e6bfd56bde3b36b1a96583fecdc65e88b558bc2507304289"
+    },
+    {
       "path": "tests/test_wmm_local_autocoder.py",
       "bytes": 9971,
       "sha256": "f7363832ccd24c2eecf7d32120696577f3eb14846bf7c6fa512b208874ef55b0"
@@ -200,8 +205,8 @@
     },
     {
       "path": "tools/wmm_local_autocoder.py",
-      "bytes": 67763,
-      "sha256": "c624f74a56115b1f1a46c0438574c2a47ade057aea9ddaacb29f5e194a3ed344"
+      "bytes": 70039,
+      "sha256": "09148c12ef6d328f6365d9207f2be6cc7e3f68fd45905885679d6f6a5e2262a1"
     }
   ],
   "commercial_approved": false,

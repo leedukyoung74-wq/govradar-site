@@ -114,7 +114,12 @@ def git(*args, cwd: Path, timeout: int = 90, check: bool = True) -> str:
     env = {**os.environ, "GIT_TERMINAL_PROMPT": "0", "GIT_LFS_SKIP_SMUDGE": "1"}
     # Disable repository-controlled Git hooks for ALL worker Git operations,
     # including worktree checkout and commit. Do not trigger unseen scripts.
-    result = subprocess.run(["git", "-c", "core.hooksPath=" + os.devnull, *args], cwd=str(cwd), stdin=subprocess.DEVNULL,
+    # core.hooksPath alone does not disable core.fsmonitor, which can execute
+    # a configured external command even for read-only git status.
+    result = subprocess.run(["git", "-c", "core.hooksPath=" + os.devnull,
+                             "-c", "core.fsmonitor=false",
+                             "-c", "core.attributesFile=" + os.devnull, *args],
+                            cwd=str(cwd), stdin=subprocess.DEVNULL,
                             capture_output=True, text=True, encoding="utf-8",
                             errors="replace", timeout=timeout, env=env)
     if check and result.returncode:
@@ -587,9 +592,49 @@ def reviewer_prompt(order, diff):
             + json.dumps({"task": order, "diff": diff}, ensure_ascii=False))
 
 
+def assert_no_external_checkout_filters(repo: Path):
+    """Reject HEAD Git filters before checkout can run a custom smudge process.
+
+    Global attributes are disabled by the Git wrapper; committed and local
+    info attributes are inspected with built-in, nonexecuting check-attr.
+    """
+    paths = [s for s in git("ls-tree", "-r", "--name-only", "-z", "HEAD",
+                          cwd=repo).split("\x00") if s]
+    if len(paths) > 100000 or sum(map(len, paths)) > 4000000:
+        raise Blocked("GIT_TRACKED_FILE_SCAN_TOO_LARGE")
+    for j in range(0, len(paths), 256):
+        batch = paths[j:j + 256]
+        env = {**os.environ, "GIT_TERMINAL_PROMPT": "0", "GIT_LFS_SKIP_SMUDGE": "1"}
+        try:
+            r = subprocess.run(
+                ["git", "-c", "core.hooksPath=" + os.devnull,
+                 "-c", "core.fsmonitor=false",
+                 "-c", "core.attributesFile=" + os.devnull,
+                 "check-attr", "--source=HEAD", "-z", "--stdin", "filter"],
+                input="\x00".join(batch) + "\x00", cwd=str(repo),
+                capture_output=True, text=True, encoding="utf-8",
+                errors="replace", timeout=60, env=env)
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            raise Blocked("GIT_FILTER_PREFLIGHT_UNAVAILABLE") from exc
+        if r.returncode:
+            raise Blocked("GIT_FILTER_PREFLIGHT_FAILED")
+        fields = r.stdout.split("\x00")
+        if fields[-1] == "":
+            fields.pop()
+        if len(fields) != 3 * len(batch):
+            raise Blocked("GIT_FILTER_PREFLIGHT_MALFORMED")
+        for i, name in enumerate(batch):
+            path, attr, value = fields[i*3:i*3+3]
+            if path != name or attr != "filter":
+                raise Blocked("GIT_FILTER_PREFLIGHT_MISMATCH")
+            if value not in ("unspecified", "unset"):
+                raise Blocked("GIT_EXTERNAL_CHECKOUT_FILTER_DENIED:" + name[:100])
+
+
 def prepare_workspace(repo: Path, workspace: Path, task_id: str):
     if workspace.exists():
         raise Blocked("WORKSPACE_ALREADY_EXISTS")
+    assert_no_external_checkout_filters(repo)
     workspace.parent.mkdir(parents=True, exist_ok=True)
     token = hashlib.sha256(task_id.encode()).hexdigest()[:14]
     branch = "wmm-auto/" + token
