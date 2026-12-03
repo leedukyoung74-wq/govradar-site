@@ -10,7 +10,7 @@
     "total": 216,
     "sovereign": 193,
     "special_regions": 23,
-    "country_candidates": 164,
+    "country_candidates": 170,
     "region_candidates": 3,
     "connector_verified": 0
   },
@@ -18,8 +18,7 @@
     "ACCESS_HOLD": 22,
     "PRIOR_LIST_READBACK": 31,
     "LIST_READBACK": 22,
-    "PARTIAL_LIST_READBACK": 12,
-    "HISTORICAL_2014_ONLY": 6,
+    "PARTIAL_LIST_READBACK": 18,
     "HISTORICAL_REGISTER_HOLD": 8,
     "NOT_RESEARCHED": 5,
     "DATE_OR_VERSION_REVIEW": 15,
@@ -180,51 +179,69 @@
       "kind": "sovereign",
       "name_ko": "카메룬",
       "name_en": "Cameroon",
-      "candidate": false,
+      "candidate": true,
       "source_urls": [
-        "https://www.beac.int/supervision-bancaire/lexique-banques-de-cemac/"
+        "https://www.beac.int/supervision-bancaire/lexique-banques-de-cemac/",
+        "https://www.fogadac.com/banque",
+        "https://fogadac.com/",
+        "https://www.fogadac.com/basedocs"
       ],
-      "evidence_status": "HISTORICAL_2014_ONLY",
-      "batch": null,
-      "evidence_ref": null,
+      "evidence_status": "PARTIAL_LIST_READBACK",
+      "batch": 24,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "FOGADAC public deposit-protection list directly read: 24 displayed rows for this country, 62 across six CEMAC states (CM24 CF4 CG10 GA9 GQ5 TD10). HTML has list and repeated details blocks; count list only. No list as-of date established. Nonbank institutions may be included and generic Banque labels are not proof of licence class. Legacy 2014 BEAC list retained as historical only. Full current COBAC licence register unresolved. Shared regulator/source not six independent sources. Société Nationale d'Investissement and Société de Recouvrement des Créances appear with generic Banque labels; no classification inferred.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null
     },
     {
       "id": "CF",
       "kind": "sovereign",
       "name_ko": "중앙 아프리카 공화국",
       "name_en": "Central African Republic",
-      "candidate": false,
+      "candidate": true,
       "source_urls": [
-        "https://www.beac.int/supervision-bancaire/lexique-banques-de-cemac/"
+        "https://www.beac.int/supervision-bancaire/lexique-banques-de-cemac/",
+        "https://www.fogadac.com/banque",
+        "https://fogadac.com/",
+        "https://www.fogadac.com/basedocs"
       ],
-      "evidence_status": "HISTORICAL_2014_ONLY",
-      "batch": null,
-      "evidence_ref": null,
+      "evidence_status": "PARTIAL_LIST_READBACK",
+      "batch": 24,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "FOGADAC public deposit-protection list directly read: 4 displayed rows for this country, 62 across six CEMAC states (CM24 CF4 CG10 GA9 GQ5 TD10). HTML has list and repeated details blocks; count list only. No list as-of date established. Nonbank institutions may be included and generic Banque labels are not proof of licence class. Legacy 2014 BEAC list retained as historical only. Full current COBAC licence register unresolved. Shared regulator/source not six independent sources. Do not infer current active status from membership.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null
     },
     {
       "id": "TD",
       "kind": "sovereign",
       "name_ko": "차드",
       "name_en": "Chad",
-      "candidate": false,
+      "candidate": true,
       "source_urls": [
-        "https://www.beac.int/supervision-bancaire/lexique-banques-de-cemac/"
+        "https://www.beac.int/supervision-bancaire/lexique-banques-de-cemac/",
+        "https://www.fogadac.com/banque",
+        "https://fogadac.com/",
+        "https://www.fogadac.com/basedocs"
       ],
-      "evidence_status": "HISTORICAL_2014_ONLY",
-      "batch": null,
-      "evidence_ref": null,
+      "evidence_status": "PARTIAL_LIST_READBACK",
+      "batch": 24,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "FOGADAC public deposit-protection list directly read: 10 displayed rows for this country, 62 across six CEMAC states (CM24 CF4 CG10 GA9 GQ5 TD10). HTML has list and repeated details blocks; count list only. No list as-of date established. Nonbank institutions may be included and generic Banque labels are not proof of licence class. Legacy 2014 BEAC list retained as historical only. Full current COBAC licence register unresolved. Shared regulator/source not six independent sources. Do not infer current active status from membership.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null
     },
     {
       "id": "KM",
@@ -253,17 +270,23 @@
       "kind": "sovereign",
       "name_ko": "콩고-브라자빌",
       "name_en": "Congo - Brazzaville",
-      "candidate": false,
+      "candidate": true,
       "source_urls": [
-        "https://www.beac.int/supervision-bancaire/lexique-banques-de-cemac/"
+        "https://www.beac.int/supervision-bancaire/lexique-banques-de-cemac/",
+        "https://www.fogadac.com/banque",
+        "https://fogadac.com/",
+        "https://www.fogadac.com/basedocs"
       ],
-      "evidence_status": "HISTORICAL_2014_ONLY",
-      "batch": null,
-      "evidence_ref": null,
+      "evidence_status": "PARTIAL_LIST_READBACK",
+      "batch": 24,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "FOGADAC public deposit-protection list directly read: 10 displayed rows for this country, 62 across six CEMAC states (CM24 CF4 CG10 GA9 GQ5 TD10). HTML has list and repeated details blocks; count list only. No list as-of date established. Nonbank institutions may be included and generic Banque labels are not proof of licence class. Legacy 2014 BEAC list retained as historical only. Full current COBAC licence register unresolved. Shared regulator/source not six independent sources. FOGADAC still lists Société Générale Congo separately from BGFIBANK Congo; Congo finance ministry indexed announcement reports sale closing and BGFI selected to take over activities https://www.finances.gouv.cg/fr/node/4204 ; direct English ministry page failed. No legal merger completion or licence termination inferred.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null
     },
     {
       "id": "CD",
@@ -349,17 +372,23 @@
       "kind": "sovereign",
       "name_ko": "적도 기니",
       "name_en": "Equatorial Guinea",
-      "candidate": false,
+      "candidate": true,
       "source_urls": [
-        "https://www.beac.int/supervision-bancaire/lexique-banques-de-cemac/"
+        "https://www.beac.int/supervision-bancaire/lexique-banques-de-cemac/",
+        "https://www.fogadac.com/banque",
+        "https://fogadac.com/",
+        "https://www.fogadac.com/basedocs"
       ],
-      "evidence_status": "HISTORICAL_2014_ONLY",
-      "batch": null,
-      "evidence_ref": null,
+      "evidence_status": "PARTIAL_LIST_READBACK",
+      "batch": 24,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "FOGADAC public deposit-protection list directly read: 5 displayed rows for this country, 62 across six CEMAC states (CM24 CF4 CG10 GA9 GQ5 TD10). HTML has list and repeated details blocks; count list only. No list as-of date established. Nonbank institutions may be included and generic Banque labels are not proof of licence class. Legacy 2014 BEAC list retained as historical only. Full current COBAC licence register unresolved. Shared regulator/source not six independent sources. Do not infer current active status from membership.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null
     },
     {
       "id": "ER",
@@ -425,17 +454,23 @@
       "kind": "sovereign",
       "name_ko": "가봉",
       "name_en": "Gabon",
-      "candidate": false,
+      "candidate": true,
       "source_urls": [
-        "https://www.beac.int/supervision-bancaire/lexique-banques-de-cemac/"
+        "https://www.beac.int/supervision-bancaire/lexique-banques-de-cemac/",
+        "https://www.fogadac.com/banque",
+        "https://fogadac.com/",
+        "https://www.fogadac.com/basedocs"
       ],
-      "evidence_status": "HISTORICAL_2014_ONLY",
-      "batch": null,
-      "evidence_ref": null,
+      "evidence_status": "PARTIAL_LIST_READBACK",
+      "batch": 24,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "FOGADAC public deposit-protection list directly read: 9 displayed rows for this country, 62 across six CEMAC states (CM24 CF4 CG10 GA9 GQ5 TD10). HTML has list and repeated details blocks; count list only. No list as-of date established. Nonbank institutions may be included and generic Banque labels are not proof of licence class. Legacy 2014 BEAC list retained as historical only. Full current COBAC licence register unresolved. Shared regulator/source not six independent sources. Do not infer current active status from membership.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null
     },
     {
       "id": "GM",
@@ -2910,16 +2945,18 @@
       "candidate": false,
       "source_urls": [
         "https://www.eccb-centralbank.org/viewPDF/documents/2024-07-30-13-55-38-Register-of-Financial-Institutions-Licensed-Under-the-Banking-Act.pdf",
-        "https://www.ofcweb.eccb-centralbank.org/"
+        "https://www.ofcweb.eccb-centralbank.org/",
+        "https://www.ofcweb.eccb-centralbank.org/about",
+        "https://cdn.eccb-centralbank.org/documents/2025-06-30-17-35-31-ECCB-2024-2025-Annual-Report-Revised.pdf"
       ],
       "evidence_status": "HISTORICAL_REGISTER_HOLD",
-      "batch": 12,
+      "batch": 24,
       "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
       "publish_allowed": false,
-      "notes": "ECCB common regulator membership verified; register URL dated 2024-07-30, first PDF page visually reviewed. Full current list unresolved. Anguilla/Montserrat not in WMM 216 scope; no count. Restrictions and parent/branch relationships separate.",
+      "notes": "Existing July 2024 statutory registry retained. Latest statutory registry not found in batch24. 2025-03-31 clearing-bank table search extract has 4 entries for this country, but no fresh PDF visual verification; not a licence registry, no count imported as verified. 2025-2026 annual report search results located on third-party flipbook host, not independently authenticated as full registry. OFC official indexed mandate confirms market-conduct supervision. ",
       "source_as_of": null,
       "reviewed_on": "2026-12-03",
       "authority_group": "ECCB",
@@ -3132,16 +3169,18 @@
       "candidate": false,
       "source_urls": [
         "https://www.eccb-centralbank.org/viewPDF/documents/2024-07-30-13-55-38-Register-of-Financial-Institutions-Licensed-Under-the-Banking-Act.pdf",
-        "https://www.ofcweb.eccb-centralbank.org/"
+        "https://www.ofcweb.eccb-centralbank.org/",
+        "https://www.ofcweb.eccb-centralbank.org/about",
+        "https://cdn.eccb-centralbank.org/documents/2025-06-30-17-35-31-ECCB-2024-2025-Annual-Report-Revised.pdf"
       ],
       "evidence_status": "HISTORICAL_REGISTER_HOLD",
-      "batch": 12,
+      "batch": 24,
       "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
       "publish_allowed": false,
-      "notes": "ECCB common regulator membership verified; register URL dated 2024-07-30, first PDF page visually reviewed. Full current list unresolved. Anguilla/Montserrat not in WMM 216 scope; no count. Restrictions and parent/branch relationships separate.",
+      "notes": "Existing July 2024 statutory registry retained. Latest statutory registry not found in batch24. 2025-03-31 clearing-bank table search extract has 2 entries for this country, but no fresh PDF visual verification; not a licence registry, no count imported as verified. 2025-2026 annual report search results located on third-party flipbook host, not independently authenticated as full registry. OFC official indexed mandate confirms market-conduct supervision. ",
       "source_as_of": null,
       "reviewed_on": "2026-12-03",
       "authority_group": "ECCB",
@@ -3212,16 +3251,18 @@
       "candidate": false,
       "source_urls": [
         "https://www.eccb-centralbank.org/viewPDF/documents/2024-07-30-13-55-38-Register-of-Financial-Institutions-Licensed-Under-the-Banking-Act.pdf",
-        "https://www.ofcweb.eccb-centralbank.org/"
+        "https://www.ofcweb.eccb-centralbank.org/",
+        "https://www.ofcweb.eccb-centralbank.org/about",
+        "https://cdn.eccb-centralbank.org/documents/2025-06-30-17-35-31-ECCB-2024-2025-Annual-Report-Revised.pdf"
       ],
       "evidence_status": "HISTORICAL_REGISTER_HOLD",
-      "batch": 12,
+      "batch": 24,
       "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
       "publish_allowed": false,
-      "notes": "ECCB common regulator membership verified; register URL dated 2024-07-30, first PDF page visually reviewed. Full current list unresolved. Anguilla/Montserrat not in WMM 216 scope; no count. Restrictions and parent/branch relationships separate.",
+      "notes": "Existing July 2024 statutory registry retained. Latest statutory registry not found in batch24. 2025-03-31 clearing-bank table search extract has 3 entries for this country, but no fresh PDF visual verification; not a licence registry, no count imported as verified. 2025-2026 annual report search results located on third-party flipbook host, not independently authenticated as full registry. OFC official indexed mandate confirms market-conduct supervision. ",
       "source_as_of": null,
       "reviewed_on": "2026-12-03",
       "authority_group": "ECCB",
@@ -3414,16 +3455,18 @@
       "candidate": false,
       "source_urls": [
         "https://www.eccb-centralbank.org/viewPDF/documents/2024-07-30-13-55-38-Register-of-Financial-Institutions-Licensed-Under-the-Banking-Act.pdf",
-        "https://www.ofcweb.eccb-centralbank.org/"
+        "https://www.ofcweb.eccb-centralbank.org/",
+        "https://www.ofcweb.eccb-centralbank.org/about",
+        "https://cdn.eccb-centralbank.org/documents/2025-06-30-17-35-31-ECCB-2024-2025-Annual-Report-Revised.pdf"
       ],
       "evidence_status": "HISTORICAL_REGISTER_HOLD",
-      "batch": 12,
+      "batch": 24,
       "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
       "publish_allowed": false,
-      "notes": "ECCB common regulator membership verified; register URL dated 2024-07-30, first PDF page visually reviewed. Full current list unresolved. Anguilla/Montserrat not in WMM 216 scope; no count. Restrictions and parent/branch relationships separate.",
+      "notes": "Existing July 2024 statutory registry retained. Latest statutory registry not found in batch24. 2025-03-31 clearing-bank table search extract has 4 entries for this country, but no fresh PDF visual verification; not a licence registry, no count imported as verified. 2025-2026 annual report search results located on third-party flipbook host, not independently authenticated as full registry. OFC official indexed mandate confirms market-conduct supervision. FSRC official indexed scope is nonbank; separate registry https://www.fsrc.kn/regulated-entities not substitute for ECCB bank licences.",
       "source_as_of": null,
       "reviewed_on": "2026-12-03",
       "authority_group": "ECCB",
@@ -3437,16 +3480,18 @@
       "candidate": false,
       "source_urls": [
         "https://www.eccb-centralbank.org/viewPDF/documents/2024-07-30-13-55-38-Register-of-Financial-Institutions-Licensed-Under-the-Banking-Act.pdf",
-        "https://www.ofcweb.eccb-centralbank.org/"
+        "https://www.ofcweb.eccb-centralbank.org/",
+        "https://www.ofcweb.eccb-centralbank.org/about",
+        "https://cdn.eccb-centralbank.org/documents/2025-06-30-17-35-31-ECCB-2024-2025-Annual-Report-Revised.pdf"
       ],
       "evidence_status": "HISTORICAL_REGISTER_HOLD",
-      "batch": 12,
+      "batch": 24,
       "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
       "publish_allowed": false,
-      "notes": "ECCB common regulator membership verified; register URL dated 2024-07-30, first PDF page visually reviewed. Full current list unresolved. Anguilla/Montserrat not in WMM 216 scope; no count. Restrictions and parent/branch relationships separate.",
+      "notes": "Existing July 2024 statutory registry retained. Latest statutory registry not found in batch24. 2025-03-31 clearing-bank table search extract has 4 entries for this country, but no fresh PDF visual verification; not a licence registry, no count imported as verified. 2025-2026 annual report search results located on third-party flipbook host, not independently authenticated as full registry. OFC official indexed mandate confirms market-conduct supervision. ",
       "source_as_of": null,
       "reviewed_on": "2026-12-03",
       "authority_group": "ECCB",
@@ -3460,16 +3505,18 @@
       "candidate": false,
       "source_urls": [
         "https://www.eccb-centralbank.org/viewPDF/documents/2024-07-30-13-55-38-Register-of-Financial-Institutions-Licensed-Under-the-Banking-Act.pdf",
-        "https://www.ofcweb.eccb-centralbank.org/"
+        "https://www.ofcweb.eccb-centralbank.org/",
+        "https://www.ofcweb.eccb-centralbank.org/about",
+        "https://cdn.eccb-centralbank.org/documents/2025-06-30-17-35-31-ECCB-2024-2025-Annual-Report-Revised.pdf"
       ],
       "evidence_status": "HISTORICAL_REGISTER_HOLD",
-      "batch": 12,
+      "batch": 24,
       "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
       "publish_allowed": false,
-      "notes": "ECCB common regulator membership verified; register URL dated 2024-07-30, first PDF page visually reviewed. Full current list unresolved. Anguilla/Montserrat not in WMM 216 scope; no count. Restrictions and parent/branch relationships separate.",
+      "notes": "Existing July 2024 statutory registry retained. Latest statutory registry not found in batch24. 2025-03-31 clearing-bank table search extract has 3 entries for this country, but no fresh PDF visual verification; not a licence registry, no count imported as verified. 2025-2026 annual report search results located on third-party flipbook host, not independently authenticated as full registry. OFC official indexed mandate confirms market-conduct supervision. ",
       "source_as_of": null,
       "reviewed_on": "2026-12-03",
       "authority_group": "ECCB",
@@ -4308,7 +4355,7 @@
       "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491"
     }
   ],
-  "revision": 13,
-  "last_batch": 23,
-  "previous_blob": "6a81203d0bf96bec467af124d11bfe4b235df477"
+  "revision": 14,
+  "last_batch": 24,
+  "previous_blob": "a4d9b9bcb09a076e4b7df28084b8863c1651b354"
 }
