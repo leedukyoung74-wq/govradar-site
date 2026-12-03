@@ -1,5 +1,6 @@
 """Synthetic policy tests; no actual AI model availability is claimed."""
 import copy
+import json
 import datetime as dt
 import sys
 import unittest
@@ -68,3 +69,16 @@ class ModelPolicyTests(unittest.TestCase):
         self.assertFalse(r["ranked"])
     def test_empty(self):
         self.assertEqual(next_candidate([],"patch_author",NOW)["status"],"HOLD_NO_ELIGIBLE_MODEL")
+
+    def test_known_research_license_hold(self):
+        for mid in ("qwen2.5:3b","QWEN2.5-CODER:3B","Qwen/Qwen2.5-Coder-3B-Instruct"):
+            result=self.rank([model(mid)])
+            self.assertFalse(result["ranked"])
+            self.assertEqual(result["rejected"][0]["reason"],"KNOWN_RESEARCH_LICENSE_HOLD")
+    def test_observed_license_ledger_no_promotion(self):
+        path=Path(__file__).resolve().parents[1]/"docs/wmm_ai_license_observations_20261203.json"
+        rows=json.loads(path.read_text(encoding="utf-8"))["records"]
+        self.assertEqual(len(rows),8)
+        self.assertEqual(sum(x["status"]=="HOLD_NONCOMMERCIAL" for x in rows),2)
+        self.assertEqual(sum(x["status"]=="PERMISSIVE_METADATA_ONLY" for x in rows),5)
+        self.assertTrue(all(x["license_ok"] is False and x["verified"] is False and x["execution_requested"] is False for x in rows))
