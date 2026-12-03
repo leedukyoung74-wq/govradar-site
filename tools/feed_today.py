@@ -12,6 +12,7 @@ from optional_collector_health import collection_clock, PROVIDER_FEEDS, MAX_COLL
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "data_branch")
 NOW = dt.datetime.now(dt.timezone.utc)
+USGS_FAST_MAX_AGE_SECONDS = 120 * 60
 
 def load(p):
     try:
@@ -127,7 +128,7 @@ def recent_hazard_alerts(off):
         age = hazard_source_age(status)
         # Close-approach predictions are not observed disaster warnings.
         eligible = (name != "cneos" and isinstance(status, dict) and status.get("ok") is True
-                    and age is not None and age <= 48*3600)
+                    and age is not None and age <= (USGS_FAST_MAX_AGE_SECONDS if name == "usgs" else MAX_COLLECTION_AGE_SECONDS))
         for row in rows:
             if not isinstance(row, dict):
                 raise ValueError("invalid hazard row")
@@ -161,6 +162,29 @@ def source_public_health(record, group):
             "last_success_age_seconds": clock["age_seconds"],
             "collection_clock_max_age_seconds": MAX_COLLECTION_AGE_SECONDS,
             "event_freshness_verified": False}
+
+
+def usgs_fast_health(official_document):
+    """Fast poll heartbeat is an attempt clock, never proof of success."""
+    doc = official_document if isinstance(official_document, dict) else {}
+    sources = doc.get("sources")
+    usgs = sources.get("usgs") if isinstance(sources, dict) else None
+    usgs = usgs if isinstance(usgs, dict) else {}
+    checked = doc.get("usgs_fast_checked")
+    attempt_age = hazard_source_age({"last_ok": checked})
+    success_age = hazard_source_age(usgs)
+    if usgs.get("ok") is False:
+        status = "ERROR"
+    elif attempt_age is None or success_age is None or usgs.get("ok") is not True:
+        status = "UNKNOWN"
+    elif max(attempt_age, success_age) > USGS_FAST_MAX_AGE_SECONDS:
+        status = "STALE"
+    else:
+        status = "WITHIN_AGE_LIMIT"
+    return {"status": status, "last_attempt": checked if attempt_age is not None else None,
+            "attempt_age_seconds": attempt_age, "success_age_seconds": success_age,
+            "max_age_seconds": USGS_FAST_MAX_AGE_SECONDS,
+            "live_warning_verified": False}
 
 
 def grouped_public_health(document, group):
@@ -211,7 +235,13 @@ def build():
     for k in dict.fromkeys([key for key in official if key in expected] + list(expected)):
         v = official.get(k)
         v = v if isinstance(v, dict) else {}
-        src.append({"name": k.upper(), **source_public_health(v, "official"),
+        health = source_public_health(v, "official")
+        if k == "usgs":
+            fast = usgs_fast_health(off)
+            health["fast_collection"] = fast
+            if health["state"] == "SUCCESS" and fast["status"] != "WITHIN_AGE_LIMIT":
+                health["state"] = "PARTIAL" if fast["status"] in ("STALE", "ERROR") else "UNKNOWN"
+        src.append({"name": k.upper(), **health,
                     "kept": v.get("n"), "new": None, "last_ok": v.get("last_ok"),
                     "last_ok_age_seconds": hazard_source_age(v), "error_type": v.get("err"),
                     "http_status": v.get("http_status") if type(v.get("http_status")) is int else None})
@@ -221,7 +251,9 @@ def build():
     return {"updated": NOW.strftime("%Y-%m-%dT%H:%MZ"), "date": today,
             "tender_snapshot": snapshot,
             "hazard_snapshot": {"excluded_recent_rows": excluded_alerts,
-                                "date_precision": "UTC_DAY", "max_source_age_seconds": 172800},
+                                "date_precision": "UTC_DAY", "max_source_age_seconds": MAX_COLLECTION_AGE_SECONDS,
+                                "usgs_max_source_age_seconds": USGS_FAST_MAX_AGE_SECONDS,
+                                "usgs_fast_collection": usgs_fast_health(off)},
             "n": {"open": len(open_), "new": len(new), "urgent": len(urgent), "countries": len({x.get("iso") for x in open_ if x.get("iso")}), "alerts": len(alerts),
                   "stale": sum(1 for x in items if x.get("stale")), "unknown_deadline": sum(1 for x in items if DLs(x, NOW) == "unknown")},
             "new": [slim(x) for x in pick], "urgent": [slim(x) for x in urgent[:6]],
