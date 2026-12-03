@@ -38,3 +38,8 @@ class ModelInstallContract(unittest.TestCase):
         self.assertIn('leedukyoung74-wq/govradar-site', PS)
         self.assertLess(PS.index('PILOT_REQUIRES_SRC_BRANCH'), PS.index('if ($InstallFreeModels)'))
         self.assertLess(PS.index('PILOT_ORIGIN_MISMATCH'), PS.index('if ($InstallFreeModels)'))
+
+    def test_verify_each_pull_before_attempting_next(self):
+        self.assertIn('$present = Get-LocalModelNames', HELPER)
+        self.assertLess(HELPER.index('MODEL_NOT_PRESENT_AFTER_PULL'),
+                        HELPER.index('$verified = Get-LocalModelNames'))

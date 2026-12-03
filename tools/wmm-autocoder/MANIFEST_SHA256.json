@@ -115,8 +115,8 @@
     },
     {
       "path": "scripts/ENSURE_FREE_OLLAMA_MODELS.ps1",
-      "bytes": 1540,
-      "sha256": "bb290068885c438b7bd0d4ea1ee83f7464196d7eff4efaa95510cbeef2cc1437"
+      "bytes": 1798,
+      "sha256": "11a321b6b1412f549b279392d2b05590797ecd52e77f0249726325c89bac1283"
     },
     {
       "path": "scripts/REGISTER_WMM_AUTOSTART.ps1",
@@ -155,8 +155,8 @@
     },
     {
       "path": "tests/test_wmm_model_install_contract.py",
-      "bytes": 1971,
-      "sha256": "cd630983335133117ef6e41c61eea86c64de68ab128f4df967ad6354a0a9ef2b"
+      "bytes": 2239,
+      "sha256": "3637a28fd1e8589d8a1000c3b83ea86415c60b0259fab41881a74739afe7a787"
     },
     {
       "path": "tests/test_wmm_oneclick_real_pilot_contract.py",

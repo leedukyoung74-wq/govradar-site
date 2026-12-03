@@ -29,6 +29,10 @@ foreach ($model in $RequiredModels) {
     Write-Host "PULL_MISSING_FREE_MODEL: $model" -ForegroundColor Yellow
     & $OllamaCommand pull $model
     if ($LASTEXITCODE -ne 0) { throw "FREE_MODEL_PULL_FAILED: $model" }
+    # Some Windows wrappers do not propagate a native exit code reliably.
+    # Verify each pull before attempting a second download.
+    $present = Get-LocalModelNames
+    if (-not $present.Contains($model)) { throw "MODEL_NOT_PRESENT_AFTER_PULL: $model" }
 }
 $verified = Get-LocalModelNames
 foreach ($model in $RequiredModels) {
