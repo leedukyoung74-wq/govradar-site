@@ -22,7 +22,7 @@ import time
 from typing import Any
 from urllib import request, error, parse
 
-VERSION = "0.13.0"
+VERSION = "0.14.0"
 API = "http://127.0.0.1:11434"
 CODER = "qwen2.5-coder:1.5b"
 REVIEWER = "granite3.3:2b"
@@ -493,6 +493,23 @@ def ensure_state_repo_binding(db: sqlite3.Connection, repo: Path, state: Path,
     except Exception:
         db.execute("ROLLBACK")
         raise
+
+
+def assert_current_repo_binding(db: sqlite3.Connection, repo: Path) -> None:
+    """Read-only recheck *during* the worker lifetime, not just at startup.
+
+    Windows processes may run for days. Another process can replace origin,
+    repository git metadata or even the entire checkout after startup.
+    An earlier binding check must never authorize a later different repo.
+    This guard does not adopt a legacy queue or modify state records.
+    """
+    row = db.execute(
+        "SELECT repo_root,git_common,origin_sha256 FROM repo_binding WHERE id=1"
+    ).fetchone()
+    if row is None:
+        raise Blocked("LIVE_REPOSITORY_BINDING_MISSING")
+    if tuple(row) != repository_identity(repo):
+        raise Blocked("LIVE_REPOSITORY_IDENTITY_CHANGED")
 
 
 def submit(db: sqlite3.Connection, order: dict[str, Any]) -> str:
@@ -1434,7 +1451,10 @@ def ingest_github_issues(db: sqlite3.Connection, repo: Path, remote: str) -> dic
 
 def once(db: sqlite3.Connection, repo: Path, state: Path, allow_unittest: bool = False,
          github_repo: str | None = None, task_id: str | None = None,
-         allow_github: bool = True):
+         allow_github: bool = True, repo_gate=None):
+    # A long-lived daemon must not claim work under a switched Git origin.
+    if repo_gate is not None:
+        repo_gate()
     row = claim(db, task_id=task_id, allow_github=allow_github)
     if not row:
         return {"status": "NO_PENDING_WORK"}
@@ -1450,7 +1470,15 @@ def once(db: sqlite3.Connection, repo: Path, state: Path, allow_unittest: bool =
                 raise Blocked("GITHUB_VERIFICATION_REQUIRED")
             live_gate = lambda: verify_live_issue(repo, github_repo, task_id, order)
             live_gate()  # Issue can be closed/revoked after poll, before claim.
-        report = execute(order, repo, state, precommit_gate=live_gate)
+        # Check identity a second time immediately before commit, even if
+        # the approved GitHub issue remains valid or this is a local order.
+        def commit_gate():
+            if repo_gate is not None:
+                repo_gate()
+            if live_gate is not None:
+                live_gate()
+        gate = commit_gate if (repo_gate is not None or live_gate is not None) else None
+        report = execute(order, repo, state, precommit_gate=gate)
     except Exception as exc:
         report = {"task": task_id, "status": "HOLD", "block_reason": type(exc).__name__ + ": " + str(exc)[:500]}
         json_dump(state / "reports" / (task_id + ".json"), report)
@@ -1627,7 +1655,8 @@ def main(argv=None):
                     if args.github_repo:
                         ingest_github_issues(db, repo, args.github_repo)
                 outcome = once(db, repo, state, allow_unittest=args.allow_unittest,
-                               github_repo=args.github_repo, task_id=args.task_id)
+                               github_repo=args.github_repo, task_id=args.task_id,
+                               repo_gate=lambda: assert_current_repo_binding(db, repo))
                 write_health(db, state, "ONCE_COMPLETED", outcome.get("task"), args.github_repo)
                 print(json.dumps(outcome, ensure_ascii=False, indent=2))
                 if outcome["status"] == "NO_PENDING_WORK":
@@ -1656,6 +1685,7 @@ def main(argv=None):
                         print("RECOVERED_VERIFIED_COMMITS:", recovery["recovered"], flush=True)
                     write_health(db, state, "RUNNING", issue_source=args.github_repo)
                     while True:
+                        assert_current_repo_binding(db, repo)
                         ingest_local_inbox(db, state)
                         current_time = time.monotonic()
                         if args.github_repo and poller.due(current_time):
@@ -1670,7 +1700,8 @@ def main(argv=None):
                             remote_checked_at = now()
                         outcome = once(db, repo, state, allow_unittest=args.allow_unittest,
                                        github_repo=args.github_repo,
-                                       allow_github=bool(args.github_repo and remote_status == "OK"))
+                                       allow_github=bool(args.github_repo and remote_status == "OK"),
+                                       repo_gate=lambda: assert_current_repo_binding(db, repo))
                         if outcome["status"] != "NO_PENDING_WORK":
                             print(json.dumps(outcome, ensure_ascii=False), flush=True)
                         write_health(db, state, "RUNNING", outcome.get("task"), args.github_repo,

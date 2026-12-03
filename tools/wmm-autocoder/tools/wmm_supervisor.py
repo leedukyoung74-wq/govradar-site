@@ -1,0 +1,198 @@
+#!/usr/bin/env python3
+"""Bounded, opt-in crash supervisor for WMM's local worker (NO DEPLOY).
+
+Only unexpected process exits are restarted. A successful stop or explicit
+worker HOLD exit never triggers restart. A live competing worker or modified
+Git repository identity blocks every launch. Not a Windows service.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import time
+from contextlib import contextmanager
+
+from wmm_local_autocoder import (
+    Blocked, assert_current_repo_binding, db_connect, json_dump,
+    single_runner_lock, worker_lock_held,
+)
+
+MAX_LAUNCHES = 3
+RETRY_BACKOFF_SECONDS = (5, 15)
+
+
+def read_pc_config(state: Path) -> tuple[Path, bool]:
+    """Read an existing, user-approved local repo selection; never guess one."""
+    path = state / 'pc-config.json'
+    if path.is_symlink() or not path.is_file() or path.stat().st_size > 5000:
+        raise Blocked('SUPERVISOR_APPROVED_PC_CONFIG_REQUIRED')
+    try:
+        data = json.loads(path.read_text(encoding='utf-8-sig'))
+    except (UnicodeError, ValueError, OSError) as exc:
+        raise Blocked('SUPERVISOR_CONFIG_INVALID') from exc
+    if not isinstance(data, dict):
+        raise Blocked('SUPERVISOR_CONFIG_NOT_OBJECT')
+    root = data.get('repo')
+    mode = data.get('mode')
+    if not isinstance(root, str) or not root or mode not in ('local_inbox_only', 'github_approved_issues'):
+        raise Blocked('SUPERVISOR_APPROVED_CONFIG_INCOMPLETE')
+    repo = Path(root).expanduser().resolve(strict=True)
+    if not repo.is_dir() or not (repo / '.git').exists():
+        raise Blocked('SUPERVISOR_GIT_REPOSITORY_MISSING')
+    return repo, mode == 'local_inbox_only'
+
+
+@contextmanager
+def exclusive_supervisor_lock(state: Path):
+    """Never permit two supervisors to race on the same approved state."""
+    # Separate lease from the worker lease. The worker itself always owns its
+    # worker.lock. Supervisor only inspects that lock before each launch.
+    state.mkdir(parents=True, exist_ok=True)
+    f = (state / 'supervisor.lock')
+    if f.is_symlink():
+        raise Blocked('SUPERVISOR_LOCK_SYMLINK_DENIED')
+    with f.open('a+b') as fp:
+        if os.name == 'nt':
+            import msvcrt
+            if fp.seek(0, os.SEEK_END) == 0:
+                fp.write(b'0')
+                fp.flush()
+            fp.seek(0)
+            try:
+                msvcrt.locking(fp.fileno(), msvcrt.LK_NBLCK, 1)
+            except OSError as exc:
+                raise Blocked('ANOTHER_SUPERVISOR_RUNNING') from exc
+        else:
+            import fcntl
+            try:
+                fcntl.flock(fp.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except OSError as exc:
+                raise Blocked('ANOTHER_SUPERVISOR_RUNNING') from exc
+        try:
+            yield
+        finally:
+            if os.name == 'nt':
+                fp.seek(0)
+                msvcrt.locking(fp.fileno(), msvcrt.LK_UNLCK, 1)
+            else:
+                fcntl.flock(fp.fileno(), fcntl.LOCK_UN)
+
+
+def assert_safe_launch(state: Path, repo: Path) -> None:
+    """Fail closed before EACH launch/restart. No legacy auto-adoption."""
+    if worker_lock_held(state):
+        raise Blocked('SUPERVISOR_COMPETING_WORKER_ACTIVE')
+    db = db_connect(state)
+    try:
+        assert_current_repo_binding(db, repo)
+    finally:
+        db.close()
+
+
+def supervise(state: Path, *, spawn, sleep=time.sleep, verify=assert_safe_launch) -> dict:
+    """Monitor a foreground child until exit; bounded crash-only retries.
+
+    `spawn` is a no-arg callable returning a child with wait(), intended for
+    Windows PowerShell worker invocation. No hidden startup registrations.
+    """
+    repo, approved_mode = read_pc_config(state)
+    result = {'schema':'WMM_LOCAL_SUPERVISOR_V1', 'attempts':0,
+              'restart_count':0, 'production_deployed':False,
+              'native_turnkey_attached':False, 'status':'NOT_STARTED'}
+    with exclusive_supervisor_lock(state):
+        active_child = None
+        try:
+            for attempt in range(MAX_LAUNCHES):
+                # Never allow an operator/other process to change repo or
+                # queue mode between successive crash-recovery attempts.
+                current_repo, current_mode = read_pc_config(state)
+                if current_repo != repo or current_mode != approved_mode:
+                    raise Blocked('SUPERVISOR_PC_CONFIG_CHANGED_DURING_RUN')
+                verify(state, repo)
+                child = spawn()
+                active_child = child
+                result['attempts'] = attempt + 1
+                result['status'] = 'WORKER_CHILD_ACTIVE'
+                json_dump(state/'supervisor_status.json', result)
+                code = child.wait()
+                active_child = None
+                if code == 0:
+                    result['status'] = 'STOPPED_CLEAN_NO_RESTART'
+                    break
+                if code == 2:
+                    # Approval, identity, config and safety holds must not
+                    # become restart storms or automatic repeated work.
+                    result['status'] = 'HOLD_WORKER_EXIT_2_NO_RETRY'
+                    break
+                result['last_unexpected_exit_code'] = code
+                if attempt + 1 == MAX_LAUNCHES:
+                    result['status'] = 'HOLD_RESTART_BUDGET_EXHAUSTED'
+                    break
+                result['restart_count'] = attempt + 1
+                result['status'] = 'UNEXPECTED_EXIT_RESTART_PENDING'
+                json_dump(state/'supervisor_status.json', result)
+                sleep(RETRY_BACKOFF_SECONDS[attempt])
+        except KeyboardInterrupt:
+            # On Windows Ctrl+C may interrupt this supervisor while the worker
+            # subprocess is still alive. Never detach an untracked child.
+            result['status'] = 'STOPPED_BY_OPERATOR'
+            if active_child is not None:
+                try:
+                    if active_child.poll() is None:
+                        active_child.terminate()
+                        try:
+                            active_child.wait(timeout=10)
+                        except subprocess.TimeoutExpired:
+                            active_child.kill()
+                            active_child.wait(timeout=5)
+                except (OSError, subprocess.TimeoutExpired):
+                    result['status'] = 'HOLD_CHILD_SHUTDOWN_UNCERTAIN'
+        except (Blocked, OSError, ValueError) as exc:
+            result['status'] = 'HOLD_SUPERVISOR_SAFETY_GATE'
+            result['reason_code'] = str(exc)[:120] if isinstance(exc, Blocked) else type(exc).__name__
+        finally:
+            json_dump(state/'supervisor_status.json', result)
+    return result
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--state', type=Path,
+                        default=Path(os.environ.get('LOCALAPPDATA') or Path.home())/'WMM'/'LocalAutoCoder')
+    parser.add_argument('--start-script', type=Path,
+                        default=Path(__file__).resolve().parents[1]/'scripts'/'START_WMM_AUTOCODER.ps1')
+    args = parser.parse_args(argv)
+    state = args.state.resolve()
+    script = args.start_script.resolve()
+    if os.name != 'nt':
+        print('HOLD: SUPERVISOR_WINDOWS_ONLY', file=sys.stderr)
+        return 2
+    if not script.is_file() or script.is_symlink():
+        print('HOLD: SUPERVISOR_START_SCRIPT_MISSING', file=sys.stderr)
+        return 2
+    try:
+        repo, inbox_only = read_pc_config(state)
+        def spawn():
+            current_repo, current_inbox = read_pc_config(state)
+            if current_repo != repo or current_inbox != inbox_only:
+                raise Blocked('SUPERVISOR_PC_CONFIG_CHANGED_DURING_RUN')
+            cmd = ['powershell.exe', '-NoProfile', '-ExecutionPolicy', 'Bypass',
+                   '-File', str(script), '-RepoPath', str(repo)]
+            if inbox_only:
+                cmd.append('-LocalInboxOnly')
+            return subprocess.Popen(cmd, cwd=str(script.parent.parent),
+                                    stdin=None, stdout=None, stderr=None)
+        result = supervise(state, spawn=spawn)
+    except (Blocked, OSError, ValueError) as exc:
+        print('HOLD:', type(exc).__name__, str(exc)[:120], file=sys.stderr)
+        return 2
+    print(json.dumps(result, ensure_ascii=False, sort_keys=True))
+    return 0 if result['status'].startswith('STOPPED_') else 2
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

@@ -1,7 +1,7 @@
 {
   "artifact": null,
-  "version": "0.13.0",
-  "offline_tests_passed": null,
+  "version": "0.14.0",
+  "offline_tests_passed": 233,
   "synthetic_local_http_e2e_verified": false,
   "real_windows_local_ollama_verified": false,
   "windows_powershell_execution_verified": false,
@@ -16,7 +16,7 @@
     {
       "path": "AUTO_REPAIR_OPERATIONS_KO.md",
       "bytes": 5126,
-      "sha256": "df4d691239b88ab1d4b3f952dda1de6335b1a33c2e6bfa8617149672bd5e10e6"
+      "sha256": "2dae0350fe96d63f48374c9c86b0540c349c856fc42f5fb0777e9afb76b29a5d"
     },
     {
       "path": "CANCEL_AUTOCODER_TASK.cmd",
@@ -69,14 +69,19 @@
       "sha256": "e5b9f7ff17f84dd648c26e8b34650d337b173e541426a5bb44eecfd072f183e5"
     },
     {
+      "path": "OPTIONAL_ENABLE_SUPERVISED_AT_LOGIN.cmd",
+      "bytes": 252,
+      "sha256": "ccc3405684ac1dee570118140264d50fd59a9860d95830450af682e9100909f3"
+    },
+    {
       "path": "PILOT_EVIDENCE_KO.md",
       "bytes": 1710,
       "sha256": "e0049e77cec232a45ef62de4aba3bcd13d748bee5c38229c99bd81b7408d222c"
     },
     {
       "path": "README_KO.md",
-      "bytes": 36068,
-      "sha256": "80876ba36af0c267b57fbc76c89bb8916d06ed678805ee62c79ad96a3b29be40"
+      "bytes": 36663,
+      "sha256": "caeea10a115b717db90ff3952ff784b2eb6ed558e46fcb44e7cc17bc2c1b52a7"
     },
     {
       "path": "REPOSITORY_BOUND_QUEUE_KO.md",
@@ -100,8 +105,8 @@
     },
     {
       "path": "SELFTEST_RESULT.txt",
-      "bytes": 516,
-      "sha256": "1c24aeaca0cb22644774eaab19a0e6b13324a36fcedd8cb6c0a99eba812ebab6"
+      "bytes": 162,
+      "sha256": "c9475aa0fea163866b419abc64f287caaf14a790df4bc2f7d720996c803442c8"
     },
     {
       "path": "START_LOCAL_INBOX_ONLY.cmd",
@@ -109,9 +114,19 @@
       "sha256": "3d4a02f50b76922d7677f8e24330ed4145f62e494e992bb9dea04b3e38816924"
     },
     {
+      "path": "START_SUPERVISED_AUTOCODER.cmd",
+      "bytes": 577,
+      "sha256": "cb6a46617c83bbbcc5466fe76f5bbfde28868c9a1ee37be874887c85aab5bec9"
+    },
+    {
       "path": "START_WMM_AUTOCODER.cmd",
       "bytes": 470,
       "sha256": "aeea0f561db93b25f4af7765c3cbbe7b8bcecfdef0c43470e549f611f024c13b"
+    },
+    {
+      "path": "SUPERVISED_RECOVERY_KO.md",
+      "bytes": 4550,
+      "sha256": "5adc5eafdddc94d6c780be00f5e34f75e03108e173c999db66620687364e2be1"
     },
     {
       "path": "VERIFY_PACKAGE_INTEGRITY.cmd",
@@ -135,8 +150,8 @@
     },
     {
       "path": "scripts/REGISTER_WMM_AUTOSTART.ps1",
-      "bytes": 1705,
-      "sha256": "264ccfbed8ed0e8e6d82f571c4bfdebbbc7ed15b23a5385190d004468708c52e"
+      "bytes": 2111,
+      "sha256": "a424d89b8c263e98b4d25c295c1f6e7ba118ead6f2753389fc53ed72c97d05e8"
     },
     {
       "path": "scripts/REVIEW_AND_BIND_LEGACY_QUEUE.ps1",
@@ -210,13 +225,23 @@
     },
     {
       "path": "tests/test_wmm_v012_transient_and_source_drift.py",
-      "bytes": 8085,
-      "sha256": "eaa43dad3fc39d46e7c0b5729acdc3a250203124e079c360b2d2129ef05530ec"
+      "bytes": 9740,
+      "sha256": "e9056f7ee57a971692a7b1c7f5cfd2c7a15c254f40d865432c1d7235f60b3574"
     },
     {
       "path": "tests/test_wmm_v013_repo_binding.py",
       "bytes": 7825,
       "sha256": "ec12da3a16a0adf58b48917f07b580df3efd4a9a258db38d88a4c5f03786d188"
+    },
+    {
+      "path": "tests/test_wmm_v014_live_binding.py",
+      "bytes": 5716,
+      "sha256": "9ddfbc3551a5a086c4782a4041e38eddb78b02dbed83d6a49a1488c37b3f5768"
+    },
+    {
+      "path": "tests/test_wmm_v014_supervisor.py",
+      "bytes": 6910,
+      "sha256": "323494c4a4e6bd9235d54d094e86666133beb37c7f0288e01d7037000acf34c6"
     },
     {
       "path": "tests/test_wmm_v02_guards.py",
@@ -305,8 +330,13 @@
     },
     {
       "path": "tools/wmm_local_autocoder.py",
-      "bytes": 89243,
-      "sha256": "5ad98907227054c3437e1ad923970d2a609d50d0a26978bcc365ec2b48fce8d0"
+      "bytes": 90781,
+      "sha256": "fcbafdb797439d080f0202e35183c6379dc4576bb881bdbf08cb09a1dc8cee3d"
+    },
+    {
+      "path": "tools/wmm_supervisor.py",
+      "bytes": 8511,
+      "sha256": "a0aea198a745ab9aabe4ffe1406189e4ccd73bd76cbdfc8b8b91315da60be87d"
     }
   ],
   "commercial_approved": false,
