@@ -22,7 +22,7 @@ import time
 from typing import Any
 from urllib import request, error, parse
 
-VERSION = "0.14.1"
+VERSION = "0.14.3"
 API = "http://127.0.0.1:11434"
 CODER = "qwen2.5-coder:1.5b"
 REVIEWER = "granite3.3:2b"

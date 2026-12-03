@@ -141,7 +141,7 @@ def stop_active_child_tree(child, *, windows=None, run=subprocess.run) -> None:
 # A second supervisor might otherwise launch a duplicate worker after reboot.
 # These states persist across independent launches (including Windows login).
 PRIOR_HOLD_STATES = frozenset({
-    'WORKER_CHILD_ACTIVE', 'UNEXPECTED_EXIT_RESTART_PENDING',
+    'WORKER_LAUNCH_INTENT', 'WORKER_CHILD_ACTIVE', 'UNEXPECTED_EXIT_RESTART_PENDING',
     'HOLD_RESTART_BUDGET_EXHAUSTED', 'HOLD_WORKER_EXIT_2_NO_RETRY',
     'HOLD_UNKNOWN_CHILD_EXIT_NO_RETRY', 'HOLD_CHILD_SHUTDOWN_UNCERTAIN',
     'HOLD_SUPERVISOR_UNEXPECTED', 'HOLD_SUPERVISOR_SAFETY_GATE',
@@ -243,9 +243,17 @@ def supervise(state: Path, *, spawn, sleep=time.sleep, verify=assert_safe_launch
                 if current_repo != repo or current_mode != approved_mode:
                     raise Blocked('SUPERVISOR_PC_CONFIG_CHANGED_DURING_RUN')
                 verify(state, repo)
+                # Durably record launch intent BEFORE spawning any process.
+                # Without this, a hard-killed supervisor in the tiny window
+                # after Popen but before WORKER_CHILD_ACTIVE could leave a
+                # live unrecorded worker, then launch its duplicate on reboot.
+                # A stale intent is always a manual-review HOLD, never replay.
+                result['attempts'] = attempt + 1
+                result['status'] = 'WORKER_LAUNCH_INTENT'
+                result['launch_intent_at_utc'] = now()
+                json_dump(state/'supervisor_status.json', result)
                 child = spawn()
                 active_child = child
-                result['attempts'] = attempt + 1
                 result['status'] = 'WORKER_CHILD_ACTIVE'
                 json_dump(state/'supervisor_status.json', result)
                 code = child.wait()
