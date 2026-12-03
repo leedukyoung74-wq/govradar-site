@@ -74,8 +74,8 @@ def is_urgent_for_report(x, report_date):
 
 
 def build():
-    report_date = reporting_day(NOW)
-    today = report_date.isoformat()
+    today = reporting_day(NOW).isoformat()
+    report_date = dt.date.fromisoformat(today)
     items = (load("feeds/tenders.json").get("items") or [])
     open_ = [x for x in items if is_open(x, NOW)]   # real closing time (deadline_at), not just the date
     new = [x for x in open_ if x.get("added") == today]
