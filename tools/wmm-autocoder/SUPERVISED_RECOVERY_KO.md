@@ -53,3 +53,11 @@ Windows에서 사용자가 Ctrl+C로 감독자를 중단하면 실행 중인 Pow
 - 예전 세션의 이상 상태를 확인하고 해제하려면 기존 워커와 TURNKEY를 중지한 후 `ACKNOWLEDGE_PREVIOUS_SUPERVISOR_HOLD.cmd`를 **사용자가 직접 실행**하고, 문제를 검토했을 때만 `REVIEWED`를 입력하십시오. 현재 작업자가 살아 있거나 저장소 연결 정보가 다르면 실패합니다.
 - 명시적 확인 시 SQLite의 `RUNNING` 상태를 `HOLD_INTERRUPTED`로 옮겨 중복 실행을 막습니다. 실패한 작업을 자동으로 재실행하거나 코드 작업공간을 삭제하지 않습니다.
 - 이 수동 절차는 운영 서비스 배포와 무관하며, 실제 사용자 PC 재부팅 시험을 대체하지 않습니다.
+
+## v0.14.3 작업 시작 이전 영구 기록 (launch intent)
+
+감독자가 실제 워커 프로세스를 시작하기 **전에** `supervisor_status.json`에 `WORKER_LAUNCH_INTENT`와 시각을 디스크에 기록합니다. 기록이 실패하면 워커를 시작하지 않습니다. 이 작은 간격에서 PC가 꺼지거나 부모 프로세스가 강제 종료되더라도 다음 시작에서는 `WORKER_LAUNCH_INTENT`를 비정상 이전 세션으로 판단해 자동 재기동하지 않습니다.
+
+재시작 승인을 위해서는 실제 자식 프로세스 종료 상태와 원래 Git 저장소를 확인하고, 기존 `ACKNOWLEDGE_PREVIOUS_SUPERVISOR_HOLD.cmd`의 검토 절차를 진행해야 합니다. 기존 `RUNNING` 작업은 재실행하지 않고 `HOLD_INTERRUPTED`로 격리됩니다.
+
+이 기능은 Windows 사용자 PC에서의 강제 종료·재부팅 통합 시험을 대체하지 않으며, 자동 승인·운영 배포도 하지 않습니다.

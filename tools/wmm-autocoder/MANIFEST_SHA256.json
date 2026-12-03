@@ -85,8 +85,8 @@
     },
     {
       "path": "README_KO.md",
-      "bytes": 38311,
-      "sha256": "acde76805cca443880b0f110e7a7fb7e819270ed9d9405bb4a934e43c1bf77ae"
+      "bytes": 38897,
+      "sha256": "5af8cf6fee066e2a46ce06ccd7dc2e9ec618af3096f7812229af48509f118a0a"
     },
     {
       "path": "REPOSITORY_BOUND_QUEUE_KO.md",
@@ -151,7 +151,7 @@
     {
       "path": "SELFTEST_RESULT.txt",
       "bytes": 176,
-      "sha256": "b0b6e36eec5eee86eb6347050930653d04c4263a53c59a40ac4b9c4f692a537f"
+      "sha256": "37a075f75189c99774a086c988b004fb39098e4153f9899b4fdfc61c3d6d42d6"
     },
     {
       "path": "START_LOCAL_INBOX_ONLY.cmd",
@@ -170,8 +170,8 @@
     },
     {
       "path": "SUPERVISED_RECOVERY_KO.md",
-      "bytes": 7114,
-      "sha256": "a303e4325cde48a433076bb3021242e1b234a70503de33e17c2e6cc082ed96c6"
+      "bytes": 8080,
+      "sha256": "346ee79ff192d86f97535a43566b498a95342aafbb12180cd3b5bf0c1f1e9577"
     },
     {
       "path": "tests/test_wmm_git_external_process_gate.py",
