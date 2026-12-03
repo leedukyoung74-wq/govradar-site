@@ -11,6 +11,10 @@ MIN_SAMPLES = 5
 MAX_AGE = timedelta(hours=72)
 MAX_CANDIDATES = 50
 MAX_ATTEMPTS = 3
+# Known research-only variants; not an exhaustive license database.
+COMMERCIAL_HOLD_IDS=frozenset(("qwen2.5:3b","qwen2.5-coder:3b",
+    "qwen/qwen2.5-3b-instruct","qwen/qwen2.5-coder-3b-instruct",
+    "qwen/qwen2.5-3b","qwen/qwen2.5-coder-3b"))
 
 def _time(value):
     if not isinstance(value, str):
@@ -55,7 +59,9 @@ def rank_candidates(records, role, now, *, attempted=(), exclude_families=()):
                 raise ValueError("family required")
             if not isinstance(roles,list) or any(not isinstance(x,str) or x not in ROLES for x in roles):
                 raise ValueError("invalid roles")
-            if role not in roles:
+            if mid.casefold() in COMMERCIAL_HOLD_IDS:
+                reason = "KNOWN_RESEARCH_LICENSE_HOLD"
+            elif role not in roles:
                 reason = "ROLE_MISMATCH"
             elif mid in attempted or family in exclude_families:
                 reason = "EXCLUDED"
