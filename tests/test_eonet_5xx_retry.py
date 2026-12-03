@@ -73,12 +73,12 @@ class EonetRetryTests(unittest.TestCase):
                 "sources": {"eonet": {"ok": True, "last_ok": "2026-12-01T22:53", "n": 1}},
                 "items": {"eonet": [old_item]}
             }), encoding="utf-8")
-            with patch.object(M, "OUT", str(dest)), \\
-                 patch.object(M, "usgs", return_value=[]), \\
-                 patch.object(M, "gdacs", return_value=[]), \\
-                 patch.object(M, "eonet", side_effect=http(503)), \\
-                 patch.object(M, "who", return_value=[]), \\
-                 patch.object(M, "cneos", return_value=[]), \\
+            with patch.object(M, "OUT", str(dest)), \
+                 patch.object(M, "usgs", return_value=[]), \
+                 patch.object(M, "gdacs", return_value=[]), \
+                 patch.object(M, "eonet", side_effect=http(503)), \
+                 patch.object(M, "who", return_value=[]), \
+                 patch.object(M, "cneos", return_value=[]), \
                  patch.object(M, "swpc", return_value={}):
                 M.main()
             saved = json.loads(dest.read_text(encoding="utf-8"))
