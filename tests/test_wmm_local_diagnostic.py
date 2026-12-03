@@ -75,3 +75,12 @@ class DiagnosticTests(unittest.TestCase):
     def test_missing_manifest(self):
         with tempfile.TemporaryDirectory() as folder:
             with self.assertRaises(OSError): package_identity(folder)
+
+    def test_legacy_models_do_not_satisfy_new_profile(self):
+        def legacy(_):
+            return {"models":[{"id":"qwen2.5-coder:3b"},{"id":"llama3.2:3b"}]}
+        r=diagnose(live=True,reader=legacy,smoke=lambda _:self.fail("legacy call"),review=lambda _:self.fail("legacy review"))
+        self.assertEqual(r["status"],"HOLD_REQUIRED_MODELS")
+        self.assertEqual(r["steps"][0]["missing"],sorted([MODEL,REVIEWER]))
+        self.assertEqual(r["evaluation_models"],{"coder":"qwen2.5-coder:1.5b","reviewer":"granite3.3:2b"})
+        self.assertIs(r["commercial_approved"],False)
