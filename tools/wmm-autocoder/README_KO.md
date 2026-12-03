@@ -1,4 +1,25 @@
-# WMM 로컬 AI 자동코딩 엔진 v0.9 (2026-12-03)
+# WMM 로컬 AI 자동코딩 엔진 v0.10 (2026-12-03)
+
+**검증 범위:** 이 패키지는 실제 Windows 실행용 코드입니다. 오프라인 단위·통합검사 성공과 사용자 PC의 실제 Ollama 추론 성공은 다릅니다. 운영 배포, 원격 Git push/merge, TURNKEY v0.24 네이티브 큐 연결은 하지 않았습니다.
+
+## v0.10 — 실제 JavaScript 문법과 GitHub 수신 장애 대기열 보호
+
+- **JavaScript 검수 결함 실제 재현·차단:** v0.9에서는 `function () {`처럼 문법이 틀린 JavaScript도 AI 리뷰어가 승인하면 `LOCAL_REVIEWED_STATIC_ONLY` 로컬 커밋이 만들어졌습니다. v0.10은 `.js` 파일 변경에 대해 설치된 **Node.js의 `node --check --input-type=module`** 정적 구문검사를 필수로 실행합니다. 검사는 Node 프로그램을 실행하지 않고 표준입력 코드만 파싱합니다. 명령 제한시간 20초, 환경변수 `NODE_OPTIONS`·`NODE_PATH`·API 키 전달 차단, 실패 시 코드/오류 내용 외부 노출 없이 작업 `HOLD`.
+- **JS/TS/JSX 범위 정직한 표시:** Node.js가 없으면 JS 작업을 `JAVASCRIPT_PARSER_UNAVAILABLE`로 보류합니다. `.jsx`, `.ts`, `.tsx`는 검증된 파서가 아직 구축되지 않았으므로 `JSX_TYPESCRIPT_PARSER_NOT_CONFIGURED`로 보류합니다. `.html`, `.css`, `.md`는 파일 범위·diff 검사만 수행하며 완전 문법검사라고 보고하지 않습니다. 이는 안전을 위한 보수적 제한이며, 모든 프런트엔드 언어 자동코딩이 가능하다는 의미가 아닙니다.
+- **GitHub 403/429/5xx 장애 시 기존 대기 작업 보존:** v0.9에서는 주기 GitHub 수신이 실패해도 이미 대기 중인 GH 작업을 선점해 live 승인검사 실패로 영구 HOLD할 수 있었습니다. 이제 GitHub 수신 상태가 `OK`일 때만 GH 작업을 선점합니다. 원격 장애 중에는 GH 작업의 state/attempts를 변경하지 않고, 독립 로컬 inbox 작업만 진행할 수 있습니다. 정상 수신으로 복구되면 다시 승인 검증 후 실행합니다.
+- **예외 처리:** 승인 검증 자체가 실패한 작업은 기존대로 HOLD하며, 단지 원격이 장애라는 이유만으로 앞선 대기열 전체를 성공 또는 실패로 분류하지 않습니다.
+- **테스트:** 기존 v0.9의 129건 + 신규 JavaScript parser/작업격리 8건 + GitHub 장애 중 대기 보호 7건 = **144/144 오프라인 테스트 PASS**. 실제 임시 Git commit 및 모의 GitHub/Ollama HTTP 검증 포함. Windows PowerShell과 실 PC Ollama 실행은 여전히 미검증입니다.
+
+## 설치/사용 주의
+
+1. 이전 v0.9 등 실행기를 먼저 종료하고 v0.10 압축 파일 하나만 사용하십시오.
+2. 첫 GitHub #487 테스트는 **Python 파일**이므로 Node.js 없이도 가능합니다. 실기기 실행은 `RUN_FIRST_REAL_AUTOCODE_TEST.cmd`를 선택하십시오.
+3. JavaScript 코딩이 필요하다면 Windows Node.js의 `node --version` 결과를 먼저 확인하십시오. TS/TSX/JSX는 현재 보류됩니다.
+4. 실제 PC GitHub #487 보고서·로컬 Git commit을 확인할 때까지 **무인 자동코딩 실가동 성공**이라 보고할 수 없습니다. 기존 TURNKEY와 동시에 실행하지 마십시오.
+
+---
+
+# 이전 버전 기록: v0.9 (2026-12-03)
 
 **현재 상태: Windows용 실제 실행 코드 패키지. v0.9의 테스트 수와 무결성 판정은 SELFTEST_RESULT.txt를 참조하십시오. 사용자 PC의 실제 Ollama 두 모델 호출·상시 운영 및 네이티브 TURNKEY v0.24 통합은 아직 검증되지 않았습니다.**
 
