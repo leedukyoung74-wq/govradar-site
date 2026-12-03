@@ -4,7 +4,7 @@ Not a general Python sandbox. Only a single two-argument addition expression
 is supported; all other syntax is rejected before arithmetic is evaluated.
 """
 import ast
-from wmm_candidate_inspection import digest
+from wmm_candidate_inspection import digest, inspect_candidate
 from wmm_local_repair_trial import BASELINE, PATH, MODEL, trial
 
 CASES=((0,0),(2,3),(-4,2),(7,-9),(-3,-5),(10**18,1),(1,-1))
@@ -53,6 +53,10 @@ def evaluate_trial(result):
     inspection=result.get("inspection")
     if not isinstance(inspection,dict) or inspection.get("path")!=PATH or inspection.get("baseline_sha256")!=digest(BASELINE) or inspection.get("candidate_sha256")!=digest(candidate) or inspection.get("status")!="STATIC_CANDIDATE_INSPECTED":
         raise ValueError("inspection hash or scope mismatch")
+    recomputed=inspect_candidate(PATH,BASELINE,candidate,allowed_paths=[PATH],
+                                 expected_baseline_sha256=digest(BASELINE))
+    if inspection!=recomputed or recomputed["status"]!="STATIC_CANDIDATE_INSPECTED":
+        raise ValueError("inspection evidence mismatch")
     oracle=evaluate_add_fixture(candidate)
     return {**base,"status":oracle["status"],"oracle":oracle,
             "next_gate":"INDEPENDENT_REVIEW_REQUIRED"}
