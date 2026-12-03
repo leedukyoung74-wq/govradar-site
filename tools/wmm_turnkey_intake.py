@@ -87,7 +87,7 @@ def receipt_from_github(event: dict, *, trusted_comment_author: str | None = Non
             raise IntakeError("INVALID_COMMENT_BODY")
         event_id = f"issue-{num}-comment-{comment['id']}"
         author_verified = bool(trusted_comment_author and author == trusted_comment_author)
-        fingerprint = _sha(title + "\0" + body + "\0" + comment_body + "\0" + action)
+        fingerprint = _sha(json.dumps([title, body, comment_body, action, state, author, author_verified], ensure_ascii=True))
         status = (
             "IGNORE_CLOSED_ISSUE" if state == "closed" else
             "HOLD_NATIVE_QUEUE_NOT_ATTACHED" if author_verified else
@@ -99,7 +99,7 @@ def receipt_from_github(event: dict, *, trusted_comment_author: str | None = Non
             raise IntakeError("UNSUPPORTED_ISSUE_ACTION")
         event_id = f"issue-{num}"
         author_verified = False
-        fingerprint = _sha(title + "\0" + body + "\0" + state + "\0" + action)
+        fingerprint = _sha(json.dumps([title, body, state, action], ensure_ascii=True))
         status = "IGNORE_CLOSED_ISSUE" if state == "closed" else "HOLD_NATIVE_QUEUE_NOT_ATTACHED"
         source = "GITHUB_ISSUE"
 
@@ -117,7 +117,7 @@ def receipt_from_github(event: dict, *, trusted_comment_author: str | None = Non
         "schema": SCHEMA,
         "work_id": f"WMM-GH-{num}",
         "event_id": event_id,
-        "revision_sha256": _sha(REPO + "\0" + event_id + "\0" + fingerprint),
+        "revision_sha256": _sha(json.dumps([REPO, event_id, fingerprint, priority], ensure_ascii=True)),
         "body_sha256": _sha(body),
         "source": source,
         "source_url": url,
@@ -179,10 +179,10 @@ def evidence_status(evidence: dict) -> str:
         return "HOLD_REVIEW_NOT_APPROVED"
     if evidence.get("focused_tests_pass") is not True:
         return "HOLD_FOCUSED_TESTS_NOT_PASS"
-    if evidence.get("full_ci_pass") is not True:
-        return "LOCAL_CODE_FOCUSED_PASS_CI_PENDING"
     if evidence.get("production_deployed"):
         return "HOLD_PRODUCTION_DEPLOYMENT_REQUIRES_APPROVAL"
+    if evidence.get("full_ci_pass") is not True:
+        return "LOCAL_CODE_FOCUSED_PASS_CI_PENDING"
     # No trusted external CI readback here: booleans are not evidence.
     return "HOLD_CI_RESULT_NEEDS_TRUSTED_READBACK"
 
