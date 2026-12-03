@@ -3,7 +3,7 @@
 data_branch/feeds/today.json, so the home page needs a single request:
 new tenders first seen today, tenders closing within 2 days, newest official hazard alerts (48 h),
 and the state of every data source. Nothing here is estimated: every number is a count of items in the feeds."""
-import datetime as dt, json, os, sys
+import datetime as dt, json, os, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from deadline import is_listed_open as is_open, state as DLs
 from reporting_clock import reporting_day
@@ -73,10 +73,34 @@ def is_urgent_for_report(x, report_date):
     return 0 <= remaining <= 2
 
 
+def tender_snapshot(data):
+    """Missing/corrupt input is not a successful zero-opportunity collection."""
+    if not isinstance(data, dict) or not isinstance(data.get("items"), list):
+        raise ValueError("tender snapshot missing or invalid")
+    items = data["items"]
+    if any(not isinstance(row, dict) for row in items):
+        raise ValueError("invalid tender row")
+    count = data.get("count")
+    if ("count" in data and (type(count) is not int or count != len(items))) or (not items and count != 0):
+        raise ValueError("tender snapshot count mismatch or unverified empty snapshot")
+    stamp = data.get("updated")
+    age = None
+    if isinstance(stamp, str):
+        try:
+            ts = dt.datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+            if ts.tzinfo is not None and ts <= NOW:
+                age = int((NOW-ts).total_seconds())
+        except (ValueError, OverflowError):
+            pass
+    return items, {"source_updated": stamp if isinstance(stamp,str) else None,
+                   "age_seconds": age, "source_count": len(items),
+                   "freshness": "UNKNOWN" if age is None else "AGE_REPORTED"}
+
+
 def build():
     today = reporting_day(NOW).isoformat()
     report_date = dt.date.fromisoformat(today)
-    items = (load("feeds/tenders.json").get("items") or [])
+    items, snapshot = tender_snapshot(load("feeds/tenders.json"))
     open_ = [x for x in items if is_open(x, NOW)]   # real closing time (deadline_at), not just the date
     new = [x for x in open_ if x.get("added") == today]
     urgent = sorted([x for x in open_ if is_urgent_for_report(x, report_date)], key=lambda x: x.get("deadline_at") or x.get("deadline") or "")
@@ -103,19 +127,40 @@ def build():
                     "data_freshness": v.get("data_freshness"),
                     "kept": v.get("kept", 0), "new": v.get("new_today", 0)})
     for k, v in (off.get("sources") or {}).items():
-        src.append({"name": k.upper(), "state": "SUCCESS" if v.get("ok") else "ERROR", "kept": v.get("n", 0), "new": None})
+        src.append({"name": k.upper(), "state": "SUCCESS" if v.get("ok") is True else "ERROR", "kept": v.get("n", 0), "new": None,
+                    "last_ok": v.get("last_ok"), "error_type": v.get("err"),
+                    "http_status": v.get("http_status") if type(v.get("http_status")) is int else None})
     for f, nm in (("feeds/econ.json", "World Bank indicators / FX"), ("feeds/sanctions.json", "Sanctions lists")):
         s = load(f).get("src") or {}
         if s: src.append({"name": nm, "state": "SUCCESS" if all(x.get("ok") for x in s.values()) else ("PARTIAL" if any(x.get("ok") for x in s.values()) else "ERROR"), "kept": None, "new": None})
     return {"updated": NOW.strftime("%Y-%m-%dT%H:%MZ"), "date": today,
+            "tender_snapshot": snapshot,
             "n": {"open": len(open_), "new": len(new), "urgent": len(urgent), "countries": len({x.get("iso") for x in open_ if x.get("iso")}), "alerts": len(alerts),
                   "stale": sum(1 for x in items if x.get("stale")), "unknown_deadline": sum(1 for x in items if DLs(x, NOW) == "unknown")},
             "new": [slim(x) for x in pick], "urgent": [slim(x) for x in urgent[:6]],
             "alerts": [{"t": (a.get("t") or "")[:120], "date": a.get("date", ""), "src": a.get("src", ""), "url": a.get("url", ""), "k": a.get("k", "")} for a in alerts[:6]],
             "src": src}
 
-if __name__ == "__main__":
+def write_today():
+    # Build and serialize before replacing the last readable report.
     d = build()
-    with open(os.path.join(D, "feeds", "today.json"), "w", encoding="utf8") as fp:
-        json.dump(d, fp, ensure_ascii=False, separators=(",", ":"))
+    target = os.path.join(D, "feeds", "today.json")
+    tmp = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf8",
+                                         dir=os.path.dirname(target), delete=False) as fp:
+            tmp = fp.name
+            json.dump(d, fp, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+            fp.flush()
+            os.fsync(fp.fileno())
+        os.replace(tmp, target)
+        tmp = None
+    finally:
+        if tmp is not None:
+            os.unlink(tmp)
+    return d
+
+
+if __name__ == "__main__":
+    d = write_today()
     print("today:", d["n"], "sources", len(d["src"]))
