@@ -10,23 +10,23 @@
     "total": 216,
     "sovereign": 193,
     "special_regions": 23,
-    "country_candidates": 147,
+    "country_candidates": 151,
     "region_candidates": 2,
     "connector_verified": 0
   },
   "states": {
-    "ACCESS_HOLD": 20,
+    "ACCESS_HOLD": 22,
     "PRIOR_LIST_READBACK": 32,
-    "LIST_READBACK": 16,
+    "LIST_READBACK": 17,
     "PARTIAL_LIST_READBACK": 7,
     "HISTORICAL_2014_ONLY": 6,
     "HISTORICAL_REGISTER_HOLD": 9,
-    "NOT_RESEARCHED": 33,
-    "DATE_OR_VERSION_REVIEW": 10,
+    "NOT_RESEARCHED": 29,
+    "DATE_OR_VERSION_REVIEW": 12,
     "DISCOVERED": 38,
-    "PARTIAL_ROUTE": 29,
-    "NATIONAL_REGISTER_UNRESOLVED": 5,
-    "AUTHORITY_ONLY": 4,
+    "PARTIAL_ROUTE": 30,
+    "NATIONAL_REGISTER_UNRESOLVED": 4,
+    "AUTHORITY_ONLY": 3,
     "PARENT_ROUTE_LEAD": 7
   },
   "policy": {
@@ -1064,15 +1064,20 @@
       "kind": "sovereign",
       "name_ko": "아프가니스탄",
       "name_en": "Afghanistan",
-      "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
-      "batch": null,
-      "evidence_ref": null,
+      "candidate": true,
+      "source_urls": [
+        "https://dab.gov.af/licensed-banks"
+      ],
+      "evidence_status": "LIST_READBACK",
+      "batch": 18,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Direct official DAB HTML 12 named rows: 3 state-owned,7 private,2 foreign branches. Docket numbers and licence dates labelled separately; some SWIFT fields blank or --; month-only October 2003 preserved without invented day. Visible links and href domains differ on several bank records; no automated link following. As-of unspecified, copyright 2019 not registry date. No individual contacts retained. Separate transaction sanctions and AML review, no trading recommendation.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null
     },
     {
       "id": "BD",
@@ -1623,13 +1628,13 @@
         "https://www.cbb.gov.bh/licensing-directory/"
       ],
       "evidence_status": "ACCESS_HOLD",
-      "batch": 13,
+      "batch": 18,
       "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
       "publish_allowed": false,
-      "notes": "Direct directory route identified from secondary source; direct open failed. Secondary aggregator counts not copied. Candidate flag remains false because official current directory not read.",
+      "notes": "Recheck did not establish readable official institution list. Private aggregator search results differ in live bank licence counts; no copied counts.",
       "reviewed_on": "2026-12-03",
       "source_as_of": null
     },
@@ -1729,15 +1734,22 @@
       "kind": "sovereign",
       "name_ko": "레바논",
       "name_en": "Lebanon",
-      "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
-      "batch": null,
-      "evidence_ref": null,
+      "candidate": true,
+      "source_urls": [
+        "https://bdl.gov.lb/institutions.php",
+        "https://bdl.gov.lb/CB%20Com/Laws%20And%20Regulations/Institutions%20supervised%20by%20BDL/Banklist_en%C2%A73_15.pdf",
+        "https://bdl.gov.lb/CB%20Com/Laws%20And%20Regulations/Institutions%20supervised%20by%20BDL/Banklist_ar%C2%A71_15.pdf"
+      ],
+      "evidence_status": "DATE_OR_VERSION_REVIEW",
+      "batch": 18,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Direct official index reports update 2026-11-13 removing Bank Saderat Iran. EN PDF 2 pages, 57 named rows; AR PDF 4 pages, 56 named rows. All six pages visually checked. EN list no.67 retains bank, AR no.67 blank. Record LANGUAGE_VERSION_CONFLICT, no automatic active status or licence-revocation conclusion from name deletion alone. No.142 is highest list number, not count. List effective date distinct from index update; independent transaction eligibility review required.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null
     },
     {
       "id": "OM",
@@ -1763,19 +1775,20 @@
       "kind": "sovereign",
       "name_ko": "카타르",
       "name_en": "Qatar",
-      "candidate": false,
+      "candidate": true,
       "source_urls": [
-        "https://www.qcb.gov.qa/en/Supervision/Pages/LicensingDepartment.aspx",
+        "https://www.qfcra.com/public_registers/search-authorised-firms/",
+        "https://www.qfcra.com/public_registers/search-all-firms/",
         "https://www.qcb.gov.qa/en/Pages/Retail-payment-systems.aspx"
       ],
-      "evidence_status": "AUTHORITY_ONLY",
-      "batch": 13,
+      "evidence_status": "PARTIAL_ROUTE",
+      "batch": 18,
       "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
       "publish_allowed": false,
-      "notes": "Official licensing department and payment systems route; payment participant list not licence register. Current national licence list unresolved.",
+      "notes": "Official QFC regulatory register indexed with firm number, authorisation status/date and activity count; direct opens failed. QFC register covers distinct financial-centre jurisdiction, not nationwide QCB licences. Payment-system members are not licence list. Exclude preproduction azurewebsites host. No current entity counts.",
       "reviewed_on": "2026-12-03",
       "source_as_of": null
     },
@@ -1968,14 +1981,19 @@
       "name_ko": "벨라루스",
       "name_en": "Belarus",
       "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
-      "batch": null,
-      "evidence_ref": null,
+      "source_urls": [
+        "https://www.nbrb.by/engl/system/banks/registry"
+      ],
+      "evidence_status": "ACCESS_HOLD",
+      "batch": 18,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Direct candidate URL failed; not independently established as correct current register. Private aggregator and state-program participant lists not proof of licences. No transaction clearance.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null
     },
     {
       "id": "BE",
@@ -2141,13 +2159,13 @@
         "https://www.finanssivalvonta.fi/en/financial-market-participants/banks/authorisations-registrations-and-notifications/credit-institutions/"
       ],
       "evidence_status": "ACCESS_HOLD",
-      "batch": 13,
+      "batch": 18,
       "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
       "publish_allowed": false,
-      "notes": "Official domain WAF restriction observed; do not use untrusted proxy or beta host; EBA supplemental only. No circumvention.",
+      "notes": "Search returned official-looking betatest WAF restriction page; excluded as nonproduction route. No circumvention; current national register unresolved.",
       "reviewed_on": "2026-12-03",
       "source_as_of": null
     },
@@ -2483,15 +2501,19 @@
       "name_en": "North Macedonia",
       "candidate": false,
       "source_urls": [
-        "https://investnorthmacedonia.gov.mk/useful-links/"
+        "https://fodsk.org.mk/index.php/en/who-insured",
+        "https://fodsk.org.mk/en/fund-members"
       ],
       "evidence_status": "NATIONAL_REGISTER_UNRESOLVED",
-      "batch": null,
-      "evidence_ref": null,
+      "batch": 18,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Official deposit insurer confirms compulsory membership for banks/foreign branches/savings houses; member-list link direct open failed. Current national register not established. Private association membership not substituted.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null
     },
     {
       "id": "NO",
@@ -2555,17 +2577,21 @@
       "kind": "sovereign",
       "name_ko": "루마니아",
       "name_en": "Romania",
-      "candidate": false,
+      "candidate": true,
       "source_urls": [
-        "https://eba.europa.eu/risk-and-data-analysis/data/registers-and-other-list-institutions/credit-institutions-register"
+        "https://fgdb.ro/unde-garantam/",
+        "https://fgdb.ro/protectia-deponentilor/"
       ],
-      "evidence_status": "NATIONAL_REGISTER_UNRESOLVED",
-      "batch": null,
-      "evidence_ref": null,
+      "evidence_status": "DATE_OR_VERSION_REVIEW",
+      "batch": 18,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Official deposit-guarantee fund list directly shows 18 domestic bank names + 1 cooperative central bank =19, separate 10 EU branches; overview still says 23 banks +1 cooperative central bank =24. Do not reconcile by adding branches. Domestic guarantee and home-state branch guarantee separate. Nexent Bank NV former Credit Europe Bank NV per footnote effective 2025-06-27. National BNR licence register unresolved. Page as-of unknown.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null
     },
     {
       "id": "RU",
@@ -2573,14 +2599,19 @@
       "name_ko": "러시아",
       "name_en": "Russia",
       "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
-      "batch": null,
-      "evidence_ref": null,
+      "source_urls": [
+        "https://www.cbr.ru/eng/banking_sector/credit/"
+      ],
+      "evidence_status": "ACCESS_HOLD",
+      "batch": 18,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Direct candidate URL failed; not independently established as correct current register. No current counts or transaction clearance.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null
     },
     {
       "id": "SM",
@@ -4077,7 +4108,7 @@
       "publish_allowed": false
     }
   ],
-  "revision": 7,
-  "last_batch": 17,
-  "previous_blob": "bd4206156e34b19764562c40bd40fd53c8170ae9"
+  "revision": 8,
+  "last_batch": 18,
+  "previous_blob": "339c81cfe56665e02dd165cdf4be85d584fcc156"
 }
