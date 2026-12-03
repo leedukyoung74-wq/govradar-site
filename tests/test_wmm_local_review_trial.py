@@ -3,9 +3,9 @@ import sys
 import unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"tools"))
-from wmm_local_review_trial import run, MODEL
+from wmm_local_review_trial import run, MODEL, REVIEWER
 from wmm_local_repair_trial import trial
-REVIEW="llama3.2:3b"
+REVIEW=REVIEWER
 GOOD="def add(a,b): return a+b"
 def listed(_):
     return {"models":[{"id":MODEL,"model_digest":"a"*64},{"id":REVIEW,"model_digest":"b"*64}]}
@@ -27,7 +27,8 @@ class ReviewTests(unittest.TestCase):
             return {"models":[{"id":MODEL,"model_digest":"a"*64},{"id":REVIEW,"model_digest":"a"*64}]}
         self.assertEqual(run(REVIEW,reader=same,trial_runner=lambda:self.fail("called"))["status"],"HOLD_SAME_MODEL_DIGEST")
     def test_unapproved(self):
-        with self.assertRaises(ValueError): run(MODEL,reader=lambda _:self.fail("called"))
+        for tag in (MODEL,"llama3.2:3b","qwen2.5:3b"):
+            with self.assertRaises(ValueError): run(tag,reader=lambda _:self.fail("called"))
     def test_bad_candidate(self):
         r=run(REVIEW,reader=listed,trial_runner=lambda:sample("def add(a,b): return 5"),
               reviewer_call=lambda *_:self.fail("called"))
