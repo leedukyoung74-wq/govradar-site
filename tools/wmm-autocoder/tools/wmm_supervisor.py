@@ -100,6 +100,17 @@ def stop_active_child_tree(child, *, windows=None, run=subprocess.run) -> None:
     powershell.exe can orphan its Python worker and retain the Git queue lease.
     A failed /T request is a HOLD, not a confirmed successful operator stop.
     """
+    # A successful shell exit does not ensure all its Python descendants
+    # exited. Closing the owned Job also cleans them up when parent is gone.
+    if getattr(child, '_wmm_job_owned', False):
+        child.close_job()
+        try:
+            child.wait(timeout=15)
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            raise Blocked('WINDOWS_JOB_CHILD_WAIT_UNCERTAIN') from exc
+        if child.poll() is None:
+            raise Blocked('WINDOWS_JOB_CHILD_STILL_ALIVE')
+        return
     if child.poll() is not None:
         return
     if windows is None:
@@ -347,8 +358,10 @@ def main(argv=None) -> int:
                    '-File', str(script), '-RepoPath', str(repo)]
             if inbox_only:
                 cmd.append('-LocalInboxOnly')
-            return subprocess.Popen(cmd, cwd=str(script.parent.parent),
-                                    stdin=None, stdout=None, stderr=None)
+            # The OS job is a kill-on-close envelope: if this supervisor
+            # dies after assignment, Windows tears down its worker family.
+            from wmm_windows_job import spawn_guarded_windows_child
+            return spawn_guarded_windows_child(cmd, cwd=str(script.parent.parent))
         result = supervise(state, spawn=spawn)
     except (Blocked, OSError, ValueError) as exc:
         print('HOLD:', type(exc).__name__, str(exc)[:120], file=sys.stderr)

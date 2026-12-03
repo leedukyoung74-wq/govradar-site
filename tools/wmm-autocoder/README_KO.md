@@ -1,3 +1,11 @@
+# WMM Local AI AutoCoder v0.15.0 — Windows 감독자 프로세스 보호 검토본
+
+이 버전은 감독자 비정상 종료 뒤 Python 하위 프로세스가 남는 위험을 줄이기 위해 Windows Job Object 기반 보호를 추가했습니다. JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE를 사용하지만 Popen 직후 Job에 넣는 매우 짧은 연결 경쟁 구간이 있으며, 그 경우 이전 `WORKER_LAUNCH_INTENT` 기록으로 중복 실행을 차단합니다. GitHub Windows 합성 프로세스 검증이 통과하기 전에는 검토본만 사용하십시오.
+
+**운영 배포·자동 병합 금지. 실기기 Ollama, TURNKEY 중앙 큐 통합 및 24시간 무인운영은 미검증.**
+
+---
+
 # WMM Local AutoCoder v0.14.3 — 재시작 전 영구 기록 검토본
 
 **소스·테스트 검토용, 운영 배포 금지.** v0.14.3은 하위 프로세스를 만들기 전에 `WORKER_LAUNCH_INTENT`를 디스크에 기록해, 프로세스 시작과 활성 상태 기록 사이의 비정상 중단 시 다음 Windows 로그인에서 중복 실행하지 않도록 합니다. 이전 보류는 사용자 확인 없이 해제하지 않으며 작업을 재생하지 않습니다. 사용자 PC의 Ollama 실기기 시험 및 TURNKEY 중앙 큐 연결은 여전히 미검증입니다.

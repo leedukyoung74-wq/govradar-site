@@ -61,3 +61,11 @@ Windows에서 사용자가 Ctrl+C로 감독자를 중단하면 실행 중인 Pow
 재시작 승인을 위해서는 실제 자식 프로세스 종료 상태와 원래 Git 저장소를 확인하고, 기존 `ACKNOWLEDGE_PREVIOUS_SUPERVISOR_HOLD.cmd`의 검토 절차를 진행해야 합니다. 기존 `RUNNING` 작업은 재실행하지 않고 `HOLD_INTERRUPTED`로 격리됩니다.
 
 이 기능은 Windows 사용자 PC에서의 강제 종료·재부팅 통합 시험을 대체하지 않으며, 자동 승인·운영 배포도 하지 않습니다.
+
+## v0.15.0 Windows 작업 프로세스 보호 객체 (Job Object)
+
+Windows 감독자가 하위 PowerShell 작업을 시작하면, Windows Job Object를 먼저 생성해 **JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE** 옵션을 적용하고 해당 프로세스를 연결합니다. 감독자 강제 종료로 Windows가 보호 객체의 마지막 핸들을 닫는 경우, 보호 객체에 속한 PowerShell 및 Python 하위 프로세스가 종료됩니다. 정상 종료 후에도 보호 객체를 닫아 남은 하위 프로세스를 정리합니다.
+
+보호 객체 생성·설정·프로세스 연결에 실패하면 자동코딩을 시작하지 않고 안전 차단(HOLD)으로 전환합니다. `WORKER_LAUNCH_INTENT` 기록은 여전히 프로세스 생성 전에 수행됩니다. Python Popen과 Windows Job 연결 사이에 매우 짧은 경쟁 구간이 남아 있으므로 *OS 차원의 완벽한 원자적 생성은 보증하지 않습니다.* 이 구간에서 감독자가 죽더라도 영구 기록 덕분에 자동으로 중복 실행하지 않습니다.
+
+테스트는 실제 사용자 PC가 아닌 GitHub Windows 실행기에서 임시 부모·자식 Python 프로세스로 수행하며, WMM 모델·원격 Git·운영 서비스는 실행하지 않습니다. 기존 TURNKEY v0.24 단일 큐 통합과 실제 PC Ollama·재부팅 실증은 여전히 필요합니다.

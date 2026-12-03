@@ -77,6 +77,9 @@ jobs:
       - name: Windows synthetic process-tree termination (NO WMM worker)
         working-directory: tools/wmm-autocoder
         run: python tools/test_windows_real_process_tree.py
+      - name: Windows Job Object kill-on-close smoke (NO WMM worker)
+        working-directory: tools/wmm-autocoder
+        run: python tools/test_windows_job_lifecycle.py
 
   review-zip:
     name: Build QA-gated review ZIP (NO DEPLOY)
