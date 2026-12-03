@@ -97,6 +97,54 @@ def tender_snapshot(data):
                    "freshness": "UNKNOWN" if age is None else "AGE_REPORTED"}
 
 
+def hazard_source_age(record):
+    """Official collector writes last_ok in KST, unlike UTC event dates."""
+    if not isinstance(record, dict) or not isinstance(record.get("last_ok"), str):
+        return None
+    try:
+        stamp = dt.datetime.fromisoformat(record["last_ok"].replace("Z", "+00:00"))
+        if stamp.tzinfo is None:
+            stamp = stamp.replace(tzinfo=dt.timezone(dt.timedelta(hours=9)))
+        if stamp > NOW:
+            return None
+        return int((NOW-stamp).total_seconds())
+    except (ValueError, OverflowError):
+        return None
+
+
+def recent_hazard_alerts(off):
+    """Date-level recent observations, not a real-time emergency warning feed."""
+    sources, items = off.get("sources") or {}, off.get("items") or {}
+    cut = (NOW - dt.timedelta(hours=48)).date().isoformat()
+    end = NOW.date().isoformat()
+    out = []
+    excluded = 0
+    for name, rows in items.items():
+        if not isinstance(rows, list):
+            raise ValueError("invalid hazard rows")
+        status = sources.get(name)
+        age = hazard_source_age(status)
+        # Close-approach predictions are not observed disaster warnings.
+        eligible = (name != "cneos" and isinstance(status, dict) and status.get("ok") is True
+                    and age is not None and age <= 48*3600)
+        for row in rows:
+            if not isinstance(row, dict):
+                raise ValueError("invalid hazard row")
+            date = iso_date(row.get("date"))
+            if not date or not cut <= date <= end:
+                continue
+            if not eligible:
+                excluded += 1
+                continue
+            entry = dict(row, date=date)
+            # A legacy USGS tsunami flag is not an official tsunami warning.
+            if name == "usgs" and entry.get("k") == "tsunami":
+                entry["k"] = "quake"
+                entry["tsu_flag_review"] = True
+            out.append(entry)
+    return sorted(out, key=lambda row: row["date"], reverse=True), excluded
+
+
 def build():
     today = reporting_day(NOW).isoformat()
     report_date = dt.date.fromisoformat(today)
@@ -112,12 +160,7 @@ def build():
         for k in list(by):
             if by[k] and len(pick) < 6: pick.append(by[k].pop(0))
     off = load("hz/official.json")
-    cut = (NOW - dt.timedelta(hours=48)).date().isoformat()
-    # Alert event timestamps remain UTC; never promote tomorrow UTC as an observed past alert.
-    alert_utc_today = NOW.date().isoformat()
-    # alerts dated in the last 48 h (future dates, e.g. an asteroid's approach day, are not "new")
-    alerts = sorted([dict(a, date=iso_date(a.get("date"))) for v in (off.get("items") or {}).values() for a in v
-                     if cut <= iso_date(a.get("date")) <= alert_utc_today], key=lambda a: a["date"], reverse=True)
+    alerts, excluded_alerts = recent_hazard_alerts(off)
     src = []
     for k, v in (load("feeds/sources_status.json") or {}).items():
         if not isinstance(v, dict) or v.get("state") == "SKIPPED": continue
@@ -128,13 +171,15 @@ def build():
                     "kept": v.get("kept", 0), "new": v.get("new_today", 0)})
     for k, v in (off.get("sources") or {}).items():
         src.append({"name": k.upper(), "state": "SUCCESS" if v.get("ok") is True else "ERROR", "kept": v.get("n", 0), "new": None,
-                    "last_ok": v.get("last_ok"), "error_type": v.get("err"),
+                    "last_ok": v.get("last_ok"), "last_ok_age_seconds": hazard_source_age(v), "error_type": v.get("err"),
                     "http_status": v.get("http_status") if type(v.get("http_status")) is int else None})
     for f, nm in (("feeds/econ.json", "World Bank indicators / FX"), ("feeds/sanctions.json", "Sanctions lists")):
         s = load(f).get("src") or {}
         if s: src.append({"name": nm, "state": "SUCCESS" if all(x.get("ok") for x in s.values()) else ("PARTIAL" if any(x.get("ok") for x in s.values()) else "ERROR"), "kept": None, "new": None})
     return {"updated": NOW.strftime("%Y-%m-%dT%H:%MZ"), "date": today,
             "tender_snapshot": snapshot,
+            "hazard_snapshot": {"excluded_recent_rows": excluded_alerts,
+                                "date_precision": "UTC_DAY", "max_source_age_seconds": 172800},
             "n": {"open": len(open_), "new": len(new), "urgent": len(urgent), "countries": len({x.get("iso") for x in open_ if x.get("iso")}), "alerts": len(alerts),
                   "stale": sum(1 for x in items if x.get("stale")), "unknown_deadline": sum(1 for x in items if DLs(x, NOW) == "unknown")},
             "new": [slim(x) for x in pick], "urgent": [slim(x) for x in urgent[:6]],
