@@ -64,5 +64,29 @@ class EonetRetryTests(unittest.TestCase):
         self.assertEqual(get.call_count, 1)
         sleep.assert_not_called()
 
+    def test_provider_failure_records_http_code_but_keeps_last_verified_items(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as folder:
+            dest = Path(folder) / "official.json"
+            old_item = {"k": "wildfire", "t": "Previously verified item"}
+            dest.write_text(json.dumps({
+                "sources": {"eonet": {"ok": True, "last_ok": "2026-12-01T22:53", "n": 1}},
+                "items": {"eonet": [old_item]}
+            }), encoding="utf-8")
+            with patch.object(M, "OUT", str(dest)), \\
+                 patch.object(M, "usgs", return_value=[]), \\
+                 patch.object(M, "gdacs", return_value=[]), \\
+                 patch.object(M, "eonet", side_effect=http(503)), \\
+                 patch.object(M, "who", return_value=[]), \\
+                 patch.object(M, "cneos", return_value=[]), \\
+                 patch.object(M, "swpc", return_value={}):
+                M.main()
+            saved = json.loads(dest.read_text(encoding="utf-8"))
+            self.assertFalse(saved["sources"]["eonet"]["ok"])
+            self.assertEqual(saved["sources"]["eonet"]["err"], "HTTPError")
+            self.assertEqual(saved["sources"]["eonet"]["http_status"], 503)
+            self.assertEqual(saved["sources"]["eonet"]["last_ok"], "2026-12-01T22:53")
+            self.assertEqual(saved["items"]["eonet"], [old_item])
+
 if __name__ == "__main__":
     unittest.main()
