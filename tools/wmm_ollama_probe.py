@@ -4,7 +4,7 @@ import json
 import time
 from datetime import datetime, timezone
 from urllib.request import Request, build_opener, ProxyHandler
-from wmm_ollama_inventory import inventory, NoRedirect
+from wmm_ollama_inventory import inventory, NoRedirect, require_metadata
 from wmm_local_repair_trial import MODEL
 
 URL="http://127.0.0.1:11434/api/generate"
@@ -17,6 +17,7 @@ MAX_BYTES=128_000
 def generate_local(model):
     if model not in APPROVED_MODELS:
         raise ValueError("model not approved for local smoke probe")
+    require_metadata(model)
     body=json.dumps({"model":model,"prompt":PROMPT,"stream":False,
                      "keep_alive":0,"options":{"temperature":0,"num_predict":32,"num_ctx":1024}}).encode()
     req=Request(URL,data=body,headers={"Content-Type":"application/json","Accept":"application/json"})
