@@ -5,10 +5,11 @@ import time
 from datetime import datetime, timezone
 from urllib.request import Request, build_opener, ProxyHandler
 from wmm_ollama_inventory import inventory, NoRedirect
+from wmm_local_repair_trial import MODEL
 
 URL="http://127.0.0.1:11434/api/generate"
 # Restrict probes to explicitly approved local model tags, not cloud aliases.
-APPROVED_MODELS=frozenset(("qwen2.5:3b","qwen2.5-coder:3b"))
+APPROVED_MODELS=frozenset((MODEL,))
 PROMPT="Return exactly the text WMM_LOCAL_READY and nothing else."
 EXPECTED="WMM_LOCAL_READY"
 MAX_BYTES=128_000
