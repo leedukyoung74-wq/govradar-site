@@ -15,15 +15,79 @@ concurrency:
 
 jobs:
   source-offline-tests:
-    name: Source manifest and 144 offline regression tests
+    name: Linux source integrity and offline regression
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - name: Verify checked-in source files and manifest
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Verify source files against manifest
         run: python3 tools/wmm-autocoder/tools/verify_package_integrity.py
-      - name: Run isolated source tests (no secrets; no deployment)
+      - name: Offline regression tests (no secrets or deployment)
         working-directory: tools/wmm-autocoder
         env:
           PYTHONDONTWRITEBYTECODE: '1'
         run: python3 -m unittest discover -s tests -p 'test_*.py' -q
+
+  windows-offline-tests:
+    name: Windows native Python and PowerShell static QA
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Check Windows checked-in file integrity
+        run: python tools/wmm-autocoder/tools/verify_package_integrity.py
+      - name: Run offline regression in Windows
+        working-directory: tools/wmm-autocoder
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python -m unittest discover -s tests -p 'test_*.py' -q
+      - name: Parse PowerShell scripts without executing them
+        shell: pwsh
+        run: |
+          $failed = @()
+          Get-ChildItem 'tools/wmm-autocoder/scripts' -Recurse -Filter '*.ps1' | ForEach-Object {
+            $tokens = $null
+            $parseErrors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile($_.FullName, [ref]$tokens, [ref]$parseErrors) | Out-Null
+            if ($parseErrors.Count -gt 0) {
+              $failed += "$($_.Name): $($parseErrors | Out-String)"
+            }
+          }
+          if ($failed.Count -gt 0) {
+            $failed | Write-Output
+            exit 2
+          }
+          Write-Output "PowerShell syntax parsed; NOT executed; real PC Ollama still unverified."
+
+  review-zip:
+    name: Build QA-gated review ZIP (NO DEPLOY)
+    needs: [source-offline-tests, windows-offline-tests]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Create deterministic ZIP only after Linux and Windows PASS
+        run: |
+          python3 tools/wmm-autocoder/tools/build_review_zip.py --source tools/wmm-autocoder --output dist/WMM_LOCAL_AI_AUTOCODER_REVIEW.zip
+          sha256sum dist/WMM_LOCAL_AI_AUTOCODER_REVIEW.zip | tee dist/WMM_LOCAL_AI_AUTOCODER_REVIEW.zip.sha256
+      - name: Publish short-lived CI review artifact (not a release)
+        uses: actions/upload-artifact@v4
+        with:
+          name: WMM-AutoCoder-review-zip-NO-DEPLOY
+          path: |
+            dist/WMM_LOCAL_AI_AUTOCODER_REVIEW.zip
+            dist/WMM_LOCAL_AI_AUTOCODER_REVIEW.zip.sha256
+          if-no-files-found: error
+          retention-days: 7

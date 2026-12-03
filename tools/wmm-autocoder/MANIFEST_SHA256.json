@@ -124,6 +124,11 @@
       "sha256": "2ad1919198bac3eb5b4714a3ee266f6a4959697f29c99812f1b97e82757576ad"
     },
     {
+      "path": "tests/test_wmm_review_zip.py",
+      "bytes": 2780,
+      "sha256": "5204e08ce18282d8b6866729eb83ced3da919fd73bb7d72eb3b1ab3f84f99039"
+    },
+    {
       "path": "tests/test_wmm_v010_js_syntax_gate.py",
       "bytes": 6091,
       "sha256": "635e9f6d72a41f6889fe5279d1a1d19a42111d8f85286825f83c5bc965d11c23"
@@ -197,6 +202,11 @@
       "path": "tests/test_wmm_v09_windows_status_gate.py",
       "bytes": 1035,
       "sha256": "61a8a178276618ff77dd24aa7a3923e3949b34add8fe4694f2367e16c3c0660e"
+    },
+    {
+      "path": "tools/build_review_zip.py",
+      "bytes": 4355,
+      "sha256": "a9854c5ef79a8dcb2744c9e3258b90d3cc8565dd17e457ff33b3331cb7d9c724"
     },
     {
       "path": "tools/verify_package_integrity.py",
