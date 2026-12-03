@@ -1,6 +1,6 @@
 {
   "artifact": null,
-  "version": "0.10.2",
+  "version": "0.11.0",
   "offline_tests_passed": null,
   "synthetic_local_http_e2e_verified": false,
   "real_windows_local_ollama_verified": false,
@@ -12,6 +12,11 @@
       "path": "AUDIT_LOCAL_COMMITS.cmd",
       "bytes": 460,
       "sha256": "58c192933b3e5430a0898467dcac7dc3e4b428ab98bb9e5aa37974b39a945106"
+    },
+    {
+      "path": "AUTO_REPAIR_OPERATIONS_KO.md",
+      "bytes": 3093,
+      "sha256": "babc92208f2e0fc0c243435ad3c0be3265568deedb54c9f89f5744331c7d8495"
     },
     {
       "path": "CANCEL_AUTOCODER_TASK.cmd",
@@ -184,6 +189,11 @@
       "sha256": "cfd4ecc190d56209838b21069a85c1b4e38ea8be7a15e6646e1b10c772ba4f6c"
     },
     {
+      "path": "tests/test_wmm_v011_auto_repair.py",
+      "bytes": 12532,
+      "sha256": "a5a5cc68416cac1d37e19d9a1a4350335a9f8587a538368c0130f39b7c338d5b"
+    },
+    {
       "path": "tests/test_wmm_v02_guards.py",
       "bytes": 11534,
       "sha256": "2ea080d950ab36551b0eec810430f491ea1991e2c7c77a9760362070745e5b24"
@@ -270,8 +280,8 @@
     },
     {
       "path": "tools/wmm_local_autocoder.py",
-      "bytes": 73795,
-      "sha256": "a0cbfd32ad54fbaf126630674323f7c1588d91e42bf87b443f39e7946962dec5"
+      "bytes": 80280,
+      "sha256": "b40450d22c06ad8239d943b221b1be49ac8b5d3a774930ebe80ebb6309410764"
     }
   ],
   "commercial_approved": false,
