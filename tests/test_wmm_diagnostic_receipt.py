@@ -13,6 +13,7 @@ def report():
         "steps":[{"name":"inventory","status":"PASS","missing":[]}],
         "native_queue_attached":False,"production_deployed":False,
         "apply_authorized":False,"evidence_authenticated":False,
+        "commercial_approved":False,"evaluation_models":{"coder":"qwen2.5-coder:1.5b","reviewer":"granite3.3:2b"},
         "package_identity":{"source_commit":"b"*40,"manifest_sha256":"c"*64,
             "package_consistency_checked":True,"publisher_authenticated":False,"package_files_checked":10}}
 def check(r,seen=()):
@@ -82,3 +83,10 @@ class ReceiptTests(unittest.TestCase):
     def test_invalid_replay_inventory(self):
         with self.assertRaises(ValueError): check(report(),"a"*32)
 
+
+    def test_legacy_profile_hold(self):
+        r=report()
+        r["evaluation_models"]={"coder":"qwen2.5-coder:3b","reviewer":"llama3.2:3b"}
+        self.assertEqual(check(r)["status"],"HOLD_EVALUATION_PROFILE")
+        r=report();r["commercial_approved"]=True
+        self.assertEqual(check(r)["status"],"HOLD_EVALUATION_PROFILE")
