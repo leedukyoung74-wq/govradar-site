@@ -1,9 +1,10 @@
 import sys
+import tempfile
 import unittest
 from datetime import datetime,timezone,timedelta
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"tools"))
-from wmm_diagnostic_receipt import inspect_report
+from wmm_diagnostic_receipt import inspect_report, read_report
 NOW=datetime(2026,12,3,tzinfo=timezone.utc)
 def report():
     return {"schema":"WMM_LOCAL_DIAGNOSTIC_V1","run_id":"a"*32,
@@ -55,5 +56,29 @@ class ReceiptTests(unittest.TestCase):
         out=check(r)
         self.assertEqual(out["status"],"ADVISORY_RECEIPT_ONLY_AUTHENTICATION_REQUIRED")
         self.assertFalse(out["evidence_authenticated"])
+        original_hash=v["candidate_sha256"]
         v["candidate_sha256"]="f"*64
         self.assertEqual(check(r)["status"],"HOLD_STEP_EVIDENCE")
+        v["candidate_sha256"]=original_hash
+        v["review"]["reason"]="tampered"
+        self.assertEqual(check(r)["status"],"HOLD_STEP_EVIDENCE")
+        v["review"]["reason"]="fixture"
+        cases=v["oracle"]["oracle"]["cases"]
+        cases[0]["actual"]=999
+        self.assertEqual(check(r)["status"],"HOLD_STEP_EVIDENCE")
+        cases[0]["actual"]=0
+        r["steps"][0]["missing"]=["missing-model"]
+        self.assertEqual(check(r)["status"],"HOLD_STEP_EVIDENCE")
+
+    def test_bounded_read(self):
+        with tempfile.TemporaryDirectory() as folder:
+            p=Path(folder)/"report.json"
+            p.write_text('{"a":1,"a":2}')
+            with self.assertRaises(ValueError): read_report(p)
+            p.write_bytes(b"x"*256001)
+            with self.assertRaises(ValueError): read_report(p)
+            p.write_text('{"a":1}')
+            self.assertEqual(read_report(p),{"a":1})
+    def test_invalid_replay_inventory(self):
+        with self.assertRaises(ValueError): check(report(),"a"*32)
+
