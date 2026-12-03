@@ -22,10 +22,10 @@ import time
 from typing import Any
 from urllib import request, error, parse
 
-VERSION = "0.10.0"
+VERSION = "0.10.1"
 API = "http://127.0.0.1:11434"
-CODER = "qwen2.5-coder:3b"
-REVIEWER = "qwen2.5:3b"
+CODER = "qwen2.5-coder:1.5b"
+REVIEWER = "granite3.3:2b"
 MAX_FILES = 5
 MAX_SOURCE_BYTES = 50000
 MAX_NEW_BYTES = 60000
@@ -484,6 +484,8 @@ def _read_local_ollama(req: request.Request, timeout: int, limit: int) -> bytes:
 
 
 def ollama_json(model: str, prompt: str, schema: dict[str, Any], timeout: int = 180) -> dict[str, Any]:
+    if model not in (CODER, REVIEWER):
+        raise Blocked("MODEL_TAG_NOT_APPROVED_FOR_EVALUATION")
     payload = {"model": model, "prompt": prompt, "stream": False, "format": schema,
                "options": {"temperature": 0, "num_predict": 4096}, "keep_alive": "2m"}
     req = request.Request(API + "/api/generate", data=json.dumps(payload).encode("utf-8"),
@@ -617,7 +619,8 @@ def execute(order: dict[str, Any], repo: Path, state: Path,
                 "model_backend": "ollama_local" if model_call is ollama_json and require_models else "offline_test_double",
                 "coder_model_called": False, "reviewer_model_called": False,
                 "status": "HOLD", "coder_model": CODER, "reviewer_model": REVIEWER,
-                "production_published": False, "remote_pushed": False, "started": now()}
+                "production_published": False, "remote_pushed": False, "commercial_approved": False,
+                "model_provenance_verified": False, "started": now()}
     try:
         originals = {}
         for name in order["allowed_files"]:
