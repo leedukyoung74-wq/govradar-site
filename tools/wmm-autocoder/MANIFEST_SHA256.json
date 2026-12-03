@@ -135,8 +135,8 @@
     },
     {
       "path": "tests/test_wmm_pilot_receipt.py",
-      "bytes": 4690,
-      "sha256": "212e82ea2f580fecd2b79eea72202d80ce7995cef5ad2176e7afb99aa3ad3167"
+      "bytes": 5408,
+      "sha256": "f5d548019fbd63029d3c03a149d912eb3382ddc0abe6aa56ff998c12742f5b86"
     },
     {
       "path": "tests/test_wmm_review_zip.py",
@@ -225,8 +225,8 @@
     },
     {
       "path": "tools/export_first_pilot_receipt.py",
-      "bytes": 6935,
-      "sha256": "f96590eb4e5e7be3a2f59677cabd8303e13a5167cafb484ea9d5729dc79d8131"
+      "bytes": 7009,
+      "sha256": "db7a1daa2bae5361d514a79f6d55ec9504f1da50a251435751ffb9da919f023b"
     },
     {
       "path": "tools/verify_package_integrity.py",

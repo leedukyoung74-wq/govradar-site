@@ -22,7 +22,8 @@ OUTPUT_NAME = "WMM_FIRST_PILOT_RECEIPT.json"
 def bounded_json(path: Path, max_bytes: int) -> dict:
     if path.is_symlink() or not path.is_file() or path.stat().st_size > max_bytes:
         raise ValueError("FILE_MISSING_UNSAFE_OR_OVERSIZED")
-    obj = json.loads(path.read_text(encoding="utf-8"))
+    # Windows PowerShell 5.1 Set-Content -Encoding UTF8 writes a BOM.
+    obj = json.loads(path.read_text(encoding="utf-8-sig"))
     if not isinstance(obj, dict):
         raise ValueError("JSON_OBJECT_REQUIRED")
     return obj

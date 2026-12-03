@@ -86,6 +86,18 @@ class PilotReceiptTest(TestCase):
         self.assertNotIn("NEVER_EXPORT", json.dumps(r))
         self.assertNotIn(str(self.state), json.dumps(r))
 
+    def test_windows_powershell_utf8_bom_config_is_accepted(self):
+        self.fixture()
+        config = self.state / "pc-config.json"
+        config.write_text(config.read_text(encoding="utf-8"), encoding="utf-8-sig")
+        verified = {"task": M.TASK_ID, "result": "LOCAL_COMMIT_VERIFIED",
+                    "commit": "a" * 40, "code_review_recorded": True,
+                    "model_backend_reported_not_attested": "ollama_local",
+                    "test_level": "LOCAL_REVIEWED_STATIC_ONLY"}
+        with mock.patch.object(M, "audit_local_git", return_value=verified):
+            r = M.create_receipt(self.state, self.engine)
+        self.assertEqual(r["status"], "LOCAL_PILOT_RECEIPT_READY_UNATTESTED")
+
     def test_symlinked_report_holds_without_symlink_privileges(self):
         self.fixture()
         path = self.state / "reports" / (M.TASK_ID + ".json")
