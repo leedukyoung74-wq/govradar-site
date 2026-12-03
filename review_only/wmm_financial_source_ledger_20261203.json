@@ -10,24 +10,24 @@
     "total": 216,
     "sovereign": 193,
     "special_regions": 23,
-    "country_candidates": 119,
+    "country_candidates": 127,
     "region_candidates": 2,
     "connector_verified": 0
   },
   "states": {
-    "ACCESS_HOLD": 19,
-    "NOT_RESEARCHED": 67,
+    "ACCESS_HOLD": 20,
+    "NOT_RESEARCHED": 54,
     "PRIOR_LIST_READBACK": 32,
     "HISTORICAL_2014_ONLY": 6,
-    "DATE_OR_VERSION_REVIEW": 7,
+    "DATE_OR_VERSION_REVIEW": 9,
     "DISCOVERED": 38,
     "PARTIAL_ROUTE": 23,
     "PARTIAL_LIST_READBACK": 4,
-    "NATIONAL_REGISTER_UNRESOLVED": 3,
+    "NATIONAL_REGISTER_UNRESOLVED": 5,
     "HISTORICAL_REGISTER_HOLD": 7,
-    "LIST_READBACK": 2,
-    "AUTHORITY_ONLY": 2,
-    "PARENT_ROUTE_LEAD": 6
+    "LIST_READBACK": 7,
+    "AUTHORITY_ONLY": 4,
+    "PARENT_ROUTE_LEAD": 7
   },
   "policy": {
     "candidate_definition": "Existing batch convention; includes access and partial holds. Not verified completeness.",
@@ -3342,15 +3342,21 @@
       "kind": "sovereign",
       "name_ko": "피지",
       "name_en": "Fiji",
-      "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
-      "batch": null,
-      "evidence_ref": null,
+      "candidate": true,
+      "source_urls": [
+        "https://www.rbf.gov.fj/core-functions/financial-stability/financial-system-infrastructure/",
+        "https://www.rbf.gov.fj/core-functions/financial-stability/licensing/"
+      ],
+      "evidence_status": "LIST_READBACK",
+      "batch": 14,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Direct regulator HTML lists 6 banks, 3 credit institutions, with incorporation country, ownership country and BIC. These are separate attributes; BIC not licence ID. Page as-of unspecified; no current-day completeness claim.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null
     },
     {
       "id": "KI",
@@ -3358,14 +3364,19 @@
       "name_ko": "키리바시",
       "name_en": "Kiribati",
       "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
-      "batch": null,
-      "evidence_ref": null,
+      "source_urls": [
+        "https://kfsa.gov.ki/abuts.html"
+      ],
+      "evidence_status": "AUTHORITY_ONLY",
+      "batch": 14,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Direct official KFSA mandate under two 2021 Acts includes commercial bank, provident fund and development bank, insurance and other services. Current licence list not located.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null
     },
     {
       "id": "MH",
@@ -3373,29 +3384,40 @@
       "name_ko": "마셜 제도",
       "name_en": "Marshall Islands",
       "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
-      "batch": null,
-      "evidence_ref": null,
+      "source_urls": [
+        "https://www.mamimh.org/"
+      ],
+      "evidence_status": "AUTHORITY_ONLY",
+      "batch": 14,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Direct official MAMI site confirms authority established 2026-02-23 succeeding Banking Commission. Current full licence register not located. Separate regulator effective date from individual bank licences; do not transfer old status automatically.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null
     },
     {
       "id": "FM",
       "kind": "sovereign",
       "name_ko": "미크로네시아",
       "name_en": "Micronesia",
-      "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
-      "batch": null,
-      "evidence_ref": null,
+      "candidate": true,
+      "source_urls": [
+        "https://www.bankingboard.gov.fm/overview.htm",
+        "https://banks.data.fdic.gov/bankfind-suite/bankfind/details/26539"
+      ],
+      "evidence_status": "LIST_READBACK",
+      "batch": 14,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Banking Board describes two licensed commercial banks, domestic BFSM and foreign Bank of Guam; development bank separately outside Board deposit-taking scope. Official overview not dated. FDIC coverage not inferred for all products; no current solvency guarantee.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null
     },
     {
       "id": "NR",
@@ -3403,14 +3425,20 @@
       "name_ko": "나우루",
       "name_en": "Nauru",
       "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
-      "batch": null,
-      "evidence_ref": null,
+      "source_urls": [
+        "https://www.nauru.gov.nr/about-naoero/visiting-naoero/currency.aspx",
+        "https://www.nauru.gov.nr/government-information-office/media-release/nauru-formalises-agreement-to-set-up-banking-agency-in-nauru.aspx"
+      ],
+      "evidence_status": "NATIONAL_REGISTER_UNRESOLVED",
+      "batch": 14,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Official government currency page announces transition to CBA; older agency announcement relates to Bendigo. No current complete licence register or confirmed CBA licence record. Historical service provider not assumed current.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null
     },
     {
       "id": "NZ",
@@ -3436,75 +3464,103 @@
       "kind": "sovereign",
       "name_ko": "팔라우",
       "name_en": "Palau",
-      "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
-      "batch": null,
-      "evidence_ref": null,
+      "candidate": true,
+      "source_urls": [
+        "https://ropfic.org/central-registry/",
+        "https://ropfic.org/2025/08/12/palau-international-bank-limited-pibl-is-not-licensed-by-the-fic-2/"
+      ],
+      "evidence_status": "LIST_READBACK",
+      "batch": 14,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "5 rows explicitly Active in source, 7 closed/revoked/invalidated rows, 4 denied applications, 1 withdrawn application. FIC notice 2025-08-12 says Palau International Bank Limited not licensed and dissolved, distinct from licensed Palau Investment Bank Ltd. Separate aliases and warning evidence. Registry source as-of unspecified; charter date not current licence issue date.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null
     },
     {
       "id": "PG",
       "kind": "sovereign",
       "name_ko": "파푸아뉴기니",
       "name_en": "Papua New Guinea",
-      "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
-      "batch": null,
-      "evidence_ref": null,
+      "candidate": true,
+      "source_urls": [
+        "https://www.bankpng.gov.pg/financial-stability/licensed-entities",
+        "https://www.bankpng.gov.pg/amlctf/registered-financial-institutions"
+      ],
+      "evidence_status": "DATE_OR_VERSION_REVIEW",
+      "batch": 14,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Official list as at 2025-12-31: 7 commercial banks, 9 finance companies, 3 deposit-taking microfinance institutions; further categories separate. AML registration not equivalent to licence. Bougainville Savings and Loan Society listed; PG-NSB geography is not independent licence jurisdiction. Verify subsequent changes before use.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": "2025-12-31"
     },
     {
       "id": "WS",
       "kind": "sovereign",
       "name_ko": "사모아",
       "name_en": "Samoa",
-      "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
-      "batch": null,
-      "evidence_ref": null,
+      "candidate": true,
+      "source_urls": [
+        "https://cbs.gov.ws/commercial-banks",
+        "https://cbs.gov.ws/financial-supervision-regulation"
+      ],
+      "evidence_status": "DATE_OR_VERSION_REVIEW",
+      "batch": 14,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Direct official commercial banks page lists 4; page last updated 2025-05-19. This is page update date, not confirmed as-of date; recent licence changes not checked.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null
     },
     {
       "id": "SB",
       "kind": "sovereign",
       "name_ko": "솔로몬 제도",
       "name_en": "Solomon Islands",
-      "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
-      "batch": null,
-      "evidence_ref": null,
+      "candidate": true,
+      "source_urls": [
+        "https://www.cbsi.com.sb/financial-stability/guidelines/financial-system-infrastructure"
+      ],
+      "evidence_status": "LIST_READBACK",
+      "batch": 14,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Direct official list contains commercial banks, development bank and credit institutions; ownership and incorporation differ (BRED Bank Solomon listing shows Vanuatu incorporation and French ownership). Exclude personal employee contacts. Source as-of unspecified.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null
     },
     {
       "id": "TO",
       "kind": "sovereign",
       "name_ko": "통가",
       "name_en": "Tonga",
-      "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
-      "batch": null,
-      "evidence_ref": null,
+      "candidate": true,
+      "source_urls": [
+        "https://www.reservebank.to/index.php/financial-system/financial-institutions/financial-institutions-in-tonga"
+      ],
+      "evidence_status": "LIST_READBACK",
+      "batch": 14,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Direct official list 4 commercial banks; separate FX licence types and restricted activities. Source as-of unspecified.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null
     },
     {
       "id": "TV",
@@ -3512,29 +3568,41 @@
       "name_ko": "투발루",
       "name_en": "Tuvalu",
       "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
-      "batch": null,
-      "evidence_ref": null,
+      "source_urls": [
+        "https://finance.gov.tv/resources/",
+        "https://finance.gov.tv/priorities/upgrading-the-national-payment-system/"
+      ],
+      "evidence_status": "NATIONAL_REGISTER_UNRESOLVED",
+      "batch": 14,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Government resources list Banking Commission Act and state-owned bank resources; payment reform policy not licence register. No current complete licence list verified.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null
     },
     {
       "id": "VU",
       "kind": "sovereign",
       "name_ko": "바누아투",
       "name_en": "Vanuatu",
-      "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
-      "batch": null,
-      "evidence_ref": null,
+      "candidate": true,
+      "source_urls": [
+        "https://www.rbv.gov.vu/index.php/en/financial-stability/authorised-banks-supervised-financial-institutions",
+        "https://www.rbv.gov.vu/index.php/en/financial-stability/revoked-financial-institutions"
+      ],
+      "evidence_status": "ACCESS_HOLD",
+      "batch": 14,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Official authorized institutions register indexed but direct open failed. Revocation source discovered. No current list counts, no PDF data extracted; verify international versus domestic licence and correspondent restrictions before use.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null
     },
     {
       "id": "PH-BARMM",
@@ -3614,12 +3682,20 @@
       "name_ko": "부건빌 자치지역",
       "name_en": "Autonomous Region of Bougainville",
       "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
+      "source_urls": [
+        "https://www.bankpng.gov.pg/financial-stability/licensed-entities"
+      ],
+      "evidence_status": "PARENT_ROUTE_LEAD",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "parent_route": "PG",
+      "notes": "2025-12-31 national regulator list names Bougainville Savings and Loan Society. This is a regional institution lead, not evidence of a separate regulator or current bank licence.",
+      "batch": 14,
+      "reviewed_on": "2026-12-03",
+      "source_as_of": "2025-12-31",
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491"
     },
     {
       "id": "MY-SBH",
@@ -3873,7 +3949,7 @@
       "publish_allowed": false
     }
   ],
-  "revision": 3,
-  "last_batch": 13,
-  "previous_blob": "17cb9ad1cb143d848e8c22257e50a1f81ed24f49"
+  "revision": 4,
+  "last_batch": 14,
+  "previous_blob": "c1c0d104d07cc18fdd700bc78d11ebf05102bede"
 }
