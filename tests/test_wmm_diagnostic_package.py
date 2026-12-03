@@ -33,4 +33,8 @@ class PackageTests(unittest.TestCase):
     def test_launchers(self):
         self.assertNotIn("--run-local-trial",launcher(False))
         self.assertIn("--run-local-trial",launcher(True))
-        self.assertIn("WMM_AI_TRIAL_REPORT.json",launcher(True))
+        self.assertIn("--save-report",launcher(True))
+        self.assertTrue(launcher(True).startswith("@echo off\r\n"))
+        self.assertNotIn(r"\r\n",launcher(True))
+        self.assertIn(r"tools\wmm_local_diagnostic.py",launcher(True))
+        self.assertNotIn(".json.tmp",launcher(True))
