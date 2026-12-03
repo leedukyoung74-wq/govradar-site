@@ -1,6 +1,6 @@
 {
   "artifact": null,
-  "version": "0.10.1",
+  "version": "0.10.2",
   "offline_tests_passed": null,
   "synthetic_local_http_e2e_verified": false,
   "real_windows_local_ollama_verified": false,
@@ -50,8 +50,8 @@
     },
     {
       "path": "README_KO.md",
-      "bytes": 35121,
-      "sha256": "e429dff24149e1f7d8f2ac53a9f265e0e4f43a3a0196f39d14dad3be229b04ef"
+      "bytes": 35589,
+      "sha256": "dd28f1e007d988ff276c1a3f53ef102490c79e6e949ae030cfd1d7d9f77d6d88"
     },
     {
       "path": "RUN_FIRST_REAL_AUTOCODE_TEST.cmd",
@@ -65,8 +65,8 @@
     },
     {
       "path": "SELFTEST_RESULT.txt",
-      "bytes": 253,
-      "sha256": "e4be887da69454efbf343e68da0e06bb331d67cc99c6de5276e1f62c7d65a2fd"
+      "bytes": 211,
+      "sha256": "d23bfb4fda1b5e506c7eec9c3aec9703550039a68d394741f70181f0d0960ee0"
     },
     {
       "path": "START_LOCAL_INBOX_ONLY.cmd",
@@ -120,8 +120,8 @@
     },
     {
       "path": "tests/test_wmm_local_autocoder.py",
-      "bytes": 9971,
-      "sha256": "f7363832ccd24c2eecf7d32120696577f3eb14846bf7c6fa512b208874ef55b0"
+      "bytes": 10170,
+      "sha256": "2ad1919198bac3eb5b4714a3ee266f6a4959697f29c99812f1b97e82757576ad"
     },
     {
       "path": "tests/test_wmm_v010_js_syntax_gate.py",
@@ -140,8 +140,8 @@
     },
     {
       "path": "tests/test_wmm_v02_http_loopback.py",
-      "bytes": 4421,
-      "sha256": "52f0aef8265f752cdde163288546bcdafee8aa78caaca2181179a8f6931b6551"
+      "bytes": 6560,
+      "sha256": "eef5afc82d938ed3af4e6cc14653b1c8a8636a63a822f59499f9eb05871fdf1c"
     },
     {
       "path": "tests/test_wmm_v02_remote_gate.py",
@@ -160,8 +160,8 @@
     },
     {
       "path": "tests/test_wmm_v04_recovery_and_proxy.py",
-      "bytes": 12002,
-      "sha256": "54dba258e269fcb7f6029b4ce7ab43384793b19263c5940ea9d92afa97208588"
+      "bytes": 12536,
+      "sha256": "2e8d4d887b0ebd87c53c856c1b8db9f0b84cee84a91d1dce785a9a095e5d6d9c"
     },
     {
       "path": "tests/test_wmm_v05_cancel.py",
@@ -205,8 +205,8 @@
     },
     {
       "path": "tools/wmm_local_autocoder.py",
-      "bytes": 70039,
-      "sha256": "09148c12ef6d328f6365d9207f2be6cc7e3f68fd45905885679d6f6a5e2262a1"
+      "bytes": 73236,
+      "sha256": "f27963d47782dde5d70ffe8f06ef93ef9ba68d7f42174f5bd8b8718882445934"
     }
   ],
   "commercial_approved": false,
