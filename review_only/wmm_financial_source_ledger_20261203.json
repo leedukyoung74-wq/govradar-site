@@ -10,23 +10,24 @@
     "total": 216,
     "sovereign": 193,
     "special_regions": 23,
-    "country_candidates": 108,
+    "country_candidates": 113,
     "region_candidates": 2,
     "connector_verified": 0
   },
   "states": {
-    "ACCESS_HOLD": 15,
-    "NOT_RESEARCHED": 86,
+    "ACCESS_HOLD": 16,
+    "NOT_RESEARCHED": 75,
     "PRIOR_LIST_READBACK": 32,
     "HISTORICAL_2014_ONLY": 6,
     "DISCOVERED": 38,
-    "PARTIAL_ROUTE": 20,
+    "PARTIAL_ROUTE": 22,
     "NATIONAL_REGISTER_UNRESOLVED": 3,
     "DATE_OR_VERSION_REVIEW": 5,
     "AUTHORITY_ONLY": 2,
-    "LIST_READBACK": 1,
-    "PARTIAL_LIST_READBACK": 1,
+    "LIST_READBACK": 2,
+    "PARTIAL_LIST_READBACK": 2,
     "ACCESS_UNVERIFIED": 1,
+    "HISTORICAL_REGISTER_HOLD": 6,
     "PARENT_ROUTE_LEAD": 6
   },
   "policy": {
@@ -2636,14 +2637,22 @@
       "name_ko": "앤티가 바부다",
       "name_en": "Antigua & Barbuda",
       "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
-      "batch": null,
-      "evidence_ref": null,
+      "source_urls": [
+        "https://www.eccb-centralbank.org/viewPDF/documents/2024-07-30-13-55-38-Register-of-Financial-Institutions-Licensed-Under-the-Banking-Act.pdf",
+        "https://www.ofcweb.eccb-centralbank.org/"
+      ],
+      "evidence_status": "HISTORICAL_REGISTER_HOLD",
+      "batch": 12,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "ECCB common regulator membership verified; register URL dated 2024-07-30, first PDF page visually reviewed. Full current list unresolved. Anguilla/Montserrat not in WMM 216 scope; no count. Restrictions and parent/branch relationships separate.",
+      "source_as_of": null,
+      "reviewed_on": "2026-12-03",
+      "authority_group": "ECCB",
+      "supplementary_urls": []
     },
     {
       "id": "AR",
@@ -2669,45 +2678,70 @@
       "kind": "sovereign",
       "name_ko": "바하마",
       "name_en": "Bahamas",
-      "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
-      "batch": null,
-      "evidence_ref": null,
+      "candidate": true,
+      "source_urls": [
+        "https://www.centralbankbahamas.com/bank-supervision/supervised-financial-institutions",
+        "https://www.centralbankbahamas.com/bank-supervision/supervised-financial-institutions/supervised-financial-institutions-list-as-at-13-november-2026"
+      ],
+      "evidence_status": "PARTIAL_ROUTE",
+      "batch": 12,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Latest listed document as at 2026-11-13; detail HTML reached, full entity pagination and category counts unverified.",
+      "source_as_of": "2026-11-13",
+      "reviewed_on": "2026-12-03",
+      "authority_group": null,
+      "supplementary_urls": []
     },
     {
       "id": "BB",
       "kind": "sovereign",
       "name_ko": "바베이도스",
       "name_en": "Barbados",
-      "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
-      "batch": null,
-      "evidence_ref": null,
+      "candidate": true,
+      "source_urls": [
+        "https://www.centralbank.org.bb/financial-stability-and-financial-regulation/licensed-financial-institutions"
+      ],
+      "evidence_status": "PARTIAL_ROUTE",
+      "batch": 12,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Direct regulator page lists four downloadable category documents as at October 2026. Interactive search renders Loading; files not individually read. Do not infer entity count.",
+      "source_as_of": "2026-10",
+      "reviewed_on": "2026-12-03",
+      "authority_group": null,
+      "supplementary_urls": []
     },
     {
       "id": "BZ",
       "kind": "sovereign",
       "name_ko": "벨리즈",
       "name_en": "Belize",
-      "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
-      "batch": null,
-      "evidence_ref": null,
+      "candidate": true,
+      "source_urls": [
+        "https://www.centralbank.org.bz/home/core-functions/prudential-supervision/domestic-banks",
+        "https://www.centralbank.org.bz/home/core-functions/prudential-supervision/International-banks"
+      ],
+      "evidence_status": "LIST_READBACK",
+      "batch": 12,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Domestic banks 4; international unrestricted class A 3; class B none per official HTML. Source effective date unspecified. Warning notice 2026-03-17: International Bank Belize not licensed; do not confuse with Belize Bank International Limited.",
+      "source_as_of": null,
+      "reviewed_on": "2026-12-03",
+      "authority_group": null,
+      "supplementary_urls": [
+        "https://www.centralbank.org.bz/detail-pages/news/2026/03/17/warning-notice---international-bank-belize"
+      ]
     },
     {
       "id": "BO",
@@ -2825,14 +2859,22 @@
       "name_ko": "도미니카",
       "name_en": "Dominica",
       "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
-      "batch": null,
-      "evidence_ref": null,
+      "source_urls": [
+        "https://www.eccb-centralbank.org/viewPDF/documents/2024-07-30-13-55-38-Register-of-Financial-Institutions-Licensed-Under-the-Banking-Act.pdf",
+        "https://www.ofcweb.eccb-centralbank.org/"
+      ],
+      "evidence_status": "HISTORICAL_REGISTER_HOLD",
+      "batch": 12,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "ECCB common regulator membership verified; register URL dated 2024-07-30, first PDF page visually reviewed. Full current list unresolved. Anguilla/Montserrat not in WMM 216 scope; no count. Restrictions and parent/branch relationships separate.",
+      "source_as_of": null,
+      "reviewed_on": "2026-12-03",
+      "authority_group": "ECCB",
+      "supplementary_urls": []
     },
     {
       "id": "DO",
@@ -2897,14 +2939,22 @@
       "name_ko": "그레나다",
       "name_en": "Grenada",
       "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
-      "batch": null,
-      "evidence_ref": null,
+      "source_urls": [
+        "https://www.eccb-centralbank.org/viewPDF/documents/2024-07-30-13-55-38-Register-of-Financial-Institutions-Licensed-Under-the-Banking-Act.pdf",
+        "https://www.ofcweb.eccb-centralbank.org/"
+      ],
+      "evidence_status": "HISTORICAL_REGISTER_HOLD",
+      "batch": 12,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "ECCB common regulator membership verified; register URL dated 2024-07-30, first PDF page visually reviewed. Full current list unresolved. Anguilla/Montserrat not in WMM 216 scope; no count. Restrictions and parent/branch relationships separate.",
+      "source_as_of": null,
+      "reviewed_on": "2026-12-03",
+      "authority_group": "ECCB",
+      "supplementary_urls": []
     },
     {
       "id": "GT",
@@ -2930,15 +2980,22 @@
       "kind": "sovereign",
       "name_ko": "가이아나",
       "name_en": "Guyana",
-      "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
-      "batch": null,
-      "evidence_ref": null,
+      "candidate": true,
+      "source_urls": [
+        "https://bankofguyana.org.gy/bog3/?id=158"
+      ],
+      "evidence_status": "ACCESS_HOLD",
+      "batch": 12,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Official indexed financial institution categories; direct page returns challenge 'One moment, please'. No bypass or active list count.",
+      "source_as_of": null,
+      "reviewed_on": "2026-12-03",
+      "authority_group": null,
+      "supplementary_urls": []
     },
     {
       "id": "HT",
@@ -3071,14 +3128,22 @@
       "name_ko": "세인트키츠 네비스",
       "name_en": "St. Kitts & Nevis",
       "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
-      "batch": null,
-      "evidence_ref": null,
+      "source_urls": [
+        "https://www.eccb-centralbank.org/viewPDF/documents/2024-07-30-13-55-38-Register-of-Financial-Institutions-Licensed-Under-the-Banking-Act.pdf",
+        "https://www.ofcweb.eccb-centralbank.org/"
+      ],
+      "evidence_status": "HISTORICAL_REGISTER_HOLD",
+      "batch": 12,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "ECCB common regulator membership verified; register URL dated 2024-07-30, first PDF page visually reviewed. Full current list unresolved. Anguilla/Montserrat not in WMM 216 scope; no count. Restrictions and parent/branch relationships separate.",
+      "source_as_of": null,
+      "reviewed_on": "2026-12-03",
+      "authority_group": "ECCB",
+      "supplementary_urls": []
     },
     {
       "id": "LC",
@@ -3086,14 +3151,22 @@
       "name_ko": "세인트루시아",
       "name_en": "St. Lucia",
       "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
-      "batch": null,
-      "evidence_ref": null,
+      "source_urls": [
+        "https://www.eccb-centralbank.org/viewPDF/documents/2024-07-30-13-55-38-Register-of-Financial-Institutions-Licensed-Under-the-Banking-Act.pdf",
+        "https://www.ofcweb.eccb-centralbank.org/"
+      ],
+      "evidence_status": "HISTORICAL_REGISTER_HOLD",
+      "batch": 12,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "ECCB common regulator membership verified; register URL dated 2024-07-30, first PDF page visually reviewed. Full current list unresolved. Anguilla/Montserrat not in WMM 216 scope; no count. Restrictions and parent/branch relationships separate.",
+      "source_as_of": null,
+      "reviewed_on": "2026-12-03",
+      "authority_group": "ECCB",
+      "supplementary_urls": []
     },
     {
       "id": "VC",
@@ -3101,14 +3174,22 @@
       "name_ko": "세인트빈센트그레나딘",
       "name_en": "St. Vincent & Grenadines",
       "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
-      "batch": null,
-      "evidence_ref": null,
+      "source_urls": [
+        "https://www.eccb-centralbank.org/viewPDF/documents/2024-07-30-13-55-38-Register-of-Financial-Institutions-Licensed-Under-the-Banking-Act.pdf",
+        "https://www.ofcweb.eccb-centralbank.org/"
+      ],
+      "evidence_status": "HISTORICAL_REGISTER_HOLD",
+      "batch": 12,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "ECCB common regulator membership verified; register URL dated 2024-07-30, first PDF page visually reviewed. Full current list unresolved. Anguilla/Montserrat not in WMM 216 scope; no count. Restrictions and parent/branch relationships separate.",
+      "source_as_of": null,
+      "reviewed_on": "2026-12-03",
+      "authority_group": "ECCB",
+      "supplementary_urls": []
     },
     {
       "id": "SR",
@@ -3130,15 +3211,23 @@
       "kind": "sovereign",
       "name_ko": "트리니다드 토바고",
       "name_en": "Trinidad & Tobago",
-      "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
-      "batch": null,
-      "evidence_ref": null,
+      "candidate": true,
+      "source_urls": [
+        "https://www.central-bank.org.tt/nflp/tools-and-resources/publications/deposit-insurance-corporation/",
+        "https://dictt.org/deposit-insurance/insured-financial-institutions/"
+      ],
+      "evidence_status": "PARTIAL_LIST_READBACK",
+      "batch": 12,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Deposit insurer direct list 24: 8 commercial banks, 4 finance houses, 12 trust/merchant entities. Scope is deposit insurance membership; current complete licensing register not verified. 2025 annual licence notice historical only.",
+      "source_as_of": null,
+      "reviewed_on": "2026-12-03",
+      "authority_group": null,
+      "supplementary_urls": []
     },
     {
       "id": "UY",
@@ -3728,5 +3817,8 @@
       "commercial_reuse_verified": false,
       "publish_allowed": false
     }
-  ]
+  ],
+  "revision": 2,
+  "last_batch": 12,
+  "previous_blob": "1155869788588972097af0a3701b07a87aff24d8"
 }
