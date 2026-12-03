@@ -1,6 +1,8 @@
 """Single opt-in diagnostic entrypoint. No installation, queue, writes or deployment."""
 import argparse
 import json
+import hashlib
+import re
 import os
 import uuid
 from pathlib import Path
@@ -67,15 +69,67 @@ def save_report(result, directory):
     os.replace(tmp,path)
     return path
 
+PACKAGE_FILES=frozenset(("CHECK_WMM_AI.cmd","TEST_WMM_AI.cmd","README.txt",
+    "tools/wmm_ollama_inventory.py","tools/wmm_ollama_probe.py",
+    "tools/wmm_candidate_inspection.py","tools/wmm_local_repair_trial.py",
+    "tools/wmm_fixture_oracle.py","tools/wmm_local_review_trial.py",
+    "tools/wmm_local_diagnostic.py"))
+
+def package_identity(root):
+    """Check package consistency, not cryptographic publisher authenticity."""
+    root=Path(root)
+    manifest_path=root/"manifest.json"
+    if manifest_path.is_symlink() or manifest_path.stat().st_size>64000:
+        raise ValueError("invalid manifest file")
+    raw=manifest_path.read_bytes()
+    def unique(pairs):
+        result={}
+        for key,value in pairs:
+            if key in result:
+                raise ValueError("duplicate manifest key")
+            result[key]=value
+        return result
+    manifest=json.loads(raw,object_pairs_hook=unique)
+    if not isinstance(manifest,dict) or manifest.get("schema")!="WMM_DIAGNOSTIC_PACKAGE_V1":
+        raise ValueError("invalid manifest schema")
+    sha=manifest.get("source_commit")
+    if not isinstance(sha,str) or not re.fullmatch(r"[0-9a-f]{40}",sha):
+        raise ValueError("invalid source commit")
+    for key in ("installer","native_queue_attached","production_deployed"):
+        if manifest.get(key) is not False:
+            raise ValueError("invalid manifest flags")
+    files=manifest.get("files")
+    if not isinstance(files,dict) or set(files)!=PACKAGE_FILES:
+        raise ValueError("invalid package file set")
+    for name,expected in files.items():
+        path=root/name
+        if (not isinstance(expected,str) or not re.fullmatch(r"[0-9a-f]{64}",expected)
+                or path.is_symlink() or (path.parent!=root and path.parent.is_symlink())
+                or not path.is_file() or path.stat().st_size>256000):
+            raise ValueError("invalid package file")
+        if hashlib.sha256(path.read_bytes()).hexdigest()!=expected:
+            raise ValueError("package hash mismatch")
+    return {"source_commit":sha,"manifest_sha256":hashlib.sha256(raw).hexdigest(),
+            "package_files_checked":len(files),"package_consistency_checked":True,
+            "publisher_authenticated":False}
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--run-local-trial",action="store_true")
     p.add_argument("--save-report",action="store_true",help="write unique report in package root")
     args=p.parse_args()
-    result=diagnose(live=args.run_local_trial)
+    root=Path(__file__).resolve().parent.parent
     if args.save_report:
         try:
-            path=save_report(result,Path(__file__).resolve().parent.parent)
+            identity=package_identity(root)
+        except (OSError,ValueError) as exc:
+            print("HOLD_PACKAGE_INTEGRITY: "+type(exc).__name__)
+            return 2
+    result=diagnose(live=args.run_local_trial)
+    if args.save_report:
+        result["package_identity"]=identity
+        try:
+            path=save_report(result,root)
         except (OSError,ValueError) as exc:
             print("No new report saved: "+type(exc).__name__)
             return 2
