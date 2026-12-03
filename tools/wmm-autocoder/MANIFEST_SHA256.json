@@ -29,6 +29,11 @@
       "sha256": "33ec527ab023882684180c77d10cdfedb9ec363fd3ebce2d8c1e57c858f484f5"
     },
     {
+      "path": "EXPORT_FIRST_PILOT_EVIDENCE.cmd",
+      "bytes": 864,
+      "sha256": "a331e4354a2bb62884013e907993a8ab17284eb807320423f197a3d1eb61698f"
+    },
+    {
       "path": "INSTALL_FREE_OLLAMA_MODELS.cmd",
       "bytes": 273,
       "sha256": "779d31f6ea1d20b611559915cc34d0ac09b0b4b091ab075d4abe0b94cb83af1a"
@@ -47,6 +52,11 @@
       "path": "OPTIONAL_ENABLE_AT_LOGIN.cmd",
       "bytes": 372,
       "sha256": "e5b9f7ff17f84dd648c26e8b34650d337b173e541426a5bb44eecfd072f183e5"
+    },
+    {
+      "path": "PILOT_EVIDENCE_KO.md",
+      "bytes": 1710,
+      "sha256": "e0049e77cec232a45ef62de4aba3bcd13d748bee5c38229c99bd81b7408d222c"
     },
     {
       "path": "README_KO.md",
@@ -122,6 +132,11 @@
       "path": "tests/test_wmm_local_autocoder.py",
       "bytes": 10170,
       "sha256": "2ad1919198bac3eb5b4714a3ee266f6a4959697f29c99812f1b97e82757576ad"
+    },
+    {
+      "path": "tests/test_wmm_pilot_receipt.py",
+      "bytes": 4690,
+      "sha256": "212e82ea2f580fecd2b79eea72202d80ce7995cef5ad2176e7afb99aa3ad3167"
     },
     {
       "path": "tests/test_wmm_review_zip.py",
@@ -207,6 +222,11 @@
       "path": "tools/build_review_zip.py",
       "bytes": 4442,
       "sha256": "ca46acfd84f59eb2d80332d1664d17174a7596cead2400fd28d987d8e8117b50"
+    },
+    {
+      "path": "tools/export_first_pilot_receipt.py",
+      "bytes": 6935,
+      "sha256": "f96590eb4e5e7be3a2f59677cabd8303e13a5167cafb484ea9d5729dc79d8131"
     },
     {
       "path": "tools/verify_package_integrity.py",
