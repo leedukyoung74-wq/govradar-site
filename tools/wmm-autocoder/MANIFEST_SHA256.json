@@ -235,8 +235,8 @@
     },
     {
       "path": "tests/test_wmm_v0141_supervisor_shutdown.py",
-      "bytes": 4832,
-      "sha256": "6d0d8e2c70c8d14606fca96da23ee106939c645e372ec484f4d69f196ea2fd8d"
+      "bytes": 5173,
+      "sha256": "0a4b866652016b13a8212feacd24d7d54839462c712c1368381c5d2b0847c783"
     },
     {
       "path": "tests/test_wmm_v014_live_binding.py",
@@ -245,8 +245,8 @@
     },
     {
       "path": "tests/test_wmm_v014_supervisor.py",
-      "bytes": 6910,
-      "sha256": "323494c4a4e6bd9235d54d094e86666133beb37c7f0288e01d7037000acf34c6"
+      "bytes": 7088,
+      "sha256": "be43cda391bb6b57f03bc0ea04b87cf0f132cd4780afba33f0350ae504e91fb1"
     },
     {
       "path": "tests/test_wmm_v02_guards.py",

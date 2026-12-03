@@ -10,6 +10,7 @@ import sys
 import tempfile
 import unittest
 from types import SimpleNamespace
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
@@ -96,7 +97,12 @@ class TreeShutdown(unittest.TestCase):
             def raise_unexpected(timeout=None):
                 raise RuntimeError('fake OS process handle broke')
             child.wait=raise_unexpected
-            result=S.supervise(state,spawn=lambda:child,sleep=lambda t:self.fail('no retry'))
+            def synthetic_cleanup(_child):
+                _child.terminate()
+                raise M.Blocked('CHILD_PROCESS_TERMINATION_UNCERTAIN')
+            # Never pass the fake child PID to Windows taskkill.
+            with patch.object(S, 'stop_active_child_tree', side_effect=synthetic_cleanup):
+                result=S.supervise(state,spawn=lambda:child,sleep=lambda t:self.fail('no retry'))
             self.assertEqual(result['status'], 'HOLD_CHILD_SHUTDOWN_UNCERTAIN')
             self.assertIn('CHILD_PROCESS_TERMINATION_UNCERTAIN', result['reason_code'])
             self.assertFalse(child.alive)

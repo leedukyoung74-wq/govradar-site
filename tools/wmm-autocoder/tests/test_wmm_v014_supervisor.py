@@ -132,7 +132,9 @@ class V014Supervisor(unittest.TestCase):
             def poll(self): return None if not self.terminated else 0
             def terminate(self): self.terminated = True
         child=InterruptedChild()
-        result=S.supervise(self.state,spawn=lambda:child,sleep=lambda *_:self.fail('retry'))
+        # A fake process has no owned OS PID; never call Windows taskkill on it.
+        with patch.object(S, 'stop_active_child_tree', side_effect=lambda x: x.terminate()):
+            result=S.supervise(self.state,spawn=lambda:child,sleep=lambda *_:self.fail('retry'))
         self.assertEqual(result['status'],'STOPPED_BY_OPERATOR')
         self.assertTrue(child.terminated)
         self.assertEqual(result['attempts'],1)
