@@ -15,23 +15,20 @@ README="""WMM LOCAL AI DIAGNOSTIC (not TURNKEY installer)
 2. Run CHECK_WMM_AI.cmd for read-only local inventory.
 3. Run TEST_WMM_AI.cmd only if you want the fixed synthetic AI test.
 Requires Python 3.10+ and existing Ollama. No models are downloaded.
-Both commands save a JSON report in the extraction folder.
+Both commands save a new, uniquely named JSON report in the extraction folder.\nThe report path is printed only after successful write.
 The report is local, not uploaded. Share it manually for verification.
 Do not interpret advisory PASS as native queue activation or general code quality.
 No credentials, production code, scheduling, installs or deployment are changed.
 """
 def launcher(live):
     flag=" --run-local-trial" if live else ""
-    output="WMM_AI_TRIAL_REPORT.json" if live else "WMM_AI_INVENTORY_REPORT.json"
-    return ("@echo off\r\nsetlocal\r\ncd /d \"%~dp0\"\r\n"
-            "where py >nul 2>nul\r\nif errorlevel 1 goto use_python\r\n"
-            f"py -3 -B tools\\wmm_local_diagnostic.py{flag} > \"{output}.tmp\"\r\n"
-            "set \"rc=%errorlevel%\"\r\ngoto finish\r\n:use_python\r\n"
-            f"python -B tools\\wmm_local_diagnostic.py{flag} > \"{output}.tmp\"\r\n"
-            "set \"rc=%errorlevel%\"\r\n:finish\r\n"
-            f"if exist \"{output}.tmp\" for %%F in (\"{output}.tmp\") do if %%~zF GTR 0 move /y \"{output}.tmp\" \"{output}\" >nul\r\n"
-            f"if exist \"{output}.tmp\" (echo No new report. Check Python and Ollama. & del \"{output}.tmp\" & exit /b 2)\r\n"
-            f"echo Report: %~dp0{output}\r\necho Exit code: %rc%\r\nexit /b %rc%\r\n")
+    return ("@echo off\\r\\nsetlocal\\r\\ncd /d \"%~dp0\"\\r\\n"
+            "where py >nul 2>nul\\r\\nif errorlevel 1 goto use_python\\r\\n"
+            f"py -3 -B tools\\wmm_local_diagnostic.py --save-report{flag}\\r\\n"
+            "set \"rc=%errorlevel%\"\\r\\ngoto finish\\r\\n:use_python\\r\\n"
+            f"python -B tools\\wmm_local_diagnostic.py --save-report{flag}\\r\\n"
+            "set \"rc=%errorlevel%\"\\r\\n:finish\\r\\n"
+            "echo Exit code: %rc%\\r\\nexit /b %rc%\\r\\n")
 
 def build(root, destination, commit):
     if not isinstance(commit,str) or not re.fullmatch(r"[0-9a-f]{40}",commit):
