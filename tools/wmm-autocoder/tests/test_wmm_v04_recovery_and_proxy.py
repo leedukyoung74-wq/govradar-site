@@ -43,7 +43,7 @@ class TestHTTPHandler(BaseHTTPRequestHandler):
         if self.mode == 'huge':
             blob = b'x' * 1000
         else:
-            blob = json.dumps({'models': [{'name': M.CODER}, {'name': M.REVIEWER}]}).encode()
+            blob = json.dumps({"models":[{"name":M.CODER,"digest":"a"*64},{"name":M.REVIEWER,"digest":"b"*64}]}).encode()
         self.send_response(200)
         self.send_header('Content-Length', str(len(blob)))
         self.end_headers()
@@ -51,12 +51,20 @@ class TestHTTPHandler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         request_body = json.loads(self.rfile.read(int(self.headers['Content-Length'])))
+        if self.path == '/api/show':
+            data=request_body
+            blob=json.dumps({"details":{"family":"qwen2" if data["model"]==M.CODER else "granite","format":"gguf"},"license":"Apache License Version 2.0, January 2004 TERMS AND CONDITIONS FOR USE "+("fixture "*200)}).encode()
+            self.send_response(200)
+            self.send_header('Content-Length',str(len(blob)))
+            self.end_headers()
+            self.wfile.write(blob)
+            return
         if request_body['model'] == M.CODER:
             output = {'summary': 'approved code change',
                       'edits': [{'path': 'tools/demo.py', 'content': 'VALUE = 42\n'}]}
         else:
             output = {'approved': True, 'reason': 'Independent synthetic review'}
-        blob = json.dumps({'done': True, 'response': json.dumps(output)}).encode()
+        blob = json.dumps({'model':request_body['model'],'done': True, 'response': json.dumps(output)}).encode()
         self.send_response(200)
         self.send_header('Content-Length', str(len(blob)))
         self.end_headers()
