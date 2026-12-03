@@ -40,7 +40,8 @@ class PublicSourceTruthTests(unittest.TestCase):
             "World Bank":{"state":"SUCCESS", "kept":317, "new_today":20},
         }
         def fake_load(filename):
-            return {"feeds/sources_status.json":records}.get(filename,{})
+            return {"feeds/sources_status.json":records,
+                    "feeds/tenders.json":{"items":[],"count":0}}.get(filename,{})
         with patch.object(F, "load", side_effect=fake_load):
             out = F.build()
         src = {x["name"]:x for x in out["src"]}
