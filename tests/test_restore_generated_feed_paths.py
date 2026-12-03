@@ -59,6 +59,42 @@ class RestoreFeedTests(unittest.TestCase):
     def test_dirty_checkout_blocks(self):
         self.write("feeds/b.json","dirty")
         with self.assertRaises(ValueError): restore(self.root,self.generated)
+    def test_untracked_collision_blocks_all_writes(self):
+        self.git("checkout","--detach",self.generated)
+        self.write("feeds/new.json","generated-new")
+        self.commit()
+        generated=self.git("rev-parse","HEAD").strip()
+        self.git("checkout","--detach",self.generated)
+        self.write("feeds/new.json","untracked-local")
+        with self.assertRaisesRegex(ValueError,"concurrent generated feed conflict"):
+            restore(self.root,generated)
+        self.assertEqual(self.read("feeds/new.json"),"untracked-local")
+
+    def test_literal_brackets_do_not_restore_unrelated_file(self):
+        self.write("feeds/[a].json","literal-old")
+        self.commit()
+        base=self.git("rev-parse","HEAD").strip()
+        self.write("feeds/[a].json","literal-new")
+        self.commit()
+        generated=self.git("rev-parse","HEAD").strip()
+        self.git("checkout","--detach",base)
+        self.write("feeds/a.json","remote-a")
+        self.commit()
+        self.assertEqual(restore(self.root,generated),["feeds/[a].json"])
+        self.assertEqual(self.read("feeds/[a].json"),"literal-new")
+        self.assertEqual(self.read("feeds/a.json"),"remote-a")
+
+    def test_unrelated_base_blocks(self):
+        self.write("feeds/b.json","alternate-base")
+        self.commit()
+        self.write("feeds/a.json","alternate-generated")
+        self.commit()
+        generated=self.git("rev-parse","HEAD").strip()
+        self.git("checkout","--detach",self.generated)
+        with self.assertRaisesRegex(ValueError,"not an ancestor"):
+            restore(self.root,generated)
+        self.assertEqual(self.read("feeds/a.json"),"generated-a")
+
     def test_non_daily_restores_today(self):
         self.assertEqual(restore(self.root,self.generated),["feeds/a.json","feeds/today.json"])
         self.assertEqual(self.read("feeds/today.json"),"generated-today")
