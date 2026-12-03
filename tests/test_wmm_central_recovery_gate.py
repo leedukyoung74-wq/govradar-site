@@ -67,6 +67,22 @@ class RecoveryGateTests(unittest.TestCase):
             self.check("HOLD_INVALID_COUNTS", queue_counts={"RUNNING": count})
         self.assertEqual(g.classify(self.fixture(), self.now, 0)["status"], "HOLD_INVALID_INTERVAL")
 
+    def test_single_worker_invariant(self):
+        self.check("HOLD_MULTIPLE_RUNNING", queue_counts={"RUNNING": 2})
+        self.check("REPORTED_HEALTHY_FALLBACK_ONLY", queue_counts={"RUNNING": 1})
+
+    def test_revision_conflicts_and_failed_jobs(self):
+        self.check("HOLD_CONFLICTING_REVISION", queue_counts={"HOLD_CONFLICTING_REVISION": 1})
+        self.check("HOLD_TASK_FAILURES", queue_counts={"HOLD": 1})
+
+    def test_unknown_state_rejected(self):
+        self.check("HOLD_INVALID_COUNTS", queue_counts={"SUCCESS": 1})
+
+    def test_terminal_cancel_and_review_are_not_failures(self):
+        self.check("REPORTED_HEALTHY_FALLBACK_ONLY",
+                   queue_counts={"HOLD_CANCELLED": 1, "LOCAL_REVIEWED_STATIC_ONLY": 2,
+                                 "LOCAL_REVIEWED_TESTED": 1})
+
     def test_missing_state(self):
         self.assertEqual(g.classify(None, self.now)["status"], "HOLD_NO_HEALTH")
         self.assertEqual(g.classify({"worker_state": "NOT_STARTED"}, self.now)["status"], "HOLD_NOT_STARTED")
