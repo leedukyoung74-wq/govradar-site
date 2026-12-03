@@ -17,7 +17,7 @@ FALSE_FIELDS = ("model_identity_cryptographically_attested",
                 "remote_pushed", "production_deployed", "contains_source_or_diff")
 CAVEAT = "Local self-reported evidence, not independent remote attestation"
 READY = "LOCAL_PILOT_RECEIPT_READY_UNATTESTED"
-MODELS = {"coder": "qwen2.5-coder:3b", "reviewer": "qwen2.5:3b"}
+MODELS = {"coder": "qwen2.5-coder:1.5b", "reviewer": "granite3.3:2b"}
 FIELDS = set(TRUE_FIELDS + FALSE_FIELDS) | {
     "schema", "task", "captured_at_utc", "status", "evidence_caveat",
     "model_names_reported", "engine_version_reported", "report_sha256",
