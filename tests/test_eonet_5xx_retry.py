@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import urllib.error
 import unittest
+import tempfile
 from unittest.mock import patch
 
 FILE = Path(__file__).resolve().parents[1] / "tools" / "feed_official.py"
@@ -87,6 +88,57 @@ class EonetRetryTests(unittest.TestCase):
             self.assertEqual(saved["sources"]["eonet"]["http_status"], 503)
             self.assertEqual(saved["sources"]["eonet"]["last_ok"], "2026-12-01T22:53")
             self.assertEqual(saved["items"]["eonet"], [old_item])
+
+class OfficialSnapshotSafetyTests(unittest.TestCase):
+    def test_invalid_event_list_not_success(self):
+        for events in ({}, None, "not a list", [None]):
+            with self.subTest(events=events), patch.object(M, "get", return_value=json.dumps({"events":events}).encode()):
+                with self.assertRaises(ValueError):
+                    M.eonet()
+
+    def test_corrupt_previous_snapshot_not_overwritten(self):
+        for content in ("broken JSON", "[]", '{"sources":{},"items":{"eonet":{}}}'):
+            with self.subTest(content=content), tempfile.TemporaryDirectory() as folder:
+                dest = Path(folder) / "official.json"
+                dest.write_text(content, encoding="utf-8")
+                with patch.object(M, "OUT", str(dest)), patch.object(M, "usgs") as collect:
+                    with self.assertRaises(ValueError):
+                        M.main()
+                    collect.assert_not_called()
+                self.assertEqual(dest.read_text(encoding="utf-8"),content)
+
+    def test_failed_serialization_preserves_previous(self):
+        with tempfile.TemporaryDirectory() as folder:
+            dest = Path(folder) / "official.json"
+            original='{"sources":{},"items":{}}'
+            dest.write_text(original,encoding="utf-8")
+            with patch.object(M,"OUT",str(dest)):
+                with self.assertRaises(ValueError):
+                    M.save_snapshot({"bad":float("nan")})
+            self.assertEqual(dest.read_text(encoding="utf-8"),original)
+            self.assertEqual(list(dest.parent.iterdir()),[dest])
+
+    def test_invalid_provider_payload_retains_previous(self):
+        with tempfile.TemporaryDirectory() as folder:
+            dest=Path(folder)/"official.json"
+            original={"sources":{"eonet":{"ok":True,"last_ok":"2026-12-01T22:53","n":1}},
+                      "items":{"eonet":[{"k":"wildfire","t":"previous"}]}}
+            dest.write_text(json.dumps(original),encoding="utf-8")
+            with patch.object(M,"OUT",str(dest)), patch.object(M,"usgs",return_value=[]), patch.object(M,"gdacs",return_value=[]), patch.object(M,"eonet",return_value={}), patch.object(M,"who",return_value=[]), patch.object(M,"cneos",return_value=[]), patch.object(M,"swpc",return_value={}):
+                M.main()
+            saved=json.loads(dest.read_text(encoding="utf-8"))
+            self.assertFalse(saved["sources"]["eonet"]["ok"])
+            self.assertEqual(saved["sources"]["eonet"]["last_ok"],"2026-12-01T22:53")
+            self.assertEqual(saved["items"]["eonet"],original["items"]["eonet"])
+
+    def test_initial_run_snapshot(self):
+        with tempfile.TemporaryDirectory() as folder:
+            dest=Path(folder)/"official.json"
+            with patch.object(M,"OUT",str(dest)):
+                self.assertEqual(M.load_previous(),{"sources":{},"items":{}})
+                M.save_snapshot({"sources":{},"items":{}})
+                self.assertEqual(M.load_previous(),{"sources":{},"items":{}})
+
 
 if __name__ == "__main__":
     unittest.main()
