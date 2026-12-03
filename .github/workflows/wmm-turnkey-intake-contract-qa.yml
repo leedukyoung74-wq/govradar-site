@@ -5,6 +5,7 @@ on:
       - 'tools/wmm_turnkey_intake.py'
       - 'tools/wmm_model_policy.py'
       - 'tools/wmm_model_discovery.py'
+      - 'docs/wmm_ai_discovery_seed_20261203.json'
       - 'tools/wmm_public_model_collect.py'
       - 'tools/wmm_ollama_inventory.py'
       - 'tools/wmm_ollama_probe.py'
