@@ -12,7 +12,8 @@ from wmm_local_repair_trial import trial, MODEL, TASK
 from wmm_fixture_oracle import evaluate_trial
 from wmm_candidate_inspection import digest
 
-REVIEW_MODELS=frozenset(("llama3.2:3b",))
+REVIEWER="granite3.3:2b"
+REVIEW_MODELS=frozenset((REVIEWER,))
 URL="http://127.0.0.1:11434/api/generate"
 MAX_RESPONSE=32768
 
@@ -61,7 +62,7 @@ def _review(response,model):
 def run(reviewer, *, reader=inventory, trial_runner=trial, reviewer_call=local_review):
     if not isinstance(reviewer,str) or reviewer not in REVIEW_MODELS:
         raise ValueError("unapproved reviewer tag")
-    base={"fixture_only":True,"native_queue_attached":False,"apply_authorized":False,
+    base={"fixture_only":True,"commercial_approved":False,"native_queue_attached":False,"apply_authorized":False,
           "generated_code_executed":False,"independent_review_verified":False,
           "evidence_authenticated":False,"benchmark_verified":False,"production_deployed":False}
     before=_models(reader)
