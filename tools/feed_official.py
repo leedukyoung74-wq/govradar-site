@@ -96,23 +96,75 @@ def eonet():
             if exc.code not in (500, 502, 503, 504) or attempt == 2:
                 raise
             time.sleep(attempt + 1)
-    out, wf = [], []
+    return parse_eonet(d)
+
+
+def parse_eonet(d):
+    """Select supported categories and the newest dated geometry, not array order."""
     events = d["events"]
     if not isinstance(events, list):
         raise ValueError("invalid EONET event list")
+    out, wf = [], []
+    seen = {}
     for e in events:
         if not isinstance(e, dict):
             raise ValueError("invalid EONET event row")
-        k = EO.get(e["categories"][0]["id"])
-        if not k:
+        if e.get("closed") is not None:
+            raise ValueError("closed EONET event in open-only response")
+        categories = e.get("categories")
+        if not isinstance(categories, list) or not categories or any(
+                not isinstance(c, dict) or "id" not in c for c in categories):
+            raise ValueError("invalid EONET categories")
+        kinds = list(dict.fromkeys(EO[c["id"]] for c in categories
+                                   if isinstance(c["id"], str) and c["id"] in EO))
+        if not kinds:
             continue
-        g = e["geometry"][-1]
-        it = {"k": k, "t": e["title"], "date": g["date"][:10], "url": (e.get("sources") or [{}])[0].get("url"), "src": "NASA EONET"}
-        if g.get("type") == "Point":
-            it["x"], it["y"] = g["coordinates"][0], g["coordinates"][1]
+        title, geometries = e.get("title"), e.get("geometry")
+        if not isinstance(title, str) or not title.strip() or not isinstance(geometries, list) or not geometries:
+            raise ValueError("invalid EONET title or geometry")
+        points = []
+        for g in geometries:
+            if not isinstance(g, dict) or not isinstance(g.get("date"), str):
+                raise ValueError("invalid EONET geometry date")
+            when = dt.datetime.fromisoformat(g["date"].replace("Z", "+00:00"))
+            if when.tzinfo is None or when.utcoffset() is None or when > NOW + dt.timedelta(minutes=5):
+                raise ValueError("unverified EONET observation time")
+            if g.get("type") not in ("Point", "Polygon"):
+                raise ValueError("unsupported EONET geometry type")
+            points.append((when, g))
+        when, g = max(points, key=lambda pair: pair[0])
+        sources = e.get("sources")
+        if not isinstance(sources, list) or not sources:
+            raise ValueError("missing EONET source list")
+        urls = [v.get("url") for v in sources if isinstance(v, dict)
+                and isinstance(v.get("url"), str)
+                and v["url"].startswith(("https://", "http://"))]
+        if not urls:
+            raise ValueError("missing EONET source URL")
+        k = kinds[0]
+        it = {"k": k, "categories": kinds, "t": title.strip(),
+              "date": when.astimezone(dt.timezone.utc).date().isoformat(),
+              "observed_at": when.astimezone(dt.timezone.utc).isoformat(),
+              "url": urls[0], "src": "NASA EONET"}
+        if g["type"] == "Point":
+            xy = g.get("coordinates")
+            if not isinstance(xy, list) or len(xy) < 2 or any(
+                    type(v) not in (int, float) or not math.isfinite(v) for v in xy[:2]):
+                raise ValueError("invalid EONET coordinates")
+            if not -180 <= xy[0] <= 180 or not -90 <= xy[1] <= 90:
+                raise ValueError("EONET coordinates outside range")
+            it["x"], it["y"] = xy[:2]
+        event_id = e.get("id")
+        if isinstance(event_id, str) and event_id:
+            it["event_id"] = event_id
+            if event_id in seen:
+                if seen[event_id] != it:
+                    raise ValueError("conflicting duplicate EONET event")
+                continue
+            seen[event_id] = it
         (wf if k == "wildfire" else out).append(it)
-    return out[:14] + wf[:6]
-
+    order = lambda item: (item["observed_at"], item["t"])
+    return sorted(out, key=order, reverse=True)[:14] + sorted(wf, key=order, reverse=True)[:6]
 
 def who():
     q = "https://www.who.int/api/news/diseaseoutbreaknews?sf_culture=en&$top=8&$orderby=PublicationDateAndTime%20desc"
