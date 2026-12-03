@@ -1,0 +1,29 @@
+name: WMM AutoCoder source offline QA (NO DEPLOY)
+
+on:
+  pull_request:
+    paths:
+      - 'tools/wmm-autocoder/**'
+      - '.github/workflows/wmm-autocoder-review.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wmm-autocoder-review-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  source-offline-tests:
+    name: Source manifest and 144 offline regression tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify checked-in source files and manifest
+        run: python3 tools/wmm-autocoder/tools/verify_package_integrity.py
+      - name: Run isolated source tests (no secrets; no deployment)
+        working-directory: tools/wmm-autocoder
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 -m unittest discover -s tests -p 'test_*.py' -q
