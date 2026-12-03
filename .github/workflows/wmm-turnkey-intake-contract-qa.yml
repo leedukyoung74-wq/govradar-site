@@ -4,6 +4,8 @@ on:
     paths:
       - 'tools/wmm_turnkey_intake.py'
       - 'tools/wmm_model_policy.py'
+      - 'tools/wmm_model_discovery.py'
+      - 'tests/test_wmm_model_discovery.py'
       - 'tests/test_wmm_model_policy.py'
       - 'tests/test_wmm_turnkey_intake.py'
       - 'docs/WMM_TURNKEY_INTAKE_V03_KO.md'
@@ -26,5 +28,7 @@ jobs:
         run: python -m unittest discover -s tests -p test_wmm_turnkey_intake.py -v
       - name: Validate offline model selection policy
         run: python -m unittest discover -s tests -p test_wmm_model_policy.py -v
+      - name: Validate discovery ledger
+        run: python -m unittest discover -s tests -p test_wmm_model_discovery.py -v
       - name: Syntax check
-        run: python -m py_compile tools/wmm_turnkey_intake.py tools/wmm_model_policy.py
+        run: python -m py_compile tools/wmm_turnkey_intake.py tools/wmm_model_policy.py tools/wmm_model_discovery.py
