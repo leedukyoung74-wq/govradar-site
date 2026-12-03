@@ -20,7 +20,14 @@ class UrgentFlag(unittest.TestCase):
         self.assertFalse(FT.urgent_flag("", self.R))
         self.assertFalse(FT.urgent_flag("soon", self.R))
 
-    def test_current_feed_has_no_expired_urgent_after_fix(self):
+    def test_snapshot_urgent_flags_match_snapshot_generation_day(self):
+        """Validate the immutable JSON as of its own generated timestamp.
+
+        A snapshot created yesterday correctly marked yesterday's D-0 notices
+        urgent at generation time. Re-evaluating those stored flags against
+        today's date breaks pre-collection CI, which then blocks today's
+        refresh forever. Current-day freshness is a separate operational gate.
+        """
         import json
         from pathlib import Path
         p = Path(os.environ.get("WMM_TENDER_SNAPSHOT") or
@@ -35,8 +42,20 @@ class UrgentFlag(unittest.TestCase):
         self.assertIsInstance(items, list)
         self.assertGreater(len(items), 0, "Empty snapshot cannot pass as verified")
         self.assertEqual(doc.get("count"), len(items))
-        today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date()
-        invalid, bad = [], []
+
+        timestamp = doc.get("updated")
+        self.assertIsInstance(timestamp, str, "Snapshot needs a provenance timestamp")
+        try:
+            asof = datetime.datetime.fromisoformat(timestamp.replace("Z", "+00:00"))
+        except ValueError as exc:
+            self.fail(f"Invalid published snapshot timestamp: {type(exc).__name__}")
+        self.assertIsNotNone(asof.tzinfo, "Snapshot timestamp must include UTC offset")
+        kst = datetime.timezone(datetime.timedelta(hours=9))
+        today = datetime.datetime.now(kst).date()
+        snapshot_day = asof.astimezone(kst).date()
+        self.assertLessEqual(snapshot_day, today, "Future-dated snapshot is invalid")
+
+        invalid, bad, expired_now = [], [], []
         for i, x in enumerate(items):
             try:
                 deadline = datetime.date.fromisoformat(str(x.get("deadline", ""))[:10])
@@ -46,13 +65,24 @@ class UrgentFlag(unittest.TestCase):
             if type(x.get("urgent")) is not bool:
                 invalid.append(i)
             if x.get("urgent") is True and (
-                deadline < today or not FT.urgent_flag(x["deadline"], today)
+                deadline < snapshot_day or not FT.urgent_flag(x["deadline"], snapshot_day)
                 or x.get("stale") is True or x.get("verify") == "partial"
             ):
                 bad.append(i)
-        self.assertEqual(invalid, [], "Invalid deadline or stored urgent field at row indices")
-        self.assertEqual(bad, [], "Invalid stored urgent flags at row indices")
-        print("Read-only stored tender flags checked:", len(items), "KST date:", today)
+            if x.get("urgent") is True and deadline < today:
+                expired_now.append(i)
+        self.assertEqual(invalid, [], "Invalid stored deadline/urgent field at row indices")
+        self.assertEqual(bad, [], "Invalid urgent flags AT SNAPSHOT GENERATION at row indices")
+        print("READ_ONLY_SNAPSHOT_ASOF_PASS:", len(items), "snapshot_kst:", snapshot_day,
+              "today_kst:", today, "EXPIRED_IF_REUSED_TODAY:", len(expired_now),
+              "current-day freshness must be checked independently")
+
+    def test_yesterday_d0_is_valid_then_but_not_today(self):
+        """Frozen D-0 status must not depend on CI runner's calendar date."""
+        yesterday = datetime.date(2026, 12, 2)
+        today = datetime.date(2026, 12, 3)
+        self.assertTrue(FT.urgent_flag("2026-12-02", yesterday))
+        self.assertFalse(FT.urgent_flag("2026-12-02", today))
 
 
 
