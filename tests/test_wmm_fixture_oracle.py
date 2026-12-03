@@ -40,3 +40,8 @@ class OracleTests(unittest.TestCase):
     def test_hold_propagates(self):
         r=sample();r["status"]="HOLD_MODEL_CHANGED"
         self.assertEqual(evaluate_trial(r)["status"],"HOLD_TRIAL_NOT_INSPECTED")
+
+    def test_inspection_evidence_recomputed(self):
+        for field,value in (("changed_lines",1),("diff_sha256","f"*64),("apply_authorized",True),("compiled_without_execution",False)):
+            r=sample();r["inspection"][field]=value
+            with self.subTest(field=field),self.assertRaises(ValueError): evaluate_trial(r)
