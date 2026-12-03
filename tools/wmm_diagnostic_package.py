@@ -22,13 +22,13 @@ No credentials, production code, scheduling, installs or deployment are changed.
 """
 def launcher(live):
     flag=" --run-local-trial" if live else ""
-    return ("@echo off\\r\\nsetlocal\\r\\ncd /d \"%~dp0\"\\r\\n"
-            "where py >nul 2>nul\\r\\nif errorlevel 1 goto use_python\\r\\n"
-            f"py -3 -B tools\\wmm_local_diagnostic.py --save-report{flag}\\r\\n"
-            "set \"rc=%errorlevel%\"\\r\\ngoto finish\\r\\n:use_python\\r\\n"
-            f"python -B tools\\wmm_local_diagnostic.py --save-report{flag}\\r\\n"
-            "set \"rc=%errorlevel%\"\\r\\n:finish\\r\\n"
-            "echo Exit code: %rc%\\r\\nexit /b %rc%\\r\\n")
+    return ("@echo off\r\nsetlocal\r\ncd /d \"%~dp0\"\r\n"
+            "where py >nul 2>nul\r\nif errorlevel 1 goto use_python\r\n"
+            f"py -3 -B tools\\wmm_local_diagnostic.py --save-report{flag}\r\n"
+            "set \"rc=%errorlevel%\"\r\ngoto finish\r\n:use_python\r\n"
+            f"python -B tools\\wmm_local_diagnostic.py --save-report{flag}\r\n"
+            "set \"rc=%errorlevel%\"\r\n:finish\r\n"
+            "echo Exit code: %rc%\r\nexit /b %rc%\r\n")
 
 def build(root, destination, commit):
     if not isinstance(commit,str) or not re.fullmatch(r"[0-9a-f]{40}",commit):
