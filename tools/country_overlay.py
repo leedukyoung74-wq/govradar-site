@@ -68,7 +68,10 @@ def apply_row(iso, value, tr, day):
         raise ValueError("MISSING_BASE_RECORD")
     existing = json.loads(current.read_text(encoding="utf-8"))
     old = existing.get("updated") or ""
-    if old and datetime.date.fromisoformat(old) >= datetime.date.fromisoformat(day):
+    # A second verified update on the same day may contain new facts.
+    # Strictly newer dates are protected; equality is resolved by the importer's
+    # substantive-content comparison to avoid date-only refreshes.
+    if old and datetime.date.fromisoformat(old) > datetime.date.fromisoformat(day):
         return "SKIPPED_SAME_OR_NEWER"
     targets = [current] + [Path(ROOT) / "src" / "i18n_data" / lang / (iso + ".json") for lang in LANGS]
     backups = {p: p.read_bytes() if p.exists() else None for p in targets}
