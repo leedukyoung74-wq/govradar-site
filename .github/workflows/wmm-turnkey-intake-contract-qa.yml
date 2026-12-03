@@ -5,6 +5,8 @@ on:
       - 'tools/wmm_turnkey_intake.py'
       - 'tools/wmm_model_policy.py'
       - 'tools/wmm_model_discovery.py'
+      - 'tools/wmm_model_benchmark.py'
+      - 'tests/test_wmm_model_benchmark.py'
       - 'tests/test_wmm_model_discovery.py'
       - 'tests/test_wmm_model_policy.py'
       - 'tests/test_wmm_turnkey_intake.py'
@@ -30,5 +32,7 @@ jobs:
         run: python -m unittest discover -s tests -p test_wmm_model_policy.py -v
       - name: Validate discovery ledger
         run: python -m unittest discover -s tests -p test_wmm_model_discovery.py -v
+      - name: Validate benchmark evidence aggregation
+        run: python -m unittest discover -s tests -p test_wmm_model_benchmark.py -v
       - name: Syntax check
-        run: python -m py_compile tools/wmm_turnkey_intake.py tools/wmm_model_policy.py tools/wmm_model_discovery.py
+        run: python -m py_compile tools/wmm_turnkey_intake.py tools/wmm_model_policy.py tools/wmm_model_discovery.py tools/wmm_model_benchmark.py
