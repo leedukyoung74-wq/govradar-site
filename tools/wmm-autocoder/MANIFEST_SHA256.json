@@ -1,8 +1,8 @@
 {
-  "artifact": "WMM_LOCAL_AI_AUTOCODER_v0.10_20261203.zip",
-  "version": "0.10.0",
-  "offline_tests_passed": 144,
-  "synthetic_local_http_e2e_verified": true,
+  "artifact": null,
+  "version": "0.10.1",
+  "offline_tests_passed": null,
+  "synthetic_local_http_e2e_verified": false,
   "real_windows_local_ollama_verified": false,
   "windows_powershell_execution_verified": false,
   "native_turnkey_queue_attached": false,
@@ -30,8 +30,8 @@
     },
     {
       "path": "INSTALL_FREE_OLLAMA_MODELS.cmd",
-      "bytes": 268,
-      "sha256": "a85b2611e6fdb018ca1b1c56402b4e76af825f2c3bc2ccd4295122621c01fe46"
+      "bytes": 273,
+      "sha256": "779d31f6ea1d20b611559915cc34d0ac09b0b4b091ab075d4abe0b94cb83af1a"
     },
     {
       "path": "ONE_CLICK_INSTALL_AND_START.cmd",
@@ -50,8 +50,8 @@
     },
     {
       "path": "README_KO.md",
-      "bytes": 34551,
-      "sha256": "3dab495b107d950537b14f33fa0dbb20a9cde3d6ebaa7edb03152d0d5c1c2fa0"
+      "bytes": 35121,
+      "sha256": "e429dff24149e1f7d8f2ac53a9f265e0e4f43a3a0196f39d14dad3be229b04ef"
     },
     {
       "path": "RUN_FIRST_REAL_AUTOCODE_TEST.cmd",
@@ -65,8 +65,8 @@
     },
     {
       "path": "SELFTEST_RESULT.txt",
-      "bytes": 620,
-      "sha256": "deb83cda7173960a9fe72136e53e664cf2a653df2aa33a31f37dad96e4763e6a"
+      "bytes": 253,
+      "sha256": "e4be887da69454efbf343e68da0e06bb331d67cc99c6de5276e1f62c7d65a2fd"
     },
     {
       "path": "START_LOCAL_INBOX_ONLY.cmd",
@@ -100,8 +100,8 @@
     },
     {
       "path": "scripts/START_WMM_AUTOCODER.ps1",
-      "bytes": 6226,
-      "sha256": "678aa08df35b1308c66c5f70d21b3d78b1e2181e14eaf29147bb20932411fce5"
+      "bytes": 6231,
+      "sha256": "c1cdb83706affcf0212432eb1968807e08a72fd002254bd4e67e6a9db195d8d1"
     },
     {
       "path": "scripts/STATUS_WMM_AUTOCODER.ps1",
@@ -135,8 +135,8 @@
     },
     {
       "path": "tests/test_wmm_v02_http_loopback.py",
-      "bytes": 3918,
-      "sha256": "d310ee01fdb827ed92178c588b6c9074d8a04f63d5be20907d5287d2959303e1"
+      "bytes": 4421,
+      "sha256": "52f0aef8265f752cdde163288546bcdafee8aa78caaca2181179a8f6931b6551"
     },
     {
       "path": "tests/test_wmm_v02_remote_gate.py",
@@ -200,8 +200,10 @@
     },
     {
       "path": "tools/wmm_local_autocoder.py",
-      "bytes": 67574,
-      "sha256": "6d6b7f550b3371fa5d8581538be6ddf67071a728d75038a0124413a21108ce30"
+      "bytes": 67763,
+      "sha256": "c624f74a56115b1f1a46c0438574c2a47ade057aea9ddaacb29f5e194a3ed344"
     }
-  ]
+  ],
+  "commercial_approved": false,
+  "release_status": "REVIEW_SOURCE_ONLY_CI_PENDING"
 }
