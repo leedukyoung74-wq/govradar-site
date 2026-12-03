@@ -45,6 +45,37 @@ class PublicSourceTruthTests(unittest.TestCase):
             self.assertEqual(F.source_public_health({"ok":False},"official")["state"],"ERROR")
             self.assertEqual(F.source_public_health({"ok":1},"official")["state"],"UNKNOWN")
 
+    def test_usgs_fast_attempt_is_not_success(self):
+        now=dt.datetime(2026,12,3,3,tzinfo=dt.timezone.utc)
+        with patch.object(F,"NOW",now):
+            doc={"usgs_fast_checked":"2026-12-03T11:59",
+                 "sources":{"usgs":{"ok":True,"last_ok":"2026-12-03T08:00"}}}
+            fast=F.usgs_fast_health(doc)
+            self.assertEqual(fast["status"],"STALE")
+            self.assertEqual(fast["attempt_age_seconds"],60)
+            self.assertEqual(fast["success_age_seconds"],14400)
+            doc["sources"]["usgs"]["ok"]=False
+            self.assertEqual(F.usgs_fast_health(doc)["status"],"ERROR")
+            doc["sources"]["usgs"]={"ok":True,"last_ok":"2026-12-03T11:00"}
+            self.assertEqual(F.usgs_fast_health(doc)["status"],"WITHIN_AGE_LIMIT")
+            doc.pop("usgs_fast_checked")
+            self.assertEqual(F.usgs_fast_health(doc)["status"],"UNKNOWN")
+            self.assertFalse(F.usgs_fast_health(doc)["live_warning_verified"])
+
+    def test_usgs_stale_heartbeat_downgrades_home_label(self):
+        now=dt.datetime(2026,12,3,3,tzinfo=dt.timezone.utc)
+        doc={"usgs_fast_checked":"2026-12-03T09:00",
+             "sources":{"usgs":{"ok":True,"last_ok":"2026-12-03T11:00"}}}
+        def fake_load(name):
+            return {"feeds/tenders.json":{"items":[],"count":0},
+                    "hz/official.json":doc}.get(name,{})
+        with patch.object(F,"NOW",now),patch.object(F,"load",side_effect=fake_load):
+            result=F.build()
+        src={x["name"]:x for x in result["src"]}
+        self.assertEqual(src["USGS"]["state"],"PARTIAL")
+        self.assertEqual(src["USGS"]["ingestion_state"],"SUCCESS")
+        self.assertEqual(src["USGS"]["fast_collection"]["status"],"STALE")
+
     def test_group_requires_every_registered_provider(self):
         now=dt.datetime(2026,12,3,3,tzinfo=dt.timezone.utc)
         with patch.object(F,"NOW",now):
