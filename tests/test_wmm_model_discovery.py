@@ -1,9 +1,10 @@
 import datetime as dt
 import sys
+import json
 import unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"tools"))
-from wmm_model_discovery import normalize_discovery, build_ledger
+from wmm_model_discovery import normalize_discovery, build_ledger, import_seed
 
 NOW=dt.datetime(2026,12,3,tzinfo=dt.timezone.utc)
 def candidate():
@@ -43,3 +44,18 @@ class DiscoveryTests(unittest.TestCase):
     def test_unknown_provider(self):
         r=candidate();r["provider"]="unknown"
         with self.assertRaises(ValueError): normalize_discovery(r,NOW)
+
+    def test_actual_seed(self):
+        path=Path(__file__).resolve().parents[1]/"docs/wmm_ai_discovery_seed_20261203.json"
+        seed=json.loads(path.read_text(encoding="utf-8"))
+        out=import_seed(seed,NOW)
+        self.assertEqual(out["discovered_count"],50)
+        self.assertEqual(out["source_page_count"],14)
+        self.assertEqual(out["verified_count"],0)
+        self.assertTrue(all(not r["verified"] and not r["available"] and r["cost_microusd"] is None for r in out["records"]))
+        stale=import_seed(seed,NOW+dt.timedelta(hours=73))
+        self.assertTrue(all(r["status"]=="RESEARCH_DUE" for r in stale["records"]))
+    def test_unlinked_seed(self):
+        seed={"schema":"WMM_DISCOVERY_SEED_V1","date_precision":"day","observed_date":"2026-12-03",
+              "sources":[],"candidates":[{"observed_on":"https://ollama.com/library","category":"coding"}]}
+        with self.assertRaises(ValueError): import_seed(seed,NOW)
