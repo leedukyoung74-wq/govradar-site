@@ -8,6 +8,8 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+import time as system_time
+from types import SimpleNamespace
 from unittest.mock import patch
 from urllib import error
 
@@ -99,9 +101,20 @@ class WatchAndHealthTests(unittest.TestCase):
     def check_health(self):
         return json.loads((self.state / 'health.json').read_text(encoding='utf-8'))
 
+    @staticmethod
+    def stopped_watch_clock():
+        # Do not patch the globally shared time.sleep module attribute.
+        # subprocess uses that SAME module for process.wait(), so a global
+        # KeyboardInterrupt injection can kill unrelated Git checks.
+        def stop_at_watch_sleep(_seconds):
+            raise KeyboardInterrupt()
+        return SimpleNamespace(monotonic=system_time.monotonic,
+                               time=system_time.time,
+                               sleep=stop_at_watch_sleep)
+
     def test_watch_failing_github_remains_alive_but_marks_intake_hold(self):
         with patch.object(M, 'ingest_github_issues', side_effect=M.Blocked('rate-limited')) as intake, \
-             patch.object(M.time, 'sleep', side_effect=KeyboardInterrupt):
+             patch.object(M, 'time', self.stopped_watch_clock()):
             result = M.main(self.args)
         self.assertEqual(result, 0)
         intake.assert_called_once()
@@ -111,9 +124,19 @@ class WatchAndHealthTests(unittest.TestCase):
         self.assertIn('rate-limited', health['remote_error'])
         self.assertGreaterEqual(health['remote_next_poll_seconds'], 1)
 
+    def test_watch_clock_does_not_patch_subprocess_global_sleep(self):
+        original=system_time.sleep
+        with patch.object(M, 'time', self.stopped_watch_clock()):
+            # subprocess uses the real global time module for wait(); watch
+            # injection must be limited to the WMM worker module only.
+            self.assertIs(system_time.sleep, original)
+            self.assertIs(subprocess.time.sleep, original)
+            subprocess.run(['git', '--version'], cwd=self.repo, check=True,
+                           capture_output=True, text=True, timeout=5)
+
     def test_watch_successful_github_intake_then_manual_stop(self):
         with patch.object(M, 'ingest_github_issues', return_value={'queued': 0, 'conflicts': 0}) as intake, \
-             patch.object(M.time, 'sleep', side_effect=KeyboardInterrupt):
+             patch.object(M, 'time', self.stopped_watch_clock()):
             result = M.main(self.args)
         self.assertEqual(result, 0)
         intake.assert_called_once()

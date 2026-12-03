@@ -315,8 +315,8 @@
     },
     {
       "path": "tests/test_wmm_v08_watch_reliability.py",
-      "bytes": 8885,
-      "sha256": "7f324c04639d0ec4800e1b9a90ebaa706829862bb936a68e9da33d9e0d26e9fb"
+      "bytes": 10031,
+      "sha256": "3a8ec23917eee392afa5cf3a7d32c428a571766b8ac3eb50751a70a2c827ccd6"
     },
     {
       "path": "tests/test_wmm_v08_windows_status_contract.py",
