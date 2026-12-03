@@ -4,6 +4,7 @@ A central WMM state database must never run instructions in a different repo
 just because its path is passed to --repo on Windows.
 """
 import importlib.util
+from contextlib import contextmanager
 import json
 from pathlib import Path
 import sqlite3
@@ -45,8 +46,15 @@ class RepositoryBindingTests(unittest.TestCase):
                       'instruction': 'Only modify tools/source.py in the approved local repository.',
                       'allowed_files': ['tools/source.py'], 'test_mode': 'static'}
 
+    @contextmanager
     def new_db(self):
-        return M.db_connect(self.state)
+        # sqlite3.Connection.__exit__ commits/rolls back but does NOT close.
+        # Keep Windows database files unlocked before TemporaryDirectory cleanup.
+        db = M.db_connect(self.state)
+        try:
+            yield db
+        finally:
+            db.close()
 
     def test_fresh_binding_persists_and_reopens_for_same_repo(self):
         with self.new_db() as db:

@@ -215,8 +215,8 @@
     },
     {
       "path": "tests/test_wmm_v013_repo_binding.py",
-      "bytes": 7536,
-      "sha256": "ab11ee3b196af7ba4a539c6ba3684f60e83ffb55daf1558e26146e16cb956df4"
+      "bytes": 7825,
+      "sha256": "ec12da3a16a0adf58b48917f07b580df3efd4a9a258db38d88a4c5f03786d188"
     },
     {
       "path": "tests/test_wmm_v02_guards.py",
