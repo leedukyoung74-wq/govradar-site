@@ -13,8 +13,11 @@ D = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "data_branch")
 NOW = dt.datetime.now(dt.timezone.utc)
 
 def load(p):
-    try: return json.load(open(os.path.join(D, p), encoding="utf8"))
-    except Exception: return {}
+    try:
+        with open(os.path.join(D, p), encoding="utf8") as fp:
+            return json.load(fp)
+    except Exception:
+        return {}
 
 def slim(x):
     n = x.get("n") or {}
@@ -53,12 +56,30 @@ def public_source_state(name, record):
     return raw
 
 
+def is_urgent_for_report(x, report_date):
+    """Derive today's KST urgency; stored snapshot urgent is an as-of flag.
+
+    A past snapshot may legitimately contain yesterday's D-0 urgent and may
+    omit today's newly reached D-2 notices. Neither may be copied into today's
+    customer-facing counter. Exclude stale/partially verified notices.
+    """
+    if x.get("stale") or x.get("verify") == "partial":
+        return False
+    try:
+        remaining = (dt.date.fromisoformat(str(x.get("deadline") or "")[:10])
+                     - report_date).days
+    except (ValueError, TypeError):
+        return False
+    return 0 <= remaining <= 2
+
+
 def build():
-    today = reporting_day(NOW).isoformat()
+    report_date = reporting_day(NOW)
+    today = report_date.isoformat()
     items = (load("feeds/tenders.json").get("items") or [])
     open_ = [x for x in items if is_open(x, NOW)]   # real closing time (deadline_at), not just the date
     new = [x for x in open_ if x.get("added") == today]
-    urgent = sorted([x for x in open_ if x.get("urgent")], key=lambda x: x.get("deadline_at") or x.get("deadline") or "")
+    urgent = sorted([x for x in open_ if is_urgent_for_report(x, report_date)], key=lambda x: x.get("deadline_at") or x.get("deadline") or "")
     # one of each source in turn, largest estimate first, so a single big source cannot fill the list
     by = {}
     for x in sorted(new, key=lambda x: -num(x.get("est"))): by.setdefault(x.get("source"), []).append(x)
@@ -95,5 +116,6 @@ def build():
 
 if __name__ == "__main__":
     d = build()
-    json.dump(d, open(os.path.join(D, "feeds", "today.json"), "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))
+    with open(os.path.join(D, "feeds", "today.json"), "w", encoding="utf8") as fp:
+        json.dump(d, fp, ensure_ascii=False, separators=(",", ":"))
     print("today:", d["n"], "sources", len(d["src"]))
