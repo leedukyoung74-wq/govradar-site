@@ -9,7 +9,7 @@ from urllib.request import Request, build_opener, ProxyHandler
 from wmm_ollama_inventory import inventory, NoRedirect
 from wmm_candidate_inspection import inspect_candidate, digest
 
-MODEL = "qwen2.5-coder:3b"
+MODEL = "qwen2.5-coder:1.5b"
 URL = "http://127.0.0.1:11434/api/generate"
 PATH = "tools/wmm_trial_fixture.py"
 BASELINE = "def add(a, b):\n    return a - b\n"
@@ -55,7 +55,7 @@ def _parse(response):
 def trial(*, reader=inventory, generator=local_generate):
     """One trial. Callbacks can be mocked; receipts are not authenticated evidence."""
     start_models=_models(reader)
-    base={"model":MODEL,"fixture_only":True,"native_queue_attached":False,
+    base={"model":MODEL,"fixture_only":True,"commercial_approved":False,"native_queue_attached":False,
           "apply_authorized":False,"tests_executed":False,
           "independent_review_verified":False,"benchmark_verified":False,
           "evidence_authenticated":False,"production_deployed":False}
