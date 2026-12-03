@@ -188,5 +188,53 @@ class ProviderContractTests(unittest.TestCase):
                 response.read.assert_called_with(9)
 
 
+class EonetObservationTests(unittest.TestCase):
+    def event(self, **overrides):
+        row={"id":"fixture-1","title":"Synthetic storm",
+             "closed":None,"categories":[{"id":"severeStorms"}],
+             "geometry":[{"date":"2026-12-02T03:00:00Z","type":"Point","coordinates":[100,20]}],
+             "sources":[{"url":"https://example.org/event/1"}]}
+        return {**row,**overrides}
+
+    def parse(self, events):
+        with patch.object(M,"NOW",M.dt.datetime(2026,12,3,0,tzinfo=M.dt.timezone.utc)):
+            return M.parse_eonet({"events":events})
+
+    def test_newest_observation_not_last_array_position(self):
+        row=self.event(geometry=[
+            {"date":"2026-12-02T10:00:00Z","type":"Point","coordinates":[10,20]},
+            {"date":"2026-12-01T10:00:00Z","type":"Point","coordinates":[30,40]}])
+        result=self.parse([row])[0]
+        self.assertEqual(result["x"],10)
+        self.assertEqual(result["observed_at"],"2026-12-02T10:00:00+00:00")
+
+    def test_multiple_categories_and_unknown_first(self):
+        row=self.event(categories=[{"id":"unknown"},{"id":"floods"},{"id":"landslides"}])
+        result=self.parse([row])[0]
+        self.assertEqual(result["k"],"flood")
+        self.assertEqual(result["categories"],["flood","landslide"])
+
+    def test_duplicate_identity(self):
+        row=self.event()
+        self.assertEqual(len(self.parse([row,row])),1)
+        with self.assertRaises(ValueError):
+            self.parse([row,{**row,"title":"conflicting title"}])
+
+    def test_bad_coordinates_and_time(self):
+        for geometry in (
+                {"date":"2026-12-02T03:00:00Z","type":"Point","coordinates":[181,20]},
+                {"date":"2026-12-02T03:00:00Z","type":"Point","coordinates":[True,20]},
+                {"date":"2026-12-04T03:00:00Z","type":"Point","coordinates":[10,20]},
+                {"date":"2026-12-02T03:00:00","type":"Point","coordinates":[10,20]}):
+            with self.subTest(geometry=geometry),self.assertRaises(ValueError):
+                self.parse([self.event(geometry=[geometry])])
+
+    def test_closed_and_missing_sources(self):
+        for row in (self.event(closed="2026-12-02T00:00:00Z"),
+                    self.event(sources=[])):
+            with self.assertRaises(ValueError):
+                self.parse([row])
+
+
 if __name__ == "__main__":
     unittest.main()
