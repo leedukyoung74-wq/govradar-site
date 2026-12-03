@@ -1,10 +1,11 @@
 import sys
 import tempfile
 import json
+import hashlib
 import unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"tools"))
-from wmm_local_diagnostic import diagnose, save_report, MODEL, REVIEWER
+from wmm_local_diagnostic import diagnose, save_report, package_identity, PACKAGE_FILES, MODEL, REVIEWER
 def listed(_): return {"models":[{"id":MODEL},{"id":REVIEWER}]}
 def smoke(_): return {"status":"LOCAL_SMOKE_PASS"}
 def review(_): return {"status":"FIXTURE_REVIEW_ADVISORY_PASS"}
@@ -46,3 +47,31 @@ class DiagnosticTests(unittest.TestCase):
             a=diagnose(reader=listed)
             a["run_id"]="../escape"
             with self.assertRaises(ValueError): save_report(a,folder)
+
+    def test_package_identity(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder)
+            files={}
+            for name in PACKAGE_FILES:
+                p=root/name
+                p.parent.mkdir(parents=True,exist_ok=True)
+                p.write_bytes(b"fixture")
+                files[name]=hashlib.sha256(b"fixture").hexdigest()
+            m={"schema":"WMM_DIAGNOSTIC_PACKAGE_V1","source_commit":"a"*40,
+               "installer":False,"native_queue_attached":False,"production_deployed":False,
+               "files":files}
+            mp=root/"manifest.json"
+            mp.write_text(json.dumps(m))
+            info=package_identity(root)
+            self.assertEqual(info["source_commit"],"a"*40)
+            self.assertEqual(info["package_files_checked"],10)
+            self.assertFalse(info["publisher_authenticated"])
+            (root/"README.txt").write_text("modified")
+            with self.assertRaises(ValueError): package_identity(root)
+            (root/"README.txt").write_bytes(b"fixture")
+            m["files"]["../escape"]="a"*64
+            mp.write_text(json.dumps(m))
+            with self.assertRaises(ValueError): package_identity(root)
+    def test_missing_manifest(self):
+        with tempfile.TemporaryDirectory() as folder:
+            with self.assertRaises(OSError): package_identity(folder)
