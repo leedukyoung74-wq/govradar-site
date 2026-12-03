@@ -79,5 +79,56 @@ class OverlayUnchangedSkipTests(unittest.TestCase):
                 x=json.loads((root/"src/i18n_data"/lang/(iso+".json")).read_text(encoding="utf-8"))
                 self.assertEqual(x["biz"][0]["why"],"Corrected dated business reason")
 
+    def test_same_day_second_cycle_accepts_a_genuine_new_fact(self):
+        # 07:00 and 13:30 country updates can share a date. Do not discard
+        # the later evidence just because a first update was already applied.
+        iso="KE"
+        day="2026-12-02"
+        fresh="2026-12-02 신규 공식 사업 공고 확인"
+        with tempfile.TemporaryDirectory() as t:
+            root=pathlib.Path(t)
+            target=root/"export/countries"/(iso+".json")
+            target.parent.mkdir(parents=True)
+            target.write_text(json.dumps({"iso":iso,"updated":day,
+                                          "summary":"이전 확인 내용"},ensure_ascii=False),encoding="utf-8")
+            row={"s":"New verified opportunity","l":"Prime minister",
+                 "a":["New policy"],"n":["Eligibility"],"b":["Opportunity"],
+                 "w":["Dated official evidence"],"t":["Buyer"]}
+            tr={lang:{iso:row.copy()} for lang in co.LANGS}
+            calls=[]
+            def fake_subproc(args,**kwargs):
+                calls.append(args)
+                if "country_import.py" in args[1]:
+                    d=json.loads(target.read_text(encoding="utf-8"))
+                    d["summary"]=fresh
+                    target.write_text(json.dumps(d,ensure_ascii=False),encoding="utf-8")
+                    return subprocess.CompletedProcess(args,0,stdout="KE ok 1\\n")
+                lang=args[2]
+                dst=root/"src/i18n_data"/lang/(iso+".json")
+                dst.parent.mkdir(parents=True,exist_ok=True)
+                dst.write_text(json.dumps(co.translated_record(row),ensure_ascii=False),encoding="utf-8")
+                return subprocess.CompletedProcess(args,0,stdout="")
+            with patch.object(co,"ROOT",str(root)),patch.object(co,"check_country",return_value=[]),patch.object(co.subprocess,"run",side_effect=fake_subproc):
+                verdict=co.apply_row(iso,{"summary":fresh,"asof":day},tr,day)
+            self.assertEqual(verdict,"APPLIED_LOCAL")
+            self.assertEqual(json.loads(target.read_text(encoding="utf-8"))["summary"],fresh)
+            self.assertEqual(len(calls),1+len(co.LANGS))
+
+    def test_strictly_newer_country_date_still_blocks_old_revision(self):
+        iso="KE"
+        with tempfile.TemporaryDirectory() as t:
+            root=pathlib.Path(t)
+            target=root/"export/countries"/(iso+".json")
+            target.parent.mkdir(parents=True)
+            original={"iso":iso,"updated":"2026-12-03","summary":"최신 공식자료"}
+            target.write_text(json.dumps(original,ensure_ascii=False),encoding="utf-8")
+            with patch.object(co,"ROOT",str(root)),patch.object(co,"check_country",return_value=[]),patch.object(co.subprocess,"run") as runner:
+                result=co.apply_row(iso,{"summary":"구형 자료","asof":"2026-12-02"},
+                                    {lang:{iso:{"s":"old","l":"old"}} for lang in co.LANGS},
+                                    "2026-12-02")
+            self.assertEqual(result,"SKIPPED_SAME_OR_NEWER")
+            runner.assert_not_called()
+            self.assertEqual(json.loads(target.read_text(encoding="utf-8")),original)
+
 if __name__=="__main__":
     unittest.main()
