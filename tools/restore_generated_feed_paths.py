@@ -13,15 +13,21 @@ def restore(root, generated, *, daily=False):
     if not isinstance(generated,str) or not re.fullmatch(r"[0-9a-f]{40}",generated):
         raise ValueError("invalid generated commit")
     def git(*args):
-        return subprocess.check_output(["git","-C",str(root),*args])
+        return subprocess.check_output(["git","--literal-pathspecs","-C",str(root),*args])
     def same(left,right,path):
-        rc=subprocess.run(["git","-C",str(root),"diff","--quiet",left,right,"--",path]).returncode
+        rc=subprocess.run(["git","--literal-pathspecs","-C",str(root),"diff","--quiet",left,right,"--",path]).returncode
         if rc not in (0,1):
             raise ValueError("cannot compare feed path")
         return rc==0
     if git("status","--porcelain","--untracked-files=no"):
         raise ValueError("data checkout has tracked changes")
-    base=git("rev-parse",generated+"^").decode().strip()
+    ancestry=git("rev-list","--parents","-n","1",generated).decode().split()
+    if len(ancestry)!=2 or ancestry[0]!=generated:
+        raise ValueError("generated commit must have exactly one parent")
+    base=ancestry[1]
+    if subprocess.run(["git","-C",str(root),"merge-base","--is-ancestor",base,"HEAD"]).returncode!=0:
+        raise ValueError("generated base is not an ancestor of current checkout")
+    untracked=set(git("ls-files","--others","-z","--","feeds/").split(b"\0"))
     changed=git("diff","--no-renames","--name-only","-z",base,generated,"--","feeds/").split(b"\0")
     planned=[]
     conflicts=[]
@@ -37,6 +43,13 @@ def restore(root, generated, *, daily=False):
         if not same(base,"HEAD",path):
             conflicts.append(path)
         else:
+            raw_path=path.encode("utf-8")
+            if any(other and (other==raw_path or other.startswith(raw_path+b"/") or raw_path.startswith(other+b"/")) for other in untracked):
+                conflicts.append(path)
+                continue
+            if any(parent.is_symlink() for parent in (root/path).parents if parent!=root and root in parent.parents):
+                conflicts.append(path)
+                continue
             planned.append(path)
     if conflicts:
         raise ValueError("concurrent generated feed conflict: "+", ".join(conflicts))
