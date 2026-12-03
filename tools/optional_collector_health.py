@@ -23,7 +23,34 @@ PROVIDER_FEEDS = {
 }
 
 
-def source_states(data_root):
+MAX_COLLECTION_AGE_SECONDS = 48 * 3600
+KST = dt.timezone(dt.timedelta(hours=9))
+PROVIDER_IDS = {group + "." + name for group, (_, _, names) in PROVIDER_FEEDS.items()
+                for name in names}
+
+
+def collection_clock(info, group, now):
+    """Age of the last reported successful collection, not underlying event age."""
+    raw = info.get("last_ok" if group == "official" else "at") if isinstance(info, dict) else None
+    if not isinstance(raw, str):
+        return {"status":"UNKNOWN","last_success_utc":None,"age_seconds":None}
+    try:
+        stamp = dt.datetime.fromisoformat(raw.replace("Z", "+00:00"))
+        if stamp.tzinfo is None:
+            if group != "official":
+                raise ValueError("timezone required")
+            stamp = stamp.replace(tzinfo=KST)
+        stamp = stamp.astimezone(dt.timezone.utc)
+        if stamp > now:
+            raise ValueError("future collection")
+        age = int((now - stamp).total_seconds())
+    except (ValueError, OverflowError):
+        return {"status":"UNKNOWN","last_success_utc":None,"age_seconds":None}
+    status = "STALE" if age > MAX_COLLECTION_AGE_SECONDS else "WITHIN_AGE_LIMIT"
+    return {"status":status,"last_success_utc":stamp.isoformat(),"age_seconds":age}
+
+
+def source_observations(data_root, now):
     if data_root is None:
         return {}
     base = Path(data_root)
@@ -37,14 +64,20 @@ def source_states(data_root):
         for name in sources:
             info = rows.get(name) if isinstance(rows, dict) else None
             ok = info.get("ok") if isinstance(info, dict) else None
-            result[group + "." + name] = (
-                "PASS" if ok is True else
-                "FAIL" if ok is False else "NOT_REPORTED"
-            )
+            result[group + "." + name] = {"flag": ("PASS" if ok is True else
+                "FAIL" if ok is False else "NOT_REPORTED"), **collection_clock(info, group, now)}
     return result
 
 
-def report(raw, data_root=None):
+def source_states(data_root):
+    return {k:v["flag"] for k,v in source_observations(data_root,dt.datetime.now(dt.timezone.utc)).items()}
+
+
+def report(raw, data_root=None, *, now=None):
+    now = now if now is not None else dt.datetime.now(dt.timezone.utc)
+    if not isinstance(now,dt.datetime) or now.tzinfo is None or now.utcoffset() is None:
+        raise ValueError("aware audit clock required")
+    now = now.astimezone(dt.timezone.utc)
     seen = {}
     invalid = False
     for line in raw.splitlines():
@@ -59,7 +92,13 @@ def report(raw, data_root=None):
         seen[name] = status
     missing = [k for k in EXPECTED if k not in seen]
     failed = [k for k in EXPECTED if seen.get(k) == "FAIL"]
-    upstream = source_states(data_root)
+    observations = source_observations(data_root,now)
+    upstream = {k:v["flag"] for k,v in observations.items()}
+    freshness = {k:{f:v[f] for f in ("status","last_success_utc","age_seconds")} for k,v in observations.items()}
+    stale = sorted(k for k,v in freshness.items() if v["status"]=="STALE")
+    unknown = sorted(k for k,v in freshness.items() if v["status"]=="UNKNOWN")
+    clock_state = ("UNKNOWN" if set(freshness)!=PROVIDER_IDS or unknown else
+                   "STALE" if stale else "WITHIN_AGE_LIMIT")
     upstream_fail = [k for k, v in upstream.items() if v == "FAIL"]
     upstream_unknown = [k for k, v in upstream.items() if v == "NOT_REPORTED"]
     complete = len(upstream) == 16 and not upstream_unknown
@@ -69,7 +108,13 @@ def report(raw, data_root=None):
         "schema_version": 2,
         "scope": "PROCESS_EXIT_AND_PROVIDER_OK_FLAG_ONLY",
         "state": state,
-        "checked_at_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "checked_at_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "collection_clock_state": clock_state,
+        "collection_clock_max_age_seconds": MAX_COLLECTION_AGE_SECONDS,
+        "provider_collection_clock": freshness,
+        "stale_collection_sources": stale,
+        "unknown_collection_clock_sources": unknown,
+        "collection_clock_is_not_event_freshness": True,
         "results": {k: seen.get(k, "NOT_RUN") for k in EXPECTED},
         "failed_collectors": failed,
         "not_run_collectors": missing,
@@ -113,6 +158,10 @@ def main(args):
                 fp.write("\n| Official data source | Returned ok flag |\n|---|---|\n")
                 for name, state in value["provider_status_only"].items():
                     fp.write(f"| {name} | {state} |\n")
+                fp.write("\nCollection clock (reported last success, 48h policy): " + value["collection_clock_state"] + "\n\n")
+                fp.write("| Source | Collection clock | Age seconds |\n|---|---|---|\n")
+                for name, clock in value["provider_collection_clock"].items():
+                    fp.write(f"| {name} | {clock['status']} | {clock['age_seconds']} |\n")
                 fp.write("\nProcess success and provider flags do **not** prove source freshness, individual notice validity or public CDN readback.\n")
         return 0
     if args[:1] == ["gate"] and len(args) == 2:
@@ -121,11 +170,11 @@ def main(args):
         except (OSError, UnicodeError, ValueError):
             print("BLOCKED: collector status artifact missing or invalid")
             return 1
-        if (value.get("state") == "PASS"
+        if (isinstance(value,dict) and value.get("state") == "PASS"
             and set(value.get("results", {})) == set(EXPECTED)
             and all(value["results"][k] == "PASS" for k in EXPECTED)
             and value.get("provider_status_complete") is True
-            and len(value.get("provider_status_only") or {}) == 16
+            and set(value.get("provider_status_only") or {}) == PROVIDER_IDS
             and all(v == "PASS" for v in value["provider_status_only"].values())):
             print("PASS: six subprocesses and sixteen provider flags; source freshness is a separate check")
             return 0
