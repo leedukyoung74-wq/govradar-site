@@ -10,22 +10,22 @@
     "total": 216,
     "sovereign": 193,
     "special_regions": 23,
-    "country_candidates": 135,
+    "country_candidates": 141,
     "region_candidates": 2,
     "connector_verified": 0
   },
   "states": {
     "ACCESS_HOLD": 21,
     "PRIOR_LIST_READBACK": 32,
-    "LIST_READBACK": 10,
-    "PARTIAL_LIST_READBACK": 6,
+    "LIST_READBACK": 14,
+    "PARTIAL_LIST_READBACK": 7,
     "HISTORICAL_2014_ONLY": 6,
-    "NOT_RESEARCHED": 46,
+    "HISTORICAL_REGISTER_HOLD": 9,
+    "NOT_RESEARCHED": 38,
     "DATE_OR_VERSION_REVIEW": 10,
     "DISCOVERED": 38,
-    "PARTIAL_ROUTE": 24,
+    "PARTIAL_ROUTE": 25,
     "NATIONAL_REGISTER_UNRESOLVED": 5,
-    "HISTORICAL_REGISTER_HOLD": 7,
     "AUTHORITY_ONLY": 4,
     "PARENT_ROUTE_LEAD": 7
   },
@@ -232,14 +232,21 @@
       "name_ko": "코모로",
       "name_en": "Comoros",
       "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
-      "batch": null,
-      "evidence_ref": null,
+      "source_urls": [
+        "https://banque-comores.km/page/show/etablissements-de-credit",
+        "https://banque-comores.km/page/show/textes-reglementaires",
+        "https://banque-comores.km/article/show/communique-du-8-decembre-2025"
+      ],
+      "evidence_status": "HISTORICAL_REGISTER_HOLD",
+      "batch": 16,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Banking overview dated 2023-01-19 shows four banks and three decentralized finance institutions; includes 2012 historical statistics. Current list unresolved. Regulator says no offshore bank licence granted in regulatory notice; warning titled 2025-12-08 posted 2026-02-24 reiterates need for BCC authorization. Preserve event and publication dates; reject self-claimed offshore authority absent regulator proof.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null
     },
     {
       "id": "CG",
@@ -263,15 +270,21 @@
       "kind": "sovereign",
       "name_ko": "콩고-킨샤사",
       "name_en": "Congo - Kinshasa",
-      "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
-      "batch": null,
-      "evidence_ref": null,
+      "candidate": true,
+      "source_urls": [
+        "https://www.bcc.cd/intermediaires-financiers/banques-agreees",
+        "https://www.bcc.cd/intermediaires-financiers/banques-radiees"
+      ],
+      "evidence_status": "LIST_READBACK",
+      "batch": 16,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Direct official licensed list 16 rows; MEGABANK and Equity BCDC missing or blank authorization fields. Revoked list 19 rows includes duplicate African Trade Bank displayed name/acronym/address (links 24 and 25); do not assume 19 unique legal entities or merge without identifier evidence. Source as-of unknown.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null
     },
     {
       "id": "CI",
@@ -297,15 +310,20 @@
       "kind": "sovereign",
       "name_ko": "지부티",
       "name_en": "Djibouti",
-      "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
-      "batch": null,
-      "evidence_ref": null,
+      "candidate": true,
+      "source_urls": [
+        "https://banque-centrale.dj/les-etablissements-agrees/"
+      ],
+      "evidence_status": "LIST_READBACK",
+      "batch": 16,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Direct official list 10 conventional banks, 3 Islamic banks, 1 Islamic window, 2 e-money issuers, 3 specialist financial institutions, 4 microfinance entries in viewed sections. Window not necessarily separate legal entity. Capital MFdj means millions of DJF; locale-specific decimal/group separator preserved. Creation year not licence issuance date. As-of unknown.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null
     },
     {
       "id": "EG",
@@ -463,15 +481,21 @@
       "kind": "sovereign",
       "name_ko": "기니",
       "name_en": "Guinea",
-      "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
-      "batch": null,
-      "evidence_ref": null,
+      "candidate": true,
+      "source_urls": [
+        "https://www.bcrg-guinee.org/liste-et-coordonnees-des-banques-agreees-en-republique-de-guinee/",
+        "https://www.bcrg-guinee.org/missions/supervision/banques/"
+      ],
+      "evidence_status": "PARTIAL_ROUTE",
+      "batch": 16,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Official named licence-list landing reached, body no readable list and image link resolved to regulator logo only. Sector overview says 16 active banks, date not established; do not assume current count. Current individual list pending.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null
     },
     {
       "id": "GW",
@@ -624,15 +648,20 @@
       "kind": "sovereign",
       "name_ko": "모리타니",
       "name_en": "Mauritania",
-      "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
-      "batch": null,
-      "evidence_ref": null,
+      "candidate": true,
+      "source_urls": [
+        "https://fintech.bcm.mr/fr/list-acteur/"
+      ],
+      "evidence_status": "PARTIAL_LIST_READBACK",
+      "batch": 16,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Official central bank fintech ecosystem directory describes 17 banks, including 7 Islamic and 3 majority foreign-owned; categories may overlap. This is a market participant directory, not licence register; date unknown. No independent current licence verification.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null
     },
     {
       "id": "MU",
@@ -674,14 +703,20 @@
       "name_ko": "모잠비크",
       "name_en": "Mozambique",
       "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
-      "batch": null,
-      "evidence_ref": null,
+      "source_urls": [
+        "https://www.bancomoc.mz/en/areas-of-expertise/licensing/licensing-of-institutions/",
+        "https://www.bancomoc.mz/media/zuvbi1t4/rela%C3%A7%C3%A3o-das-icsf-em-funcionamento_janeiro_2025.xls"
+      ],
+      "evidence_status": "HISTORICAL_REGISTER_HOLD",
+      "batch": 16,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Latest list shown on inspected page is January 2025, posted 2025-04-14; XLS click not accessible in research tool. No rows examined. Current list unresolved. Separate October 2026 credit institution statistical summary is not licensing evidence.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null
     },
     {
       "id": "NA",
@@ -764,15 +799,21 @@
       "kind": "sovereign",
       "name_ko": "상투메 프린시페",
       "name_en": "São Tomé & Príncipe",
-      "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
-      "batch": null,
-      "evidence_ref": null,
+      "candidate": true,
+      "source_urls": [
+        "https://www.bcstp.st/Upload/New_DOC/Lista%20de%20Institui%C3%A7%C3%B5es%20Autorizadas.pdf",
+        "https://www.bcstp.st/Instituicoes_Financeiras.aspx"
+      ],
+      "evidence_status": "LIST_READBACK",
+      "batch": 16,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Official one-page PDF text and page screenshot match: 5 banks, 2 insurers, 2 payment system operators, 2 payment service providers, 2 microfinance institutions, 2 FX houses = 15 entries. No visible effective date, licence IDs absent. Do not infer date from crawl metadata.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null
     },
     {
       "id": "SN",
@@ -841,15 +882,21 @@
       "kind": "sovereign",
       "name_ko": "소말리아",
       "name_en": "Somalia",
-      "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
-      "batch": null,
-      "evidence_ref": null,
+      "candidate": true,
+      "source_urls": [
+        "https://centralbank.gov.so/licensed-banks/",
+        "https://centralbank.gov.so/"
+      ],
+      "evidence_status": "LIST_READBACK",
+      "batch": 16,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "15 bank cards match official headline count of 15. Names largely logo-based in rendered text; raw domain strings include www.salaambank.soo and wwww.ziraatkatilim.so. Do not autocorrect or automatically fetch unverified domains. No SO-SL jurisdiction conclusions. Current individual licence IDs and dates not verified.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null
     },
     {
       "id": "ZA",
@@ -3995,7 +4042,7 @@
       "publish_allowed": false
     }
   ],
-  "revision": 5,
-  "last_batch": 15,
-  "previous_blob": "7dde238573502dfb4ba92ff308ac1cc6d75705b8"
+  "revision": 6,
+  "last_batch": 16,
+  "previous_blob": "712533d8393d6b05aac662a9aa8ce0a04083944d"
 }
