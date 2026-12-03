@@ -10,22 +10,22 @@
     "total": 216,
     "sovereign": 193,
     "special_regions": 23,
-    "country_candidates": 127,
+    "country_candidates": 135,
     "region_candidates": 2,
     "connector_verified": 0
   },
   "states": {
-    "ACCESS_HOLD": 20,
-    "NOT_RESEARCHED": 54,
+    "ACCESS_HOLD": 21,
     "PRIOR_LIST_READBACK": 32,
+    "LIST_READBACK": 10,
+    "PARTIAL_LIST_READBACK": 6,
     "HISTORICAL_2014_ONLY": 6,
-    "DATE_OR_VERSION_REVIEW": 9,
+    "NOT_RESEARCHED": 46,
+    "DATE_OR_VERSION_REVIEW": 10,
     "DISCOVERED": 38,
-    "PARTIAL_ROUTE": 23,
-    "PARTIAL_LIST_READBACK": 4,
+    "PARTIAL_ROUTE": 24,
     "NATIONAL_REGISTER_UNRESOLVED": 5,
     "HISTORICAL_REGISTER_HOLD": 7,
-    "LIST_READBACK": 7,
     "AUTHORITY_ONLY": 4,
     "PARENT_ROUTE_LEAD": 7
   },
@@ -62,15 +62,21 @@
       "kind": "sovereign",
       "name_ko": "앙골라",
       "name_en": "Angola",
-      "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
-      "batch": null,
-      "evidence_ref": null,
+      "candidate": true,
+      "source_urls": [
+        "https://www.bna.ao/Supervisao/Instituicoes-Financeiras-Autorizadas/Bancarias.aspx",
+        "https://pontosdeacesso.bna.ao/"
+      ],
+      "evidence_status": "ACCESS_HOLD",
+      "batch": 15,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Official authorized banks route renders zero readable lines. Financial access-point map displayed 6092 results across branches, agents and ATMs; NOT bank count, and open/closed map labels not licence status. Acquisition of Standard Chartered Angola confirmed by Access Bank https://www.accessbankplc.com/media/news/access-bank-plc-completes-the-acquisition-of-standard-chartered-bank-angola-s-a-and-standard-charter . Current full licence list unresolved.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null
     },
     {
       "id": "BJ",
@@ -134,30 +140,40 @@
       "kind": "sovereign",
       "name_ko": "부룬디",
       "name_en": "Burundi",
-      "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
-      "batch": null,
-      "evidence_ref": null,
+      "candidate": true,
+      "source_urls": [
+        "https://www.brb.bi/node/119"
+      ],
+      "evidence_status": "LIST_READBACK",
+      "batch": 15,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Direct official HTML commercial bank section numbered 1–15; central bank and separate financial establishment section excluded. Bedrock Financial Bank licence date displayed 18/11/2024. No page as-of date established; exclude personal officers and contact details.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null
     },
     {
       "id": "CV",
       "kind": "sovereign",
       "name_ko": "카보베르데",
       "name_en": "Cape Verde",
-      "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
-      "batch": null,
-      "evidence_ref": null,
+      "candidate": true,
+      "source_urls": [
+        "https://www.bcv.cv/pt/Supervisao/Institui%C3%A7%C3%B5es%20Financeiras%20Supervisionadas/Enderecos%20dos%20Bancos/Paginas/EnderecosFAQs.aspx"
+      ],
+      "evidence_status": "PARTIAL_LIST_READBACK",
+      "batch": 15,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Direct HTML sample BFI Bank former names and licence scope conversion to general bank in June 2021; Banco Interatlantico renamed Caixa Geral de Depositos Cabo Verde on 2026-09-02 per regulator. Preserve name history, not independent duplicate entity. Mixed bank and asset manager directory; no complete count. Exclude personal directors.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null
     },
     {
       "id": "CM",
@@ -369,15 +385,22 @@
       "kind": "sovereign",
       "name_ko": "에티오피아",
       "name_en": "Ethiopia",
-      "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
-      "batch": null,
-      "evidence_ref": null,
+      "candidate": true,
+      "source_urls": [
+        "https://nbe.gov.et/financial-institutions/",
+        "https://nbe.gov.et/financial-institutions/banks/",
+        "https://nbe.gov.et/mta/"
+      ],
+      "evidence_status": "PARTIAL_LIST_READBACK",
+      "batch": 15,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Official sector index shows 32 banks,18 insurers,55 microfinance,6 capital goods finance/lease,27 payment issuers/operators. Direct first bank page six named entries with unlabeled numeric/date fields, not safe to infer licence IDs; Unknown placeholders retain null. Full pagination and as-of not confirmed. Separate dated 2026-09-16 remittance authorization list is not bank registry.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null
     },
     {
       "id": "GA",
@@ -401,15 +424,20 @@
       "kind": "sovereign",
       "name_ko": "감비아",
       "name_en": "Gambia",
-      "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
-      "batch": null,
-      "evidence_ref": null,
+      "candidate": true,
+      "source_urls": [
+        "https://www.cbg.gm/list-of-licensed-banks"
+      ],
+      "evidence_status": "LIST_READBACK",
+      "batch": 15,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Direct HTML 11 commercial bank entries with Active label. Date unspecified. Some links HTTP; do not blindly trust or fetch insecure endpoints. Exclude personal managers. Active on source is not transaction eligibility or current solvency guarantee.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null
     },
     {
       "id": "GH",
@@ -508,15 +536,20 @@
       "kind": "sovereign",
       "name_ko": "라이베리아",
       "name_en": "Liberia",
-      "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
-      "batch": null,
-      "evidence_ref": null,
+      "candidate": true,
+      "source_urls": [
+        "https://cbl.org.lr/general/commercial-banks-liberia-information"
+      ],
+      "evidence_status": "LIST_READBACK",
+      "batch": 15,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Direct HTML 10 commercial bank rows including First Atlantic Bank Liberia Limited dated 2026-07-20 in mixed Date of License/Establishment column; event type cannot be inferred as licence issuance. Name-change notice linked. Source as-of unspecified; omit named employees.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null
     },
     {
       "id": "LY",
@@ -765,30 +798,43 @@
       "kind": "sovereign",
       "name_ko": "세이셸",
       "name_en": "Seychelles",
-      "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
-      "batch": null,
-      "evidence_ref": null,
+      "candidate": true,
+      "source_urls": [
+        "https://www.cbs.sc/Financial/CommercialBanks.html",
+        "https://www.cbs.sc/HBLFAQ.html",
+        "https://cbs.sc/Publications/ComparativeBankCharges.html"
+      ],
+      "evidence_status": "PARTIAL_ROUTE",
+      "batch": 15,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Direct commercial list only template placeholders, no count. Official FAQ confirms closure/licence revocation cases for Habib Bank Seychelles branch and SBM Bank Seychelles Limited. Comparative charges period 2026-10-01 to 2026-12-31 not full licensing evidence. Do not interpret template variables as actual names.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null
     },
     {
       "id": "SL",
       "kind": "sovereign",
       "name_ko": "시에라리온",
       "name_en": "Sierra Leone",
-      "candidate": false,
-      "source_urls": [],
-      "evidence_status": "NOT_RESEARCHED",
-      "batch": null,
-      "evidence_ref": null,
+      "candidate": true,
+      "source_urls": [
+        "https://bsl.gov.sl/Banking_Supervision.html",
+        "https://bsl.gov.sl/COMMERCIAL%20BANKS.pdf"
+      ],
+      "evidence_status": "DATE_OR_VERSION_REVIEW",
+      "batch": 15,
+      "evidence_ref": "https://github.com/leedukyoung74-wq/govradar-site/issues/491",
       "connector_verified": false,
       "licence_completeness_verified": false,
       "commercial_reuse_verified": false,
-      "publish_allowed": false
+      "publish_allowed": false,
+      "notes": "Official supervision overview reports 14 commercial banks; both PDF pages visually checked, 14 rows include Union Trust Bank and Standard Chartered. Reuters 2026-06-18 reports UTB closure https://www.reuters.com/world/africa/sierra-leone-closes-only-privately-owned-indigenous-bank-2026-06-18/ ; obtain regulator decision before final status. Access Bank official acquisition announcement confirms SC Sierra Leone acquisition in 2024 https://www.accessbankplc.com/media/news/access-bank-plc-completes-the-acquisition-of-standard-chartered-bank-angola-s-a-and-standard-charter ; acquisition alone not proof legal licence revoked. Do not claim 14 current active banks or infer new total.",
+      "reviewed_on": "2026-12-03",
+      "source_as_of": null
     },
     {
       "id": "SO",
@@ -3949,7 +3995,7 @@
       "publish_allowed": false
     }
   ],
-  "revision": 4,
-  "last_batch": 14,
-  "previous_blob": "c1c0d104d07cc18fdd700bc78d11ebf05102bede"
+  "revision": 5,
+  "last_batch": 15,
+  "previous_blob": "7dde238573502dfb4ba92ff308ac1cc6d75705b8"
 }
