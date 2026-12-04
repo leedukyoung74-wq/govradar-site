@@ -1,0 +1,13 @@
+# Timer-only (main). 무료 자동 게시 — Claude 예약 게시 작업 대체 (2026-12-05 제안, 대표 승인 필요).
+# 로직은 src/.github/workflows/publish.yml 에만 있다. 이 파일은 시각과 비밀값 전달만 한다.
+name: Publish timer (free)
+on:
+  schedule:
+    - cron: "37 4 * * *"   # 13:37 KST
+    - cron: "37 9 * * *"   # 18:37 KST
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  publish:
+    uses: leedukyoung74-wq/govradar-site/.github/workflows/publish.yml@src
+    secrets: { GR_MASTER_KEY: "${{ secrets.GR_MASTER_KEY }}" }
