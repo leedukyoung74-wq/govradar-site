@@ -1,107 +1,7 @@
 {
  "note": "Titles translated by Claude for GOV RADAR (not an official translation). Key = original title as in feeds/today.json.",
- "updated": "2026-12-01T22:24Z",
+ "updated": "2026-12-04T22:24Z",
  "items": {
-  "26Т-813_42120000-6 – Насоси та компресори (Комплект газоперекачувального обладнання на базі поршневого компресора з приводом від газопоршнев": {
-   "ko": "26Т-813_42120000-6 – 펌프 및 압축기 (가스피스톤 구동 왕복동 압축기 기반 가스 압송 설비 세트",
-   "en": "26Т-813_42120000-6 – Pumps and compressors (Set of gas pumping equipment based on a piston compressor driven by a gas-piston",
-   "es": "26Т-813_42120000-6 – Bombas y compresores (Conjunto de equipos de bombeo de gas basado en un compresor de pistón accionado por un motor de gas de pistón",
-   "fr": "26Т-813_42120000-6 – Pompes et compresseurs (Ensemble d'équipements de pompage de gaz à base d'un compresseur à piston entraîné par un moteur à gaz à piston",
-   "ar": "26Т-813_42120000-6 – مضخات وضواغط (مجموعة معدات ضخ الغاز تعتمد على ضاغط مكبسي يُدار بمحرك غاز مكبسي",
-   "vi": "26Т-813_42120000-6 – Máy bơm và máy nén (Bộ thiết bị bơm khí dựa trên máy nén piston dẫn động bằng động cơ khí piston",
-   "id": "26Т-813_42120000-6 – Pompa dan kompresor (Set peralatan pemompaan gas berbasis kompresor piston yang digerakkan oleh mesin gas piston",
-   "src": "uk"
-  },
-  "Road construction works – I/45 Krnov - západní obchvat": {
-   "ko": "도로 건설 공사 – I/45 크르노프 서부 우회도로",
-   "en": "Road construction works – I/45 Krnov - western bypass",
-   "es": "Obras de construcción de carreteras – I/45 Krnov - variante oeste",
-   "fr": "Travaux de construction routière – I/45 Krnov - contournement ouest",
-   "ar": "أعمال إنشاء الطرق – I/45 كرنوف - الطريق الالتفافي الغربي",
-   "vi": "Công trình xây dựng đường – I/45 Krnov - đường tránh phía tây",
-   "id": "Pekerjaan konstruksi jalan – I/45 Krnov - jalan lingkar barat",
-   "src": "cs"
-  },
-  "SUPPLY, DELIVERY AND INSTALLATION OF PRINTING MACHINE": {
-   "ko": "인쇄기 공급·납품 및 설치",
-   "en": "SUPPLY, DELIVERY AND INSTALLATION OF PRINTING MACHINE",
-   "es": "Suministro, entrega e instalación de máquina de impresión",
-   "fr": "Fourniture, livraison et installation de machine d'impression",
-   "ar": "توريد وتسليم وتركيب آلة طباعة",
-   "vi": "Cung cấp, giao hàng và lắp đặt máy in",
-   "id": "Pengadaan, pengiriman dan pemasangan mesin cetak",
-   "src": "en"
-  },
-  "Réalisation de 38 forages à but d'approvisionnement en eau pour la lutte contre les feux en forêt.": {
-   "ko": "산불 진화용 급수를 위한 관정 38곳 굴착",
-   "en": "Drilling of 38 boreholes for water supply for forest firefighting.",
-   "es": "Perforación de 38 pozos para el abastecimiento de agua para la lucha contra incendios forestales.",
-   "fr": "Réalisation de 38 forages à but d'approvisionnement en eau pour la lutte contre les feux en forêt.",
-   "ar": "حفر 38 بئرًا لتوفير المياه لمكافحة حرائق الغابات.",
-   "vi": "Khoan 38 giếng cấp nước phục vụ chữa cháy rừng.",
-   "id": "Pengeboran 38 sumur untuk pasokan air pemadaman kebakaran hutan.",
-   "src": "fr"
-  },
-  "Hiring of Consultant Firm for the Establishment of Digital Content HUB": {
-   "ko": "디지털 콘텐츠 허브 구축을 위한 컨설팅 업체 선정",
-   "en": "Hiring of Consultant Firm for the Establishment of Digital Content HUB",
-   "es": "Contratación de firma consultora para el establecimiento de un HUB de contenidos digitales",
-   "fr": "Recrutement d'un cabinet de conseil pour la mise en place d'un HUB de contenus numériques",
-   "ar": "التعاقد مع شركة استشارية لإنشاء مركز للمحتوى الرقمي",
-   "vi": "Thuê công ty tư vấn thành lập Trung tâm (HUB) nội dung số",
-   "id": "Pengadaan firma konsultan untuk pembentukan HUB Konten Digital",
-   "src": "en"
-  },
-  "Maintenance of road through Piloting of Performance Based Maintenance Contract (PBMC) of Wangdue Zam to Chuserbu (76.3Km) and Lawala to Phob": {
-   "ko": "성과기반 유지관리계약(PBMC) 시범 시행을 통한 도로 유지관리: 왕디 잠~추서부(76.3km) 및 라왈라~Phob",
-   "en": "Maintenance of road through Piloting of Performance Based Maintenance Contract (PBMC) of Wangdue Zam to Chuserbu (76.3Km) and Lawala to Phob",
-   "es": "Mantenimiento de carretera mediante contrato piloto de mantenimiento por desempeño (PBMC) de Wangdue Zam a Chuserbu (76,3 km) y de Lawala a Phob",
-   "fr": "Entretien routier par contrat pilote d'entretien basé sur la performance (PBMC) de Wangdue Zam à Chuserbu (76,3 km) et de Lawala à Phob",
-   "ar": "صيانة الطريق من خلال تجربة عقد الصيانة القائم على الأداء (PBMC) من Wangdue Zam إلى Chuserbu (76.3 كم) ومن Lawala إلى Phob",
-   "vi": "Bảo trì đường thông qua thí điểm hợp đồng bảo trì dựa trên kết quả (PBMC) từ Wangdue Zam đến Chuserbu (76,3 km) và từ Lawala đến Phob",
-   "id": "Pemeliharaan jalan melalui uji coba Kontrak Pemeliharaan Berbasis Kinerja (PBMC) dari Wangdue Zam ke Chuserbu (76,3 km) dan Lawala ke Phob",
-   "src": "en"
-  },
-  "Solarization of Existing Drinking Water Supply Schemes in District Khyber": {
-   "ko": "카이버 지구 기존 식수 공급 시설 태양광 전환",
-   "en": "Solarization of Existing Drinking Water Supply Schemes in District Khyber",
-   "es": "Solarización de los sistemas existentes de abastecimiento de agua potable en el distrito de Khyber",
-   "fr": "Solarisation des systèmes existants d'approvisionnement en eau potable dans le district de Khyber",
-   "ar": "تحويل أنظمة إمدادات مياه الشرب القائمة إلى الطاقة الشمسية في منطقة خيبر",
-   "vi": "Chuyển đổi sang năng lượng mặt trời các hệ thống cấp nước sinh hoạt hiện có tại huyện Khyber",
-   "id": "Solarisasi Skema Penyediaan Air Minum yang Ada di Distrik Khyber",
-   "src": "en"
-  },
-  "NEPRO Four": {
-   "ko": "NEPRO Four",
-   "en": "NEPRO Four",
-   "es": "NEPRO Four",
-   "fr": "NEPRO Four",
-   "ar": "NEPRO Four",
-   "vi": "NEPRO Four",
-   "id": "NEPRO Four",
-   "src": "en"
-  },
-  "Underground railway station – I.D pražského metra – stanice Libuš včetně dokončení tunelu (ND) – LI – stavební část": {
-   "ko": "지하철역 – 프라하 지하철 D선 1구간 – 리부시역(터널 완공 포함, ND) – LI – 토목·건축 부문",
-   "en": "Underground railway station – Prague Metro Line D, section I – Libuš station including tunnel completion (ND) – LI – construction part",
-   "es": "Estación de metro – Línea D del metro de Praga, tramo I – estación Libuš, incluida la finalización del túnel (ND) – LI – parte de obra civil",
-   "fr": "Station de métro – Ligne D du métro de Prague, section I – station Libuš, y compris l’achèvement du tunnel (ND) – LI – partie construction",
-   "ar": "محطة مترو أنفاق – الخط D لمترو براغ، القسم I – محطة Libuš بما في ذلك استكمال النفق (ND) – LI – الجزء الإنشائي",
-   "vi": "Ga tàu điện ngầm – Tuyến D metro Praha, đoạn I – ga Libuš bao gồm hoàn thiện đường hầm (ND) – LI – phần xây dựng",
-   "id": "Stasiun kereta bawah tanah – Jalur D Metro Praha, seksi I – stasiun Libuš termasuk penyelesaian terowongan (ND) – LI – bagian konstruksi",
-   "src": "cs"
-  },
-  "Електрична енергія": {
-   "ko": "전력",
-   "en": "Electricity",
-   "es": "Energía eléctrica",
-   "fr": "Énergie électrique",
-   "ar": "الطاقة الكهربائية",
-   "vi": "Điện năng",
-   "id": "Energi listrik",
-   "src": "uk"
-  },
   "Services for Logistical & Facilitation: Four Consultative Workshops / Meeting: Logistical and Facilitation Services for activity 1.6.1": {
    "ko": "물류·진행 지원 용역: 자문 워크숍/회의 4회 – 활동 1.6.1 물류 및 진행 지원 용역",
    "en": "Services for Logistical & Facilitation: Four Consultative Workshops / Meeting: Logistical and Facilitation Services for activity 1.6.1",
@@ -710,6 +610,106 @@
    "ar": "CASE HYD AMP 7.250 (مصدر وحيد)",
    "vi": "CASE HYD AMP 7.250 (NGUỒN DUY NHẤT)",
    "id": "CASE HYD AMP 7.250 (SUMBER TUNGGAL)",
+   "src": "en"
+  },
+  "Motorway construction works – D55, 5506 Napajedla - Babice": {
+   "ko": "고속도로 건설공사 – D55, 5506 나파예들라 - 바비체",
+   "en": "Motorway construction works – D55, 5506 Napajedla - Babice",
+   "es": "Obras de construcción de autopista – D55, 5506 Napajedla - Babice",
+   "fr": "Travaux de construction d'autoroute – D55, 5506 Napajedla - Babice",
+   "ar": "أعمال إنشاء طريق سريع – D55، 5506 Napajedla - Babice",
+   "vi": "Công trình xây dựng đường cao tốc – D55, 5506 Napajedla - Babice",
+   "id": "Pekerjaan konstruksi jalan tol – D55, 5506 Napajedla - Babice",
+   "src": "en"
+  },
+  "27Т-136_09310000-5 Електрична енергія (Електрична енергія)\n": {
+   "ko": "27Т-136_09310000-5 전력 (전력)",
+   "en": "27Т-136_09310000-5 Electricity (Electricity)",
+   "es": "27Т-136_09310000-5 Energía eléctrica (Energía eléctrica)",
+   "fr": "27Т-136_09310000-5 Électricité (Électricité)",
+   "ar": "27Т-136_09310000-5 الطاقة الكهربائية (الطاقة الكهربائية)",
+   "vi": "27Т-136_09310000-5 Điện năng (Điện năng)",
+   "id": "27Т-136_09310000-5 Energi listrik (Energi listrik)",
+   "src": "uk"
+  },
+  "15--STAY ASSEMBLY,ENGINE W": {
+   "ko": "15--지지대 조립체, 엔진 W",
+   "en": "15--STAY ASSEMBLY,ENGINE W",
+   "es": "15--Conjunto de tirante, motor W",
+   "fr": "15--Ensemble de hauban, moteur W",
+   "ar": "15--مجموعة دعامة، محرك W",
+   "vi": "15--Cụm thanh giằng, động cơ W",
+   "id": "15--Rakitan penyangga, mesin W",
+   "src": "en"
+  },
+  "Occupational clothing, special workwear and accessories – Pólók beszerzése": {
+   "ko": "작업복, 특수 작업복 및 부속품 – 티셔츠 구매",
+   "en": "Occupational clothing, special workwear and accessories – Pólók beszerzése",
+   "es": "Ropa de trabajo, ropa de trabajo especial y accesorios – Adquisición de camisetas",
+   "fr": "Vêtements professionnels, vêtements de travail spéciaux et accessoires – Achat de t-shirts",
+   "ar": "ملابس العمل وملابس العمل الخاصة والإكسسوارات – شراء قمصان تي شيرت",
+   "vi": "Quần áo bảo hộ lao động, đồ bảo hộ chuyên dụng và phụ kiện – Mua sắm áo phông",
+   "id": "Pakaian kerja, pakaian kerja khusus dan aksesori – Pengadaan kaus",
+   "src": "en"
+  },
+  "Electronic Payment Services 2027-2031": {
+   "ko": "전자결제 서비스 2027-2031",
+   "en": "Electronic Payment Services 2027-2031",
+   "es": "Servicios de pago electrónico 2027-2031",
+   "fr": "Services de paiement électronique 2027-2031",
+   "ar": "خدمات الدفع الإلكتروني 2027-2031",
+   "vi": "Dịch vụ thanh toán điện tử 2027-2031",
+   "id": "Layanan pembayaran elektronik 2027-2031",
+   "src": "en"
+  },
+  "16--MOUNTING BASE,AIRCR": {
+   "ko": "16--장착 베이스, 항공기",
+   "en": "16--MOUNTING BASE,AIRCR",
+   "es": "16--Base de montaje, aeronave",
+   "fr": "16--Base de montage, aéronef",
+   "ar": "16--قاعدة تثبيت، طائرة",
+   "vi": "16--Đế lắp, máy bay",
+   "id": "16--Dudukan pemasangan, pesawat",
+   "src": "en"
+  },
+  "61--WINDING,MOTOR FIELD": {
+   "ko": "61--권선, 모터 계자",
+   "en": "61--WINDING,MOTOR FIELD",
+   "es": "61--Devanado, campo de motor",
+   "fr": "61--Enroulement, inducteur de moteur",
+   "ar": "61--ملف، مجال المحرك",
+   "vi": "61--Cuộn dây, trường động cơ",
+   "id": "61--Lilitan, medan motor",
+   "src": "en"
+  },
+  "61--WEIGHT": {
+   "ko": "61--추(웨이트)",
+   "en": "61--WEIGHT",
+   "es": "61--Contrapeso",
+   "fr": "61--Masse",
+   "ar": "61--ثقل",
+   "vi": "61--Quả nặng",
+   "id": "61--Pemberat",
+   "src": "en"
+  },
+  "17--GUIDE,LAUNCHING SHU": {
+   "ko": "17--가이드, 발진 셔",
+   "en": "17--GUIDE,LAUNCHING SHU",
+   "es": "17--Guía, lanzamiento",
+   "fr": "17--Guide, lancement",
+   "ar": "17--دليل، إطلاق",
+   "vi": "17--Thanh dẫn hướng, phóng",
+   "id": "17--Pemandu, peluncuran",
+   "src": "en"
+  },
+  "16--FILTER ASSY,ECU RAM": {
+   "ko": "16--필터 조립체, ECU 램",
+   "en": "16--FILTER ASSY,ECU RAM",
+   "es": "16--Conjunto de filtro, ECU RAM",
+   "fr": "16--Ensemble filtre, ECU RAM",
+   "ar": "16--مجموعة مرشح، ECU RAM",
+   "vi": "16--Cụm bộ lọc, ECU RAM",
+   "id": "16--Rakitan filter, ECU RAM",
    "src": "en"
   }
  }
