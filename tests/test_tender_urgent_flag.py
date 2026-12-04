@@ -35,7 +35,14 @@ class UrgentFlag(unittest.TestCase):
         self.assertIsInstance(items, list)
         self.assertGreater(len(items), 0, "Empty snapshot cannot pass as verified")
         self.assertEqual(doc.get("count"), len(items))
-        today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date()
+        # 2026-12-05: 이 시험은 수집 '전'에 돈다. 벽시계(오늘)로 재면 자료가 하루만 묵어도 FAIL → 수집이 멈추고 자료가 더 묵는
+        # 교착이 생겼다(12-02~12-05 수집 6회 연속 중단). 저장된 긴급 표시는 그 피드를 만든 시각(KST 날짜) 기준으로 검사한다.
+        # 자료가 오래됐는지는 수집 뒤 'Check the public site reads fresh feeds' 단계가 따로 막는다.
+        KST = datetime.timezone(datetime.timedelta(hours=9))
+        try:
+            today = datetime.datetime.strptime(str(doc.get("updated", ""))[:16], "%Y-%m-%dT%H:%M").replace(tzinfo=datetime.timezone.utc).astimezone(KST).date()
+        except ValueError:
+            today = datetime.datetime.now(KST).date()
         invalid, bad = [], []
         for i, x in enumerate(items):
             try:
@@ -52,7 +59,7 @@ class UrgentFlag(unittest.TestCase):
                 bad.append(i)
         self.assertEqual(invalid, [], "Invalid deadline or stored urgent field at row indices")
         self.assertEqual(bad, [], "Invalid stored urgent flags at row indices")
-        print("Read-only stored tender flags checked:", len(items), "KST date:", today)
+        print("Read-only stored tender flags checked:", len(items), "feed KST date:", today)
 
 
 
