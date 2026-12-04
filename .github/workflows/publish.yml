@@ -1,0 +1,54 @@
+# GOV RADAR 무료 자동 게시 (2026-12-05) — Claude 예약 작업 '매일 자동 게시 13:37·18:37' 을 GitHub Actions(무료)로 옮긴다.
+# 이유: 12-02 이후 Claude 사용 한도 소진으로 예약 게시가 연속 실패 → 사이트 갱신이 멈춤.
+# 하는 일은 Claude 작업과 똑같다: daily_setup.sh(금고 풀기·나라 통과분·대비전망 합치기) → build.py → publish_cf.sh(live 브랜치 푸시).
+# 비밀값: 저장소 Secret GR_MASTER_KEY(대표가 GitHub 설정에서 직접 등록). 값은 로그에 마스킹되고 어디에도 쓰지 않는다.
+# 실행: (1) 수동 Run workflow, (2) main 의 schedule.yml 이 workflow_call 로 부를 때(대표 승인 후 연결).
+name: Publish site (free)
+on:
+  workflow_dispatch:
+    inputs:
+      note: { description: "게시 메모", required: false, default: "" }
+  workflow_call:
+    inputs:
+      note: { type: string, required: false, default: "" }
+    secrets:
+      GR_MASTER_KEY: { required: true }
+concurrency: { group: govradar-publish, cancel-in-progress: false }
+permissions: { contents: write }
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      KEY: ${{ secrets.GR_MASTER_KEY }}
+    steps:
+      - name: Secret present?
+        run: |
+          if [ -z "$KEY" ]; then echo "::error::GR_MASTER_KEY 가 없습니다 — 저장소 Settings → Secrets 에 등록해야 게시할 수 있습니다."; exit 1; fi
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Prepare (same paths as the Claude task)
+        run: |
+          python3 -m pip install -q cryptography
+          sudo mkdir -p /home/claude && sudo chown "$USER" /home/claude
+          git config --global user.name "GOV RADAR bot"
+          git config --global url."https://x-access-token:${{ github.token }}@github.com/".insteadOf "https://github.com/"
+      - name: Restore data (vault, approved country research, foresight)
+        run: |
+          cd /home/claude && git clone -q -b src https://github.com/${{ github.repository }} site
+          bash site/tools/daily_setup.sh "$KEY" 2>&1 | tail -3
+      - name: Build
+        run: cd /home/claude/site && python3 build.py 2>&1 | tail -3
+      - name: Publish to live (Cloudflare Pages)
+        run: |
+          cd /home/claude/site
+          MSG="자동 게시(무료 Actions) $(TZ=Asia/Seoul date '+%F %H:%M') ${{ inputs.note }}"
+          bash tools/publish_cf.sh "$MSG" 2>&1 | tail -6 | tee /tmp/pub.txt
+          if grep -q "STOP" /tmp/pub.txt; then echo "::error::게시 중단(STOP) — 위 사유 확인"; exit 1; fi
+      - name: Live check (3 pages)
+        run: |
+          sleep 90
+          for u in ko/ live/ start/; do c=$(curl -s -o /dev/null -w '%{http_code}' -A 'Mozilla/5.0' "https://radar.wmm-hoa.com/$u"); echo "$u $c"; [ "$c" = 200 ] || exit 1; done
+      - name: Remove key file
+        if: always()
+        run: rm -f /home/claude/site/private/master.key
