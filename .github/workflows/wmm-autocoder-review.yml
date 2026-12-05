@@ -1,6 +1,15 @@
 name: WMM AutoCoder source offline QA (NO DEPLOY)
 
 on:
+  # The PR is currently merge-conflicted against src. Independently verify
+  # review-branch source without resolving conflicts or touching production.
+  push:
+    branches:
+      - 'review/wmm-local-autocoder-v010-20261203'
+    paths:
+      - 'tools/wmm-autocoder/**'
+      - '.github/workflows/wmm-autocoder-review.yml'
+      - '.gitattributes'
   pull_request:
     paths:
       - 'tools/wmm-autocoder/**'
@@ -22,7 +31,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
       - name: Verify source files against manifest
         run: python3 tools/wmm-autocoder/tools/verify_package_integrity.py
@@ -39,7 +48,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
@@ -92,7 +101,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
       - name: Create deterministic ZIP only after Linux and Windows PASS
         run: |
