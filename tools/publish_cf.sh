@@ -1,16 +1,11 @@
 #!/bin/bash
 # 사이트 업데이트를 Cloudflare(live 브랜치)에만 올림 — Netlify 크레딧 0
-set -e
+set -Eeo pipefail   # 2026-12-05: 파이프 실패도 중단(ChatGPT 14-(2))
 cd /home/claude/site
 # Guard (2026-11-17): never publish with country data older than the newest saved vault — a manual publish
 # from a stale working folder rolled back the daily country refresh once. Fix: python3 tools/vault.py unpack
-# 2026-12-05: fetch 실패를 통과시키지 않는다(fail closed) — 최신 금고를 확인하지 못하면 게시하지 않는다.
-if [ -f data_branch/m/vault.json ]; then
-  git -C data_branch fetch -q origin data || { echo "STOP: could not fetch data branch to verify the saved vault."; exit 1; }
-  R=$(git -C data_branch show origin/data:m/vault.json | sha256sum | cut -d' ' -f1)
-  if [ -z "$R" ] || [ "$R" != "$(cat private/.vault_sha 2>/dev/null)" ]; then
-    echo "STOP: newer saved data exists (data branch m/vault.json). Run: git -C data_branch pull -q origin data && python3 tools/vault.py unpack, then rebuild."; exit 1; fi
-fi
+rm -f private/live_pushed.txt   # 이전 실행 흔적으로 푸시 오판 방지
+bash tools/vault_guard.sh . || exit 1   # 파일 없음·조회 실패·불일치 모두 STOP (tools/vault_guard.sh)
 # Opt-in P0 release gate (disabled by default until export dates/coverage are approved).
 # Set WMM_EXPORT_PREFLIGHT=required only after confirming actual collector schema and policy.
 # This must run before any live-branch git operations or rendered-site writes.
@@ -47,7 +42,7 @@ python3 tools/cf_variant.py dist cf/public
 python3 tools/map_page.py cf/public || exit 1   # 지도 첫 화면 /map/ (2026-11-22 대표 승인)
 python3 tools/home_clean.py cf/public || exit 1   # 메인 정리: 솔루션 고르기 + 더 보기 (2026-11-22)
 python3 tools/live_page.py cf/public || exit 1   # 실시간 세계 상황판 /live/ (2026-11-22)
-python3 tools/todo_list.py cf/public || { echo "todo_list=FAILED (previous /data/todo.json kept)" >> private/setup_status.txt; echo "todo_list FAILED"; }   # 오늘 조사할 나라 목록 /data/todo.json (ChatGPT·Claude 공용, 무료)
+python3 tools/todo_list.py cf/public || { cp -f /home/claude/govradar-live/public/data/todo.json cf/public/data/todo.json 2>/dev/null && echo "todo_list=FAILED (previous live todo.json kept)" >> private/setup_status.txt || { echo "STOP: todo_list failed and no previous copy"; exit 1; }; }   # 오늘 조사할 나라 목록 /data/todo.json (ChatGPT·Claude 공용, 무료)
 python3 tools/start_page.py cf/public || exit 1   # 체험 첫 화면 /start/ — 맞춤 기회 3건 → 가입 → 회원 (2026-11-29)
 python3 tools/buyers_page.py || exit 1   # 공공조달 발주기관 검색(/buyers/, PR #111)
 python3 tools/lang_guard.py cf/public
@@ -85,13 +80,14 @@ git reset -q --soft origin/live
 rm -rf public functions && cp -a /home/claude/site/cf/public /home/claude/site/cf/functions .
 git add -A
 # Guard (2026-11-21): live 브랜치에만 있는 파일(다른 작업이 live에 직접 올린 기능)이 지워지면 게시를 멈춘다.
-D=$(git diff --cached --diff-filter=D --name-only | head -5)
+D=$(git diff --cached --diff-filter=D --name-only | head -5 || true)
 if [ -n "$D" ] && [ -z "$ALLOW_LIVE_DELETE" ]; then echo "STOP: live 전용 파일 삭제 감지 — src에 먼저 반영 필요: $D"; git reset -q; exit 1; fi
 if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
+bash /home/claude/site/tools/leak_check.sh public functions || { git reset -q; exit 1; }   # 커밋·푸시 전 비밀값 검사(fail closed)
 git rev-parse origin/live > /home/claude/site/private/live_before.txt   # 되돌리기 기준점
 if [ "${PUBLISH_DRY_RUN:-0}" = "1" ]; then echo "DRY RUN — live 브랜치에 올리지 않음"; git diff --cached --stat | tail -3; git reset -q; exit 0; fi
 git commit -qm "${1:-사이트 업데이트}
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01NTgYhkF5aJdTG9EAqpbL7Z"
-git push -q origin live && git log --oneline -1
+git push -q origin live && git rev-parse HEAD > /home/claude/site/private/live_pushed.txt && git log --oneline -1
