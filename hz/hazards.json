@@ -1,7 +1,7 @@
 {
  "v": 1,
  "updated": "2026-12-05T09:56+09:00",
- "checked": "2026-12-02T14:46",
+ "checked": "2026-12-06T02:10",
  "summary_ko": "지금 실제로 진행 중인 큰 무력충돌은 미국·이스라엘–이란 전쟁(2026년 2월 28일 시작)과 러시아–우크라이나 전쟁입니다. 트럼프 미국 대통령은 11월 30일 공개된 인터뷰에서 이스라엘이 새 정부를 구성하기 전에는 이란을 공격해서는 안 된다고 말했고, 같은 날 이란 최고국가안보회의 사무총장은 전쟁이 재개되면 중동의 미국 경제시설을 겨냥하겠다고 주장했습니다. 예멘 후티는 11월 30일 오만을 통해 사우디에 7개 항 휴전안을 전달했다고 밝혔으나 사우디의 공식 답변은 보도되지 않았습니다. 우크라이나에서는 12월 1~2일 러시아의 드론·미사일 공습으로 키이우의 영국대사 관저가 피해를 입었고 연합뉴스는 최소 24명이 숨졌다고 보도했습니다. 앞서 11월 29일 트럼프 대통령은 젤렌스키 대통령의 '현 전선 기준 휴전' 제안을 긍정적으로 평가했고, 크렘린은 3자 협상의 연내 개최를 기대한다면서도 일정은 정해지지 않았다고 밝혔습니다. 자연재해·감염병은 공식 기관 원문(USGS·GDACS·NASA·WHO)을 매일 자동 반영하며, 특정 전쟁이 임박했다는 공식 경고는 확인되지 않았습니다.",
  "summary_en": "The major armed conflicts under way are the US–Israel war with Iran (began 28 Feb 2026) and Russia–Ukraine. In an interview published on 30 Nov, President Trump said Israel should not attack Iran before it forms a new government; the same day the secretary of Iran's Supreme National Security Council said Iran would target US economic assets in the Middle East if the war resumes. Yemen's Houthis said on 30 Nov that a seven-point ceasefire plan had been passed to Saudi Arabia through Oman, with no public Saudi reply reported. On Ukraine, Russian drone and missile strikes on Kyiv and other regions on 1–2 Dec damaged the British ambassador's residence, and Yonhap reported at least 24 people killed; earlier, on 29 Nov, President Trump called President Zelenskyy's offer of a ceasefire along the current front line positive, and the Kremlin said it hopes for three-way talks this year with no date set. Natural disasters and outbreaks are taken daily from the agencies' own feeds (USGS, GDACS, NASA, WHO), and no official warning of an imminent specific war has been found.",
  "hotspots": [
@@ -186,37 +186,160 @@
  ],
  "disasters": [
   {
-   "kind": "tsunami",
+   "kind": "quake",
+   "iso": "",
+   "date": "12-05",
+   "ko": "USGS: 지진 — M6.1 southern East Pacific Rise",
+   "en": "USGS: M6.1 southern East Pacific Rise",
+   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufvn",
+   "src": "USGS",
+   "source_delayed": false,
+   "source_last_ok": "2026-12-06T02:10",
+   "tsu_flag_review": false,
+   "tsunami_warning_source": ""
+  },
+  {
+   "kind": "storm",
+   "iso": "",
+   "date": "12-05",
+   "ko": "NASA EONET: 열대저기압 — Tropical Cyclone Xavier",
+   "en": "NASA EONET: Tropical Cyclone Xavier",
+   "url": "https://www.metoc.navy.mil/jtwc/products/sh0627.tcw",
+   "src": "NASA EONET",
+   "source_delayed": false,
+   "source_last_ok": "2026-12-06T02:10",
+   "tsu_flag_review": false,
+   "tsunami_warning_source": ""
+  },
+  {
+   "kind": "storm",
+   "iso": "",
+   "date": "12-05",
+   "ko": "NASA EONET: 열대저기압 — Tropical Cyclone Bertrand",
+   "en": "NASA EONET: Tropical Cyclone Bertrand",
+   "url": "https://www.metoc.navy.mil/jtwc/products/sh0527.tcw",
+   "src": "NASA EONET",
+   "source_delayed": false,
+   "source_last_ok": "2026-12-06T02:10",
+   "tsu_flag_review": false,
+   "tsunami_warning_source": ""
+  },
+  {
+   "kind": "quake",
+   "iso": "FJ",
+   "date": "12-04",
+   "ko": "USGS: 지진 — M6.4 Fiji region",
+   "en": "USGS: M6.4 Fiji region",
+   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufsm",
+   "src": "USGS",
+   "source_delayed": false,
+   "source_last_ok": "2026-12-06T02:10",
+   "tsu_flag_review": false,
+   "tsunami_warning_source": ""
+  },
+  {
+   "kind": "epidemic",
+   "iso": "CD",
+   "date": "12-04",
+   "ko": "WHO: 감염병 발생 소식 — Ebola disease caused by Bundibugyo virus- Democratic Republic of the Congo",
+   "en": "WHO: Ebola disease caused by Bundibugyo virus- Democratic Republic of the Congo",
+   "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON632",
+   "src": "WHO",
+   "source_delayed": false,
+   "source_last_ok": "2026-12-06T02:10",
+   "tsu_flag_review": false,
+   "tsunami_warning_source": ""
+  },
+  {
+   "kind": "quake",
+   "iso": "US",
+   "date": "12-03",
+   "ko": "USGS: 지진 — M5.7 262 km WSW of Adak, Alaska [USGS 쓰나미 검토 플래그는 경보가 아님 · 현재 경보 상태는 공식 기관에서 별도 확인]",
+   "en": "USGS: M5.7 262 km WSW of Adak, Alaska [USGS oceanic-event flag, not an active tsunami warning; check official alerts]",
+   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufaf",
+   "src": "USGS",
+   "source_delayed": false,
+   "source_last_ok": "2026-12-06T02:10",
+   "tsu_flag_review": true,
+   "tsunami_warning_source": "https://www.tsunami.gov/"
+  },
+  {
+   "kind": "quake",
+   "iso": "",
+   "date": "12-03",
+   "ko": "USGS: 지진 — M5.6 southeast of Easter Island",
+   "en": "USGS: M5.6 southeast of Easter Island",
+   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uf91",
+   "src": "USGS",
+   "source_delayed": false,
+   "source_last_ok": "2026-12-06T02:10",
+   "tsu_flag_review": false,
+   "tsunami_warning_source": ""
+  },
+  {
+   "kind": "drought",
+   "iso": "VE",
+   "date": "12-03",
+   "ko": "GDACS: 가뭄 — Drought is on going in Aruba, , Brazil, Colombia, Costa Rica, , French Guiana, Guyana, Panama, Suriname, Venezuela",
+   "en": "GDACS: Drought is on going in Aruba, , Brazil, Colombia, Costa Rica, , French Guiana, Guyana, Panama, Suriname, Venezuela",
+   "url": "http://www.gdacs.org/report.aspx?eventtype=DR&eventid=1023877",
+   "src": "GDACS",
+   "source_delayed": false,
+   "source_last_ok": "2026-12-06T02:10",
+   "tsu_flag_review": false,
+   "tsunami_warning_source": ""
+  },
+  {
+   "kind": "epidemic",
+   "iso": "",
+   "date": "12-03",
+   "ko": "WHO: 감염병 발생 소식 — Arboviral diseases (chikungunya, dengue, Zika) - Global",
+   "en": "WHO: Arboviral diseases (chikungunya, dengue, Zika) - Global",
+   "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON631",
+   "src": "WHO",
+   "source_delayed": false,
+   "source_last_ok": "2026-12-06T02:10",
+   "tsu_flag_review": false,
+   "tsunami_warning_source": ""
+  },
+  {
+   "kind": "quake",
    "iso": "US",
    "date": "12-02",
-   "ko": "USGS: 해일 경보 지진 — M5.2 33 km WSW of Nanwalek, Alaska",
-   "en": "USGS: M5.2 33 km WSW of Nanwalek, Alaska",
+   "ko": "USGS: 지진 — M5.2 33 km WSW of Nanwalek, Alaska [USGS 쓰나미 검토 플래그는 경보가 아님 · 현재 경보 상태는 공식 기관에서 별도 확인]",
+   "en": "USGS: M5.2 33 km WSW of Nanwalek, Alaska [USGS oceanic-event flag, not an active tsunami warning; check official alerts]",
    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xuzgkh",
    "src": "USGS",
    "source_delayed": false,
-   "source_last_ok": "2026-12-02T14:48"
+   "source_last_ok": "2026-12-06T02:10",
+   "tsu_flag_review": true,
+   "tsunami_warning_source": "https://www.tsunami.gov/"
   },
   {
-   "kind": "tsunami",
+   "kind": "quake",
    "iso": "US",
    "date": "11-30",
-   "ko": "USGS: 해일 경보 지진 — M7.4 295 km ESE of Attu Station, Alaska",
-   "en": "USGS: M7.4 295 km ESE of Attu Station, Alaska",
+   "ko": "USGS: 지진 — M7.4 295 km ESE of Attu Station, Alaska [USGS 쓰나미 검토 플래그는 경보가 아님 · 현재 경보 상태는 공식 기관에서 별도 확인]",
+   "en": "USGS: M7.4 295 km ESE of Attu Station, Alaska [USGS oceanic-event flag, not an active tsunami warning; check official alerts]",
    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uee5",
    "src": "USGS",
    "source_delayed": false,
-   "source_last_ok": "2026-12-02T14:48"
+   "source_last_ok": "2026-12-06T02:10",
+   "tsu_flag_review": true,
+   "tsunami_warning_source": "https://www.tsunami.gov/"
   },
   {
-   "kind": "tsunami",
+   "kind": "quake",
    "iso": "MX",
    "date": "11-30",
-   "ko": "USGS: 해일 경보 지진 — M6.8 4 km ESE of Nueva Palestina, Mexico",
-   "en": "USGS: M6.8 4 km ESE of Nueva Palestina, Mexico",
+   "ko": "USGS: 지진 — M6.8 4 km ESE of Nueva Palestina, Mexico [USGS 쓰나미 검토 플래그는 경보가 아님 · 현재 경보 상태는 공식 기관에서 별도 확인]",
+   "en": "USGS: M6.8 4 km ESE of Nueva Palestina, Mexico [USGS oceanic-event flag, not an active tsunami warning; check official alerts]",
    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uei4",
    "src": "USGS",
    "source_delayed": false,
-   "source_last_ok": "2026-12-02T14:48"
+   "source_last_ok": "2026-12-06T02:10",
+   "tsu_flag_review": true,
+   "tsunami_warning_source": "https://www.tsunami.gov/"
   },
   {
    "kind": "quake",
@@ -227,7 +350,9 @@
    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uee7",
    "src": "USGS",
    "source_delayed": false,
-   "source_last_ok": "2026-12-02T14:48"
+   "source_last_ok": "2026-12-06T02:10",
+   "tsu_flag_review": false,
+   "tsunami_warning_source": ""
   },
   {
    "kind": "quake",
@@ -238,183 +363,87 @@
    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueee",
    "src": "USGS",
    "source_delayed": false,
-   "source_last_ok": "2026-12-02T14:48"
+   "source_last_ok": "2026-12-06T02:10",
+   "tsu_flag_review": false,
+   "tsunami_warning_source": ""
   },
   {
-   "kind": "tsunami",
+   "kind": "quake",
    "iso": "US",
    "date": "11-30",
-   "ko": "USGS: 해일 경보 지진 — M5.4 287 km ESE of Attu Station, Alaska",
-   "en": "USGS: M5.4 287 km ESE of Attu Station, Alaska",
+   "ko": "USGS: 지진 — M5.4 287 km ESE of Attu Station, Alaska [USGS 쓰나미 검토 플래그는 경보가 아님 · 현재 경보 상태는 공식 기관에서 별도 확인]",
+   "en": "USGS: M5.4 287 km ESE of Attu Station, Alaska [USGS oceanic-event flag, not an active tsunami warning; check official alerts]",
    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueg6",
    "src": "USGS",
    "source_delayed": false,
-   "source_last_ok": "2026-12-02T14:48"
+   "source_last_ok": "2026-12-06T02:10",
+   "tsu_flag_review": true,
+   "tsunami_warning_source": "https://www.tsunami.gov/"
   },
   {
-   "kind": "tsunami",
+   "kind": "quake",
    "iso": "US",
    "date": "11-30",
-   "ko": "USGS: 해일 경보 지진 — M5.3 281 km ESE of Attu Station, Alaska",
-   "en": "USGS: M5.3 281 km ESE of Attu Station, Alaska",
+   "ko": "USGS: 지진 — M5.3 281 km ESE of Attu Station, Alaska [USGS 쓰나미 검토 플래그는 경보가 아님 · 현재 경보 상태는 공식 기관에서 별도 확인]",
+   "en": "USGS: M5.3 281 km ESE of Attu Station, Alaska [USGS oceanic-event flag, not an active tsunami warning; check official alerts]",
    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uefc",
    "src": "USGS",
    "source_delayed": false,
-   "source_last_ok": "2026-12-02T14:48"
-  },
-  {
-   "kind": "drought",
-   "iso": "VE",
-   "date": "11-30",
-   "ko": "GDACS: 가뭄 — Drought is on going in Aruba, , Brazil, Colombia, Costa Rica, , French Guiana, Guyana, Panama, Suriname, Venezuela",
-   "en": "GDACS: Drought is on going in Aruba, , Brazil, Colombia, Costa Rica, , French Guiana, Guyana, Panama, Suriname, Venezuela",
-   "url": "http://www.gdacs.org/report.aspx?eventtype=DR&eventid=1023877",
-   "src": "GDACS",
-   "source_delayed": false,
-   "source_last_ok": "2026-12-02T14:46"
-  },
-  {
-   "kind": "tsunami",
-   "iso": "RU",
-   "date": "11-28",
-   "ko": "USGS: 해일 경보 지진 — M6.7 62 km NNW of Yelizovo, Russia",
-   "en": "USGS: M6.7 62 km NNW of Yelizovo, Russia",
-   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ue3p",
-   "src": "USGS",
-   "source_delayed": false,
-   "source_last_ok": "2026-12-02T14:48"
+   "source_last_ok": "2026-12-06T02:10",
+   "tsu_flag_review": true,
+   "tsunami_warning_source": "https://www.tsunami.gov/"
   },
   {
    "kind": "quake",
-   "iso": "NZ",
-   "date": "11-28",
-   "ko": "USGS: 지진 — M5.5 189 km N of Hicks Bay, New Zealand",
-   "en": "USGS: M5.5 189 km N of Hicks Bay, New Zealand",
-   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ue4w",
-   "src": "USGS",
-   "source_delayed": false,
-   "source_last_ok": "2026-12-02T14:48"
-  },
-  {
-   "kind": "tsunami",
    "iso": "US",
    "date": "11-28",
-   "ko": "USGS: 해일 경보 지진 — M5.0 5 km SW of Manhattan Beach, CA",
-   "en": "USGS: M5.0 5 km SW of Manhattan Beach, CA",
+   "ko": "USGS: 지진 — M5.0 5 km SW of Manhattan Beach, CA [USGS 쓰나미 검토 플래그는 경보가 아님 · 현재 경보 상태는 공식 기관에서 별도 확인]",
+   "en": "USGS: M5.0 5 km SW of Manhattan Beach, CA [USGS oceanic-event flag, not an active tsunami warning; check official alerts]",
    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581136",
    "src": "USGS",
    "source_delayed": false,
-   "source_last_ok": "2026-12-02T14:48"
-  },
-  {
-   "kind": "quake",
-   "iso": "",
-   "date": "11-26",
-   "ko": "USGS: 지진 — M5.7 Revilla Gigedo Islands region",
-   "en": "USGS: M5.7 Revilla Gigedo Islands region",
-   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000udq5",
-   "src": "USGS",
-   "source_delayed": false,
-   "source_last_ok": "2026-12-02T14:48"
-  },
-  {
-   "kind": "quake",
-   "iso": "ID",
-   "date": "11-26",
-   "ko": "USGS: 지진 — M5.5 204 km S of Taliwang, Indonesia",
-   "en": "USGS: M5.5 204 km S of Taliwang, Indonesia",
-   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000udm8",
-   "src": "USGS",
-   "source_delayed": false,
-   "source_last_ok": "2026-12-02T14:48"
-  },
-  {
-   "kind": "fire",
-   "iso": "US",
-   "date": "11-25",
-   "ko": "NASA EONET: 산불 — Wildfire Dugger, Cleburne, Alabama [기관 자료 갱신 지연 · 마지막 성공: 2026-12-01T22:53 KST]",
-   "en": "NASA EONET: Wildfire Dugger, Cleburne, Alabama [Source update delayed · last success: 2026-12-01T22:53 KST]",
-   "url": "https://irwin.doi.gov/observer/incidents/2026-ALALF-000537",
-   "src": "NASA EONET",
-   "source_delayed": true,
-   "source_last_ok": "2026-12-01T22:53"
-  },
-  {
-   "kind": "fire",
-   "iso": "US",
-   "date": "11-24",
-   "ko": "NASA EONET: 산불 — Wildfire Bagley, Lafayette, Mississippi [기관 자료 갱신 지연 · 마지막 성공: 2026-12-01T22:53 KST]",
-   "en": "NASA EONET: Wildfire Bagley, Lafayette, Mississippi [Source update delayed · last success: 2026-12-01T22:53 KST]",
-   "url": "https://irwin.doi.gov/observer/incidents/2026-MSMNF-000751",
-   "src": "NASA EONET",
-   "source_delayed": true,
-   "source_last_ok": "2026-12-01T22:53"
-  },
-  {
-   "kind": "epidemic",
-   "iso": "US",
-   "date": "11-24",
-   "ko": "WHO: 감염병 발생 소식 — Influenza A(H5N1) - United States of America",
-   "en": "WHO: Influenza A(H5N1) - United States of America",
-   "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON629",
-   "src": "WHO",
-   "source_delayed": false,
-   "source_last_ok": "2026-12-02T14:46"
-  },
-  {
-   "kind": "epidemic",
-   "iso": "",
-   "date": "11-23",
-   "ko": "WHO: 감염병 발생 소식 — Circulating vaccine-derived poliovirus type 1 – Syrian Arab Republic",
-   "en": "WHO: Circulating vaccine-derived poliovirus type 1 – Syrian Arab Republic",
-   "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON628",
-   "src": "WHO",
-   "source_delayed": false,
-   "source_last_ok": "2026-12-02T14:46"
+   "source_last_ok": "2026-12-06T02:10",
+   "tsu_flag_review": true,
+   "tsunami_warning_source": "https://www.tsunami.gov/"
   },
   {
    "kind": "asteroid",
    "iso": "",
-   "date": "2026-12-03",
-   "ko": "NASA JPL: 지구 근접 천체 — 2026 WY4 — 3.8 LD",
-   "en": "NASA JPL: 2026 WY4 — 3.8 LD",
+   "date": "2026-12-06",
+   "ko": "NASA JPL: 지구 근접 천체 — 2026 XH — 2.9 LD",
+   "en": "NASA JPL: 2026 XH — 2.9 LD",
    "url": "https://cneos.jpl.nasa.gov/ca/",
    "src": "NASA JPL",
    "source_delayed": false,
-   "source_last_ok": "2026-12-02T14:46"
+   "source_last_ok": "2026-12-06T02:10",
+   "tsu_flag_review": false,
+   "tsunami_warning_source": ""
   },
   {
    "kind": "asteroid",
    "iso": "",
-   "date": "2026-12-04",
-   "ko": "NASA JPL: 지구 근접 천체 — 2026 WZ4 — 0.5 LD",
-   "en": "NASA JPL: 2026 WZ4 — 0.5 LD",
+   "date": "2026-12-07",
+   "ko": "NASA JPL: 지구 근접 천체 — 2026 XF1 — 0.5 LD",
+   "en": "NASA JPL: 2026 XF1 — 0.5 LD",
    "url": "https://cneos.jpl.nasa.gov/ca/",
    "src": "NASA JPL",
    "source_delayed": false,
-   "source_last_ok": "2026-12-02T14:46"
+   "source_last_ok": "2026-12-06T02:10",
+   "tsu_flag_review": false,
+   "tsunami_warning_source": ""
   },
   {
    "kind": "asteroid",
    "iso": "",
-   "date": "2026-12-04",
-   "ko": "NASA JPL: 지구 근접 천체 — 2019 XF2 — 3.1 LD",
-   "en": "NASA JPL: 2019 XF2 — 3.1 LD",
+   "date": "2026-12-12",
+   "ko": "NASA JPL: 지구 근접 천체 — 2010 VQ — 4.6 LD",
+   "en": "NASA JPL: 2010 VQ — 4.6 LD",
    "url": "https://cneos.jpl.nasa.gov/ca/",
    "src": "NASA JPL",
    "source_delayed": false,
-   "source_last_ok": "2026-12-02T14:46"
-  },
-  {
-   "kind": "asteroid",
-   "iso": "",
-   "date": "2026-12-04",
-   "ko": "NASA JPL: 지구 근접 천체 — 2026 WN5 — 3.5 LD",
-   "en": "NASA JPL: 2026 WN5 — 3.5 LD",
-   "url": "https://cneos.jpl.nasa.gov/ca/",
-   "src": "NASA JPL",
-   "source_delayed": false,
-   "source_last_ok": "2026-12-02T14:46"
+   "source_last_ok": "2026-12-06T02:10",
+   "tsu_flag_review": false,
+   "tsunami_warning_source": ""
   },
   {
    "kind": "asteroid",
@@ -425,7 +454,22 @@
    "url": "https://cneos.jpl.nasa.gov/ca/",
    "src": "NASA JPL",
    "source_delayed": false,
-   "source_last_ok": "2026-12-02T14:46"
+   "source_last_ok": "2026-12-06T02:10",
+   "tsu_flag_review": false,
+   "tsunami_warning_source": ""
+  },
+  {
+   "kind": "asteroid",
+   "iso": "",
+   "date": "2026-12-14",
+   "ko": "NASA JPL: 지구 근접 천체 — 2026 WD5 — 3.9 LD",
+   "en": "NASA JPL: 2026 WD5 — 3.9 LD",
+   "url": "https://cneos.jpl.nasa.gov/ca/",
+   "src": "NASA JPL",
+   "source_delayed": false,
+   "source_last_ok": "2026-12-06T02:10",
+   "tsu_flag_review": false,
+   "tsunami_warning_source": ""
   },
   {
    "kind": "asteroid",
@@ -436,7 +480,9 @@
    "url": "https://cneos.jpl.nasa.gov/ca/",
    "src": "NASA JPL",
    "source_delayed": false,
-   "source_last_ok": "2026-12-02T14:46"
+   "source_last_ok": "2026-12-06T02:10",
+   "tsu_flag_review": false,
+   "tsunami_warning_source": ""
   }
  ],
  "countries": [
@@ -1403,30 +1449,33 @@
   }
  ],
  "editorial_updated": "2026-12-05T09:56+09:00",
- "disasters_checked": "2026-12-02T14:46",
+ "disasters_checked": "2026-12-06T02:10",
  "disasters_source_health": {
   "usgs": {
    "status": "PASS",
-   "last_ok": "2026-12-02T14:48"
+   "last_ok": "2026-12-06T02:10"
   },
   "gdacs": {
    "status": "PASS",
-   "last_ok": "2026-12-02T14:46"
+   "last_ok": "2026-12-06T02:10"
   },
   "eonet": {
-   "status": "DELAYED",
-   "last_ok": "2026-12-01T22:53"
+   "status": "PASS",
+   "last_ok": "2026-12-06T02:10"
   },
   "who": {
    "status": "PASS",
-   "last_ok": "2026-12-02T14:46"
+   "last_ok": "2026-12-06T02:10"
   },
   "cneos": {
    "status": "PASS",
-   "last_ok": "2026-12-02T14:46"
+   "last_ok": "2026-12-06T02:10"
+  },
+  "swpc": {
+   "status": "PASS",
+   "last_ok": "2026-12-06T02:10"
   }
  },
- "disasters_degraded_sources": [
-  "eonet"
- ]
+ "disasters_degraded_sources": [],
+ "disasters_incomplete": false
 }
