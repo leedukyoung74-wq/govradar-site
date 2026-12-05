@@ -10,6 +10,9 @@ k = lambda: AESGCM(base64.b64decode(open(KEY).read().strip()))
 MARK = os.path.join(ROOT, "private", ".vault_sha")   # which vault this working folder matches (publish_cf.sh checks it)
 def mark(): open(MARK, "w").write(hashlib.sha256(open(OUT, "rb").read()).hexdigest())
 def pack():
+    # P0 보안(2026-12-05): 회원 명부·업무자료가 든 금고를 공개 data 브랜치에 더 쓰지 않는다. 비공개 저장 전환 전까지 차단.
+    if os.environ.get("WMM_PRIVATE_VAULT") != "1":
+        print("STOP: public vault write disabled (P0 security). Set WMM_PRIVATE_VAULT=1 only for an approved private target."); sys.exit(3)
     bio = io.BytesIO()
     with tarfile.open(fileobj=bio, mode="w:gz") as t:
         for it in ITEMS:
