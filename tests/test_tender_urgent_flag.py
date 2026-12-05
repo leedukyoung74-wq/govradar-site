@@ -42,7 +42,7 @@ class UrgentFlag(unittest.TestCase):
         try:
             today = datetime.datetime.strptime(str(doc.get("updated", ""))[:16], "%Y-%m-%dT%H:%M").replace(tzinfo=datetime.timezone.utc).astimezone(KST).date()
         except ValueError:
-            today = datetime.datetime.now(KST).date()
+            self.skipTest("stored feed 'updated' is malformed — not judged here (no wall-clock fallback); the post-collection quality gate validates it")
         invalid, bad = [], []
         for i, x in enumerate(items):
             try:
