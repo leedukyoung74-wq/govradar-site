@@ -29,7 +29,7 @@ jobs:
         run: |
           set -Eeuo pipefail
           [[ "$SRC_REF" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::src_ref 는 40자리 커밋 SHA 여야 함"; exit 1; }
-          [[ "$NOTE" =~ ^[0-9A-Za-z가-힣\ ._:-]{0,60}$ ]] || { echo "::error::note 에 허용되지 않는 문자"; exit 1; }
+          [[ "$NOTE" =~ ^[A-Za-z0-9\ ._:-]{0,60}$ ]] || { echo "::error::note 에 허용되지 않는 문자"; exit 1; }   # 영문·숫자·공백·._:- (2026-12-05: 밑줄 허용)
       - name: Prepare (no third-party actions, pinned dependency)
         env:
           GH_TOKEN: ${{ github.token }}
