@@ -65,6 +65,8 @@ def main():
     k = PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=salt, iterations=ITER).derive(("owner:" + code).encode())
     ct = AESGCM(k).encrypt(iv, json.dumps(dict(snapshot(), mcode=mcode), ensure_ascii=False).encode(), None)
     os.makedirs(os.path.join(M.OUT, "m"), exist_ok=True)
+    if os.environ.get("WMM_PRIVATE_VAULT") != "1":   # P0 보안(2026-12-05): 공개 data 브랜치용 회원 암호문·열쇠 생성 차단
+        raise SystemExit("STOP: public member key/vault write disabled (P0 security)")
     json.dump({"v": 1, "iter": ITER, "s": b64(salt), "iv": b64(iv), "c": b64(ct)}, open(os.path.join(M.OUT, "m", "o.json"), "w"))
     print("owner screen updated: https://radar.wmm-hoa.com/owner/")
 
