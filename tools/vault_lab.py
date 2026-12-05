@@ -67,7 +67,7 @@ def main(site, live, out=None):
             names = t.getnames()
         for it in ["export", "private/members.json", "private/tasks.json", "private/foresight_country.json", "src/i18n_data"]:
             items[it] = sum(1 for n in names if n == it or n.startswith(it + "/"))
-        items["export/countries"] = sum(1 for n in names if re.fullmatch(r"export/countries/[A-Z]{2}(-[A-Z0-9]{2,3})?\.json", n))
+        items["export/countries"] = sum(1 for n in names if re.fullmatch(r"export/countries/[A-Z]{2}(-[A-Z0-9]{2,5})?\.json", n))
         for it in ("export", "private/members.json"):
             if not items.get(it):
                 R["issues"].append("vault missing required item: " + it)
@@ -76,7 +76,7 @@ def main(site, live, out=None):
     # 3) 216 대상·7언어 점검 (복원·빌드된 후보 기준, 국가 코드만 출력)
     cand = os.path.join(site, "cf", "public", "data", "c")
     codes = sorted(os.path.basename(p)[:-5] for p in glob.glob(os.path.join(cand, "*.json")))
-    codes = [c for c in codes if re.fullmatch(r"[A-Z]{2}(-[A-Z0-9]{2,3})?", c)]
+    codes = [c for c in codes if re.fullmatch(r"[A-Z]{2}(-[A-Z0-9]{2,5})?", c)]
     miss = {L: [] for L in LANGS}
     for c in codes:
         try:

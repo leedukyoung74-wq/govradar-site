@@ -137,7 +137,7 @@ def apply():
             except Exception as e:
                 failures += 1
                 code = str(e) if re.fullmatch(r"[A-Z_]{3,40}", str(e) or "") else type(e).__name__   # 고정 사유 코드만(본문 미출력)
-                print("country_overlay: BLOCKED_ROW", iso if re.fullmatch(r"[A-Z]{2}(-[A-Z0-9]{2,3})?", str(iso)) else "?", code)
+                print("country_overlay: BLOCKED_ROW", iso if re.fullmatch(r"[A-Z]{2}(-[A-Z0-9]{2,5})?", str(iso)) else "?", code)
     print("country_overlay: APPLIED_LOCAL", n, "BLOCKED", failures, "LIVE_NOT_VERIFIED")
     return 1 if failures else 0
 
