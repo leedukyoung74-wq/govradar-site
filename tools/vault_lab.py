@@ -90,6 +90,14 @@ def main(site, live, out=None):
                 miss[L].append(c)
     R["coverage"] = {"candidate_codes": len(codes), "expected": 216,
                      "missing_by_language": {L: {"count": len(v), "sample": v[:12]} for L, v in miss.items()}}
+    try:
+        import subprocess
+        names = subprocess.check_output(["git", "-C", live, "ls-tree", "--name-only", "origin/live", "public/data/c/"]).decode().split()
+        lcodes = {os.path.basename(n)[:-5] for n in names if n.endswith(".json")}
+        R["coverage"]["live_minus_candidate"] = sorted(lcodes - set(codes))[:20]
+        R["coverage"]["candidate_minus_live"] = sorted(set(codes) - lcodes)[:20]
+    except Exception:
+        R["coverage"]["live_compare"] = "UNAVAILABLE"
     if len(codes) != 216:
         R["issues"].append(f"candidate codes {len(codes)} != 216")
 
