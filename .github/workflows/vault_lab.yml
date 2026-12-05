@@ -30,9 +30,15 @@ jobs:
           bash /home/claude/site/tools/daily_setup.sh "$KEY" > /tmp/setup.log 2>&1 || { grep -E '^(country_overlay|foresight)' /tmp/setup.log || true; echo "::error::restore failed"; exit 1; }
           { echo "### 복원"; grep -E '^(country_overlay|foresight)' /tmp/setup.log | sed 's/^/- /'; sed 's/^/- /' /home/claude/site/private/setup_status.txt; } >> "$GITHUB_STEP_SUMMARY"
       - name: Build (no publish)
+        env:
+          WMM_LEAK_KEY: ${{ secrets.GR_MASTER_KEY }}
+          CI: "true"
         run: |
           set -Eeuo pipefail
+          grep '^country_overlay:' /home/claude/site/private/overlay.log || true
           cd /home/claude/site && python3 build.py > /tmp/build.log 2>&1 || { tail -30 /tmp/build.log; exit 1; }
+          rc=0; PUBLISH_DRY_RUN=1 bash tools/publish_cf.sh "lab dry run" > /tmp/pub.log 2>&1 || rc=$?
+          tail -4 /tmp/pub.log; echo "publish_dry_run_exit=$rc (token is read-only; push impossible)"
       - name: Parity explanation (public dates and status only)
         run: |
           set -Eeuo pipefail
