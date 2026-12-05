@@ -1,13 +1,19 @@
-# Timer-only (main). 무료 자동 게시 — Claude 예약 게시 작업 대체 (2026-12-05 제안, 대표 승인 필요).
-# 로직은 src/.github/workflows/publish.yml 에만 있다. 이 파일은 시각과 비밀값 전달만 한다.
+# Timer-only (main). 무료 자동 게시 — Claude 예약 게시 대체 (2026-12-05, 대표 승인 전 병합 금지).
+# 로직은 src publish.yml 에만. 신뢰 커밋 고정: 아래 두 SHA 는 독립검수를 통과한 같은 src 커밋이어야 한다(바꿀 때마다 main PR).
+# 수동 실행 기본값 = dry_run(true): live 에 올리지 않고 빌드·검사만. 정기 실행은 실제 게시.
 name: Publish timer (free)
 on:
   schedule:
     - cron: "37 4 * * *"   # 13:37 KST
     - cron: "37 9 * * *"   # 18:37 KST
   workflow_dispatch:
+    inputs:
+      dry_run: { type: boolean, default: true }
 permissions: { contents: write }
 jobs:
   publish:
-    uses: leedukyoung74-wq/govradar-site/.github/workflows/publish.yml@src
+    uses: leedukyoung74-wq/govradar-site/.github/workflows/publish.yml@a577ea3b67440f49d426fbfd1c2f4527127ceb44
+    with:
+      src_ref: "a577ea3b67440f49d426fbfd1c2f4527127ceb44"
+      dry_run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
     secrets: { GR_MASTER_KEY: "${{ secrets.GR_MASTER_KEY }}" }
