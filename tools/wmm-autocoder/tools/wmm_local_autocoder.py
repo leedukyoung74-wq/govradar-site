@@ -22,7 +22,7 @@ import time
 from typing import Any
 from urllib import request, error, parse
 
-VERSION = "0.15.1"
+VERSION = "0.15.2"
 API = "http://127.0.0.1:11434"
 CODER = "qwen2.5-coder:1.5b"
 REVIEWER = "granite3.3:2b"
@@ -102,6 +102,16 @@ def write_health(db: sqlite3.Connection, state: Path, worker_state: str,
                "remote_checked_at_utc": remote_checked_at,
                "remote_error": remote_error,
                "remote_next_poll_seconds": remote_next_poll_seconds}
+    # The secretary coordination witness is a LOCAL, minimized outbox only.
+    # Creating this file neither transmits it nor proves Claude/PC receipt.
+    # Export failure must be visible, without crashing the approved worker.
+    from wmm_three_way_status import export_local_status
+    try:
+        export_local_status(state, payload)
+        payload["three_way_export"] = "LOCAL_ONLY_NOT_DELIVERED"
+    except (OSError, ValueError) as exc:
+        payload["three_way_export"] = "HOLD_LOCAL_EXPORT"
+        payload["three_way_export_reason"] = type(exc).__name__
     json_dump(state / "health.json", payload)
     return payload
 
