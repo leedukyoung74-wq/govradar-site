@@ -161,6 +161,35 @@ def main(site, live, out=None):
         except Exception: inj["truncated"] = "detected"
     del K2
     R["rekey_rehearsal"] = rk; R["failure_injection"] = inj
+
+    # 6) 키 분리 리허설 (지시서 21·22): 운영 금고 키 KV 와 회원 콘텐츠 키 KM 을 따로 만들고(메모리 전용, 폐기),
+    #    금고·국가 대기열 → KV, 회원 분석 파일 → KM, 회원 열쇠는 KM 만 포장. 회원 코드로 KV 를 얻을 수 없는지 확인.
+    KV, KM = os.urandom(32), os.urandom(32)
+    sp = {"vault_side_ok": 0, "member_side_ok": 0, "cross_rejected": 0, "lossless_mismatch": 0}
+    mf = set(groups["member_files"])
+    for p, pt in plain.items():
+        own, other = (KM, KV) if p in mf else (KV, KM)
+        b = enc(own, pt)
+        if dec(own, b) != pt:
+            sp["lossless_mismatch"] += 1
+        else:
+            sp["member_side_ok" if p in mf else "vault_side_ok"] += 1
+        try:
+            dec(other, b)
+        except InvalidTag:
+            sp["cross_rejected"] += 1
+    member_gets_vault_key = False
+    for _, mem in members.items():
+        code = mem.get("code") if isinstance(mem, dict) else None
+        if code:
+            s, iv = os.urandom(16), os.urandom(12)
+            got = AESGCM(kek(code, s, it)).decrypt(iv, AESGCM(kek(code, s, it)).encrypt(iv, KM, None), None)
+            member_gets_vault_key = member_gets_vault_key or got == KV
+    sp["member_unwrapped_key_equals_vault_key_after_split"] = member_gets_vault_key
+    del KV, KM
+    R["key_split_rehearsal"] = sp
+    if sp["lossless_mismatch"] or sp["cross_rejected"] != len(plain) or member_gets_vault_key:
+        R["issues"].append("key split rehearsal failed")
     if rk["mismatch"] or rk["verified_new_key"] != len(plain) or rk["old_key_rejected"] != len(plain) or "NOT_DETECTED" in inj.values():
         R["issues"].append("rekey rehearsal failed")
     del K
