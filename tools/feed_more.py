@@ -569,7 +569,7 @@ KONEPS_BASE = "https://apis.data.go.kr/1230000/ad/BidPublicInfoService02/"
 KONEPS_OPS = {"goods": "getBidPblancListInfoThngPPSSrch02", "services": "getBidPblancListInfoServcPPSSrch02",
               "works": "getBidPblancListInfoCnstwkPPSSrch02", "foreign": "getBidPblancListInfoFrgcptPPSSrch02"}
 KONEPS_TYPE = {"goods": "Goods", "services": "Services", "works": "Works", "foreign": "Foreign procurement"}
-KONEPS_WINDOW_DAYS, KONEPS_ROWS, KONEPS_PAGE_CAP, KONEPS_CHUNK_DAYS = 14, 999, 15, 3
+KONEPS_WINDOW_DAYS, KONEPS_ROWS, KONEPS_PAGE_CAP, KONEPS_CHUNK_DAYS, KONEPS_TIME_BUDGET = 14, 999, 15, 3, 420
 
 
 def koneps_envelope(text):
@@ -645,47 +645,60 @@ def koneps(today=None, fetch=None):
     today = today or datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date()
     start = today - datetime.timedelta(days=KONEPS_WINDOW_DAYS - 1)
     fetch = fetch or (lambda url: _get(S, url, tries=2, timeout=60))
-    best, totals, deadline_at = {}, {}, time.monotonic() + 170
-    rows_n = [KONEPS_ROWS]
-    # 조회기간은 3일 단위로 나눔(공식 API 범위 제한 대비, 3일 창은 2026-12-05 실호출로 확인).
+    import threading
+    from concurrent.futures import ThreadPoolExecutor
+    best, totals, deadline_at = {}, {}, time.monotonic() + KONEPS_TIME_BUDGET
+    lock = threading.Lock()
+    # 조회기간은 3일 단위로 나눔(공식 API 범위 제한 대비, 3일 창은 2026-12-05 실호출로 확인). 4개 분야는 병렬(분야당 1개 연결).
     chunks, d = [], start
     while d <= today:
         e = min(today, d + datetime.timedelta(days=KONEPS_CHUNK_DAYS - 1)); chunks.append((d, e)); d = e + datetime.timedelta(days=1)
-    for cat, op in KONEPS_OPS.items():
-      for (cb, ce) in chunks:
-        page, pages = 1, 1
-        while page <= pages:
-            if page > KONEPS_PAGE_CAP or time.monotonic() > deadline_at:
-                stat(S)["coverage_partial"] = True
-                stat(S)["notes"].append(f"{cat} {cb}: stopped at page {page - 1}/{pages} (page cap or time budget)"); break
-            q = {"serviceKey": key, "pageNo": page, "numOfRows": rows_n[0], "inqryDiv": 1, "type": "json",
-                 "inqryBgnDt": cb.strftime("%Y%m%d") + "0000", "inqryEndDt": ce.strftime("%Y%m%d") + "2359"}
-            try:
-                raw_body = fetch(KONEPS_BASE + op + "?" + urllib.parse.urlencode(q, safe="%"))
-            except Exception as ex:
-                stat(S)["notes"].append(mask(f"{cat} {cb} page {page}: {type(ex).__name__}")[:160]); break
-            code, b = koneps_envelope(raw_body)
-            if code != "00" and rows_n[0] > 100:
-                rows_n[0] = 100; stat(S)["notes"].append(f"numOfRows lowered to 100 after resultCode={code}"); continue
-            if code != "00":
-                stat(S)["failed"] += 1
-                stat(S)["notes"].append(f"{cat} {cb} page {page}: resultCode={code}"); break
-            total = int(b.get("totalCount") or 0); totals[cat] = totals.get(cat, 0) + (total if page == 1 else 0)
-            pages = max(1, -(-total // rows_n[0]))
-            rows = (b.get("items") or [])
-            rows = rows.get("item", []) if isinstance(rows, dict) else rows
-            rows = [rows] if isinstance(rows, dict) else list(rows or [])
-            stat(S)["raw"] += len(rows)
-            for row in rows:
-                x, why = koneps_item(cat, row)
-                if not x: drop(S, why); continue
-                if not still_open(x["deadline_at"]): drop(S, "closed"); continue
-                no = x["sid"].rsplit("-", 1)[0]
-                old = best.get(no)
-                if old and old["sid"] >= x["sid"]: drop(S, "older-order"); continue
-                if old: drop(S, "older-order")
-                best[no] = x
-            page += 1
+
+    def note(msg):
+        with lock: stat(S)["notes"].append(msg)
+
+    def one_category(cat, op):
+        rows_n = KONEPS_ROWS
+        for (cb, ce) in chunks:
+            page, pages = 1, 1
+            while page <= pages:
+                if page > KONEPS_PAGE_CAP or time.monotonic() > deadline_at:
+                    with lock: stat(S)["coverage_partial"] = True
+                    note(f"{cat} {cb}: stopped at page {page - 1}/{pages} (page cap or time budget)"); break
+                q = {"serviceKey": key, "pageNo": page, "numOfRows": rows_n, "inqryDiv": 1, "type": "json",
+                     "inqryBgnDt": cb.strftime("%Y%m%d") + "0000", "inqryEndDt": ce.strftime("%Y%m%d") + "2359"}
+                try:
+                    raw_body = fetch(KONEPS_BASE + op + "?" + urllib.parse.urlencode(q, safe="%"))
+                except Exception as ex:
+                    note(mask(f"{cat} {cb} page {page}: {type(ex).__name__}")[:160]); break
+                code, b = koneps_envelope(raw_body)
+                if code != "00" and rows_n > 100:
+                    rows_n = 100; note(f"{cat}: numOfRows lowered to 100 after resultCode={code}"); continue
+                if code != "00":
+                    with lock: stat(S)["failed"] += 1
+                    note(f"{cat} {cb} page {page}: resultCode={code}"); break
+                total = int(b.get("totalCount") or 0)
+                pages = max(1, -(-total // rows_n))
+                rows = (b.get("items") or [])
+                rows = rows.get("item", []) if isinstance(rows, dict) else rows
+                rows = [rows] if isinstance(rows, dict) else list(rows or [])
+                with lock:
+                    if page == 1: totals[cat] = totals.get(cat, 0) + total
+                    stat(S)["raw"] += len(rows)
+                    for row in rows:
+                        x, why = koneps_item(cat, row)
+                        if not x: drop(S, why); continue
+                        if not still_open(x["deadline_at"]): drop(S, "closed"); continue
+                        no = x["sid"].rsplit("-", 1)[0]
+                        old = best.get(no)
+                        if old and old["sid"] >= x["sid"]: drop(S, "older-order"); continue
+                        if old: drop(S, "older-order")
+                        best[no] = x
+                page += 1
+
+    with ThreadPoolExecutor(max_workers=len(KONEPS_OPS)) as ex:
+        for f in [ex.submit(one_category, c, o) for c, o in KONEPS_OPS.items()]:
+            f.result()
     stat(S)["upstream_totals"] = totals
     stat(S)["notes"].append("query_window=" + start.isoformat() + ".." + today.isoformat() +
                             "; upstream_total=" + str(sum(totals.values())) + "; kept_after_filters=" + str(len(best)))
