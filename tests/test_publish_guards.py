@@ -53,5 +53,29 @@ class LeakCheck(unittest.TestCase):
         self.assertNotEqual(subprocess.run(["bash", LC, pub], capture_output=True, text=True, env=env).returncode, 0)
 
 
+class LeakCheckV2(unittest.TestCase):
+    E = {"WMM_LEAK_KEY": "S3CRET-xyz", "CI": "true"}
+
+    def _pub(self):
+        d = tempfile.mkdtemp(); pub = os.path.join(d, "public"); os.makedirs(pub)
+        open(os.path.join(pub, "a.html"), "w").write("hello"); return d, pub
+
+    def test_read_error_is_not_treated_as_clean(self):
+        d, pub = self._pub(); shim = os.path.join(d, "bin"); os.makedirs(shim)
+        g = os.path.join(shim, "grep"); open(g, "w").write("#!/bin/sh\nexit 2\n"); os.chmod(g, 0o755)
+        r = sh(LC, pub, env={**self.E, "PATH": shim + ":" + os.environ["PATH"]}, cwd=d)
+        self.assertNotEqual(r.returncode, 0); self.assertIn("read error", r.stdout)
+
+    def test_symlink_and_staged_diff(self):
+        d, pub = self._pub()
+        os.symlink("/etc/hostname", os.path.join(pub, "l"))
+        self.assertIn("symlink", sh(LC, pub, env=self.E, cwd=d).stdout)
+        os.remove(os.path.join(pub, "l"))
+        git(d, "init", "-q"); open(os.path.join(d, "x.txt"), "w").write("S3CRET-xyz"); git(d, "add", "x.txt")
+        r = sh(LC, pub, env=self.E, cwd=d); self.assertIn("staged diff", r.stdout); self.assertNotIn("S3CRET", r.stdout + r.stderr)
+        git(d, "rm", "-q", "--cached", "x.txt")
+        self.assertEqual(sh(LC, pub, env=self.E, cwd=d).returncode, 0)
+
+
 if __name__ == "__main__":
     unittest.main()

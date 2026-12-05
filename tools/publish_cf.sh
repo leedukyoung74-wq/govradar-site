@@ -82,10 +82,10 @@ git add -A
 # Guard (2026-11-21): live 브랜치에만 있는 파일(다른 작업이 live에 직접 올린 기능)이 지워지면 게시를 멈춘다.
 D=$(git diff --cached --diff-filter=D --name-only | head -5 || true)
 if [ -n "$D" ] && [ -z "$ALLOW_LIVE_DELETE" ]; then echo "STOP: live 전용 파일 삭제 감지 — src에 먼저 반영 필요: $D"; git reset -q; exit 1; fi
+bash /home/claude/site/tools/leak_check.sh public functions || { git reset -q; exit 1; }   # 커밋·푸시 전 비밀값 검사(fail closed, 변경 없음 분기 포함)
 if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
-bash /home/claude/site/tools/leak_check.sh public functions || { git reset -q; exit 1; }   # 커밋·푸시 전 비밀값 검사(fail closed)
 git rev-parse origin/live > /home/claude/site/private/live_before.txt   # 되돌리기 기준점
-if [ "${PUBLISH_DRY_RUN:-0}" = "1" ]; then echo "DRY RUN — live 브랜치에 올리지 않음"; git diff --cached --stat | tail -3; git reset -q; exit 0; fi
+if [ "${PUBLISH_DRY_RUN:-0}" = "1" ]; then echo "dry_run candidate_tree=$(git write-tree) base_live=$(git rev-parse origin/live) src=$(git -C /home/claude/site rev-parse HEAD)" | tee -a /home/claude/site/private/setup_status.txt; echo "DRY RUN — live 브랜치에 올리지 않음"; git diff --cached --stat | tail -3; git reset -q; exit 0; fi
 git commit -qm "${1:-사이트 업데이트}
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
