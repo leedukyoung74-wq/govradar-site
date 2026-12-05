@@ -19,9 +19,15 @@ def row(no, ordv="000", dl=FUT + " 10:00:00", amt="900000000", url="https://www.
 class Koneps(unittest.TestCase):
     def setUp(self):
         FM.STATS.clear(); os.environ["KONEPS_KEY"] = "test-key-not-real"
+        self._chunk = FM.KONEPS_CHUNK_DAYS; FM.KONEPS_CHUNK_DAYS = 14   # one query window per category in tests
 
     def tearDown(self):
-        os.environ.pop("KONEPS_KEY", None)
+        os.environ.pop("KONEPS_KEY", None); FM.KONEPS_CHUNK_DAYS = self._chunk
+
+    def test_error_envelope_variants(self):
+        self.assertEqual(FM.koneps_envelope('{"nkoneps.com.response.ResponseError":{"header":{"resultCode":"07","resultMsg":"x"}}}')[0], "07")
+        self.assertEqual(FM.koneps_envelope("<OpenAPI_ServiceResponse><cmmMsgHeader><returnReasonCode>30</returnReasonCode></cmmMsgHeader></OpenAPI_ServiceResponse>")[0], "30")
+        self.assertEqual(FM.koneps_envelope("not json")[0], "missing")
 
     def run_with(self, by_op):
         def fetch(url):
