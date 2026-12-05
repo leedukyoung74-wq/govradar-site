@@ -33,7 +33,7 @@ SECRET_PARAMS = re.compile(r"((?:serviceKey|api_key|apikey|key)=)[^&\s'\"]+", re
 def mask(text):
     """Remove API keys from anything that may reach a log: query parameters and the raw secret values themselves."""
     s = SECRET_PARAMS.sub(r"\1***", str(text))
-    for k in ("DAPA_KEY", "SAM_KEY"):
+    for k in ("DAPA_KEY", "SAM_KEY", "KONEPS_KEY"):
         v = os.environ.get(k)
         if v: s = s.replace(v, "***").replace(urllib.parse.quote(v, safe=""), "***")
     return s
@@ -564,6 +564,146 @@ def dapa():
                     "pm": "", "pmn": "", "pg": "", "ma": "", "est": "", "cur": ""})
     if not out: stat(S)["notes"].append("no_verified_open_notice_in_bounded_pages")
     return out
+
+KONEPS_BASE = "https://apis.data.go.kr/1230000/ad/BidPublicInfoService02/"
+KONEPS_OPS = {"goods": "getBidPblancListInfoThngPPSSrch02", "services": "getBidPblancListInfoServcPPSSrch02",
+              "works": "getBidPblancListInfoCnstwkPPSSrch02", "foreign": "getBidPblancListInfoFrgcptPPSSrch02"}
+KONEPS_TYPE = {"goods": "Goods", "services": "Services", "works": "Works", "foreign": "Foreign procurement"}
+KONEPS_WINDOW_DAYS, KONEPS_ROWS, KONEPS_PAGE_CAP, KONEPS_CHUNK_DAYS, KONEPS_TIME_BUDGET = 14, 999, 15, 3, 420
+
+
+def koneps_envelope(text):
+    """(resultCode, body dict). 정상 JSON(response.header/body)·다른 JSON 오류 봉투·XML 게이트웨이 오류 모두 처리.
+    코드는 영숫자·밑줄만 남김(원문·키 미노출)."""
+    def find(o, k):
+        if isinstance(o, dict):
+            if k in o: return o[k]
+            for v in o.values():
+                r = find(v, k)
+                if r is not None: return r
+        return None
+    try:
+        d = json.loads(text)
+        code = find(d, "resultCode"); body = find(d, "body") or {}
+    except ValueError:
+        try:
+            root = ET.fromstring(text)
+            code = root.findtext(".//resultCode") or root.findtext(".//returnReasonCode") or root.findtext(".//returnAuthMsg")
+        except ET.ParseError:
+            code = None
+        body = {}
+    code = re.sub(r"[^A-Za-z0-9_]", "", str(code or ""))[:40] or "missing"
+    return code, body if isinstance(body, dict) else {}
+KONEPS_MIN_KRW = 500_000_000   # 국내 물품·용역·공사는 추정가격/배정예산 5억 원 이상만(글로벌 레이더 규모 기준), 외자는 전부
+
+
+def koneps_deadline(raw):
+    """'2026-12-10 10:00(:00)' (KST, offset not published) -> '2026-12-10T10:00:00+09:00'. Bad value -> ''."""
+    m = re.match(r"(\d{4})-?(\d{2})-?(\d{2})[ T]?(\d{2}):?(\d{2})(?::?(\d{2}))?", str(raw or "").strip())
+    if not m: return ""
+    try:
+        at = datetime.datetime(int(m[1]), int(m[2]), int(m[3]), int(m[4]), int(m[5]), int(m[6] or 0))
+    except ValueError:
+        return ""
+    return at.strftime("%Y-%m-%dT%H:%M:%S") + "+09:00"
+
+
+def koneps_amount(row):
+    best = 0
+    for k in ("presmptPrce", "asignBdgtAmt"):
+        try: best = max(best, int(float(str(row.get(k) or "0").replace(",", ""))))
+        except ValueError: pass
+    return best
+
+
+def koneps_item(cat, row):
+    """One official G2B notice row -> GOV RADAR item, or (None, reason)."""
+    S = "KONEPS (Korea)"
+    no, ordv = str(row.get("bidNtceNo") or "").strip(), str(row.get("bidNtceOrd") or "").strip() or "000"
+    url = str(row.get("bidNtceDtlUrl") or "").strip()
+    if not no: return None, "missing-id"
+    if not url.startswith("https://") and not url.startswith("http://"): return None, "missing-official-url"
+    dl = koneps_deadline(row.get("bidClseDt"))
+    if not dl: return None, "bad-deadline"
+    amt = koneps_amount(row)
+    if cat != "foreign" and amt < KONEPS_MIN_KRW: return None, "below-size"
+    return {"iso": "KR", "title": str(row.get("bidNtceNm") or "")[:220],
+            "buyer": str(row.get("dminsttNm") or row.get("ntceInsttNm") or "")[:160],
+            "deadline": dl[:10], "deadline_at": dl, "url": url, "sid": f"{no}-{ordv}", "source": S,
+            "type": KONEPS_TYPE[cat], "project": "", "krw": amt or None,
+            "published_at": str(row.get("bidNtceDt") or "")[:19]}, ""
+
+
+def koneps(today=None, fetch=None):
+    """나라장터 입찰공고(조달청 BidPublicInfoService02, data.go.kr 15129394). 최근 14일 게시분을 4개 분야 페이지 단위로 수집.
+    - 결과코드 '00' 이 아니면 실패(정상 0건으로 처리하지 않음). 페이지 상한 도달 시 coverage_partial.
+    - 같은 공고번호는 가장 높은 차수만 남김. 마감 경과·마감일 오류·원문 링크 없음은 제외(사유별 집계)."""
+    import time
+    S = "KONEPS (Korea)"; key = os.environ.get("KONEPS_KEY")
+    if not key:
+        stat(S)["skipped"] = True; stat(S)["notes"].append("not_configured:KONEPS_KEY"); return []
+    today = today or datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date()
+    start = today - datetime.timedelta(days=KONEPS_WINDOW_DAYS - 1)
+    fetch = fetch or (lambda url: _get(S, url, tries=2, timeout=60))
+    import threading
+    from concurrent.futures import ThreadPoolExecutor
+    best, totals, deadline_at = {}, {}, time.monotonic() + KONEPS_TIME_BUDGET
+    lock = threading.Lock()
+    # 조회기간은 3일 단위로 나눔(공식 API 범위 제한 대비, 3일 창은 2026-12-05 실호출로 확인). 4개 분야는 병렬(분야당 1개 연결).
+    chunks, d = [], start
+    while d <= today:
+        e = min(today, d + datetime.timedelta(days=KONEPS_CHUNK_DAYS - 1)); chunks.append((d, e)); d = e + datetime.timedelta(days=1)
+
+    def note(msg):
+        with lock: stat(S)["notes"].append(msg)
+
+    def one_category(cat, op):
+        rows_n = KONEPS_ROWS
+        for (cb, ce) in chunks:
+            page, pages = 1, 1
+            while page <= pages:
+                if page > KONEPS_PAGE_CAP or time.monotonic() > deadline_at:
+                    with lock: stat(S)["coverage_partial"] = True
+                    note(f"{cat} {cb}: stopped at page {page - 1}/{pages} (page cap or time budget)"); break
+                q = {"serviceKey": key, "pageNo": page, "numOfRows": rows_n, "inqryDiv": 1, "type": "json",
+                     "inqryBgnDt": cb.strftime("%Y%m%d") + "0000", "inqryEndDt": ce.strftime("%Y%m%d") + "2359"}
+                try:
+                    raw_body = fetch(KONEPS_BASE + op + "?" + urllib.parse.urlencode(q, safe="%"))
+                except Exception as ex:
+                    note(mask(f"{cat} {cb} page {page}: {type(ex).__name__}")[:160]); break
+                code, b = koneps_envelope(raw_body)
+                if code != "00" and rows_n > 100:
+                    rows_n = 100; note(f"{cat}: numOfRows lowered to 100 after resultCode={code}"); continue
+                if code != "00":
+                    with lock: stat(S)["failed"] += 1
+                    note(f"{cat} {cb} page {page}: resultCode={code}"); break
+                total = int(b.get("totalCount") or 0)
+                pages = max(1, -(-total // rows_n))
+                rows = (b.get("items") or [])
+                rows = rows.get("item", []) if isinstance(rows, dict) else rows
+                rows = [rows] if isinstance(rows, dict) else list(rows or [])
+                with lock:
+                    if page == 1: totals[cat] = totals.get(cat, 0) + total
+                    stat(S)["raw"] += len(rows)
+                    for row in rows:
+                        x, why = koneps_item(cat, row)
+                        if not x: drop(S, why); continue
+                        if not still_open(x["deadline_at"]): drop(S, "closed"); continue
+                        no = x["sid"].rsplit("-", 1)[0]
+                        old = best.get(no)
+                        if old and old["sid"] >= x["sid"]: drop(S, "older-order"); continue
+                        if old: drop(S, "older-order")
+                        best[no] = x
+                page += 1
+
+    with ThreadPoolExecutor(max_workers=len(KONEPS_OPS)) as ex:
+        for f in [ex.submit(one_category, c, o) for c, o in KONEPS_OPS.items()]:
+            f.result()
+    stat(S)["upstream_totals"] = totals
+    stat(S)["notes"].append("query_window=" + start.isoformat() + ".." + today.isoformat() +
+                            "; upstream_total=" + str(sum(totals.values())) + "; kept_after_filters=" + str(len(best)))
+    return list(best.values())
+
 
 def sam():
     """SAM.gov public solicitations: preserve official active state, posted/deadline filters,
