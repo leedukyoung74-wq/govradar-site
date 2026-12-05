@@ -1,0 +1,36 @@
+# 나라장터 수집기 격리 실측 (2026-12-05). lab/koneps* push 때만. contents: read, 저장·게시 없음. 키·공고 원문 미출력(건수·사유·표본 번호만).
+name: KONEPS collector lab (read-only)
+on:
+  push:
+    branches: ["lab/koneps**"]
+permissions: { contents: read }
+jobs:
+  collect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Offline tests
+        run: python3 -m unittest tests.test_koneps_collector -v
+      - name: Real collection (no write)
+        env:
+          KONEPS_KEY: ${{ secrets.KONEPS_KEY }}
+        run: |
+          cd tools && python3 - <<'PY'
+          import json, collections, feed_more as FM
+          got = FM.koneps()
+          st = FM.STATS.get("KONEPS (Korea)", {})
+          by = collections.Counter(x["type"] for x in got)
+          dl = sorted(x["deadline_at"] for x in got)
+          out = {"state_inputs": {k: st.get(k) for k in ("requests", "failed", "raw", "coverage_partial", "skipped")},
+                 "upstream_totals": st.get("upstream_totals"), "filtered": st.get("filtered"), "kept": len(got),
+                 "kept_by_type": dict(by), "deadline_min": dl[0] if dl else None, "deadline_max": dl[-1] if dl else None,
+                 "official_url_host": sorted({x["url"].split("/")[2] for x in got})[:5],
+                 "sample": [{k: x[k] for k in ("sid", "type", "deadline_at", "krw")} for x in got[:3]],
+                 "notes": st.get("notes", [])[-6:]}
+          s = json.dumps(out, ensure_ascii=False, indent=1); print(s)
+          open("/tmp/k.json", "w").write(s)
+          PY
+          { echo '```json'; cat /tmp/k.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

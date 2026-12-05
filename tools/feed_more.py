@@ -33,7 +33,7 @@ SECRET_PARAMS = re.compile(r"((?:serviceKey|api_key|apikey|key)=)[^&\s'\"]+", re
 def mask(text):
     """Remove API keys from anything that may reach a log: query parameters and the raw secret values themselves."""
     s = SECRET_PARAMS.sub(r"\1***", str(text))
-    for k in ("DAPA_KEY", "SAM_KEY"):
+    for k in ("DAPA_KEY", "SAM_KEY", "KONEPS_KEY"):
         v = os.environ.get(k)
         if v: s = s.replace(v, "***").replace(urllib.parse.quote(v, safe=""), "***")
     return s
@@ -564,6 +564,103 @@ def dapa():
                     "pm": "", "pmn": "", "pg": "", "ma": "", "est": "", "cur": ""})
     if not out: stat(S)["notes"].append("no_verified_open_notice_in_bounded_pages")
     return out
+
+KONEPS_BASE = "https://apis.data.go.kr/1230000/ad/BidPublicInfoService02/"
+KONEPS_OPS = {"goods": "getBidPblancListInfoThngPPSSrch02", "services": "getBidPblancListInfoServcPPSSrch02",
+              "works": "getBidPblancListInfoCnstwkPPSSrch02", "foreign": "getBidPblancListInfoFrgcptPPSSrch02"}
+KONEPS_TYPE = {"goods": "Goods", "services": "Services", "works": "Works", "foreign": "Foreign procurement"}
+KONEPS_WINDOW_DAYS, KONEPS_ROWS, KONEPS_PAGE_CAP = 14, 999, 15
+KONEPS_MIN_KRW = 500_000_000   # 국내 물품·용역·공사는 추정가격/배정예산 5억 원 이상만(글로벌 레이더 규모 기준), 외자는 전부
+
+
+def koneps_deadline(raw):
+    """'2026-12-10 10:00(:00)' (KST, offset not published) -> '2026-12-10T10:00:00+09:00'. Bad value -> ''."""
+    m = re.match(r"(\d{4})-?(\d{2})-?(\d{2})[ T]?(\d{2}):?(\d{2})(?::?(\d{2}))?", str(raw or "").strip())
+    if not m: return ""
+    try:
+        at = datetime.datetime(int(m[1]), int(m[2]), int(m[3]), int(m[4]), int(m[5]), int(m[6] or 0))
+    except ValueError:
+        return ""
+    return at.strftime("%Y-%m-%dT%H:%M:%S") + "+09:00"
+
+
+def koneps_amount(row):
+    best = 0
+    for k in ("presmptPrce", "asignBdgtAmt"):
+        try: best = max(best, int(float(str(row.get(k) or "0").replace(",", ""))))
+        except ValueError: pass
+    return best
+
+
+def koneps_item(cat, row):
+    """One official G2B notice row -> GOV RADAR item, or (None, reason)."""
+    S = "KONEPS (Korea)"
+    no, ordv = str(row.get("bidNtceNo") or "").strip(), str(row.get("bidNtceOrd") or "").strip() or "000"
+    url = str(row.get("bidNtceDtlUrl") or "").strip()
+    if not no: return None, "missing-id"
+    if not url.startswith("https://") and not url.startswith("http://"): return None, "missing-official-url"
+    dl = koneps_deadline(row.get("bidClseDt"))
+    if not dl: return None, "bad-deadline"
+    amt = koneps_amount(row)
+    if cat != "foreign" and amt < KONEPS_MIN_KRW: return None, "below-size"
+    return {"iso": "KR", "title": str(row.get("bidNtceNm") or "")[:220],
+            "buyer": str(row.get("dminsttNm") or row.get("ntceInsttNm") or "")[:160],
+            "deadline": dl[:10], "deadline_at": dl, "url": url, "sid": f"{no}-{ordv}", "source": S,
+            "type": KONEPS_TYPE[cat], "project": "", "krw": amt or None,
+            "published_at": str(row.get("bidNtceDt") or "")[:19]}, ""
+
+
+def koneps(today=None, fetch=None):
+    """나라장터 입찰공고(조달청 BidPublicInfoService02, data.go.kr 15129394). 최근 14일 게시분을 4개 분야 페이지 단위로 수집.
+    - 결과코드 '00' 이 아니면 실패(정상 0건으로 처리하지 않음). 페이지 상한 도달 시 coverage_partial.
+    - 같은 공고번호는 가장 높은 차수만 남김. 마감 경과·마감일 오류·원문 링크 없음은 제외(사유별 집계)."""
+    import time
+    S = "KONEPS (Korea)"; key = os.environ.get("KONEPS_KEY")
+    if not key:
+        stat(S)["skipped"] = True; stat(S)["notes"].append("not_configured:KONEPS_KEY"); return []
+    today = today or datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date()
+    start = today - datetime.timedelta(days=KONEPS_WINDOW_DAYS - 1)
+    fetch = fetch or (lambda url: _get(S, url, tries=2, timeout=60))
+    best, totals, deadline_at = {}, {}, time.monotonic() + 150
+    for cat, op in KONEPS_OPS.items():
+        page, pages = 1, 1
+        while page <= pages:
+            if page > KONEPS_PAGE_CAP or time.monotonic() > deadline_at:
+                stat(S)["coverage_partial"] = True
+                stat(S)["notes"].append(f"{cat}: stopped at page {page - 1}/{pages} (page cap or time budget)"); break
+            q = {"serviceKey": key, "pageNo": page, "numOfRows": KONEPS_ROWS, "inqryDiv": 1, "type": "json",
+                 "inqryBgnDt": start.strftime("%Y%m%d") + "0000", "inqryEndDt": today.strftime("%Y%m%d") + "2359"}
+            try:
+                body = json.loads(fetch(KONEPS_BASE + op + "?" + urllib.parse.urlencode(q, safe="%")))
+            except Exception as ex:
+                stat(S)["notes"].append(mask(f"{cat} page {page}: {type(ex).__name__}")[:160]); break
+            resp = body.get("response") or {}
+            code = str((resp.get("header") or {}).get("resultCode") or "")
+            if code != "00":
+                stat(S)["failed"] += 1
+                stat(S)["notes"].append(f"{cat} page {page}: resultCode={code or 'missing'}"); break
+            b = resp.get("body") or {}
+            total = int(b.get("totalCount") or 0); totals[cat] = total
+            pages = max(1, -(-total // KONEPS_ROWS))
+            rows = (b.get("items") or [])
+            rows = rows.get("item", []) if isinstance(rows, dict) else rows
+            rows = [rows] if isinstance(rows, dict) else list(rows or [])
+            stat(S)["raw"] += len(rows)
+            for row in rows:
+                x, why = koneps_item(cat, row)
+                if not x: drop(S, why); continue
+                if not still_open(x["deadline_at"]): drop(S, "closed"); continue
+                no = x["sid"].rsplit("-", 1)[0]
+                old = best.get(no)
+                if old and old["sid"] >= x["sid"]: drop(S, "older-order"); continue
+                if old: drop(S, "older-order")
+                best[no] = x
+            page += 1
+    stat(S)["upstream_totals"] = totals
+    stat(S)["notes"].append("query_window=" + start.isoformat() + ".." + today.isoformat() +
+                            "; upstream_total=" + str(sum(totals.values())) + "; kept_after_filters=" + str(len(best)))
+    return list(best.values())
+
 
 def sam():
     """SAM.gov public solicitations: preserve official active state, posted/deadline filters,

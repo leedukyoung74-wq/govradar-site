@@ -97,7 +97,7 @@ def worldbank():
     return out
 
 SRC_NAME = {"worldbank": "World Bank", "ted": "EU TED", "uk": "UK Find a Tender", "ukcf": "UK Contracts Finder", "canada": "CanadaBuys",
-            "prozorro": "Prozorro (Ukraine)", "dapa": "DAPA (Korea)", "sam": "SAM.gov (US)"}
+            "prozorro": "Prozorro (Ukraine)", "dapa": "DAPA (Korea)", "sam": "SAM.gov (US)", "koneps": "KONEPS (Korea)"}
 MAX_DL = (TODAY + datetime.timedelta(days=730)).isoformat()
 
 def valid(x, now=None):
@@ -272,7 +272,7 @@ def main():
     # A timed-out lookup cannot turn unverified notices into open opportunities.
     # Allocate the same aggregate request cap fairly across all seven sources.
     # Start each source clock after its search, not before unrelated collectors.
-    sources = (worldbank, FM.ted, FM.uk, FM.ukcf, FM.prozorro, FM.dapa, FM.sam)
+    sources = (worldbank, FM.ted, FM.uk, FM.ukcf, FM.prozorro, FM.dapa, FM.sam, FM.koneps)
     base_cap, extra_cap = divmod(VERIFY_CAP, len(sources))
     # FM.canada is written and tested but not run: canadabuys.canada.ca robots.txt disallows all agents except search engines
     for index, src in enumerate(sources):

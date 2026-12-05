@@ -12,6 +12,7 @@ on:
     secrets:
       DAPA_KEY: { required: false }
       SAM_KEY:  { required: false }
+      KONEPS_KEY: { required: false }
 permissions:
   contents: write
 jobs:
@@ -42,7 +43,7 @@ jobs:
       - name: Collect tenders (keys are optional; sources without a key are SKIPPED)
         if: inputs.task == 'daily'
         run: python tools/feed_tenders.py
-        env: { DAPA_KEY: "${{ secrets.DAPA_KEY }}", SAM_KEY: "${{ secrets.SAM_KEY }}" }
+        env: { DAPA_KEY: "${{ secrets.DAPA_KEY }}", SAM_KEY: "${{ secrets.SAM_KEY }}", KONEPS_KEY: "${{ secrets.KONEPS_KEY }}" }
       - if: inputs.task == 'daily'
         run: |
           if python3 tools/feed_intel.py; then
