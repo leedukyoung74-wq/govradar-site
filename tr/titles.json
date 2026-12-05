@@ -1,117 +1,7 @@
 {
  "note": "Titles translated by Claude for GOV RADAR (not an official translation). Key = original title as in feeds/today.json.",
- "updated": "2026-12-04T22:24Z",
+ "updated": "2026-12-05T22:24Z",
  "items": {
-  "Services for Logistical & Facilitation: Four Consultative Workshops / Meeting: Logistical and Facilitation Services for activity 1.6.1": {
-   "ko": "물류·진행 지원 용역: 자문 워크숍/회의 4회 – 활동 1.6.1 물류 및 진행 지원 용역",
-   "en": "Services for Logistical & Facilitation: Four Consultative Workshops / Meeting: Logistical and Facilitation Services for activity 1.6.1",
-   "es": "Servicios de logística y facilitación: cuatro talleres/reuniones consultivas – servicios de logística y facilitación para la actividad 1.6.1",
-   "fr": "Services de logistique et de facilitation : quatre ateliers/réunions consultatifs – services de logistique et de facilitation pour l’activité 1.6.1",
-   "ar": "خدمات لوجستية وتيسير: أربع ورش عمل/اجتماعات تشاورية – خدمات لوجستية وتيسير للنشاط 1.6.1",
-   "vi": "Dịch vụ hậu cần và điều phối: bốn hội thảo/cuộc họp tham vấn – dịch vụ hậu cần và điều phối cho hoạt động 1.6.1",
-   "id": "Jasa logistik dan fasilitasi: empat lokakarya/pertemuan konsultatif – jasa logistik dan fasilitasi untuk kegiatan 1.6.1",
-   "src": "en"
-  },
-  "Diagnostic and Capital Equipment and Related Accessories and Services": {
-   "ko": "진단 장비 및 자본 장비와 관련 부속품·서비스",
-   "en": "Diagnostic and Capital Equipment and Related Accessories and Services",
-   "es": "Equipos de diagnóstico y bienes de capital, con accesorios y servicios conexos",
-   "fr": "Équipements de diagnostic et équipements lourds, accessoires et services connexes",
-   "ar": "معدات تشخيصية ومعدات رأسمالية والملحقات والخدمات ذات الصلة",
-   "vi": "Thiết bị chẩn đoán, thiết bị cơ bản cùng phụ kiện và dịch vụ liên quan",
-   "id": "Peralatan diagnostik dan peralatan modal beserta aksesori dan layanan terkait",
-   "src": "en"
-  },
-  "Construction work for highways, roads – I/55 Břeclav, obchvat": {
-   "ko": "고속도로·도로 건설공사 – I/55 브제츨라프 우회도로",
-   "en": "Construction work for highways, roads – I/55 Břeclav, bypass",
-   "es": "Obras de construcción de autopistas y carreteras – I/55 Břeclav, variante",
-   "fr": "Travaux de construction d’autoroutes et de routes – I/55 Břeclav, contournement",
-   "ar": "أعمال إنشاء الطرق السريعة والطرق – I/55 Břeclav، الطريق الالتفافي",
-   "vi": "Thi công đường cao tốc, đường bộ – I/55 Břeclav, đường tránh",
-   "id": "Pekerjaan konstruksi jalan raya dan jalan – I/55 Břeclav, jalan lingkar",
-   "src": "cs"
-  },
-  "Maitrise d’œuvre des travaux de traitement des points critiques des pistes littorales au nord-ouest de Tuléar - Région Atsimo Andrefana": {
-   "ko": "툴레아르 북서부 해안 비포장도로 취약 구간 정비공사 감리·설계 – Atsimo Andrefana 지역",
-   "en": "Project supervision of works to treat critical points on coastal tracks north-west of Tuléar – Atsimo Andrefana Region",
-   "es": "Dirección de obra de los trabajos de tratamiento de puntos críticos de las pistas litorales al noroeste de Tuléar – Región Atsimo Andrefana",
-   "fr": "Maitrise d’œuvre des travaux de traitement des points critiques des pistes littorales au nord-ouest de Tuléar - Région Atsimo Andrefana",
-   "ar": "الإشراف على أعمال معالجة النقاط الحرجة في المسالك الساحلية شمال غرب Tuléar – منطقة Atsimo Andrefana",
-   "vi": "Tư vấn giám sát thi công xử lý các điểm xung yếu trên các tuyến đường đất ven biển phía tây bắc Tuléar – Vùng Atsimo Andrefana",
-   "id": "Pengawasan pekerjaan penanganan titik kritis jalan tanah pesisir di barat laut Tuléar – Wilayah Atsimo Andrefana",
-   "src": "fr"
-  },
-  "Feasibility Study & Detail Designs of 8 (Eight ) Water Supply & Sanitation schemes from existing Boreholes .": {
-   "ko": "기존 시추공 활용 상수도·위생 사업 8건 타당성 조사 및 상세설계",
-   "en": "Feasibility Study & Detail Designs of 8 (Eight ) Water Supply & Sanitation schemes from existing Boreholes .",
-   "es": "Estudio de viabilidad y diseños de detalle de 8 (ocho) sistemas de abastecimiento de agua y saneamiento a partir de pozos existentes",
-   "fr": "Étude de faisabilité et études détaillées de 8 (huit) systèmes d’adduction d’eau et d’assainissement à partir de forages existants",
-   "ar": "دراسة جدوى وتصاميم تفصيلية لـ 8 (ثمانية) مشاريع لإمدادات المياه والصرف الصحي من آبار قائمة",
-   "vi": "Nghiên cứu khả thi và thiết kế chi tiết 8 (tám) hệ thống cấp nước và vệ sinh từ các giếng khoan hiện có",
-   "id": "Studi kelayakan dan desain rinci 8 (delapan) skema air bersih dan sanitasi dari sumur bor yang ada",
-   "src": "en"
-  },
-  "Construction de 30 écoles dans les provinces du Moyen Chari et du Mandoul": {
-   "ko": "Moyen Chari 및 Mandoul 주 학교 30개소 건설",
-   "en": "Construction of 30 schools in the provinces of Moyen Chari and Mandoul",
-   "es": "Construcción de 30 escuelas en las provincias de Moyen Chari y Mandoul",
-   "fr": "Construction de 30 écoles dans les provinces du Moyen Chari et du Mandoul",
-   "ar": "بناء 30 مدرسة في مقاطعتي Moyen Chari وMandoul",
-   "vi": "Xây dựng 30 trường học tại các tỉnh Moyen Chari và Mandoul",
-   "id": "Pembangunan 30 sekolah di Provinsi Moyen Chari dan Mandoul",
-   "src": "fr"
-  },
-  "Matériel de communication MEH": {
-   "ko": "MEH 통신 장비",
-   "en": "MEH communication equipment",
-   "es": "Material de comunicación MEH",
-   "fr": "Matériel de communication MEH",
-   "ar": "معدات اتصال MEH",
-   "vi": "Thiết bị truyền thông MEH",
-   "id": "Peralatan komunikasi MEH",
-   "src": "fr"
-  },
-  "Matériel roulant de MEH (2 motos et un véhicule)": {
-   "ko": "MEH 차량 장비(오토바이 2대 및 차량 1대)",
-   "en": "MEH rolling stock (2 motorcycles and one vehicle)",
-   "es": "Material rodante de MEH (2 motocicletas y un vehículo)",
-   "fr": "Matériel roulant de MEH (2 motos et un véhicule)",
-   "ar": "مركبات MEH (دراجتان ناريتان ومركبة واحدة)",
-   "vi": "Phương tiện của MEH (2 xe máy và một ô tô)",
-   "id": "Kendaraan MEH (2 sepeda motor dan satu kendaraan)",
-   "src": "fr"
-  },
-  "Acquisition de matériel de communication et de support de visibilité en 2 Lots du Projet DECIM": {
-   "ko": "DECIM 사업 통신 장비 및 홍보물 구매(2개 분할)",
-   "en": "Procurement of communication equipment and visibility materials in 2 Lots for the DECIM Project",
-   "es": "Adquisición de material de comunicación y soportes de visibilidad en 2 Lotes del Proyecto DECIM",
-   "fr": "Acquisition de matériel de communication et de support de visibilité en 2 Lots du Projet DECIM",
-   "ar": "اقتناء معدات اتصال ومواد للتعريف والظهور في حصتين لمشروع DECIM",
-   "vi": "Mua sắm thiết bị truyền thông và vật phẩm quảng bá gồm 2 Lô của Dự án DECIM",
-   "id": "Pengadaan peralatan komunikasi dan materi visibilitas dalam 2 Lot Proyek DECIM",
-   "src": "fr"
-  },
-  "Tender for Residential and Nursing Care Home Partnership Framework in Herefordshire": {
-   "ko": "헤리퍼드셔 주거·요양 시설 파트너십 프레임워크 입찰",
-   "en": "Tender for Residential and Nursing Care Home Partnership Framework in Herefordshire",
-   "es": "Licitación del acuerdo marco de colaboración para residencias y centros de cuidados de enfermería en Herefordshire",
-   "fr": "Appel d'offres pour l'accord-cadre de partenariat des maisons de retraite et de soins infirmiers dans le Herefordshire",
-   "ar": "مناقصة الاتفاقية الإطارية للشراكة لدور الرعاية السكنية والتمريضية في هيريفوردشاير",
-   "vi": "Mời thầu thỏa thuận khung hợp tác nhà dưỡng lão và chăm sóc điều dưỡng tại Herefordshire",
-   "id": "Tender kerangka kerja kemitraan panti perawatan residensial dan keperawatan di Herefordshire",
-   "src": "en"
-  },
-  "Програмне забезпечення (ПЗ) разом із невиключними правами (невиключними ліцензіями) на використання ПЗ для фінансової та банківської компані": {
-   "ko": "소프트웨어(SW) 및 금융·은행 회사용 SW 사용에 대한 비독점적 권리(비독점 라이선스) 포함",
-   "en": "Software (SW) together with non-exclusive rights (non-exclusive licences) to use the SW for the financial and banking compan",
-   "es": "Software (SW) junto con derechos no exclusivos (licencias no exclusivas) de uso del SW para la compañía financiera y banc",
-   "fr": "Logiciel (LO) avec droits non exclusifs (licences non exclusives) d'utilisation du logiciel pour la société financière et banc",
-   "ar": "برمجيات مع حقوق غير حصرية (تراخيص غير حصرية) لاستخدام البرمجيات لصالح الشركة المالية والمصرفـ",
-   "vi": "Phần mềm (PM) kèm quyền không độc quyền (giấy phép không độc quyền) sử dụng PM cho công ty tài chính và ngân hàn",
-   "id": "Perangkat lunak (PL) beserta hak non-eksklusif (lisensi non-eksklusif) penggunaan PL untuk perusahaan keuangan dan perbank",
-   "src": "uk"
-  },
   "Public road transport services – Zajištění dopravní obslužnosti Moravskoslezského kraje – oblast Karvinsko a Orlovsko": {
    "ko": "도로 대중교통 서비스 – 모라바슬레스코주 교통 서비스 제공 – 카르비나·오를로바 지역",
    "en": "Public road transport services – Provision of transport services for the Moravian-Silesian Region – Karviná and Orlová area",
@@ -710,6 +600,126 @@
    "ar": "16--مجموعة مرشح، ECU RAM",
    "vi": "16--Cụm bộ lọc, ECU RAM",
    "id": "16--Rakitan filter, ECU RAM",
+   "src": "en"
+  },
+  "Електрична енергія (ДК 021:2015 «Єдиний закупівельний словник» - 09310000-5 Електрична енергія)": {
+   "ko": "전력 (DK 021:2015 「단일 조달 용어집」 - 09310000-5 전력)",
+   "en": "Electric energy (DK 021:2015 \"Single Procurement Vocabulary\" - 09310000-5 Electric energy)",
+   "es": "Energía eléctrica (DK 021:2015 «Vocabulario Único de Contratación» - 09310000-5 Energía eléctrica)",
+   "fr": "Énergie électrique (DK 021:2015 « Vocabulaire unique des marchés » - 09310000-5 Énergie électrique)",
+   "ar": "الطاقة الكهربائية (DK 021:2015 «المعجم الموحد للمشتريات» - 09310000-5 الطاقة الكهربائية)",
+   "vi": "Điện năng (DK 021:2015 «Bộ từ vựng mua sắm thống nhất» - 09310000-5 Điện năng)",
+   "id": "Energi listrik (DK 021:2015 «Kosakata Pengadaan Tunggal» - 09310000-5 Energi listrik)",
+   "src": "uk"
+  },
+  "Kinship Support Service for Kinship Carers in England": {
+   "ko": "잉글랜드 친족 양육자 대상 친족 돌봄 지원 서비스",
+   "en": "Kinship Support Service for Kinship Carers in England",
+   "es": "Servicio de apoyo para cuidadores familiares (kinship carers) en Inglaterra",
+   "fr": "Service de soutien aux proches accueillants (kinship carers) en Angleterre",
+   "ar": "خدمة دعم مقدّمي الرعاية من الأقارب في إنجلترا",
+   "vi": "Dịch vụ hỗ trợ người chăm sóc là họ hàng tại Anh",
+   "id": "Layanan dukungan bagi pengasuh kerabat di Inggris",
+   "src": "en"
+  },
+  "FY27 HARLINGEN PLACEMENT AREA (PA)13 AND 10 IMPROVEMENTS": {
+   "ko": "FY27 할린전 투기장(PA) 13 및 10 개선",
+   "en": "FY27 HARLINGEN PLACEMENT AREA (PA)13 AND 10 IMPROVEMENTS",
+   "es": "FY27 Mejoras de las áreas de depósito (PA) 13 y 10 de Harlingen",
+   "fr": "FY27 Amélioration des zones de dépôt (PA) 13 et 10 de Harlingen",
+   "ar": "السنة المالية 27: تحسينات منطقتي الإيداع (PA) 13 و10 في هارلينجن",
+   "vi": "FY27 Cải tạo khu đổ thải (PA) 13 và 10 tại Harlingen",
+   "id": "FY27 Peningkatan area penempatan (PA) 13 dan 10 Harlingen",
+   "src": "en"
+  },
+  "Електричну енергію згідно коду ДК 021:2015: 09310000-5 – Електрична енергія ": {
+   "ko": "전력 (DK 021:2015 코드: 09310000-5 – 전력)",
+   "en": "Electric energy under code DK 021:2015: 09310000-5 – Electric energy",
+   "es": "Energía eléctrica según el código DK 021:2015: 09310000-5 – Energía eléctrica",
+   "fr": "Énergie électrique selon le code DK 021:2015 : 09310000-5 – Énergie électrique",
+   "ar": "الطاقة الكهربائية وفق الرمز DK 021:2015: 09310000-5 – الطاقة الكهربائية",
+   "vi": "Điện năng theo mã DK 021:2015: 09310000-5 – Điện năng",
+   "id": "Energi listrik sesuai kode DK 021:2015: 09310000-5 – Energi listrik",
+   "src": "uk"
+  },
+  "T2807 - Collection, Treatment and Recycling of Mixed Waste": {
+   "ko": "T2807 - 혼합 폐기물 수집·처리 및 재활용",
+   "en": "T2807 - Collection, Treatment and Recycling of Mixed Waste",
+   "es": "T2807 - Recogida, tratamiento y reciclaje de residuos mezclados",
+   "fr": "T2807 - Collecte, traitement et recyclage des déchets mélangés",
+   "ar": "T2807 - جمع النفايات المختلطة ومعالجتها وإعادة تدويرها",
+   "vi": "T2807 - Thu gom, xử lý và tái chế chất thải hỗn hợp",
+   "id": "T2807 - Pengumpulan, pengolahan, dan daur ulang sampah campuran",
+   "src": "en"
+  },
+  "Електрична енергія": {
+   "ko": "전력",
+   "en": "Electric energy",
+   "es": "Energía eléctrica",
+   "fr": "Énergie électrique",
+   "ar": "الطاقة الكهربائية",
+   "vi": "Điện năng",
+   "id": "Energi listrik",
+   "src": "uk"
+  },
+  "PUMP UNIT, CENTRIFUGAL": {
+   "ko": "원심 펌프 유닛",
+   "en": "PUMP UNIT, CENTRIFUGAL",
+   "es": "Unidad de bomba centrífuga",
+   "fr": "Groupe de pompage centrifuge",
+   "ar": "وحدة مضخة طاردة مركزية",
+   "vi": "Cụm bơm ly tâm",
+   "id": "Unit pompa sentrifugal",
+   "src": "en"
+  },
+  "Accident insurance services – Aquisição de Seguros de Ramos Diversos para o Agrupamento de Entidades Adjudicantes constituído pelo Metropoli": {
+   "ko": "상해보험 서비스 – Metropoli(…)로 구성된 공동 발주기관 그룹을 위한 각종 보험 조달",
+   "en": "Accident insurance services – Procurement of Miscellaneous Insurance Lines for the Group of Contracting Entities formed by Metropoli",
+   "es": "Servicios de seguros de accidentes – Adquisición de seguros de ramos diversos para la agrupación de entidades adjudicadoras constituida por Metropoli",
+   "fr": "Services d'assurance accidents – Acquisition d'assurances de branches diverses pour le groupement d'entités adjudicatrices constitué par Metropoli",
+   "ar": "خدمات التأمين ضد الحوادث – شراء تأمينات فروع متنوعة لتجمّع الجهات المتعاقدة المكوَّن من Metropoli",
+   "vi": "Dịch vụ bảo hiểm tai nạn – Mua bảo hiểm nhiều nghiệp vụ cho liên danh các đơn vị mời thầu gồm Metropoli",
+   "id": "Layanan asuransi kecelakaan – Pengadaan asuransi aneka lini untuk gabungan entitas pengadaan yang terdiri dari Metropoli",
+   "src": "pt"
+  },
+  "65--ANESTHESIA DELIVERY MO": {
+   "ko": "65--마취 투여 MO",
+   "en": "65--ANESTHESIA DELIVERY MO",
+   "es": "65--Administración de anestesia MO",
+   "fr": "65--Administration d'anesthésie MO",
+   "ar": "65--إيصال التخدير MO",
+   "vi": "65--Cung cấp gây mê MO",
+   "id": "65--Pemberian anestesi MO",
+   "src": "en"
+  },
+  "73--WELL,MODULE,HOT AND CO": {
+   "ko": "73--웰, 모듈, 온열 및 CO",
+   "en": "73--WELL,MODULE,HOT AND CO",
+   "es": "73--Cubeta, módulo, caliente y CO",
+   "fr": "73--Bac, module, chaud et CO",
+   "ar": "73--حوض، وحدة، ساخن و CO",
+   "vi": "73--Khay giữ, mô-đun, nóng và CO",
+   "id": "73--Wadah, modul, panas dan CO",
+   "src": "en"
+  },
+  "59--CABLE ASSEMBLY,SPECIAL": {
+   "ko": "59--특수 케이블 어셈블리",
+   "en": "59--CABLE ASSEMBLY,SPECIAL",
+   "es": "59--Conjunto de cables, especial",
+   "fr": "59--Assemblage de câbles, spécial",
+   "ar": "59--مجموعة كابلات، خاصة",
+   "vi": "59--Cụm cáp, đặc biệt",
+   "id": "59--Rakitan kabel, khusus",
+   "src": "en"
+  },
+  "16--MOBILE,EQUIPMENT": {
+   "ko": "16--이동식 장비",
+   "en": "16--MOBILE,EQUIPMENT",
+   "es": "16--Equipo móvil",
+   "fr": "16--Équipement mobile",
+   "ar": "16--معدات متنقلة",
+   "vi": "16--Thiết bị di động",
+   "id": "16--Peralatan bergerak",
    "src": "en"
   }
  }
