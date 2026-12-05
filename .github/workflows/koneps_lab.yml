@@ -1,0 +1,20 @@
+# 나라장터(KONEPS) 신규 인증키 실제 호출 검증 — 기존 읽기 전용 프로브 재사용 (2026-12-05). lab/koneps* 브랜치 push 때만, contents: read.
+name: KONEPS key probe (lab, read-only)
+on:
+  push:
+    branches: ["lab/koneps**"]
+permissions: { contents: read }
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Offline mock test first
+        run: python3 -m unittest discover -s ops/tests -p 'test_wmm_koneps_bounded_probe.py' -v
+      - name: Up to four official G2B GETs; no source records or key printed
+        env:
+          KONEPS_KEY: ${{ secrets.KONEPS_KEY }}
+        run: python3 ops/wmm_koneps_bounded_probe.py
