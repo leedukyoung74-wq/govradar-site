@@ -1,0 +1,21 @@
+# GOV RADAR 무료 게시 타이머 (2026-12-05 v2, ChatGPT 14-(5)).
+# 기본값 = 게시 OFF: 예약 실행은 저장소 변수 GOVRADAR_PUBLISH_ENABLED 가 'true' 일 때만 실제 게시, 아니면 dry run(빌드·검사만).
+# 그 변수는 대표 승인 후에만 설정. 추가로 publish.yml 은 environment 'govradar-publish' 를 쓰므로 승인자 지정 가능.
+name: WMM publish timer (free)
+on:
+  schedule:
+    - cron: "37 4 * * *"   # 13:37 KST
+    - cron: "37 9 * * *"   # 18:37 KST
+  workflow_dispatch:
+    inputs:
+      dry_run: { type: boolean, default: true }
+permissions: { contents: write }
+jobs:
+  publish:
+    uses: leedukyoung74-wq/govradar-site/.github/workflows/publish.yml@71f7b88d96284f79cd588c4742e9b27429f7fff7
+    with:
+      src_ref: 71f7b88d96284f79cd588c4742e9b27429f7fff7
+      dry_run: ${{ vars.GOVRADAR_PUBLISH_ENABLED != 'true' || (github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
+      note: ${{ github.event_name }}
+    secrets:
+      GR_MASTER_KEY: ${{ secrets.GR_MASTER_KEY }}
