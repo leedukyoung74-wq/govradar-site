@@ -13,6 +13,14 @@ cd site && python3 tools/vault.py unpack && ls export/countries | wc -l
 # 검사 통과한 나라 조사(암호화 저장분)를 반영 — 실패해도 게시는 계속 (2026-11-29)
 mkdir -p private; : > private/setup_status.txt
 rm -rf private/lastgood && mkdir -p private/lastgood && cp -a export private/lastgood/export && { [ -d src/i18n_data ] && cp -a src/i18n_data private/lastgood/i18n_data || true; }   # 부분 쓰기 대비 직전 정상본
-if python3 tools/country_overlay.py apply; then echo "country_overlay=ok" >> private/setup_status.txt; else rm -rf export && cp -a private/lastgood/export export; { [ -d private/lastgood/i18n_data ] && rm -rf src/i18n_data && cp -a private/lastgood/i18n_data src/i18n_data || true; }; echo "country_overlay=FAILED (restored last-good export)" >> private/setup_status.txt; echo "country overlay FAILED — last-good restored"; fi
+# 2026-12-05 v2 (지시서 20): 행 단위 반영 — 정상 반영된 나라는 유지, 막힌 행만 보고. 도구가 중간에 죽었을 때만 직전 정상본 복원.
+python3 tools/country_overlay.py apply > private/overlay.log 2>&1; ov=$?
+grep '^country_overlay:' private/overlay.log || true
+if grep -q '^country_overlay: APPLIED_LOCAL' private/overlay.log || grep -q '^country_overlay: no queue' private/overlay.log; then
+  [ "$ov" = 0 ] && echo "country_overlay=ok" >> private/setup_status.txt || echo "country_overlay=PARTIAL ($(grep -c 'BLOCKED' private/overlay.log) blocked lines; applied rows kept)" >> private/setup_status.txt
+else
+  rm -rf export && cp -a private/lastgood/export export; { [ -d private/lastgood/i18n_data ] && rm -rf src/i18n_data && cp -a private/lastgood/i18n_data src/i18n_data || true; }
+  echo "country_overlay=CRASHED (restored last-good export)" >> private/setup_status.txt; echo "country overlay CRASHED — last-good restored"
+fi
 # 대비·전망 자료(ChatGPT 수집 → 무료 검사 통과분, data 브랜치 hz/foresight.json)를 게시 전에 합친다. 실패해도 게시는 계속.
 if python3 tools/foresight_merge.py .; then echo "foresight=ok" >> private/setup_status.txt; else echo "foresight=FAILED (last-good kept)" >> private/setup_status.txt; echo "foresight merge FAILED — last-good kept"; fi

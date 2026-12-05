@@ -1,0 +1,60 @@
+# 금고 격리 점검·키 교체 리허설 (2026-12-05, 통합 지시서 20번). 읽기 전용: contents: read, push 없음, live/data 쓰기 불가.
+# lab/ 브랜치에 push 할 때만 실행(main 미사용). 키는 secrets→env 로 필요한 단계에만 전달, 출력 금지.
+name: Vault lab (isolated, read-only)
+on:
+  push:
+    branches: ["lab/**"]
+permissions: { contents: read }
+concurrency: { group: vault-lab, cancel-in-progress: false }
+defaults:
+  run: { shell: bash }
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Prepare (lab branch as working copy)
+        run: |
+          set -Eeuo pipefail
+          python3 -m pip install -q --user "cryptography==44.0.2"
+          sudo mkdir -p /home/claude && sudo chown "$USER" /home/claude
+          git clone -q -b "${GITHUB_REF_NAME}" "https://github.com/${GITHUB_REPOSITORY}" /home/claude/site
+          git -C /home/claude/site checkout -q "${GITHUB_SHA}"
+      - name: Restore (secret 1/3) - overlay row results only
+        env:
+          KEY: ${{ secrets.GR_MASTER_KEY }}
+        run: |
+          set -Eeuo pipefail
+          trap 'rm -f /home/claude/site/private/master.key' EXIT
+          [ -n "${KEY:-}" ] || { echo "::error::key missing"; exit 1; }
+          bash /home/claude/site/tools/daily_setup.sh "$KEY" > /tmp/setup.log 2>&1 || { grep -E '^(country_overlay|foresight)' /tmp/setup.log || true; echo "::error::restore failed"; exit 1; }
+          { echo "### 복원"; grep -E '^(country_overlay|foresight)' /tmp/setup.log | sed 's/^/- /'; sed 's/^/- /' /home/claude/site/private/setup_status.txt; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Build (no publish)
+        run: |
+          set -Eeuo pipefail
+          cd /home/claude/site && python3 build.py > /tmp/build.log 2>&1 || { tail -30 /tmp/build.log; exit 1; }
+      - name: Parity explanation (public dates and status only)
+        run: |
+          set -Eeuo pipefail
+          git -C /home/claude/govradar-live fetch -q origin refs/heads/live:refs/remotes/origin/live
+          python3 /home/claude/site/tools/parity_explain.py /home/claude/site /home/claude/govradar-live /home/claude/site/private/overlay.log | tee /tmp/parity.json
+          { echo "### 국가 정합성"; echo '```json'; cat /tmp/parity.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Vault inventory, 216/7-language coverage, rekey rehearsal (secret 2/3)
+        env:
+          WMM_LAB_KEY: ${{ secrets.GR_MASTER_KEY }}
+        run: |
+          set -Eeuo pipefail
+          rc=0; python3 /home/claude/site/tools/vault_lab.py /home/claude/site /home/claude/govradar-live /tmp/lab.json > /dev/null || rc=$?
+          { echo "### 금고 점검·키 교체 리허설"; echo '```json'; cat /tmp/lab.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          cat /tmp/lab.json
+          exit $rc
+      - name: Leak check on lab outputs and cleanup (secret 3/3)
+        if: always()
+        env:
+          WMM_LEAK_KEY: ${{ secrets.GR_MASTER_KEY }}
+          CI: "true"
+        run: |
+          set -Eeuo pipefail
+          rm -f /home/claude/site/private/master.key
+          mkdir -p /tmp/out && cp -f /tmp/lab.json /tmp/parity.json /tmp/out/ 2>/dev/null || true
+          cd /tmp && bash /home/claude/site/tools/leak_check.sh /tmp/out
