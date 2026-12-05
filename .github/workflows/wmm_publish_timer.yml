@@ -12,9 +12,9 @@ on:
 permissions: { contents: write }
 jobs:
   publish:
-    uses: leedukyoung74-wq/govradar-site/.github/workflows/publish.yml@71f7b88d96284f79cd588c4742e9b27429f7fff7
+    uses: leedukyoung74-wq/govradar-site/.github/workflows/publish.yml@ba5ec17b69f692938a1a8eda1521005cd203ff23
     with:
-      src_ref: 71f7b88d96284f79cd588c4742e9b27429f7fff7
+      src_ref: ba5ec17b69f692938a1a8eda1521005cd203ff23
       dry_run: ${{ vars.GOVRADAR_PUBLISH_ENABLED != 'true' || (github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
       note: ${{ github.event_name }}
     secrets:
