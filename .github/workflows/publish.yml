@@ -1,54 +1,109 @@
-# GOV RADAR 무료 자동 게시 (2026-12-05) — Claude 예약 작업 '매일 자동 게시 13:37·18:37' 을 GitHub Actions(무료)로 옮긴다.
-# 이유: 12-02 이후 Claude 사용 한도 소진으로 예약 게시가 연속 실패 → 사이트 갱신이 멈춤.
-# 하는 일은 Claude 작업과 똑같다: daily_setup.sh(금고 풀기·나라 통과분·대비전망 합치기) → build.py → publish_cf.sh(live 브랜치 푸시).
-# 비밀값: 저장소 Secret GR_MASTER_KEY(대표가 GitHub 설정에서 직접 등록). 값은 로그에 마스킹되고 어디에도 쓰지 않는다.
-# 실행: (1) 수동 Run workflow, (2) main 의 schedule.yml 이 workflow_call 로 부를 때(대표 승인 후 연결).
+# GOV RADAR 무료 자동 게시 v3 (2026-12-05, ChatGPT 교차QA 11·14번 반영) — Claude 예약 게시(13:37·18:37) 대체.
+# 순서: 입력 검사 → 준비(외부 action 0) → 복원(키 사용 1) → 빌드 → [게시 스크립트 안에서: 금고 확인 → 비밀값 누출 검사(키 사용 2) → 커밋·푸시]
+#       → 내용 검증 → 실패 시 '내가 올린 커밋이 아직 live 맨 위일 때만' 되돌림(다른 업데이트 보호) → 상태 요약.
+# 비밀값: secrets 는 env 로만, 'Restore'·'Publish' 두 단계에만 전달. 셸 소스에 직접 보간하지 않는다.
 name: Publish site (free)
 on:
-  workflow_dispatch:
-    inputs:
-      note: { description: "게시 메모", required: false, default: "" }
   workflow_call:
     inputs:
-      note: { type: string, required: false, default: "" }
+      src_ref: { type: string, required: true, description: "게시에 쓸 src 커밋 SHA(신뢰 커밋으로 고정)" }
+      dry_run: { type: boolean, default: true, description: "true 면 live 에 올리지 않고 빌드·검사만" }
+      note:    { type: string, required: false, default: "" }
     secrets:
       GR_MASTER_KEY: { required: true }
 concurrency: { group: govradar-publish, cancel-in-progress: false }
 permissions: { contents: write }
+defaults:
+  run: { shell: bash }
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    environment: govradar-publish
+    timeout-minutes: 45
     env:
-      KEY: ${{ secrets.GR_MASTER_KEY }}
+      SRC_REF: ${{ inputs.src_ref }}
+      DRY: ${{ inputs.dry_run && '1' || '0' }}
+      NOTE: ${{ inputs.note }}
     steps:
-      - name: Secret present?
+      - name: Validate inputs
         run: |
-          if [ -z "$KEY" ]; then echo "::error::GR_MASTER_KEY 가 없습니다 — 저장소 Settings → Secrets 에 등록해야 게시할 수 있습니다."; exit 1; fi
-      - uses: actions/setup-python@v5
-        with: { python-version: "3.12" }
-      - name: Prepare (same paths as the Claude task)
+          set -Eeuo pipefail
+          [[ "$SRC_REF" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::src_ref 는 40자리 커밋 SHA 여야 함"; exit 1; }
+          [[ "$NOTE" =~ ^[A-Za-z0-9\ ._:-]{0,60}$ ]] || { echo "::error::note 에 허용되지 않는 문자"; exit 1; }   # 영문·숫자·공백·._:- (2026-12-05: 밑줄 허용)
+      - name: Prepare (no third-party actions, pinned dependency)
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          python3 -m pip install -q cryptography
+          set -Eeuo pipefail
+          python3 --version
+          python3 -m pip install -q --user "cryptography==44.0.2"
           sudo mkdir -p /home/claude && sudo chown "$USER" /home/claude
           git config --global user.name "GOV RADAR bot"
-          git config --global url."https://x-access-token:${{ github.token }}@github.com/".insteadOf "https://github.com/"
-      - name: Restore data (vault, approved country research, foresight)
+          git config --global credential.helper '!f() { echo username=x-access-token; echo "password=${GH_TOKEN}"; }; f'
+          cd /home/claude && git clone -q -b src "https://github.com/${{ github.repository }}" site
+          git -C site checkout -q "$SRC_REF"
+          [ "$(git -C site rev-parse HEAD)" = "$SRC_REF" ] || { echo "::error::src 커밋 고정 실패"; exit 1; }
+      - name: Restore data (secret step 1/2)
+        env:
+          KEY: ${{ secrets.GR_MASTER_KEY }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          cd /home/claude && git clone -q -b src https://github.com/${{ github.repository }} site
-          bash site/tools/daily_setup.sh "$KEY" 2>&1 | tail -3
+          set -Eeuo pipefail
+          trap 'rm -f /home/claude/site/private/master.key' EXIT
+          [ -n "${KEY:-}" ] || { echo "::error::GR_MASTER_KEY 없음 — 대표 승인 후 등록"; exit 1; }
+          bash /home/claude/site/tools/daily_setup.sh "$KEY" > /tmp/setup.log 2>&1 || { tail -20 /tmp/setup.log | grep -viF -- "$KEY" || true; echo "::error::복원 실패"; exit 1; }
+          tail -3 /tmp/setup.log
       - name: Build
-        run: cd /home/claude/site && python3 build.py 2>&1 | tail -3
-      - name: Publish to live (Cloudflare Pages)
         run: |
+          set -Eeuo pipefail
+          cd /home/claude/site && python3 build.py > /tmp/build.log 2>&1 || { tail -30 /tmp/build.log; exit 1; }
+          tail -3 /tmp/build.log
+      - name: Publish (secret step 2/2 — leak check runs before commit/push inside the script)
+        id: pub
+        env:
+          WMM_LEAK_KEY: ${{ secrets.GR_MASTER_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -Eeuo pipefail
           cd /home/claude/site
-          MSG="자동 게시(무료 Actions) $(TZ=Asia/Seoul date '+%F %H:%M') ${{ inputs.note }}"
-          bash tools/publish_cf.sh "$MSG" 2>&1 | tail -6 | tee /tmp/pub.txt
-          if grep -q "STOP" /tmp/pub.txt; then echo "::error::게시 중단(STOP) — 위 사유 확인"; exit 1; fi
-      - name: Live check (3 pages)
+          echo "attempted=1" >> "$GITHUB_OUTPUT"
+          PUBLISH_DRY_RUN="$DRY" bash tools/publish_cf.sh "자동 게시(무료 Actions) $(TZ=Asia/Seoul date '+%F %H:%M') ${NOTE}" > /tmp/pub.log 2>&1 || { tail -15 /tmp/pub.log; echo "::error::게시 중단 — 위 사유"; exit 1; }
+          tail -6 /tmp/pub.log
+          if [ -f private/live_pushed.txt ]; then echo "pushed=1" >> "$GITHUB_OUTPUT"; echo "sha=$(cat private/live_pushed.txt)" >> "$GITHUB_OUTPUT"; else echo "pushed=0" >> "$GITHUB_OUTPUT"; fi
+      - name: Verify live content (not just HTTP 200)
+        if: steps.pub.outputs.pushed == '1'
         run: |
-          sleep 90
-          for u in ko/ live/ start/; do c=$(curl -s -o /dev/null -w '%{http_code}' -A 'Mozilla/5.0' "https://radar.wmm-hoa.com/$u"); echo "$u $c"; [ "$c" = 200 ] || exit 1; done
-      - name: Remove key file
+          set -Eeuo pipefail
+          sleep 120
+          B=https://radar.wmm-hoa.com; UA='Mozilla/5.0'; T=$(TZ=Asia/Seoul date +%F)
+          for l in ko en es fr ar vi id; do c=$(curl -s -o /dev/null -w '%{http_code}' -A "$UA" "$B/$l/"); [ "$c" = 200 ] || { echo "$l home $c"; exit 1; }; done
+          curl -sf -A "$UA" "$B/data/todo.json?v=$RANDOM" | python3 -c 'import json,sys;d=json.load(sys.stdin);assert d.get("total_countries")==193 and len(d.get("regions",[]))==23,(d.get("total_countries"),len(d.get("regions",[])));print("todo",d["generated"])'
+          k=$(curl -sf -A "$UA" "$B/ko/pricing/?v=$RANDOM"); grep -q '20,000' <<<"$k" && grep -qE 'VAT ?별도|부가세 ?별도' <<<"$k" && ! grep -qE '19,800|198,000' <<<"$k" || { echo "KR pricing check failed"; exit 1; }
+          e=$(curl -sf -A "$UA" "$B/en/pricing/?v=$RANDOM"); grep -qE 'US\$ ?20|\$20' <<<"$e" || { echo "global pricing check failed"; exit 1; }
+          curl -sf -A "$UA" "$B/pay/config" | python3 -c 'import json,sys;d=json.load(sys.stdin);assert d.get("enabled") is False,"payment must stay OFF"'
+          curl -sf -A "$UA" "$B/start/?v=$RANDOM" | grep -q 'st-upd' || { echo "start page check failed"; exit 1; }
+          echo "live verified $T (pushed ${{ steps.pub.outputs.sha }})" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Roll back ONLY our own commit (compare-and-swap, no force)
+        if: failure() && steps.pub.outputs.pushed == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OURS: ${{ steps.pub.outputs.sha }}
+        run: |
+          set -Eeuo pipefail
+          prev=$(cat /home/claude/site/private/live_before.txt)
+          cd /home/claude/govradar-live && git fetch -q origin live
+          head=$(git rev-parse origin/live)
+          if [ "$head" != "$OURS" ]; then echo "::error::HOLD — live 가 우리 커밋 뒤에 다른 업데이트를 받음($head). 자동 되돌림 안 함, 사람 확인 필요"; echo "HOLD: not rolled back (live moved to $head)" >> "$GITHUB_STEP_SUMMARY"; exit 1; fi
+          git checkout -q -B live origin/live
+          git rm -rq --cached . && git read-tree -u --reset "$prev"
+          [ "$(git write-tree)" = "$(git rev-parse "$prev^{tree}")" ] || { echo "::error::복원 트리 불일치 — HOLD"; exit 1; }
+          git commit -qm "Rollback to $prev (failed post-publish verification of $OURS)"
+          git push -q origin live   # 비강제: 그 사이 live 가 바뀌었으면 거부되어 다른 업데이트를 덮지 않음
+          echo "::error::검증 실패 → $prev 트리로 되돌림" ; echo "rolled back to $prev" >> "$GITHUB_STEP_SUMMARY"
+      - name: Status summary (always, includes skipped/failed sub-steps)
         if: always()
-        run: rm -f /home/claude/site/private/master.key
+        run: |
+          f=/home/claude/site/private/setup_status.txt
+          { echo "### 게시 상태"; echo "- 시도: ${{ steps.pub.outputs.attempted || '0' }} · 푸시: ${{ steps.pub.outputs.pushed || '0' }} · 커밋: ${{ steps.pub.outputs.sha || '-' }} · dry_run: $DRY"; [ -f "$f" ] && sed 's/^/- /' "$f" || echo "- 하위 단계 상태 파일 없음(복원 단계 전 중단)"; } >> "$GITHUB_STEP_SUMMARY"
+          grep -q FAILED "$f" 2>/dev/null && echo "::warning::일부 반영 실패 — 직전 정상 자료 유지(요약 참조)" || true
+          rm -f /home/claude/site/private/master.key
