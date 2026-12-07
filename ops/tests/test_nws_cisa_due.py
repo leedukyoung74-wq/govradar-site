@@ -41,6 +41,20 @@ class NWSAndCISAFallbackTests(unittest.TestCase):
         self.fill(nws_age=91)
         self.assertTrue(should_refresh("workflow_run", self.data, self.now))
 
+    def test_nws_15_minute_boundary(self):
+        for age, due in ((14, False), (15, True), (16, True)):
+            self.fill(nws_age=age)
+            self.assertEqual(should_refresh("workflow_run", self.data, self.now), due, age)
+
+    def test_good_cisa_alone_does_not_wake_when_nws_fresh(self):
+        self.fill(nws_age=14, cisa_age=479)
+        self.assertFalse(should_refresh("workflow_run", self.data, self.now))
+
+    def test_recent_failure_still_rate_limited_at_15_minute_limit(self):
+        self.fill()
+        self.set_feed("nws_active.json", age_minutes=40, ok=False, stale=True, checked_age_minutes=16)
+        self.assertFalse(should_refresh("workflow_run", self.data, self.now))   # 30 min cooldown unchanged
+
     def test_old_cisa_needs_fallback(self):
         self.fill(cisa_age=481)
         self.assertTrue(should_refresh("workflow_run", self.data, self.now))
@@ -84,7 +98,7 @@ class NWSAndCISAFallbackTests(unittest.TestCase):
             should_refresh("workflow_run", self.data, dt.datetime(2026, 11, 20))
 
     def test_limits_keep_public_source_checks_separate(self):
-        self.assertEqual(90*60, dict(LIMITS)["nws_active.json"])
+        self.assertEqual(15*60, dict(LIMITS)["nws_active.json"])
         self.assertEqual(8*3600, dict(LIMITS)["cisa_kev.json"])
 
 

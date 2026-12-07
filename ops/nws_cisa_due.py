@@ -10,8 +10,10 @@ import json
 from pathlib import Path
 
 UTC = dt.timezone.utc
-# Stay under the watch's NWS 180min and CISA 600min limits when wakeups occur.
-LIMITS = (("nws_active.json", 90 * 60), ("cisa_kev.json", 8 * 3600))
+# NWS: 15 minutes, matching the public NWS freshness target (was 90 min, which made every successful USGS
+# wake-up skip NWS for up to 90 min). CISA stays at 8 h. Fetch volume is bounded by the wake-ups themselves
+# (scheduled USGS + backstop dispatch); when NWS is due the existing job also refreshes CISA (one KEV read).
+LIMITS = (("nws_active.json", 15 * 60), ("cisa_kev.json", 8 * 3600))
 CLOCK_SKEW_SECONDS = 5 * 60
 # On upstream failures, do not hammer official endpoints each time a
 # successful USGS run wakes the fallback. Keep delayed status visible.
