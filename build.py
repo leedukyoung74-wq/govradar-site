@@ -1062,6 +1062,55 @@ COUNTRY_SCOPE_KPI = {
     "id": "Profil negara · tingkat verifikasi bervariasi",
 }
 
+GLOBAL_LIVE_RADAR_COPY = {
+    "ko": [
+        "세계 실시간 관측 지도",
+        "ARGOS ATLAS 외부 공개 지도에서 민간 항공, 해상 교통, 공개 교통·기상 카메라를 확인할 수 있습니다. 자료 갱신과 가용성은 원천 제공처에 따라 다릅니다.",
+        "실시간 지도 열기 (외부)",
+        "공식 서비스 안내"
+    ],
+    "en": [
+        "Live world observation map",
+        "Explore public road and weather cameras, civilian aviation and maritime traffic on the external ARGOS ATLAS map. Update timing and availability depend on source providers.",
+        "Open live map (external)",
+        "Official service information"
+    ],
+    "es": [
+        "Mapa de observación mundial en directo",
+        "Consulta cámaras públicas de tráfico y meteorología, aviación civil y tráfico marítimo en el mapa externo de ARGOS ATLAS. La disponibilidad y la frecuencia de actualización dependen de las fuentes.",
+        "Abrir mapa en directo (externo)",
+        "Información del servicio"
+    ],
+    "fr": [
+        "Carte mondiale d’observation en direct",
+        "Consultez les caméras publiques de circulation et de météo, l’aviation civile et le trafic maritime sur la carte externe ARGOS ATLAS. La disponibilité et la fréquence de mise à jour dépendent des sources.",
+        "Ouvrir la carte en direct (externe)",
+        "Informations officielles"
+    ],
+    "ar": [
+        "خريطة الرصد العالمي المباشر",
+        "اطّلع على كاميرات الطرق والطقس العامة وحركة الطيران المدني والملاحة البحرية عبر خريطة ARGOS ATLAS الخارجية. يعتمد توفر البيانات وتحديثها على مصادرها.",
+        "فتح الخريطة المباشرة (خارجي)",
+        "معلومات الخدمة الرسمية"
+    ],
+    "vi": [
+        "Bản đồ quan sát thế giới trực tiếp",
+        "Xem camera giao thông và thời tiết công khai, hàng không dân dụng và giao thông hàng hải trên bản đồ ARGOS ATLAS bên ngoài. Tần suất cập nhật và khả năng truy cập phụ thuộc vào nguồn dữ liệu.",
+        "Mở bản đồ trực tiếp (bên ngoài)",
+        "Thông tin dịch vụ chính thức"
+    ],
+    "id": [
+        "Peta pemantauan dunia langsung",
+        "Lihat kamera lalu lintas dan cuaca publik, penerbangan sipil, dan lalu lintas laut pada peta eksternal ARGOS ATLAS. Pembaruan dan ketersediaan bergantung pada sumber data.",
+        "Buka peta langsung (eksternal)",
+        "Informasi layanan resmi"
+    ]
+}
+
+def global_live_radar(L):
+    heading, description, button, info = GLOBAL_LIVE_RADAR_COPY.get(L, GLOBAL_LIVE_RADAR_COPY["en"])
+    return f'''<section class="band" id="global-live-radar"><div class="in"><p class="eyebrow">GLOBAL LIVE RADAR</p><h2>{e(heading)}</h2><p class="note">{e(description)}</p><p class="cta"><a class="btn pri" href="https://argosatlas.com/map/" target="_blank" rel="noopener noreferrer">{e(button)} ↗</a> <a class="btn" href="https://argosatlas.com/" target="_blank" rel="noopener noreferrer">{e(info)} ↗</a></p></div></section>'''
+
 def home(L):
     t = T[L]; path = f"/{L}/"; alts = {l: f"/{l}/" for l in LANGS}
     n_done = sum(done(i) for i in BY if not is_reg(i)); n_t = sum(len(DATA.get(i, {}).get("tenders") or []) for i in BY)
@@ -1103,6 +1152,7 @@ def home(L):
 <div class="mapbox"><div id="wmap" data-lang="{L}"></div></div>
 <div class="filters"><input id="q" type="search" autocomplete="off" list="qlist" placeholder="{e(t['search'])}" aria-label="{e(t['search'])}"><datalist id="qlist">{"".join(f'<option value="{e(nm(c["iso"],L))}">' for c in sorted(META, key=lambda c: nm(c["iso"], L)))}</datalist><button class="chip on" data-r="ALL">{e(t['all'])}</button>{regions}</div>
 <div class="gwrap" id="gwrap"><div class="grid" id="grid">{grid}</div></div><p class="cta"><button class="btn" type="button" id="gmore" data-a="{e(GM.get(L, GM['en'])[0])}" data-b="{e(GM.get(L, GM['en'])[1])}">{e(GM.get(L, GM['en'])[0])}</button></p>{region_block(L)}</div></section>
+{global_live_radar(L)}
 <section class="band alt" id="world-now"><div class="in">{liveboard(L, "home")}<p class="cta"><a class="btn" href="/{L}/conflict/">{"전쟁·분쟁·자연재해·감염병 상황판 전체 보기" if L=="ko" else "Open the full war, disaster & outbreak board"}</a> {hz_link(L)}{' <a class="btn" href="/signals/">이코노미스트 표지·심슨·7인 전망 읽기 →</a>' if L=="ko" else f' <a class="btn" href="/signals/en/">Economist covers, Simpsons claims &amp; seven outlooks →</a>'}</p></div></section>
 {hz_band(L)}
 {cyber_band(L)}
