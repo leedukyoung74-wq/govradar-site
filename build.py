@@ -1107,9 +1107,19 @@ GLOBAL_LIVE_RADAR_COPY = {
     ]
 }
 
+GLOBAL_LIVE_RADAR_MAP_NOTE = {
+    "ko": "아래 지도는 GOV RADAR 자체 국가별 정보 지도입니다. 실시간 카메라·항공·선박은 위 외부 지도에서 확인하세요.",
+    "en": "The map below is GOV RADAR’s country information map. Open the external map above for live cameras, flights and ships.",
+    "es": "El mapa inferior muestra información de países de GOV RADAR. Para cámaras, vuelos y barcos en directo, abre el mapa externo.",
+    "fr": "La carte ci-dessous présente les pays de GOV RADAR. Pour les caméras, vols et navires en direct, ouvrez la carte externe.",
+    "ar": "تعرض الخريطة أدناه معلومات الدول في GOV RADAR. افتح الخريطة الخارجية لمشاهدة الكاميرات والرحلات والسفن مباشرة.",
+    "vi": "Bản đồ bên dưới hiển thị thông tin quốc gia của GOV RADAR. Mở bản đồ bên ngoài để xem camera, chuyến bay và tàu thuyền trực tiếp.",
+    "id": "Peta di bawah menampilkan informasi negara GOV RADAR. Buka peta eksternal untuk kamera, penerbangan, dan kapal secara langsung."
+}
+
 def global_live_radar(L):
     heading, description, button, info = GLOBAL_LIVE_RADAR_COPY.get(L, GLOBAL_LIVE_RADAR_COPY["en"])
-    return f'''<section class="band" id="global-live-radar"><div class="in"><p class="eyebrow">GLOBAL LIVE RADAR</p><h2>{e(heading)}</h2><p class="note">{e(description)}</p><p class="cta"><a class="btn pri" href="https://argosatlas.com/map/" target="_blank" rel="noopener noreferrer">{e(button)} ↗</a> <a class="btn" href="https://argosatlas.com/" target="_blank" rel="noopener noreferrer">{e(info)} ↗</a></p></div></section>'''
+    return f'''<div class="card" id="global-live-radar"><p class="eyebrow">GLOBAL LIVE RADAR</p><h3>{e(heading)}</h3><p class="note">{e(description)}</p><p class="cta"><a class="btn pri" href="https://argosatlas.com/map/" target="_blank" rel="noopener noreferrer">{e(button)} ↗</a> <a class="btn" href="https://argosatlas.com/" target="_blank" rel="noopener noreferrer">{e(info)} ↗</a></p><p class="note">{e(GLOBAL_LIVE_RADAR_MAP_NOTE.get(L, GLOBAL_LIVE_RADAR_MAP_NOTE["en"]))}</p></div>'''
 
 def home(L):
     t = T[L]; path = f"/{L}/"; alts = {l: f"/{l}/" for l in LANGS}
@@ -1149,10 +1159,10 @@ def home(L):
 <section class="band" id="board"><div class="in"><h2>{e(t['board_h'])}</h2><p class="note">{e(t['board_p'])}</p><div class="board">{board}</div></div></section>
 {sample_band(L)}
 <section class="band" id="map"><div class="in"><h2>{e(t['map_h'])}</h2>
+{global_live_radar(L)}
 <div class="mapbox"><div id="wmap" data-lang="{L}"></div></div>
 <div class="filters"><input id="q" type="search" autocomplete="off" list="qlist" placeholder="{e(t['search'])}" aria-label="{e(t['search'])}"><datalist id="qlist">{"".join(f'<option value="{e(nm(c["iso"],L))}">' for c in sorted(META, key=lambda c: nm(c["iso"], L)))}</datalist><button class="chip on" data-r="ALL">{e(t['all'])}</button>{regions}</div>
 <div class="gwrap" id="gwrap"><div class="grid" id="grid">{grid}</div></div><p class="cta"><button class="btn" type="button" id="gmore" data-a="{e(GM.get(L, GM['en'])[0])}" data-b="{e(GM.get(L, GM['en'])[1])}">{e(GM.get(L, GM['en'])[0])}</button></p>{region_block(L)}</div></section>
-{global_live_radar(L)}
 <section class="band alt" id="world-now"><div class="in">{liveboard(L, "home")}<p class="cta"><a class="btn" href="/{L}/conflict/">{"전쟁·분쟁·자연재해·감염병 상황판 전체 보기" if L=="ko" else "Open the full war, disaster & outbreak board"}</a> {hz_link(L)}{' <a class="btn" href="/signals/">이코노미스트 표지·심슨·7인 전망 읽기 →</a>' if L=="ko" else f' <a class="btn" href="/signals/en/">Economist covers, Simpsons claims &amp; seven outlooks →</a>'}</p></div></section>
 {hz_band(L)}
 {cyber_band(L)}
