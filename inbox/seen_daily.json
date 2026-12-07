@@ -6,5 +6,10 @@
  "GPT_DAILY_20261130": "QA_FAIL_0of6",
  "ad25e3ddb88cc446f9d106722686775363c428b32ffe5fe6af8d4d4ba3bc5a9b": "2026-12-01",
  "a26de564be531622f5fec7018758ac5b5433a96d2911f56d2d6f0caf4373d8d2": "2026-12-06",
- "GPT_DAILY_20261206": "SCHEMA_FAIL_hazard_list"
+ "GPT_DAILY_20261206": "SCHEMA_FAIL_hazard_list",
+ "GPT_DAILY_20261207": {
+  "status": "NODATA",
+  "processed": "2026-12-07T09:58+09:00",
+  "mode": "claude_fallback"
+ }
 }

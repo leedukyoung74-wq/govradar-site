@@ -1,18 +1,26 @@
 {
  "v": 1,
- "updated": "2026-12-06T10:05+09:00",
+ "updated": "2026-12-07T09:55+09:00",
  "checked": "2026-12-07T02:04",
- "summary_ko": "지금 실제로 진행 중인 큰 무력충돌은 미국·이스라엘–이란 전쟁(2026년 2월 28일 시작)과 러시아–우크라이나 전쟁입니다. 12월 5일 미 F-16 전투기 1대가 호르무즈 해협 인근에서 추락하고 조종사가 구조됐다고 보도됐으며(원인 공식 확인 안 됨), 같은 날 AP는 사우디가 예멘 후티의 항구 공격을 비난했다고 전했습니다. 앞서 11월 30일 트럼프 미국 대통령은 이스라엘이 새 정부를 구성하기 전에는 이란을 공격해서는 안 된다고 말했고, 후티는 오만을 통해 사우디에 7개 항 휴전안을 전달했다고 밝혔습니다. 우크라이나에서는 12월 5일 자포리자 원전의 외부 전력 복구를 위한 국지 휴전이 발효됐고(IAEA 사무총장은 9번째라고 밝힘), 12월 1~2일 러시아 공습으로 연합뉴스 집계 최소 24명이 숨졌습니다. 자연재해·감염병은 공식 기관 원문(USGS·GDACS·NASA·WHO)을 매일 자동 반영하며, 특정 전쟁이 임박했다는 공식 경고는 확인되지 않았습니다.",
- "summary_en": "The major armed conflicts under way are the US–Israel war with Iran (began 28 Feb 2026) and Russia–Ukraine. On 5 Dec a US F-16 was reported to have crashed near the Strait of Hormuz with the pilot rescued (cause not officially confirmed), and the same day AP reported that Saudi Arabia accused Yemen's Houthis of attacking a port. Earlier, on 30 Nov, President Trump said Israel should not attack Iran before it forms a new government, and the Houthis said they had passed a seven-point ceasefire plan to Saudi Arabia through Oman. In Ukraine, a local ceasefire took effect on 5 Dec to restore off-site power to the Zaporizhzhia nuclear plant (the ninth, according to the IAEA Director General), while Russian strikes on 1–2 Dec killed at least 24 people, according to Yonhap. Natural disasters and outbreaks are taken daily from the agencies' own feeds (USGS, GDACS, NASA, WHO), and no official warning of an imminent specific war has been found.",
+ "summary_ko": "지금 실제로 진행 중인 큰 무력충돌은 미국·이스라엘–이란 전쟁(2026년 2월 28일 시작)과 러시아–우크라이나 전쟁입니다. 12월 5일 미 F-16 전투기 1대가 호르무즈 해협 인근에서 추락하고 조종사가 구조됐다고 보도됐으며(원인 공식 확인 안 됨), 사우디 민방위청은 12월 3일 요격된 후티 미사일 잔해로 리야드에서 4명이 다쳤다고 밝혔습니다. 우크라이나에서는 12월 4일 밤~5일 새벽 러시아의 탄도미사일·드론 공격으로 최소 4명이 숨졌다고 젤렌스키 대통령이 밝혔고, 12월 5일 자포리자 원전의 외부 전력 복구를 위한 국지 휴전이 발효됐습니다(IAEA 사무총장은 9번째라고 밝힘). 자연재해·감염병은 공식 기관 원문(USGS·GDACS·NASA·WHO)을 매일 자동 반영하며, 특정 전쟁이 임박했다는 공식 경고는 확인되지 않았습니다.",
+ "summary_en": "The major armed conflicts under way are the US–Israel war with Iran (began 28 Feb 2026) and Russia–Ukraine. On 5 Dec a US F-16 was reported to have crashed near the Strait of Hormuz with the pilot rescued (cause not officially confirmed), and Saudi Arabia's civil defence said debris from an intercepted Houthi missile injured four people in Riyadh on 3 Dec. In Ukraine, President Zelenskyy said an overnight Russian ballistic missile and drone attack on 4–5 Dec killed at least four people, and a local ceasefire took effect on 5 Dec to restore off-site power to the Zaporizhzhia nuclear plant (the ninth, according to the IAEA Director General). Natural disasters and outbreaks are taken daily from the agencies' own feeds (USGS, GDACS, NASA, WHO), and no official warning of an imminent specific war has been found.",
  "hotspots": [
   {
    "iso": "IR",
    "level": "war",
    "ko": "미국·이스라엘–이란 / 호르무즈 해협",
    "en": "US–Israel vs Iran / Strait of Hormuz",
-   "status_ko": "전쟁 진행 중 · 12-05 미 F-16 호르무즈 해협 인근 추락, 조종사 구조(언론 보도) · 12-05 사우디, 후티 항구 공격 비난(AP) · 11-30 트럼프 '이스라엘 새 정부 전 이란 공격 안 돼' · 11-30 후티, 오만 통해 사우디에 7개 항 휴전안 전달",
-   "status_en": "War ongoing · 5 Dec US F-16 reported crashed near the Strait of Hormuz, pilot rescued (media reports) · 5 Dec Saudi Arabia accuses the Houthis of a port attack (AP) · 30 Nov Trump says Israel should not attack Iran before forming a new government · 30 Nov Houthis say a seven-point ceasefire plan went to Saudi Arabia via Oman",
+   "status_ko": "전쟁 진행 중 · 12-05 미 F-16 호르무즈 해협 인근 추락, 조종사 구조(언론 보도) · 12-05 사우디, 후티 항구 공격 비난(AP) · 12-03 후티 미사일 잔해로 리야드 4명 부상(사우디 민방위청) · 11-30 트럼프 '이스라엘 새 정부 전 이란 공격 안 돼'",
+   "status_en": "War ongoing · 5 Dec US F-16 reported crashed near the Strait of Hormuz, pilot rescued (media reports) · 5 Dec Saudi Arabia accuses the Houthis of a port attack (AP) · 3 Dec Houthi missile debris injures four in Riyadh (Saudi civil defence) · 30 Nov Trump says Israel should not attack Iran before forming a new government",
    "facts": [
+    {
+     "ko": "사우디 정부: 12월 3일 사우디 민방위청은 방공망이 요격한 후티 순항미사일 잔해가 리야드 올라야 지구 타아와니야 타워에 떨어져 사우디인 2명·이집트인 2명이 경상~중등상을 입었다고 밝혔다(알자지라·AFP 보도).",
+     "en": "Saudi government: on 3 Dec Saudi Arabia's civil defence said debris from a Houthi cruise missile intercepted by air defences fell on Taawanyah Tower in Riyadh's Al-Olaya district, injuring two Saudis and two Egyptians (minor to moderate), as reported by Al Jazeera and AFP.",
+     "v": "official",
+     "src": [
+      "https://www.aljazeera.com/news/2026/12/3/four-hurt-in-saudi-arabia-as-debris-from-houthi-missile-hits-riyadh-tower"
+     ]
+    },
     {
      "ko": "미 F-16 추락: 12월 5일 미 공군 F-16 전투기 1대가 호르무즈 해협 인근에서 추락했고 조종사는 무인수상정에 구조됐다고 보도됐다(뉴스위크·아시아투데이·천지일보 보도). 추락 원인은 공식 발표로 확인되지 않았다.",
      "en": "US F-16 crash: on 5 Dec a US Air Force F-16 was reported to have crashed near the Strait of Hormuz, with the pilot rescued by an uncrewed surface vessel (reported by Newsweek, Asia Today and Cheonji Ilbo). The cause has not been confirmed in an official statement.",
@@ -58,16 +66,6 @@
       "https://www.yna.co.kr/view/AKR20261130172951009",
       "https://www.hani.co.kr/arti/international/international_general/1289876.html"
      ]
-    },
-    {
-     "ko": "후티: 11월 29일 사우디 제다항·가스시설 등 사우디 안 5곳을 공격했다고 주장했고(독립 확인 안 됨), 같은 날 공항·항만 공격 중단 등을 담은 사우디 연합군과의 휴전 조건을 제시했다고 밝혔다(신화통신·TV조선·해사신문 보도).",
-     "en": "Houthis: on 29 Nov they claimed strikes on five sites inside Saudi Arabia, including Jeddah port and a gas facility (claim not independently verified), and the same day set out terms for a ceasefire with the Saudi-led coalition, including a halt to attacks on airports and seaports (reported by Xinhua, TV Chosun and Haesa News).",
-     "v": "ok",
-     "src": [
-      "https://english.news.cn/20261130/502d44a2cbcb4d819ea57abc3e9109c2/c.html",
-      "https://news.tvchosun.com/site/data/html_dir/2026/11/30/2026113090003.html",
-      "http://www.haesanews.com/news/articleView.html?idxno=153420"
-     ]
     }
    ]
   },
@@ -76,9 +74,17 @@
    "level": "war",
    "ko": "러시아–우크라이나",
    "en": "Russia–Ukraine",
-   "status_ko": "전쟁 진행 중 · 12-05 자포리자 원전 외부 전력 복구 위한 국지 휴전 발효(IAEA 9번째) · 12-01~02 러시아 공습으로 키이우 영국대사 관저 피해, 최소 24명 사망(연합뉴스) · 11-29 젤렌스키 '현 전선 휴전 준비'·트럼프 '긍정적' 평가",
-   "status_en": "War ongoing · 5 Dec local ceasefire takes effect at the Zaporizhzhia nuclear plant to restore off-site power (ninth, per IAEA) · 1–2 Dec Russian strikes damage the UK ambassador's residence in Kyiv; at least 24 killed (Yonhap) · 29 Nov Zelenskyy says Ukraine is ready for a ceasefire along the current front line; Trump calls it positive",
+   "status_ko": "전쟁 진행 중 · 12-04~05 러시아 야간 탄도미사일·드론 공격, 최소 4명 사망(젤렌스키) · 12-05 자포리자 원전 외부 전력 복구 위한 국지 휴전 발효(IAEA 9번째) · 12-01~02 러시아 공습으로 최소 24명 사망(연합뉴스)",
+   "status_en": "War ongoing · 4–5 Dec overnight Russian ballistic missile and drone attack kills at least four (Zelenskyy) · 5 Dec local ceasefire takes effect at the Zaporizhzhia nuclear plant to restore off-site power (ninth, per IAEA) · 1–2 Dec Russian strikes kill at least 24 (Yonhap)",
    "facts": [
+    {
+     "ko": "젤렌스키 우크라이나 대통령: 12월 5일 러시아가 4일 밤~5일 새벽 탄도미사일·드론으로 키이우·지토미르·체르카시 등을 공격해 최소 4명이 숨졌다고 밝혔다. 우크라이나 당국은 키이우에서 17명이 다쳤다고 발표했고, 러시아 국방부는 군수산업·교통 시설을 공격했다고 주장했다(AP·뉴시스·파이낸셜뉴스 보도).",
+     "en": "President Zelenskyy: on 5 Dec he said Russian ballistic missiles and drones struck Kyiv, Zhytomyr, Cherkasy and other areas overnight on 4–5 Dec, killing at least four people. Ukrainian authorities reported 17 injured in Kyiv, and Russia's defence ministry claimed it had hit military-industrial and transport facilities (AP via Newsis, Financial News).",
+     "v": "official",
+     "src": [
+      "https://www.fnnews.com/news/202612052344332600"
+     ]
+    },
     {
      "ko": "자포리자 원전: 12월 5일 외부 전력 복구를 위한 원전 주변 국지 휴전이 발효됐다. 그로시 IAEA 사무총장은 이번이 9번째 국지 휴전이라고 밝혔다(아젠치아 노바·키이우 인디펜던트·라 레푸블리카 보도). 원전은 11월 25일 외부 전력을 잃고 비상 디젤발전기로 냉각을 유지해 왔다.",
      "en": "Zaporizhzhia nuclear plant: on 5 Dec a local ceasefire around the plant took effect to allow repairs and restore off-site power. IAEA Director General Grossi said it was the ninth such local ceasefire (reported by Agenzia Nova, The Kyiv Independent and la Repubblica). The plant had lost off-site power on 25 Nov and was cooling on emergency diesel generators.",
@@ -125,14 +131,6 @@
      "src": [
       "https://www.fnnews.com/news/202611262347551076",
       "https://www.newspim.com/news/view/20261127000087"
-     ]
-    },
-    {
-     "ko": "11월 27일 시비하 우크라이나 외교장관은 흑해 휴전 조건을 협력국을 통해 러시아에 전달했고 답을 기다리고 있다고 밝혔다. 러시아는 영구 평화협정 없이 흑해 임시 합의에 응하지 않는다는 입장이다.",
-     "en": "On 27 Nov Ukrainian Foreign Minister Sybiha said Kyiv had passed its terms for a Black Sea ceasefire to Russia through partners and was awaiting a reply. Russia has refused an interim Black Sea deal without a permanent peace agreement.",
-     "v": "official",
-     "src": [
-      "https://ua.news/en/war-vs-rf/ukrayina-ochikuie-vid-rosiyi-vidpovidi-na-propozitsiiu-pro-peremiria-v-chornomu-mori"
      ]
     }
    ]
@@ -1438,7 +1436,7 @@
    }
   }
  ],
- "editorial_updated": "2026-12-06T10:05+09:00",
+ "editorial_updated": "2026-12-07T09:55+09:00",
  "disasters_checked": "2026-12-07T02:04",
  "disasters_source_health": {
   "usgs": {

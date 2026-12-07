@@ -1,58 +1,58 @@
 {
- "week": "2026-11-30 주간",
- "updated": "2026-11-30 09:58 KST",
+ "week": "2026-12-07 주간",
+ "updated": "2026-12-07 09:58 KST",
  "ko": {
   "impacts": [
-   "예멘 후티와 사우디 주도 연합군이 11월 28일 서로 수도를 겨냥해 공격을 주고받았고, 29일 후티는 제다항 등 사우디 안 5곳을 공격했다고 주장하며(독립 확인 안 됨) 휴전 조건을 내놓았습니다. 홍해·걸프 항만을 쓰는 운송 일정과 보험 조건이 바뀔 수 있습니다.",
-   "국내에서는 11월 30일 한국거래소 상장공시시스템에서 138명의 개인정보가 유출됐다고 보도됐고(서울경제·파이낸셜뉴스), 앞서 한전·우체국 유출도 이어졌습니다. 공공·금융 시스템과 연결된 협력사는 계정·접근 권한 점검이 필요합니다.",
-   "랜섬웨어 조직이 유출 사이트에 올린 피해 주장이 최근 7일 최소 99건 수집됐습니다(ransomware.live, 사실 확인 전). 미국 CISA는 11월 25~27일 GeoServer·Drupal Core·Juniper Session Smart Router·Xen Orchestra 등 실제 공격에 쓰인 취약점을 새로 올렸습니다.",
-   "우크라이나에서는 11월 25~26일 기반시설 공습과 자포리자 원전 외부 전력 상실이 있었고, 29일 젤렌스키 대통령은 현 전선 휴전을 받아들일 준비가 돼 있다고 말했습니다. 러시아의 공식 수용은 확인되지 않아 유럽 에너지·재건 일정은 아직 불확실합니다."
+   "사우디 민방위청은 12월 3일 요격된 후티 순항미사일 잔해가 리야드 도심 타워에 떨어져 4명이 다쳤다고 밝혔고(알자지라·AFP), 12월 5일 미 F-16이 호르무즈 해협 인근에서 추락했다는 보도도 나왔습니다(원인 공식 확인 안 됨). 홍해·걸프를 지나는 운송 일정과 전쟁위험 보험 조건이 계속 바뀔 수 있습니다.",
+   "국내에서는 NHN클라우드 광주 데이터센터가 지난달 말 해킹됐다고 12월 7일 보도됐습니다(파이낸셜뉴스·디지털타임스 등, 개인정보 유출은 아직 확인 안 됨). 클라우드에 서비스를 올린 기업은 외부 노출 여부와 접근 기록을 점검할 필요가 있습니다.",
+   "미국 CISA는 12월 3~4일 Microsoft Azure API Management, Ping Identity PingIDM, Acronis Backup의 실제 공격에 쓰인 취약점을 새로 올렸습니다. 랜섬웨어 조직의 피해 주장은 최근 7일 최소 100건 수집됐습니다(ransomware.live, 사실 확인 전).",
+   "우크라이나에서는 12월 4일 밤~5일 새벽 러시아의 탄도미사일·드론 공격으로 최소 4명이 숨졌다고 젤렌스키 대통령이 밝혔고, 12월 5일 자포리자 원전 외부 전력 복구를 위한 국지 휴전이 발효됐습니다. 휴전 협상은 진행 중이지만 합의는 확인되지 않아 에너지·재건 일정은 아직 불확실합니다."
   ],
   "opps": [
-   "보안 진단·접근 권한 정리·오프라인 백업: 공공·금융 시스템 유출이 잇따르며 기관과 협력사의 점검 수요가 커지고 있습니다.",
-   "공공조달: GOV RADAR에 지금 열린 입찰이 약 1,100건(108개국)이며, 이 가운데 마감이 가까운 공고가 약 200건입니다.",
-   "재건·전력망: 우크라이나 휴전 논의가 이어지면 에너지·기반시설 복구 사업이 검토 대상이 될 수 있어, 관련 공식 조달 창구를 미리 확인해 둘 만합니다."
+   "보안 점검·백업·접근 권한 정리: 클라우드·공공기관 해킹 보도가 이어지면서 협력사에 대한 점검 요구가 늘 수 있습니다.",
+   "공공조달: GOV RADAR에는 12월 6일 기준 112개국 약 1,090건의 입찰이 열려 있고, 그중 약 200건이 곧 마감됩니다.",
+   "우크라이나 재건·전력: Prozorro에 건설·장비 공고가 계속 올라오고 있어, 공식 조달 채널에서 자격 요건을 미리 확인해 둘 만합니다."
   ],
   "actions": [
-   "홍해·걸프 경유 화물이 있으면 전쟁위험 보험, 지연 조항, 대체 항로를 이번 주에 다시 확인하세요.",
-   "CISA 실제 악용 취약점 목록(GeoServer·Drupal·Juniper 등)과 우리 장비·소프트웨어를 대조해 바로 패치하고, 백업은 네트워크와 분리해 두세요.",
-   "공공·금융 협력 시스템 계정의 비밀번호를 바꾸고 2단계 로그인을 켜세요. 기관 사칭 문자·전화(가짜 등기·집배원 등)에 주의하세요.",
-   "목표 나라의 '이 나라 최신 소식'과 입찰 마감일을 이번 주 안에 확인하세요."
+   "홍해·걸프 경유 화물이 있으면 이번 주 전쟁위험 보험·지연 조항·대체 항로를 다시 확인하세요.",
+   "Azure API Management·PingIDM·Acronis Backup을 쓰는지 확인하고 즉시 패치하며, 백업은 네트워크와 분리해 보관하세요.",
+   "클라우드 관리자 계정 비밀번호를 바꾸고 2단계 로그인을 켜고, 외부에 열린 서비스와 접근 기록을 점검하세요.",
+   "목표 나라의 '이 나라 최신 소식'과 입찰 마감일을 이번 주 확인하세요."
   ],
-  "cta": "나라 진출 검토, 입찰 적합도와 제출 준비, 영문 서류, 현지 파트너 찾기를 한 번에 요청하세요. 무엇을, 어떻게, 얼마에 할지 영업일 하루 안에 답드립니다."
+  "cta": "나라 진출 검토, 입찰 적합도·제안 준비, 영문 서류, 현지 파트너 찾기를 한 번에 요청하세요. 1영업일 안에 무엇을, 어떻게, 얼마에 할지 답을 드립니다."
  },
  "en": {
   "impacts": [
-   "Yemen's Houthis and the Saudi-led coalition traded strikes aimed at each other's capitals on 28 Nov; on 29 Nov the Houthis claimed strikes on five Saudi sites including Jeddah port (not independently verified) and set out ceasefire terms. Shipping schedules and insurance terms for Red Sea and Gulf ports may change.",
-   "In Korea, a leak of 138 people's personal data from the Korea Exchange's listing-disclosure system was reported on 30 Nov (Seoul Economic Daily, Financial News), following earlier breaches at KEPCO and Korea Post. Partners connected to public or financial systems should review accounts and access rights.",
-   "At least 99 ransomware victim claims were posted on leak sites in the past seven days (ransomware.live, unverified). On 25–27 Nov US CISA added actively exploited flaws in GeoServer, Drupal Core, Juniper Session Smart Router and Xen Orchestra.",
-   "In Ukraine, infrastructure strikes and the loss of off-site power at the Zaporizhzhia nuclear plant followed on 25–26 Nov, and on 29 Nov President Zelenskyy said Ukraine is ready for a ceasefire along the current front line. No formal Russian acceptance has been confirmed, so European energy and reconstruction timelines remain uncertain."
+   "Saudi Arabia's civil defence said debris from an intercepted Houthi cruise missile hit a tower in central Riyadh on 3 Dec, injuring four (Al Jazeera, AFP), and a US F-16 was reported to have crashed near the Strait of Hormuz on 5 Dec (cause not officially confirmed). Shipping schedules and war-risk insurance terms for the Red Sea and the Gulf may keep changing.",
+   "In Korea, it was reported on 7 Dec that NHN Cloud's Gwangju data centre was hacked late last month (Financial News, Digital Times and others; no personal data leak confirmed yet). Companies running services on cloud platforms should check for external exposure and review access logs.",
+   "On 3–4 Dec US CISA added actively exploited flaws in Microsoft Azure API Management, Ping Identity PingIDM and Acronis Backup. At least 100 ransomware victim claims were collected in the past seven days (ransomware.live, unverified).",
+   "In Ukraine, President Zelenskyy said an overnight Russian ballistic missile and drone attack on 4–5 Dec killed at least four people, and a local ceasefire took effect on 5 Dec to restore off-site power to the Zaporizhzhia nuclear plant. Ceasefire talks continue but no agreement is confirmed, so energy and reconstruction timelines remain uncertain."
   ],
   "opps": [
-   "Security reviews, access clean-ups and offline backups: repeated breaches of public and financial systems are raising demand from agencies and their partners.",
-   "Public procurement: about 1,100 tenders are open on GOV RADAR across 108 countries, around 200 of them closing soon.",
-   "Reconstruction and power grids: if Ukraine ceasefire talks continue, energy and infrastructure repair projects may come up for review, so it is worth checking the official procurement channels now."
+   "Security reviews, backups and access clean-ups: continued reports of cloud and public-sector breaches may increase checks on partners.",
+   "Public procurement: as of 6 Dec about 1,090 tenders are open on GOV RADAR across 112 countries, around 200 of them closing soon.",
+   "Ukraine reconstruction and power: construction and equipment notices keep appearing on Prozorro, so it is worth checking eligibility on the official procurement channels now."
   ],
   "actions": [
    "If you ship via the Red Sea or the Gulf, re-check war-risk insurance, delay clauses and alternative routes this week.",
-   "Compare CISA's known-exploited list (GeoServer, Drupal, Juniper and others) with your equipment and software, patch at once, and keep backups off the network.",
-   "Change passwords and turn on two-step login for public and financial partner-system accounts, and watch for calls or texts impersonating agencies.",
+   "Check whether you use Azure API Management, PingIDM or Acronis Backup, patch at once, and keep backups off the network.",
+   "Change cloud admin passwords, turn on two-step login, and review externally exposed services and access logs.",
    "Check 'Latest news on this country' and tender deadlines for your target countries this week."
   ],
   "cta": "Pick country entry review, tender fit and bid preparation, English documents and local partners in one request. We reply within one business day with what, how and how much."
  },
  "src": [
   {
-   "t": "Xinhua — Houthis outline ceasefire terms (30 Nov)",
-   "u": "https://english.news.cn/20261130/502d44a2cbcb4d819ea57abc3e9109c2/c.html"
+   "t": "Al Jazeera — Houthi missile debris hits Riyadh tower (3 Dec)",
+   "u": "https://www.aljazeera.com/news/2026/12/3/four-hurt-in-saudi-arabia-as-debris-from-houthi-missile-hits-riyadh-tower"
   },
   {
-   "t": "TRT World — Zelenskyy ready for ceasefire along front line (29 Nov)",
-   "u": "https://www.trtworld.com/article/decb4c099386"
+   "t": "파이낸셜뉴스 — NHN클라우드 광주 데이터센터 해킹",
+   "u": "https://www.fnnews.com/news/202612070900523519"
   },
   {
-   "t": "파이낸셜뉴스 — 한국거래소 공시시스템 해킹, 138명 개인정보 유출",
-   "u": "https://www.fnnews.com/news/202611300931223710"
+   "t": "파이낸셜뉴스 — 러시아 야간 대규모 공습, 최소 4명 사망",
+   "u": "https://www.fnnews.com/news/202612052344332600"
   },
   {
    "t": "CISA Known Exploited Vulnerabilities",
