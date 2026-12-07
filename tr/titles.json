@@ -1,120 +1,7 @@
 {
  "note": "Titles translated by Claude for GOV RADAR (not an official translation). Key = original title as in feeds/today.json.",
- "updated": "2026-12-06T22:24Z",
+ "updated": "2026-12-07T22:24Z",
  "items": {
-  "27П-023_66110000-4 - Банківські послуги  (Послуги з фінансового лізингу на закупівлю автомобільних кранів вантажопідйомністю не менше 25 тон": {
-   "src": "uk",
-   "ko": "27П-023_66110000-4 - 은행 서비스 (인양능력 25톤 이상 트럭 크레인 구매를 위한 금융리스 서비스",
-   "en": "27П-023_66110000-4 - Banking services (Financial leasing services for the purchase of truck cranes with a lifting capacity of at least 25 ton",
-   "es": "27П-023_66110000-4 - Servicios bancarios (Servicios de arrendamiento financiero para la adquisición de grúas sobre camión con capacidad de elevación mínima de 25 ton",
-   "fr": "27П-023_66110000-4 - Services bancaires (Services de crédit-bail pour l'achat de grues automotrices d'une capacité de levage d'au moins 25 ton",
-   "ar": "27П-023_66110000-4 - خدمات مصرفية (خدمات التأجير التمويلي لشراء رافعات محمولة على شاحنات بقدرة رفع لا تقل عن 25 طن",
-   "vi": "27П-023_66110000-4 - Dịch vụ ngân hàng (Dịch vụ cho thuê tài chính để mua xe cẩu tự hành có sức nâng không dưới 25 tấn",
-   "id": "27П-023_66110000-4 - Jasa perbankan (Jasa sewa guna usaha untuk pengadaan truk derek berkapasitas angkat minimal 25 ton"
-  },
-  "Road Materials, Aggregates (Dry) & Ready-Mix Cement Framework Agreement": {
-   "ko": "도로 자재·골재(건식) 및 레미콘 시멘트 기본협약",
-   "en": "Road Materials, Aggregates (Dry) & Ready-Mix Cement Framework Agreement",
-   "es": "Acuerdo marco de materiales viales, áridos (secos) y cemento premezclado",
-   "fr": "Accord-cadre pour matériaux routiers, granulats (secs) et ciment prêt à l'emploi",
-   "ar": "اتفاقية إطارية لمواد الطرق والركام (الجاف) والإسمنت الجاهز الخلط",
-   "vi": "Thỏa thuận khung vật liệu làm đường, cốt liệu (khô) và xi măng trộn sẵn",
-   "id": "Perjanjian Kerangka Material Jalan, Agregat (Kering) & Semen Siap Campur",
-   "src": "en"
-  },
-  "Комплекс робіт (виготовлення проєктної документації, проходження експертизи та виконання будівельних робіт) по об’єкту: «Нове будівництво сп": {
-   "ko": "공사 일괄(설계도서 작성, 심사 통과 및 건설공사 시행) – 대상: «신축 сп…",
-   "en": "Package of works (preparation of design documentation, passing expert review and execution of construction works) for the facility: «New construction сп…",
-   "es": "Conjunto de trabajos (elaboración de documentación de proyecto, superación de peritaje y ejecución de obras de construcción) para el objeto: «Nueva construcción сп…",
-   "fr": "Ensemble de travaux (élaboration de la documentation de projet, passage de l'expertise et exécution des travaux de construction) pour l'ouvrage : «Construction neuve сп…",
-   "ar": "حزمة أعمال (إعداد وثائق التصميم واجتياز الخبرة الفنية وتنفيذ أعمال البناء) للمنشأة: «إنشاء جديد сп…",
-   "vi": "Gói công việc (lập hồ sơ thiết kế, thẩm định và thi công xây dựng) cho công trình: «Xây mới сп…",
-   "id": "Paket pekerjaan (penyusunan dokumen desain, lulus pemeriksaan ahli dan pelaksanaan pekerjaan konstruksi) untuk objek: «Pembangunan baru сп…",
-   "uk": "Комплекс робіт (виготовлення проєктної документації, проходження експертизи та виконання будівельних робіт) по об’єкту: «Нове будівництво сп",
-   "src": "uk"
-  },
-  "I-4988: ECH - 6 Schemes (2027)": {
-   "ko": "I-4988: ECH - 6개 사업 (2027)",
-   "en": "I-4988: ECH - 6 Schemes (2027)",
-   "es": "I-4988: ECH - 6 proyectos (2027)",
-   "fr": "I-4988 : ECH - 6 programmes (2027)",
-   "ar": "I-4988: ECH - 6 مشاريع (2027)",
-   "vi": "I-4988: ECH - 6 dự án (2027)",
-   "id": "I-4988: ECH - 6 Skema (2027)",
-   "src": "en"
-  },
-  "Паливо дизельне ДП-З-Євро5 (налив)": {
-   "ko": "디젤 연료 ДП-З-Євро5 (벌크)",
-   "en": "Diesel fuel DP-Z-Euro5 (bulk)",
-   "es": "Combustible diésel DP-Z-Euro5 (a granel)",
-   "fr": "Carburant diesel DP-Z-Euro5 (en vrac)",
-   "ar": "وقود ديزل DP-Z-Euro5 (سائب)",
-   "vi": "Nhiên liệu diesel DP-Z-Euro5 (rời)",
-   "id": "Bahan bakar diesel DP-Z-Euro5 (curah)",
-   "uk": "Паливо дизельне ДП-З-Євро5 (налив)",
-   "src": "uk"
-  },
-  "Bishop's Stortford High School ": {
-   "ko": "비숍스스토트퍼드 고등학교",
-   "en": "Bishop's Stortford High School ",
-   "es": "Escuela secundaria Bishop's Stortford",
-   "fr": "Lycée Bishop's Stortford",
-   "ar": "مدرسة بيشوبس ستورتفورد الثانوية",
-   "vi": "Trường Trung học Bishop's Stortford",
-   "id": "Sekolah Menengah Bishop's Stortford",
-   "src": "en"
-  },
-  "73--MIXING MACHINE,FOOD,EL": {
-   "ko": "73--식품용 혼합기(전기식)",
-   "en": "73--MIXING MACHINE,FOOD,EL",
-   "es": "73--Máquina mezcladora de alimentos, eléctrica",
-   "fr": "73--Mélangeur alimentaire, électrique",
-   "ar": "73--آلة خلط أغذية كهربائية",
-   "vi": "73--Máy trộn thực phẩm, chạy điện",
-   "id": "73--Mesin pencampur makanan, listrik",
-   "src": "en"
-  },
-  "16--CLAMP ASSEMBLY": {
-   "ko": "16--클램프 조립품",
-   "en": "16--CLAMP ASSEMBLY",
-   "es": "16--Conjunto de abrazadera",
-   "fr": "16--Ensemble de serrage",
-   "ar": "16--مجموعة مشبك",
-   "vi": "16--Cụm kẹp",
-   "id": "16--Rakitan klem",
-   "src": "en"
-  },
-  "16--SHAFT,BLOCK AND PISTON": {
-   "ko": "16--샤프트, 블록 및 피스톤",
-   "en": "16--SHAFT,BLOCK AND PISTON",
-   "es": "16--Eje, bloque y pistón",
-   "fr": "16--Arbre, bloc et piston",
-   "ar": "16--عمود وكتلة ومكبس",
-   "vi": "16--Trục, khối và piston",
-   "id": "16--Poros, blok dan piston",
-   "src": "en"
-  },
-  "Капітальний ремонт вулиці Надрічної (стара частина) в м. Івано-Франківську. Коригування": {
-   "ko": "이바노프란키우시크시 나드리치나 거리(구간: 구 시가) 대보수. 설계 수정",
-   "en": "Major repair of Nadrichna Street (old part) in Ivano-Frankivsk. Revision",
-   "es": "Reparación capital de la calle Nadrichna (parte antigua) en Ivano-Frankivsk. Corrección",
-   "fr": "Réparation capitale de la rue Nadrichna (partie ancienne) à Ivano-Frankivsk. Révision",
-   "ar": "إصلاح شامل لشارع نادريتشنا (الجزء القديم) في مدينة إيفانو-فرانكيفسك. تعديل",
-   "vi": "Sửa chữa lớn phố Nadrichna (đoạn cũ) tại TP. Ivano-Frankivsk. Điều chỉnh",
-   "id": "Perbaikan besar Jalan Nadrichna (bagian lama) di Kota Ivano-Frankivsk. Koreksi",
-   "uk": "Капітальний ремонт вулиці Надрічної (стара частина) в м. Івано-Франківську. Коригування",
-   "src": "uk"
-  },
-  "42--EXTINGUISHER,FIRE": {
-   "ko": "42--소화기",
-   "en": "42--EXTINGUISHER,FIRE",
-   "es": "42--Extintor de incendios",
-   "fr": "42--Extincteur d'incendie",
-   "ar": "42--طفاية حريق",
-   "vi": "42--Bình chữa cháy",
-   "id": "42--Alat pemadam api",
-   "src": "en"
-  },
   "41--CHEST,ICE STORAGE": {
    "ko": "41--얼음 보관함",
    "en": "41--CHEST,ICE STORAGE",
@@ -723,6 +610,116 @@
    "ar": "16--معدات متنقلة",
    "vi": "16--Thiết bị di động",
    "id": "16--Peralatan bergerak",
+   "src": "en"
+  },
+  "«Будівництво автомобільної дороги державного значення Н-31 Дніпро – Царичанка – Кобеляки – Решетилівка від с. Лобойківка до межі Дніпропетро": {
+   "ko": "«국도 N-31 드니프로 – 차리찬카 – 코벨랴키 – 레셰틸리우카 도로 건설, 로보이키우카 마을부터 드니프로페트로… 경계까지",
+   "en": "«Construction of state highway N-31 Dnipro – Tsarychanka – Kobeliaky – Reshetylivka from the village of Loboikivka to the border of Dnipropetro…",
+   "es": "«Construcción de la carretera estatal N-31 Dnipró – Tsarychanka – Kobeliaky – Reshetylivka desde la aldea de Loboikivka hasta el límite de Dnipropetro…",
+   "fr": "«Construction de la route nationale N-31 Dnipro – Tsarytchanka – Kobeliaky – Rechetylivka du village de Loboïkivka jusqu’à la limite de Dnipropetro…",
+   "ar": "«إنشاء الطريق الوطني N-31 دنيبرو – تساريتشانكا – كوبيلياكي – ريشيتيليفكا من قرية لوبويكيفكا حتى حدود دنيبروبيترو…",
+   "vi": "«Xây dựng quốc lộ N-31 Dnipro – Tsarychanka – Kobeliaky – Reshetylivka từ làng Loboikivka đến ranh giới Dnipropetro…",
+   "id": "«Pembangunan jalan nasional N-31 Dnipro – Tsarychanka – Kobeliaky – Reshetylivka dari desa Loboikivka hingga batas Dnipropetro…",
+   "src": "uk"
+  },
+  "Procedure Consumables 2027": {
+   "ko": "시술용 소모품 2027",
+   "en": "Procedure Consumables 2027",
+   "es": "Consumibles para procedimientos 2027",
+   "fr": "Consommables pour actes 2027",
+   "ar": "مستهلكات الإجراءات 2027",
+   "vi": "Vật tư tiêu hao cho thủ thuật 2027",
+   "id": "Bahan habis pakai prosedur 2027",
+   "src": "en"
+  },
+  "CA18790 - The Challenge Academy Trust - Building Cleaning Services": {
+   "ko": "CA18790 - The Challenge Academy Trust - 건물 청소 용역",
+   "en": "CA18790 - The Challenge Academy Trust - Building Cleaning Services",
+   "es": "CA18790 - The Challenge Academy Trust - Servicios de limpieza de edificios",
+   "fr": "CA18790 - The Challenge Academy Trust - Services de nettoyage de bâtiments",
+   "ar": "CA18790 - The Challenge Academy Trust - خدمات تنظيف المباني",
+   "vi": "CA18790 - The Challenge Academy Trust - Dịch vụ vệ sinh tòa nhà",
+   "id": "CA18790 - The Challenge Academy Trust - Jasa kebersihan gedung",
+   "src": "en"
+  },
+  "Propellant Skid AN Fitting": {
+   "ko": "추진제 스키드 AN 피팅",
+   "en": "Propellant Skid AN Fitting",
+   "es": "Racor AN para skid de propelente",
+   "fr": "Raccord AN pour skid d’ergols",
+   "ar": "وصلة AN لمنصة الوقود الدافع",
+   "vi": "Đầu nối AN cho cụm skid nhiên liệu đẩy",
+   "id": "Fitting AN untuk skid propelan",
+   "src": "en"
+  },
+  "Windows and External Door Replacement Programme ": {
+   "ko": "창호 및 외부 출입문 교체 사업",
+   "en": "Windows and External Door Replacement Programme ",
+   "es": "Programa de sustitución de ventanas y puertas exteriores",
+   "fr": "Programme de remplacement des fenêtres et portes extérieures",
+   "ar": "برنامج استبدال النوافذ والأبواب الخارجية",
+   "vi": "Chương trình thay thế cửa sổ và cửa ra vào bên ngoài",
+   "id": "Program penggantian jendela dan pintu luar",
+   "src": "en"
+  },
+  "Recruter une agence pour la communication PRPRSS": {
+   "ko": "PRPRSS 홍보 대행사 선정",
+   "en": "Recruitment of an agency for PRPRSS communication",
+   "es": "Contratación de una agencia para la comunicación del PRPRSS",
+   "fr": "Recruter une agence pour la communication PRPRSS",
+   "ar": "التعاقد مع وكالة للتواصل الخاص بـ PRPRSS",
+   "vi": "Tuyển chọn đơn vị truyền thông cho PRPRSS",
+   "id": "Pengadaan agensi komunikasi PRPRSS",
+   "src": "fr"
+  },
+  "Recruter un cabinet pour développer une application mobile d'exploitation du SIGRAMU": {
+   "ko": "SIGRAMU 운영용 모바일 앱 개발 업체 선정",
+   "en": "Recruitment of a firm to develop a mobile application for operating SIGRAMU",
+   "es": "Contratación de una firma para desarrollar una aplicación móvil de explotación del SIGRAMU",
+   "fr": "Recruter un cabinet pour développer une application mobile d'exploitation du SIGRAMU",
+   "ar": "التعاقد مع مكتب لتطوير تطبيق جوال لتشغيل SIGRAMU",
+   "vi": "Tuyển chọn công ty phát triển ứng dụng di động vận hành SIGRAMU",
+   "id": "Pengadaan konsultan untuk mengembangkan aplikasi seluler operasional SIGRAMU",
+   "src": "fr"
+  },
+  "Supply and Delivery of Wheelchairs and other assistive devices for 8 Districts and MO-RATE": {
+   "ko": "8개 지구 및 MO-RATE용 휠체어 및 기타 보조기기 공급·납품",
+   "en": "Supply and Delivery of Wheelchairs and other assistive devices for 8 Districts and MO-RATE",
+   "es": "Suministro y entrega de sillas de ruedas y otros dispositivos de asistencia para 8 distritos y MO-RATE",
+   "fr": "Fourniture et livraison de fauteuils roulants et autres aides techniques pour 8 districts et MO-RATE",
+   "ar": "توريد وتسليم كراسٍ متحركة وأجهزة مساعدة أخرى لـ 8 مقاطعات وMO-RATE",
+   "vi": "Cung cấp và giao xe lăn cùng các thiết bị hỗ trợ khác cho 8 huyện và MO-RATE",
+   "id": "Pengadaan dan pengiriman kursi roda serta alat bantu lainnya untuk 8 distrik dan MO-RATE",
+   "src": "en"
+  },
+  "43--PUMP UNIT,ROTARY": {
+   "ko": "43--회전식 펌프 유닛",
+   "en": "43--PUMP UNIT,ROTARY",
+   "es": "43--Unidad de bomba rotativa",
+   "fr": "43--Groupe de pompage rotatif",
+   "ar": "43--وحدة مضخة دوارة",
+   "vi": "43--Cụm bơm quay",
+   "id": "43--Unit pompa putar",
+   "src": "en"
+  },
+  "59--CASE,ANTENNA": {
+   "ko": "59--안테나 케이스",
+   "en": "59--CASE,ANTENNA",
+   "es": "59--Carcasa de antena",
+   "fr": "59--Boîtier d’antenne",
+   "ar": "59--غلاف هوائي",
+   "vi": "59--Vỏ ăng-ten",
+   "id": "59--Casing antena",
+   "src": "en"
+  },
+  "48--BODY,VALVE": {
+   "ko": "48--밸브 바디",
+   "en": "48--BODY,VALVE",
+   "es": "48--Cuerpo de válvula",
+   "fr": "48--Corps de vanne",
+   "ar": "48--جسم صمام",
+   "vi": "48--Thân van",
+   "id": "48--Badan katup",
    "src": "en"
   }
  }
