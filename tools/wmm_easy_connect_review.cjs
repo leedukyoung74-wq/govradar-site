@@ -8,10 +8,10 @@ function classify(r){
  if(r.collect==="PASS")return "EXISTING_COLLECTOR_REUSE";
  if(r.collect==="FAIL")return "FAILED_REVIEW";
  if(!r.url)return "MISSING_URL";
- if(typeof r.url!=="string"||!/^\s*$/.test("")||!/^(https:\/\/)([a-z0-9-]+\.)+[a-z0-9-]+(?:[/?][^\s\\#]*)?$/i.test(r.url))return "URL_REVIEW";
+ if(typeof r.url!=="string"||!/^(https:\/\/)([a-z0-9-]+\.)+[a-z0-9-]+(?:[/?][^\s\\#]*)?$/i.test(r.url))return "URL_REVIEW";
  if(r.auth&&r.auth!=="none")return "AUTH_REVIEW";
  if(String(r.url_status)!=="200")return "REACHABILITY_REVIEW";
- if(r.official!==true||r.reuse==="UNKNOWN"||!r.reuse||r.robots==="unknown")return "SOURCE_AND_RIGHTS_REVIEW";
+ if(r.official!==true||r.reuse==="UNKNOWN"||!r.reuse||!["allowed","no-robots-file"].includes(r.robots))return "SOURCE_AND_RIGHTS_REVIEW";
  if(["api","api-ocds","rss","csv","atom"].includes(r.access))return "FORMAT_ADAPTER_REVIEW";
  return "FEED_DISCOVERY_REVIEW";
 }
