@@ -103,10 +103,12 @@
       rows=current.slice(0,8);
       n.stats.textContent=okay ? (I.nwsLive+": "+current.length+" / "+d.items.length) : I.unavailable;
     } else {
-      rows=d.items.slice(0,8);
+      // Count the same valid records that will actually be rendered (max 8).
+      rows=d.items.filter(function(item){return item && typeof item==="object" && !Array.isArray(item) && typeof item.cve==="string" && /^CVE-\d{4}-\d{4,}$/i.test(item.cve);}).slice(0,8);
+      var total=d.total_vulnerabilities;
       n.stats.textContent=I.total+": "+
-        (Number.isFinite(Number(d.total_vulnerabilities)) ? Number(d.total_vulnerabilities).toLocaleString(ko?"ko-KR":"en-US") : "—")+
-        " · "+I.item+": "+Math.min(d.items.length,100);
+        (Number.isSafeInteger(total) && total>=d.items.length ? total.toLocaleString(ko?"ko-KR":"en-US") : "—")+
+        " · "+I.item+": "+rows.length;
     }
     if(!h.last_ok){return;}
     // Stale NWS alerts cannot be displayed under an 'active warnings' heading.
