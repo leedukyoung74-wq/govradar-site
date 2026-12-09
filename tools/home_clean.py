@@ -190,6 +190,14 @@ def main():
                 keep.insert(wi + 1, cyl)
             links = f'<a href="#solutions">{html.escape(TX[lang]["sn"])}</a>' + "".join(keep) + (f'<a href="#more">{html.escape(TX[lang]["mo"])}</a>' if d0 >= 0 else "")
             s = s[:m.start()] + m.group(1) + links + m.group(3) + s[m.end():]
+        # WMM Easy Connect: single entry to recorded global sources; no live-feed claim.
+        directory_label = {"ko":"세계 정보원 통합 연결","en":"Global source directory","es":"Directorio de fuentes","fr":"Répertoire des sources","ar":"دليل المصادر العالمية","vi":"Danh mục nguồn toàn cầu","id":"Direktori sumber global"}.get(lang, "Global source directory")
+        directory_url = "/sources/" + ("" if lang == "ko" else "?l=en")
+        directory_card = f'<div class="in" id="wmm-source-directory" style="margin:20px auto"><a class="btn" style="display:inline-block" href="{directory_url}">{html.escape(directory_label)} →</a></div>'
+        if 'id="wmm-source-directory"' not in s:
+            first_section = s.find("<section")
+            if first_section >= 0:
+                s = s[:first_section] + directory_card + s[first_section:]
         s = s.replace('<details class="hc-more">', '<details class="hc-more" id="more">', 1)
         s = s.replace("</body>", '<script>(function(){function o(){var h=location.hash.slice(1);if(!h)return;var e=document.getElementById(h);if(!e)return;var d=e.closest("details");if(d&&!d.open){d.open=true;setTimeout(function(){e.scrollIntoView()},50)}}addEventListener("hashchange",o);o()})()</script></body>', 1)
         s = s.replace("</head>", f'<link rel="stylesheet" href="/assets/home-clean.css?v={CSSV}"></head>', 1)
