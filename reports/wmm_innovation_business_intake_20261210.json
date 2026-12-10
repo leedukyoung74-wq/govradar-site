@@ -1,0 +1,131 @@
+{
+  "schema": "wmm.innovation.business_intake.v1",
+  "as_of_kst": "2026-12-10",
+  "mode": "REVIEW_ONLY",
+  "business_id": "WMM-INNOVATION-20261210",
+  "source_pr": 504,
+  "reuse": {
+    "total_master": "1.0.14 existing installed baseline; candidate integration only",
+    "gov_radar": "existing source/data/Cloudflare route; #503 safe publishing repair first",
+    "business": "existing business center, product ledger, marketing, document and sales queues"
+  },
+  "modules": [
+    {
+      "id": "INNO-01",
+      "name": "기술 정보원",
+      "path": "tools/sources/technology_registry.review.json",
+      "status": "REGISTERED_34_NOT_CONNECTED"
+    },
+    {
+      "id": "INNO-02",
+      "name": "논문 메타데이터",
+      "path": "tools/wmm_technology_paper_probe.cjs",
+      "status": "FIXTURE_ONLY"
+    },
+    {
+      "id": "INNO-03",
+      "name": "특허·논문·다크데이터 융합",
+      "path": "reports/wmm_technology_radar_integration_review.md",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "id": "INNO-04",
+      "name": "사건→성인/어린이 출판",
+      "path": "reports/wmm_event_to_publishing_review.md",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "id": "INNO-05",
+      "name": "국가별 수요 마케팅",
+      "path": "tools/wmm_market_fit_review.cjs",
+      "status": "FIXTURE_ONLY"
+    },
+    {
+      "id": "INNO-06",
+      "name": "생활 자립 에너지·식품",
+      "path": "reports/wmm_independent_living_review.json",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "id": "INNO-07",
+      "name": "풍력·수력 계산",
+      "path": "tools/wmm_home_generation_review.cjs",
+      "status": "FIXTURE_ONLY"
+    }
+  ],
+  "first_product": {
+    "id": "WMM-WIND-LAB-01",
+    "stage": "DIGITAL_PROTOTYPE_NOT_PHYSICAL",
+    "assets": [
+      {
+        "name": "WMM_WindLab_01.html",
+        "sha256": "530b4c8d70d823902a74267fdae901177a7f6839fabd3464cff6568dd2bfe42c"
+      },
+      {
+        "name": "WMM_WindLab_01_제작가이드.pdf",
+        "sha256": "66476a155096731724414929a3c5632cc7099ec9aaa96eeb48b925f5d92c138a"
+      },
+      {
+        "name": "WMM_WindLab_01_표지.png",
+        "sha256": "d0906050552abde6b2f33756ee596951f2d513d834650c5b9ca28c62f941d1e8"
+      }
+    ],
+    "public_asset_location": "NOT_UPLOADED_TO_REPO",
+    "product_claims": "education prototype; no certified generator performance, no patent/FTO conclusion",
+    "proposed_customers": [
+      "adult learners",
+      "parents",
+      "educators",
+      "schools"
+    ],
+    "business_gates": [
+      "verify sources and licenses",
+      "independent physical safety and reproducible build test",
+      "approved original editorial/rights review",
+      "actual distribution account eligibility",
+      "owner approval and channel rules",
+      "measure real demand and net contribution"
+    ]
+  },
+  "next": [
+    {
+      "priority": "P0",
+      "id": "PUBLISH-503",
+      "work": "repair version-diverged safe publish path and verify public readback; no blind pin switch"
+    },
+    {
+      "priority": "P0",
+      "id": "INNO-CHECK",
+      "work": "run existing PR CI and bounded permitted source probe; never mark registry as connected"
+    },
+    {
+      "priority": "P1",
+      "id": "TM-IMPORT",
+      "work": "map IDs into existing Total Master isolated candidate queue; installed PC backup and actual Windows test required"
+    },
+    {
+      "priority": "P1",
+      "id": "WIND-LAB-01",
+      "work": "technical review, real parts quotations, measured prototype, Korean/English adult/child editorial samples, customer feedback"
+    },
+    {
+      "priority": "P1",
+      "id": "GOVRADAR-TECH",
+      "work": "read-only public source/technology preview candidate, review before publish"
+    },
+    {
+      "priority": "P2",
+      "id": "SALES",
+      "work": "approved channel listing and opt-in marketing only; no price/payment changes"
+    }
+  ],
+  "guards": {
+    "new_schedules": false,
+    "paid_api": false,
+    "production_merge": false,
+    "payment_enabled": false,
+    "external_send": false,
+    "private_data_public": false,
+    "auto_patent_filing": false
+  }
+}
