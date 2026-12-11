@@ -1,0 +1,136 @@
+{
+  "schema": "wmm.technology.independent_living.review.v1",
+  "status": "REVIEW_ONLY",
+  "as_of": "2026-12-10",
+  "reuse": [
+    "GOV RADAR",
+    "Technology Radar #504",
+    "Total Master existing research/marketing centers"
+  ],
+  "pilots": [
+    {
+      "id": "HOME-ENERGY-01",
+      "problem": "Affordable household electricity and resilience",
+      "patent_search": {
+        "keywords": [
+          "residential photovoltaic self-consumption",
+          "battery management critical load backup",
+          "passive cooling heat recovery",
+          "household energy demand management"
+        ],
+        "class_candidates": [
+          "H02J",
+          "H02S",
+          "F24S",
+          "Y02B"
+        ],
+        "status": "SEARCH_NOT_RUN"
+      },
+      "official_sources": [
+        {
+          "url": "https://www.energy.gov/cmei/systems/homeowners-guide-solar",
+          "kind": "guidance"
+        },
+        {
+          "url": "https://www.energy.gov/save/home-upgrades",
+          "kind": "guidance"
+        }
+      ],
+      "outputs": [
+        "adult practical guide",
+        "child science reader",
+        "household load and savings estimator",
+        "certified equipment selection brief"
+      ],
+      "metrics": [
+        "measured kWh demand",
+        "usable battery kWh",
+        "outage critical-load hours",
+        "installed cost",
+        "local tariff",
+        "seasonal generation"
+      ],
+      "gates": [
+        "no perpetual motion or free-energy claims",
+        "licensed electrical review",
+        "certified equipment and local interconnection rules",
+        "no DIY mains wiring or improvised battery packs",
+        "measure performance before marketing"
+      ]
+    },
+    {
+      "id": "HOME-FOOD-01",
+      "problem": "Reduce household food waste and maintain safe emergency pantry",
+      "patent_search": {
+        "keywords": [
+          "food dehydration heat recovery",
+          "moisture barrier food packaging",
+          "household food storage monitoring",
+          "freeze drying food energy efficiency"
+        ],
+        "class_candidates": [
+          "A23B",
+          "F26B",
+          "B65D"
+        ],
+        "status": "SEARCH_NOT_RUN"
+      },
+      "official_sources": [
+        {
+          "url": "https://nchfp.uga.edu/",
+          "kind": "guidance"
+        },
+        {
+          "url": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts",
+          "kind": "guidance"
+        },
+        {
+          "url": "https://www.foodsafety.gov/keep-food-safe/food-safety-in-disaster-or-emergency",
+          "kind": "guidance"
+        }
+      ],
+      "outputs": [
+        "adult household preparedness guide",
+        "child food science reader",
+        "pantry rotation and storage planner",
+        "validated storage product brief"
+      ],
+      "metrics": [
+        "food category",
+        "validated process",
+        "storage temperature",
+        "shelf-life evidence",
+        "energy consumption",
+        "food waste reduction"
+      ],
+      "gates": [
+        "never infer food safety or shelf life from patents",
+        "no untested home canning or room-temperature vacuum packing of perishable foods",
+        "food scientist review for new processes",
+        "children's activities safe and supervised",
+        "no medical or disaster fear marketing"
+      ]
+    }
+  ],
+  "common": {
+    "evidence": [
+      "patent family and current legal status",
+      "paper DOI and actual study",
+      "official safety guidance",
+      "public market data",
+      "measured prototype results"
+    ],
+    "default_rights": "UNKNOWN",
+    "public_release": false,
+    "external_marketing": false,
+    "paid_calls": false,
+    "new_schedule": false,
+    "private_inventions": "authorized local storage only",
+    "release": "independent technical and IP review plus owner approval"
+  },
+  "limitations": [
+    "No patent search or FTO performed in this file",
+    "No prototype, publication, runtime or sales verified",
+    "Use existing approved source access and no scraping bypass"
+  ]
+}
