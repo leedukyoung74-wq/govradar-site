@@ -1,127 +1,7 @@
 {
  "note": "Titles translated by Claude for GOV RADAR (not an official translation). Key = original title as in feeds/today.json.",
- "updated": "2026-12-07T22:24Z",
+ "updated": "2026-12-11T22:24Z",
  "items": {
-  "41--CHEST,ICE STORAGE": {
-   "ko": "41--얼음 보관함",
-   "en": "41--CHEST,ICE STORAGE",
-   "es": "41--Arcón de almacenamiento de hielo",
-   "fr": "41--Coffre de stockage de glace",
-   "ar": "41--صندوق تخزين الثلج",
-   "vi": "41--Thùng trữ đá",
-   "id": "41--Peti penyimpanan es",
-   "src": "en"
-  },
-  "Window Installations": {
-   "src": "en",
-   "ko": "창호 설치",
-   "en": "Window Installations",
-   "es": "Instalación de ventanas",
-   "fr": "Installation de fenêtres",
-   "ar": "تركيب النوافذ",
-   "vi": "Lắp đặt cửa sổ",
-   "id": "Pemasangan jendela"
-  },
-  "New Meadows Range Barn": {
-   "src": "en",
-   "ko": "New Meadows 방목지 축사 신축",
-   "en": "New Meadows Range Barn",
-   "es": "Granero de pastizal en New Meadows",
-   "fr": "Grange de parcours de New Meadows",
-   "ar": "حظيرة مرعى نيو ميدوز",
-   "vi": "Chuồng trại đồng cỏ New Meadows",
-   "id": "Lumbung padang rumput New Meadows"
-  },
-  "Recrutement d'un consultant (Firme) pour la surveillance des travaux de construction de 14 maisons en faveur des Batwa dans la zone d'interv": {
-   "src": "fr",
-   "ko": "바트와족을 위한 주택 14채 건설공사 감리 컨설턴트(법인) 채용 - 사업 대상 지역 내",
-   "en": "Recruitment of a consultant (firm) for supervision of the construction of 14 houses for the Batwa in the interv",
-   "es": "Contratación de un consultor (firma) para la supervisión de las obras de construcción de 14 viviendas para los batwa en la zona de interv",
-   "fr": "Recrutement d'un consultant (Firme) pour la surveillance des travaux de construction de 14 maisons en faveur des Batwa dans la zone d'interv",
-   "ar": "توظيف استشاري (شركة) للإشراف على أعمال بناء 14 منزلاً لصالح شعب الباتوا في منطقة التدخ",
-   "vi": "Tuyển chọn tư vấn (công ty) giám sát thi công xây dựng 14 ngôi nhà cho người Batwa trong vùng can thi",
-   "id": "Rekrutmen konsultan (firma) untuk pengawasan pekerjaan pembangunan 14 rumah bagi masyarakat Batwa di zona interv"
-  },
-  "Construction de 48 écoles dans les provinces du Lac et de Hadjer Lamis": {
-   "src": "fr",
-   "ko": "라크주 및 하제르라미스주 학교 48개교 건설",
-   "en": "Construction of 48 schools in the provinces of Lac and Hadjer-Lamis",
-   "es": "Construcción de 48 escuelas en las provincias de Lac y Hadjer Lamis",
-   "fr": "Construction de 48 écoles dans les provinces du Lac et de Hadjer Lamis",
-   "ar": "بناء 48 مدرسة في ولايتي البحيرة وحجر لميس",
-   "vi": "Xây dựng 48 trường học tại các tỉnh Lac và Hadjer Lamis",
-   "id": "Pembangunan 48 sekolah di provinsi Lac dan Hadjer Lamis"
-  },
-  "Sélection d'un Consultant pour le suivi et contrôle des travaux de construction des voiries urbaines dans la commune de Tengrela": {
-   "src": "fr",
-   "ko": "텡그렐라 코뮌 도시도로 건설공사 감독·관리 컨설턴트 선정",
-   "en": "Selection of a consultant for monitoring and supervision of urban road construction works in the commune of Tengrela",
-   "es": "Selección de un consultor para el seguimiento y control de las obras de construcción de vías urbanas en el municipio de Tengrela",
-   "fr": "Sélection d'un Consultant pour le suivi et contrôle des travaux de construction des voiries urbaines dans la commune de Tengrela",
-   "ar": "اختيار استشاري لمتابعة ومراقبة أعمال إنشاء الطرق الحضرية في بلدية تنغريلا",
-   "vi": "Lựa chọn tư vấn theo dõi và giám sát thi công xây dựng đường đô thị tại xã Tengrela",
-   "id": "Pemilihan konsultan untuk pemantauan dan pengawasan pekerjaan pembangunan jalan perkotaan di komune Tengrela"
-  },
-  "Évaluation stratégique environnementale et sociale SESA）": {
-   "src": "fr",
-   "ko": "전략적 환경·사회 평가(SESA)",
-   "en": "Strategic Environmental and Social Assessment (SESA)",
-   "es": "Evaluación Estratégica Ambiental y Social (SESA)",
-   "fr": "Évaluation stratégique environnementale et sociale SESA）",
-   "ar": "التقييم الاستراتيجي البيئي والاجتماعي (SESA)",
-   "vi": "Đánh giá môi trường và xã hội chiến lược (SESA)",
-   "id": "Kajian Lingkungan dan Sosial Strategis (SESA)"
-  },
-  "Development of an operational framework, draft Ops Manual (or update NIS Ops Manual) for UI including emergency protocols, conduct training ": {
-   "src": "en",
-   "ko": "UI 운영 프레임워크 개발, 운영 매뉴얼 초안 작성(또는 NIS 운영 매뉴얼 개정) - 비상 프로토콜 포함, 교육 실시",
-   "en": "Development of an operational framework, draft Ops Manual (or update NIS Ops Manual) for UI including emergency protocols, conduct training",
-   "es": "Desarrollo de un marco operativo, borrador de Manual de Operaciones (o actualización del Manual de Operaciones del NIS) para UI, incluidos protocolos de emergencia, impartición de formación",
-   "fr": "Élaboration d'un cadre opérationnel, projet de manuel d'exploitation (ou mise à jour du manuel NIS) pour l'UI, y compris protocoles d'urgence, réalisation de formations",
-   "ar": "إعداد إطار تشغيلي ومسودة دليل العمليات (أو تحديث دليل عمليات NIS) لـ UI بما في ذلك بروتوكولات الطوارئ، وتنفيذ التدريب",
-   "vi": "Xây dựng khung vận hành, dự thảo Sổ tay vận hành (hoặc cập nhật Sổ tay vận hành NIS) cho UI bao gồm quy trình khẩn cấp, tổ chức đào tạo",
-   "id": "Pengembangan kerangka operasional, draf Manual Operasi (atau pembaruan Manual Operasi NIS) untuk UI termasuk protokol darurat, pelaksanaan pelatihan"
-  },
-  "Construction and facilitation of New Administration Block, Fish Processing Building and Small Business Building at Bagamoyo Fish Market in B": {
-   "src": "en",
-   "ko": "바가모요 수산시장 신규 행정동, 수산물 가공동 및 소상공인동 건설·시설 구축",
-   "en": "Construction and facilitation of New Administration Block, Fish Processing Building and Small Business Building at Bagamoyo Fish Market in B",
-   "es": "Construcción y equipamiento del nuevo bloque administrativo, edificio de procesamiento de pescado y edificio para pequeñas empresas en el mercado de pescado de Bagamoyo",
-   "fr": "Construction et aménagement d'un nouveau bloc administratif, d'un bâtiment de transformation du poisson et d'un bâtiment pour petites entreprises au marché aux poissons de Bagamoyo",
-   "ar": "إنشاء وتجهيز مبنى إداري جديد ومبنى لتجهيز الأسماك ومبنى للمشروعات الصغيرة في سوق باغامويو للأسماك",
-   "vi": "Xây dựng và trang bị Khối hành chính mới, Nhà chế biến cá và Nhà doanh nghiệp nhỏ tại Chợ cá Bagamoyo",
-   "id": "Pembangunan dan penyediaan fasilitas Gedung Administrasi Baru, Gedung Pengolahan Ikan, dan Gedung Usaha Kecil di Pasar Ikan Bagamoyo"
-  },
-  "Sélection d’un Consultant pour le suivi et contrôle des travaux de construction des voiries urbaines dans la commune de Bouna": {
-   "src": "fr",
-   "ko": "부나 코뮌 도시도로 건설공사 감독·관리 컨설턴트 선정",
-   "en": "Selection of a consultant for monitoring and supervision of urban road construction works in the commune of Bouna",
-   "es": "Selección de un consultor para el seguimiento y control de las obras de construcción de vías urbanas en el municipio de Bouna",
-   "fr": "Sélection d’un Consultant pour le suivi et contrôle des travaux de construction des voiries urbaines dans la commune de Bouna",
-   "ar": "اختيار استشاري لمتابعة ومراقبة أعمال إنشاء الطرق الحضرية في بلدية بونا",
-   "vi": "Lựa chọn tư vấn theo dõi và giám sát thi công xây dựng đường đô thị tại xã Bouna",
-   "id": "Pemilihan konsultan untuk pemantauan dan pengawasan pekerjaan pembangunan jalan perkotaan di komune Bouna"
-  },
-  "TPPL & HCC Vehicle Purchase Framework 2027": {
-   "src": "en",
-   "ko": "TPPL 및 HCC 차량 구매 프레임워크 계약 2027",
-   "en": "TPPL & HCC Vehicle Purchase Framework 2027",
-   "es": "Acuerdo marco de compra de vehículos TPPL y HCC 2027",
-   "fr": "Accord-cadre d'achat de véhicules TPPL et HCC 2027",
-   "ar": "اتفاقية إطارية لشراء مركبات TPPL وHCC لعام 2027",
-   "vi": "Thỏa thuận khung mua sắm phương tiện TPPL & HCC 2027",
-   "id": "Kerangka Kerja Pengadaan Kendaraan TPPL & HCC 2027"
-  },
-  "Експлуатаційне утримання автомобільних доріг загального користування місцевого значення Калуського району Івано-Франківської області (ДК 021": {
-   "src": "uk",
-   "ko": "이바노프란키우스크주 칼루시 지구 지방 공공도로 운영·유지관리 (ДК 021",
-   "en": "Operational maintenance of local public roads in Kalush District, Ivano-Frankivsk Oblast (DK 021",
-   "es": "Mantenimiento operativo de carreteras públicas locales del distrito de Kalush, óblast de Ivano-Frankivsk (DK 021",
-   "fr": "Entretien courant des routes publiques locales du district de Kalouch, oblast d'Ivano-Frankivsk (DK 021",
-   "ar": "الصيانة التشغيلية للطرق العامة المحلية في مقاطعة كالوش، إقليم إيفانو-فرانكيفسك (DK 021",
-   "vi": "Bảo trì vận hành đường bộ công cộng địa phương huyện Kalush, tỉnh Ivano-Frankivsk (DK 021",
-   "id": "Pemeliharaan operasional jalan umum lokal Distrik Kalush, Oblast Ivano-Frankivsk (DK 021"
-  },
   "Non-consulting service for Veterinary Training in Hainan Province in 2026. (3.7.2)": {
    "src": "en",
    "ko": "2026년 하이난성 수의 교육 비컨설팅 용역 (3.7.2)",
@@ -720,6 +600,126 @@
    "ar": "48--جسم صمام",
    "vi": "48--Thân van",
    "id": "48--Badan katup",
+   "src": "en"
+  },
+  "Installation of cable infrastructure – Alliander SOLO (programma Marktaanpak)": {
+   "ko": "케이블 인프라 설치 – Alliander SOLO (Marktaanpak 프로그램)",
+   "en": "Installation of cable infrastructure – Alliander SOLO (programma Marktaanpak)",
+   "es": "Instalación de infraestructura de cableado – Alliander SOLO (programa Marktaanpak)",
+   "fr": "Installation d'infrastructures de câblage – Alliander SOLO (programme Marktaanpak)",
+   "ar": "تركيب البنية التحتية للكابلات – Alliander SOLO (برنامج Marktaanpak)",
+   "vi": "Lắp đặt hạ tầng cáp – Alliander SOLO (chương trình Marktaanpak)",
+   "id": "Pemasangan infrastruktur kabel – Alliander SOLO (program Marktaanpak)",
+   "src": "en"
+  },
+  "Major Projects Delivery Framework": {
+   "ko": "대형 프로젝트 수행 기본계약",
+   "en": "Major Projects Delivery Framework",
+   "es": "Acuerdo marco de ejecución de grandes proyectos",
+   "fr": "Accord-cadre de réalisation de grands projets",
+   "ar": "اتفاقية إطارية لتنفيذ المشاريع الكبرى",
+   "vi": "Thỏa thuận khung thực hiện các dự án lớn",
+   "id": "Kerangka kerja pelaksanaan proyek besar",
+   "src": "en"
+  },
+  "Реконструкція автомобільної дороги М-06 Київ-Чоп (на Будапешт через Львів, Мукачеве, Ужгород) на ділянці км 129,6 – км 151,73, Житомирська о": {
+   "ko": "M-06 키이우–초프 도로 개량 (리비우·무카체보·우즈호로드 경유 부다페스트 방면) km 129.6 – km 151.73 구간, 지토미르 주",
+   "en": "Reconstruction of the M-06 Kyiv–Chop highway (towards Budapest via Lviv, Mukachevo, Uzhhorod), section km 129.6 – km 151.73, Zhytomyr o",
+   "es": "Reconstrucción de la carretera M-06 Kyiv–Chop (hacia Budapest por Lviv, Mukachevo, Uzhhorod), tramo km 129,6 – km 151,73, Zhytomyr o",
+   "fr": "Reconstruction de la route M-06 Kyiv–Tchop (vers Budapest via Lviv, Moukatchevo, Oujhorod), tronçon km 129,6 – km 151,73, Jytomyr o",
+   "ar": "إعادة تأهيل الطريق M-06 كييف–تشوب (باتجاه بودابست عبر لفيف وموكاتشيفو وأوجهورود)، المقطع كم 129.6 – كم 151.73، جيتومير",
+   "vi": "Cải tạo đường ô tô M-06 Kyiv–Chop (hướng Budapest qua Lviv, Mukachevo, Uzhhorod), đoạn km 129,6 – km 151,73, Zhytomyr",
+   "id": "Rekonstruksi jalan raya M-06 Kyiv–Chop (menuju Budapest melalui Lviv, Mukachevo, Uzhhorod), ruas km 129,6 – km 151,73, Zhytomyr",
+   "src": "uk"
+  },
+  "Features Enhancement in State Land Management System": {
+   "ko": "국유지 관리 시스템 기능 고도화",
+   "en": "Features Enhancement in State Land Management System",
+   "es": "Mejora de funcionalidades del Sistema de Gestión de Tierras Estatales",
+   "fr": "Amélioration des fonctionnalités du système de gestion des terres de l'État",
+   "ar": "تحسين وظائف نظام إدارة أراضي الدولة",
+   "vi": "Nâng cấp tính năng Hệ thống quản lý đất công",
+   "id": "Peningkatan fitur Sistem Manajemen Tanah Negara",
+   "src": "en"
+  },
+  "USNS COMFORT Personnel Elevator Repairs": {
+   "ko": "USNS COMFORT 인원용 엘리베이터 수리",
+   "en": "USNS COMFORT Personnel Elevator Repairs",
+   "es": "Reparación de ascensores de personal del USNS COMFORT",
+   "fr": "Réparation des ascenseurs du personnel de l’USNS COMFORT",
+   "ar": "إصلاح مصاعد الأفراد على متن USNS COMFORT",
+   "vi": "Sửa chữa thang máy nhân viên tàu USNS COMFORT",
+   "id": "Perbaikan lift personel USNS COMFORT",
+   "src": "en"
+  },
+  "Underground railway station – I.D pražského metra – stanice Libuš včetně dokončení tunelu (ND) – LI – stavební část": {
+   "ko": "지하철역 – 프라하 지하철 D선 1구간 – 리부시역 및 터널 완공 (ND) – LI – 건축 부문",
+   "en": "Underground railway station – Prague Metro line D section I – Libuš station including tunnel completion (ND) – LI – construction part",
+   "es": "Estación de metro – Metro de Praga línea D tramo I – estación Libuš con finalización del túnel (ND) – LI – parte de obra",
+   "fr": "Station de métro – métro de Prague ligne D section I – station Libuš avec achèvement du tunnel (ND) – LI – partie construction",
+   "ar": "محطة مترو – مترو براغ الخط D القسم الأول – محطة Libuš مع استكمال النفق (ND) – LI – الجزء الإنشائي",
+   "vi": "Ga tàu điện ngầm – Metro Praha tuyến D đoạn I – ga Libuš kèm hoàn thiện đường hầm (ND) – LI – phần xây dựng",
+   "id": "Stasiun kereta bawah tanah – Metro Praha jalur D seksi I – stasiun Libuš termasuk penyelesaian terowongan (ND) – LI – bagian konstruksi",
+   "src": "cs"
+  },
+  "MISE EN PLACE DU BAROMETRE DE L'INDUSTRIALISATION DE MADAGASCAR": {
+   "ko": "마다가스카르 산업화 지표(바로미터) 구축",
+   "en": "Establishment of the Madagascar Industrialisation Barometer",
+   "es": "Implementación del Barómetro de la Industrialización de Madagascar",
+   "fr": "MISE EN PLACE DU BAROMETRE DE L'INDUSTRIALISATION DE MADAGASCAR",
+   "ar": "إنشاء مقياس التصنيع في مدغشقر",
+   "vi": "Xây dựng Phong vũ biểu công nghiệp hóa Madagascar",
+   "id": "Penyusunan Barometer Industrialisasi Madagaskar",
+   "src": "fr"
+  },
+  "73--OVEN,COMBI": {
+   "ko": "73--콤비 오븐",
+   "en": "73--OVEN,COMBI",
+   "es": "73--Horno combinado",
+   "fr": "73--Four mixte",
+   "ar": "73--فرن مركّب (كومبي)",
+   "vi": "73--Lò nướng kết hợp (combi)",
+   "id": "73--Oven kombi",
+   "src": "en"
+  },
+  "43--SPINDLE ASSEMBLY": {
+   "ko": "43--스핀들 어셈블리",
+   "en": "43--SPINDLE ASSEMBLY",
+   "es": "43--Conjunto de husillo",
+   "fr": "43--Ensemble de broche",
+   "ar": "43--مجموعة عمود الدوران",
+   "vi": "43--Cụm trục chính",
+   "id": "43--Rakitan spindel",
+   "src": "en"
+  },
+  "43--FILTER ELEMENT,FLUID": {
+   "ko": "43--유체 필터 엘리먼트",
+   "en": "43--FILTER ELEMENT,FLUID",
+   "es": "43--Elemento filtrante de fluido",
+   "fr": "43--Élément filtrant, fluide",
+   "ar": "43--عنصر ترشيح للسوائل",
+   "vi": "43--Lõi lọc chất lỏng",
+   "id": "43--Elemen filter fluida",
+   "src": "en"
+  },
+  "43--AIR END ASSEMBLY": {
+   "ko": "43--에어 엔드 어셈블리",
+   "en": "43--AIR END ASSEMBLY",
+   "es": "43--Conjunto de unidad de compresión (air end)",
+   "fr": "43--Ensemble bloc compresseur (air end)",
+   "ar": "43--مجموعة الطرف الهوائي (air end)",
+   "vi": "43--Cụm đầu nén khí (air end)",
+   "id": "43--Rakitan air end",
+   "src": "en"
+  },
+  "42--SAFETY GLASSES,REVISIO": {
+   "ko": "42--보안경, REVISIO",
+   "en": "42--SAFETY GLASSES,REVISIO",
+   "es": "42--Gafas de seguridad, REVISIO",
+   "fr": "42--Lunettes de sécurité, REVISIO",
+   "ar": "42--نظارات السلامة، REVISIO",
+   "vi": "42--Kính bảo hộ, REVISIO",
+   "id": "42--Kacamata keselamatan, REVISIO",
    "src": "en"
   }
  }
