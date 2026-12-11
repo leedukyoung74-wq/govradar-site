@@ -106,7 +106,7 @@
     {
       "priority": "P1",
       "id": "WIND-LAB-01",
-      "work": "technical review, real parts quotations, measured prototype, Korean/English adult/child editorial samples, customer feedback"
+      "work": "Retain WIND LAB as example asset; compare against other evidence-backed business candidates. Only if selected, prepare technical review, actual quotes, measured prototype, adult/child editorial samples as relevant, and customer validation."
     },
     {
       "priority": "P1",
@@ -127,5 +127,27 @@
     "external_send": false,
     "private_data_public": false,
     "auto_patent_filing": false
+  },
+  "scope_clarification_20261211": {
+    "rule": "Independent Living and WIND LAB are demonstration cases, not a fixed mandatory product roadmap. Demand and feasibility select the work across existing WMM industries and services. Preserve existing assets, do not manufacture all examples.",
+    "selection": "Reuse verified GOV RADAR event, policy, procurement, market and customer demand records. Link dated evidence and actual customer feedback; rank with existing market-fit rules after independent verification. Keep unverified ideas as candidates. One active development item at a time; existing P0 restoration first.",
+    "business_types": [
+      "physical",
+      "software",
+      "publication",
+      "service",
+      "project",
+      "licensing"
+    ],
+    "readiness_tool": "tools/wmm_business_readiness_review.cjs",
+    "readiness_scope": "Common evidence checks plus type-specific deliverables; no automatic release, not a technical maturity score. Missing evidence generates preparation tasks for existing Total Master work_queue. Use existing IDs and owners; no separate app.",
+    "outputs": "As applicable, competitor benchmarks, rights, sources, design, BOM, real quotes, prototype or trial, safety, quality, costs, target country and buyer, localized marketing, channels, support, release approvals and net contribution evidence. For publications adult/child editions only where appropriate.",
+    "roles": {
+      "general_automation": "data updates, deduplication, candidate shortlist, evidence checklist and missing-task reports without paid AI",
+      "claude": "implement common engines, tests and existing app integration",
+      "chatgpt": "independent evidence and business review",
+      "pc": "approved installation and runtime evidence"
+    },
+    "status": "REVIEW_CODE_ONLY; no real demand selection or production integration"
   }
 }
