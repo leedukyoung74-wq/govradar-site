@@ -1,18 +1,37 @@
 {
  "v": 1,
- "updated": "2026-12-07T09:55+09:00",
+ "updated": "2026-12-12T09:57+09:00",
  "checked": "2026-12-11T10:31",
- "summary_ko": "지금 실제로 진행 중인 큰 무력충돌은 미국·이스라엘–이란 전쟁(2026년 2월 28일 시작)과 러시아–우크라이나 전쟁입니다. 12월 5일 미 F-16 전투기 1대가 호르무즈 해협 인근에서 추락하고 조종사가 구조됐다고 보도됐으며(원인 공식 확인 안 됨), 사우디 민방위청은 12월 3일 요격된 후티 미사일 잔해로 리야드에서 4명이 다쳤다고 밝혔습니다. 우크라이나에서는 12월 4일 밤~5일 새벽 러시아의 탄도미사일·드론 공격으로 최소 4명이 숨졌다고 젤렌스키 대통령이 밝혔고, 12월 5일 자포리자 원전의 외부 전력 복구를 위한 국지 휴전이 발효됐습니다(IAEA 사무총장은 9번째라고 밝힘). 자연재해·감염병은 공식 기관 원문(USGS·GDACS·NASA·WHO)을 매일 자동 반영하며, 특정 전쟁이 임박했다는 공식 경고는 확인되지 않았습니다.",
- "summary_en": "The major armed conflicts under way are the US–Israel war with Iran (began 28 Feb 2026) and Russia–Ukraine. On 5 Dec a US F-16 was reported to have crashed near the Strait of Hormuz with the pilot rescued (cause not officially confirmed), and Saudi Arabia's civil defence said debris from an intercepted Houthi missile injured four people in Riyadh on 3 Dec. In Ukraine, President Zelenskyy said an overnight Russian ballistic missile and drone attack on 4–5 Dec killed at least four people, and a local ceasefire took effect on 5 Dec to restore off-site power to the Zaporizhzhia nuclear plant (the ninth, according to the IAEA Director General). Natural disasters and outbreaks are taken daily from the agencies' own feeds (USGS, GDACS, NASA, WHO), and no official warning of an imminent specific war has been found.",
+ "summary_ko": "지금 실제로 진행 중인 큰 무력충돌은 미국·이스라엘–이란 전쟁(2026년 2월 28일 시작)과 러시아–우크라이나 전쟁입니다. 12월 11일(한국시간) 트럼프 미국 대통령은 푸틴 러시아 대통령이 성탄절·새해 휴전에 동의했다고 밝혔고, 젤렌스키 우크라이나 대통령도 최대 9일간의 휴전안에 동의했습니다. 다만 같은 날 러시아 공습과 버스 피격으로 다수가 숨졌다는 보도가 있어 휴전 이행은 아직 확인되지 않았습니다. 이란 전쟁과 관련해서는 미국 하원이 전쟁 종식 촉구 결의안을 통과시켰고, 이스라엘에서는 네타냐후 총리가 물러나고 아이젠코트 정부가 출범했습니다. 자연재해·감염병은 공식 기관 원문(USGS·GDACS·NASA·WHO)을 매일 자동 반영하며, 특정 전쟁이 임박했다는 공식 경고는 확인되지 않았습니다.",
+ "summary_en": "The major armed conflicts currently under way are the US–Israel–Iran war (which began on 28 February 2026) and the Russia–Ukraine war. On 11 Dec (Korea time) US President Trump said Russian President Putin had agreed to Christmas and New Year ceasefires, and Ukrainian President Zelenskyy also backed a ceasefire of up to nine days. However, reports the same day said Russian strikes, including one on a bus, killed many people, so implementation of the ceasefire has not yet been confirmed. On the Iran war, the US House passed a resolution calling for an end to the war, and in Israel Prime Minister Netanyahu has left office and a government led by Gadi Eisenkot has taken office. Natural hazards and epidemics are updated daily from official sources (USGS, GDACS, NASA, WHO), and no official warning that a specific war is imminent has been identified.",
  "hotspots": [
   {
    "iso": "IR",
    "level": "war",
    "ko": "미국·이스라엘–이란 / 호르무즈 해협",
    "en": "US–Israel vs Iran / Strait of Hormuz",
-   "status_ko": "전쟁 진행 중 · 12-05 미 F-16 호르무즈 해협 인근 추락, 조종사 구조(언론 보도) · 12-05 사우디, 후티 항구 공격 비난(AP) · 12-03 후티 미사일 잔해로 리야드 4명 부상(사우디 민방위청) · 11-30 트럼프 '이스라엘 새 정부 전 이란 공격 안 돼'",
-   "status_en": "War ongoing · 5 Dec US F-16 reported crashed near the Strait of Hormuz, pilot rescued (media reports) · 5 Dec Saudi Arabia accuses the Houthis of a port attack (AP) · 3 Dec Houthi missile debris injures four in Riyadh (Saudi civil defence) · 30 Nov Trump says Israel should not attack Iran before forming a new government",
+   "status_ko": "전쟁 진행 중 · 12-11 미 하원, 이란 전쟁 종식 촉구 결의안 통과(공화 4명 찬성) · 이스라엘 네타냐후 퇴임, 아이젠코트 정부 출범 · 12-05 미 F-16 호르무즈 해협 인근 추락, 조종사 구조(언론 보도)",
+   "status_en": "War ongoing · 11 Dec US House passes resolution calling for an end to the Iran war (four Republicans in favour) · Israel: Netanyahu leaves office, Eisenkot government takes office · 5 Dec US F-16 crashes near the Strait of Hormuz, pilot rescued (media reports)",
    "facts": [
+    {
+     "ko": "미국 하원: 12월 11일(한국시간) 보도에 따르면 미국 하원이 이란 전쟁 종식을 촉구하는 결의안을 통과시켰고 공화당 의원 4명이 찬성했다(파이낸셜뉴스·로이터 보도).",
+     "en": "US House: according to reports on 11 Dec (Korea time), the US House of Representatives passed a resolution calling for an end to the Iran war, with four Republicans voting in favour (reported by Financial News and Reuters).",
+     "v": "ok",
+     "src": [
+      "https://www.fnnews.com/news/202612111202522417",
+      "https://news.google.com/rss/articles/CBMitAFBVV95cUxPYzdESk9pZUNLZ0JCMVBVLTNXQ2VyOTBCdFFyUEdZRkZseV95S2U2UFhtTjhKelp5aDF1ejVjeXFEXzlhMTB2VEVnbkZweGQ5bDcxbWZYdm53UWQ1eGZPT1F4YjJQSmJiNHlnOWYtUm5yZDBaejRRSWlsT3ZqSWNiMDhPTGlQMTRKSGxwTHBTZDUzNXJpX2ZiUFRDY3M1UWI1eGYtdDRKS3l2S0Vsc1hiZ0xvaHA?oc=5"
+     ]
+    },
+    {
+     "ko": "이스라엘 정부 교체: 네타냐후 총리가 물러나고 아이젠코트 총리의 새 정부가 출범했다(연합뉴스·한국일보·로이터 보도).",
+     "en": "Change of government in Israel: Prime Minister Netanyahu has left office and a new government led by Gadi Eisenkot has taken office (reported by Yonhap, Hankook Ilbo and Reuters).",
+     "v": "ok",
+     "src": [
+      "https://www.yna.co.kr/view/AKR20261209186400079",
+      "https://www.hankookilbo.com/news/article/A2026121110010005239",
+      "https://news.google.com/rss/articles/CBMitAFBVV95cUxPYzdESk9pZUNLZ0JCMVBVLTNXQ2VyOTBCdFFyUEdZRkZseV95S2U2UFhtTjhKelp5aDF1ejVjeXFEXzlhMTB2VEVnbkZweGQ5bDcxbWZYdm53UWQ1eGZPT1F4YjJQSmJiNHlnOWYtUm5yZDBaejRRSWlsT3ZqSWNiMDhPTGlQMTRKSGxwTHBTZDUzNXJpX2ZiUFRDY3M1UWI1eGYtdDRKS3l2S0Vsc1hiZ0xvaHA?oc=5"
+     ]
+    },
     {
      "ko": "사우디 정부: 12월 3일 사우디 민방위청은 방공망이 요격한 후티 순항미사일 잔해가 리야드 올라야 지구 타아와니야 타워에 떨어져 사우디인 2명·이집트인 2명이 경상~중등상을 입었다고 밝혔다(알자지라·AFP 보도).",
      "en": "Saudi government: on 3 Dec Saudi Arabia's civil defence said debris from a Houthi cruise missile intercepted by air defences fell on Taawanyah Tower in Riyadh's Al-Olaya district, injuring two Saudis and two Egyptians (minor to moderate), as reported by Al Jazeera and AFP.",
@@ -48,24 +67,6 @@
       "https://www.fnnews.com/news/202612010127373683",
       "https://www.latintimes.com/houthis-saudi-arabia-seven-point-ceasefire-plan-602006"
      ]
-    },
-    {
-     "ko": "이란 최고국가안보회의 레자이 사무총장: 11월 30일 CNN 인터뷰에서 미국이 전쟁을 재개하면 중동의 미국 통신망·AI 데이터센터·석유회사 등 경제 목표물을 공격하겠다고 주장했고, 해상봉쇄·석유 수출 제재 해제 등 7가지 조건 수용을 요구했다(한겨레·CBS 보도). 이란 측 일방 발언이다.",
-     "en": "Mohsen Rezaei, secretary of Iran's Supreme National Security Council: in a CNN interview on 30 Nov he said that if the US resumes the war Iran would target US economic assets in the Middle East, such as telecoms networks, AI data centres and oil companies, and demanded acceptance of seven conditions including lifting the naval blockade and oil-export sanctions (reported by Hankyoreh and CBS). This is a one-sided Iranian statement.",
-     "v": "ok",
-     "src": [
-      "https://www.hani.co.kr/arti/international/international_general/1289876.html",
-      "https://www.cbsnews.com/live-updates/iran-war-us-trump-strikes-economy/"
-     ]
-    },
-    {
-     "ko": "트럼프 미국 대통령: 11월 30일 공개된 악시오스 인터뷰에서 이스라엘이 새 정부 구성을 마치기 전에는 이란을 공격해서는 안 된다고 말했고, 네타냐후 총리에게 이란 추가 공격을 승인하지 않았다고 답했다. 미 중부사령부는 전투 재개 준비 지시를 받았지만 공습 재개 명령은 내려지지 않았다(연합뉴스·한겨레·서울경제 보도).",
-     "en": "President Trump: in an Axios interview published on 30 Nov he said Israel should not attack Iran before it has formed a new government, and said he had not approved further strikes on Iran by Prime Minister Netanyahu. CENTCOM has been told to be ready to resume combat, but no order to resume strikes has been given (reported by Yonhap, Hankyoreh and Seoul Economic Daily).",
-     "v": "ok",
-     "src": [
-      "https://www.yna.co.kr/view/AKR20261130172951009",
-      "https://www.hani.co.kr/arti/international/international_general/1289876.html"
-     ]
     }
    ]
   },
@@ -74,9 +75,38 @@
    "level": "war",
    "ko": "러시아–우크라이나",
    "en": "Russia–Ukraine",
-   "status_ko": "전쟁 진행 중 · 12-04~05 러시아 야간 탄도미사일·드론 공격, 최소 4명 사망(젤렌스키) · 12-05 자포리자 원전 외부 전력 복구 위한 국지 휴전 발효(IAEA 9번째) · 12-01~02 러시아 공습으로 최소 24명 사망(연합뉴스)",
-   "status_en": "War ongoing · 4–5 Dec overnight Russian ballistic missile and drone attack kills at least four (Zelenskyy) · 5 Dec local ceasefire takes effect at the Zaporizhzhia nuclear plant to restore off-site power (ninth, per IAEA) · 1–2 Dec Russian strikes kill at least 24 (Yonhap)",
+   "status_ko": "전쟁 진행 중 · 12-11 트럼프 '푸틴, 성탄·새해 휴전 동의', 젤렌스키도 최대 9일 휴전 동의 · 12-11 최대 규모 포로 교환 발표 · 12-11 러시아 공습·버스 피격으로 다수 사망(집계 엇갈림)",
+   "status_en": "War ongoing · 11 Dec Trump says Putin agreed to Christmas and New Year ceasefires; Zelenskyy backs up to nine days · 11 Dec largest prisoner exchange of the war announced · 11 Dec Russian strikes, including on a bus, kill many (tolls differ)",
    "facts": [
+    {
+     "ko": "연말연시 휴전: 12월 11일(한국시간) 트럼프 미국 대통령은 푸틴 러시아 대통령이 성탄절·새해 두 차례 휴전에 동의했다고 밝혔고, 크렘린은 푸틴 대통령의 제안이라고 주장했다. 젤렌스키 우크라이나 대통령도 최대 9일간의 휴전안에 동의했다(로이터·연합뉴스·뉴스1·UNITED24 보도). 휴전이 실제로 지켜지는지는 아직 확인되지 않았다.",
+     "en": "Holiday ceasefire: on 11 Dec (Korea time) US President Trump said Russian President Putin had agreed to two holiday ceasefires over Christmas and New Year, and the Kremlin claimed the idea was Putin's proposal. Ukrainian President Zelenskyy also backed the plan for a ceasefire of up to nine days (reported by Reuters, Yonhap, News1 and UNITED24). Whether the ceasefire will hold has not yet been confirmed.",
+     "v": "ok",
+     "src": [
+      "https://www.yna.co.kr/view/MYH20261212000500038",
+      "https://news.google.com/rss/articles/CBMipAFBVV95cUxQTlhTQXZtbFdmcWV3R3EzbzV6ZjBxWFNxbVpzd29aUTRBSU9wcGJ5ZmFjSzkwSEgxOGR0QWFlX2xXR01sektvVjEtVmJaVWl4SWtYcEpPXzNtdTRURS16Nng4akNHWEM1UXJ5YjV3bWJtRkZzRXR0dmhhRjZKcDNMdWdDMWotVGlkN2ZWQ25ES3lrWnNGemhqZVM0UURDOVNTQjZtSw?oc=5",
+      "https://www.news1.kr/world/northeast-asia/6384643",
+      "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNa0IwYkJiaHhSS2JUSVE4NVgyY0p5MkU4b1dodm1DTDdOM1lhdEdHZDh5RGd2cTFGR19SWjdYa0Q2SWxrY3lfdjRHeEp3UHFHcUsyTFBXV0ZQM0lscWtjREZYbmRzX3Z4eTRfV1Z3d255N1c0RmJGTklJNWhLdTctM0pHQjN3M0xfZFhsT3RPUm5ZcDFDWjh4cmdaUFIxenJvS3MweVlCOUY1NW4zT2tkT0JWcTd3U3lIRWpZcWtKZmpjX1k?oc=5"
+     ]
+    },
+    {
+     "ko": "포로 교환: 트럼프 대통령과 젤렌스키 대통령은 이번 전쟁 들어 최대 규모의 포로 교환을 발표했다(키이우 인디펜던트 보도). 뉴스1은 트럼프 대통령이 교환 규모를 3,404명이라고 밝혔다고 보도했다.",
+     "en": "Prisoner exchange: Presidents Trump and Zelenskyy announced the largest prisoner exchange of the war (reported by The Kyiv Independent). News1 reported that Trump put the exchange at 3,404 people.",
+     "v": "ok",
+     "src": [
+      "https://news.google.com/rss/articles/CBMimAFBVV95cUxOYl9hal9uSFNYNmdjRlN4Y2IwWm9hZXFSeTFWSkxkMEZIWTgwSnBsUHh5d3FTbHFNaTVVeWRyMzVWU2RwMS1YaENJTWhBZENJcHAwVXlPY3hqbWxCOHpPNmNOMC03ZTlpWjlxUDZWNG1aNnMzSjYzdUhqVVppbGpWbk9mUE5wXzdUUTEwdGdSQzBRSTZGcVgwOQ?oc=5",
+      "https://www.news1.kr/world/usa-canada/6384604"
+     ]
+    },
+    {
+     "ko": "러시아 공습: 12월 11일(한국시간) 보도에 따르면 푸틴 대통령의 기자회견 직후 러시아가 우크라이나 여러 지역을 공격했고 버스가 피격됐다. 사망자 집계는 보도마다 다르다(BBC: 우크라이나 전역 29명, 경북매일: 버스 피격 25명). 젤렌스키 대통령은 버스 공격을 규탄했다.",
+     "en": "Russian strikes: according to reports on 11 Dec (Korea time), Russia attacked several regions of Ukraine shortly after President Putin's press conference, and a bus was hit. Death tolls differ between reports (BBC: 29 across Ukraine; Kyongbuk Maeil: 25 in the bus strike). President Zelenskyy condemned the attack on the bus.",
+     "v": "ok",
+     "src": [
+      "https://news.google.com/rss/articles/CBMiW0FVX3lxTE0zT2dXT3BVQURENzN1V3J6ZW5aTVFpZE83QmVhdGZHOW85NkhxZHR3akNjTFpsMEVQQlV4WXl6UDRiQnF2QWFzYmZtWGRWdnBfaTJxWUI3LVE4b0E?oc=5",
+      "https://www.kbmaeil.com/article/20261212500014"
+     ]
+    },
     {
      "ko": "젤렌스키 우크라이나 대통령: 12월 5일 러시아가 4일 밤~5일 새벽 탄도미사일·드론으로 키이우·지토미르·체르카시 등을 공격해 최소 4명이 숨졌다고 밝혔다. 우크라이나 당국은 키이우에서 17명이 다쳤다고 발표했고, 러시아 국방부는 군수산업·교통 시설을 공격했다고 주장했다(AP·뉴시스·파이낸셜뉴스 보도).",
      "en": "President Zelenskyy: on 5 Dec he said Russian ballistic missiles and drones struck Kyiv, Zhytomyr, Cherkasy and other areas overnight on 4–5 Dec, killing at least four people. Ukrainian authorities reported 17 injured in Kyiv, and Russia's defence ministry claimed it had hit military-industrial and transport facilities (AP via Newsis, Financial News).",
@@ -104,33 +134,6 @@
       "https://news.liga.net/en/war/news/the-british-ambassadors-residence-in-kyiv-was-damaged-by-a-russian-strike",
       "https://www.yna.co.kr/view/AKR20261203026500009",
       "https://www.scmp.com/news/world/europe/article/3375146/russian-barrage-damages-embassies-and-cathedral-ukraine-capital"
-     ]
-    },
-    {
-     "ko": "트럼프 미국 대통령: 11월 29일(현지시간) 젤렌스키 대통령의 '현 전선 기준 휴전' 제안을 긍정적이라고 평가했다. 크렘린 페스코프 대변인은 11월 30일 미·러·우 3자 협상의 연내 개최를 기대한다면서도 일정 합의는 없다고 밝혔다(The Defense Post·뉴스1 보도).",
-     "en": "President Trump: on 29 Nov (local time) he called President Zelenskyy's offer of a ceasefire along the current front line positive. On 30 Nov Kremlin spokesman Peskov said Moscow hopes the next US–Russia–Ukraine round of talks can be held this year but that no date has been agreed (reported by The Defense Post and News1).",
-     "v": "ok",
-     "src": [
-      "https://thedefensepost.com/2026/11/30/trump-zelensky-ceasefire-offer/",
-      "https://www.fnnews.com/news/202611301641548121"
-     ]
-    },
-    {
-     "ko": "젤렌스키 우크라이나 대통령: 11월 29일 현재 전선을 따라 휴전하는 것은 '매우 큰 타협'이지만 우크라이나는 받아들일 준비가 돼 있다고 말했다(TRT World·UA.NEWS·이데일리 보도). 러시아의 공식 수용 답변은 확인되지 않았다.",
-     "en": "President Zelenskyy: on 29 Nov he said a ceasefire along the current front line would be a 'very big compromise' but that Ukraine is ready for it (reported by TRT World, UA.NEWS and Edaily). No formal Russian acceptance has been confirmed.",
-     "v": "ok",
-     "src": [
-      "https://www.trtworld.com/article/decb4c099386",
-      "https://ua.news/en/war-vs-rf/zelenskii-nazvav-do-iakogo-kompromisu-gotova-ukrayina-dlia-pripinennia-vogniu"
-     ]
-    },
-    {
-     "ko": "우크라이나 정부: 11월 25~26일 밤 러시아가 키이우와 7개 주의 상수도·난방망·상가·주택을 공격했다. 하르키우에서 2명, 자포리자에서 경찰 4명이 숨졌고, 25일에는 5개 지역에서 정전이 났다.",
-     "en": "Ukrainian government: overnight on 25–26 Nov Russia struck water, heating, shopping and residential sites in Kyiv and seven regions. Two people were killed in Kharkiv and four police officers in Zaporizhzhia; power cuts hit five regions on 25 Nov.",
-     "v": "official",
-     "src": [
-      "https://www.fnnews.com/news/202611262347551076",
-      "https://www.newspim.com/news/view/20261127000087"
      ]
     }
    ]
@@ -1397,7 +1400,7 @@
    }
   }
  ],
- "editorial_updated": "2026-12-07T09:55+09:00",
+ "editorial_updated": "2026-12-12T09:57+09:00",
  "disasters_checked": "2026-12-11T10:31",
  "disasters_source_health": {
   "usgs": {
