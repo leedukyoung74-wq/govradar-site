@@ -1,7 +1,7 @@
 {
  "v": 1,
  "updated": "2026-12-12T09:57+09:00",
- "checked": "2026-12-11T10:31",
+ "checked": "2026-12-12T20:01",
  "summary_ko": "지금 실제로 진행 중인 큰 무력충돌은 미국·이스라엘–이란 전쟁(2026년 2월 28일 시작)과 러시아–우크라이나 전쟁입니다. 12월 11일(한국시간) 트럼프 미국 대통령은 푸틴 러시아 대통령이 성탄절·새해 휴전에 동의했다고 밝혔고, 젤렌스키 우크라이나 대통령도 최대 9일간의 휴전안에 동의했습니다. 다만 같은 날 러시아 공습과 버스 피격으로 다수가 숨졌다는 보도가 있어 휴전 이행은 아직 확인되지 않았습니다. 이란 전쟁과 관련해서는 미국 하원이 전쟁 종식 촉구 결의안을 통과시켰고, 이스라엘에서는 네타냐후 총리가 물러나고 아이젠코트 정부가 출범했습니다. 자연재해·감염병은 공식 기관 원문(USGS·GDACS·NASA·WHO)을 매일 자동 반영하며, 특정 전쟁이 임박했다는 공식 경고는 확인되지 않았습니다.",
  "summary_en": "The major armed conflicts currently under way are the US–Israel–Iran war (which began on 28 February 2026) and the Russia–Ukraine war. On 11 Dec (Korea time) US President Trump said Russian President Putin had agreed to Christmas and New Year ceasefires, and Ukrainian President Zelenskyy also backed a ceasefire of up to nine days. However, reports the same day said Russian strikes, including one on a bus, killed many people, so implementation of the ceasefire has not yet been confirmed. On the Iran war, the US House passed a resolution calling for an end to the war, and in Israel Prime Minister Netanyahu has left office and a government led by Gadi Eisenkot has taken office. Natural hazards and epidemics are updated daily from official sources (USGS, GDACS, NASA, WHO), and no official warning that a specific war is imminent has been identified.",
  "hotspots": [
@@ -190,6 +190,45 @@
  ],
  "disasters": [
   {
+   "kind": "storm",
+   "iso": "",
+   "date": "12-12",
+   "ko": "NASA EONET: 열대저기압 — Tropical Cyclone Bertrand",
+   "en": "NASA EONET: Tropical Cyclone Bertrand",
+   "url": "https://www.metoc.navy.mil/jtwc/products/sh0527.tcw",
+   "src": "NASA EONET",
+   "source_delayed": false,
+   "source_last_ok": "2026-12-12T20:01",
+   "tsu_flag_review": false,
+   "tsunami_warning_source": ""
+  },
+  {
+   "kind": "quake",
+   "iso": "US",
+   "date": "12-11",
+   "ko": "USGS: 지진 — M5.1 238 km W of Adak, Alaska [USGS 쓰나미 검토 플래그는 경보가 아님 · 현재 경보 상태는 공식 기관에서 별도 확인]",
+   "en": "USGS: M5.1 238 km W of Adak, Alaska [USGS oceanic-event flag, not an active tsunami warning; check official alerts]",
+   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5lg",
+   "src": "USGS",
+   "source_delayed": false,
+   "source_last_ok": "2026-12-12T20:01",
+   "tsu_flag_review": true,
+   "tsunami_warning_source": "https://www.tsunami.gov/"
+  },
+  {
+   "kind": "storm",
+   "iso": "",
+   "date": "12-11",
+   "ko": "NASA EONET: 열대저기압 — Tropical Cyclone Kaani",
+   "en": "NASA EONET: Tropical Cyclone Kaani",
+   "url": "https://www.metoc.navy.mil/jtwc/products/io0626.tcw",
+   "src": "NASA EONET",
+   "source_delayed": false,
+   "source_last_ok": "2026-12-12T20:01",
+   "tsu_flag_review": false,
+   "tsunami_warning_source": ""
+  },
+  {
    "kind": "drought",
    "iso": "BI",
    "date": "12-10",
@@ -198,7 +237,7 @@
    "url": "http://www.gdacs.org/report.aspx?eventtype=DR&eventid=1027450",
    "src": "GDACS",
    "source_delayed": false,
-   "source_last_ok": "2026-12-11T10:31",
+   "source_last_ok": "2026-12-12T20:01",
    "tsu_flag_review": false,
    "tsunami_warning_source": ""
   },
@@ -211,7 +250,7 @@
    "url": "http://www.gdacs.org/report.aspx?eventtype=DR&eventid=1027449",
    "src": "GDACS",
    "source_delayed": false,
-   "source_last_ok": "2026-12-11T10:31",
+   "source_last_ok": "2026-12-12T20:01",
    "tsu_flag_review": false,
    "tsunami_warning_source": ""
   },
@@ -224,7 +263,7 @@
    "url": "http://www.gdacs.org/report.aspx?eventtype=DR&eventid=1018332",
    "src": "GDACS",
    "source_delayed": false,
-   "source_last_ok": "2026-12-11T10:31",
+   "source_last_ok": "2026-12-12T20:01",
    "tsu_flag_review": false,
    "tsunami_warning_source": ""
   },
@@ -237,33 +276,7 @@
    "url": "http://www.gdacs.org/report.aspx?eventtype=DR&eventid=1023877",
    "src": "GDACS",
    "source_delayed": false,
-   "source_last_ok": "2026-12-11T10:31",
-   "tsu_flag_review": false,
-   "tsunami_warning_source": ""
-  },
-  {
-   "kind": "storm",
-   "iso": "",
-   "date": "12-10",
-   "ko": "NASA EONET: 열대저기압 — Tropical Cyclone Kaani",
-   "en": "NASA EONET: Tropical Cyclone Kaani",
-   "url": "https://www.metoc.navy.mil/jtwc/products/io0626.tcw",
-   "src": "NASA EONET",
-   "source_delayed": false,
-   "source_last_ok": "2026-12-11T10:31",
-   "tsu_flag_review": false,
-   "tsunami_warning_source": ""
-  },
-  {
-   "kind": "storm",
-   "iso": "",
-   "date": "12-10",
-   "ko": "NASA EONET: 열대저기압 — Tropical Cyclone Bertrand",
-   "en": "NASA EONET: Tropical Cyclone Bertrand",
-   "url": "https://www.metoc.navy.mil/jtwc/products/sh0527.tcw",
-   "src": "NASA EONET",
-   "source_delayed": false,
-   "source_last_ok": "2026-12-11T10:31",
+   "source_last_ok": "2026-12-12T20:01",
    "tsu_flag_review": false,
    "tsunami_warning_source": ""
   },
@@ -276,7 +289,20 @@
    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uh7x",
    "src": "USGS",
    "source_delayed": false,
-   "source_last_ok": "2026-12-11T10:31",
+   "source_last_ok": "2026-12-12T20:01",
+   "tsu_flag_review": false,
+   "tsunami_warning_source": ""
+  },
+  {
+   "kind": "volcano",
+   "iso": "ID",
+   "date": "12-08",
+   "ko": "NASA EONET: 화산 — Karangtang Volcano, Indonesia",
+   "en": "NASA EONET: Karangtang Volcano, Indonesia",
+   "url": "https://volcano.si.edu/volcano.cfm?vn=267020",
+   "src": "NASA EONET",
+   "source_delayed": false,
+   "source_last_ok": "2026-12-12T20:01",
    "tsu_flag_review": false,
    "tsunami_warning_source": ""
   },
@@ -289,7 +315,7 @@
    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug3j",
    "src": "USGS",
    "source_delayed": false,
-   "source_last_ok": "2026-12-11T10:31",
+   "source_last_ok": "2026-12-12T20:01",
    "tsu_flag_review": false,
    "tsunami_warning_source": ""
   },
@@ -297,38 +323,12 @@
    "kind": "quake",
    "iso": "ID",
    "date": "12-06",
-   "ko": "USGS: 지진 — M5.6 108 km NNE of Bangkalan, Indonesia",
-   "en": "USGS: M5.6 108 km NNE of Bangkalan, Indonesia",
+   "ko": "USGS: 지진 — M5.6 112 km NNE of Bangkalan, Indonesia",
+   "en": "USGS: M5.6 112 km NNE of Bangkalan, Indonesia",
    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug1q",
    "src": "USGS",
    "source_delayed": false,
-   "source_last_ok": "2026-12-11T10:31",
-   "tsu_flag_review": false,
-   "tsunami_warning_source": ""
-  },
-  {
-   "kind": "quake",
-   "iso": "",
-   "date": "12-05",
-   "ko": "USGS: 지진 — M6.1 southern East Pacific Rise",
-   "en": "USGS: M6.1 southern East Pacific Rise",
-   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufvn",
-   "src": "USGS",
-   "source_delayed": false,
-   "source_last_ok": "2026-12-11T10:31",
-   "tsu_flag_review": false,
-   "tsunami_warning_source": ""
-  },
-  {
-   "kind": "quake",
-   "iso": "FJ",
-   "date": "12-04",
-   "ko": "USGS: 지진 — M6.4 Fiji region",
-   "en": "USGS: M6.4 Fiji region",
-   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufsm",
-   "src": "USGS",
-   "source_delayed": false,
-   "source_last_ok": "2026-12-11T10:31",
+   "source_last_ok": "2026-12-12T20:01",
    "tsu_flag_review": false,
    "tsunami_warning_source": ""
   },
@@ -341,7 +341,7 @@
    "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON632",
    "src": "WHO",
    "source_delayed": false,
-   "source_last_ok": "2026-12-11T10:31",
+   "source_last_ok": "2026-12-12T20:01",
    "tsu_flag_review": false,
    "tsunami_warning_source": ""
   },
@@ -354,20 +354,7 @@
    "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON631",
    "src": "WHO",
    "source_delayed": false,
-   "source_last_ok": "2026-12-11T10:31",
-   "tsu_flag_review": false,
-   "tsunami_warning_source": ""
-  },
-  {
-   "kind": "asteroid",
-   "iso": "",
-   "date": "2026-12-11",
-   "ko": "NASA JPL: 지구 근접 천체 — 2026 XE4 — 1.0 LD",
-   "en": "NASA JPL: 2026 XE4 — 1.0 LD",
-   "url": "https://cneos.jpl.nasa.gov/ca/",
-   "src": "NASA JPL",
-   "source_delayed": false,
-   "source_last_ok": "2026-12-11T10:31",
+   "source_last_ok": "2026-12-12T20:01",
    "tsu_flag_review": false,
    "tsunami_warning_source": ""
   },
@@ -380,7 +367,20 @@
    "url": "https://cneos.jpl.nasa.gov/ca/",
    "src": "NASA JPL",
    "source_delayed": false,
-   "source_last_ok": "2026-12-11T10:31",
+   "source_last_ok": "2026-12-12T20:01",
+   "tsu_flag_review": false,
+   "tsunami_warning_source": ""
+  },
+  {
+   "kind": "asteroid",
+   "iso": "",
+   "date": "2026-12-12",
+   "ko": "NASA JPL: 지구 근접 천체 — 2010 VQ — 4.6 LD",
+   "en": "NASA JPL: 2010 VQ — 4.6 LD",
+   "url": "https://cneos.jpl.nasa.gov/ca/",
+   "src": "NASA JPL",
+   "source_delayed": false,
+   "source_last_ok": "2026-12-12T20:01",
    "tsu_flag_review": false,
    "tsunami_warning_source": ""
   },
@@ -393,7 +393,7 @@
    "url": "https://cneos.jpl.nasa.gov/ca/",
    "src": "NASA JPL",
    "source_delayed": false,
-   "source_last_ok": "2026-12-11T10:31",
+   "source_last_ok": "2026-12-12T20:01",
    "tsu_flag_review": false,
    "tsunami_warning_source": ""
   },
@@ -406,7 +406,7 @@
    "url": "https://cneos.jpl.nasa.gov/ca/",
    "src": "NASA JPL",
    "source_delayed": false,
-   "source_last_ok": "2026-12-11T10:31",
+   "source_last_ok": "2026-12-12T20:01",
    "tsu_flag_review": false,
    "tsunami_warning_source": ""
   },
@@ -419,7 +419,7 @@
    "url": "https://cneos.jpl.nasa.gov/ca/",
    "src": "NASA JPL",
    "source_delayed": false,
-   "source_last_ok": "2026-12-11T10:31",
+   "source_last_ok": "2026-12-12T20:01",
    "tsu_flag_review": false,
    "tsunami_warning_source": ""
   },
@@ -432,7 +432,7 @@
    "url": "https://cneos.jpl.nasa.gov/ca/",
    "src": "NASA JPL",
    "source_delayed": false,
-   "source_last_ok": "2026-12-11T10:31",
+   "source_last_ok": "2026-12-12T20:01",
    "tsu_flag_review": false,
    "tsunami_warning_source": ""
   }
@@ -1401,31 +1401,31 @@
   }
  ],
  "editorial_updated": "2026-12-12T09:57+09:00",
- "disasters_checked": "2026-12-11T10:31",
+ "disasters_checked": "2026-12-12T20:01",
  "disasters_source_health": {
   "usgs": {
    "status": "PASS",
-   "last_ok": "2026-12-11T10:31"
+   "last_ok": "2026-12-12T20:01"
   },
   "gdacs": {
    "status": "PASS",
-   "last_ok": "2026-12-11T10:31"
+   "last_ok": "2026-12-12T20:01"
   },
   "eonet": {
    "status": "PASS",
-   "last_ok": "2026-12-11T10:31"
+   "last_ok": "2026-12-12T20:01"
   },
   "who": {
    "status": "PASS",
-   "last_ok": "2026-12-11T10:31"
+   "last_ok": "2026-12-12T20:01"
   },
   "cneos": {
    "status": "PASS",
-   "last_ok": "2026-12-11T10:31"
+   "last_ok": "2026-12-12T20:01"
   },
   "swpc": {
    "status": "PASS",
-   "last_ok": "2026-12-11T10:31"
+   "last_ok": "2026-12-12T20:01"
   }
  },
  "disasters_degraded_sources": [],
