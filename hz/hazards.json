@@ -1,9 +1,9 @@
 {
  "v": 1,
- "updated": "2026-12-12T09:57+09:00",
+ "updated": "2026-12-13T09:58+09:00",
  "checked": "2026-12-13T09:02",
- "summary_ko": "지금 실제로 진행 중인 큰 무력충돌은 미국·이스라엘–이란 전쟁(2026년 2월 28일 시작)과 러시아–우크라이나 전쟁입니다. 12월 11일(한국시간) 트럼프 미국 대통령은 푸틴 러시아 대통령이 성탄절·새해 휴전에 동의했다고 밝혔고, 젤렌스키 우크라이나 대통령도 최대 9일간의 휴전안에 동의했습니다. 다만 같은 날 러시아 공습과 버스 피격으로 다수가 숨졌다는 보도가 있어 휴전 이행은 아직 확인되지 않았습니다. 이란 전쟁과 관련해서는 미국 하원이 전쟁 종식 촉구 결의안을 통과시켰고, 이스라엘에서는 네타냐후 총리가 물러나고 아이젠코트 정부가 출범했습니다. 자연재해·감염병은 공식 기관 원문(USGS·GDACS·NASA·WHO)을 매일 자동 반영하며, 특정 전쟁이 임박했다는 공식 경고는 확인되지 않았습니다.",
- "summary_en": "The major armed conflicts currently under way are the US–Israel–Iran war (which began on 28 February 2026) and the Russia–Ukraine war. On 11 Dec (Korea time) US President Trump said Russian President Putin had agreed to Christmas and New Year ceasefires, and Ukrainian President Zelenskyy also backed a ceasefire of up to nine days. However, reports the same day said Russian strikes, including one on a bus, killed many people, so implementation of the ceasefire has not yet been confirmed. On the Iran war, the US House passed a resolution calling for an end to the war, and in Israel Prime Minister Netanyahu has left office and a government led by Gadi Eisenkot has taken office. Natural hazards and epidemics are updated daily from official sources (USGS, GDACS, NASA, WHO), and no official warning that a specific war is imminent has been identified.",
+ "summary_ko": "지금 실제로 진행 중인 큰 무력충돌은 미국·이스라엘–이란 전쟁(2026년 2월 28일 시작)과 러시아–우크라이나 전쟁입니다. 12월 11일(한국시간) 트럼프 미국 대통령은 푸틴 러시아 대통령이 성탄절·새해 휴전에 동의했다고 밝혔고 젤렌스키 우크라이나 대통령도 동의했지만, 12월 12일 보도에 따르면 양측이 서로 다른 성탄일을 기준으로 휴전을 주장하고 공습도 이어져 휴전 이행은 아직 확인되지 않았습니다. 같은 날 키이우에서 차량 폭발이 일어나 우크라이나 장성을 포함해 4명이 숨졌다고 CNN이 보도했습니다. 이란 전쟁과 관련해서는 미국 하원이 전쟁 종식 촉구 결의안을 통과시켰고, 이스라엘에서는 아이젠코트 정부가 출범했습니다. 자연재해·감염병은 공식 기관 원문(USGS·GDACS·NASA·WHO)을 매일 자동 반영하며, 특정 전쟁이 임박했다는 공식 경고는 확인되지 않았습니다.",
+ "summary_en": "The major armed conflicts currently under way are the US–Israel–Iran war (which began on 28 February 2026) and the Russia–Ukraine war. On 11 Dec (Korea time) US President Trump said Russian President Putin had agreed to Christmas and New Year ceasefires, and Ukrainian President Zelenskyy also agreed, but reports on 12 Dec said the two sides are citing different Christmas dates and strikes have continued, so implementation of the ceasefire has not yet been confirmed. CNN reported that a car explosion in Kyiv the same day killed four people, including a Ukrainian general. On the Iran war, the US House passed a resolution calling for an end to the war, and in Israel a government led by Gadi Eisenkot has taken office. Natural hazards and epidemics are updated daily from official sources (USGS, GDACS, NASA, WHO), and no official warning that a specific war is imminent has been identified.",
  "hotspots": [
   {
    "iso": "IR",
@@ -75,9 +75,29 @@
    "level": "war",
    "ko": "러시아–우크라이나",
    "en": "Russia–Ukraine",
-   "status_ko": "전쟁 진행 중 · 12-11 트럼프 '푸틴, 성탄·새해 휴전 동의', 젤렌스키도 최대 9일 휴전 동의 · 12-11 최대 규모 포로 교환 발표 · 12-11 러시아 공습·버스 피격으로 다수 사망(집계 엇갈림)",
-   "status_en": "War ongoing · 11 Dec Trump says Putin agreed to Christmas and New Year ceasefires; Zelenskyy backs up to nine days · 11 Dec largest prisoner exchange of the war announced · 11 Dec Russian strikes, including on a bus, kill many (tolls differ)",
+   "status_ko": "전쟁 진행 중 · 12-12 키이우 차량 폭발(CNN: 우크라이나 장성 포함 4명 사망) · 12-11 트럼프 '푸틴, 성탄·새해 휴전 동의', 젤렌스키도 동의 — 양측 휴전 기준일 주장 엇갈림 · 12-11 최대 규모 포로 교환 발표",
+   "status_en": "War ongoing · 12 Dec Kyiv car explosion (CNN: four killed, including a Ukrainian general) · 11 Dec Trump says Putin agreed to Christmas and New Year ceasefires, Zelenskyy also agrees; the two sides cite different dates · 11 Dec largest prisoner exchange of the war announced",
    "facts": [
+    {
+     "ko": "키이우 차량 폭발: 12월 12일(한국시간) CNN은 키이우에서 일어난 차량 폭발로 우크라이나 장성 1명을 포함해 4명이 숨졌다고 보도했다. 이코노미스트와 파이낸셜뉴스도 이 폭발을 보도했다. 폭발 원인은 공식적으로 확인되지 않았다.",
+     "en": "Kyiv car explosion: on 12 Dec (Korea time) CNN reported that a Ukrainian general was among four people killed in a car explosion in Kyiv. The Economist and Financial News also reported the blast. The cause has not been officially confirmed.",
+     "v": "ok",
+     "src": [
+      "https://www.msn.com/en-us/news/other/ukrainian-general-among-four-killed-in-kyiv-car-explosion/ar-AA2jml5t",
+      "https://www.economist.com/the-world-in-brief/2026/12/12/22c1b5b2-ec13-41e2-9177-2fca691c1f15",
+      "https://www.fnnews.com/news/202612121500374259"
+     ]
+    },
+    {
+     "ko": "휴전 날짜 엇갈림: 12월 12일 연합뉴스는 러시아와 우크라이나가 서로 다른 성탄일을 기준으로 휴전을 주장하고 있다고 보도했다. YTN과 블룸버그도 휴전 발표 뒤에도 공습 공방이 이어지고 우크라이나가 휴전에 회의적이라고 보도했다. 휴전 시작과 이행은 아직 확인되지 않았다.",
+     "en": "Ceasefire dates differ: on 12 Dec Yonhap reported that Russia and Ukraine are each basing the truce on a different Christmas date. YTN and Bloomberg also reported that strikes have continued since the ceasefire announcement and that Ukraine is sceptical of the ceasefire. The start and implementation of the ceasefire have not yet been confirmed.",
+     "v": "ok",
+     "src": [
+      "https://www.yna.co.kr/view/AKR20261212043000109",
+      "https://www.msn.com/ko-kr/news/other/%EC%84%B1%ED%83%84-%ED%9C%B4%EC%A0%84-%ED%8F%AC%EB%A1%9C-%EA%B5%90%ED%99%98-%EB%B0%9C%ED%91%9C%ED%96%88%EC%A7%80%EB%A7%8C-%EA%B3%B5%EC%8A%B5-%EA%B3%B5%EB%B0%A9-%EC%86%8D-%EB%B6%88%EC%94%A8-%EC%97%AC%EC%A0%84/ar-AA2jqMX5",
+      "https://www.bloomberg.com/news/audio/2026-12-12/senate-prevents-shutdown-ukraine-skeptical-of-ceasefire-more"
+     ]
+    },
     {
      "ko": "연말연시 휴전: 12월 11일(한국시간) 트럼프 미국 대통령은 푸틴 러시아 대통령이 성탄절·새해 두 차례 휴전에 동의했다고 밝혔고, 크렘린은 푸틴 대통령의 제안이라고 주장했다. 젤렌스키 우크라이나 대통령도 최대 9일간의 휴전안에 동의했다(로이터·연합뉴스·뉴스1·UNITED24 보도). 휴전이 실제로 지켜지는지는 아직 확인되지 않았다.",
      "en": "Holiday ceasefire: on 11 Dec (Korea time) US President Trump said Russian President Putin had agreed to two holiday ceasefires over Christmas and New Year, and the Kremlin claimed the idea was Putin's proposal. Ukrainian President Zelenskyy also backed the plan for a ceasefire of up to nine days (reported by Reuters, Yonhap, News1 and UNITED24). Whether the ceasefire will hold has not yet been confirmed.",
@@ -113,27 +133,6 @@
      "v": "official",
      "src": [
       "https://www.fnnews.com/news/202612052344332600"
-     ]
-    },
-    {
-     "ko": "자포리자 원전: 12월 5일 외부 전력 복구를 위한 원전 주변 국지 휴전이 발효됐다. 그로시 IAEA 사무총장은 이번이 9번째 국지 휴전이라고 밝혔다(아젠치아 노바·키이우 인디펜던트·라 레푸블리카 보도). 원전은 11월 25일 외부 전력을 잃고 비상 디젤발전기로 냉각을 유지해 왔다.",
-     "en": "Zaporizhzhia nuclear plant: on 5 Dec a local ceasefire around the plant took effect to allow repairs and restore off-site power. IAEA Director General Grossi said it was the ninth such local ceasefire (reported by Agenzia Nova, The Kyiv Independent and la Repubblica). The plant had lost off-site power on 25 Nov and was cooling on emergency diesel generators.",
-     "v": "ok",
-     "src": [
-      "https://www.agenzianova.com/en/news/IAEA%3A-Ninth-ceasefire-in-Zaporizhia-nuclear-power-plant-area-comes-into-effect",
-      "https://www.msn.com/en-us/money/general/localized-ceasefire-in-effect-for-crucial-zaporizhzhia-nuclear-power-plant-repairs/ar-AA2iVrql",
-      "https://www.repubblica.it/en/world/2026/12/06/diretta/ukrainerussia_war_today_s_news_zaporizhzhia_ceasefire_to_repair_the_power_station-425775711/"
-     ]
-    },
-    {
-     "ko": "러시아 공습: 12월 1~2일 러시아가 드론·미사일로 키이우 등 우크라이나 여러 지역을 공격했다. 키이우의 영국대사 관저가 피해를 입었고(AP·Liga.net 보도), 연합뉴스는 최소 24명이 숨지고 독일대사관도 피해를 입었다고 보도했다.",
-     "en": "Russian strikes: on 1–2 Dec Russia attacked Kyiv and other regions of Ukraine with drones and missiles. The British ambassador's residence in Kyiv was damaged (reported by AP and Liga.net), and Yonhap reported at least 24 people killed and damage to the German embassy as well.",
-     "v": "ok",
-     "src": [
-      "https://www.ajc.com/news/2026/12/uk-ambassador-residence-in-kyiv-damaged-as-russia-pounds-ukraine-with-drones-and-missiles/",
-      "https://news.liga.net/en/war/news/the-british-ambassadors-residence-in-kyiv-was-damaged-by-a-russian-strike",
-      "https://www.yna.co.kr/view/AKR20261203026500009",
-      "https://www.scmp.com/news/world/europe/article/3375146/russian-barrage-damages-embassies-and-cathedral-ukraine-capital"
      ]
     }
    ]
@@ -1400,7 +1399,7 @@
    }
   }
  ],
- "editorial_updated": "2026-12-12T09:57+09:00",
+ "editorial_updated": "2026-12-13T09:58+09:00",
  "disasters_checked": "2026-12-13T09:02",
  "disasters_source_health": {
   "usgs": {
