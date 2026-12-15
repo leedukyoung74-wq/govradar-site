@@ -96,7 +96,8 @@ jobs:
                           'EU TED':'ted.europa.eu',
                           'Prozorro (Ukraine)':'prozorro.gov.ua',
                           'UK Contracts Finder':'www.contractsfinder.service.gov.uk',
-                          'SAM.gov (US)':'sam.gov'
+                          'SAM.gov (US)':'sam.gov',
+                          'KONEPS (Korea)':'g2b.go.kr'
                       }
                       _grades={}
                       _sources_safe=True
@@ -104,11 +105,18 @@ jobs:
                           _grade=str(_rec.get('verify') or 'missing')
                           _grades[_grade]=_grades.get(_grade,0)+1
                           _link=urllib.parse.urlsplit(str(_rec.get('url') or ''))
+                          _koneps=_rec.get('source')=='KONEPS (Korea)'
+                          _host=_link.hostname or ''
+                          _host_ok=(_host=='g2b.go.kr' or _host.endswith('.g2b.go.kr')) if _koneps else _host==_known_sources.get(_rec.get('source'))
                           _sources_safe=_sources_safe and (
-                              _link.scheme=='https' and
-                              _link.hostname==_known_sources.get(_rec.get('source')) and
-                              not _link.username and not _link.password and
-                              _link.port is None and not _link.fragment)
+                              _link.scheme=='https' and _host_ok and
+                              _link.username is None and _link.password is None and
+                              (_link.port in (None,443) if _koneps else _link.port is None)
+                              and not _link.fragment
+                              and (not _koneps or (_rec.get('iso')=='KR' and
+                                   isinstance(_rec.get('url'),str) and
+                                   not any(ord(c)<33 for c in _rec['url']) and
+                                   chr(92) not in _rec['url'])))
                       good=good and _sources_safe
                       _publisher_reread=sum(
                           _rec.get('verify') in ('full','date') and not _rec.get('stale')

@@ -60,6 +60,8 @@ def quality_snapshot(feeds,sources,now):
     states=sources if isinstance(sources,dict) else {}
     dapa=states.get("DAPA (Korea)") or {}
     sam=states.get("SAM.gov (US)") or {}
+    koneps=states.get("KONEPS (Korea)")
+    koneps=koneps if isinstance(koneps,dict) else {}
     return {
       "status":"CACHED_SNAPSHOT_NOT_REALTIME_OFFER_CONFIRMATION",
       "verification_grades":grades,"by_source":by_source,
@@ -69,7 +71,13 @@ def quality_snapshot(feeds,sources,now):
       "unknown_deadline_state":unknown,
       "stale_labeled":stale,
       "all_items_individually_verified":False,
-      "koneps_current_feed_present":("KONEPS" in states),
+      "koneps_current_feed_present":by_source.get("KONEPS (Korea)",0)>0,
+      "koneps_source_status_present":bool(koneps),
+      "koneps_cached_records":by_source.get("KONEPS (Korea)",0),
+      "koneps_state":koneps.get("state","UNKNOWN"),
+      "koneps_last_success":koneps.get("last_success"),
+      "koneps_coverage_partial":koneps.get("coverage_partial",True),
+      "koneps_individual_notice_truth_verified":False,
       "dapa_state":dapa.get("state","UNKNOWN"),
       "dapa_freshness":dapa.get("data_freshness","UNKNOWN"),
       "dapa_current_notices":dapa.get("kept",0) if dapa.get("data_freshness")!="HISTORICAL_SAMPLE" else 0,

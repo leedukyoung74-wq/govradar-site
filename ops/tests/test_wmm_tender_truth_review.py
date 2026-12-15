@@ -107,6 +107,22 @@ class TenderTruthReviewTests(unittest.TestCase):
                 self.official_rows[10]["url"]=url
                 self.assertFalse(self.audit()["invariants"]["no_unapproved_source_hosts"])
 
+    def test_koneps_official_domain_and_country_scope(self):
+        self.official_rows[10].update(source="KONEPS (Korea)",iso="KR")
+        for url in ("https://www.g2b.go.kr/notice/123","https://g2b.go.kr:443/notice/123"):
+            with self.subTest(url=url):
+                self.official_rows[10]["url"]=url
+                self.assertTrue(self.audit()["invariants"]["no_unapproved_source_hosts"])
+        for url in ("http://www.g2b.go.kr/notice/123","https://g2b.go.kr.evil.example/notice",
+                    "https://notg2b.go.kr/notice","https://user@g2b.go.kr/notice",
+                    "https://g2b.go.kr:444/notice","https://g2b.go.kr/notice#fragment",
+                    "https://g2b.go.kr/notice x","https://g2b.go.kr/notice"+chr(92)+"x"):
+            with self.subTest(url=url):
+                self.official_rows[10]["url"]=url
+                self.assertFalse(self.audit()["invariants"]["no_unapproved_source_hosts"])
+        self.official_rows[10].update(url="https://g2b.go.kr/notice",iso="US")
+        self.assertFalse(self.audit()["invariants"]["no_unapproved_source_hosts"])
+
     def test_any_customer_alert_flag_for_unverified_country_brief_fails(self):
         self.live["items"][7]["may_send_business_alert"]=True
         r=self.audit()

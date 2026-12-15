@@ -23,6 +23,7 @@ SOURCE_HOSTS={
     "Prozorro (Ukraine)":"prozorro.gov.ua",
     "UK Contracts Finder":"www.contractsfinder.service.gov.uk",
     "SAM.gov (US)":"sam.gov",
+    "KONEPS (Korea)":"g2b.go.kr",
 }
 GOOD_SOURCE_GRADES={"full","date"}
 MAX_INPUT_BYTES=3_000_000
@@ -73,6 +74,14 @@ def official_url_for_source(row):
         return False
     try:
         p=urlsplit(row.get("url") or "")
+        if row.get("source")=="KONEPS (Korea)":
+            raw=row.get("url")
+            host=p.hostname or ""
+            return (row.get("iso")=="KR" and isinstance(raw,str) and
+                    not any(ord(c)<33 for c in raw) and chr(92) not in raw and
+                    p.scheme=="https" and (host=="g2b.go.kr" or host.endswith(".g2b.go.kr")) and
+                    p.username is None and p.password is None and not p.fragment and
+                    p.port in (None,443))
         return (p.scheme=="https" and p.hostname==expected and
                 p.username is None and p.password is None and
                 p.fragment=="" and p.port is None)

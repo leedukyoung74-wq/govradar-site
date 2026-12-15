@@ -97,6 +97,21 @@ class PostDailyTests(TestCase):
         self.assertEqual(summary["dapa_current_notices"],0)
         self.assertFalse(summary["koneps_current_feed_present"])
         self.assertTrue(summary["sam_partial"])
+    def test_koneps_status_and_cached_records_are_independent(self):
+        status={"KONEPS (Korea)":{"state":"PARTIAL","last_success":"2026-12-01T10:00Z","coverage_partial":True}}
+        a=P.quality_snapshot({"tenders.json":{"items":[]}},status,NOW)
+        self.assertTrue(a["koneps_source_status_present"])
+        self.assertFalse(a["koneps_current_feed_present"])
+        self.assertEqual(a["koneps_state"],"PARTIAL")
+        b=P.quality_snapshot({"tenders.json":{"items":[{"source":"KONEPS (Korea)","stale":True}]}},status,NOW)
+        self.assertTrue(b["koneps_current_feed_present"])
+        self.assertEqual(b["koneps_cached_records"],1)
+        self.assertTrue(b["koneps_coverage_partial"])
+        self.assertFalse(b["koneps_individual_notice_truth_verified"])
+        c=P.quality_snapshot({"tenders.json":{"items":[]}},{"KONEPS":{"state":"SUCCESS"}},NOW)
+        self.assertFalse(c["koneps_source_status_present"])
+        self.assertEqual(c["koneps_state"],"UNKNOWN")
+
     def test_missing_deadline_never_claimed_open(self):
         q=P.quality_snapshot({"tenders.json":{"items":[{"verify":"search","source":"World Bank"}]}},{},NOW)
         self.assertEqual(q["unknown_deadline_state"],1)
