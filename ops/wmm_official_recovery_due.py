@@ -4,26 +4,31 @@ import argparse
 import datetime as dt
 import json
 import os
+import re
 from pathlib import Path
 
 UTC=dt.timezone.utc
 KST=dt.timezone(dt.timedelta(hours=9))
 USGS_LIMIT=35*60
-NWS_LIMIT=75*60
+NWS_LIMIT=15*60  # match public NWS freshness target; existing recovery cadence unchanged
 CISA_LIMIT=8*3600
 FAIL_RETRY=20*60
 SKEW=5*60
+STAMP = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}(?::[0-9]{2}(?:\.[0-9]{1,6})?)?(?:Z|[+-][0-9]{2}:[0-9]{2})?")
+
+def as_object(value):
+    return value if isinstance(value,dict) else {}
 
 def utc_stamp(s):
     try:
-        if not isinstance(s,str) or not s: return None
+        if not isinstance(s,str) or not STAMP.fullmatch(s): return None
         v=dt.datetime.fromisoformat(s.replace('Z','+00:00'))
         return v.astimezone(UTC) if v.tzinfo else None
     except (TypeError,ValueError,OverflowError): return None
 
 def kst_stamp(s):
     try:
-        if not isinstance(s,str) or not s: return None
+        if not isinstance(s,str) or not STAMP.fullmatch(s): return None
         v=dt.datetime.fromisoformat(s)
         return (v if v.tzinfo else v.replace(tzinfo=KST)).astimezone(UTC)
     except (TypeError,ValueError,OverflowError):return None
@@ -47,17 +52,22 @@ def needs(data_root,now=None,force=False):
     if force:return {'usgs':True,'nws_cisa':True,'reason':'OWNER_FORCED_OR_MANUAL_DRY_RUN'}
     folder=Path(data_root)/'hz'
     official=load(folder/'official.json')
-    usgs=(official.get('sources') or {}).get('usgs') or {}
+    usgs=as_object(as_object(official.get('sources')).get('usgs'))
     fast=kst_stamp(official.get('usgs_fast_checked'))
     if usgs.get('ok') is True:
-        usgs_due=due(fast,now,USGS_LIMIT)
-    else:
+        # A recent attempt is not evidence of a recent successful source read.
+        usgs_due=due(fast,now,USGS_LIMIT) or due(kst_stamp(usgs.get('last_ok')),now,USGS_LIMIT)
+    elif usgs.get('ok') is False:
         usgs_due=due(fast,now,FAIL_RETRY)
+    else:
+        usgs_due=True
     def health_due(filename,limit):
-        h=load(folder/filename).get('source_health') or {}
+        h=as_object(load(folder/filename).get('source_health'))
         if h.get('ok') is True and h.get('stale') is False:
             return due(utc_stamp(h.get('last_ok')),now,limit)
-        return due(utc_stamp(h.get('checked_at')),now,FAIL_RETRY)
+        if h.get('ok') is False and h.get('stale') is True:
+            return due(utc_stamp(h.get('checked_at')),now,FAIL_RETRY)
+        return True
     nws_due=health_due('nws_active.json',NWS_LIMIT)
     cisa_due=health_due('cisa_kev.json',CISA_LIMIT)
     return {'usgs':bool(usgs_due),'nws_cisa':bool(nws_due or cisa_due),
