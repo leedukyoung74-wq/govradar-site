@@ -629,78 +629,102 @@ def koneps_item(cat, row):
 
 
 def koneps(today=None, fetch=None):
-    """나라장터 입찰공고(조달청 BidPublicInfoService02, data.go.kr 15129394). 최근 14일 게시분을 4개 분야 페이지 단위로 수집.
-    - 결과코드 '00' 이 아니면 실패(정상 0건으로 처리하지 않음). 페이지 상한 도달 시 coverage_partial.
-    - 같은 공고번호는 가장 높은 차수만 남김. 마감 경과·마감일 오류·원문 링크 없음은 제외(사유별 집계)."""
+    """Bounded KONEPS scan: serial requests, explicit incomplete coverage, no retry on rejection."""
     import time
     S = "KONEPS (Korea)"; key = os.environ.get("KONEPS_KEY")
     KONEPS_OBSERVED.clear()
+    st = stat(S)
     if not key:
-        stat(S)["skipped"] = True; stat(S)["notes"].append("not_configured:KONEPS_KEY"); return []
+        st["skipped"] = True; st["notes"].append("not_configured:KONEPS_KEY"); return []
     today = today or datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date()
     start = today - datetime.timedelta(days=KONEPS_WINDOW_DAYS - 1)
-    fetch = fetch or (lambda url: _get(S, url, tries=2, timeout=60))
-    import threading
-    from concurrent.futures import ThreadPoolExecutor
     index = KG.RevisionIndex()
     index.observed = KONEPS_OBSERVED
     totals, deadline_at = {}, time.monotonic() + KONEPS_TIME_BUDGET
-    lock = threading.Lock()
-    # 조회기간은 3일 단위로 나눔(공식 API 범위 제한 대비, 3일 창은 2026-12-05 실호출로 확인). 4개 분야는 병렬(분야당 1개 연결).
     chunks, d = [], start
     while d <= today:
         e = min(today, d + datetime.timedelta(days=KONEPS_CHUNK_DAYS - 1)); chunks.append((d, e)); d = e + datetime.timedelta(days=1)
+    # Existing scan ceiling, NOT evidence of the provider's remaining daily quota.
+    ceiling = len(KONEPS_OPS) * len(chunks) * KONEPS_PAGE_CAP
+    attempts, stopped = 0, False
 
-    def note(msg):
-        with lock: stat(S)["notes"].append(msg)
+    def partial(reason, failed=False):
+        st["coverage_partial"] = True
+        st["notes"].append(reason)
+        if failed: st["failed"] += 1
 
-    def one_category(cat, op):
-        rows_n = KONEPS_ROWS
-        for (cb, ce) in chunks:
-            page, pages = 1, 1
+    for cat, op in KONEPS_OPS.items():
+        for cb, ce in chunks:
+            if stopped: break
+            page, pages, expected_total, seen = 1, 1, None, set()
+            rows_n = KONEPS_ROWS
             while page <= pages:
-                if page > KONEPS_PAGE_CAP or time.monotonic() > deadline_at:
-                    with lock: stat(S)["coverage_partial"] = True
-                    note(f"{cat} {cb}: stopped at page {page - 1}/{pages} (page cap or time budget)"); break
+                remaining = deadline_at - time.monotonic()
+                if attempts >= ceiling or remaining <= 0:
+                    partial("scan_budget_exhausted"); stopped = True; break
+                if page > KONEPS_PAGE_CAP:
+                    partial(f"{cat} {cb}: page_cap"); break
                 q = {"serviceKey": key, "pageNo": page, "numOfRows": rows_n, "inqryDiv": 1, "type": "json",
                      "inqryBgnDt": cb.strftime("%Y%m%d") + "0000", "inqryEndDt": ce.strftime("%Y%m%d") + "2359"}
+                url = KONEPS_BASE + op + "?" + urllib.parse.urlencode(q, safe="%")
+                attempts += 1
                 try:
-                    raw_body = fetch(KONEPS_BASE + op + "?" + urllib.parse.urlencode(q, safe="%"))
+                    if fetch is None:
+                        raw_body = _get(S, url, tries=1, timeout=min(60, remaining))
+                    else:
+                        st["requests"] += 1
+                        raw_body = fetch(url)
                 except Exception as ex:
-                    note(mask(f"{cat} {cb} page {page}: {type(ex).__name__}")[:160]); break
-                code, b = koneps_envelope(raw_body)
-                if code != "00" and rows_n > 100:
-                    rows_n = 100; note(f"{cat}: numOfRows lowered to 100 after resultCode={code}"); continue
+                    # _get already counts its own failures; injected fetch does not.
+                    partial(f"{cat} {cb} page {page}: transport_{type(ex).__name__}", failed=fetch is not None)
+                    stopped = True; break
+                try:
+                    code, b = koneps_envelope(raw_body)
+                except (TypeError, ValueError):
+                    partial("invalid_response", failed=True); stopped = True; break
                 if code != "00":
-                    with lock: stat(S)["failed"] += 1
-                    note(f"{cat} {cb} page {page}: resultCode={code}"); break
-                total = int(b.get("totalCount") or 0)
-                pages = max(1, -(-total // rows_n))
-                rows = (b.get("items") or [])
-                rows = rows.get("item", []) if isinstance(rows, dict) else rows
-                rows = [rows] if isinstance(rows, dict) else list(rows or [])
-                with lock:
-                    if page == 1: totals[cat] = totals.get(cat, 0) + total
-                    stat(S)["raw"] += len(rows)
-                    for row in rows:
-                        why = index.add(cat, row)
-                        if why: drop(S, why)
-                        if why in ("missing-id", "bad-order", "conflicting-order"):
-                            stat(S)["coverage_partial"] = True
+                    # Do not retry a rejected response with another page size: auth/quota can be shared.
+                    partial(f"{cat} {cb} page {page}: resultCode={code}", failed=True)
+                    stopped = True; break
+                total_raw = b.get("totalCount")
+                if isinstance(total_raw, bool) or not re.fullmatch(r"[0-9]{1,12}", str(total_raw)):
+                    partial("invalid_total_count", failed=True); break
+                total = int(total_raw)
+                rows = b.get("items")
+                if isinstance(rows, dict):
+                    rows = rows.get("item")
+                    if isinstance(rows, dict): rows = [rows]
+                if rows is None and total == 0: rows = []
+                if not isinstance(rows, list) or not all(isinstance(row, dict) for row in rows):
+                    partial("invalid_items", failed=True); break
+                if expected_total is None:
+                    expected_total = total
+                    totals[cat] = totals.get(cat, 0) + total
+                pages = max(1, -(-expected_total // rows_n))
+                expected_rows = max(0, min(rows_n, expected_total - (page - 1) * rows_n))
+                page_ids = {(KG.identity(row), KG.revision(row.get("bidNtceOrd"))) for row in rows}
+                st["raw"] += len(rows)
+                for row in rows:
+                    why = index.add(cat, row)
+                    if why: drop(S, why)
+                    if why in ("missing-id", "bad-order", "conflicting-order"):
+                        st["coverage_partial"] = True
+                if total != expected_total or len(rows) != expected_rows or bool(seen & page_ids):
+                    partial("inconsistent_page_coverage", failed=True); break
+                seen.update(page_ids)
                 page += 1
-
-    with ThreadPoolExecutor(max_workers=len(KONEPS_OPS)) as ex:
-        for f in [ex.submit(one_category, c, o) for c, o in KONEPS_OPS.items()]:
-            f.result()
+        if stopped: break
     best = []
     for cat, row in index.selected():
         x, why = koneps_item(cat, row)
         if not x: drop(S, why); continue
         if not still_open(x["deadline_at"]): drop(S, "closed"); continue
         best.append(x)
-    stat(S)["upstream_totals"] = totals
-    stat(S)["notes"].append("query_window=" + start.isoformat() + ".." + today.isoformat() +
-                            "; upstream_total=" + str(sum(totals.values())) + "; kept_after_filters=" + str(len(best)))
+    st["upstream_totals"] = totals
+    st["scan_attempts"] = attempts
+    st["scan_ceiling"] = ceiling
+    st["notes"].append("query_window=" + start.isoformat() + ".." + today.isoformat() +
+                       "; upstream_total=" + str(sum(totals.values())) + "; kept_after_filters=" + str(len(best)))
     return best
 
 
