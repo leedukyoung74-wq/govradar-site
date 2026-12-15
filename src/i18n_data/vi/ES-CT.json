@@ -1,0 +1,93 @@
+{
+ "_wmm_pin": {
+  "iso": "ES-CT",
+  "updated": "2026-11-14",
+  "en": {
+   "summary": "An autonomous community in north-east Spain. The Illa government passed its first budget (a record of about €49bn) with ERC and Comuns, with a large rise for housing.",
+   "leader": "President of the Generalitat Salvador Illa",
+   "status": {
+    "capital": "Barcelona",
+    "established": "Statute 1979, revised 2006",
+    "law": "Statute of Autonomy of Catalonia (2006)",
+    "government": "Parliamentary — President of the Generalitat and Parliament",
+    "powers": [
+     "Education, health, police (Mossos)",
+     "Industry and housing policy"
+    ],
+    "reserved": [
+     "Defence",
+     "Foreign affairs",
+     "Currency"
+    ],
+    "next": "Talks on a new financing model"
+   },
+   "agenda": [
+    "More housing",
+    "Health and education investment",
+    "Own financing model"
+   ],
+   "biz": [
+    {
+     "title": "Modular and public rental housing technology"
+    },
+    {
+     "title": "Hospital digital and medical devices"
+    }
+   ],
+   "needs": [
+    "Housing",
+    "Health",
+    "Transport"
+   ],
+   "watch": [
+    "Financing talks",
+    "Coalition stability"
+   ]
+  },
+  "source_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+  "source_blob": "3c241c8b8b4a96a752f5e404680621f812fdb490",
+  "scope": "TRANSLATION_OF_EXISTING_BRIEF_NOT_NEW_RESEARCH"
+ },
+ "translation": {
+  "summary": "Cộng đồng tự trị ở đông bắc Tây Ban Nha. Chính phủ của Illa đã thông qua ngân sách đầu tiên (mức kỷ lục khoảng 49 tỷ euro) với sự ủng hộ của ERC và Comuns, trong đó chi cho nhà ở tăng mạnh.",
+  "leader": "Chủ tịch Generalitat Salvador Illa",
+  "status": {
+   "capital": "Barcelona",
+   "established": "Quy chế năm 1979, sửa đổi năm 2006",
+   "law": "Quy chế tự trị Catalonia (2006)",
+   "government": "Chế độ nghị viện: Chủ tịch Generalitat và Nghị viện",
+   "powers": [
+    "Giáo dục, y tế và cảnh sát (Mossos)",
+    "Chính sách công nghiệp và nhà ở"
+   ],
+   "reserved": [
+    "Quốc phòng",
+    "Đối ngoại",
+    "Tiền tệ"
+   ],
+   "next": "Đàm phán về mô hình tài chính mới"
+  },
+  "agenda": [
+   "Tăng nguồn cung nhà ở",
+   "Đầu tư vào y tế và giáo dục",
+   "Mô hình tài chính riêng"
+  ],
+  "biz": [
+   {
+    "title": "Công nghệ nhà ở mô-đun và nhà cho thuê công"
+   },
+   {
+    "title": "Số hóa bệnh viện và thiết bị y tế"
+   }
+  ],
+  "needs": [
+   "Nhà ở",
+   "Y tế",
+   "Giao thông"
+  ],
+  "watch": [
+   "Đàm phán tài chính",
+   "Sự ổn định của liên minh"
+  ]
+ }
+}

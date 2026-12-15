@@ -1,0 +1,93 @@
+{
+ "_wmm_pin": {
+  "iso": "ES-CT",
+  "updated": "2026-11-14",
+  "en": {
+   "summary": "An autonomous community in north-east Spain. The Illa government passed its first budget (a record of about €49bn) with ERC and Comuns, with a large rise for housing.",
+   "leader": "President of the Generalitat Salvador Illa",
+   "status": {
+    "capital": "Barcelona",
+    "established": "Statute 1979, revised 2006",
+    "law": "Statute of Autonomy of Catalonia (2006)",
+    "government": "Parliamentary — President of the Generalitat and Parliament",
+    "powers": [
+     "Education, health, police (Mossos)",
+     "Industry and housing policy"
+    ],
+    "reserved": [
+     "Defence",
+     "Foreign affairs",
+     "Currency"
+    ],
+    "next": "Talks on a new financing model"
+   },
+   "agenda": [
+    "More housing",
+    "Health and education investment",
+    "Own financing model"
+   ],
+   "biz": [
+    {
+     "title": "Modular and public rental housing technology"
+    },
+    {
+     "title": "Hospital digital and medical devices"
+    }
+   ],
+   "needs": [
+    "Housing",
+    "Health",
+    "Transport"
+   ],
+   "watch": [
+    "Financing talks",
+    "Coalition stability"
+   ]
+  },
+  "source_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+  "source_blob": "3c241c8b8b4a96a752f5e404680621f812fdb490",
+  "scope": "TRANSLATION_OF_EXISTING_BRIEF_NOT_NEW_RESEARCH"
+ },
+ "translation": {
+  "summary": "Communauté autonome du nord-est de l’Espagne. Le gouvernement d’Illa a fait adopter son premier budget (un montant record d’environ 49 milliards d’euros) avec ERC et Comuns, avec une forte hausse des crédits consacrés au logement.",
+  "leader": "Président de la Generalitat Salvador Illa",
+  "status": {
+   "capital": "Barcelona",
+   "established": "Statut de 1979, révisé en 2006",
+   "law": "Statut d’autonomie de la Catalogne (2006)",
+   "government": "Régime parlementaire : président de la Generalitat et Parlement",
+   "powers": [
+    "Éducation, santé et police (Mossos)",
+    "Politique industrielle et du logement"
+   ],
+   "reserved": [
+    "Défense",
+    "Affaires étrangères",
+    "Monnaie"
+   ],
+   "next": "Négociations sur un nouveau modèle de financement"
+  },
+  "agenda": [
+   "Augmentation de l’offre de logements",
+   "Investissements dans la santé et l’éducation",
+   "Modèle de financement propre"
+  ],
+  "biz": [
+   {
+    "title": "Technologies de construction modulaire et de logement locatif public"
+   },
+   {
+    "title": "Numérisation hospitalière et dispositifs médicaux"
+   }
+  ],
+  "needs": [
+   "Logement",
+   "Santé",
+   "Transports"
+  ],
+  "watch": [
+   "Négociations sur le financement",
+   "Stabilité de la coalition"
+  ]
+ }
+}

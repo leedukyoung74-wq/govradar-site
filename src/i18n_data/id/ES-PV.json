@@ -1,0 +1,95 @@
+{
+ "_wmm_pin": {
+  "iso": "ES-PV",
+  "updated": "2026-11-14",
+  "en": {
+   "summary": "An autonomous community in northern Spain with its own tax collection and a strong manufacturing base. Lehendakari Pradales activated a €1bn 'industrial shield' against the Middle East conflict and pursues the Industry Plan 2030.",
+   "leader": "Lehendakari Imanol Pradales",
+   "status": {
+    "capital": "Vitoria-Gasteiz",
+    "established": "1979 Statute of Gernika",
+    "law": "Basque Statute of Autonomy",
+    "government": "Parliamentary — Lehendakari and Basque Parliament",
+    "powers": [
+     "Own tax collection (Economic Agreement)",
+     "Police (Ertzaintza)",
+     "Education, health, industry"
+    ],
+    "reserved": [
+     "Defence",
+     "Foreign affairs",
+     "Currency"
+    ],
+    "next": "Industrial shield and bid to be an 'industrial acceleration area'"
+   },
+   "agenda": [
+    "Industrial shield (€1.047bn) against energy and supply shocks",
+    "Industry Plan Euskadi 2030",
+    "SME innovation support (€20m)"
+   ],
+   "biz": [
+    {
+     "title": "AI and smart factory for manufacturers"
+    },
+    {
+     "title": "Energy efficiency and storage"
+    }
+   ],
+   "needs": [
+    "Manufacturing digitalisation",
+    "Energy costs",
+    "Skills"
+   ],
+   "watch": [
+    "Energy prices from the Middle East conflict",
+    "Auto and aero supply chains"
+   ]
+  },
+  "source_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+  "source_blob": "b23dade456ec57e4f73971e07808a6e70236da89",
+  "scope": "TRANSLATION_OF_EXISTING_BRIEF_NOT_NEW_RESEARCH"
+ },
+ "translation": {
+  "summary": "Komunitas otonom di utara Spanyol dengan pemungutan pajak sendiri dan basis manufaktur yang kuat. Kepala pemerintahan Pradales mengaktifkan «perisai industri» senilai 1 miliar euro untuk menghadapi dampak konflik Timur Tengah dan melanjutkan Rencana Industri 2030.",
+  "leader": "Lehendakari Imanol Pradales",
+  "status": {
+   "capital": "Vitoria-Gasteiz",
+   "established": "Statuta Gernika 1979",
+   "law": "Statuta Otonomi Basque",
+   "government": "Sistem parlementer: Lehendakari dan Parlemen Basque",
+   "powers": [
+    "Pemungutan pajak sendiri (Perjanjian Ekonomi)",
+    "Kepolisian (Ertzaintza)",
+    "Pendidikan, kesehatan, dan industri"
+   ],
+   "reserved": [
+    "Pertahanan",
+    "Urusan luar negeri",
+    "Mata uang"
+   ],
+   "next": "Perisai industri dan upaya menjadi «kawasan percepatan industri»"
+  },
+  "agenda": [
+   "Perisai industri (1,047 miliar euro) untuk menghadapi guncangan energi dan pasokan",
+   "Rencana Industri Euskadi 2030",
+   "Dukungan inovasi UKM (20 juta euro)"
+  ],
+  "biz": [
+   {
+    "title": "AI dan pabrik pintar bagi perusahaan manufaktur"
+   },
+   {
+    "title": "Efisiensi energi dan penyimpanan energi"
+   }
+  ],
+  "needs": [
+   "Digitalisasi manufaktur",
+   "Biaya energi",
+   "Keterampilan tenaga kerja"
+  ],
+  "watch": [
+   "Harga energi akibat konflik Timur Tengah",
+   "Rantai pasok otomotif dan penerbangan"
+  ]
+ }
+}

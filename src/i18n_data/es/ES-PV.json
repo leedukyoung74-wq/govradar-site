@@ -1,0 +1,95 @@
+{
+ "_wmm_pin": {
+  "iso": "ES-PV",
+  "updated": "2026-11-14",
+  "en": {
+   "summary": "An autonomous community in northern Spain with its own tax collection and a strong manufacturing base. Lehendakari Pradales activated a €1bn 'industrial shield' against the Middle East conflict and pursues the Industry Plan 2030.",
+   "leader": "Lehendakari Imanol Pradales",
+   "status": {
+    "capital": "Vitoria-Gasteiz",
+    "established": "1979 Statute of Gernika",
+    "law": "Basque Statute of Autonomy",
+    "government": "Parliamentary — Lehendakari and Basque Parliament",
+    "powers": [
+     "Own tax collection (Economic Agreement)",
+     "Police (Ertzaintza)",
+     "Education, health, industry"
+    ],
+    "reserved": [
+     "Defence",
+     "Foreign affairs",
+     "Currency"
+    ],
+    "next": "Industrial shield and bid to be an 'industrial acceleration area'"
+   },
+   "agenda": [
+    "Industrial shield (€1.047bn) against energy and supply shocks",
+    "Industry Plan Euskadi 2030",
+    "SME innovation support (€20m)"
+   ],
+   "biz": [
+    {
+     "title": "AI and smart factory for manufacturers"
+    },
+    {
+     "title": "Energy efficiency and storage"
+    }
+   ],
+   "needs": [
+    "Manufacturing digitalisation",
+    "Energy costs",
+    "Skills"
+   ],
+   "watch": [
+    "Energy prices from the Middle East conflict",
+    "Auto and aero supply chains"
+   ]
+  },
+  "source_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+  "source_blob": "b23dade456ec57e4f73971e07808a6e70236da89",
+  "scope": "TRANSLATION_OF_EXISTING_BRIEF_NOT_NEW_RESEARCH"
+ },
+ "translation": {
+  "summary": "Comunidad autónoma del norte de España con recaudación tributaria propia y una sólida base manufacturera. El lehendakari Pradales activó un «escudo industrial» de 1.000 millones de euros frente al conflicto de Oriente Medio e impulsa el Plan de Industria 2030.",
+  "leader": "Lehendakari Imanol Pradales",
+  "status": {
+   "capital": "Vitoria-Gasteiz",
+   "established": "Estatuto de Gernika de 1979",
+   "law": "Estatuto de Autonomía del País Vasco",
+   "government": "Sistema parlamentario: lehendakari y Parlamento Vasco",
+   "powers": [
+    "Recaudación tributaria propia (Concierto Económico)",
+    "Policía (Ertzaintza)",
+    "Educación, sanidad e industria"
+   ],
+   "reserved": [
+    "Defensa",
+    "Asuntos exteriores",
+    "Moneda"
+   ],
+   "next": "Escudo industrial y candidatura a ser una «zona de aceleración industrial»"
+  },
+  "agenda": [
+   "Escudo industrial (1.047 millones de euros) frente a perturbaciones energéticas y de suministro",
+   "Plan de Industria Euskadi 2030",
+   "Apoyo a la innovación de las pymes (20 millones de euros)"
+  ],
+  "biz": [
+   {
+    "title": "IA y fábricas inteligentes para fabricantes"
+   },
+   {
+    "title": "Eficiencia energética y almacenamiento"
+   }
+  ],
+  "needs": [
+   "Digitalización de la industria manufacturera",
+   "Costes energéticos",
+   "Cualificaciones profesionales"
+  ],
+  "watch": [
+   "Precios de la energía derivados del conflicto de Oriente Medio",
+   "Cadenas de suministro de automoción y aeronáutica"
+  ]
+ }
+}

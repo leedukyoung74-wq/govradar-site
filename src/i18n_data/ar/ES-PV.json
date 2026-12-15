@@ -1,0 +1,95 @@
+{
+ "_wmm_pin": {
+  "iso": "ES-PV",
+  "updated": "2026-11-14",
+  "en": {
+   "summary": "An autonomous community in northern Spain with its own tax collection and a strong manufacturing base. Lehendakari Pradales activated a €1bn 'industrial shield' against the Middle East conflict and pursues the Industry Plan 2030.",
+   "leader": "Lehendakari Imanol Pradales",
+   "status": {
+    "capital": "Vitoria-Gasteiz",
+    "established": "1979 Statute of Gernika",
+    "law": "Basque Statute of Autonomy",
+    "government": "Parliamentary — Lehendakari and Basque Parliament",
+    "powers": [
+     "Own tax collection (Economic Agreement)",
+     "Police (Ertzaintza)",
+     "Education, health, industry"
+    ],
+    "reserved": [
+     "Defence",
+     "Foreign affairs",
+     "Currency"
+    ],
+    "next": "Industrial shield and bid to be an 'industrial acceleration area'"
+   },
+   "agenda": [
+    "Industrial shield (€1.047bn) against energy and supply shocks",
+    "Industry Plan Euskadi 2030",
+    "SME innovation support (€20m)"
+   ],
+   "biz": [
+    {
+     "title": "AI and smart factory for manufacturers"
+    },
+    {
+     "title": "Energy efficiency and storage"
+    }
+   ],
+   "needs": [
+    "Manufacturing digitalisation",
+    "Energy costs",
+    "Skills"
+   ],
+   "watch": [
+    "Energy prices from the Middle East conflict",
+    "Auto and aero supply chains"
+   ]
+  },
+  "source_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+  "source_blob": "b23dade456ec57e4f73971e07808a6e70236da89",
+  "scope": "TRANSLATION_OF_EXISTING_BRIEF_NOT_NEW_RESEARCH"
+ },
+ "translation": {
+  "summary": "إقليم يتمتع بالحكم الذاتي في شمال إسبانيا، وله نظام خاص لتحصيل الضرائب وقاعدة صناعية تحويلية قوية. فعّل رئيس حكومة الإقليم براداليس «درعاً صناعياً» بقيمة مليار يورو لمواجهة تداعيات النزاع في الشرق الأوسط، ويواصل تنفيذ خطة الصناعة 2030.",
+  "leader": "رئيس حكومة إقليم الباسك إيمانول براداليس",
+  "status": {
+   "capital": "Vitoria-Gasteiz",
+   "established": "نظام غيرنيكا لعام 1979",
+   "law": "نظام الحكم الذاتي لإقليم الباسك",
+   "government": "نظام برلماني: رئيس الحكومة وبرلمان الباسك",
+   "powers": [
+    "تحصيل الضرائب محلياً (الاتفاق الاقتصادي)",
+    "الشرطة (إرتساينتسا)",
+    "التعليم والصحة والصناعة"
+   ],
+   "reserved": [
+    "الدفاع",
+    "الشؤون الخارجية",
+    "العملة"
+   ],
+   "next": "الدرع الصناعي والسعي إلى اعتماد الإقليم «منطقة لتسريع التنمية الصناعية»"
+  },
+  "agenda": [
+   "درع صناعي بقيمة 1.047 مليار يورو لمواجهة صدمات الطاقة والإمدادات",
+   "خطة الصناعة لإقليم الباسك 2030",
+   "دعم ابتكار المنشآت الصغيرة والمتوسطة (20 مليون يورو)"
+  ],
+  "biz": [
+   {
+    "title": "الذكاء الاصطناعي والمصانع الذكية لشركات التصنيع"
+   },
+   {
+    "title": "كفاءة الطاقة وتخزينها"
+   }
+  ],
+  "needs": [
+   "رقمنة الصناعة التحويلية",
+   "تكاليف الطاقة",
+   "المهارات المهنية"
+  ],
+  "watch": [
+   "أسعار الطاقة المتأثرة بالنزاع في الشرق الأوسط",
+   "سلاسل إمداد السيارات والطيران"
+  ]
+ }
+}
