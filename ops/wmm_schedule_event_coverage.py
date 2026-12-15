@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Bounded READ ONLY GitHub Actions schedule-evidence audit, not an SLA claim.
 
-Run from the EXISTING hourly operations watch. Two explicit workflow names,
-max 8 GitHub API GETs, 24-hour audit window, no extra crons, source API calls,
+Run from the EXISTING hourly operations watch. Three explicit workflow names,
+max 9 GitHub API GETs, no extra crons, source API calls,
 site deployment or customer access. Reports observed scheduled runs separately
 from published data freshness and automatic recovery.
 """
@@ -20,6 +20,7 @@ WORKFLOWS=(
  ("USGS_5MIN","wmm_fast_timer.yml",5),
  ("NWS_CISA_15MIN","wmm_nws_cisa_timer.yml",15),
 )
+REGIONAL_WORKFLOW='wmm_official_ea_jma_daily_readonly.yml'
 MAX_PAGES=4
 MAX_BODY=2_000_000
 WINDOW_H=24
@@ -36,10 +37,12 @@ def parse_utc(s):
 
 
 def api_get(workflow,page,opener=None,token=""):
-    if workflow not in (name for _,name,_ in WORKFLOWS):
+    if workflow not in {name for _,name,_ in WORKFLOWS}|{REGIONAL_WORKFLOW}:
         raise ValueError("workflow not allowlisted")
     if type(page) is not int or not 1 <= page <= MAX_PAGES:
         raise ValueError("page out of bounds")
+    if workflow==REGIONAL_WORKFLOW and page!=1:
+        raise ValueError('regional audit limited to one page')
     opener=opener or urllib.request.build_opener()
     url=(f"https://api.github.com/repos/{REPO}/actions/workflows/"
          f"{workflow}/runs?event=schedule&per_page=100&page={page}")
@@ -109,6 +112,38 @@ def summarize(name,interval,runs,now):
     }
 
 
+def summarize_regional(runs,now):
+    """Report the latest main scheduled run, never a manual/branch probe."""
+    valid=[]
+    for r in runs:
+        if not isinstance(r,dict) or r.get('event')!='schedule' or r.get('head_branch')!='main':
+            continue
+        created=parse_utc(r.get('created_at'))
+        if created is not None and created<=now+dt.timedelta(minutes=1):
+            valid.append((created,r))
+    latest=max(valid,key=lambda item:item[0],default=None)
+    age=None
+    state='REGIONAL_SCHEDULE_UNVERIFIED'
+    rid=conclusion=None
+    if latest:
+        created,r=latest
+        age=round((now-created).total_seconds()/60,1)
+        rid=r.get('id')
+        conclusion=r.get('conclusion')
+        if age>36*60:
+            state='REGIONAL_SCHEDULE_OVERDUE'
+        elif r.get('status')!='completed':
+            state='REGIONAL_SCHEDULE_RUNNING'
+        elif conclusion=='success':
+            state='REGIONAL_RUN_SUCCESS_ONLY'
+        elif conclusion in ('failure','timed_out','cancelled','action_required','startup_failure','stale'):
+            state='REGIONAL_RUN_FAILED'
+    return {'state':state,'last_run_id':rid,'last_conclusion':conclusion,
+            'last_scheduled_age_minutes':age,'threshold_minutes':36*60,
+            'source_freshness_verified':False,'published_feed_readback_verified':False,
+            'hard_realtime_SLA_proven':False}
+
+
 def run(now=None,fetch=api_get):
     now=now or dt.datetime.now(UTC)
     if now.tzinfo is None:
@@ -135,12 +170,19 @@ def run(now=None,fetch=api_get):
             s["state"]="UNKNOWN_GITHUB_METADATA"
             s["metadata_error_type"]=error
         data[name]=s
+    try:
+        regional=summarize_regional(fetch(REGIONAL_WORKFLOW,1,token=token),now)
+    except (OSError,ValueError,TypeError,urllib.error.URLError) as exc:
+        regional=summarize_regional([],now)
+        regional['state']='UNKNOWN_GITHUB_METADATA'
+        regional['metadata_error_type']=type(exc).__name__
     return {
         "scope":"GITHUB_BEST_EFFORT_SCHEDULE_EVENTS_NOT_SOURCE_FRESHNESS",
         "checked_at_utc":now.isoformat(),
         "result":"PENDING" if any(v["state"]!="SCHEDULE_EVENTS_OBSERVED" for v in data.values()) else "PASS_OBSERVED_EVENTS_ONLY",
         "workflows":data,
-        "max_api_get_requests":len(WORKFLOWS)*MAX_PAGES,
+        "regional_daily":regional,
+        "max_api_get_requests":len(WORKFLOWS)*MAX_PAGES+1,
         "new_schedule_created":False,
         "published_data_modified":False,
         "customer_access":False,
@@ -158,6 +200,8 @@ def main():
             fp.write("| Source job | Scheduled events in 24h | Ideal events | Latest age (m) | Max gap (m) | Status |\n|---|---:|---:|---:|---:|---|\n")
             for v in result["workflows"].values():
                 fp.write("| {name} | {observed_distinct_schedule_invocations} | {expected_ideal_invocations} | {last_scheduled_age_minutes} | {max_inter_invocation_gap_minutes} | {state} |\n".format(**v))
+            regional=result["regional_daily"]
+            fp.write("\nRegional daily scheduled run: "+regional["state"]+"; run ID "+str(regional["last_run_id"])+"; conclusion "+str(regional["last_conclusion"])+". Not provider freshness or publication proof.\n")
             fp.write("\nGitHub does not guarantee scheduled events. Counts neither promise nor verify current live alerts or website publish latency.\n")
     # A scheduling gap is recorded as PENDING (not an official data FAIL);
     # actual provider/data freshness is separately fail-closed by existing watch.
