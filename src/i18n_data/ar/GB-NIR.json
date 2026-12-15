@@ -1,0 +1,91 @@
+{
+ "_wmm_pin": {
+  "iso": "GB-NIR",
+  "updated": "2026-11-14",
+  "en": {
+   "summary": "A devolved UK government. The power-sharing Executive agreed a budget to cut waiting lists and fund childcare, but a gap of about £1bn remains.",
+   "leader": "First Minister Michelle O'Neill · deputy First Minister Emma Little-Pengelly",
+   "status": {
+    "capital": "Belfast",
+    "established": "1998 Good Friday Agreement",
+    "law": "Northern Ireland Act 1998",
+    "government": "Power-sharing — joint First and deputy First Ministers",
+    "powers": [
+     "Health, education, economy, infrastructure"
+    ],
+    "reserved": [
+     "Defence",
+     "Foreign affairs",
+     "Currency"
+    ],
+    "next": "Programme for Government delivery amid a £1bn gap"
+   },
+   "agenda": [
+    "Cut health waiting lists",
+    "Childcare support",
+    "Housing and water infrastructure"
+   ],
+   "biz": [
+    {
+     "title": "Water and wastewater upgrades"
+    },
+    {
+     "title": "Waiting-list management digital"
+    }
+   ],
+   "needs": [
+    "Finance",
+    "Health",
+    "Water"
+   ],
+   "watch": [
+    "Closing the budget gap",
+    "Power-sharing stability"
+   ]
+  },
+  "source_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+  "source_blob": "db99fd96f0e4344a9ac58b29fc1365e7d1723380",
+  "scope": "TRANSLATION_OF_EXISTING_BRIEF_NOT_NEW_RESEARCH"
+ },
+ "translation": {
+  "summary": "حكومة مفوضة الصلاحيات ضمن المملكة المتحدة. اتفقت السلطة التنفيذية القائمة على تقاسم السلطة على ميزانية لتقليص قوائم الانتظار وتمويل رعاية الأطفال، لكن فجوة تمويلية تقارب مليار جنيه إسترليني لا تزال قائمة.",
+  "leader": "الوزيرة الأولى ميشيل أونيل · نائبة الوزيرة الأولى إيما ليتل بينغيلي",
+  "status": {
+   "capital": "Belfast",
+   "established": "اتفاق الجمعة العظيمة لعام 1998",
+   "law": "قانون أيرلندا الشمالية لعام 1998",
+   "government": "تقاسم السلطة: ممارسة الوزيرة الأولى ونائبتها صلاحياتهما بصورة مشتركة",
+   "powers": [
+    "الصحة والتعليم والاقتصاد والبنية التحتية"
+   ],
+   "reserved": [
+    "الدفاع",
+    "الشؤون الخارجية",
+    "العملة"
+   ],
+   "next": "تنفيذ برنامج الحكومة في ظل فجوة تمويلية قدرها مليار جنيه إسترليني"
+  },
+  "agenda": [
+   "تقليص قوائم الانتظار الصحية",
+   "دعم رعاية الأطفال",
+   "الإسكان والبنية التحتية للمياه"
+  ],
+  "biz": [
+   {
+    "title": "تحديث شبكات المياه والصرف الصحي"
+   },
+   {
+    "title": "الإدارة الرقمية لقوائم الانتظار"
+   }
+  ],
+  "needs": [
+   "التمويل",
+   "الصحة",
+   "المياه"
+  ],
+  "watch": [
+   "سد الفجوة في الميزانية",
+   "استقرار تقاسم السلطة"
+  ]
+ }
+}

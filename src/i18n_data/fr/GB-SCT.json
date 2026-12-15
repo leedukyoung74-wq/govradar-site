@@ -1,0 +1,93 @@
+{
+ "_wmm_pin": {
+  "iso": "GB-SCT",
+  "updated": "2026-11-14",
+  "en": {
+   "summary": "A devolved UK government. After the May 2026 election the SNP's John Swinney was re-elected First Minister, and pro-independence MSPs are at a record high.",
+   "leader": "First Minister John Swinney (SNP)",
+   "status": {
+    "capital": "Edinburgh",
+    "established": "Devolution in 1999 (Scotland Act 1998)",
+    "law": "Scotland Acts 1998 and 2016",
+    "government": "Parliamentary — First Minister and Scottish Parliament",
+    "powers": [
+     "Health, education, justice, local government",
+     "Some income tax and welfare"
+    ],
+    "reserved": [
+     "Defence",
+     "Foreign affairs",
+     "Currency and macroeconomy"
+    ],
+    "next": "Record pro-independence MSPs — possible referendum demand"
+   },
+   "agenda": [
+    "NHS waiting times",
+    "Energy transition (offshore wind, hydrogen)",
+    "Independence debate"
+   ],
+   "biz": [
+    {
+     "title": "Offshore wind supply chain"
+    },
+    {
+     "title": "NHS digital and telehealth"
+    }
+   ],
+   "needs": [
+    "Energy transition",
+    "Health",
+    "Housing"
+   ],
+   "watch": [
+    "Referendum demands",
+    "Relations with Westminster"
+   ]
+  },
+  "source_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+  "source_blob": "40d042a76123d64c2dc2aba49b8cce75e4db735d",
+  "scope": "TRANSLATION_OF_EXISTING_BRIEF_NOT_NEW_RESEARCH"
+ },
+ "translation": {
+  "summary": "Gouvernement décentralisé du Royaume-Uni. Après les élections de mai 2026, John Swinney, du SNP, a été réélu Premier ministre et le nombre de députés indépendantistes au Parlement écossais a atteint un record.",
+  "leader": "Premier ministre John Swinney (SNP)",
+  "status": {
+   "capital": "Edinburgh",
+   "established": "Dévolution en 1999 (loi de 1998 sur l’Écosse)",
+   "law": "Lois sur l’Écosse de 1998 et de 2016",
+   "government": "Régime parlementaire : Premier ministre et Parlement écossais",
+   "powers": [
+    "Santé, éducation, justice et collectivités locales",
+    "Une partie de l’impôt sur le revenu et des prestations sociales"
+   ],
+   "reserved": [
+    "Défense",
+    "Affaires étrangères",
+    "Monnaie et macroéconomie"
+   ],
+   "next": "Nombre record de députés indépendantistes : possible demande de référendum"
+  },
+  "agenda": [
+   "Délais d’attente du NHS",
+   "Transition énergétique (éolien en mer et hydrogène)",
+   "Débat sur l’indépendance"
+  ],
+  "biz": [
+   {
+    "title": "Chaîne d’approvisionnement de l’éolien en mer"
+   },
+   {
+    "title": "Numérisation du NHS et télésanté"
+   }
+  ],
+  "needs": [
+   "Transition énergétique",
+   "Santé",
+   "Logement"
+  ],
+  "watch": [
+   "Demandes de référendum",
+   "Relations avec Westminster"
+  ]
+ }
+}

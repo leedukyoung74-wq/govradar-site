@@ -1,0 +1,93 @@
+{
+ "_wmm_pin": {
+  "iso": "GB-WLS",
+  "updated": "2026-11-14",
+  "en": {
+   "summary": "A devolved UK government. In May 2026 Plaid Cymru became the largest party (43 seats), Reform UK surged to 34 and Labour fell to 9. Rhun ap Iorwerth leads a minority government.",
+   "leader": "First Minister Rhun ap Iorwerth (Plaid Cymru, elected 12 May 2026)",
+   "status": {
+    "capital": "Cardiff",
+    "established": "Devolution in 1999",
+    "law": "Government of Wales Act 2006 and Wales Act 2017",
+    "government": "Parliamentary — First Minister and Senedd (96 seats)",
+    "powers": [
+     "Health, education, transport, economic development",
+     "Some taxes"
+    ],
+    "reserved": [
+     "Defence",
+     "Foreign affairs",
+     "Currency"
+    ],
+    "next": "First budget of the Plaid Cymru minority government"
+   },
+   "agenda": [
+    "Health and waiting times",
+    "Education",
+    "Economic development and jobs"
+   ],
+   "biz": [
+    {
+     "title": "NHS Wales digital"
+    },
+    {
+     "title": "Celtic Sea offshore wind supply chain"
+    }
+   ],
+   "needs": [
+    "Health",
+    "Transport",
+    "Energy"
+   ],
+   "watch": [
+    "Minority budget passage",
+    "Effect of Reform UK's rise"
+   ]
+  },
+  "source_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+  "source_blob": "45e220160b6fb3c8e40fe75e76f7cade3c400985",
+  "scope": "TRANSLATION_OF_EXISTING_BRIEF_NOT_NEW_RESEARCH"
+ },
+ "translation": {
+  "summary": "Gobierno descentralizado del Reino Unido. En mayo de 2026, Plaid Cymru se convirtió en el partido más grande (43 escaños), Reform UK subió a 34 y los laboristas bajaron a 9. Rhun ap Iorwerth dirige un gobierno minoritario.",
+  "leader": "Ministro principal Rhun ap Iorwerth (Plaid Cymru, elegido el 12 de mayo de 2026)",
+  "status": {
+   "capital": "Cardiff",
+   "established": "Descentralización en 1999",
+   "law": "Ley del Gobierno de Gales de 2006 y Ley de Gales de 2017",
+   "government": "Sistema parlamentario: ministro principal y Senedd (96 escaños)",
+   "powers": [
+    "Sanidad, educación, transporte y desarrollo económico",
+    "Algunos impuestos"
+   ],
+   "reserved": [
+    "Defensa",
+    "Asuntos exteriores",
+    "Moneda"
+   ],
+   "next": "Primer presupuesto del gobierno minoritario de Plaid Cymru"
+  },
+  "agenda": [
+   "Sanidad y tiempos de espera",
+   "Educación",
+   "Desarrollo económico y empleo"
+  ],
+  "biz": [
+   {
+    "title": "Digitalización del NHS de Gales"
+   },
+   {
+    "title": "Cadena de suministro de energía eólica marina del mar Céltico"
+   }
+  ],
+  "needs": [
+   "Sanidad",
+   "Transporte",
+   "Energía"
+  ],
+  "watch": [
+   "Aprobación del presupuesto del gobierno minoritario",
+   "Efecto del ascenso de Reform UK"
+  ]
+ }
+}

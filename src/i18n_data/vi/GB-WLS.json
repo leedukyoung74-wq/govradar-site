@@ -1,0 +1,93 @@
+{
+ "_wmm_pin": {
+  "iso": "GB-WLS",
+  "updated": "2026-11-14",
+  "en": {
+   "summary": "A devolved UK government. In May 2026 Plaid Cymru became the largest party (43 seats), Reform UK surged to 34 and Labour fell to 9. Rhun ap Iorwerth leads a minority government.",
+   "leader": "First Minister Rhun ap Iorwerth (Plaid Cymru, elected 12 May 2026)",
+   "status": {
+    "capital": "Cardiff",
+    "established": "Devolution in 1999",
+    "law": "Government of Wales Act 2006 and Wales Act 2017",
+    "government": "Parliamentary — First Minister and Senedd (96 seats)",
+    "powers": [
+     "Health, education, transport, economic development",
+     "Some taxes"
+    ],
+    "reserved": [
+     "Defence",
+     "Foreign affairs",
+     "Currency"
+    ],
+    "next": "First budget of the Plaid Cymru minority government"
+   },
+   "agenda": [
+    "Health and waiting times",
+    "Education",
+    "Economic development and jobs"
+   ],
+   "biz": [
+    {
+     "title": "NHS Wales digital"
+    },
+    {
+     "title": "Celtic Sea offshore wind supply chain"
+    }
+   ],
+   "needs": [
+    "Health",
+    "Transport",
+    "Energy"
+   ],
+   "watch": [
+    "Minority budget passage",
+    "Effect of Reform UK's rise"
+   ]
+  },
+  "source_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+  "source_blob": "45e220160b6fb3c8e40fe75e76f7cade3c400985",
+  "scope": "TRANSLATION_OF_EXISTING_BRIEF_NOT_NEW_RESEARCH"
+ },
+ "translation": {
+  "summary": "Chính quyền được phân quyền thuộc Vương quốc Anh. Tháng 5 năm 2026, Plaid Cymru trở thành đảng lớn nhất (43 ghế), Reform UK tăng lên 34 ghế và Công đảng giảm còn 9 ghế. Rhun ap Iorwerth lãnh đạo chính phủ thiểu số.",
+  "leader": "Thủ hiến Rhun ap Iorwerth (Plaid Cymru, được bầu ngày 12 tháng 5 năm 2026)",
+  "status": {
+   "capital": "Cardiff",
+   "established": "Phân quyền năm 1999",
+   "law": "Đạo luật Chính quyền Wales năm 2006 và Đạo luật Wales năm 2017",
+   "government": "Chế độ nghị viện: Thủ hiến và Senedd (96 ghế)",
+   "powers": [
+    "Y tế, giáo dục, giao thông và phát triển kinh tế",
+    "Một số loại thuế"
+   ],
+   "reserved": [
+    "Quốc phòng",
+    "Đối ngoại",
+    "Tiền tệ"
+   ],
+   "next": "Ngân sách đầu tiên của chính phủ thiểu số Plaid Cymru"
+  },
+  "agenda": [
+   "Y tế và thời gian chờ",
+   "Giáo dục",
+   "Phát triển kinh tế và việc làm"
+  ],
+  "biz": [
+   {
+    "title": "Số hóa NHS Wales"
+   },
+   {
+    "title": "Chuỗi cung ứng điện gió ngoài khơi biển Celtic"
+   }
+  ],
+  "needs": [
+   "Y tế",
+   "Giao thông",
+   "Năng lượng"
+  ],
+  "watch": [
+   "Thông qua ngân sách của chính phủ thiểu số",
+   "Tác động của sự vươn lên của Reform UK"
+  ]
+ }
+}

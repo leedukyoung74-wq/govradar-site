@@ -1,0 +1,93 @@
+{
+ "_wmm_pin": {
+  "iso": "GB-WLS",
+  "updated": "2026-11-14",
+  "en": {
+   "summary": "A devolved UK government. In May 2026 Plaid Cymru became the largest party (43 seats), Reform UK surged to 34 and Labour fell to 9. Rhun ap Iorwerth leads a minority government.",
+   "leader": "First Minister Rhun ap Iorwerth (Plaid Cymru, elected 12 May 2026)",
+   "status": {
+    "capital": "Cardiff",
+    "established": "Devolution in 1999",
+    "law": "Government of Wales Act 2006 and Wales Act 2017",
+    "government": "Parliamentary — First Minister and Senedd (96 seats)",
+    "powers": [
+     "Health, education, transport, economic development",
+     "Some taxes"
+    ],
+    "reserved": [
+     "Defence",
+     "Foreign affairs",
+     "Currency"
+    ],
+    "next": "First budget of the Plaid Cymru minority government"
+   },
+   "agenda": [
+    "Health and waiting times",
+    "Education",
+    "Economic development and jobs"
+   ],
+   "biz": [
+    {
+     "title": "NHS Wales digital"
+    },
+    {
+     "title": "Celtic Sea offshore wind supply chain"
+    }
+   ],
+   "needs": [
+    "Health",
+    "Transport",
+    "Energy"
+   ],
+   "watch": [
+    "Minority budget passage",
+    "Effect of Reform UK's rise"
+   ]
+  },
+  "source_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+  "source_blob": "45e220160b6fb3c8e40fe75e76f7cade3c400985",
+  "scope": "TRANSLATION_OF_EXISTING_BRIEF_NOT_NEW_RESEARCH"
+ },
+ "translation": {
+  "summary": "Pemerintahan devolusi di Britania Raya. Pada Mei 2026, Plaid Cymru menjadi partai terbesar (43 kursi), Reform UK melonjak menjadi 34 kursi, dan Partai Buruh turun menjadi 9 kursi. Rhun ap Iorwerth memimpin pemerintahan minoritas.",
+  "leader": "Menteri Pertama Rhun ap Iorwerth (Plaid Cymru, terpilih pada 12 Mei 2026)",
+  "status": {
+   "capital": "Cardiff",
+   "established": "Devolusi pada 1999",
+   "law": "Undang-Undang Pemerintahan Wales 2006 dan Undang-Undang Wales 2017",
+   "government": "Sistem parlementer: Menteri Pertama dan Senedd (96 kursi)",
+   "powers": [
+    "Kesehatan, pendidikan, transportasi, dan pembangunan ekonomi",
+    "Beberapa jenis pajak"
+   ],
+   "reserved": [
+    "Pertahanan",
+    "Urusan luar negeri",
+    "Mata uang"
+   ],
+   "next": "Anggaran pertama pemerintahan minoritas Plaid Cymru"
+  },
+  "agenda": [
+   "Kesehatan dan waktu tunggu",
+   "Pendidikan",
+   "Pembangunan ekonomi dan lapangan kerja"
+  ],
+  "biz": [
+   {
+    "title": "Digitalisasi NHS Wales"
+   },
+   {
+    "title": "Rantai pasok energi angin lepas pantai Laut Keltik"
+   }
+  ],
+  "needs": [
+   "Kesehatan",
+   "Transportasi",
+   "Energi"
+  ],
+  "watch": [
+   "Pengesahan anggaran pemerintah minoritas",
+   "Dampak kebangkitan Reform UK"
+  ]
+ }
+}

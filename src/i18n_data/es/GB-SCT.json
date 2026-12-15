@@ -1,0 +1,93 @@
+{
+ "_wmm_pin": {
+  "iso": "GB-SCT",
+  "updated": "2026-11-14",
+  "en": {
+   "summary": "A devolved UK government. After the May 2026 election the SNP's John Swinney was re-elected First Minister, and pro-independence MSPs are at a record high.",
+   "leader": "First Minister John Swinney (SNP)",
+   "status": {
+    "capital": "Edinburgh",
+    "established": "Devolution in 1999 (Scotland Act 1998)",
+    "law": "Scotland Acts 1998 and 2016",
+    "government": "Parliamentary — First Minister and Scottish Parliament",
+    "powers": [
+     "Health, education, justice, local government",
+     "Some income tax and welfare"
+    ],
+    "reserved": [
+     "Defence",
+     "Foreign affairs",
+     "Currency and macroeconomy"
+    ],
+    "next": "Record pro-independence MSPs — possible referendum demand"
+   },
+   "agenda": [
+    "NHS waiting times",
+    "Energy transition (offshore wind, hydrogen)",
+    "Independence debate"
+   ],
+   "biz": [
+    {
+     "title": "Offshore wind supply chain"
+    },
+    {
+     "title": "NHS digital and telehealth"
+    }
+   ],
+   "needs": [
+    "Energy transition",
+    "Health",
+    "Housing"
+   ],
+   "watch": [
+    "Referendum demands",
+    "Relations with Westminster"
+   ]
+  },
+  "source_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+  "source_blob": "40d042a76123d64c2dc2aba49b8cce75e4db735d",
+  "scope": "TRANSLATION_OF_EXISTING_BRIEF_NOT_NEW_RESEARCH"
+ },
+ "translation": {
+  "summary": "Gobierno descentralizado del Reino Unido. Tras las elecciones de mayo de 2026, John Swinney, del SNP, fue reelegido ministro principal y los diputados escoceses favorables a la independencia alcanzaron un máximo histórico.",
+  "leader": "Ministro principal John Swinney (SNP)",
+  "status": {
+   "capital": "Edinburgh",
+   "established": "Descentralización en 1999 (Ley de Escocia de 1998)",
+   "law": "Leyes de Escocia de 1998 y 2016",
+   "government": "Sistema parlamentario: ministro principal y Parlamento escocés",
+   "powers": [
+    "Sanidad, educación, justicia y administración local",
+    "Parte del impuesto sobre la renta y de las prestaciones sociales"
+   ],
+   "reserved": [
+    "Defensa",
+    "Asuntos exteriores",
+    "Moneda y macroeconomía"
+   ],
+   "next": "Número récord de diputados independentistas: posible demanda de referéndum"
+  },
+  "agenda": [
+   "Tiempos de espera del NHS",
+   "Transición energética (eólica marina e hidrógeno)",
+   "Debate sobre la independencia"
+  ],
+  "biz": [
+   {
+    "title": "Cadena de suministro de energía eólica marina"
+   },
+   {
+    "title": "Digitalización del NHS y telesalud"
+   }
+  ],
+  "needs": [
+   "Transición energética",
+   "Sanidad",
+   "Vivienda"
+  ],
+  "watch": [
+   "Demandas de referéndum",
+   "Relaciones con Westminster"
+  ]
+ }
+}

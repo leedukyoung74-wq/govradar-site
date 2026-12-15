@@ -1,0 +1,93 @@
+{
+ "_wmm_pin": {
+  "iso": "GB-WLS",
+  "updated": "2026-11-14",
+  "en": {
+   "summary": "A devolved UK government. In May 2026 Plaid Cymru became the largest party (43 seats), Reform UK surged to 34 and Labour fell to 9. Rhun ap Iorwerth leads a minority government.",
+   "leader": "First Minister Rhun ap Iorwerth (Plaid Cymru, elected 12 May 2026)",
+   "status": {
+    "capital": "Cardiff",
+    "established": "Devolution in 1999",
+    "law": "Government of Wales Act 2006 and Wales Act 2017",
+    "government": "Parliamentary — First Minister and Senedd (96 seats)",
+    "powers": [
+     "Health, education, transport, economic development",
+     "Some taxes"
+    ],
+    "reserved": [
+     "Defence",
+     "Foreign affairs",
+     "Currency"
+    ],
+    "next": "First budget of the Plaid Cymru minority government"
+   },
+   "agenda": [
+    "Health and waiting times",
+    "Education",
+    "Economic development and jobs"
+   ],
+   "biz": [
+    {
+     "title": "NHS Wales digital"
+    },
+    {
+     "title": "Celtic Sea offshore wind supply chain"
+    }
+   ],
+   "needs": [
+    "Health",
+    "Transport",
+    "Energy"
+   ],
+   "watch": [
+    "Minority budget passage",
+    "Effect of Reform UK's rise"
+   ]
+  },
+  "source_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+  "source_blob": "45e220160b6fb3c8e40fe75e76f7cade3c400985",
+  "scope": "TRANSLATION_OF_EXISTING_BRIEF_NOT_NEW_RESEARCH"
+ },
+ "translation": {
+  "summary": "حكومة مفوضة الصلاحيات ضمن المملكة المتحدة. في مايو 2026، أصبح حزب بلايد كامري أكبر الأحزاب (43 مقعداً)، وارتفع حزب ريفورم يو كيه إلى 34 مقعداً، وتراجع حزب العمال إلى 9 مقاعد. ويقود رون أب يورويرث حكومة أقلية.",
+  "leader": "الوزير الأول رون أب يورويرث (بلايد كامري، انتُخب في 12 مايو 2026)",
+  "status": {
+   "capital": "Cardiff",
+   "established": "تفويض الصلاحيات عام 1999",
+   "law": "قانون حكومة ويلز لعام 2006 وقانون ويلز لعام 2017",
+   "government": "نظام برلماني: الوزير الأول وبرلمان سينيد (96 مقعداً)",
+   "powers": [
+    "الصحة والتعليم والنقل والتنمية الاقتصادية",
+    "بعض الضرائب"
+   ],
+   "reserved": [
+    "الدفاع",
+    "الشؤون الخارجية",
+    "العملة"
+   ],
+   "next": "الميزانية الأولى لحكومة الأقلية التي يقودها بلايد كامري"
+  },
+  "agenda": [
+   "الصحة ومدد الانتظار",
+   "التعليم",
+   "التنمية الاقتصادية وفرص العمل"
+  ],
+  "biz": [
+   {
+    "title": "رقمنة الخدمات الصحية الوطنية في ويلز"
+   },
+   {
+    "title": "سلسلة توريد طاقة الرياح البحرية في بحر سلتيك"
+   }
+  ],
+  "needs": [
+   "الصحة",
+   "النقل",
+   "الطاقة"
+  ],
+  "watch": [
+   "إقرار ميزانية حكومة الأقلية",
+   "أثر صعود حزب ريفورم يو كيه"
+  ]
+ }
+}

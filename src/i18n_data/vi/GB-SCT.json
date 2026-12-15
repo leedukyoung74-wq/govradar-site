@@ -1,0 +1,93 @@
+{
+ "_wmm_pin": {
+  "iso": "GB-SCT",
+  "updated": "2026-11-14",
+  "en": {
+   "summary": "A devolved UK government. After the May 2026 election the SNP's John Swinney was re-elected First Minister, and pro-independence MSPs are at a record high.",
+   "leader": "First Minister John Swinney (SNP)",
+   "status": {
+    "capital": "Edinburgh",
+    "established": "Devolution in 1999 (Scotland Act 1998)",
+    "law": "Scotland Acts 1998 and 2016",
+    "government": "Parliamentary — First Minister and Scottish Parliament",
+    "powers": [
+     "Health, education, justice, local government",
+     "Some income tax and welfare"
+    ],
+    "reserved": [
+     "Defence",
+     "Foreign affairs",
+     "Currency and macroeconomy"
+    ],
+    "next": "Record pro-independence MSPs — possible referendum demand"
+   },
+   "agenda": [
+    "NHS waiting times",
+    "Energy transition (offshore wind, hydrogen)",
+    "Independence debate"
+   ],
+   "biz": [
+    {
+     "title": "Offshore wind supply chain"
+    },
+    {
+     "title": "NHS digital and telehealth"
+    }
+   ],
+   "needs": [
+    "Energy transition",
+    "Health",
+    "Housing"
+   ],
+   "watch": [
+    "Referendum demands",
+    "Relations with Westminster"
+   ]
+  },
+  "source_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+  "source_blob": "40d042a76123d64c2dc2aba49b8cce75e4db735d",
+  "scope": "TRANSLATION_OF_EXISTING_BRIEF_NOT_NEW_RESEARCH"
+ },
+ "translation": {
+  "summary": "Chính quyền được phân quyền thuộc Vương quốc Anh. Sau cuộc bầu cử tháng 5 năm 2026, John Swinney của SNP được bầu lại làm Thủ hiến, và số nghị sĩ Scotland ủng hộ độc lập đạt mức kỷ lục.",
+  "leader": "Thủ hiến John Swinney (SNP)",
+  "status": {
+   "capital": "Edinburgh",
+   "established": "Phân quyền năm 1999 (Đạo luật Scotland năm 1998)",
+   "law": "Các đạo luật Scotland năm 1998 và 2016",
+   "government": "Chế độ nghị viện: Thủ hiến và Nghị viện Scotland",
+   "powers": [
+    "Y tế, giáo dục, tư pháp và chính quyền địa phương",
+    "Một phần thuế thu nhập và phúc lợi xã hội"
+   ],
+   "reserved": [
+    "Quốc phòng",
+    "Đối ngoại",
+    "Tiền tệ và kinh tế vĩ mô"
+   ],
+   "next": "Số nghị sĩ ủng hộ độc lập đạt kỷ lục — có thể có yêu cầu trưng cầu dân ý"
+  },
+  "agenda": [
+   "Thời gian chờ của NHS",
+   "Chuyển dịch năng lượng (điện gió ngoài khơi và hydro)",
+   "Tranh luận về độc lập"
+  ],
+  "biz": [
+   {
+    "title": "Chuỗi cung ứng điện gió ngoài khơi"
+   },
+   {
+    "title": "Số hóa NHS và chăm sóc sức khỏe từ xa"
+   }
+  ],
+  "needs": [
+   "Chuyển dịch năng lượng",
+   "Y tế",
+   "Nhà ở"
+  ],
+  "watch": [
+   "Yêu cầu trưng cầu dân ý",
+   "Quan hệ với Westminster"
+  ]
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "_wmm_pin": {
+  "iso": "GB-SCT",
+  "updated": "2026-11-14",
+  "en": {
+   "summary": "A devolved UK government. After the May 2026 election the SNP's John Swinney was re-elected First Minister, and pro-independence MSPs are at a record high.",
+   "leader": "First Minister John Swinney (SNP)",
+   "status": {
+    "capital": "Edinburgh",
+    "established": "Devolution in 1999 (Scotland Act 1998)",
+    "law": "Scotland Acts 1998 and 2016",
+    "government": "Parliamentary — First Minister and Scottish Parliament",
+    "powers": [
+     "Health, education, justice, local government",
+     "Some income tax and welfare"
+    ],
+    "reserved": [
+     "Defence",
+     "Foreign affairs",
+     "Currency and macroeconomy"
+    ],
+    "next": "Record pro-independence MSPs — possible referendum demand"
+   },
+   "agenda": [
+    "NHS waiting times",
+    "Energy transition (offshore wind, hydrogen)",
+    "Independence debate"
+   ],
+   "biz": [
+    {
+     "title": "Offshore wind supply chain"
+    },
+    {
+     "title": "NHS digital and telehealth"
+    }
+   ],
+   "needs": [
+    "Energy transition",
+    "Health",
+    "Housing"
+   ],
+   "watch": [
+    "Referendum demands",
+    "Relations with Westminster"
+   ]
+  },
+  "source_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+  "source_blob": "40d042a76123d64c2dc2aba49b8cce75e4db735d",
+  "scope": "TRANSLATION_OF_EXISTING_BRIEF_NOT_NEW_RESEARCH"
+ },
+ "translation": {
+  "summary": "حكومة مفوضة الصلاحيات ضمن المملكة المتحدة. بعد انتخابات مايو 2026، أعيد انتخاب جون سويني من الحزب الوطني الاسكتلندي وزيراً أول، وبلغ عدد أعضاء البرلمان الاسكتلندي المؤيدين للاستقلال مستوى قياسياً.",
+  "leader": "الوزير الأول جون سويني (الحزب الوطني الاسكتلندي)",
+  "status": {
+   "capital": "Edinburgh",
+   "established": "تفويض الصلاحيات عام 1999 (قانون اسكتلندا لعام 1998)",
+   "law": "قانونا اسكتلندا لعامي 1998 و2016",
+   "government": "نظام برلماني: الوزير الأول والبرلمان الاسكتلندي",
+   "powers": [
+    "الصحة والتعليم والعدل والحكم المحلي",
+    "بعض صلاحيات ضريبة الدخل والرعاية الاجتماعية"
+   ],
+   "reserved": [
+    "الدفاع",
+    "الشؤون الخارجية",
+    "العملة والاقتصاد الكلي"
+   ],
+   "next": "عدد قياسي من النواب المؤيدين للاستقلال؛ احتمال المطالبة باستفتاء"
+  },
+  "agenda": [
+   "مدد الانتظار في هيئة الخدمات الصحية الوطنية",
+   "التحول في مجال الطاقة (الرياح البحرية والهيدروجين)",
+   "النقاش حول الاستقلال"
+  ],
+  "biz": [
+   {
+    "title": "سلسلة توريد طاقة الرياح البحرية"
+   },
+   {
+    "title": "رقمنة الخدمات الصحية الوطنية والرعاية الصحية عن بُعد"
+   }
+  ],
+  "needs": [
+   "التحول في مجال الطاقة",
+   "الصحة",
+   "الإسكان"
+  ],
+  "watch": [
+   "المطالب بإجراء استفتاء",
+   "العلاقات مع وستمنستر"
+  ]
+ }
+}

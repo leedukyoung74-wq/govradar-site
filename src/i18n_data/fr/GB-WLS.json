@@ -1,0 +1,93 @@
+{
+ "_wmm_pin": {
+  "iso": "GB-WLS",
+  "updated": "2026-11-14",
+  "en": {
+   "summary": "A devolved UK government. In May 2026 Plaid Cymru became the largest party (43 seats), Reform UK surged to 34 and Labour fell to 9. Rhun ap Iorwerth leads a minority government.",
+   "leader": "First Minister Rhun ap Iorwerth (Plaid Cymru, elected 12 May 2026)",
+   "status": {
+    "capital": "Cardiff",
+    "established": "Devolution in 1999",
+    "law": "Government of Wales Act 2006 and Wales Act 2017",
+    "government": "Parliamentary — First Minister and Senedd (96 seats)",
+    "powers": [
+     "Health, education, transport, economic development",
+     "Some taxes"
+    ],
+    "reserved": [
+     "Defence",
+     "Foreign affairs",
+     "Currency"
+    ],
+    "next": "First budget of the Plaid Cymru minority government"
+   },
+   "agenda": [
+    "Health and waiting times",
+    "Education",
+    "Economic development and jobs"
+   ],
+   "biz": [
+    {
+     "title": "NHS Wales digital"
+    },
+    {
+     "title": "Celtic Sea offshore wind supply chain"
+    }
+   ],
+   "needs": [
+    "Health",
+    "Transport",
+    "Energy"
+   ],
+   "watch": [
+    "Minority budget passage",
+    "Effect of Reform UK's rise"
+   ]
+  },
+  "source_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+  "source_blob": "45e220160b6fb3c8e40fe75e76f7cade3c400985",
+  "scope": "TRANSLATION_OF_EXISTING_BRIEF_NOT_NEW_RESEARCH"
+ },
+ "translation": {
+  "summary": "Gouvernement décentralisé du Royaume-Uni. En mai 2026, Plaid Cymru est devenu le premier parti (43 sièges), Reform UK a progressé à 34 sièges et le Parti travailliste est tombé à 9. Rhun ap Iorwerth dirige un gouvernement minoritaire.",
+  "leader": "Premier ministre Rhun ap Iorwerth (Plaid Cymru, élu le 12 mai 2026)",
+  "status": {
+   "capital": "Cardiff",
+   "established": "Dévolution en 1999",
+   "law": "Loi de 2006 sur le gouvernement du pays de Galles et loi de 2017 sur le pays de Galles",
+   "government": "Régime parlementaire : Premier ministre et Senedd (96 sièges)",
+   "powers": [
+    "Santé, éducation, transports et développement économique",
+    "Certains impôts"
+   ],
+   "reserved": [
+    "Défense",
+    "Affaires étrangères",
+    "Monnaie"
+   ],
+   "next": "Premier budget du gouvernement minoritaire de Plaid Cymru"
+  },
+  "agenda": [
+   "Santé et délais d’attente",
+   "Éducation",
+   "Développement économique et emploi"
+  ],
+  "biz": [
+   {
+    "title": "Numérisation du NHS gallois"
+   },
+   {
+    "title": "Chaîne d’approvisionnement de l’éolien en mer Celtique"
+   }
+  ],
+  "needs": [
+   "Santé",
+   "Transports",
+   "Énergie"
+  ],
+  "watch": [
+   "Adoption du budget du gouvernement minoritaire",
+   "Effet de la progression de Reform UK"
+  ]
+ }
+}
