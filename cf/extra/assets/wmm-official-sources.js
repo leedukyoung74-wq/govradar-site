@@ -103,10 +103,12 @@
       rows=current.slice(0,8);
       n.stats.textContent=okay ? (I.nwsLive+": "+current.length+" / "+d.items.length) : I.unavailable;
     } else {
-      rows=d.items.slice(0,8);
+      // Count the same valid records that will actually be rendered (max 8).
+      rows=d.items.filter(function(item){return item && typeof item==="object" && !Array.isArray(item) && typeof item.cve==="string" && /^CVE-\d{4}-\d{4,}$/i.test(item.cve);}).slice(0,8);
+      var total=d.total_vulnerabilities;
       n.stats.textContent=I.total+": "+
-        (Number.isFinite(Number(d.total_vulnerabilities)) ? Number(d.total_vulnerabilities).toLocaleString(ko?"ko-KR":"en-US") : "—")+
-        " · "+I.item+": "+Math.min(d.items.length,100);
+        (Number.isSafeInteger(total) && total>=d.items.length ? total.toLocaleString(ko?"ko-KR":"en-US") : "—")+
+        " · "+I.item+": "+rows.length;
     }
     if(!h.last_ok){return;}
     // Stale NWS alerts cannot be displayed under an 'active warnings' heading.
@@ -139,6 +141,28 @@
       return r.json();
     }).then(function(d){s.lastData=d;render(type,d);}).catch(function(){s.lastData=null;renderFail(type);});
   }
+
+  // Official reference links only. These eight internal collectors have not been
+  // approved for public data redistribution. No client-side cross-origin probes.
+  function regionalReferences(){
+    var entries=[["ea","GB-ENG","영국 환경청 · 잉글랜드 홍수","Environment Agency · England flood warnings","https://environment.data.gov.uk/flood-monitoring/doc/reference","weather"],["jma","JP","일본 기상청 · 공식 방재 속보","JMA · official disaster bulletins","https://www.data.jma.go.jp/developer/xml/feed/extra.xml","weather"],["hko","HK","홍콩 천문대 · 기상경보","Hong Kong Observatory · weather warnings","https://data.gov.hk/en-data/dataset/hk-hko-rss-weather-warning-summary","weather"],["geonet","NZ","뉴질랜드 GeoNet · 지진","GeoNet · New Zealand earthquakes","https://api.geonet.org.nz/","weather"],["uk","GB","영국 Met Office · 기상경보","Met Office · UK weather warnings","https://www.metoffice.gov.uk/public/data/PWSCache/WarningsRSS/Region/UK","weather"],["ca","CA-TOR","캐나다 ECCC · 토론토 지역 기상","ECCC · Toronto regional weather","https://weather.gc.ca/rss/battleboard/on61_e.xml","weather"],["cert_eu","EU","유럽 CERT-EU · 보안 권고","CERT-EU · security advisories","https://cert.europa.eu/publications/security-advisories-rss","cyber"],["acsc_au","AU","호주 ACSC · 보안 권고","ACSC · Australian security advisories","https://www.cyber.gov.au/rss/alerts","cyber"]];
+    var card=el("article","wmm-of-card");
+    card.id="wmm-regional-references";
+    card.appendChild(el("h3","wmm-of-title",ko?"지역별 공식 정보원 · 8개":"Regional official sources · 8"));
+    card.appendChild(el("p","wmm-of-note",ko?"원문 연결만 제공 · GOV RADAR 자동 데이터 게시 미검증. 지역 범위에 유의하세요.":"Official links only · automated GOV RADAR publication not verified. Check geographic scope."));
+    var list=el("ul","wmm-of-list");
+    entries.sort(function(a,b){return Number((b[5]==="cyber")===cyber)-Number((a[5]==="cyber")===cyber);});
+    entries.forEach(function(row){
+      var li=el("li","wmm-of-item");
+      var a=el("a","",row[ko?2:3]);a.href=row[4];a.target="_blank";a.rel="noopener noreferrer";
+      li.appendChild(a);
+      li.appendChild(el("small","",row[1]+" · "+(ko?"공식 원문 링크":"Official reference link")));
+      list.appendChild(li);
+    });
+    card.appendChild(list);
+    return card;
+  }
+
   function init(){
     if(document.getElementById("wmm-official-sources"))return;
     var hero=document.querySelector("section.hero");
@@ -156,6 +180,7 @@
     var order=cyber?["cisa","nws"]:["nws","cisa"];
     order.forEach(function(type){grid.appendChild(createPanel(type));});
     section.appendChild(grid);
+    section.appendChild(regionalReferences());
     if(hero)hero.insertAdjacentElement("afterend",section);
     else alt.parentNode.insertBefore(section,alt);
     order.forEach(fetchOne);

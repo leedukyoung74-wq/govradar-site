@@ -2,6 +2,7 @@ import base64
 import json
 from pathlib import Path
 import os
+os.environ["WMM_PRIVATE_VAULT"] = "1"   # tests write only to temp folders (P0 guard opt-in)
 import sys
 import tempfile
 import unittest

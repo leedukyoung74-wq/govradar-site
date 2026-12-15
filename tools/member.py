@@ -68,6 +68,8 @@ def _wrap(K, code):
 
 
 def write_keys():
+    if os.environ.get("WMM_PRIVATE_VAULT") != "1":   # P0 보안(2026-12-05): 공개 data 브랜치용 회원 암호문·열쇠 생성 차단
+        raise SystemExit("STOP: public member key/vault write disabled (P0 security)")
     K = _master(); today = datetime.date.today().isoformat(); keys = {}
     for email, m in _members().items():
         if m["exp"] >= today:
@@ -79,6 +81,8 @@ def write_keys():
 
 
 def encrypt():
+    if os.environ.get("WMM_PRIVATE_VAULT") != "1":   # P0 보안(2026-12-05): 공개 data 브랜치용 회원 암호문·열쇠 생성 차단
+        raise SystemExit("STOP: public member key/vault write disabled (P0 security)")
     K = AESGCM(_master()); n = 0
     src = os.path.join(PRIV, "m")
     for L in sorted(os.listdir(src)):
