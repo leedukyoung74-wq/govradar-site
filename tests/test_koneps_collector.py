@@ -71,5 +71,33 @@ class Koneps(unittest.TestCase):
         self.assertNotIn("abc123secret", FM.mask("x?serviceKey=abc123secret&y=1 abc123secret"))
 
 
+    def test_numeric_order_with_unpadded_revisions(self):
+        got = self.run_with({"Servc": page([row("B1", "9"), row("B1", "10")])})
+        self.assertEqual([x["sid"] for x in got], ["B1-10"])
+
+    def test_latest_closed_does_not_restore_old_revision(self):
+        got = self.run_with({"Servc": page([row("B1", "1"), row("B1", "2", dl=PAST + " 10:00")])})
+        self.assertEqual(got, [])
+        self.assertIn("B1", FM.KONEPS_OBSERVED)
+
+    def test_latest_small_does_not_restore_old_revision(self):
+        got = self.run_with({"Thng": page([row("B1", "1"), row("B1", "2", amt="1")])})
+        self.assertEqual(got, [])
+
+    def test_conflicting_revision_withheld(self):
+        got = self.run_with({"Thng": page([row("B1", "2"), row("B1", "2", amt="950000000")])})
+        self.assertEqual(got, [])
+        self.assertTrue(FM.STATS["KONEPS (Korea)"]["coverage_partial"])
+
+    def test_nonofficial_url_withheld(self):
+        got = self.run_with({"Thng": page([row("B1", url="https://www.g2b.go.kr.example.invalid/x")])})
+        self.assertEqual(got, [])
+
+    def test_missing_order_does_not_restore_prior_revision(self):
+        got = self.run_with({"Thng": page([row("B1", "1"), row("B1", "")])})
+        self.assertEqual(got, [])
+        self.assertIn("B1", FM.KONEPS_OBSERVED)
+
+
 if __name__ == "__main__":
     unittest.main()

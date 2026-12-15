@@ -597,32 +597,26 @@ def koneps_envelope(text):
 KONEPS_MIN_KRW = 500_000_000   # 국내 물품·용역·공사는 추정가격/배정예산 5억 원 이상만(글로벌 레이더 규모 기준), 외자는 전부
 
 
+import koneps_revision_guard as KG
+KONEPS_OBSERVED = set()
+
+
 def koneps_deadline(raw):
-    """'2026-12-10 10:00(:00)' (KST, offset not published) -> '2026-12-10T10:00:00+09:00'. Bad value -> ''."""
-    m = re.match(r"(\d{4})-?(\d{2})-?(\d{2})[ T]?(\d{2}):?(\d{2})(?::?(\d{2}))?", str(raw or "").strip())
-    if not m: return ""
-    try:
-        at = datetime.datetime(int(m[1]), int(m[2]), int(m[3]), int(m[4]), int(m[5]), int(m[6] or 0))
-    except ValueError:
-        return ""
-    return at.strftime("%Y-%m-%dT%H:%M:%S") + "+09:00"
+    return KG.deadline(raw)
 
 
 def koneps_amount(row):
-    best = 0
-    for k in ("presmptPrce", "asignBdgtAmt"):
-        try: best = max(best, int(float(str(row.get(k) or "0").replace(",", ""))))
-        except ValueError: pass
-    return best
+    return KG.amount(row)
 
 
 def koneps_item(cat, row):
     """One official G2B notice row -> GOV RADAR item, or (None, reason)."""
     S = "KONEPS (Korea)"
-    no, ordv = str(row.get("bidNtceNo") or "").strip(), str(row.get("bidNtceOrd") or "").strip() or "000"
+    no, ordv = str(row.get("bidNtceNo") or "").strip(), str(row.get("bidNtceOrd") if row.get("bidNtceOrd") is not None else "").strip()
     url = str(row.get("bidNtceDtlUrl") or "").strip()
     if not no: return None, "missing-id"
-    if not url.startswith("https://") and not url.startswith("http://"): return None, "missing-official-url"
+    if KG.revision(ordv) is None: return None, "bad-order"
+    if not KG.official_url(url): return None, "missing-official-url"
     dl = koneps_deadline(row.get("bidClseDt"))
     if not dl: return None, "bad-deadline"
     amt = koneps_amount(row)
@@ -640,6 +634,7 @@ def koneps(today=None, fetch=None):
     - 같은 공고번호는 가장 높은 차수만 남김. 마감 경과·마감일 오류·원문 링크 없음은 제외(사유별 집계)."""
     import time
     S = "KONEPS (Korea)"; key = os.environ.get("KONEPS_KEY")
+    KONEPS_OBSERVED.clear()
     if not key:
         stat(S)["skipped"] = True; stat(S)["notes"].append("not_configured:KONEPS_KEY"); return []
     today = today or datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date()
@@ -647,7 +642,9 @@ def koneps(today=None, fetch=None):
     fetch = fetch or (lambda url: _get(S, url, tries=2, timeout=60))
     import threading
     from concurrent.futures import ThreadPoolExecutor
-    best, totals, deadline_at = {}, {}, time.monotonic() + KONEPS_TIME_BUDGET
+    index = KG.RevisionIndex()
+    index.observed = KONEPS_OBSERVED
+    totals, deadline_at = {}, time.monotonic() + KONEPS_TIME_BUDGET
     lock = threading.Lock()
     # 조회기간은 3일 단위로 나눔(공식 API 범위 제한 대비, 3일 창은 2026-12-05 실호출로 확인). 4개 분야는 병렬(분야당 1개 연결).
     chunks, d = [], start
@@ -686,23 +683,25 @@ def koneps(today=None, fetch=None):
                     if page == 1: totals[cat] = totals.get(cat, 0) + total
                     stat(S)["raw"] += len(rows)
                     for row in rows:
-                        x, why = koneps_item(cat, row)
-                        if not x: drop(S, why); continue
-                        if not still_open(x["deadline_at"]): drop(S, "closed"); continue
-                        no = x["sid"].rsplit("-", 1)[0]
-                        old = best.get(no)
-                        if old and old["sid"] >= x["sid"]: drop(S, "older-order"); continue
-                        if old: drop(S, "older-order")
-                        best[no] = x
+                        why = index.add(cat, row)
+                        if why: drop(S, why)
+                        if why in ("missing-id", "bad-order", "conflicting-order"):
+                            stat(S)["coverage_partial"] = True
                 page += 1
 
     with ThreadPoolExecutor(max_workers=len(KONEPS_OPS)) as ex:
         for f in [ex.submit(one_category, c, o) for c, o in KONEPS_OPS.items()]:
             f.result()
+    best = []
+    for cat, row in index.selected():
+        x, why = koneps_item(cat, row)
+        if not x: drop(S, why); continue
+        if not still_open(x["deadline_at"]): drop(S, "closed"); continue
+        best.append(x)
     stat(S)["upstream_totals"] = totals
     stat(S)["notes"].append("query_window=" + start.isoformat() + ".." + today.isoformat() +
                             "; upstream_total=" + str(sum(totals.values())) + "; kept_after_filters=" + str(len(best)))
-    return list(best.values())
+    return best
 
 
 def sam():

@@ -10,6 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, ROOT)
 from reporting_clock import reporting_day, utc_source_day
 from tender_stale_guard import carry_since, allow_urgent
+import koneps_revision_guard as KG
 OUT = os.path.join(ROOT, "data_branch", "feeds", "tenders.json")
 # Upstream official API windows stay on UTC. Korean user-facing 'new today'
 # and urgent date labels use KST to match the advertised 06:10 KST schedule.
@@ -208,6 +209,9 @@ def carry(nm_, got, state, prev, now, stamp, lookup, budget):
     norm = lambda t: re.sub(r"\W+", " ", str(t or "").lower()).strip()[:40]
     candidates = (x for x in prev.values()
                   if x.get("source") == nm_ and _key(x) not in have and x.get("url") not in have)
+    if nm_ == KG.SOURCE:
+        import feed_more as FM
+        candidates = (x for x in candidates if KG.allow_prior(x, FM.KONEPS_OBSERVED))
     for x in sorted(candidates, key=verification_order):
         if not DL.is_open(x, now): c["dropped_closed"] += 1; continue
         x = dict(x); r = None
@@ -279,6 +283,12 @@ def main():
         nm_ = SRC_NAME[src.__name__]
         try: got = src()
         except Exception as ex: got = []; FM.stat(nm_)["failed"] += 1; FM.stat(nm_)["notes"].append(FM.mask(f"crashed: {type(ex).__name__}: {ex}")[:160])
+        if nm_ == KG.SOURCE:
+            safe = KG.reject_cached_regression(got, prev.values())
+            if len(safe) != len(got):
+                FM.stat(nm_)["coverage_partial"] = True
+                FM.stat(nm_)["notes"].append("older_than_cached_revision_withheld")
+                got = safe
         state = classify_state(FM.stat(nm_))
         for x in got:   # seen in today's official search = verified now
             x["last_verified_at"] = stamp; x["verify"] = "search"
