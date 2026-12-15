@@ -49,6 +49,9 @@ class GuardTests(unittest.TestCase):
     def test_bad_urls(self):
         for u in ['http://g2b.go.kr/x','https://g2b.go.kr.evil/x','https://other.example/x','https://user@g2b.go.kr/x','https://g2b.go.kr:444/x','https://g2b.go.kr/ x','https://g2b.go.kr\\x']:
             self.assertFalse(official_url(u),u)
+    def test_fragment_rejected_to_match_public_audit(self):
+        self.assertFalse(official_url('https://www.g2b.go.kr/notice#fragment'))
+
     def test_deadline(self):
         self.assertEqual(deadline('2027-01-01 10:30:00'),'2027-01-01T10:30:00+09:00');self.assertEqual(deadline('202701011030'),'2027-01-01T10:30:00+09:00')
     def test_invalid_deadline(self):

@@ -51,7 +51,7 @@ def official_url(raw):
     try:
         p = urlsplit(raw)
         host = p.hostname or ''
-        return p.scheme == 'https' and p.username is None and p.password is None and p.port in (None, 443) and (host == 'g2b.go.kr' or host.endswith('.g2b.go.kr'))
+        return p.scheme == 'https' and p.username is None and p.password is None and p.port in (None, 443) and not p.fragment and (host == 'g2b.go.kr' or host.endswith('.g2b.go.kr'))
     except ValueError:
         return False
 

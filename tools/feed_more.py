@@ -599,6 +599,7 @@ KONEPS_MIN_KRW = 500_000_000   # 국내 물품·용역·공사는 추정가격/�
 
 import koneps_revision_guard as KG
 import koneps_provider_hold as KH
+import koneps_run_guard as RG
 KONEPS_OBSERVED = set()
 
 
@@ -637,6 +638,13 @@ def koneps(today=None, fetch=None):
     st = stat(S)
     if not key:
         st["skipped"] = True; st["notes"].append("not_configured:KONEPS_KEY"); return []
+    # Only the production caller with a durable reservation may use real transport.
+    # Injected test transport stays available for offline fixtures.
+    if fetch is None and not RG.authorized_token(os.environ):
+        st["skipped"] = True
+        st["guard_hold"] = "not_reserved"
+        st["notes"].append("durable_guard_not_reserved_no_request")
+        return []
     today = today or datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date()
     start = today - datetime.timedelta(days=KONEPS_WINDOW_DAYS - 1)
     index = KG.RevisionIndex()

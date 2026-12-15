@@ -99,5 +99,16 @@ class Koneps(unittest.TestCase):
         self.assertIn("B1", FM.KONEPS_OBSERVED)
 
 
+class DirectTransportGuardTests(unittest.TestCase):
+    def test_direct_real_transport_without_reservation_makes_no_request(self):
+        from unittest.mock import patch
+        with patch.dict(os.environ, {"KONEPS_KEY":"offline-fake"}, clear=True):
+            FM.STATS.clear()
+            with patch.object(FM, "_get", side_effect=AssertionError("network forbidden")) as get:
+                self.assertEqual(FM.koneps(), [])
+                get.assert_not_called()
+                self.assertEqual(FM.STATS["KONEPS (Korea)"]["guard_hold"],"not_reserved")
+            FM.STATS.clear()
+
 if __name__ == "__main__":
     unittest.main()
