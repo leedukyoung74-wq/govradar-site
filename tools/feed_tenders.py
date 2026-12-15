@@ -11,6 +11,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.ins
 from reporting_clock import reporting_day, utc_source_day
 from tender_stale_guard import carry_since, allow_urgent
 import koneps_revision_guard as KG
+import koneps_provider_hold as KH
 OUT = os.path.join(ROOT, "data_branch", "feeds", "tenders.json")
 # Upstream official API windows stay on UTC. Korean user-facing 'new today'
 # and urgent date labels use KST to match the advertised 06:10 KST schedule.
@@ -267,8 +268,12 @@ def main():
         except Exception: prev = {}
     now = datetime.datetime.now(datetime.timezone.utc); stamp = now.strftime("%Y-%m-%dT%H:%MZ")
     stp = os.path.join(os.path.dirname(OUT), "sources_status.json")
-    try: status = json.load(open(stp, encoding="utf8"))
-    except Exception: status = {}
+    try:
+        status = json.load(open(stp, encoding="utf8"))
+        status_read_ok = isinstance(status, dict)
+    except Exception:
+        status, status_read_ok = {}, False
+    if not status_read_ok: status = {}
     groups = []
     import verify_samples as VS
     import time as _clock
@@ -281,8 +286,15 @@ def main():
     # FM.canada is written and tested but not run: canadabuys.canada.ca robots.txt disallows all agents except search engines
     for index, src in enumerate(sources):
         nm_ = SRC_NAME[src.__name__]
-        try: got = src()
-        except Exception as ex: got = []; FM.stat(nm_)["failed"] += 1; FM.stat(nm_)["notes"].append(FM.mask(f"crashed: {type(ex).__name__}: {ex}")[:160])
+        hold = KH.previous_hold(status, status_read_ok) if nm_ == KH.SOURCE else ""
+        if hold:
+            FM.KONEPS_OBSERVED.clear()
+            FM.stat(nm_).update(skipped=True, provider_hold=hold)
+            FM.stat(nm_)["notes"].append("provider_hold_no_request")
+            got = []
+        else:
+            try: got = src()
+            except Exception as ex: got = []; FM.stat(nm_)["failed"] += 1; FM.stat(nm_)["notes"].append(FM.mask(f"crashed: {type(ex).__name__}: {ex}")[:160])
         if nm_ == KG.SOURCE:
             safe = KG.reject_cached_regression(got, prev.values())
             if len(safe) != len(got):
@@ -293,6 +305,8 @@ def main():
         for x in got:   # seen in today's official search = verified now
             x["last_verified_at"] = stamp; x["verify"] = "search"
         budget = [base_cap + int(index >= len(sources) - extra_cap), _clock.monotonic() + 120 / len(sources)]
+        if nm_ == KH.SOURCE and FM.stat(nm_).get("provider_hold"):
+            budget[0] = 0
         extra, cc = carry(nm_, got, state, prev, now, stamp, VS.official_record, budget)
         got = got + extra
         groups.append((nm_, got)); FM.stat(nm_)["state"] = state; FM.stat(nm_).update(cc)

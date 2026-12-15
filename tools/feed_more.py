@@ -598,6 +598,7 @@ KONEPS_MIN_KRW = 500_000_000   # 국내 물품·용역·공사는 추정가격/�
 
 
 import koneps_revision_guard as KG
+import koneps_provider_hold as KH
 KONEPS_OBSERVED = set()
 
 
@@ -675,6 +676,8 @@ def koneps(today=None, fetch=None):
                         st["requests"] += 1
                         raw_body = fetch(url)
                 except Exception as ex:
+                    hold = KH.provider_hold(http=getattr(ex, "code", None))
+                    if hold: st["provider_hold"] = hold
                     # _get already counts its own failures; injected fetch does not.
                     partial(f"{cat} {cb} page {page}: transport_{type(ex).__name__}", failed=fetch is not None)
                     stopped = True; break
@@ -683,6 +686,8 @@ def koneps(today=None, fetch=None):
                 except (TypeError, ValueError):
                     partial("invalid_response", failed=True); stopped = True; break
                 if code != "00":
+                    hold = KH.provider_hold(code=code)
+                    if hold: st["provider_hold"] = hold
                     # Do not retry a rejected response with another page size: auth/quota can be shared.
                     partial(f"{cat} {cb} page {page}: resultCode={code}", failed=True)
                     stopped = True; break
