@@ -1,4 +1,4 @@
-name: WMM regional schedule monitoring regression (OFFLINE ONLY)
+name: WMM KONEPS monitor compatibility (OFFLINE ONLY)
 on:
   push:
     branches: ['cr13-regional-live-probe-20261216']
@@ -13,10 +13,41 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 26cd2c336f6465298d2dfb29552ceb07e26f9cce
+          ref: 9b6415c2e445e28970ddfe6239cf051c9945c438
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Execute exact offline schedule monitoring tests
-        run: python3 -m unittest discover -s ops/tests -p 'test_wmm_schedule_event_coverage.py' -v
+      - name: Test exact tender and daily proof audit
+        run: |
+          python3 -m unittest discover -s ops/tests -p 'test_wmm_tender_truth_review.py' -v
+          python3 -m unittest discover -s ops/tests -p 'test_wmm_post_daily_proof.py' -v
+      - name: Compile watcher inline Python and compare official URL gate against audit
+        run: |
+          python3 - <<'PY'
+          import ast, textwrap, urllib.parse, sys
+          from pathlib import Path
+          sys.path.insert(0,'ops')
+          from wmm_tender_truth_review import official_url_for_source
+          w=Path('.github/workflows/wmm_operations_watch.yml').read_text()
+          code=textwrap.dedent(w.split("          python - <<'PY'\n",1)[1].split("\n          PY\n",1)[0])
+          ast.parse(code)
+          block=textwrap.dedent(code[code.index('_koneps=_rec.get'):code.index('_sources_safe=_sources_safe and (')])
+          # Use the actual watcher gate, not a rewritten expression.
+          a=code.index('_koneps=_rec.get')
+          b=code.index('good=good and _sources_safe',a)
+          gate=code[a:b]
+          indent=len(code[code.rfind('\n',0,a)+1:a])
+          gate=textwrap.dedent(' '*indent+gate).strip()
+          cases=[('https://www.g2b.go.kr/notice/123','KR',True),('https://g2b.go.kr:443/notice','KR',True),
+                 ('https://g2b.go.kr.evil.example/notice','KR',False),('https://notg2b.go.kr/notice','KR',False),
+                 ('https://user@g2b.go.kr/notice','KR',False),('https://g2b.go.kr:444/notice','KR',False),
+                 ('https://g2b.go.kr/notice#x','KR',False),('https://g2b.go.kr/notice x','KR',False),
+                 ('https://g2b.go.kr/notice','US',False),('http://g2b.go.kr/notice','KR',False)]
+          for url,iso,expected in cases:
+              row={'source':'KONEPS (Korea)','url':url,'iso':iso}
+              env={'_rec':row,'_link':urllib.parse.urlsplit(url),'_sources_safe':True,'_known_sources':{'KONEPS (Korea)':'g2b.go.kr'}}
+              exec(gate,env)
+              assert env['_sources_safe']==official_url_for_source(row)==expected,(url,iso)
+          print('WATCHER_KONEPS_GATE_PARITY_PASS',len(cases))
+          PY
