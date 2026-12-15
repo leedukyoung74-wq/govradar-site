@@ -1,4 +1,4 @@
-name: WMM country rollback and locale loss reproduction (OFFLINE ONLY)
+name: WMM research candidate and transactional locale contract (OFFLINE ONLY)
 on:
   push:
     branches: ['cr13-regional-live-probe-20261216']
@@ -9,56 +9,33 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 6
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: a2a9eac8c6185c9a9779635ff72260dafdd59a4c
+          ref: 3cf7ab6e0ac139514816f47dcbdce7be921377ab
           persist-credentials: false
-      - uses: actions/checkout@v4
-        with:
-          ref: 1f9b60989f37fc0a38a3a0239c2f2f60711ce23d
-          path: snapshot
-          persist-credentials: false
-          sparse-checkout: |
-            public/data
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Test guard and reproduce recorded nine rollbacks on disposable public copy
+      - name: Verify transaction regression and draft structural contract
         run: |
           set -e
-          python3 -m unittest discover -s tests -p 'test_country_release_parity.py' -v
+          python3 -m unittest discover -s tests -p 'test_country_overlay_recovery.py' -v
+          python3 -m unittest discover -s tests -p 'test_pinned_translation.py' -v
+          python3 -m unittest discover -s tests -p 'test_country_overlay_transaction.py' -v
           python3 - <<'PY'
-          import datetime as dt, json, shutil, sys, tempfile
+          import json, sys
           from pathlib import Path
           sys.path.insert(0,'tools')
-          from check_country_release_parity import audit
-          repo=Path('snapshot').resolve()
-          ref='1f9b60989f37fc0a38a3a0239c2f2f60711ce23d'
-          codes=('AR','AT','BW','CH','CN-HK','DZ','TR','VN','ZA')
-          with tempfile.TemporaryDirectory() as temp:
-              root=Path(temp)
-              shutil.copytree(repo/'public/data/c',root/'data/c')
-              initial=audit(root,repo,ref)
-              assert initial['status']=='PASS',initial
-              before={}
-              for iso in codes:
-                  f=root/'data/c'/(iso+'.json')
-                  before[iso]=f.read_bytes()
-                  doc=json.loads(before[iso])
-                  old=doc['updated']
-                  doc['updated']=(dt.date.fromisoformat(old)-dt.timedelta(days=1)).isoformat()
-                  if iso=='CN-HK':doc.pop('i18n',None)
-                  f.write_text(json.dumps(doc,ensure_ascii=False))
-              blocked=audit(root,repo,ref)
-              assert blocked['status']=='BLOCKED'
-              assert {i.split(':')[1] for i in blocked['issues'] if i.startswith('COUNTRY_DATE_ROLLBACK:')}==set(codes),blocked
-              assert 'COUNTRY_CONTENT_REMOVED:CN-HK:i18n' in blocked['issues'],blocked
-              print('HISTORICAL_PATTERN_REPRODUCED',json.dumps(blocked['issues']))
-              for iso,raw in before.items():(root/'data/c'/(iso+'.json')).write_bytes(raw)
-              restored=audit(root,repo,ref)
-              assert restored['status']=='PASS',restored
-              assert all((root/'data/c'/(iso+'.json')).read_bytes()==raw for iso,raw in before.items())
-              print('PUBLIC_FIXTURE_RESTORE_PASS 9/9; 216 records; PRIVATE VAULT NOT ACCESSED')
+          from inbox_check import check_country, quality, submission_quality
+          d=json.loads(Path('docs/ops/research-drafts/2026-12-16/BE.json').read_text())
+          assert d['status']=='REVIEW_ONLY_NOT_AUTHORIZED_FOR_IMPORT'
+          v=d['countries']['BE']
+          errors=check_country('BE',v,d['tr'],net=False)+quality(v)+submission_quality('BE',v,d['tr'])
+          print('BELGIUM_STRUCTURAL_QA',json.dumps(errors,ensure_ascii=False))
+          assert not errors,errors
+          assert v['risk']['checked']=='2026-11-07'
+          assert d['tenders']==[]
+          print('BELGIUM_DRAFT_PASS; NOT INDEPENDENT FACT QA; NO IMPORT OR PUBLISH')
           PY
