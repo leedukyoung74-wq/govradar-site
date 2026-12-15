@@ -1,4 +1,4 @@
-name: WMM five-region pinned translation build proof (OFFLINE ONLY)
+name: WMM seven-region pinned translation build proof (OFFLINE ONLY)
 on:
   push:
     branches: ['cr13-regional-live-probe-20261216']
@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: dee1b59e46b607d4f754c84478ff28ec6047bf98
+          ref: fd9aa8bf38f7f9008fc99866f5362f769553d590
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
@@ -26,12 +26,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Verify all twenty-five translations and render disposable pages
+      - name: Verify all thirty-five translations and render disposable pages
         run: |
           set -e
           python3 -m unittest discover -s tests -p 'test_pinned_translation.py' -v
           mkdir -p export/regions
-          for iso in CN-MO DK-FO DK-GL ES-CT ES-PV; do cp "snapshot/public/data/c/$iso.json" "export/regions/$iso.json"; done
+          for iso in CN-MO DK-FO DK-GL ES-CT ES-PV FI-AX FR-NC; do cp "snapshot/public/data/c/$iso.json" "export/regions/$iso.json"; done
           python3 build.py --base https://radar.wmm-hoa.com
           python3 - <<'PY'
           import copy, json, html, sys
@@ -46,7 +46,7 @@ jobs:
               if isinstance(a,dict): return isinstance(b,dict) and a.keys()==b.keys() and all(shape(a[k],b[k]) for k in a)
               return a==b
           n=0
-          for iso in ('CN-MO','DK-FO','DK-GL','ES-CT','ES-PV'):
+          for iso in ('CN-MO','DK-FO','DK-GL','ES-CT','ES-PV','FI-AX','FR-NC'):
               src=json.loads(Path('snapshot/public/data/c',iso+'.json').read_text())
               out=json.loads(Path('dist/data/c',iso+'.json').read_text())
               assert src['updated']==out['updated']=='2026-11-14',iso
@@ -66,6 +66,6 @@ jobs:
                   assert '2026-11-14' in page,(iso,lang,'date')
                   print('TRANSLATED_PAGE_PASS',iso,lang)
                   n+=1
-          assert n==25
+          assert n==35
           print('PINNED_TRANSLATION_BUILD_PASS',n,'NO NEW RESEARCH; NO DEPLOY')
           PY
