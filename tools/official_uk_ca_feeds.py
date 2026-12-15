@@ -100,7 +100,9 @@ def fetch(provider):
 
 def entries(raw):
     if not isinstance(raw,bytes) or not raw or len(raw)>CAP:raise ValueError("invalid_xml_payload")
-    if b"<!DOCTYPE" in raw.upper() or b"<!ENTITY" in raw.upper():
+    # Also detect declarations in UTF-16/UTF-32 before invoking the XML parser.
+    declaration_scan=raw.replace(b"\x00",b"").upper()
+    if b"<!DOCTYPE" in declaration_scan or b"<!ENTITY" in declaration_scan:
         raise ValueError("xml_entities_forbidden")
     try:root=ET.fromstring(raw)
     except ET.ParseError:raise ValueError("broken_xml") from None
@@ -208,16 +210,24 @@ def collect(outpath,now,fetchers):
     }
     for provider,parser in (("uk",parse_uk_metoffice),("ca",parse_canada_eccc)):
         before=old.get("feeds",{}).get(provider)
-        before_status=old.get("health",{}).get(provider,{})
+        health=old.get("health")
+        before_status=health.get(provider) if isinstance(health,dict) else None
+        before_status=before_status if isinstance(before_status,dict) else {}
+        last=parse_dt(before_status.get("last_success_at"))
+        valid_cache=(isinstance(before,dict) and before.get("schema")=="wmm.official-uk-ca.v1"
+                     and before.get("provider")==provider and type(before.get("count")) is int
+                     and before["count"]>=0 and isinstance(before.get("items"),list)
+                     and before_status.get("status") in ("OK","STALE")
+                     and last is not None and last<=now+dt.timedelta(minutes=5))
         try:
             obj["feeds"][provider]=parser(fetchers[provider](),now)
             obj["health"][provider]={"status":"OK","checked_at":iso(now),
                                       "last_success_at":iso(now),"stale":False,"error":None}
         except (OSError,ValueError,TypeError,ET.ParseError,http.client.HTTPException) as e:
-            obj["feeds"][provider]=before if isinstance(before,dict) else {"provider":provider,"count":None,"items":[]}
+            obj["feeds"][provider]=before if valid_cache else {"provider":provider,"count":None,"items":[]}
             obj["health"][provider]={
-                "status":"STALE" if isinstance(before,dict) else "ERROR",
-                "checked_at":iso(now),"last_success_at":before_status.get("last_success_at"),
+                "status":"STALE" if valid_cache else "ERROR",
+                "checked_at":iso(now),"last_success_at":iso(last) if valid_cache else None,
                 "stale":True,"error":safe_error(e)
             }
     p.parent.mkdir(parents=True,exist_ok=True)

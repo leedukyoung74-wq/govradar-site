@@ -1,5 +1,6 @@
 """Official UK Met Office RSS & Canada ECCC Toronto ATOM read-only tests."""
 import datetime as dt
+import json
 from pathlib import Path
 import sys
 import tempfile
@@ -121,5 +122,45 @@ class OfficialUKCanadaTests(unittest.TestCase):
             self.assertIsNone(r["feeds"]["uk"]["count"])
             self.assertEqual(r["health"]["ca"]["status"],"OK")
             self.assertFalse(r["public_publish_allowed"])
+
+class QA15Regressions(unittest.TestCase):
+    def test_never_successful_provider_remains_error(self):
+        def down(): raise TimeoutError('private')
+        with tempfile.TemporaryDirectory() as folder:
+            p=Path(folder)/'report.json'
+            M.collect(p,NOW,{'uk':lambda:UK,'ca':down})
+            r=M.collect(p,NOW,{'uk':lambda:UK,'ca':down})
+            self.assertEqual(r['health']['ca']['status'],'ERROR')
+            self.assertIsNone(r['feeds']['ca']['count'])
+            self.assertEqual(r['health']['uk']['status'],'OK')
+
+    def test_malformed_previous_provider_health_isolated(self):
+        def down(): raise TimeoutError('private')
+        with tempfile.TemporaryDirectory() as folder:
+            p=Path(folder)/'report.json'
+            r=M.collect(p,NOW,{'uk':lambda:UK,'ca':lambda:CA})
+            r['health']['ca']=[]
+            p.write_text(json.dumps(r))
+            r=M.collect(p,NOW,{'uk':lambda:UK,'ca':down})
+            self.assertEqual(r['health']['ca']['status'],'ERROR')
+            self.assertIsNone(r['feeds']['ca']['count'])
+            self.assertEqual(r['health']['uk']['status'],'OK')
+
+    def test_malformed_previous_health_container_isolated(self):
+        with tempfile.TemporaryDirectory() as folder:
+            p=Path(folder)/'report.json'
+            r=M.collect(p,NOW,{'uk':lambda:UK,'ca':lambda:CA})
+            r['health']=[]
+            p.write_text(json.dumps(r))
+            r=M.collect(p,NOW,{'uk':lambda:UK,'ca':lambda:CA})
+            self.assertTrue(all(h['status']=='OK' for h in r['health'].values()))
+
+    def test_utf16_dtd_denied(self):
+        raw='<!DOCTYPE rss [<!ENTITY x "test">]><rss><channel><title>&x;</title></channel></rss>'.encode('utf-16')
+        with self.assertRaises(ValueError): M.entries(raw)
+
+    def test_utf16_plain_feed_still_parses(self):
+        raw='<rss><channel><title>Official</title></channel></rss>'.encode('utf-16')
+        self.assertEqual(M.entries(raw),[])
 
 if __name__=="__main__": unittest.main()
