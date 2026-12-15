@@ -19,15 +19,15 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 14
     steps:
+      - id: setup_python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - name: Checkout independently tested fixed revision, never production website code
         uses: actions/checkout@v4
         with:
           ref: 558f9a263cf1b027bcadac0a31fd9b52d35e9868
           persist-credentials: false
-      - id: setup_python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
       - name: Verify denial of untrusted links and source-to-customer overclaim
         run: python -m unittest discover -s tests -p 'test_official_regional_feeds.py' -v
       - name: Fetch official EA England + JMA Japan once (private temp only)
