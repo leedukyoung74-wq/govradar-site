@@ -1,4 +1,4 @@
-name: WMM KONEPS monitor compatibility (OFFLINE ONLY)
+name: WMM KONEPS caller contract (OFFLINE ONLY)
 on:
   push:
     branches: ['cr13-regional-live-probe-20261216']
@@ -9,45 +9,55 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 4
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 9b6415c2e445e28970ddfe6239cf051c9945c438
+          ref: 56b973a6ed42807acebc6adb3755b261ef099ed9
+          path: collector
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 05b7993dc0aba2672e14f95319d72ed706c74f8e
+          path: callers
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Test exact tender and daily proof audit
+      - name: Test reservation transaction and real transport guard (temporary local repositories only)
         run: |
-          python3 -m unittest discover -s ops/tests -p 'test_wmm_tender_truth_review.py' -v
-          python3 -m unittest discover -s ops/tests -p 'test_wmm_post_daily_proof.py' -v
-      - name: Compile watcher inline Python and compare official URL gate against audit
+          cd collector
+          python3 -m unittest discover -s tests -p 'test_koneps_run_guard.py' -v
+          python3 -m unittest discover -s tests -p 'test_koneps_collector.py' -v
+      - name: Verify exact caller contracts and fail-closed boundaries
         run: |
           python3 - <<'PY'
-          import ast, textwrap, urllib.parse, sys
           from pathlib import Path
-          sys.path.insert(0,'ops')
-          from wmm_tender_truth_review import official_url_for_source
-          w=Path('.github/workflows/wmm_operations_watch.yml').read_text()
-          code=textwrap.dedent(w.split("          python - <<'PY'\n",1)[1].split("\n          PY\n",1)[0])
-          ast.parse(code)
-          block=textwrap.dedent(code[code.index('_koneps=_rec.get'):code.index('_sources_safe=_sources_safe and (')])
-          # Use the actual watcher gate, not a rewritten expression.
-          a=code.index('_koneps=_rec.get')
-          b=code.index('good=good and _sources_safe',a)
-          gate=code[a:b]
-          indent=len(code[code.rfind('\n',0,a)+1:a])
-          gate=textwrap.dedent(' '*indent+gate).strip()
-          cases=[('https://www.g2b.go.kr/notice/123','KR',True),('https://g2b.go.kr:443/notice','KR',True),
-                 ('https://g2b.go.kr.evil.example/notice','KR',False),('https://notg2b.go.kr/notice','KR',False),
-                 ('https://user@g2b.go.kr/notice','KR',False),('https://g2b.go.kr:444/notice','KR',False),
-                 ('https://g2b.go.kr/notice#x','KR',False),('https://g2b.go.kr/notice x','KR',False),
-                 ('https://g2b.go.kr/notice','US',False),('http://g2b.go.kr/notice','KR',False)]
-          for url,iso,expected in cases:
-              row={'source':'KONEPS (Korea)','url':url,'iso':iso}
-              env={'_rec':row,'_link':urllib.parse.urlsplit(url),'_sources_safe':True,'_known_sources':{'KONEPS (Korea)':'g2b.go.kr'}}
-              exec(gate,env)
-              assert env['_sources_safe']==official_url_for_source(row)==expected,(url,iso)
-          print('WATCHER_KONEPS_GATE_PARITY_PASS',len(cases))
+          def read(root,name): return (Path(root)/'.github/workflows'/name).read_text()
+          feed=read('collector','feeds.yml')
+          schedule=read('callers','schedule.yml')
+          recovery=read('callers','wmm_daily_gap_recovery.yml')
+          dryrun=read('collector','feeds-dryrun.yml')
+          manual=read('collector','tenders.yml')
+          lab=read('collector','koneps_lab.yml')
+          cases={
+              'optional_secret_declared':'KONEPS_KEY: { required: false }' in feed,
+              'scheduled_key_reference':schedule.count('secrets.KONEPS_KEY')==1,
+              'recovery_key_reference':recovery.count('secrets.KONEPS_KEY')==1,
+              'manual_key_not_enabled':'secrets.KONEPS_KEY' not in manual,
+              'dryrun_key_not_enabled':'secrets.KONEPS_KEY' not in dryrun,
+              'lab_key_not_enabled':'secrets.KONEPS_KEY' not in lab,
+              'initial_hold_before_reserve':feed.index('WMM_KONEPS_RESERVED=HOLD')<feed.index('id: koneps_reserve'),
+              'reserve_before_collect':feed.index('reserve data_branch')<feed.index('python tools/feed_tenders.py'),
+              'reserve_live_only':"inputs.task == 'daily' && !inputs.dry_run" in feed,
+              'collect_secret_condition':"!inputs.dry_run && steps.koneps_reserve.outcome == 'success' && secrets.KONEPS_KEY || ''" in feed,
+              'publish_live_only':'if: ${{ !inputs.dry_run }}' in feed,
+              'release_after_publication':feed.index('id: publish_feeds')<feed.index('release data_branch'),
+              'release_requires_success':"success() && inputs.task == 'daily' && !inputs.dry_run && steps.koneps_reserve.outcome == 'success' && steps.publish_feeds.outcome == 'success'" in feed,
+              'live_serialized':"|| 'live'" in feed,
+          }
+          for name,ok in cases.items():
+              print(name,ok)
+              assert ok,name
+          print('CALLER_CONTRACT_PASS',len(cases),'STATIC CONTRACT; NO SECRET, NO PROVIDER GET, NO DEPLOY')
           PY
