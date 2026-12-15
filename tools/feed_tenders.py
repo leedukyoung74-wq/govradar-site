@@ -172,7 +172,7 @@ def merge(groups, prev=None, now=None):
 #                           to the original, but left out of open counts, new/urgent lists and alerts
 #   still unconfirmed after 48 h, closed, or deadline unknown -> dropped (counted in the source status)
 # Carried notices keep their first-seen date, so they are never counted as new.
-WINDOWED = {"UK Contracts Finder", "UK Find a Tender"}   # their search only covers recently published notices
+WINDOWED = {"UK Contracts Finder", "UK Find a Tender", KG.SOURCE}   # their search only covers recently published notices
 STALE_MAX_H, VERIFY_CAP = 48, 40
 PUBLISH_CAP = 3000
 
@@ -305,7 +305,8 @@ def main():
         for x in got:   # seen in today's official search = verified now
             x["last_verified_at"] = stamp; x["verify"] = "search"
         budget = [base_cap + int(index >= len(sources) - extra_cap), _clock.monotonic() + 120 / len(sources)]
-        if nm_ == KH.SOURCE and FM.stat(nm_).get("provider_hold"):
+        # KONEPS by-ID official lookup is not implemented yet. Retain only stale grace, no fake verification.
+        if nm_ == KH.SOURCE:
             budget[0] = 0
         extra, cc = carry(nm_, got, state, prev, now, stamp, VS.official_record, budget)
         got = got + extra
@@ -327,7 +328,8 @@ def main():
         if st["state"] in ("SUCCESS", "EMPTY_SUCCESS", "PARTIAL") and answered:
             st["last_success"] = stamp
         else:
-            st["last_success"] = (status.get(nm_) or {}).get("last_success", "")
+            prior_status = status.get(nm_)
+            st["last_success"] = prior_status.get("last_success", "") if isinstance(prior_status, dict) else ""
         status[nm_] = st
     if not any(x.get("verify") == "search" for x in items):
         # carry() has already classified old notices for every eligible source.
