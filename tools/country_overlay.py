@@ -6,7 +6,7 @@
 게시(빌드)는 13:37·18:37 자동 게시가 한다. 키는 어디에도 출력하지 않는다."""
 import base64, datetime, json, os, re, secrets, subprocess, sys, tempfile
 from pathlib import Path
-from inbox_check import check_country, LANGS
+from inbox_check import check_country, LANGS, revised_contract, quality, submission_quality
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KEY = os.path.join(ROOT, "private", "master.key")
@@ -42,6 +42,8 @@ def apply_row(iso, value, tr, day):
         raise ValueError("INVALID_ISO")
     if check_country(iso, value, tr, net=False):
         raise ValueError("STRUCTURAL_QA_FAIL")
+    if revised_contract(value.get("asof")) and (quality(value) or submission_quality(iso, value, tr)):
+        raise ValueError("SUBMISSION_QUALITY_FAIL")
     for lang in LANGS:
         row = tr[lang][iso]
         if not all(isinstance(row.get(k), str) and row[k].strip() for k in ("s", "l")):
@@ -65,8 +67,32 @@ def apply_row(iso, value, tr, day):
                 b = Path(t) / ("tr_" + lang + ".json")
                 b.write_text(json.dumps({iso:tr[lang][iso]}, ensure_ascii=False), encoding="utf-8")
                 subprocess.run([sys.executable, os.path.join(ROOT, "tools", "tr_import.py"), lang, str(b)], check=True, stdout=subprocess.DEVNULL)
-            if json.loads(current.read_text(encoding="utf-8")).get("updated") != day:
+            imported = json.loads(current.read_text(encoding="utf-8"))
+            if imported.get("updated") != day:
                 raise ValueError("LOCAL_READBACK_MISMATCH")
+            # Only this transactional importer may bind its just-validated
+            # translations to the newly imported English text. Legacy files
+            # outside this path stay unpinned and cannot overwrite existing locales.
+            if not isinstance(imported.get("en"), dict):
+                raise ValueError("MISSING_IMPORTED_ENGLISH")
+            for lang, target in zip(LANGS, targets[1:]):
+                payload = json.loads(target.read_text(encoding="utf-8"))
+                if not isinstance(payload, dict) or not payload:
+                    raise ValueError("INVALID_IMPORTED_TRANSLATION")
+                # Reject an update that would leave changed English fields
+                # represented by stale translations in the existing export.
+                prior = (existing.get("i18n") or {}).get(lang) or {}
+                old_en = existing.get("en") or {}
+                new_en = imported["en"]
+                if not isinstance(prior, dict):
+                    raise ValueError("INVALID_EXISTING_TRANSLATION")
+                for field, old_value in prior.items():
+                    if old_value and field not in payload and old_en.get(field) != new_en.get(field):
+                        raise ValueError("CHANGED_TRANSLATION_FIELD_UNCOVERED")
+                wrapper = {"_wmm_pin": {"iso": iso, "updated": day, "en": new_en,
+                           "scope": "TRANSACTIONAL_RESEARCH_IMPORT_STRUCTURAL_QA_ONLY"},
+                           "translation": payload}
+                target.write_text(json.dumps(wrapper, ensure_ascii=False, indent=1), encoding="utf-8")
     except Exception:
         for target, data in backups.items():
             if data is None:
@@ -87,6 +113,8 @@ def save(d1p, trp):
         research_day(value, now.date().isoformat())
         if check_country(iso, value, tr, net=False):
             raise ValueError("STRUCTURAL_QA_FAIL")
+        if revised_contract(value.get("asof")) and (quality(value) or submission_quality(iso, value, tr)):
+            raise ValueError("SUBMISSION_QUALITY_FAIL")
     payload = json.dumps({"date": now.date().isoformat(), "saved_at": now.isoformat(), "d1": d1, "tr": tr}, ensure_ascii=False).encode("utf-8")
     iv = secrets.token_bytes(12)
     os.makedirs(DIR, exist_ok=True)
