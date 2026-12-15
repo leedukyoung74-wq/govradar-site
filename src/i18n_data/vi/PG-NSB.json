@@ -1,0 +1,95 @@
+{
+ "_wmm_pin": {
+  "iso": "PG-NSB",
+  "updated": "2026-11-14",
+  "en": {
+   "summary": "An autonomous region east of Papua New Guinea. Voters chose independence overwhelmingly in 2019 and leaders recommend declaring it in 2030; the two sides dispute the PNG parliamentary vote.",
+   "leader": "President Ishmael Toroama",
+   "status": {
+    "capital": "Buka (interim)",
+    "established": "2001 Bougainville Peace Agreement; autonomous government since 2005",
+    "law": "PNG Constitution Part XIV and the Peace Agreement",
+    "government": "Presidential — President and House of Representatives",
+    "powers": [
+     "Some policing, education, health",
+     "Mining management",
+     "Local revenue"
+    ],
+    "reserved": [
+     "Defence",
+     "Foreign affairs",
+     "Currency"
+    ],
+    "next": "PNG parliamentary ratification of the 2019 referendum (97.7% for independence)"
+   },
+   "agenda": [
+    "Prepare for independence and PNG ratification",
+    "Revenue, including a possible Panguna mine restart",
+    "Basic infrastructure and administration"
+   ],
+   "biz": [
+    {
+     "title": "Government IT and tax systems"
+    },
+    {
+     "title": "Mine rehabilitation and water quality"
+    }
+   ],
+   "needs": [
+    "Administrative and fiscal capacity",
+    "Roads and power",
+    "Mine environmental management"
+   ],
+   "watch": [
+    "PNG parliamentary vote and response",
+    "Calls for international oversight"
+   ]
+  },
+  "source_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+  "source_blob": "d74912e343dcdfa9713995254727801baaf421eb",
+  "scope": "TRANSLATION_OF_EXISTING_BRIEF_NOT_NEW_RESEARCH"
+ },
+ "translation": {
+  "summary": "Vùng tự trị ở phía đông Papua New Guinea. Năm 2019, cử tri lựa chọn độc lập với đa số áp đảo và các nhà lãnh đạo đề xuất tuyên bố độc lập vào năm 2030; hai bên bất đồng về cuộc bỏ phiếu của Quốc hội Papua New Guinea.",
+  "leader": "Tổng thống Ishmael Toroama",
+  "status": {
+   "capital": "Buka (interim)",
+   "established": "Hiệp định Hòa bình Bougainville năm 2001; chính quyền tự trị từ năm 2005",
+   "law": "Phần XIV Hiến pháp Papua New Guinea và Hiệp định Hòa bình",
+   "government": "Chế độ tổng thống: Tổng thống và Hạ viện",
+   "powers": [
+    "Một số thẩm quyền cảnh sát, giáo dục và y tế",
+    "Quản lý khai khoáng",
+    "Nguồn thu địa phương"
+   ],
+   "reserved": [
+    "Quốc phòng",
+    "Đối ngoại",
+    "Tiền tệ"
+   ],
+   "next": "Quốc hội Papua New Guinea phê chuẩn kết quả trưng cầu dân ý năm 2019 (97,7% ủng hộ độc lập)"
+  },
+  "agenda": [
+   "Chuẩn bị độc lập và sự phê chuẩn của Papua New Guinea",
+   "Nguồn thu, bao gồm khả năng mở lại mỏ Panguna",
+   "Hạ tầng cơ bản và hành chính"
+  ],
+  "biz": [
+   {
+    "title": "Hệ thống CNTT chính phủ và thuế"
+   },
+   {
+    "title": "Phục hồi môi trường mỏ và chất lượng nước"
+   }
+  ],
+  "needs": [
+   "Năng lực hành chính và tài chính công",
+   "Đường sá và điện",
+   "Quản lý môi trường khai khoáng"
+  ],
+  "watch": [
+   "Cuộc bỏ phiếu của Quốc hội Papua New Guinea và phản ứng",
+   "Kêu gọi giám sát quốc tế"
+  ]
+ }
+}

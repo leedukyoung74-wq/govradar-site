@@ -1,0 +1,95 @@
+{
+ "_wmm_pin": {
+  "iso": "MY-SBH",
+  "updated": "2026-11-14",
+  "en": {
+   "summary": "A Malaysian state in northern Borneo. Chief Minister Hajiji Noor won a second term after the November 2025 state election; the 2026 budget prioritises roads, water and electricity.",
+   "leader": "Chief Minister Hajiji Noor (second term)",
+   "status": {
+    "capital": "Kota Kinabalu",
+    "established": "1963 formation of Malaysia (Malaysia Agreement 1963)",
+    "law": "MA63 and the Federal Constitution",
+    "government": "Chief Minister and State Assembly",
+    "powers": [
+     "Some immigration control",
+     "Land and natural resources",
+     "State budget"
+    ],
+    "reserved": [
+     "Defence",
+     "Foreign affairs",
+     "Currency"
+    ],
+    "next": "MA63 talks on the 40% revenue entitlement"
+   },
+   "agenda": [
+    "Better roads, water and power",
+    "Cut operating costs, raise development spending",
+    "MA63 rights (revenue return)"
+   ],
+   "biz": [
+    {
+     "title": "Water leakage control and smart metering"
+    },
+    {
+     "title": "Rural power (solar, storage)"
+    }
+   ],
+   "needs": [
+    "Water supply",
+    "Stable power",
+    "Rural roads"
+   ],
+   "watch": [
+    "MA63 negotiations",
+    "Federal development allocation"
+   ]
+  },
+  "source_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+  "source_blob": "f770e8fe41c9c8740c9b095f875444ab2406c701",
+  "scope": "TRANSLATION_OF_EXISTING_BRIEF_NOT_NEW_RESEARCH"
+ },
+ "translation": {
+  "summary": "Negara bagian Malaysia di utara Kalimantan. Ketua Menteri Hajiji Noor memperoleh masa jabatan kedua setelah pemilihan negara bagian pada November 2025; anggaran 2026 memprioritaskan jalan, air, dan listrik.",
+  "leader": "Ketua Menteri Hajiji Noor (masa jabatan kedua)",
+  "status": {
+   "capital": "Kota Kinabalu",
+   "established": "Pembentukan Malaysia pada 1963 (Perjanjian Malaysia 1963)",
+   "law": "MA63 dan Konstitusi Federal",
+   "government": "Ketua Menteri dan Dewan Undangan Negeri",
+   "powers": [
+    "Sebagian kewenangan pengendalian imigrasi",
+    "Tanah dan sumber daya alam",
+    "Anggaran negara bagian"
+   ],
+   "reserved": [
+    "Pertahanan",
+    "Urusan luar negeri",
+    "Mata uang"
+   ],
+   "next": "Perundingan MA63 mengenai hak atas 40% pendapatan"
+  },
+  "agenda": [
+   "Memperbaiki jalan, air, dan listrik",
+   "Mengurangi biaya operasional dan meningkatkan belanja pembangunan",
+   "Hak berdasarkan MA63 (pengembalian pendapatan)"
+  ],
+  "biz": [
+   {
+    "title": "Pengendalian kebocoran air dan pengukuran cerdas"
+   },
+   {
+    "title": "Listrik pedesaan (surya dan penyimpanan energi)"
+   }
+  ],
+  "needs": [
+   "Pasokan air",
+   "Listrik yang stabil",
+   "Jalan pedesaan"
+  ],
+  "watch": [
+   "Perundingan MA63",
+   "Alokasi pembangunan federal"
+  ]
+ }
+}

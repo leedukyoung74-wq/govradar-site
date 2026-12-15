@@ -1,0 +1,95 @@
+{
+ "_wmm_pin": {
+  "iso": "PG-NSB",
+  "updated": "2026-11-14",
+  "en": {
+   "summary": "An autonomous region east of Papua New Guinea. Voters chose independence overwhelmingly in 2019 and leaders recommend declaring it in 2030; the two sides dispute the PNG parliamentary vote.",
+   "leader": "President Ishmael Toroama",
+   "status": {
+    "capital": "Buka (interim)",
+    "established": "2001 Bougainville Peace Agreement; autonomous government since 2005",
+    "law": "PNG Constitution Part XIV and the Peace Agreement",
+    "government": "Presidential — President and House of Representatives",
+    "powers": [
+     "Some policing, education, health",
+     "Mining management",
+     "Local revenue"
+    ],
+    "reserved": [
+     "Defence",
+     "Foreign affairs",
+     "Currency"
+    ],
+    "next": "PNG parliamentary ratification of the 2019 referendum (97.7% for independence)"
+   },
+   "agenda": [
+    "Prepare for independence and PNG ratification",
+    "Revenue, including a possible Panguna mine restart",
+    "Basic infrastructure and administration"
+   ],
+   "biz": [
+    {
+     "title": "Government IT and tax systems"
+    },
+    {
+     "title": "Mine rehabilitation and water quality"
+    }
+   ],
+   "needs": [
+    "Administrative and fiscal capacity",
+    "Roads and power",
+    "Mine environmental management"
+   ],
+   "watch": [
+    "PNG parliamentary vote and response",
+    "Calls for international oversight"
+   ]
+  },
+  "source_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+  "source_blob": "d74912e343dcdfa9713995254727801baaf421eb",
+  "scope": "TRANSLATION_OF_EXISTING_BRIEF_NOT_NEW_RESEARCH"
+ },
+ "translation": {
+  "summary": "Región autónoma al este de Papúa Nueva Guinea. En 2019 los votantes optaron mayoritariamente por la independencia y los dirigentes recomiendan declararla en 2030; ambas partes discrepan sobre la votación del Parlamento de Papúa Nueva Guinea.",
+  "leader": "Presidente Ishmael Toroama",
+  "status": {
+   "capital": "Buka (interim)",
+   "established": "Acuerdo de Paz de Bougainville de 2001; gobierno autónomo desde 2005",
+   "law": "Parte XIV de la Constitución de Papúa Nueva Guinea y Acuerdo de Paz",
+   "government": "Sistema presidencial: presidente y Cámara de Representantes",
+   "powers": [
+    "Algunas competencias policiales, educación y sanidad",
+    "Gestión minera",
+    "Ingresos locales"
+   ],
+   "reserved": [
+    "Defensa",
+    "Asuntos exteriores",
+    "Moneda"
+   ],
+   "next": "Ratificación parlamentaria en Papúa Nueva Guinea del referéndum de 2019 (97,7 % a favor de la independencia)"
+  },
+  "agenda": [
+   "Preparar la independencia y la ratificación de Papúa Nueva Guinea",
+   "Ingresos, incluida una posible reapertura de la mina Panguna",
+   "Infraestructuras básicas y administración"
+  ],
+  "biz": [
+   {
+    "title": "Sistemas informáticos gubernamentales y tributarios"
+   },
+   {
+    "title": "Rehabilitación de minas y calidad del agua"
+   }
+  ],
+  "needs": [
+   "Capacidad administrativa y fiscal",
+   "Carreteras y electricidad",
+   "Gestión ambiental minera"
+  ],
+  "watch": [
+   "Votación del Parlamento de Papúa Nueva Guinea y respuesta",
+   "Solicitudes de supervisión internacional"
+  ]
+ }
+}

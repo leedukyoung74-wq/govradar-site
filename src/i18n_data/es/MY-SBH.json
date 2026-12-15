@@ -1,0 +1,95 @@
+{
+ "_wmm_pin": {
+  "iso": "MY-SBH",
+  "updated": "2026-11-14",
+  "en": {
+   "summary": "A Malaysian state in northern Borneo. Chief Minister Hajiji Noor won a second term after the November 2025 state election; the 2026 budget prioritises roads, water and electricity.",
+   "leader": "Chief Minister Hajiji Noor (second term)",
+   "status": {
+    "capital": "Kota Kinabalu",
+    "established": "1963 formation of Malaysia (Malaysia Agreement 1963)",
+    "law": "MA63 and the Federal Constitution",
+    "government": "Chief Minister and State Assembly",
+    "powers": [
+     "Some immigration control",
+     "Land and natural resources",
+     "State budget"
+    ],
+    "reserved": [
+     "Defence",
+     "Foreign affairs",
+     "Currency"
+    ],
+    "next": "MA63 talks on the 40% revenue entitlement"
+   },
+   "agenda": [
+    "Better roads, water and power",
+    "Cut operating costs, raise development spending",
+    "MA63 rights (revenue return)"
+   ],
+   "biz": [
+    {
+     "title": "Water leakage control and smart metering"
+    },
+    {
+     "title": "Rural power (solar, storage)"
+    }
+   ],
+   "needs": [
+    "Water supply",
+    "Stable power",
+    "Rural roads"
+   ],
+   "watch": [
+    "MA63 negotiations",
+    "Federal development allocation"
+   ]
+  },
+  "source_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+  "source_blob": "f770e8fe41c9c8740c9b095f875444ab2406c701",
+  "scope": "TRANSLATION_OF_EXISTING_BRIEF_NOT_NEW_RESEARCH"
+ },
+ "translation": {
+  "summary": "Estado de Malasia en el norte de Borneo. El ministro principal Hajiji Noor obtuvo un segundo mandato tras las elecciones estatales de noviembre de 2025; el presupuesto de 2026 prioriza las carreteras, el agua y la electricidad.",
+  "leader": "Ministro principal Hajiji Noor (segundo mandato)",
+  "status": {
+   "capital": "Kota Kinabalu",
+   "established": "Formación de Malasia en 1963 (Acuerdo de Malasia de 1963)",
+   "law": "MA63 y Constitución federal",
+   "government": "Ministro principal y Asamblea estatal",
+   "powers": [
+    "Cierto control de la inmigración",
+    "Tierras y recursos naturales",
+    "Presupuesto estatal"
+   ],
+   "reserved": [
+    "Defensa",
+    "Asuntos exteriores",
+    "Moneda"
+   ],
+   "next": "Negociaciones sobre el MA63 y el derecho al 40 % de los ingresos"
+  },
+  "agenda": [
+   "Mejorar las carreteras, el agua y la electricidad",
+   "Reducir los gastos operativos y aumentar el gasto de desarrollo",
+   "Derechos del MA63 (devolución de ingresos)"
+  ],
+  "biz": [
+   {
+    "title": "Control de fugas de agua y medición inteligente"
+   },
+   {
+    "title": "Electricidad rural (energía solar y almacenamiento)"
+   }
+  ],
+  "needs": [
+   "Abastecimiento de agua",
+   "Electricidad estable",
+   "Carreteras rurales"
+  ],
+  "watch": [
+   "Negociaciones del MA63",
+   "Asignación federal para el desarrollo"
+  ]
+ }
+}

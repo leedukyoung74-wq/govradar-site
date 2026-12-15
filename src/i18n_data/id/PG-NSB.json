@@ -1,0 +1,95 @@
+{
+ "_wmm_pin": {
+  "iso": "PG-NSB",
+  "updated": "2026-11-14",
+  "en": {
+   "summary": "An autonomous region east of Papua New Guinea. Voters chose independence overwhelmingly in 2019 and leaders recommend declaring it in 2030; the two sides dispute the PNG parliamentary vote.",
+   "leader": "President Ishmael Toroama",
+   "status": {
+    "capital": "Buka (interim)",
+    "established": "2001 Bougainville Peace Agreement; autonomous government since 2005",
+    "law": "PNG Constitution Part XIV and the Peace Agreement",
+    "government": "Presidential — President and House of Representatives",
+    "powers": [
+     "Some policing, education, health",
+     "Mining management",
+     "Local revenue"
+    ],
+    "reserved": [
+     "Defence",
+     "Foreign affairs",
+     "Currency"
+    ],
+    "next": "PNG parliamentary ratification of the 2019 referendum (97.7% for independence)"
+   },
+   "agenda": [
+    "Prepare for independence and PNG ratification",
+    "Revenue, including a possible Panguna mine restart",
+    "Basic infrastructure and administration"
+   ],
+   "biz": [
+    {
+     "title": "Government IT and tax systems"
+    },
+    {
+     "title": "Mine rehabilitation and water quality"
+    }
+   ],
+   "needs": [
+    "Administrative and fiscal capacity",
+    "Roads and power",
+    "Mine environmental management"
+   ],
+   "watch": [
+    "PNG parliamentary vote and response",
+    "Calls for international oversight"
+   ]
+  },
+  "source_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+  "source_blob": "d74912e343dcdfa9713995254727801baaf421eb",
+  "scope": "TRANSLATION_OF_EXISTING_BRIEF_NOT_NEW_RESEARCH"
+ },
+ "translation": {
+  "summary": "Wilayah otonom di sebelah timur Papua Nugini. Pemilih memilih kemerdekaan dengan mayoritas besar pada 2019 dan para pemimpin merekomendasikan deklarasinya pada 2030; kedua pihak berselisih mengenai pemungutan suara parlemen Papua Nugini.",
+  "leader": "Presiden Ishmael Toroama",
+  "status": {
+   "capital": "Buka (interim)",
+   "established": "Perjanjian Damai Bougainville 2001; pemerintahan otonom sejak 2005",
+   "law": "Bagian XIV Konstitusi Papua Nugini dan Perjanjian Damai",
+   "government": "Sistem presidensial: Presiden dan Dewan Perwakilan",
+   "powers": [
+    "Sebagian kewenangan kepolisian, pendidikan, dan kesehatan",
+    "Pengelolaan pertambangan",
+    "Pendapatan lokal"
+   ],
+   "reserved": [
+    "Pertahanan",
+    "Urusan luar negeri",
+    "Mata uang"
+   ],
+   "next": "Ratifikasi parlemen Papua Nugini atas referendum 2019 (97,7% mendukung kemerdekaan)"
+  },
+  "agenda": [
+   "Mempersiapkan kemerdekaan dan ratifikasi Papua Nugini",
+   "Pendapatan, termasuk kemungkinan pembukaan kembali tambang Panguna",
+   "Infrastruktur dasar dan administrasi"
+  ],
+  "biz": [
+   {
+    "title": "Sistem TI pemerintahan dan perpajakan"
+   },
+   {
+    "title": "Rehabilitasi tambang dan kualitas air"
+   }
+  ],
+  "needs": [
+   "Kapasitas administratif dan fiskal",
+   "Jalan dan listrik",
+   "Pengelolaan lingkungan pertambangan"
+  ],
+  "watch": [
+   "Pemungutan suara parlemen Papua Nugini dan tanggapan",
+   "Seruan pengawasan internasional"
+  ]
+ }
+}

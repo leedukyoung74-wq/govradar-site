@@ -1,0 +1,95 @@
+{
+ "_wmm_pin": {
+  "iso": "MY-SBH",
+  "updated": "2026-11-14",
+  "en": {
+   "summary": "A Malaysian state in northern Borneo. Chief Minister Hajiji Noor won a second term after the November 2025 state election; the 2026 budget prioritises roads, water and electricity.",
+   "leader": "Chief Minister Hajiji Noor (second term)",
+   "status": {
+    "capital": "Kota Kinabalu",
+    "established": "1963 formation of Malaysia (Malaysia Agreement 1963)",
+    "law": "MA63 and the Federal Constitution",
+    "government": "Chief Minister and State Assembly",
+    "powers": [
+     "Some immigration control",
+     "Land and natural resources",
+     "State budget"
+    ],
+    "reserved": [
+     "Defence",
+     "Foreign affairs",
+     "Currency"
+    ],
+    "next": "MA63 talks on the 40% revenue entitlement"
+   },
+   "agenda": [
+    "Better roads, water and power",
+    "Cut operating costs, raise development spending",
+    "MA63 rights (revenue return)"
+   ],
+   "biz": [
+    {
+     "title": "Water leakage control and smart metering"
+    },
+    {
+     "title": "Rural power (solar, storage)"
+    }
+   ],
+   "needs": [
+    "Water supply",
+    "Stable power",
+    "Rural roads"
+   ],
+   "watch": [
+    "MA63 negotiations",
+    "Federal development allocation"
+   ]
+  },
+  "source_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+  "source_blob": "f770e8fe41c9c8740c9b095f875444ab2406c701",
+  "scope": "TRANSLATION_OF_EXISTING_BRIEF_NOT_NEW_RESEARCH"
+ },
+ "translation": {
+  "summary": "ولاية ماليزية في شمال بورنيو. فاز رئيس وزراء الولاية حاجيجي نور بولاية ثانية بعد انتخابات نوفمبر 2025؛ وتعطي ميزانية 2026 الأولوية للطرق والمياه والكهرباء.",
+  "leader": "رئيس وزراء الولاية حاجيجي نور (الولاية الثانية)",
+  "status": {
+   "capital": "Kota Kinabalu",
+   "established": "تأسيس ماليزيا عام 1963 (اتفاق ماليزيا لعام 1963)",
+   "law": "اتفاق MA63 والدستور الاتحادي",
+   "government": "رئيس وزراء الولاية ومجلسها التشريعي",
+   "powers": [
+    "بعض صلاحيات مراقبة الهجرة",
+    "الأراضي والموارد الطبيعية",
+    "ميزانية الولاية"
+   ],
+   "reserved": [
+    "الدفاع",
+    "الشؤون الخارجية",
+    "العملة"
+   ],
+   "next": "مفاوضات اتفاق MA63 بشأن استحقاق 40% من الإيرادات"
+  },
+  "agenda": [
+   "تحسين الطرق والمياه والكهرباء",
+   "خفض تكاليف التشغيل وزيادة الإنفاق التنموي",
+   "حقوق اتفاق MA63 (إعادة الإيرادات)"
+  ],
+  "biz": [
+   {
+    "title": "الحد من تسرب المياه والعدادات الذكية"
+   },
+   {
+    "title": "الكهرباء الريفية (الطاقة الشمسية والتخزين)"
+   }
+  ],
+  "needs": [
+   "إمدادات المياه",
+   "استقرار الكهرباء",
+   "الطرق الريفية"
+  ],
+  "watch": [
+   "مفاوضات اتفاق MA63",
+   "المخصصات الاتحادية للتنمية"
+  ]
+ }
+}

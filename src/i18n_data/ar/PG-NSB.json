@@ -1,0 +1,95 @@
+{
+ "_wmm_pin": {
+  "iso": "PG-NSB",
+  "updated": "2026-11-14",
+  "en": {
+   "summary": "An autonomous region east of Papua New Guinea. Voters chose independence overwhelmingly in 2019 and leaders recommend declaring it in 2030; the two sides dispute the PNG parliamentary vote.",
+   "leader": "President Ishmael Toroama",
+   "status": {
+    "capital": "Buka (interim)",
+    "established": "2001 Bougainville Peace Agreement; autonomous government since 2005",
+    "law": "PNG Constitution Part XIV and the Peace Agreement",
+    "government": "Presidential — President and House of Representatives",
+    "powers": [
+     "Some policing, education, health",
+     "Mining management",
+     "Local revenue"
+    ],
+    "reserved": [
+     "Defence",
+     "Foreign affairs",
+     "Currency"
+    ],
+    "next": "PNG parliamentary ratification of the 2019 referendum (97.7% for independence)"
+   },
+   "agenda": [
+    "Prepare for independence and PNG ratification",
+    "Revenue, including a possible Panguna mine restart",
+    "Basic infrastructure and administration"
+   ],
+   "biz": [
+    {
+     "title": "Government IT and tax systems"
+    },
+    {
+     "title": "Mine rehabilitation and water quality"
+    }
+   ],
+   "needs": [
+    "Administrative and fiscal capacity",
+    "Roads and power",
+    "Mine environmental management"
+   ],
+   "watch": [
+    "PNG parliamentary vote and response",
+    "Calls for international oversight"
+   ]
+  },
+  "source_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+  "source_blob": "d74912e343dcdfa9713995254727801baaf421eb",
+  "scope": "TRANSLATION_OF_EXISTING_BRIEF_NOT_NEW_RESEARCH"
+ },
+ "translation": {
+  "summary": "إقليم يتمتع بالحكم الذاتي شرق بابوا غينيا الجديدة. اختار الناخبون الاستقلال بأغلبية ساحقة عام 2019، ويوصي القادة بإعلانه عام 2030؛ ويختلف الطرفان بشأن تصويت برلمان بابوا غينيا الجديدة.",
+  "leader": "الرئيس إسماعيل توراما",
+  "status": {
+   "capital": "Buka (interim)",
+   "established": "اتفاق السلام في بوغانفيل لعام 2001؛ حكومة ذاتية منذ 2005",
+   "law": "الجزء الرابع عشر من دستور بابوا غينيا الجديدة واتفاق السلام",
+   "government": "نظام رئاسي: الرئيس ومجلس النواب",
+   "powers": [
+    "بعض صلاحيات الشرطة والتعليم والصحة",
+    "إدارة التعدين",
+    "الإيرادات المحلية"
+   ],
+   "reserved": [
+    "الدفاع",
+    "الشؤون الخارجية",
+    "العملة"
+   ],
+   "next": "مصادقة برلمان بابوا غينيا الجديدة على استفتاء 2019 (97.7% لصالح الاستقلال)"
+  },
+  "agenda": [
+   "الاستعداد للاستقلال ومصادقة بابوا غينيا الجديدة",
+   "الإيرادات، بما في ذلك احتمال إعادة تشغيل منجم بانغونا",
+   "البنية التحتية الأساسية والإدارة"
+  ],
+  "biz": [
+   {
+    "title": "أنظمة تقنية المعلومات الحكومية والضرائب"
+   },
+   {
+    "title": "إعادة تأهيل المناجم وجودة المياه"
+   }
+  ],
+  "needs": [
+   "القدرة الإدارية والمالية",
+   "الطرق والكهرباء",
+   "الإدارة البيئية للمناجم"
+  ],
+  "watch": [
+   "تصويت برلمان بابوا غينيا الجديدة ورد الفعل",
+   "دعوات إلى رقابة دولية"
+  ]
+ }
+}

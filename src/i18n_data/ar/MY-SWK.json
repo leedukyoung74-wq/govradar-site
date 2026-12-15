@@ -1,0 +1,95 @@
+{
+ "_wmm_pin": {
+  "iso": "MY-SWK",
+  "updated": "2026-11-14",
+  "en": {
+   "summary": "A Malaysian state in western Borneo. It uses abundant hydropower to pursue a hydrogen production hub and has announced an ASEAN aerospace hub and industrial park. Its finances are strong.",
+   "leader": "Premier Abang Johari Openg",
+   "status": {
+    "capital": "Kuching",
+    "established": "1963 formation of Malaysia",
+    "law": "MA63 and the Federal Constitution",
+    "government": "Premier and State Assembly",
+    "powers": [
+     "Some immigration control",
+     "Land, resources, power",
+     "State budget"
+    ],
+    "reserved": [
+     "Defence",
+     "Foreign affairs",
+     "Currency"
+    ],
+    "next": "Hydrogen hub and aerospace industrial park plans"
+   },
+   "agenda": [
+    "Hydro-based green hydrogen",
+    "Aerospace industrial park",
+    "Digital economy"
+   ],
+   "biz": [
+    {
+     "title": "Hydrogen plant components and safety testing"
+    },
+    {
+     "title": "Aerospace parts machining"
+    }
+   ],
+   "needs": [
+    "Clean-energy technology",
+    "Skilled workforce",
+    "Rural connectivity"
+   ],
+   "watch": [
+    "Commercial viability of hydrogen",
+    "Federal–state powers"
+   ]
+  },
+  "source_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+  "source_blob": "fba97bae0718b45d178f62dbf3e967f2d96232b9",
+  "scope": "TRANSLATION_OF_EXISTING_BRIEF_NOT_NEW_RESEARCH"
+ },
+ "translation": {
+  "summary": "ولاية ماليزية في غرب بورنيو. تستفيد من وفرة الطاقة الكهرومائية للسعي إلى إقامة مركز لإنتاج الهيدروجين، وأعلنت عن مركز لصناعة الطيران والفضاء تابع لمنطقة آسيان ومجمع صناعي. وتتمتع الولاية بوضع مالي قوي.",
+  "leader": "رئيس حكومة الولاية أبانغ جوهاري أوبينغ",
+  "status": {
+   "capital": "Kuching",
+   "established": "تأسيس ماليزيا عام 1963",
+   "law": "اتفاق MA63 والدستور الاتحادي",
+   "government": "رئيس حكومة الولاية ومجلسها التشريعي",
+   "powers": [
+    "بعض صلاحيات مراقبة الهجرة",
+    "الأراضي والموارد والكهرباء",
+    "ميزانية الولاية"
+   ],
+   "reserved": [
+    "الدفاع",
+    "الشؤون الخارجية",
+    "العملة"
+   ],
+   "next": "خطط مركز الهيدروجين والمجمع الصناعي للطيران والفضاء"
+  },
+  "agenda": [
+   "الهيدروجين الأخضر القائم على الطاقة الكهرومائية",
+   "مجمع صناعي للطيران والفضاء",
+   "الاقتصاد الرقمي"
+  ],
+  "biz": [
+   {
+    "title": "مكونات مصانع الهيدروجين واختبارات السلامة"
+   },
+   {
+    "title": "تشغيل وتصنيع قطع الطيران والفضاء"
+   }
+  ],
+  "needs": [
+   "تقنيات الطاقة النظيفة",
+   "القوى العاملة الماهرة",
+   "الربط في المناطق الريفية"
+  ],
+  "watch": [
+   "الجدوى التجارية للهيدروجين",
+   "صلاحيات الاتحاد والولاية"
+  ]
+ }
+}
