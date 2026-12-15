@@ -1,4 +1,4 @@
-name: WMM five research draft checks (OFFLINE ONLY)
+name: WMM five drafts and three evidence holds (OFFLINE ONLY)
 on:
   push:
     branches: ['cr13-regional-live-probe-20261216']
@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 65e0d44b00885ee464628c39b99ebb305ec8db8a
+          ref: 29e8392f21f424850e4b4b99232e6623a28b4c82
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
@@ -85,4 +85,26 @@ jobs:
                   assert watch[0]['status']=='CANCELLATION_REPORTED_DO_NOT_LIST_AS_OPEN'
           assert not sentence_repeats(combined)
           print('FIVE_DRAFTS_STRUCTURAL_PASS; HOLD RETAINED; NO IMPORT OR PUBLISH')
+          import datetime
+          for iso in ('EG','FI','IE'):
+              d=json.loads(Path('docs/ops/research-evidence/2026-12-16',iso+'.json').read_text())
+              assert d['schema']=='wmm.research_evidence.v1' and d['iso']==iso
+              assert d['status']=='HOLD_SOURCE_READBACK_REQUIRED'
+              assert d['eligible_for_import'] is False and d['direct_source_readback'] is False
+              assert d['independent_review'] is False and d['risk_rechecked'] is False and d['leader_rechecked'] is False
+              assert d['tenders']==[] and 'countries' not in d and 'tr' not in d
+              assert set(d['summary'])=={'ko','en','es','fr','ar','vi','id'}
+              assert all(isinstance(v,str) and v.strip() for v in d['summary'].values())
+              sources=d['sources']
+              assert len(sources)==2 and len({x['url'] for x in sources})==2
+              for x in sources:
+                  assert x['url'].startswith('https://') and x['direct_readback'] is False
+                  assert x['evidence']=='OFFICIAL_SEARCH_EXTRACT_ONLY'
+                  age=(datetime.date.fromisoformat(d['research_date'])-datetime.date.fromisoformat(x['published'])).days
+                  assert 0<=age<=90
+              assert len(d['opportunity_hypotheses'])==3
+              assert all(x['basis'] in {y['url'] for y in sources} and x['status']=='HYPOTHESIS_NOT_TENDER_NOT_AWARD' for x in d['opportunity_hypotheses'])
+              assert d['baseline']['updated']=='2026-10-30'
+              print('EVIDENCE_HOLD_PASS',iso)
+          print('THREE_EVIDENCE_HOLDS_PASS; NO IMPORT OR PUBLISH')
           PY
