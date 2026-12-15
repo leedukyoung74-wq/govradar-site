@@ -179,7 +179,9 @@ def run(now=None,fetch=api_get):
     return {
         "scope":"GITHUB_BEST_EFFORT_SCHEDULE_EVENTS_NOT_SOURCE_FRESHNESS",
         "checked_at_utc":now.isoformat(),
-        "result":"PENDING" if any(v["state"]!="SCHEDULE_EVENTS_OBSERVED" for v in data.values()) else "PASS_OBSERVED_EVENTS_ONLY",
+        "result":("FAIL_REGIONAL_RUN" if regional["state"]=="REGIONAL_RUN_FAILED" else
+                  "PENDING" if regional["state"]!="REGIONAL_RUN_SUCCESS_ONLY" or any(v["state"]!="SCHEDULE_EVENTS_OBSERVED" for v in data.values())
+                  else "PASS_OBSERVED_EVENTS_ONLY"),
         "workflows":data,
         "regional_daily":regional,
         "max_api_get_requests":len(WORKFLOWS)*MAX_PAGES+1,
@@ -205,7 +207,7 @@ def main():
             fp.write("\nGitHub does not guarantee scheduled events. Counts neither promise nor verify current live alerts or website publish latency.\n")
     # A scheduling gap is recorded as PENDING (not an official data FAIL);
     # actual provider/data freshness is separately fail-closed by existing watch.
-    return 0
+    return 1 if result['result']=='FAIL_REGIONAL_RUN' else 0
 
 if __name__=="__main__":
     raise SystemExit(main())

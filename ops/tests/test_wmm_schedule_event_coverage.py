@@ -22,7 +22,7 @@ class ScheduleEvidenceTests(unittest.TestCase):
     def test_ideal_24h_schedule_counts_are_not_sla(self):
         datasets={"wmm_fast_timer.yml":fake_events(5,288),
                   "wmm_nws_cisa_timer.yml":fake_events(15,96),
-                  P.REGIONAL_WORKFLOW:[]}
+                  P.REGIONAL_WORKFLOW:[dict(fake_events(1440,1)[0],id=1,head_branch='main')]}
         def fetch(name,page,token=""):
             return datasets[name][(page-1)*100:page*100]
         result=P.run(NOW,fetch)
@@ -38,7 +38,7 @@ class ScheduleEvidenceTests(unittest.TestCase):
     def test_missing_schedule_gaps_are_reported_without_fake_success(self):
         datasets={"wmm_fast_timer.yml":fake_events(90,5),
                   "wmm_nws_cisa_timer.yml":fake_events(15,96),
-                  P.REGIONAL_WORKFLOW:[]}
+                  P.REGIONAL_WORKFLOW:[dict(fake_events(1440,1)[0],id=1,head_branch='main')]}
         def fetch(name,page,token=""):
             return datasets[name][(page-1)*100:page*100]
         x=P.run(NOW,fetch)
@@ -113,6 +113,16 @@ class ScheduleEvidenceTests(unittest.TestCase):
         self.assertEqual(P.summarize_regional([dict(row,created_at=NOW.isoformat(),status="in_progress")],NOW)["state"],"REGIONAL_SCHEDULE_RUNNING")
         self.assertEqual(P.summarize_regional([],NOW)["state"],"REGIONAL_SCHEDULE_UNVERIFIED")
         self.assertEqual(P.summarize_regional([dict(row,created_at=NOW.isoformat())],NOW)["state"],"REGIONAL_RUN_SUCCESS_ONLY")
+
+    def test_regional_failure_not_masked_by_other_good_schedules(self):
+        datasets={"wmm_fast_timer.yml":fake_events(5,288),
+                  "wmm_nws_cisa_timer.yml":fake_events(15,96),
+                  P.REGIONAL_WORKFLOW:[dict(fake_events(1440,1)[0],id=1,head_branch="main",conclusion="failure")]}
+        def fetch(name,page,token=""):
+            return datasets[name][(page-1)*100:page*100]
+        r=P.run(NOW,fetch)
+        self.assertEqual(r["result"],"FAIL_REGIONAL_RUN")
+        self.assertEqual(r["regional_daily"]["state"],"REGIONAL_RUN_FAILED")
 
     def test_regional_budget_and_separate_status(self):
         calls=[]
