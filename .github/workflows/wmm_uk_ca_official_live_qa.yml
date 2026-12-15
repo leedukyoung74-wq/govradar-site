@@ -1,5 +1,9 @@
 name: WMM official UK weather + ECCC Toronto Atom pilot (NO DEPLOY)
 on:
+  push:
+    branches: ['review/cr13-uk-ca-live-probe-20261216']
+    paths:
+      - '.github/workflows/wmm_uk_ca_official_live_qa.yml'
   pull_request:
     paths:
       - 'tools/official_uk_ca_feeds.py'
