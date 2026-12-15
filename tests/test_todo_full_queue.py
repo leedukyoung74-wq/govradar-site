@@ -88,6 +88,27 @@ class TodoFullQueueTests(unittest.TestCase):
             self.assertEqual(out["regions"][0]["updated"], "")
 
 
+    def test_translation_presence_and_strict_queue_gate(self):
+        sys.path.insert(0, str(ROOT / "tools"))
+        from todo_list import _row
+        with tempfile.TemporaryDirectory() as tmp:
+            pub = pathlib.Path(tmp)
+            (pub / "data" / "c").mkdir(parents=True)
+            (pub / "data" / "countries.json").write_text(json.dumps([{"iso": "KR", "slug": "korea"}]))
+            (pub / "data" / "c" / "KR.json").write_text(json.dumps({
+                "iso":"KR", "updated":"2026-10-30", "en":{"summary":"x"},
+                "i18n":{"es":{"s":"x"}, "fr":{}, "ar":[], "vi":None}
+            }))
+            r = _row("KR","Korea","Korea","korea",tmp)
+            self.assertTrue(r["record_identity_matches"])
+            self.assertEqual(r["missing_translation_payloads"], ["fr","ar","vi","id"])
+            proc = subprocess.run([sys.executable,str(SCRIPT),tmp,"--require-complete"],capture_output=True,text=True)
+            self.assertNotEqual(proc.returncode,0)
+            output=json.loads((pub/"data"/"todo.json").read_text())
+            self.assertFalse(output["translation_quality_verified"])
+            self.assertEqual(output["missing_translation_payloads_by_language"]["fr"],1)
+            self.assertEqual(output["missing_translation_payloads_by_language"]["es"],0)
+
     def test_missing_invalid_and_future_dates_never_count_as_current(self):
         sys.path.insert(0, str(ROOT / "tools"))
         from todo_list import freshness

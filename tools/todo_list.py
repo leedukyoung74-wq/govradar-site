@@ -32,6 +32,14 @@ def _read_record(path):
 def _row(iso, name_ko, name_en, slug, pub, *, parent=None, kind=None):
     record = _read_record(os.path.join(pub, "data", "c", iso + ".json"))
     updated = record.get("updated", "") if record else ""
+    translations = record.get("i18n") if record else None
+    translations = translations if isinstance(translations, dict) else {}
+    missing_languages = []
+    if not record or not isinstance(record.get("en"), dict) or not record["en"]:
+        missing_languages.append("en")
+    for lang in ("es", "fr", "ar", "vi", "id"):
+        if not isinstance(translations.get(lang), dict) or not translations[lang]:
+            missing_languages.append(lang)
     row = {
         "iso": iso,
         "updated": updated if isinstance(updated, str) else "",
@@ -41,6 +49,9 @@ def _row(iso, name_ko, name_en, slug, pub, *, parent=None, kind=None):
         "leader_now": record.get("leader", "") if record else "",
         "page": f"https://radar.wmm-hoa.com/ko/{slug}/" if slug else "",
         "missing_record": record is None,
+        "record_identity_matches": bool(record and record.get("iso") == iso),
+        "missing_translation_payloads": missing_languages,
+        "translation_payload_presence_only": True,
     }
     if parent is None:
         row["auto_facts"] = f"https://radar.wmm-hoa.com/api/cfacts?iso={iso}&l=en"
@@ -64,7 +75,7 @@ def freshness(row, today):
     return "STALE" if (today - day).days > 14 else "CURRENT"
 
 
-def main(pub):
+def main(pub, require_complete=False):
     countries = _read_list(os.path.join(pub, "data", "countries.json"))
     regions = _read_list(os.path.join(pub, "data", "regions.json"))
     country_rows, region_rows = [], []
@@ -123,7 +134,12 @@ def main(pub):
         "missing_country_records": sum(r["missing_record"] for r in country_rows),
         "missing_region_records": sum(r["missing_record"] for r in region_rows),
         "queue_complete": (len(country_rows) == 193 and len(region_rows) == 23
-                           and not any(r["missing_record"] for r in country_rows + region_rows)),
+                           and all(r["record_identity_matches"] for r in country_rows + region_rows)),
+        "missing_translation_payloads_by_language": {
+            lang: sum(lang in r["missing_translation_payloads"] for r in country_rows + region_rows)
+            for lang in ("en", "es", "fr", "ar", "vi", "id")
+        },
+        "translation_quality_verified": False,
         "countries": country_rows,
         "regions": region_rows,
     }
@@ -138,5 +154,16 @@ def main(pub):
               "data; inspect missing counts before claiming coverage", file=sys.stderr)
 
 
+    if require_complete and (not output["queue_complete"] or output["invalid_country_dates"] or output["invalid_region_dates"]):
+        print("STOP: incomplete or invalid country/region queue", file=sys.stderr)
+        return 1
+    return 0
+
+
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "cf/public")
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("pub", nargs="?", default="cf/public")
+    parser.add_argument("--require-complete", action="store_true")
+    args = parser.parse_args()
+    sys.exit(main(args.pub, require_complete=args.require_complete))
