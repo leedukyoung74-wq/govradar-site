@@ -40,6 +40,18 @@ jobs:
         if: inputs.task == 'daily'
         run: |
           : > "$RUNNER_TEMP/wmm_optional_collectors.tsv"
+      - name: Reserve durable KONEPS run guard before any KONEPS call
+        id: koneps_reserve
+        if: ${{ inputs.task == 'daily' && !inputs.dry_run }}
+        continue-on-error: true
+        env:
+          KONEPS_KEY: "${{ secrets.KONEPS_KEY }}"
+        run: |
+          if [ -z "${KONEPS_KEY:-}" ]; then
+            echo "WMM_KONEPS_RESERVED=HOLD" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          python3 tools/koneps_run_guard.py reserve data_branch
       - name: Collect tenders (keys are optional; sources without a key are SKIPPED)
         if: inputs.task == 'daily'
         run: python tools/feed_tenders.py
@@ -193,3 +205,9 @@ jobs:
       - name: Fail closed if optional collectors failed or did not run
         if: ${{ always() && inputs.task == 'daily' }}
         run: python3 tools/optional_collector_health.py gate "$RUNNER_TEMP/wmm_optional_collectors.json"
+      - name: Release durable KONEPS guard only after successful publication and checks
+        if: ${{ success() && inputs.task == 'daily' && !inputs.dry_run && steps.koneps_reserve.outcome == 'success' && steps.publish_feeds.outcome == 'success' }}
+        run: |
+          if [ "${WMM_KONEPS_RESERVED:-HOLD}" != "HOLD" ]; then
+            python3 tools/koneps_run_guard.py release data_branch
+          fi

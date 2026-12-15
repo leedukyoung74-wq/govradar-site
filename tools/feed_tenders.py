@@ -12,6 +12,7 @@ from reporting_clock import reporting_day, utc_source_day
 from tender_stale_guard import carry_since, allow_urgent
 import koneps_revision_guard as KG
 import koneps_provider_hold as KH
+import koneps_run_guard as RG
 OUT = os.path.join(ROOT, "data_branch", "feeds", "tenders.json")
 # Upstream official API windows stay on UTC. Korean user-facing 'new today'
 # and urgent date labels use KST to match the advertised 06:10 KST schedule.
@@ -286,16 +287,24 @@ def main():
     # FM.canada is written and tested but not run: canadabuys.canada.ca robots.txt disallows all agents except search engines
     for index, src in enumerate(sources):
         nm_ = SRC_NAME[src.__name__]
+        guard_token = RG.authorized_token(os.environ) if nm_ == KH.SOURCE else ""
         hold = KH.previous_hold(status, status_read_ok) if nm_ == KH.SOURCE else ""
-        if hold:
+        if nm_ == KH.SOURCE and (hold or not guard_token):
             FM.KONEPS_OBSERVED.clear()
-            FM.stat(nm_).update(skipped=True, provider_hold=hold)
-            FM.stat(nm_)["notes"].append("provider_hold_no_request")
+            FM.stat(nm_)["skipped"] = True
+            if hold:
+                FM.stat(nm_)["provider_hold"] = hold
+                FM.stat(nm_)["notes"].append("provider_hold_no_request")
+            else:
+                FM.stat(nm_)["guard_hold"] = "not_reserved"
+                FM.stat(nm_)["notes"].append("durable_guard_not_reserved_no_request")
             got = []
         else:
             try: got = src()
             except Exception as ex: got = []; FM.stat(nm_)["failed"] += 1; FM.stat(nm_)["notes"].append(FM.mask(f"crashed: {type(ex).__name__}: {ex}")[:160])
         if nm_ == KG.SOURCE:
+            if guard_token:
+                FM.stat(nm_)["guard_run"] = guard_token
             safe = KG.reject_cached_regression(got, prev.values())
             if len(safe) != len(got):
                 FM.stat(nm_)["coverage_partial"] = True
