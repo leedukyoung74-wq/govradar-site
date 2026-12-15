@@ -51,17 +51,7 @@ jobs:
               'reserve_before_collect':feed.index('reserve data_branch')<feed.index('python tools/feed_tenders.py'),
               'reserve_live_only':"inputs.task == 'daily' && !inputs.dry_run" in feed,
               'collect_secret_condition':"!inputs.dry_run && steps.koneps_reserve.outcome == 'success' && secrets.KONEPS_KEY || ''" in feed,
-              'publish_live_only':('if: ,
-              'release_after_publication':feed.index('id: publish_feeds')<feed.index('release data_branch'),
-              'release_requires_success':"success() && inputs.task == 'daily' && !inputs.dry_run && steps.koneps_reserve.outcome == 'success' && steps.publish_feeds.outcome == 'success'" in feed,
-              'live_serialized':"|| 'live'" in feed,
-          }
-          for name,ok in cases.items():
-              print(name,ok)
-              assert ok,name
-          print('CALLER_CONTRACT_PASS',len(cases),'STATIC CONTRACT; NO SECRET, NO PROVIDER GET, NO DEPLOY')
-          PY
-+'{{ !inputs.dry_run }}') in feed,
+              'publish_live_only':('if: '+chr(36)+'{{ !inputs.dry_run }}') in feed,
               'release_after_publication':feed.index('id: publish_feeds')<feed.index('release data_branch'),
               'release_requires_success':"success() && inputs.task == 'daily' && !inputs.dry_run && steps.koneps_reserve.outcome == 'success' && steps.publish_feeds.outcome == 'success'" in feed,
               'live_serialized':"|| 'live'" in feed,
