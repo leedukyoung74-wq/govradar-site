@@ -1,0 +1,62 @@
+{
+  "schema": "wmm.research_evidence.v1",
+  "iso": "IE",
+  "status": "HOLD_SOURCE_READBACK_REQUIRED",
+  "eligible_for_import": false,
+  "baseline": {
+    "commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+    "blob": "56c4ce7c48f91635664ea5226d692b6293cfa237",
+    "updated": "2026-10-30"
+  },
+  "research_date": "2026-12-16",
+  "direct_source_readback": false,
+  "independent_review": false,
+  "leader_rechecked": false,
+  "risk_rechecked": false,
+  "scope": "EVIDENCE_AND_MULTILINGUAL_SUMMARY_ONLY_NOT_COMPLETE_COUNTRY_UPDATE",
+  "sources": [
+    {
+      "published": "2026-11-16",
+      "url": "https://www.sbci.gov.ie/news/finance-ireland-opens-for-applications-under-expanded-growth-and-sustainability-loan-scheme",
+      "title": "SBCI expanded Growth and Sustainability Loan Scheme",
+      "fact_ko": "Finance Ireland의 대출 신청 접수 개시 발표; 아일랜드 중소기업 및 농업 사업체 대상 금융 선택지",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    },
+    {
+      "published": "2026-12-03",
+      "url": "https://enterprise.gov.ie/en/news-and-events/department-news/2026/december/202612021.html",
+      "title": "Minister Burke to lead EU discussions on jobs, investment and business growth",
+      "fact_ko": "EU 단일시장 통합, 규제 간소화, 산업 발전, 디지털 전환 및 에너지 경쟁력 의제",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    }
+  ],
+  "summary": {
+    "ko": "아일랜드 SBCI의 2026-11-16 검색 자료는 성장·지속가능성 대출사업 추가 금융기관의 접수 개시를 안내한다. 2026-12-03 기업부 발표는 EU 단일시장 통합 및 디지털 전환을 다룬다. 대출은 보조금이 아니며 원문과 현재 신청 자격 확인이 필요하다.",
+    "en": "SBCI indexed material dated 16 November 2026 reports an additional lender opening applications under the Growth and Sustainability Loan Scheme. The 3 December enterprise department release concerns EU single-market integration and digital transformation. This is lending, not a grant; direct readback and current eligibility are pending.",
+    "es": "El extracto de SBCI del 16 de noviembre de 2026 anuncia otro prestamista del programa de crecimiento y sostenibilidad. El comunicado del 3 de diciembre trata del mercado único europeo y la transformación digital. Es un préstamo, no una subvención; requisitos pendientes.",
+    "fr": "L’extrait SBCI du 16 novembre 2026 annonce un prêteur supplémentaire pour le dispositif croissance et durabilité. Le communiqué du 3 décembre concerne le marché unique et la transformation numérique. Il s’agit d’un prêt, non d’une subvention ; admissibilité à vérifier.",
+    "ar": "يشير مقتطف SBCI في 16 نوفمبر 2026 إلى بدء استقبال طلبات القروض لدى جهة تمويل إضافية ضمن برنامج النمو والاستدامة. ويتناول إعلان 3 ديسمبر السوق الأوروبية الموحدة والتحول الرقمي. التمويل قرض وليس منحة، والأهلية تحتاج إلى تحقق.",
+    "vi": "Trích đoạn SBCI ngày 16 tháng 11 năm 2026 thông báo thêm đơn vị cho vay thuộc chương trình tăng trưởng và bền vững. Thông báo ngày 3 tháng 12 đề cập thị trường chung EU và chuyển đổi số. Đây là khoản vay, không phải trợ cấp; cần xác minh điều kiện.",
+    "id": "Kutipan SBCI tanggal 16 November 2026 mengumumkan pemberi pinjaman tambahan dalam skema pertumbuhan dan keberlanjutan. Rilis 3 Desember membahas pasar tunggal UE dan transformasi digital. Ini pinjaman, bukan hibah; kelayakan perlu diverifikasi."
+  },
+  "opportunity_hypotheses": [
+    {
+      "title_ko": "현지 중소기업 설비·디지털 투자 협력",
+      "basis": "https://www.sbci.gov.ie/news/finance-ireland-opens-for-applications-under-expanded-growth-and-sustainability-loan-scheme",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    },
+    {
+      "title_ko": "EU 시장 진출 기업 매칭",
+      "basis": "https://enterprise.gov.ie/en/news-and-events/department-news/2026/december/202612021.html",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    },
+    {
+      "title_ko": "중소기업 디지털 전환 솔루션 검토",
+      "basis": "https://enterprise.gov.ie/en/news-and-events/department-news/2026/december/202612021.html",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    }
+  ],
+  "tenders": []
+}

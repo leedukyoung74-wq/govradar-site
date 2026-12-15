@@ -1,0 +1,62 @@
+{
+  "schema": "wmm.research_evidence.v1",
+  "iso": "EG",
+  "status": "HOLD_SOURCE_READBACK_REQUIRED",
+  "eligible_for_import": false,
+  "baseline": {
+    "commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+    "blob": "ccc009e987507f274479784f19cab045072f40e4",
+    "updated": "2026-10-30"
+  },
+  "research_date": "2026-12-16",
+  "direct_source_readback": false,
+  "independent_review": false,
+  "leader_rechecked": false,
+  "risk_rechecked": false,
+  "scope": "EVIDENCE_AND_MULTILINGUAL_SUMMARY_ONLY_NOT_COMPLETE_COUNTRY_UPDATE",
+  "sources": [
+    {
+      "published": "2026-12-14",
+      "url": "https://mcit.gov.eg/en/Media_Center/Latest_News/News/121720",
+      "title": "MCIT national AI ecosystem",
+      "fact_ko": "국가 AI 생태계 구축, 공공서비스 및 기관 성과 개선 추진",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    },
+    {
+      "published": "2026-12-07",
+      "url": "https://mcit.gov.eg/en/Media_Center/Latest_News/News/121702",
+      "title": "MCIT / ITIDA technology services investment",
+      "fact_ko": "AI 기반 고부가가치 IT 서비스 투자 유치 및 디지털 수출 확대 추진",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    }
+  ],
+  "summary": {
+    "ko": "이집트 정보통신기술부의 2026-12-14 검색 자료는 국가 AI 생태계 구축과 서비스 개선을, 2026-12-07 자료는 AI 기반 IT 서비스 투자 유치 및 디지털 수출 확대를 다룬다. 원문 직접 열람은 미완료다.",
+    "en": "MCIT indexed extracts dated 14 and 7 December 2026 describe national AI ecosystem development, service improvement and efforts to attract advanced IT services investment and increase digital exports. Direct page readback is pending.",
+    "es": "Los extractos del MCIT del 14 y 7 de diciembre de 2026 describen el ecosistema nacional de IA, la mejora de servicios y la atracción de inversión en servicios tecnológicos avanzados. Falta consultar las páginas completas.",
+    "fr": "Les extraits du MCIT des 14 et 7 décembre 2026 décrivent l’écosystème national d’IA, l’amélioration des services et l’attraction d’investissements dans les services informatiques avancés. Lecture intégrale en attente.",
+    "ar": "تتناول مقتطفات وزارة الاتصالات في 14 و7 ديسمبر 2026 تطوير منظومة الذكاء الاصطناعي وتحسين الخدمات وجذب الاستثمار في الخدمات التقنية المتقدمة. ولا يزال الاطلاع المباشر معلقاً.",
+    "vi": "Trích đoạn MCIT ngày 14 và 7 tháng 12 năm 2026 đề cập hệ sinh thái AI quốc gia, cải thiện dịch vụ và thu hút đầu tư dịch vụ CNTT tiên tiến. Chưa đọc được toàn văn.",
+    "id": "Kutipan MCIT tanggal 14 dan 7 Desember 2026 membahas ekosistem AI nasional, peningkatan layanan, serta investasi layanan TI maju. Pembacaan langsung masih tertunda."
+  },
+  "opportunity_hypotheses": [
+    {
+      "title_ko": "공공업무 AI 자동화 협력",
+      "basis": "https://mcit.gov.eg/en/Media_Center/Latest_News/News/121720",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    },
+    {
+      "title_ko": "IT 서비스 기업 국제 매칭",
+      "basis": "https://mcit.gov.eg/en/Media_Center/Latest_News/News/121702",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    },
+    {
+      "title_ko": "디지털 인력 직무훈련 협력",
+      "basis": "https://mcit.gov.eg/en/Media_Center/Latest_News/News/121702",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    }
+  ],
+  "tenders": []
+}

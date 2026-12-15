@@ -1,0 +1,62 @@
+{
+  "schema": "wmm.research_evidence.v1",
+  "iso": "FI",
+  "status": "HOLD_SOURCE_READBACK_REQUIRED",
+  "eligible_for_import": false,
+  "baseline": {
+    "commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+    "blob": "f71d4ff6f3e2f746d070642c323caf491a6ddea0",
+    "updated": "2026-10-30"
+  },
+  "research_date": "2026-12-16",
+  "direct_source_readback": false,
+  "independent_review": false,
+  "leader_rechecked": false,
+  "risk_rechecked": false,
+  "scope": "EVIDENCE_AND_MULTILINGUAL_SUMMARY_ONLY_NOT_COMPLETE_COUNTRY_UPDATE",
+  "sources": [
+    {
+      "published": "2026-11-19",
+      "url": "https://valtioneuvosto.fi/en/-/government-proposes-amendments-to-2027-budget-proposal",
+      "title": "Finnish government 2027 budget amendment proposal",
+      "fact_ko": "2027년 예산 수정안 의회 제출; 청정에너지 사업의 미사용 재원 재배정 관련 내용",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    },
+    {
+      "published": "2026-12-03",
+      "url": "https://valtioneuvosto.fi/en/-/1410877/marttinen-and-puisto-to-attend-eu-competitiveness-council-public-procurement-and-innovation-on-the-agenda",
+      "title": "EU Competitiveness Council agenda 3–4 December",
+      "fact_ko": "공공조달 규정 개혁, 규제 샌드박스 권고 및 EU 연구혁신 협력 의제",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    }
+  ],
+  "summary": {
+    "ko": "핀란드 정부의 2026-11-19 발표는 2027년 예산 수정안 제출을, 2026-12-03~04 EU 경쟁력 이사회 의제는 조달 규정 개혁과 연구혁신 협력을 다룬다. 원문 및 최종 결정은 재확인이 필요하다.",
+    "en": "Finnish government indexed material records the 19 November 2026 proposal to amend the 2027 budget and the 3–4 December EU Competitiveness Council agenda on procurement reform and research and innovation cooperation. Direct readback and final decisions remain unverified.",
+    "es": "Los extractos del Gobierno finlandés registran la propuesta del 19 de noviembre de 2026 para modificar el presupuesto de 2027 y la agenda europea del 3 y 4 de diciembre sobre contratación e innovación. Pendiente verificar textos y decisiones finales.",
+    "fr": "Les extraits du gouvernement finlandais indiquent la proposition budgétaire du 19 novembre 2026 et l’ordre du jour européen des 3 et 4 décembre sur les marchés publics et l’innovation. Textes et décisions finales à vérifier.",
+    "ar": "تشير مقتطفات الحكومة الفنلندية إلى اقتراح تعديل ميزانية 2027 في 19 نوفمبر 2026 وجدول أعمال المجلس الأوروبي في 3 و4 ديسمبر بشأن المشتريات والابتكار. ولا يزال التحقق من النصوص والقرارات النهائية معلقاً.",
+    "vi": "Trích đoạn chính phủ Phần Lan nêu đề xuất sửa ngân sách 2027 ngày 19 tháng 11 năm 2026 và chương trình nghị sự EU ngày 3–4 tháng 12 về mua sắm và đổi mới. Chưa xác minh văn bản và quyết định cuối cùng.",
+    "id": "Kutipan pemerintah Finlandia mencatat usulan perubahan anggaran 2027 pada 19 November 2026 dan agenda Uni Eropa 3–4 Desember mengenai pengadaan dan inovasi. Teks dan keputusan akhir belum diverifikasi."
+  },
+  "opportunity_hypotheses": [
+    {
+      "title_ko": "청정에너지 사업 후속 공고 조사",
+      "basis": "https://valtioneuvosto.fi/en/-/government-proposes-amendments-to-2027-budget-proposal",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    },
+    {
+      "title_ko": "EU 공공조달 규정 대응 지원",
+      "basis": "https://valtioneuvosto.fi/en/-/1410877/marttinen-and-puisto-to-attend-eu-competitiveness-council-public-procurement-and-innovation-on-the-agenda",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    },
+    {
+      "title_ko": "연구혁신 컨소시엄 기업 매칭",
+      "basis": "https://valtioneuvosto.fi/en/-/1410877/marttinen-and-puisto-to-attend-eu-competitiveness-council-public-procurement-and-innovation-on-the-agenda",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    }
+  ],
+  "tenders": []
+}
