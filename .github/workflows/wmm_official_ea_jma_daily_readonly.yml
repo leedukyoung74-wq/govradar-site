@@ -1,4 +1,4 @@
-name: WMM sixteen-region pinned translation build proof (OFFLINE ONLY)
+name: WMM twenty-one-region pinned translation build proof (OFFLINE ONLY)
 on:
   push:
     branches: ['cr13-regional-live-probe-20261216']
@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: cb76657d82f459f6675e9d33f574f556ed976d0d
+          ref: b57fb90dfa09f2cfa9a64ac4b4eb2e12bb922aa0
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
@@ -26,12 +26,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Verify all eighty translations and render disposable pages
+      - name: Verify all 105 translations and render disposable pages
         run: |
           set -e
           python3 -m unittest discover -s tests -p 'test_pinned_translation.py' -v
           mkdir -p export/regions
-          for iso in CN-MO DK-FO DK-GL ES-CT ES-PV FI-AX FR-NC GB-NIR GB-SCT GB-WLS ID-AC ID-PP IQ-KRI MY-SBH MY-SWK PG-NSB; do cp "snapshot/public/data/c/$iso.json" "export/regions/$iso.json"; done
+          for iso in CN-MO DK-FO DK-GL ES-CT ES-PV FI-AX FR-NC GB-NIR GB-SCT GB-WLS ID-AC ID-PP IQ-KRI MY-SBH MY-SWK PG-NSB PT-20 PT-30 SO-SL TZ-ZAN US-PR; do cp "snapshot/public/data/c/$iso.json" "export/regions/$iso.json"; done
           python3 build.py --base https://radar.wmm-hoa.com
           python3 - <<'PY'
           import copy, json, html, sys
@@ -46,7 +46,7 @@ jobs:
               if isinstance(a,dict): return isinstance(b,dict) and a.keys()==b.keys() and all(shape(a[k],b[k]) for k in a)
               return a==b
           n=0
-          for iso in ('CN-MO','DK-FO','DK-GL','ES-CT','ES-PV','FI-AX','FR-NC','GB-NIR','GB-SCT','GB-WLS','ID-AC','ID-PP','IQ-KRI','MY-SBH','MY-SWK','PG-NSB'):
+          for iso in ('CN-MO','DK-FO','DK-GL','ES-CT','ES-PV','FI-AX','FR-NC','GB-NIR','GB-SCT','GB-WLS','ID-AC','ID-PP','IQ-KRI','MY-SBH','MY-SWK','PG-NSB','PT-20','PT-30','SO-SL','TZ-ZAN','US-PR'):
               src=json.loads(Path('snapshot/public/data/c',iso+'.json').read_text())
               out=json.loads(Path('dist/data/c',iso+'.json').read_text())
               assert src['updated']==out['updated']=='2026-11-14',iso
@@ -66,6 +66,6 @@ jobs:
                   assert '2026-11-14' in page,(iso,lang,'date')
                   print('TRANSLATED_PAGE_PASS',iso,lang)
                   n+=1
-          assert n==80
+          assert n==105
           print('PINNED_TRANSLATION_BUILD_PASS',n,'NO NEW RESEARCH; NO DEPLOY')
           PY
