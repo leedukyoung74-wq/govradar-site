@@ -1,4 +1,4 @@
-name: WMM three research draft checks (OFFLINE ONLY)
+name: WMM five research draft checks (OFFLINE ONLY)
 on:
   push:
     branches: ['cr13-regional-live-probe-20261216']
@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: eca0ff713ae02be0efed0c9f393cc1fe46febdfc
+          ref: 65e0d44b00885ee464628c39b99ebb305ec8db8a
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
@@ -64,4 +64,25 @@ jobs:
           print('COLOMBIA_STRUCTURAL_QA',json.dumps(errors,ensure_ascii=False))
           assert not errors,errors
           print('COLOMBIA_DRAFT_STRUCTURAL_PASS; NO IMPORT OR PUBLISH')
+          from inbox_check import sentence_repeats
+          combined={}
+          for iso in ('BE','BN','CO','CY','DK'):
+              d=json.loads(Path('docs/ops/research-drafts/2026-12-16',iso+'.json').read_text())
+              combined.update(d['countries'])
+              if iso not in ('CY','DK'): continue
+              assert d['status']=='HOLD_SOURCE_READBACK_REQUIRED'
+              assert d['review']['eligible_for_import'] is False
+              assert d['review']['direct_source_readback'] is False
+              assert d['tenders']==[]
+              v=d['countries'][iso]
+              errors=check_country(iso,v,d['tr'],net=False)+quality(v)+submission_quality(iso,v,d['tr'])
+              print('NEW_DRAFT_STRUCTURAL_QA',iso,json.dumps(errors,ensure_ascii=False))
+              assert not errors,errors
+              watch=d['opportunity_watch_only']
+              if iso=='CY':
+                  assert {x['status'] for x in watch}=={'PRE_ANNOUNCEMENT_ONLY','LISTED_OPEN_NOT_INDEPENDENTLY_VERIFIED'}
+              else:
+                  assert watch[0]['status']=='CANCELLATION_REPORTED_DO_NOT_LIST_AS_OPEN'
+          assert not sentence_repeats(combined)
+          print('FIVE_DRAFTS_STRUCTURAL_PASS; HOLD RETAINED; NO IMPORT OR PUBLISH')
           PY
