@@ -40,6 +40,7 @@ jobs:
         if: inputs.task == 'daily'
         run: |
           : > "$RUNNER_TEMP/wmm_optional_collectors.tsv"
+          echo "WMM_KONEPS_RESERVED=HOLD" >> "$GITHUB_ENV"
       - name: Reserve durable KONEPS run guard before any KONEPS call
         id: koneps_reserve
         if: ${{ inputs.task == 'daily' && !inputs.dry_run }}
@@ -55,7 +56,7 @@ jobs:
       - name: Collect tenders (keys are optional; sources without a key are SKIPPED)
         if: inputs.task == 'daily'
         run: python tools/feed_tenders.py
-        env: { DAPA_KEY: "${{ secrets.DAPA_KEY }}", SAM_KEY: "${{ secrets.SAM_KEY }}", KONEPS_KEY: "${{ secrets.KONEPS_KEY }}" }
+        env: { DAPA_KEY: "${{ secrets.DAPA_KEY }}", SAM_KEY: "${{ secrets.SAM_KEY }}", KONEPS_KEY: "${{ !inputs.dry_run && steps.koneps_reserve.outcome == 'success' && secrets.KONEPS_KEY || '' }}" }
       - if: inputs.task == 'daily'
         run: |
           if python3 tools/feed_intel.py; then
