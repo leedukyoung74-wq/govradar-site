@@ -5,6 +5,10 @@ validated current emergency notifications; human confirmation before alert.
 No customer data, no public redistributions, no paid API credentials.
 """
 import argparse
+import errno
+import http.client
+import socket
+import ssl
 import datetime as dt
 from email.utils import parsedate_to_datetime
 import json
@@ -96,7 +100,9 @@ def fetch(provider):
 
 def entries(raw):
     if not isinstance(raw,bytes) or not raw or len(raw)>CAP:raise ValueError("invalid_xml_payload")
-    if b"<!DOCTYPE" in raw.upper() or b"<!ENTITY" in raw.upper():
+    # Also detect declarations in UTF-16/UTF-32 before invoking the XML parser.
+    declaration_scan=raw.replace(b"\x00",b"").upper()
+    if b"<!DOCTYPE" in declaration_scan or b"<!ENTITY" in declaration_scan:
         raise ValueError("xml_entities_forbidden")
     try:root=ET.fromstring(raw)
     except ET.ParseError:raise ValueError("broken_xml") from None
@@ -171,13 +177,23 @@ def parse_canada_eccc(raw,now):return parse(raw,now,"ca")
 
 def safe_error(exc):
     if isinstance(exc,urllib.error.HTTPError):return "HTTP_"+str(exc.code)
+    if isinstance(exc,urllib.error.URLError):
+        exc=exc.reason
     if isinstance(exc,TimeoutError):return "TIMEOUT"
+    if isinstance(exc,socket.gaierror):return "DNS_ERROR"
+    if isinstance(exc,ssl.SSLCertVerificationError):return "TLS_CERT_ERROR"
+    if isinstance(exc,ssl.SSLError):return "TLS_ERROR"
+    if isinstance(exc,http.client.IncompleteRead):return "INCOMPLETE_RESPONSE"
+    if isinstance(exc,http.client.RemoteDisconnected):return "REMOTE_DISCONNECTED"
+    if isinstance(exc,ConnectionRefusedError):return "CONNECTION_REFUSED"
+    if isinstance(exc,ConnectionResetError):return "CONNECTION_RESET"
+    if isinstance(exc,OSError) and exc.errno in (errno.ENETUNREACH,errno.EHOSTUNREACH):return "NETWORK_UNREACHABLE"
     if isinstance(exc,ValueError) and str(exc) in ("nonofficial_source","cross_provider_redirect",
         "unexpected_source_response","source_too_large","broken_xml","invalid_rss_channel",
-        "invalid_atom_channel","unsupported_official_feed_format","xml_entities_forbidden"):
+        "invalid_atom_channel","unsupported_official_feed_format","xml_entities_forbidden",
+        "invalid_xml_payload","too_many_items"):
         return str(exc)
     return "SOURCE_ERROR"
-
 
 def collect(outpath,now,fetchers):
     p=Path(outpath).resolve()
@@ -194,16 +210,24 @@ def collect(outpath,now,fetchers):
     }
     for provider,parser in (("uk",parse_uk_metoffice),("ca",parse_canada_eccc)):
         before=old.get("feeds",{}).get(provider)
-        before_status=old.get("health",{}).get(provider,{})
+        health=old.get("health")
+        before_status=health.get(provider) if isinstance(health,dict) else None
+        before_status=before_status if isinstance(before_status,dict) else {}
+        last=parse_dt(before_status.get("last_success_at"))
+        valid_cache=(isinstance(before,dict) and before.get("schema")=="wmm.official-uk-ca.v1"
+                     and before.get("provider")==provider and type(before.get("count")) is int
+                     and before["count"]>=0 and isinstance(before.get("items"),list)
+                     and before_status.get("status") in ("OK","STALE")
+                     and last is not None and last<=now+dt.timedelta(minutes=5))
         try:
             obj["feeds"][provider]=parser(fetchers[provider](),now)
             obj["health"][provider]={"status":"OK","checked_at":iso(now),
                                       "last_success_at":iso(now),"stale":False,"error":None}
-        except (OSError,ValueError,TypeError,ET.ParseError) as e:
-            obj["feeds"][provider]=before if isinstance(before,dict) else {"provider":provider,"count":None,"items":[]}
+        except (OSError,ValueError,TypeError,ET.ParseError,http.client.HTTPException) as e:
+            obj["feeds"][provider]=before if valid_cache else {"provider":provider,"count":None,"items":[]}
             obj["health"][provider]={
-                "status":"STALE" if isinstance(before,dict) else "ERROR",
-                "checked_at":iso(now),"last_success_at":before_status.get("last_success_at"),
+                "status":"STALE" if valid_cache else "ERROR",
+                "checked_at":iso(now),"last_success_at":iso(last) if valid_cache else None,
                 "stale":True,"error":safe_error(e)
             }
     p.parent.mkdir(parents=True,exist_ok=True)

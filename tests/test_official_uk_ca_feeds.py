@@ -1,5 +1,6 @@
 """Official UK Met Office RSS & Canada ECCC Toronto ATOM read-only tests."""
 import datetime as dt
+import json
 from pathlib import Path
 import sys
 import tempfile
@@ -87,5 +88,79 @@ class OfficialUKCanadaTests(unittest.TestCase):
             self.assertEqual(next_run["health"]["uk"]["status"],"STALE")
             self.assertEqual(next_run["feeds"]["uk"],initial["feeds"]["uk"])
             self.assertFalse(next_run["public_publish_allowed"])
+
+    def test_transport_error_categories_and_redaction(self):
+        import errno, http.client, socket, ssl, urllib.error
+        cases=[
+            (TimeoutError("private"),"TIMEOUT"),
+            (socket.gaierror(-2,"private"),"DNS_ERROR"),
+            (ssl.SSLCertVerificationError("private"),"TLS_CERT_ERROR"),
+            (ssl.SSLError("private"),"TLS_ERROR"),
+            (http.client.IncompleteRead(b"x"),"INCOMPLETE_RESPONSE"),
+            (http.client.RemoteDisconnected("private"),"REMOTE_DISCONNECTED"),
+            (ConnectionRefusedError("private"),"CONNECTION_REFUSED"),
+            (ConnectionResetError("private"),"CONNECTION_RESET"),
+            (OSError(errno.ENETUNREACH,"private"),"NETWORK_UNREACHABLE"),
+            (ValueError("invalid_xml_payload"),"invalid_xml_payload"),
+            (ValueError("too_many_items"),"too_many_items"),
+            (ValueError("private"),"SOURCE_ERROR")]
+        for exc, expected in cases:
+            for item in (exc,urllib.error.URLError(exc)):
+                with self.subTest(expected=expected,wrapped=item is not exc):
+                    self.assertEqual(M.safe_error(item),expected)
+        self.assertEqual(M.safe_error(urllib.error.HTTPError(M.CA_URL,503,"private",{},None)),"HTTP_503")
+        self.assertEqual(M.safe_error(urllib.error.URLError("private")),"SOURCE_ERROR")
+
+    def test_incomplete_read_does_not_abort_other_provider(self):
+        import http.client
+        def broken():
+            raise http.client.IncompleteRead(b"x")
+        with tempfile.TemporaryDirectory() as folder:
+            p=Path(folder)/"status.json"
+            r=M.collect(p,NOW,{"uk":broken,"ca":lambda:CA})
+            self.assertEqual(r["health"]["uk"]["error"],"INCOMPLETE_RESPONSE")
+            self.assertIsNone(r["feeds"]["uk"]["count"])
+            self.assertEqual(r["health"]["ca"]["status"],"OK")
+            self.assertFalse(r["public_publish_allowed"])
+
+class QA15Regressions(unittest.TestCase):
+    def test_never_successful_provider_remains_error(self):
+        def down(): raise TimeoutError('private')
+        with tempfile.TemporaryDirectory() as folder:
+            p=Path(folder)/'report.json'
+            M.collect(p,NOW,{'uk':lambda:UK,'ca':down})
+            r=M.collect(p,NOW,{'uk':lambda:UK,'ca':down})
+            self.assertEqual(r['health']['ca']['status'],'ERROR')
+            self.assertIsNone(r['feeds']['ca']['count'])
+            self.assertEqual(r['health']['uk']['status'],'OK')
+
+    def test_malformed_previous_provider_health_isolated(self):
+        def down(): raise TimeoutError('private')
+        with tempfile.TemporaryDirectory() as folder:
+            p=Path(folder)/'report.json'
+            r=M.collect(p,NOW,{'uk':lambda:UK,'ca':lambda:CA})
+            r['health']['ca']=[]
+            p.write_text(json.dumps(r))
+            r=M.collect(p,NOW,{'uk':lambda:UK,'ca':down})
+            self.assertEqual(r['health']['ca']['status'],'ERROR')
+            self.assertIsNone(r['feeds']['ca']['count'])
+            self.assertEqual(r['health']['uk']['status'],'OK')
+
+    def test_malformed_previous_health_container_isolated(self):
+        with tempfile.TemporaryDirectory() as folder:
+            p=Path(folder)/'report.json'
+            r=M.collect(p,NOW,{'uk':lambda:UK,'ca':lambda:CA})
+            r['health']=[]
+            p.write_text(json.dumps(r))
+            r=M.collect(p,NOW,{'uk':lambda:UK,'ca':lambda:CA})
+            self.assertTrue(all(h['status']=='OK' for h in r['health'].values()))
+
+    def test_utf16_dtd_denied(self):
+        raw='<!DOCTYPE rss [<!ENTITY x "test">]><rss><channel><title>&x;</title></channel></rss>'.encode('utf-16')
+        with self.assertRaises(ValueError): M.entries(raw)
+
+    def test_utf16_plain_feed_still_parses(self):
+        raw='<rss><channel><title>Official</title></channel></rss>'.encode('utf-16')
+        self.assertEqual(M.entries(raw),[])
 
 if __name__=="__main__": unittest.main()
