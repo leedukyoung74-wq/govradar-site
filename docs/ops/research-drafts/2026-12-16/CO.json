@@ -1,0 +1,358 @@
+{
+  "status": "REVIEW_ONLY_NOT_AUTHORIZED_FOR_IMPORT",
+  "review": {
+    "baseline_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+    "baseline_blob": "a13585dca5b5ae336bac4a3ebeebda7ab74bbdb5",
+    "previous_updated": "2026-10-30",
+    "source_evidence": "OFFICIAL_INDEXED_ARTICLE_TEXT",
+    "direct_url_readback": "NOT_ALL_URLS_OPENED",
+    "risk_rechecked": false,
+    "leader_rechecked": false,
+    "independent_review": false,
+    "eligible_for_import": false,
+    "closed_program_not_active_tender": true,
+    "notes": "MOU is not a procurement award. Existing risk and leadership copied, not reverified. Full country coverage and locale field preservation must be reviewed before import."
+  },
+  "countries": {
+    "CO": {
+      "asof": "2026-12-16",
+      "summary": "콜롬비아 정보통신기술부는 2026-12-14 한국 행정안전부와 AI·데이터·디지털정부 협력 양해각서를 체결했다고 발표했다. 2026-12-10 국가조달청은 지방정부 SECOP II 확대를 위한 2027년 협의를 공개했다. 2026-12-11 발표된 3개 도시 500개 사업체 디지털 상거래 지원은 총 10억 페소 규모이며 공지상 신청은 12월 13일 종료됐다. 2026-12-01 정부 데이터 상호운용 로드맵 논의도 시작됐다.",
+      "leader": "대통령 아벨라르도 데 라 에스프리엘라(2026-08-07 취임, 국가원수 겸 정부수반)",
+      "agenda": [
+        "한국과 디지털정부 공동 의제 구체화",
+        "지방정부 전자조달 SECOP II 도입 지원",
+        "디지털 상거래 지원 및 정부 데이터 상호운용 계획"
+      ],
+      "needs": [
+        "정부 데이터 연계 및 안전한 정보 교환 기술",
+        "지방기관 조달 플랫폼 활용 교육과 분석",
+        "중소사업체의 온라인 판매 운영 역량"
+      ],
+      "biz": [
+        {
+          "title": "한·콜롬비아 디지털정부 기업 협력 발굴",
+          "why": "12월 14일 양해각서가 AI와 데이터 활용 및 공공부문 디지털화 협력의 틀을 마련했다.",
+          "target": "양국 디지털정부 담당 기관 및 기술기업",
+          "basis": "https://www.mintic.gov.co/portal/inicio/Sala-de-prensa/Noticias/442780%3AColombia-y-Corea-del-Sur-estrechan-lazos-de-cooperacion-para-el-Estado-digital-del-futuro",
+          "fit": "medium"
+        },
+        {
+          "title": "지방정부 전자조달 교육 및 분석 도구",
+          "why": "12월 10일 조달청 발표는 2027년 SECOP II 확산과 지방기관 역량 지원을 다룬다.",
+          "target": "지방정부 조달 담당기관 및 교육 공급기관",
+          "basis": "https://www.colombiacompra.gov.co/archivos/31525",
+          "fit": "medium"
+        },
+        {
+          "title": "중소기업 전자상거래 운영 솔루션",
+          "why": "12월 11일 발표된 500개 사업체 지원은 디지털 판매 채널 개선의 수요를 보여준다. 해당 모집은 공지상 종료됐다.",
+          "target": "현지 상공 협력기관 및 후속 지원사업 수행기업",
+          "basis": "https://www.mintic.gov.co/portal/inicio/Sala-de-prensa/Noticias/442764%3AMinTIC-abre-500-cupos-para-impulsar-las-ventas-digitales-de-negocios-en-Cali-Pereira-y-Manizales",
+          "fit": "medium"
+        },
+        {
+          "title": "정부 데이터 상호운용 컨설팅",
+          "why": "12월 1일 로드맵 논의에 안전한 데이터 교환과 검증 가능한 자격증명이 포함됐다.",
+          "target": "공공 디지털 인프라 담당기관 및 시스템 공급기업",
+          "basis": "https://mintic.gov.co/portal/inicio/Sala-de-prensa/Noticias/442697%3AColombia-avanza-hacia-un-Estado-conectado-MinTIC-lidera-la-construccion-de-la-hoja-de-ruta-de-interoperabilidad-2027",
+          "fit": "medium"
+        }
+      ],
+      "watch": [
+        "FARC 이탈 세력 등 무장 조직의 공격(2026-08-08 차량 폭탄)으로 일부 지역 치안 위험",
+        "재정법 처리 결과에 따라 세제·보조금 제도가 바뀔 수 있음",
+        "여당이 의회 주도권을 잃어 법안 처리 지연 가능성"
+      ],
+      "risk": {
+        "checked": "2026-11-07",
+        "conflict": [
+          "무장단체·마약조직 폭력 지속"
+        ],
+        "disaster": [
+          "홍수 발생(GDACS, 10/23)"
+        ],
+        "epidemic": [],
+        "level": "medium"
+      },
+      "sources": [
+        {
+          "url": "https://www.mintic.gov.co/portal/inicio/Sala-de-prensa/Noticias/442780%3AColombia-y-Corea-del-Sur-estrechan-lazos-de-cooperacion-para-el-Estado-digital-del-futuro",
+          "title": "MinTIC — 한국 디지털정부 협력 MOU 2026-12-14"
+        },
+        {
+          "url": "https://www.colombiacompra.gov.co/archivos/31525",
+          "title": "ANCP-CCE — 지방정부 SECOP II 확대 협의 2026-12-10"
+        },
+        {
+          "url": "https://www.mintic.gov.co/portal/inicio/Sala-de-prensa/Noticias/442764%3AMinTIC-abre-500-cupos-para-impulsar-las-ventas-digitales-de-negocios-en-Cali-Pereira-y-Manizales",
+          "title": "MinTIC — 500개 사업체 디지털 판매 지원 2026-12-11"
+        },
+        {
+          "url": "https://mintic.gov.co/portal/inicio/Sala-de-prensa/Noticias/442697%3AColombia-avanza-hacia-un-Estado-conectado-MinTIC-lidera-la-construccion-de-la-hoja-de-ruta-de-interoperabilidad-2027",
+          "title": "MinTIC — 상호운용 로드맵 2027 논의 2026-12-01"
+        }
+      ],
+      "_change": "2026-10-30 예산·치안 중심 자료에서 12월 14일 한국 디지털정부 협력, 12월 10일 전자조달 확산 및 12월 11일 500개 사업체 지원을 신규 검토했다.",
+      "_change_en": "Adds the December 14 Korean digital-government MoU, December 10 procurement expansion discussions and December 11 support pilot for 500 businesses to the October 30 brief.",
+      "en": {
+        "agenda": [
+          "Define joint digital-government initiatives with Korea",
+          "Support regional SECOP II adoption",
+          "Digital commerce support and government interoperability roadmap"
+        ],
+        "biz": [
+          {
+            "title": "Korea–Colombia digital-government business cooperation",
+            "why": "The December 14 MoU creates a framework for cooperation in AI, data and public-sector digital transformation.",
+            "target": "Digital-government agencies and technology firms"
+          },
+          {
+            "title": "Regional electronic procurement training and analytics",
+            "why": "The December 10 procurement announcement concerns SECOP II expansion and institutional capacity in 2027.",
+            "target": "Regional procurement bodies and training providers"
+          },
+          {
+            "title": "Small-business e-commerce operations solutions",
+            "why": "The December 11 pilot for 500 businesses indicates demand for improved sales channels; the announced application deadline has passed.",
+            "target": "Local business bodies and future support providers"
+          },
+          {
+            "title": "Government data interoperability consulting",
+            "why": "The December 1 roadmap discussions include secure data exchange and verifiable credentials.",
+            "target": "Public digital infrastructure bodies and system vendors"
+          }
+        ],
+        "gov": {
+          "notices": [
+            "2026-08-07 President De la Espriella sworn in in Cali (first inauguration outside the capital)",
+            "2026-08-27 Government resubmits a COP 634.9 trn 2027 budget to Congress"
+          ],
+          "title": "Presidency of the Republic of Colombia"
+        },
+        "krsupport": [
+          {
+            "detail": "Supports market information, buyer search and public procurement information.",
+            "org": "KOTRA",
+            "title": "KOTRA Bogotá trade office",
+            "url": "https://www.kotra.or.kr"
+          },
+          {
+            "detail": "Runs grant programs in areas such as peacebuilding and rural development.",
+            "org": "KOICA",
+            "title": "KOICA cooperation in Colombia",
+            "url": "https://www.koica.go.kr"
+          }
+        ],
+        "leader": "President Abelardo de la Espriella (in office since 2026-08-07; head of state and government)",
+        "needs": [
+          "Secure government data exchange and integration",
+          "Procurement-platform training and analytics for regional entities",
+          "Online sales capacity for small businesses"
+        ],
+        "projects": [
+          {
+            "budget": "COP 634.95 trn",
+            "detail": "Final approval by Congress, which asked the president for a fiscal adjustment plan within 90 days",
+            "isNew": true,
+            "ministry": "Ministry of Finance and Public Credit",
+            "period": "2027",
+            "status": "Completed (approved)",
+            "title": "2027 national budget (PGN)",
+            "url": "https://www.portafolio.co/economia/gobierno/presidente-abelardo-de-la-espriella-celebro-la-aprobacion-del-presupuesto-general-de-la-nacion-por-634-95-billones-504757"
+          },
+          {
+            "budget": "About COP 45 trn adjustment",
+            "detail": "About COP 45 trn (2.2% of GDP) of adjustment framed as tax simplification and growth support, aiming to bring the 2027 deficit to about 7.2%",
+            "isNew": true,
+            "ministry": "Ministry of Finance and Public Credit",
+            "period": "2026-2027",
+            "status": "Planned",
+            "title": "Fiscal Law",
+            "url": "https://www.bloomberglinea.com/latinoamerica/colombia/a-de-le-espriella-se-le-vienen-tres-batallas-legislativas-que-marcaran-sus-cuatro-anos-de-gobierno/"
+          }
+        ],
+        "summary": "On 14 December 2026 MinTIC announced a digital-government MoU with Korea's Ministry of the Interior and Safety covering AI, data and digital transformation. On 10 December ANCP-CCE announced discussions on regional SECOP II deployment in 2027. The 11 December digital-commerce pilot targets 500 businesses in three cities with COP 1 billion in funding; the announced application deadline was 13 December. Government interoperability roadmap discussions began on 1 December.",
+        "tenders": [],
+        "watch": [
+          "Attacks by armed groups such as FARC dissidents (car bomb on 2026-08-08) pose security risks in some regions",
+          "Tax and subsidy rules may change depending on the Fiscal Law outcome",
+          "The ruling camp lost control of the Congress presidency, so bills may be delayed"
+        ],
+        "asof": "2026-12-16"
+      }
+    }
+  },
+  "tr": {
+    "es": {
+      "CO": {
+        "s": "El 14 de diciembre de 2026 MinTIC anunció un memorando con el Ministerio del Interior y Seguridad de Corea sobre IA, datos y gobierno digital. El 10 de diciembre se anunció la coordinación para ampliar SECOP II en 2027. El piloto comercial del 11 de diciembre prevé 500 negocios y COP 1.000 millones; el plazo anunciado terminó el 13 de diciembre. El 1 de diciembre comenzaron los trabajos de interoperabilidad.",
+        "l": "Presidente Abelardo de la Espriella (dato anterior, pendiente de reconfirmación)",
+        "a": [
+          "Definir iniciativas digitales con Corea",
+          "Apoyar el despliegue territorial de SECOP II",
+          "Comercio digital e interoperabilidad pública"
+        ],
+        "n": [
+          "Intercambio seguro de datos públicos",
+          "Capacitación y análisis de contratación regional",
+          "Capacidad de venta en línea de pequeños negocios"
+        ],
+        "b": [
+          "Cooperación empresarial digital Corea-Colombia",
+          "Capacitación y análisis de contratación electrónica",
+          "Soluciones de comercio electrónico",
+          "Consultoría de interoperabilidad pública"
+        ],
+        "w": [
+          "El memorando del 14 de diciembre establece un marco de cooperación digital.",
+          "El anuncio del 10 de diciembre aborda la adopción territorial de SECOP II en 2027.",
+          "El piloto de 500 negocios indica demanda; el plazo anunciado terminó.",
+          "La hoja de ruta del 1 de diciembre incluye intercambio seguro y credenciales verificables."
+        ],
+        "t": [
+          "Entidades digitales y empresas tecnológicas",
+          "Entidades territoriales y formadores",
+          "Organizaciones empresariales y futuros proveedores",
+          "Entidades de infraestructura digital y proveedores"
+        ]
+      }
+    },
+    "fr": {
+      "CO": {
+        "s": "Le 14 décembre 2026, MinTIC a annoncé un protocole avec le ministère coréen de l’Intérieur et de la Sécurité sur l’IA, les données et le gouvernement numérique. Le 10 décembre, la coordination du déploiement territorial de SECOP II en 2027 a été annoncée. Le pilote commercial du 11 décembre concerne 500 entreprises et un milliard de pesos colombiens; la date limite annoncée était le 13 décembre. Les travaux d’interopérabilité ont commencé le 1er décembre.",
+        "l": "Président Abelardo de la Espriella (information antérieure à reconfirmer)",
+        "a": [
+          "Définir des initiatives numériques avec la Corée",
+          "Soutenir le déploiement territorial de SECOP II",
+          "Commerce numérique et interopérabilité publique"
+        ],
+        "n": [
+          "Échange sécurisé de données publiques",
+          "Formation et analyse des achats territoriaux",
+          "Capacité de vente en ligne des petites entreprises"
+        ],
+        "b": [
+          "Coopération numérique Corée-Colombie",
+          "Formation et analyse des marchés électroniques",
+          "Solutions de commerce électronique",
+          "Conseil en interopérabilité publique"
+        ],
+        "w": [
+          "Le protocole du 14 décembre établit un cadre de coopération numérique.",
+          "L’annonce du 10 décembre porte sur le déploiement territorial en 2027.",
+          "Le pilote de 500 entreprises indique un besoin; le délai annoncé est passé.",
+          "La feuille de route du 1er décembre inclut les échanges sécurisés et les attestations vérifiables."
+        ],
+        "t": [
+          "Organismes numériques et entreprises technologiques",
+          "Collectivités et organismes de formation",
+          "Organisations économiques et futurs prestataires",
+          "Organismes d’infrastructure numérique et fournisseurs"
+        ]
+      }
+    },
+    "ar": {
+      "CO": {
+        "s": "في 14 ديسمبر 2026 أعلنت وزارة الاتصالات عن مذكرة مع وزارة الداخلية والسلامة الكورية بشأن الذكاء الاصطناعي والبيانات والحكومة الرقمية. وفي 10 ديسمبر أُعلن التنسيق لتوسيع نظام المشتريات SECOP II إقليمياً في 2027. ويشمل المشروع التجاري المعلن في 11 ديسمبر 500 منشأة ومليار بيزو كولومبي؛ وانتهى الموعد المعلن للتسجيل في 13 ديسمبر. وبدأت مناقشات التشغيل البيني في 1 ديسمبر.",
+        "l": "الرئيس أبيلاردو دي لا إسبرييلا (معلومة سابقة تحتاج إلى إعادة تأكيد)",
+        "a": [
+          "تحديد مبادرات رقمية مشتركة مع كوريا",
+          "دعم نشر نظام المشتريات في المناطق",
+          "التجارة الرقمية والتشغيل البيني الحكومي"
+        ],
+        "n": [
+          "تبادل البيانات الحكومية بأمان",
+          "تدريب وتحليل المشتريات الإقليمية",
+          "قدرات البيع الإلكتروني للمنشآت الصغيرة"
+        ],
+        "b": [
+          "التعاون الرقمي بين كوريا وكولومبيا",
+          "التدريب وتحليل المشتريات الإلكترونية",
+          "حلول التجارة الإلكترونية",
+          "استشارات التشغيل البيني الحكومي"
+        ],
+        "w": [
+          "تضع مذكرة 14 ديسمبر إطاراً للتعاون الرقمي.",
+          "يتناول إعلان 10 ديسمبر نشر النظام إقليمياً في 2027.",
+          "يشير مشروع 500 منشأة إلى الطلب وقد انتهى الموعد المعلن.",
+          "تشمل خارطة الطريق في 1 ديسمبر تبادل البيانات الآمن ووثائق اعتماد قابلة للتحقق."
+        ],
+        "t": [
+          "هيئات رقمية وشركات تقنية",
+          "هيئات إقليمية ومقدمو التدريب",
+          "هيئات أعمال ومقدمو خدمات مستقبليون",
+          "هيئات البنية الرقمية والموردون"
+        ]
+      }
+    },
+    "vi": {
+      "CO": {
+        "s": "Ngày 14 tháng 12 năm 2026 MinTIC công bố biên bản ghi nhớ với Bộ Nội vụ và An toàn Hàn Quốc về AI, dữ liệu và chính phủ số. Ngày 10 tháng 12 công bố phối hợp triển khai SECOP II tại địa phương năm 2027. Thí điểm thương mại ngày 11 tháng 12 dành cho 500 cơ sở với 1 tỷ peso Colombia; hạn đăng ký công bố là 13 tháng 12. Thảo luận liên thông bắt đầu ngày 1 tháng 12.",
+        "l": "Tổng thống Abelardo de la Espriella (thông tin cũ cần xác nhận lại)",
+        "a": [
+          "Xác định sáng kiến số chung với Hàn Quốc",
+          "Hỗ trợ triển khai SECOP II tại địa phương",
+          "Thương mại số và liên thông chính phủ"
+        ],
+        "n": [
+          "Trao đổi dữ liệu công an toàn",
+          "Đào tạo và phân tích mua sắm địa phương",
+          "Năng lực bán hàng trực tuyến của cơ sở nhỏ"
+        ],
+        "b": [
+          "Hợp tác số Hàn Quốc-Colombia",
+          "Đào tạo và phân tích mua sắm điện tử",
+          "Giải pháp thương mại điện tử",
+          "Tư vấn liên thông chính phủ"
+        ],
+        "w": [
+          "Biên bản ngày 14 tháng 12 tạo khuôn khổ hợp tác số.",
+          "Thông báo ngày 10 tháng 12 đề cập triển khai tại địa phương năm 2027.",
+          "Thí điểm 500 cơ sở cho thấy nhu cầu; hạn công bố đã qua.",
+          "Lộ trình ngày 1 tháng 12 bao gồm trao đổi an toàn và chứng chỉ có thể xác minh."
+        ],
+        "t": [
+          "Cơ quan số và công ty công nghệ",
+          "Cơ quan địa phương và đơn vị đào tạo",
+          "Tổ chức doanh nghiệp và nhà cung cấp tương lai",
+          "Cơ quan hạ tầng số và nhà cung cấp"
+        ]
+      }
+    },
+    "id": {
+      "CO": {
+        "s": "Pada 14 Desember 2026 MinTIC mengumumkan nota kesepahaman dengan Kementerian Dalam Negeri dan Keselamatan Korea mengenai AI, data, dan pemerintahan digital. Pada 10 Desember diumumkan koordinasi penerapan SECOP II di daerah pada 2027. Percontohan perdagangan 11 Desember menyasar 500 usaha dengan dana satu miliar peso Kolombia; tenggat yang diumumkan adalah 13 Desember. Pembahasan interoperabilitas dimulai 1 Desember.",
+        "l": "Presiden Abelardo de la Espriella (informasi lama perlu dikonfirmasi kembali)",
+        "a": [
+          "Menetapkan inisiatif digital bersama Korea",
+          "Mendukung penerapan SECOP II di daerah",
+          "Perdagangan digital dan interoperabilitas pemerintah"
+        ],
+        "n": [
+          "Pertukaran data publik yang aman",
+          "Pelatihan dan analisis pengadaan daerah",
+          "Kapasitas penjualan daring usaha kecil"
+        ],
+        "b": [
+          "Kerja sama digital Korea-Kolombia",
+          "Pelatihan dan analisis pengadaan elektronik",
+          "Solusi perdagangan elektronik",
+          "Konsultasi interoperabilitas pemerintah"
+        ],
+        "w": [
+          "Nota 14 Desember membentuk kerangka kerja sama digital.",
+          "Pengumuman 10 Desember membahas penerapan di daerah pada 2027.",
+          "Percontohan 500 usaha menunjukkan kebutuhan; tenggat yang diumumkan telah lewat.",
+          "Peta jalan 1 Desember mencakup pertukaran aman dan kredensial terverifikasi."
+        ],
+        "t": [
+          "Lembaga digital dan perusahaan teknologi",
+          "Lembaga daerah dan penyedia pelatihan",
+          "Organisasi bisnis dan calon penyedia",
+          "Lembaga infrastruktur digital dan pemasok"
+        ]
+      }
+    }
+  },
+  "tenders": []
+}
