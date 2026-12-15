@@ -35,14 +35,28 @@ jobs:
           git config --global url."https://x-access-token:${{ github.token }}@github.com/".insteadOf "https://github.com/"
       - name: Restore data (vault, approved country research, foresight)
         run: |
-          cd /home/claude && git clone -q -b src https://github.com/${{ github.repository }} site
-          bash site/tools/daily_setup.sh "$KEY" 2>&1 | tail -3
+          set -Eeuo pipefail
+          cd /home/claude
+          git clone -q -b src https://github.com/${{ github.repository }} site
+          log=$(mktemp)
+          trap 'rm -f "$log"' EXIT
+          if ! bash site/tools/daily_setup.sh "$KEY" >"$log" 2>&1; then
+            echo "::error::Country/vault restoration failed; build and publication blocked."
+            exit 1
+          fi
+          echo "Country/vault restoration succeeded."
       - name: Build
-        run: cd /home/claude/site && python3 build.py 2>&1 | tail -3
-      - name: Publish to live (Cloudflare Pages)
         run: |
+          set -Eeuo pipefail
           cd /home/claude/site
-          MSG="자동 게시(무료 Actions) $(TZ=Asia/Seoul date '+%F %H:%M') ${{ inputs.note }}"
+          python3 build.py 2>&1 | tail -3
+      - name: Publish to live (Cloudflare Pages)
+        env:
+          NOTE: ${{ inputs.note }}
+        run: |
+          set -Eeuo pipefail
+          cd /home/claude/site
+          MSG="자동 게시(무료 Actions) $(TZ=Asia/Seoul date '+%F %H:%M') ${NOTE}"
           bash tools/publish_cf.sh "$MSG" 2>&1 | tail -6 | tee /tmp/pub.txt
           if grep -q "STOP" /tmp/pub.txt; then echo "::error::게시 중단(STOP) — 위 사유 확인"; exit 1; fi
       - name: Live check (3 pages)
