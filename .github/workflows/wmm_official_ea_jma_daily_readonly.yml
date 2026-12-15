@@ -1,4 +1,4 @@
-name: WMM regional independent timeout proof (OFFLINE ONLY)
+name: WMM regional schedule monitoring regression (OFFLINE ONLY)
 on:
   push:
     branches: ['cr13-regional-live-probe-20261216']
@@ -7,45 +7,16 @@ on:
 permissions:
   contents: read
 jobs:
-  official_regional_probe:
+  verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 1
+    timeout-minutes: 4
     steps:
-      - name: Simulate hung regional collector
-        run: |
-          echo INTENTIONAL_TIMEOUT_FIXTURE
-          sleep 120
-          exit 99
-  official_hk_nz_probe:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 3
-    steps:
-      - run: echo HK_NZ_INDEPENDENT_OK
-  official_uk_ca_probe:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 3
-    steps:
-      - run: echo UK_CA_INDEPENDENT_OK
-  official_eu_au_cyber_probe:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 3
-    steps:
-      - run: echo EU_AU_INDEPENDENT_OK
-  assert_isolation:
-    if: ${{ always() }}
-    needs: [official_regional_probe, official_hk_nz_probe, official_uk_ca_probe, official_eu_au_cyber_probe]
-    runs-on: ubuntu-24.04
-    timeout-minutes: 3
-    env:
-      EA_JMA: ${{ needs.official_regional_probe.result }}
-      HK_NZ: ${{ needs.official_hk_nz_probe.result }}
-      UK_CA: ${{ needs.official_uk_ca_probe.result }}
-      EU_AU: ${{ needs.official_eu_au_cyber_probe.result }}
-    steps:
-      - run: |
-          set -eu
-          case "$EA_JMA" in failure|cancelled) ;; *) exit 1 ;; esac
-          test "$HK_NZ" = success
-          test "$UK_CA" = success
-          test "$EU_AU" = success
-          echo TIMEOUT_ISOLATION_ASSERTIONS_PASS
+      - uses: actions/checkout@v4
+        with:
+          ref: 26cd2c336f6465298d2dfb29552ceb07e26f9cce
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Execute exact offline schedule monitoring tests
+        run: python3 -m unittest discover -s ops/tests -p 'test_wmm_schedule_event_coverage.py' -v
