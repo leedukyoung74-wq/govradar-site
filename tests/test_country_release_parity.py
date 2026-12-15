@@ -85,6 +85,38 @@ class CountryReleaseParityTests(unittest.TestCase):
         future=(dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date()+dt.timedelta(days=1)).isoformat()
         (self.cand/"data/c/BE.json").write_text(json.dumps(country("BE",updated=future)))
         self.assertIn("COUNTRY_FUTURE_DATE:BE",self.audit()["issues"])
+    def test_date_suffix_is_invalid(self):
+        (self.cand/"data/c/BE.json").write_text(json.dumps(country("BE",updated="2026-12-01garbage")))
+        self.assertIn("COUNTRY_INVALID_DATE:BE",self.audit()["issues"])
+    def test_invalid_candidate_date_even_if_baseline_invalid(self):
+        self.put("BE",country("BE",updated="invalid"))
+        sh(self.git,"add",".")
+        sh(self.git,"commit","-qm","invalid baseline")
+        sh(self.git,"branch","-f","readback")
+        self.assertIn("COUNTRY_INVALID_DATE:BE",self.audit()["issues"])
+    def test_partial_locale_loss_and_field_loss_block(self):
+        doc=country("BE")
+        doc["i18n"]={"es":{"summary":"Spanish","agenda":["one"]},"fr":{"summary":"French"}}
+        self.put("BE",doc)
+        sh(self.git,"add",".")
+        sh(self.git,"commit","-qm","locale baseline")
+        sh(self.git,"branch","-f","readback")
+        doc["i18n"]={"es":{"summary":"Spanish"}}
+        (self.cand/"data/c/BE.json").write_text(json.dumps(doc))
+        issues=self.audit()["issues"]
+        self.assertIn("COUNTRY_LOCALE_REMOVED:BE:fr",issues)
+        self.assertIn("COUNTRY_LOCALE_FIELD_REMOVED:BE:es:agenda",issues)
+    def test_locale_addition_preserves_existing_and_passes(self):
+        doc=country("BE")
+        doc["i18n"]={"es":{"summary":"Spanish"}}
+        self.put("BE",doc)
+        sh(self.git,"add",".")
+        sh(self.git,"commit","-qm","locale baseline")
+        sh(self.git,"branch","-f","readback")
+        doc["i18n"]["fr"]={"summary":"French"}
+        (self.cand/"data/c/BE.json").write_text(json.dumps(doc))
+        self.assertEqual(self.audit()["status"],"PASS")
+
     def test_future_date_cannot_replace_valid_date(self):
         (self.cand/"data/c/BE.json").write_text(json.dumps(country("BE",updated="garbage")))
         self.assertIn("COUNTRY_DATE_ROLLBACK:BE",self.audit()["issues"])

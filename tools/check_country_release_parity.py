@@ -29,10 +29,10 @@ def read_json(raw):
     return value
 
 def parsed_day(value):
-    if not isinstance(value, str) or not DAY.fullmatch(value[:10]):
+    if not isinstance(value, str) or not DAY.fullmatch(value):
         return None
     try:
-        return dt.date.fromisoformat(value[:10])
+        return dt.date.fromisoformat(value)
     except ValueError:
         return None
 
@@ -75,12 +75,28 @@ def audit(candidate, repository, ref="origin/live", minimum=216):
         old_date, new_date = parsed_day(previous.get("updated")), parsed_day(proposed.get("updated"))
         if old_date and (not new_date or new_date < old_date):
             issues.append("COUNTRY_DATE_ROLLBACK:" + iso)
+        if not new_date:
+            issues.append("COUNTRY_INVALID_DATE:" + iso)
         if new_date and new_date > today:
             issues.append("COUNTRY_FUTURE_DATE:" + iso)
         for field in ("summary", "agenda", "biz", "needs", "watch", "sources", "en", "i18n", "leader", "parent"):
             old_value, new_value = previous.get(field), proposed.get(field)
             if old_value and not new_value:
                 issues.append("COUNTRY_CONTENT_REMOVED:" + iso + ":" + field)
+        # A nonempty i18n object alone does not prove that its existing locales
+        # survived. Protect each previously present locale and top-level field.
+        old_i18n, new_i18n = previous.get("i18n"), proposed.get("i18n")
+        if isinstance(old_i18n, dict):
+            for lang, old_payload in sorted(old_i18n.items()):
+                if not isinstance(old_payload, dict) or not old_payload:
+                    continue
+                new_payload = new_i18n.get(lang) if isinstance(new_i18n, dict) else None
+                if not isinstance(new_payload, dict) or not new_payload:
+                    issues.append("COUNTRY_LOCALE_REMOVED:" + iso + ":" + lang)
+                    continue
+                for field, value in sorted(old_payload.items()):
+                    if value and not new_payload.get(field):
+                        issues.append("COUNTRY_LOCALE_FIELD_REMOVED:" + iso + ":" + lang + ":" + field)
     result["status"] = "PASS" if not issues else "BLOCKED"
     result["candidateHasNoCountryLoss"] = not missing and not issues
     return result
