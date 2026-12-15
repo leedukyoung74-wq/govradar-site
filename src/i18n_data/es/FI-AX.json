@@ -1,0 +1,89 @@
+{
+ "_wmm_pin": {
+  "iso": "FI-AX",
+  "updated": "2026-11-14",
+  "en": {
+   "summary": "A Swedish-speaking autonomous island region of Finland with demilitarised status. A draft new Self-Government Act is under consultation.",
+   "leader": "Premier (lantråd) Katrin Sjögren",
+   "status": {
+    "capital": "Mariehamn",
+    "established": "Autonomy Act 1920 (League of Nations decision 1921)",
+    "law": "Act on the Autonomy of Åland",
+    "government": "Parliamentary — Lagting and Government",
+    "powers": [
+     "Education, health, culture",
+     "Police, post",
+     "Demilitarised, neutral status"
+    ],
+    "reserved": [
+     "Foreign affairs",
+     "Defence",
+     "Most taxation"
+    ],
+    "next": "New Self-Government Act (under consultation)"
+   },
+   "agenda": [
+    "New Self-Government Act",
+    "Shipping and tourism",
+    "Keep demilitarised status"
+   ],
+   "biz": [
+    {
+     "title": "Offshore wind services"
+    }
+   ],
+   "needs": [
+    "Shipping competitiveness",
+    "Energy",
+    "Population"
+   ],
+   "watch": [
+    "Autonomy law revision",
+    "Baltic security"
+   ]
+  },
+  "source_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+  "source_blob": "8fe3874bc76d2686f8203f03fd4855d1a0139e82",
+  "scope": "TRANSLATION_OF_EXISTING_BRIEF_NOT_NEW_RESEARCH"
+ },
+ "translation": {
+  "summary": "Región insular autónoma de Finlandia, de habla sueca y con estatuto desmilitarizado. Está en consulta un proyecto de nueva ley de autonomía.",
+  "leader": "Jefa del Gobierno (lantråd) Katrin Sjögren",
+  "status": {
+   "capital": "Mariehamn",
+   "established": "Ley de autonomía de 1920 (decisión de la Sociedad de Naciones de 1921)",
+   "law": "Ley de Autonomía de Åland",
+   "government": "Sistema parlamentario: Lagting y Gobierno",
+   "powers": [
+    "Educación, sanidad y cultura",
+    "Policía y servicios postales",
+    "Estatuto desmilitarizado y neutral"
+   ],
+   "reserved": [
+    "Asuntos exteriores",
+    "Defensa",
+    "La mayor parte de la fiscalidad"
+   ],
+   "next": "Nueva ley de autonomía (en consulta)"
+  },
+  "agenda": [
+   "Nueva ley de autonomía",
+   "Transporte marítimo y turismo",
+   "Mantener el estatuto desmilitarizado"
+  ],
+  "biz": [
+   {
+    "title": "Servicios de energía eólica marina"
+   }
+  ],
+  "needs": [
+   "Competitividad del transporte marítimo",
+   "Energía",
+   "Población"
+  ],
+  "watch": [
+   "Revisión de la ley de autonomía",
+   "Seguridad del Báltico"
+  ]
+ }
+}

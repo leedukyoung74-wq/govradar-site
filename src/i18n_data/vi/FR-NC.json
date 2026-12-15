@@ -1,0 +1,95 @@
+{
+ "_wmm_pin": {
+  "iso": "FR-NC",
+  "updated": "2026-11-14",
+  "en": {
+   "summary": "A French special collectivity in the South Pacific. After the Bougival accord's constitutional reform failed, provincial elections were held in June 2026 and Milakulo Tukumuli (Eveil Océanien) was elected head of government in July. The nickel crisis continues.",
+   "leader": "President of the Government Milakulo Tukumuli (Eveil Océanien, elected July 2026)",
+   "status": {
+    "capital": "Nouméa",
+    "established": "1998 Nouméa Accord",
+    "law": "French constitution Title XIII and organic law",
+    "government": "Congress (54 seats) elects the government; three provinces",
+    "powers": [
+     "Tax, labour, nickel mining",
+     "Some education"
+    ],
+    "reserved": [
+     "Defence",
+     "Foreign affairs",
+     "Currency (CFP franc)",
+     "Justice"
+    ],
+    "next": "Status talks after the failed post-Bougival reform"
+   },
+   "agenda": [
+    "Negotiate institutional status",
+    "Restructure the nickel industry",
+    "Rebuild after the 2024 unrest"
+   ],
+   "biz": [
+    {
+     "title": "Energy efficiency in nickel processing"
+    },
+    {
+     "title": "Recovery and digital support for small business"
+    }
+   ],
+   "needs": [
+    "Economic recovery",
+    "Nickel",
+    "Political consensus"
+   ],
+   "watch": [
+    "Status negotiations",
+    "Social tension"
+   ]
+  },
+  "source_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+  "source_blob": "b7eb930853b9afb771bebb76bc49199755463774",
+  "scope": "TRANSLATION_OF_EXISTING_BRIEF_NOT_NEW_RESEARCH"
+ },
+ "translation": {
+  "summary": "Đơn vị hành chính đặc biệt của Pháp ở Nam Thái Bình Dương. Sau khi cải cách hiến pháp theo thỏa thuận Bougival thất bại, các cuộc bầu cử cấp tỉnh diễn ra vào tháng 6 năm 2026 và Milakulo Tukumuli (Eveil Océanien) được bầu làm người đứng đầu chính phủ vào tháng 7. Khủng hoảng ngành niken vẫn tiếp diễn.",
+  "leader": "Chủ tịch Chính phủ Milakulo Tukumuli (Eveil Océanien, được bầu tháng 7 năm 2026)",
+  "status": {
+   "capital": "Nouméa",
+   "established": "Hiệp định Nouméa năm 1998",
+   "law": "Thiên XIII của Hiến pháp Pháp và luật tổ chức",
+   "government": "Đại hội (54 ghế) bầu chính phủ; ba tỉnh",
+   "powers": [
+    "Thuế, lao động và khai thác niken",
+    "Một số thẩm quyền giáo dục"
+   ],
+   "reserved": [
+    "Quốc phòng",
+    "Đối ngoại",
+    "Tiền tệ (franc CFP)",
+    "Tư pháp"
+   ],
+   "next": "Đàm phán về quy chế sau khi cải cách hậu Bougival thất bại"
+  },
+  "agenda": [
+   "Đàm phán quy chế thể chế",
+   "Tái cơ cấu ngành niken",
+   "Tái thiết sau bất ổn năm 2024"
+  ],
+  "biz": [
+   {
+    "title": "Hiệu quả năng lượng trong chế biến niken"
+   },
+   {
+    "title": "Phục hồi và hỗ trợ số cho doanh nghiệp nhỏ"
+   }
+  ],
+  "needs": [
+   "Phục hồi kinh tế",
+   "Niken",
+   "Đồng thuận chính trị"
+  ],
+  "watch": [
+   "Đàm phán quy chế",
+   "Căng thẳng xã hội"
+  ]
+ }
+}

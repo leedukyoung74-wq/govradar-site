@@ -1,0 +1,95 @@
+{
+ "_wmm_pin": {
+  "iso": "FR-NC",
+  "updated": "2026-11-14",
+  "en": {
+   "summary": "A French special collectivity in the South Pacific. After the Bougival accord's constitutional reform failed, provincial elections were held in June 2026 and Milakulo Tukumuli (Eveil Océanien) was elected head of government in July. The nickel crisis continues.",
+   "leader": "President of the Government Milakulo Tukumuli (Eveil Océanien, elected July 2026)",
+   "status": {
+    "capital": "Nouméa",
+    "established": "1998 Nouméa Accord",
+    "law": "French constitution Title XIII and organic law",
+    "government": "Congress (54 seats) elects the government; three provinces",
+    "powers": [
+     "Tax, labour, nickel mining",
+     "Some education"
+    ],
+    "reserved": [
+     "Defence",
+     "Foreign affairs",
+     "Currency (CFP franc)",
+     "Justice"
+    ],
+    "next": "Status talks after the failed post-Bougival reform"
+   },
+   "agenda": [
+    "Negotiate institutional status",
+    "Restructure the nickel industry",
+    "Rebuild after the 2024 unrest"
+   ],
+   "biz": [
+    {
+     "title": "Energy efficiency in nickel processing"
+    },
+    {
+     "title": "Recovery and digital support for small business"
+    }
+   ],
+   "needs": [
+    "Economic recovery",
+    "Nickel",
+    "Political consensus"
+   ],
+   "watch": [
+    "Status negotiations",
+    "Social tension"
+   ]
+  },
+  "source_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+  "source_blob": "b7eb930853b9afb771bebb76bc49199755463774",
+  "scope": "TRANSLATION_OF_EXISTING_BRIEF_NOT_NEW_RESEARCH"
+ },
+ "translation": {
+  "summary": "Colectividad especial francesa del Pacífico Sur. Tras fracasar la reforma constitucional del acuerdo de Bougival, se celebraron elecciones provinciales en junio de 2026 y Milakulo Tukumuli (Eveil Océanien) fue elegido jefe del Gobierno en julio. La crisis del níquel continúa.",
+  "leader": "Presidente del Gobierno Milakulo Tukumuli (Eveil Océanien, elegido en julio de 2026)",
+  "status": {
+   "capital": "Nouméa",
+   "established": "Acuerdo de Numea de 1998",
+   "law": "Título XIII de la Constitución francesa y ley orgánica",
+   "government": "El Congreso (54 escaños) elige al Gobierno; tres provincias",
+   "powers": [
+    "Fiscalidad, trabajo y minería del níquel",
+    "Parte de las competencias educativas"
+   ],
+   "reserved": [
+    "Defensa",
+    "Asuntos exteriores",
+    "Moneda (franco CFP)",
+    "Justicia"
+   ],
+   "next": "Negociaciones sobre el estatuto tras el fracaso de la reforma posterior a Bougival"
+  },
+  "agenda": [
+   "Negociar el estatuto institucional",
+   "Reestructurar la industria del níquel",
+   "Reconstruir tras los disturbios de 2024"
+  ],
+  "biz": [
+   {
+    "title": "Eficiencia energética en el procesamiento del níquel"
+   },
+   {
+    "title": "Recuperación y apoyo digital a pequeñas empresas"
+   }
+  ],
+  "needs": [
+   "Recuperación económica",
+   "Níquel",
+   "Consenso político"
+  ],
+  "watch": [
+   "Negociaciones sobre el estatuto",
+   "Tensión social"
+  ]
+ }
+}

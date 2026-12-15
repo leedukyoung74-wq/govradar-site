@@ -1,0 +1,89 @@
+{
+ "_wmm_pin": {
+  "iso": "FI-AX",
+  "updated": "2026-11-14",
+  "en": {
+   "summary": "A Swedish-speaking autonomous island region of Finland with demilitarised status. A draft new Self-Government Act is under consultation.",
+   "leader": "Premier (lantråd) Katrin Sjögren",
+   "status": {
+    "capital": "Mariehamn",
+    "established": "Autonomy Act 1920 (League of Nations decision 1921)",
+    "law": "Act on the Autonomy of Åland",
+    "government": "Parliamentary — Lagting and Government",
+    "powers": [
+     "Education, health, culture",
+     "Police, post",
+     "Demilitarised, neutral status"
+    ],
+    "reserved": [
+     "Foreign affairs",
+     "Defence",
+     "Most taxation"
+    ],
+    "next": "New Self-Government Act (under consultation)"
+   },
+   "agenda": [
+    "New Self-Government Act",
+    "Shipping and tourism",
+    "Keep demilitarised status"
+   ],
+   "biz": [
+    {
+     "title": "Offshore wind services"
+    }
+   ],
+   "needs": [
+    "Shipping competitiveness",
+    "Energy",
+    "Population"
+   ],
+   "watch": [
+    "Autonomy law revision",
+    "Baltic security"
+   ]
+  },
+  "source_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+  "source_blob": "8fe3874bc76d2686f8203f03fd4855d1a0139e82",
+  "scope": "TRANSLATION_OF_EXISTING_BRIEF_NOT_NEW_RESEARCH"
+ },
+ "translation": {
+  "summary": "Vùng đảo tự trị nói tiếng Thụy Điển thuộc Phần Lan, có quy chế phi quân sự. Dự thảo đạo luật tự quản mới đang được tham vấn.",
+  "leader": "Thủ hiến (lantråd) Katrin Sjögren",
+  "status": {
+   "capital": "Mariehamn",
+   "established": "Đạo luật tự trị năm 1920 (quyết định của Hội Quốc Liên năm 1921)",
+   "law": "Đạo luật về quyền tự trị của Åland",
+   "government": "Chế độ nghị viện: Lagting và Chính phủ",
+   "powers": [
+    "Giáo dục, y tế và văn hóa",
+    "Cảnh sát và bưu chính",
+    "Quy chế phi quân sự và trung lập"
+   ],
+   "reserved": [
+    "Đối ngoại",
+    "Quốc phòng",
+    "Phần lớn quyền về thuế"
+   ],
+   "next": "Đạo luật tự quản mới (đang tham vấn)"
+  },
+  "agenda": [
+   "Đạo luật tự quản mới",
+   "Vận tải biển và du lịch",
+   "Duy trì quy chế phi quân sự"
+  ],
+  "biz": [
+   {
+    "title": "Dịch vụ điện gió ngoài khơi"
+   }
+  ],
+  "needs": [
+   "Năng lực cạnh tranh của vận tải biển",
+   "Năng lượng",
+   "Dân số"
+  ],
+  "watch": [
+   "Sửa đổi luật tự trị",
+   "An ninh Baltic"
+  ]
+ }
+}

@@ -1,0 +1,89 @@
+{
+ "_wmm_pin": {
+  "iso": "FI-AX",
+  "updated": "2026-11-14",
+  "en": {
+   "summary": "A Swedish-speaking autonomous island region of Finland with demilitarised status. A draft new Self-Government Act is under consultation.",
+   "leader": "Premier (lantråd) Katrin Sjögren",
+   "status": {
+    "capital": "Mariehamn",
+    "established": "Autonomy Act 1920 (League of Nations decision 1921)",
+    "law": "Act on the Autonomy of Åland",
+    "government": "Parliamentary — Lagting and Government",
+    "powers": [
+     "Education, health, culture",
+     "Police, post",
+     "Demilitarised, neutral status"
+    ],
+    "reserved": [
+     "Foreign affairs",
+     "Defence",
+     "Most taxation"
+    ],
+    "next": "New Self-Government Act (under consultation)"
+   },
+   "agenda": [
+    "New Self-Government Act",
+    "Shipping and tourism",
+    "Keep demilitarised status"
+   ],
+   "biz": [
+    {
+     "title": "Offshore wind services"
+    }
+   ],
+   "needs": [
+    "Shipping competitiveness",
+    "Energy",
+    "Population"
+   ],
+   "watch": [
+    "Autonomy law revision",
+    "Baltic security"
+   ]
+  },
+  "source_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+  "source_blob": "8fe3874bc76d2686f8203f03fd4855d1a0139e82",
+  "scope": "TRANSLATION_OF_EXISTING_BRIEF_NOT_NEW_RESEARCH"
+ },
+ "translation": {
+  "summary": "Wilayah kepulauan otonom berbahasa Swedia di Finlandia dengan status demiliterisasi. Rancangan undang-undang pemerintahan sendiri yang baru sedang dikonsultasikan.",
+  "leader": "Kepala pemerintahan (lantråd) Katrin Sjögren",
+  "status": {
+   "capital": "Mariehamn",
+   "established": "Undang-Undang Otonomi 1920 (keputusan Liga Bangsa-Bangsa 1921)",
+   "law": "Undang-Undang Otonomi Åland",
+   "government": "Sistem parlementer: Lagting dan Pemerintah",
+   "powers": [
+    "Pendidikan, kesehatan, dan kebudayaan",
+    "Kepolisian dan pos",
+    "Status demiliterisasi dan netral"
+   ],
+   "reserved": [
+    "Urusan luar negeri",
+    "Pertahanan",
+    "Sebagian besar perpajakan"
+   ],
+   "next": "Undang-undang pemerintahan sendiri yang baru (sedang dikonsultasikan)"
+  },
+  "agenda": [
+   "Undang-undang pemerintahan sendiri yang baru",
+   "Pelayaran dan pariwisata",
+   "Mempertahankan status demiliterisasi"
+  ],
+  "biz": [
+   {
+    "title": "Layanan energi angin lepas pantai"
+   }
+  ],
+  "needs": [
+   "Daya saing pelayaran",
+   "Energi",
+   "Penduduk"
+  ],
+  "watch": [
+   "Revisi undang-undang otonomi",
+   "Keamanan Baltik"
+  ]
+ }
+}

@@ -1,0 +1,95 @@
+{
+ "_wmm_pin": {
+  "iso": "FR-NC",
+  "updated": "2026-11-14",
+  "en": {
+   "summary": "A French special collectivity in the South Pacific. After the Bougival accord's constitutional reform failed, provincial elections were held in June 2026 and Milakulo Tukumuli (Eveil Océanien) was elected head of government in July. The nickel crisis continues.",
+   "leader": "President of the Government Milakulo Tukumuli (Eveil Océanien, elected July 2026)",
+   "status": {
+    "capital": "Nouméa",
+    "established": "1998 Nouméa Accord",
+    "law": "French constitution Title XIII and organic law",
+    "government": "Congress (54 seats) elects the government; three provinces",
+    "powers": [
+     "Tax, labour, nickel mining",
+     "Some education"
+    ],
+    "reserved": [
+     "Defence",
+     "Foreign affairs",
+     "Currency (CFP franc)",
+     "Justice"
+    ],
+    "next": "Status talks after the failed post-Bougival reform"
+   },
+   "agenda": [
+    "Negotiate institutional status",
+    "Restructure the nickel industry",
+    "Rebuild after the 2024 unrest"
+   ],
+   "biz": [
+    {
+     "title": "Energy efficiency in nickel processing"
+    },
+    {
+     "title": "Recovery and digital support for small business"
+    }
+   ],
+   "needs": [
+    "Economic recovery",
+    "Nickel",
+    "Political consensus"
+   ],
+   "watch": [
+    "Status negotiations",
+    "Social tension"
+   ]
+  },
+  "source_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+  "source_blob": "b7eb930853b9afb771bebb76bc49199755463774",
+  "scope": "TRANSLATION_OF_EXISTING_BRIEF_NOT_NEW_RESEARCH"
+ },
+ "translation": {
+  "summary": "Collectivité française à statut particulier dans le Pacifique Sud. Après l’échec de la réforme constitutionnelle prévue par l’accord de Bougival, des élections provinciales ont eu lieu en juin 2026 et Milakulo Tukumuli (Éveil océanien) a été élu à la tête du gouvernement en juillet. La crise du nickel se poursuit.",
+  "leader": "Président du gouvernement Milakulo Tukumuli (Éveil océanien, élu en juillet 2026)",
+  "status": {
+   "capital": "Nouméa",
+   "established": "Accord de Nouméa de 1998",
+   "law": "Titre XIII de la Constitution française et loi organique",
+   "government": "Le Congrès (54 sièges) élit le gouvernement ; trois provinces",
+   "powers": [
+    "Fiscalité, travail et extraction du nickel",
+    "Certaines compétences en matière d’éducation"
+   ],
+   "reserved": [
+    "Défense",
+    "Affaires étrangères",
+    "Monnaie (franc CFP)",
+    "Justice"
+   ],
+   "next": "Négociations sur le statut après l’échec de la réforme consécutive à Bougival"
+  },
+  "agenda": [
+   "Négocier le statut institutionnel",
+   "Restructurer l’industrie du nickel",
+   "Reconstruire après les troubles de 2024"
+  ],
+  "biz": [
+   {
+    "title": "Efficacité énergétique dans le traitement du nickel"
+   },
+   {
+    "title": "Relance et accompagnement numérique des petites entreprises"
+   }
+  ],
+  "needs": [
+   "Relance économique",
+   "Nickel",
+   "Consensus politique"
+  ],
+  "watch": [
+   "Négociations sur le statut",
+   "Tensions sociales"
+  ]
+ }
+}

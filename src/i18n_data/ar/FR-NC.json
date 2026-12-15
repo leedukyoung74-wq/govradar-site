@@ -1,0 +1,95 @@
+{
+ "_wmm_pin": {
+  "iso": "FR-NC",
+  "updated": "2026-11-14",
+  "en": {
+   "summary": "A French special collectivity in the South Pacific. After the Bougival accord's constitutional reform failed, provincial elections were held in June 2026 and Milakulo Tukumuli (Eveil Océanien) was elected head of government in July. The nickel crisis continues.",
+   "leader": "President of the Government Milakulo Tukumuli (Eveil Océanien, elected July 2026)",
+   "status": {
+    "capital": "Nouméa",
+    "established": "1998 Nouméa Accord",
+    "law": "French constitution Title XIII and organic law",
+    "government": "Congress (54 seats) elects the government; three provinces",
+    "powers": [
+     "Tax, labour, nickel mining",
+     "Some education"
+    ],
+    "reserved": [
+     "Defence",
+     "Foreign affairs",
+     "Currency (CFP franc)",
+     "Justice"
+    ],
+    "next": "Status talks after the failed post-Bougival reform"
+   },
+   "agenda": [
+    "Negotiate institutional status",
+    "Restructure the nickel industry",
+    "Rebuild after the 2024 unrest"
+   ],
+   "biz": [
+    {
+     "title": "Energy efficiency in nickel processing"
+    },
+    {
+     "title": "Recovery and digital support for small business"
+    }
+   ],
+   "needs": [
+    "Economic recovery",
+    "Nickel",
+    "Political consensus"
+   ],
+   "watch": [
+    "Status negotiations",
+    "Social tension"
+   ]
+  },
+  "source_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+  "source_blob": "b7eb930853b9afb771bebb76bc49199755463774",
+  "scope": "TRANSLATION_OF_EXISTING_BRIEF_NOT_NEW_RESEARCH"
+ },
+ "translation": {
+  "summary": "إقليم فرنسي ذو وضع خاص في جنوب المحيط الهادئ. بعد تعثر الإصلاح الدستوري المرتبط باتفاق بوغيفال، أُجريت انتخابات المقاطعات في يونيو 2026، وانتُخب ميلاكولو توكومولي (حزب إيفاي أوسينيان) رئيساً للحكومة في يوليو. ولا تزال أزمة النيكل مستمرة.",
+  "leader": "رئيس الحكومة ميلاكولو توكومولي (إيفاي أوسينيان، انتُخب في يوليو 2026)",
+  "status": {
+   "capital": "Nouméa",
+   "established": "اتفاق نوميا لعام 1998",
+   "law": "الباب الثالث عشر من الدستور الفرنسي والقانون العضوي",
+   "government": "ينتخب الكونغرس (54 مقعداً) الحكومة؛ ثلاث مقاطعات",
+   "powers": [
+    "الضرائب والعمل وتعدين النيكل",
+    "بعض الاختصاصات التعليمية"
+   ],
+   "reserved": [
+    "الدفاع",
+    "الشؤون الخارجية",
+    "العملة (فرنك CFP)",
+    "القضاء"
+   ],
+   "next": "مفاوضات بشأن الوضع القانوني بعد تعثر الإصلاح اللاحق لاتفاق بوغيفال"
+  },
+  "agenda": [
+   "التفاوض بشأن الوضع المؤسسي",
+   "إعادة هيكلة صناعة النيكل",
+   "إعادة الإعمار بعد اضطرابات عام 2024"
+  ],
+  "biz": [
+   {
+    "title": "كفاءة الطاقة في معالجة النيكل"
+   },
+   {
+    "title": "التعافي والدعم الرقمي للمنشآت الصغيرة"
+   }
+  ],
+  "needs": [
+   "التعافي الاقتصادي",
+   "النيكل",
+   "التوافق السياسي"
+  ],
+  "watch": [
+   "مفاوضات الوضع القانوني",
+   "التوتر الاجتماعي"
+  ]
+ }
+}
