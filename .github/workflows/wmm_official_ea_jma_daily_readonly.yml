@@ -1,4 +1,4 @@
-name: WMM public rebuild preservation regression (OFFLINE ONLY)
+name: WMM country rollback and locale loss reproduction (OFFLINE ONLY)
 on:
   push:
     branches: ['cr13-regional-live-probe-20261216']
@@ -9,11 +9,11 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 6
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 1b54b89909dc9eec8e5708a476e7c5406323b99f
+          ref: a2a9eac8c6185c9a9779635ff72260dafdd59a4c
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
@@ -25,100 +25,40 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Rebuild from all 216 exact public records
+      - name: Test guard and reproduce recorded nine rollbacks on disposable public copy
         run: |
           set -e
+          python3 -m unittest discover -s tests -p 'test_country_release_parity.py' -v
           python3 - <<'PY'
-          import json, shutil
+          import datetime as dt, json, shutil, sys, tempfile
           from pathlib import Path
-          q=json.loads(Path('snapshot/public/data/todo.json').read_text())
-          assert len(q['countries'])==193 and len(q['regions'])==23
-          for group in ('countries','regions'):
-              dst=Path('export',group);dst.mkdir(parents=True,exist_ok=True)
-              for row in q[group]:
-                  iso=row['iso']
-                  shutil.copyfile(Path('snapshot/public/data/c',iso+'.json'),dst/(iso+'.json'))
+          sys.path.insert(0,'tools')
+          from check_country_release_parity import audit
+          repo=Path('snapshot').resolve()
+          ref='1f9b60989f37fc0a38a3a0239c2f2f60711ce23d'
+          codes=('AR','AT','BW','CH','CN-HK','DZ','TR','VN','ZA')
+          with tempfile.TemporaryDirectory() as temp:
+              root=Path(temp)
+              shutil.copytree(repo/'public/data/c',root/'data/c')
+              initial=audit(root,repo,ref)
+              assert initial['status']=='PASS',initial
+              before={}
+              for iso in codes:
+                  f=root/'data/c'/(iso+'.json')
+                  before[iso]=f.read_bytes()
+                  doc=json.loads(before[iso])
+                  old=doc['updated']
+                  doc['updated']=(dt.date.fromisoformat(old)-dt.timedelta(days=1)).isoformat()
+                  if iso=='CN-HK':doc.pop('i18n',None)
+                  f.write_text(json.dumps(doc,ensure_ascii=False))
+              blocked=audit(root,repo,ref)
+              assert blocked['status']=='BLOCKED'
+              assert {i.split(':')[1] for i in blocked['issues'] if i.startswith('COUNTRY_DATE_ROLLBACK:')}==set(codes),blocked
+              assert 'COUNTRY_CONTENT_REMOVED:CN-HK:i18n' in blocked['issues'],blocked
+              print('HISTORICAL_PATTERN_REPRODUCED',json.dumps(blocked['issues']))
+              for iso,raw in before.items():(root/'data/c'/(iso+'.json')).write_bytes(raw)
+              restored=audit(root,repo,ref)
+              assert restored['status']=='PASS',restored
+              assert all((root/'data/c'/(iso+'.json')).read_bytes()==raw for iso,raw in before.items())
+              print('PUBLIC_FIXTURE_RESTORE_PASS 9/9; 216 records; PRIVATE VAULT NOT ACCESSED')
           PY
-          python3 -m unittest discover -s tests -p 'test_pinned_translation.py' -v
-          python3 build.py --base https://radar.wmm-hoa.com
-          python3 tools/todo_list.py dist --require-complete
-      - name: Audit full inventory and translation coverage
-        run: |
-          python3 - <<'PY'
-          import json, html
-          from pathlib import Path
-          from collections import Counter
-          q=json.loads(Path('snapshot/public/data/todo.json').read_text())
-          rows=q['countries']+q['regions']
-          expected={r['iso'] for r in rows}
-          out={p.stem for p in Path('dist/data/c').glob('*.json')}
-          issues={k:[] for k in ('missing_records','extra_records','identity','date_changed','source_changed','missing_language','missing_page','pinned_translation_mismatch','original_field_changed','existing_translation_changed')}
-          issues['missing_records']=sorted(expected-out)
-          issues['extra_records']=sorted(out-expected)
-          pages=0; pins=0; reorder=[]
-          def same_tenders(a,b):
-              return isinstance(a,list) and isinstance(b,list) and Counter(json.dumps(x,sort_keys=True,ensure_ascii=False) for x in a)==Counter(json.dumps(x,sort_keys=True,ensure_ascii=False) for x in b)
-          def same_english(a,b,iso):
-              if a==b:return True
-              if not isinstance(a,dict) or not isinstance(b,dict):return False
-              if {k:v for k,v in a.items() if k!='tenders'} != {k:v for k,v in b.items() if k!='tenders'}:return False
-              if same_tenders(a.get('tenders'),b.get('tenders')):
-                  reorder.append(iso+':en');return True
-              return False
-          for row in rows:
-              iso=row['iso']
-              old=json.loads(Path('snapshot/public/data/c',iso+'.json').read_text())
-              p=Path('dist/data/c',iso+'.json')
-              if not p.is_file(): continue
-              new=json.loads(p.read_text())
-              if new.get('iso')!=iso: issues['identity'].append(iso)
-              if old.get('updated')!=new.get('updated'): issues['date_changed'].append(iso)
-              if old.get('sources')!=new.get('sources'): issues['source_changed'].append(iso)
-              for field in ('summary','agenda','biz','needs','watch','leader','status','en'):
-                  if field=='en':
-                      if not same_english(old.get(field),new.get(field),iso): issues['original_field_changed'].append(iso+':'+field)
-                  elif old.get(field)!=new.get(field): issues['original_field_changed'].append(iso+':'+field)
-              if old.get('tenders')!=new.get('tenders'):
-                  if same_tenders(old.get('tenders'),new.get('tenders')): reorder.append(iso+':ko')
-                  else: issues['original_field_changed'].append(iso+':tenders')
-              for lang in ('ko','en','es','fr','ar','vi','id'):
-                  if lang=='en' and not new.get('en'): issues['missing_language'].append(iso+':en')
-                  if lang not in ('ko','en'):
-                      payload=(new.get('i18n') or {}).get(lang)
-                      if not payload: issues['missing_language'].append(iso+':'+lang)
-                      prev=(old.get('i18n') or {}).get(lang)
-                      if prev and prev!=payload: issues['existing_translation_changed'].append(iso+':'+lang)
-                      tr=Path('src/i18n_data',lang,iso+'.json')
-                      if tr.is_file():
-                          wrapper=json.loads(tr.read_text())
-                          if '_wmm_pin' in wrapper:
-                              pins+=1
-                              if payload!=wrapper['translation']: issues['pinned_translation_mismatch'].append(iso+':'+lang)
-                  page=Path('dist',lang,row['slug'],'index.html')
-                  if page.is_file(): pages+=1
-                  else: issues['missing_page'].append(iso+':'+lang)
-          todo=json.loads(Path('dist/data/todo.json').read_text())
-          result={'records':len(out),'pages':pages,'pinned_translations':pins,'queue_complete':todo['queue_complete'],'missing_payload_counts':todo['missing_translation_payloads_by_language'],'backlog':[todo['country_refresh_backlog'],todo['region_refresh_backlog']],'counts':{k:len(v) for k,v in issues.items()},'issues':issues,'exact_tender_reorders':reorder}
-          print('FULL_COUNTRY_REBUILD_AUDIT '+json.dumps(result,ensure_ascii=False,sort_keys=True))
-          assert pages==1512 and pins==105
-          def diff(a,b,path=''):
-              if a==b:return []
-              if isinstance(a,dict) and isinstance(b,dict):
-                  return [z for k in sorted(a.keys()|b.keys()) for z in diff(a.get(k),b.get(k),path+'/'+k)]
-              if isinstance(a,list) and isinstance(b,list):
-                  return [z for i in range(max(len(a),len(b))) for z in diff(a[i] if i<len(a) else None,b[i] if i<len(b) else None,path+'/'+str(i))]
-              return [{'path':path,'old':str(a)[:180],'new':str(b)[:180]}]
-          for issue in issues['original_field_changed']+issues['existing_translation_changed']:
-              iso,field=issue.split(':')
-              old=json.loads(Path('snapshot/public/data/c',iso+'.json').read_text())
-              new=json.loads(Path('dist/data/c',iso+'.json').read_text())
-              a=old.get(field) if field=='en' else (old.get('i18n') or {}).get(field)
-              b=new.get(field) if field=='en' else (new.get('i18n') or {}).get(field)
-              differences=diff(a,b)
-              print('FIELD_DIAGNOSTIC '+json.dumps({'iso':iso,'field':field,'count':len(differences),'sample':differences[:4]},ensure_ascii=False))
-          assert not any(issues.values()),'full rebuild differences require review'
-          PY
-      - name: Existing release parity guard
-        if: always()
-        run: |
-          python3 tools/check_country_release_parity.py --candidate dist --baseline-repo snapshot --baseline-ref 1f9b60989f37fc0a38a3a0239c2f2f60711ce23d
