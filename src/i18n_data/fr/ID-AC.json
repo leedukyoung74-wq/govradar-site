@@ -1,0 +1,95 @@
+{
+ "_wmm_pin": {
+  "iso": "ID-AC",
+  "updated": "2026-11-14",
+  "en": {
+   "summary": "Indonesia's special autonomous province at the northern tip of Sumatra. Extending and enlarging the special autonomy fund, which ends in 2027, is the main issue; the governor ordered fast spending on disaster-recovery Bailey bridges.",
+   "leader": "Governor Muzakir Manaf (Mualem)",
+   "status": {
+    "capital": "Banda Aceh",
+    "established": "2006 Law on the Governing of Aceh (after the Helsinki peace agreement)",
+    "law": "Law No. 11/2006 (UUPA)",
+    "government": "Governor and regional parliament (DPRA); local parties allowed; partial Sharia",
+    "powers": [
+     "Special autonomy fund (Otsus)",
+     "Religion, education, culture",
+     "Local political parties"
+    ],
+    "reserved": [
+     "Foreign affairs",
+     "Defence",
+     "Currency, parts of justice"
+    ],
+    "next": "Special autonomy fund due to end in 2027 — UUPA revision to extend to 2048 and raise to 2.5%"
+   },
+   "agenda": [
+    "Extend and raise the special autonomy fund (UUPA revision)",
+    "Repair disaster-damaged bridges and roads",
+    "Agriculture and fisheries economy"
+   ],
+   "biz": [
+    {
+     "title": "Modular bridges and road repair materials"
+    },
+    {
+     "title": "Fish processing and freezing"
+    }
+   ],
+   "needs": [
+    "Disaster-recovery infrastructure",
+    "Agri-fish processing",
+    "Budget execution capacity"
+   ],
+   "watch": [
+    "UUPA amendment in parliament",
+    "2027 special autonomy allocation"
+   ]
+  },
+  "source_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+  "source_blob": "8b09564c409ca5a60882e43ac4331e9fd38dddf8",
+  "scope": "TRANSLATION_OF_EXISTING_BRIEF_NOT_NEW_RESEARCH"
+ },
+ "translation": {
+  "summary": "Province indonésienne à autonomie spéciale située à l’extrémité nord de Sumatra. La prolongation et l’augmentation du fonds d’autonomie spéciale, qui expire en 2027, constituent l’enjeu principal ; le gouverneur a ordonné d’accélérer les dépenses consacrées aux ponts Bailey pour la reconstruction après catastrophe.",
+  "leader": "Gouverneur Muzakir Manaf (Mualem)",
+  "status": {
+   "capital": "Banda Aceh",
+   "established": "Loi de 2006 sur le gouvernement d’Aceh (après l’accord de paix d’Helsinki)",
+   "law": "Loi nº 11/2006 (UUPA)",
+   "government": "Gouverneur et parlement régional (DPRA) ; partis locaux autorisés ; application partielle de la charia",
+   "powers": [
+    "Fonds d’autonomie spéciale (Otsus)",
+    "Religion, éducation et culture",
+    "Partis politiques locaux"
+   ],
+   "reserved": [
+    "Affaires étrangères",
+    "Défense",
+    "Monnaie et une partie de la justice"
+   ],
+   "next": "Expiration du fonds en 2027 : révision de l’UUPA pour le prolonger jusqu’en 2048 et le porter à 2,5 %"
+  },
+  "agenda": [
+   "Prolonger et augmenter le fonds d’autonomie spéciale (révision de l’UUPA)",
+   "Réparer les ponts et routes endommagés par les catastrophes",
+   "Économie agricole et halieutique"
+  ],
+  "biz": [
+   {
+    "title": "Ponts modulaires et matériaux de réparation routière"
+   },
+   {
+    "title": "Transformation et congélation du poisson"
+   }
+  ],
+  "needs": [
+   "Infrastructures de reconstruction après catastrophe",
+   "Transformation des produits agricoles et halieutiques",
+   "Capacité d’exécution budgétaire"
+  ],
+  "watch": [
+   "Modification de l’UUPA au parlement",
+   "Dotation d’autonomie spéciale pour 2027"
+  ]
+ }
+}

@@ -1,0 +1,95 @@
+{
+ "_wmm_pin": {
+  "iso": "IQ-KRI",
+  "updated": "2026-11-14",
+  "en": {
+   "summary": "A federal autonomous region in northern Iraq. Talks with Baghdad on salaries and the region's budget share continue, alongside Peshmerga unification reform and fuel supply issues.",
+   "leader": "Prime Minister Masrour Barzani (KRG)",
+   "status": {
+    "capital": "Erbil",
+    "established": "Recognised as a federal region by the 2005 Iraqi constitution",
+    "law": "Iraqi constitution, Articles 117 and 121",
+    "government": "Parliamentary — the Kurdistan Parliament elects the prime minister",
+    "powers": [
+     "Regional budget and security (Peshmerga)",
+     "Education and health",
+     "Investment approval"
+    ],
+    "reserved": [
+     "Foreign affairs",
+     "Defence",
+     "Currency"
+    ],
+    "next": "Negotiation of the region's share (14.1% sought) in Iraq's 2027 budget"
+   },
+   "agenda": [
+    "Budget and salary talks with Baghdad (14.1% share sought)",
+    "Peshmerga unification and reform",
+    "Regular salary and pension payments"
+   ],
+   "biz": [
+    {
+     "title": "Electronic payroll and pension payment system"
+    },
+    {
+     "title": "Power and fuel stabilisation (storage, small generation)"
+    }
+   ],
+   "needs": [
+    "Stable power and fuel supply",
+    "Public finance transparency",
+    "Agricultural (wheat) distribution"
+   ],
+   "watch": [
+    "Iraq's 2027 budget vote and the region's share",
+    "Spillover from regional conflict"
+   ]
+  },
+  "source_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+  "source_blob": "bf4949a08d2fcb32d43c61c451c0bf8a4e106151",
+  "scope": "TRANSLATION_OF_EXISTING_BRIEF_NOT_NEW_RESEARCH"
+ },
+ "translation": {
+  "summary": "Vùng tự trị liên bang ở miền bắc Iraq. Các cuộc đàm phán với Baghdad về tiền lương và phần ngân sách của vùng vẫn tiếp diễn, song song với cải cách thống nhất lực lượng Peshmerga và các vấn đề cung ứng nhiên liệu.",
+  "leader": "Thủ tướng Masrour Barzani (Chính quyền Vùng Kurdistan, KRG)",
+  "status": {
+   "capital": "Erbil",
+   "established": "Được Hiến pháp Iraq năm 2005 công nhận là vùng liên bang",
+   "law": "Hiến pháp Iraq, Điều 117 và 121",
+   "government": "Chế độ nghị viện: Nghị viện Kurdistan bầu thủ tướng",
+   "powers": [
+    "Ngân sách vùng và an ninh (Peshmerga)",
+    "Giáo dục và y tế",
+    "Phê duyệt đầu tư"
+   ],
+   "reserved": [
+    "Đối ngoại",
+    "Quốc phòng",
+    "Tiền tệ"
+   ],
+   "next": "Đàm phán phần ngân sách của vùng (đề nghị 14,1%) trong ngân sách Iraq năm 2027"
+  },
+  "agenda": [
+   "Đàm phán ngân sách và tiền lương với Baghdad (đề nghị 14,1%)",
+   "Thống nhất và cải cách Peshmerga",
+   "Chi trả lương và lương hưu đều đặn"
+  ],
+  "biz": [
+   {
+    "title": "Hệ thống trả lương và lương hưu điện tử"
+   },
+   {
+    "title": "Ổn định điện và nhiên liệu (lưu trữ và phát điện quy mô nhỏ)"
+   }
+  ],
+  "needs": [
+   "Nguồn cung điện và nhiên liệu ổn định",
+   "Minh bạch tài chính công",
+   "Phân phối nông sản (lúa mì)"
+  ],
+  "watch": [
+   "Biểu quyết ngân sách Iraq năm 2027 và phần ngân sách của vùng",
+   "Tác động lan rộng của xung đột khu vực"
+  ]
+ }
+}

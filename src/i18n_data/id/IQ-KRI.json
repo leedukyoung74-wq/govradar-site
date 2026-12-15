@@ -1,0 +1,95 @@
+{
+ "_wmm_pin": {
+  "iso": "IQ-KRI",
+  "updated": "2026-11-14",
+  "en": {
+   "summary": "A federal autonomous region in northern Iraq. Talks with Baghdad on salaries and the region's budget share continue, alongside Peshmerga unification reform and fuel supply issues.",
+   "leader": "Prime Minister Masrour Barzani (KRG)",
+   "status": {
+    "capital": "Erbil",
+    "established": "Recognised as a federal region by the 2005 Iraqi constitution",
+    "law": "Iraqi constitution, Articles 117 and 121",
+    "government": "Parliamentary — the Kurdistan Parliament elects the prime minister",
+    "powers": [
+     "Regional budget and security (Peshmerga)",
+     "Education and health",
+     "Investment approval"
+    ],
+    "reserved": [
+     "Foreign affairs",
+     "Defence",
+     "Currency"
+    ],
+    "next": "Negotiation of the region's share (14.1% sought) in Iraq's 2027 budget"
+   },
+   "agenda": [
+    "Budget and salary talks with Baghdad (14.1% share sought)",
+    "Peshmerga unification and reform",
+    "Regular salary and pension payments"
+   ],
+   "biz": [
+    {
+     "title": "Electronic payroll and pension payment system"
+    },
+    {
+     "title": "Power and fuel stabilisation (storage, small generation)"
+    }
+   ],
+   "needs": [
+    "Stable power and fuel supply",
+    "Public finance transparency",
+    "Agricultural (wheat) distribution"
+   ],
+   "watch": [
+    "Iraq's 2027 budget vote and the region's share",
+    "Spillover from regional conflict"
+   ]
+  },
+  "source_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+  "source_blob": "bf4949a08d2fcb32d43c61c451c0bf8a4e106151",
+  "scope": "TRANSLATION_OF_EXISTING_BRIEF_NOT_NEW_RESEARCH"
+ },
+ "translation": {
+  "summary": "Wilayah otonom federal di Irak utara. Pembicaraan dengan Baghdad mengenai gaji dan bagian anggaran wilayah berlanjut, bersamaan dengan reformasi penyatuan Peshmerga dan persoalan pasokan bahan bakar.",
+  "leader": "Perdana Menteri Masrour Barzani (Pemerintah Regional Kurdistan, KRG)",
+  "status": {
+   "capital": "Erbil",
+   "established": "Diakui sebagai wilayah federal oleh Konstitusi Irak 2005",
+   "law": "Konstitusi Irak, Pasal 117 dan 121",
+   "government": "Sistem parlementer: Parlemen Kurdistan memilih perdana menteri",
+   "powers": [
+    "Anggaran regional dan keamanan (Peshmerga)",
+    "Pendidikan dan kesehatan",
+    "Persetujuan investasi"
+   ],
+   "reserved": [
+    "Urusan luar negeri",
+    "Pertahanan",
+    "Mata uang"
+   ],
+   "next": "Perundingan bagian anggaran wilayah (mengupayakan 14,1%) dalam anggaran Irak 2027"
+  },
+  "agenda": [
+   "Pembicaraan anggaran dan gaji dengan Baghdad (mengupayakan 14,1%)",
+   "Penyatuan dan reformasi Peshmerga",
+   "Pembayaran gaji dan pensiun secara teratur"
+  ],
+  "biz": [
+   {
+    "title": "Sistem penggajian dan pembayaran pensiun elektronik"
+   },
+   {
+    "title": "Stabilisasi listrik dan bahan bakar (penyimpanan dan pembangkitan skala kecil)"
+   }
+  ],
+  "needs": [
+   "Pasokan listrik dan bahan bakar yang stabil",
+   "Transparansi keuangan publik",
+   "Distribusi hasil pertanian (gandum)"
+  ],
+  "watch": [
+   "Pemungutan suara anggaran Irak 2027 dan bagian wilayah",
+   "Dampak rambatan konflik regional"
+  ]
+ }
+}

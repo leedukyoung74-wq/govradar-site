@@ -1,0 +1,95 @@
+{
+ "_wmm_pin": {
+  "iso": "ID-AC",
+  "updated": "2026-11-14",
+  "en": {
+   "summary": "Indonesia's special autonomous province at the northern tip of Sumatra. Extending and enlarging the special autonomy fund, which ends in 2027, is the main issue; the governor ordered fast spending on disaster-recovery Bailey bridges.",
+   "leader": "Governor Muzakir Manaf (Mualem)",
+   "status": {
+    "capital": "Banda Aceh",
+    "established": "2006 Law on the Governing of Aceh (after the Helsinki peace agreement)",
+    "law": "Law No. 11/2006 (UUPA)",
+    "government": "Governor and regional parliament (DPRA); local parties allowed; partial Sharia",
+    "powers": [
+     "Special autonomy fund (Otsus)",
+     "Religion, education, culture",
+     "Local political parties"
+    ],
+    "reserved": [
+     "Foreign affairs",
+     "Defence",
+     "Currency, parts of justice"
+    ],
+    "next": "Special autonomy fund due to end in 2027 — UUPA revision to extend to 2048 and raise to 2.5%"
+   },
+   "agenda": [
+    "Extend and raise the special autonomy fund (UUPA revision)",
+    "Repair disaster-damaged bridges and roads",
+    "Agriculture and fisheries economy"
+   ],
+   "biz": [
+    {
+     "title": "Modular bridges and road repair materials"
+    },
+    {
+     "title": "Fish processing and freezing"
+    }
+   ],
+   "needs": [
+    "Disaster-recovery infrastructure",
+    "Agri-fish processing",
+    "Budget execution capacity"
+   ],
+   "watch": [
+    "UUPA amendment in parliament",
+    "2027 special autonomy allocation"
+   ]
+  },
+  "source_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+  "source_blob": "8b09564c409ca5a60882e43ac4331e9fd38dddf8",
+  "scope": "TRANSLATION_OF_EXISTING_BRIEF_NOT_NEW_RESEARCH"
+ },
+ "translation": {
+  "summary": "مقاطعة إندونيسية ذات حكم ذاتي خاص في أقصى شمال سومطرة. وتتمثل القضية الرئيسية في تمديد وزيادة صندوق الحكم الذاتي الخاص الذي ينتهي في عام 2027؛ وقد أمر الحاكم بتسريع الإنفاق على جسور بيلي للتعافي من الكوارث.",
+  "leader": "الحاكم مزاكير مناف (مواليم)",
+  "status": {
+   "capital": "Banda Aceh",
+   "established": "قانون إدارة آتشيه لعام 2006 (بعد اتفاق السلام في هلسنكي)",
+   "law": "القانون رقم 11 لسنة 2006 (UUPA)",
+   "government": "حاكم وبرلمان إقليمي (DPRA)؛ يسمح بالأحزاب المحلية؛ تطبيق جزئي للشريعة",
+   "powers": [
+    "صندوق الحكم الذاتي الخاص (Otsus)",
+    "الدين والتعليم والثقافة",
+    "الأحزاب السياسية المحلية"
+   ],
+   "reserved": [
+    "الشؤون الخارجية",
+    "الدفاع",
+    "العملة وبعض شؤون القضاء"
+   ],
+   "next": "ينتهي الصندوق في 2027؛ تعديل القانون لتمديده حتى 2048 ورفعه إلى 2.5%"
+  },
+  "agenda": [
+   "تمديد وزيادة صندوق الحكم الذاتي الخاص (تعديل القانون UUPA)",
+   "إصلاح الجسور والطرق المتضررة من الكوارث",
+   "اقتصاد الزراعة ومصايد الأسماك"
+  ],
+  "biz": [
+   {
+    "title": "جسور معيارية ومواد إصلاح الطرق"
+   },
+   {
+    "title": "معالجة الأسماك وتجميدها"
+   }
+  ],
+  "needs": [
+   "البنية التحتية للتعافي من الكوارث",
+   "تصنيع المنتجات الزراعية والسمكية",
+   "القدرة على تنفيذ الميزانية"
+  ],
+  "watch": [
+   "تعديل قانون UUPA في البرلمان",
+   "مخصصات الحكم الذاتي الخاص لعام 2027"
+  ]
+ }
+}

@@ -1,0 +1,95 @@
+{
+ "_wmm_pin": {
+  "iso": "IQ-KRI",
+  "updated": "2026-11-14",
+  "en": {
+   "summary": "A federal autonomous region in northern Iraq. Talks with Baghdad on salaries and the region's budget share continue, alongside Peshmerga unification reform and fuel supply issues.",
+   "leader": "Prime Minister Masrour Barzani (KRG)",
+   "status": {
+    "capital": "Erbil",
+    "established": "Recognised as a federal region by the 2005 Iraqi constitution",
+    "law": "Iraqi constitution, Articles 117 and 121",
+    "government": "Parliamentary — the Kurdistan Parliament elects the prime minister",
+    "powers": [
+     "Regional budget and security (Peshmerga)",
+     "Education and health",
+     "Investment approval"
+    ],
+    "reserved": [
+     "Foreign affairs",
+     "Defence",
+     "Currency"
+    ],
+    "next": "Negotiation of the region's share (14.1% sought) in Iraq's 2027 budget"
+   },
+   "agenda": [
+    "Budget and salary talks with Baghdad (14.1% share sought)",
+    "Peshmerga unification and reform",
+    "Regular salary and pension payments"
+   ],
+   "biz": [
+    {
+     "title": "Electronic payroll and pension payment system"
+    },
+    {
+     "title": "Power and fuel stabilisation (storage, small generation)"
+    }
+   ],
+   "needs": [
+    "Stable power and fuel supply",
+    "Public finance transparency",
+    "Agricultural (wheat) distribution"
+   ],
+   "watch": [
+    "Iraq's 2027 budget vote and the region's share",
+    "Spillover from regional conflict"
+   ]
+  },
+  "source_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+  "source_blob": "bf4949a08d2fcb32d43c61c451c0bf8a4e106151",
+  "scope": "TRANSLATION_OF_EXISTING_BRIEF_NOT_NEW_RESEARCH"
+ },
+ "translation": {
+  "summary": "Región autónoma federal del norte de Irak. Continúan las conversaciones con Bagdad sobre salarios y la participación regional en el presupuesto, junto con la reforma de unificación de los peshmerga y los problemas de suministro de combustible.",
+  "leader": "Primer ministro Masrour Barzani (Gobierno Regional del Kurdistán, KRG)",
+  "status": {
+   "capital": "Erbil",
+   "established": "Reconocida como región federal por la Constitución iraquí de 2005",
+   "law": "Constitución iraquí, artículos 117 y 121",
+   "government": "Sistema parlamentario: el Parlamento del Kurdistán elige al primer ministro",
+   "powers": [
+    "Presupuesto regional y seguridad (peshmerga)",
+    "Educación y sanidad",
+    "Aprobación de inversiones"
+   ],
+   "reserved": [
+    "Asuntos exteriores",
+    "Defensa",
+    "Moneda"
+   ],
+   "next": "Negociación de la participación regional (se solicita el 14,1 %) en el presupuesto iraquí de 2027"
+  },
+  "agenda": [
+   "Negociaciones presupuestarias y salariales con Bagdad (se solicita el 14,1 %)",
+   "Unificación y reforma de los peshmerga",
+   "Pago regular de salarios y pensiones"
+  ],
+  "biz": [
+   {
+    "title": "Sistema electrónico de nóminas y pago de pensiones"
+   },
+   {
+    "title": "Estabilización de electricidad y combustible (almacenamiento y generación a pequeña escala)"
+   }
+  ],
+  "needs": [
+   "Suministro estable de electricidad y combustible",
+   "Transparencia de las finanzas públicas",
+   "Distribución agrícola (trigo)"
+  ],
+  "watch": [
+   "Votación del presupuesto iraquí de 2027 y participación regional",
+   "Repercusiones del conflicto regional"
+  ]
+ }
+}

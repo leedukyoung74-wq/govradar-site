@@ -1,0 +1,95 @@
+{
+ "_wmm_pin": {
+  "iso": "ID-AC",
+  "updated": "2026-11-14",
+  "en": {
+   "summary": "Indonesia's special autonomous province at the northern tip of Sumatra. Extending and enlarging the special autonomy fund, which ends in 2027, is the main issue; the governor ordered fast spending on disaster-recovery Bailey bridges.",
+   "leader": "Governor Muzakir Manaf (Mualem)",
+   "status": {
+    "capital": "Banda Aceh",
+    "established": "2006 Law on the Governing of Aceh (after the Helsinki peace agreement)",
+    "law": "Law No. 11/2006 (UUPA)",
+    "government": "Governor and regional parliament (DPRA); local parties allowed; partial Sharia",
+    "powers": [
+     "Special autonomy fund (Otsus)",
+     "Religion, education, culture",
+     "Local political parties"
+    ],
+    "reserved": [
+     "Foreign affairs",
+     "Defence",
+     "Currency, parts of justice"
+    ],
+    "next": "Special autonomy fund due to end in 2027 — UUPA revision to extend to 2048 and raise to 2.5%"
+   },
+   "agenda": [
+    "Extend and raise the special autonomy fund (UUPA revision)",
+    "Repair disaster-damaged bridges and roads",
+    "Agriculture and fisheries economy"
+   ],
+   "biz": [
+    {
+     "title": "Modular bridges and road repair materials"
+    },
+    {
+     "title": "Fish processing and freezing"
+    }
+   ],
+   "needs": [
+    "Disaster-recovery infrastructure",
+    "Agri-fish processing",
+    "Budget execution capacity"
+   ],
+   "watch": [
+    "UUPA amendment in parliament",
+    "2027 special autonomy allocation"
+   ]
+  },
+  "source_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+  "source_blob": "8b09564c409ca5a60882e43ac4331e9fd38dddf8",
+  "scope": "TRANSLATION_OF_EXISTING_BRIEF_NOT_NEW_RESEARCH"
+ },
+ "translation": {
+  "summary": "Provincia autónoma especial de Indonesia en el extremo norte de Sumatra. La ampliación y el aumento del fondo de autonomía especial, que vence en 2027, son la cuestión principal; el gobernador ordenó acelerar el gasto en puentes Bailey para la recuperación tras desastres.",
+  "leader": "Gobernador Muzakir Manaf (Mualem)",
+  "status": {
+   "capital": "Banda Aceh",
+   "established": "Ley de Gobierno de Aceh de 2006 (tras el acuerdo de paz de Helsinki)",
+   "law": "Ley n.º 11/2006 (UUPA)",
+   "government": "Gobernador y parlamento regional (DPRA); se permiten partidos locales; aplicación parcial de la sharía",
+   "powers": [
+    "Fondo de autonomía especial (Otsus)",
+    "Religión, educación y cultura",
+    "Partidos políticos locales"
+   ],
+   "reserved": [
+    "Asuntos exteriores",
+    "Defensa",
+    "Moneda y parte de la justicia"
+   ],
+   "next": "El fondo vence en 2027: revisión de la UUPA para prorrogarlo hasta 2048 y elevarlo al 2,5 %"
+  },
+  "agenda": [
+   "Prorrogar y aumentar el fondo de autonomía especial (revisión de la UUPA)",
+   "Reparar puentes y carreteras dañados por desastres",
+   "Economía agrícola y pesquera"
+  ],
+  "biz": [
+   {
+    "title": "Puentes modulares y materiales de reparación vial"
+   },
+   {
+    "title": "Procesamiento y congelación de pescado"
+   }
+  ],
+  "needs": [
+   "Infraestructura para la recuperación tras desastres",
+   "Procesamiento agrícola y pesquero",
+   "Capacidad de ejecución presupuestaria"
+  ],
+  "watch": [
+   "Reforma de la UUPA en el parlamento",
+   "Asignación de autonomía especial para 2027"
+  ]
+ }
+}

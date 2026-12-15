@@ -1,0 +1,95 @@
+{
+ "_wmm_pin": {
+  "iso": "ID-PP",
+  "updated": "2026-11-14",
+  "en": {
+   "summary": "Special autonomy covering Indonesia's six easternmost provinces. Jakarta asks for transparent use of the special autonomy fund and support for the indigenous economy, and is expanding road, air and telecom connectivity.",
+   "leader": "Six provincial governors",
+   "status": {
+    "capital": "Jayapura (Papua) and five other provincial capitals",
+    "established": "2001 Papua Special Autonomy Law; split into six provinces after the 2021 amendment",
+    "law": "Law 21/2001 and Law 2/2021",
+    "government": "Governors, provincial councils and the Papuan People's Assembly (MRP)",
+    "powers": [
+     "Special autonomy fund",
+     "Indigenous rights protection",
+     "Education and health"
+    ],
+    "reserved": [
+     "Foreign affairs",
+     "Defence",
+     "Currency"
+    ],
+    "next": "Rp16.8 trillion special autonomy fund in the 2027 draft state budget"
+   },
+   "agenda": [
+    "Focus the fund on indigenous livelihoods, education and health",
+    "Expand road, air and telecom links",
+    "West Papua's seven priority programmes (2026)"
+   ],
+   "biz": [
+    {
+     "title": "Remote telecom and satellite internet"
+    },
+    {
+     "title": "Clinic telemedicine and medicine logistics"
+    }
+   ],
+   "needs": [
+    "Transport and telecom links",
+    "Indigenous income projects",
+    "Health and education services"
+   ],
+   "watch": [
+    "Armed conflict and security",
+    "Audits of fund spending"
+   ]
+  },
+  "source_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+  "source_blob": "d61f042ec8b186279011fed83e6a495fa0a3d48e",
+  "scope": "TRANSLATION_OF_EXISTING_BRIEF_NOT_NEW_RESEARCH"
+ },
+ "translation": {
+  "summary": "Autonomie spéciale couvrant les six provinces les plus orientales de l’Indonésie. Jakarta demande une utilisation transparente du fonds d’autonomie spéciale et un soutien à l’économie autochtone, tout en développant les liaisons routières, aériennes et de télécommunications.",
+  "leader": "Six gouverneurs provinciaux",
+  "status": {
+   "capital": "Jayapura (Papua) and five other provincial capitals",
+   "established": "Loi de 2001 sur l’autonomie spéciale de la Papouasie ; division en six provinces après la modification de 2021",
+   "law": "Lois 21/2001 et 2/2021",
+   "government": "Gouverneurs, conseils provinciaux et Assemblée du peuple papou (MRP)",
+   "powers": [
+    "Fonds d’autonomie spéciale",
+    "Protection des droits autochtones",
+    "Éducation et santé"
+   ],
+   "reserved": [
+    "Affaires étrangères",
+    "Défense",
+    "Monnaie"
+   ],
+   "next": "Fonds d’autonomie spéciale de 16 800 milliards de roupies dans le projet de budget de l’État pour 2027"
+  },
+  "agenda": [
+   "Axer le fonds sur les moyens de subsistance autochtones, l’éducation et la santé",
+   "Développer les liaisons routières, aériennes et de télécommunications",
+   "Sept programmes prioritaires de la Papouasie occidentale (2026)"
+  ],
+  "biz": [
+   {
+    "title": "Télécommunications en zones isolées et internet par satellite"
+   },
+   {
+    "title": "Télémédecine pour les cliniques et logistique des médicaments"
+   }
+  ],
+  "needs": [
+   "Liaisons de transport et de télécommunications",
+   "Projets de revenus pour les populations autochtones",
+   "Services de santé et d’éducation"
+  ],
+  "watch": [
+   "Conflit armé et sécurité",
+   "Audits des dépenses du fonds"
+  ]
+ }
+}

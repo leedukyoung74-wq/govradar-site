@@ -1,0 +1,95 @@
+{
+ "_wmm_pin": {
+  "iso": "ID-PP",
+  "updated": "2026-11-14",
+  "en": {
+   "summary": "Special autonomy covering Indonesia's six easternmost provinces. Jakarta asks for transparent use of the special autonomy fund and support for the indigenous economy, and is expanding road, air and telecom connectivity.",
+   "leader": "Six provincial governors",
+   "status": {
+    "capital": "Jayapura (Papua) and five other provincial capitals",
+    "established": "2001 Papua Special Autonomy Law; split into six provinces after the 2021 amendment",
+    "law": "Law 21/2001 and Law 2/2021",
+    "government": "Governors, provincial councils and the Papuan People's Assembly (MRP)",
+    "powers": [
+     "Special autonomy fund",
+     "Indigenous rights protection",
+     "Education and health"
+    ],
+    "reserved": [
+     "Foreign affairs",
+     "Defence",
+     "Currency"
+    ],
+    "next": "Rp16.8 trillion special autonomy fund in the 2027 draft state budget"
+   },
+   "agenda": [
+    "Focus the fund on indigenous livelihoods, education and health",
+    "Expand road, air and telecom links",
+    "West Papua's seven priority programmes (2026)"
+   ],
+   "biz": [
+    {
+     "title": "Remote telecom and satellite internet"
+    },
+    {
+     "title": "Clinic telemedicine and medicine logistics"
+    }
+   ],
+   "needs": [
+    "Transport and telecom links",
+    "Indigenous income projects",
+    "Health and education services"
+   ],
+   "watch": [
+    "Armed conflict and security",
+    "Audits of fund spending"
+   ]
+  },
+  "source_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+  "source_blob": "d61f042ec8b186279011fed83e6a495fa0a3d48e",
+  "scope": "TRANSLATION_OF_EXISTING_BRIEF_NOT_NEW_RESEARCH"
+ },
+ "translation": {
+  "summary": "حكم ذاتي خاص يشمل المقاطعات الست الواقعة في أقصى شرق إندونيسيا. تطالب جاكرتا بالشفافية في استخدام صندوق الحكم الذاتي الخاص ودعم اقتصاد السكان الأصليين، وتعمل على توسيع الربط البري والجوي والاتصالات.",
+  "leader": "ستة حكام للمقاطعات",
+  "status": {
+   "capital": "Jayapura (Papua) and five other provincial capitals",
+   "established": "قانون الحكم الذاتي الخاص لبابوا لعام 2001؛ التقسيم إلى ست مقاطعات بعد تعديل 2021",
+   "law": "القانونان 21/2001 و2/2021",
+   "government": "حكام ومجالس المقاطعات ومجلس شعب بابوا (MRP)",
+   "powers": [
+    "صندوق الحكم الذاتي الخاص",
+    "حماية حقوق السكان الأصليين",
+    "التعليم والصحة"
+   ],
+   "reserved": [
+    "الشؤون الخارجية",
+    "الدفاع",
+    "العملة"
+   ],
+   "next": "صندوق الحكم الذاتي الخاص بقيمة 16.8 تريليون روبية في مشروع موازنة الدولة لعام 2027"
+  },
+  "agenda": [
+   "توجيه الصندوق نحو سبل عيش السكان الأصليين والتعليم والصحة",
+   "توسيع الربط البري والجوي والاتصالات",
+   "البرامج السبعة ذات الأولوية لبابوا الغربية (2026)"
+  ],
+  "biz": [
+   {
+    "title": "الاتصالات في المناطق النائية والإنترنت عبر الأقمار الصناعية"
+   },
+   {
+    "title": "التطبيب عن بُعد للعيادات ولوجستيات الأدوية"
+   }
+  ],
+  "needs": [
+   "روابط النقل والاتصالات",
+   "مشاريع الدخل للسكان الأصليين",
+   "خدمات الصحة والتعليم"
+  ],
+  "watch": [
+   "النزاع المسلح والأمن",
+   "تدقيق إنفاق الصندوق"
+  ]
+ }
+}

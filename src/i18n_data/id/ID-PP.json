@@ -1,0 +1,95 @@
+{
+ "_wmm_pin": {
+  "iso": "ID-PP",
+  "updated": "2026-11-14",
+  "en": {
+   "summary": "Special autonomy covering Indonesia's six easternmost provinces. Jakarta asks for transparent use of the special autonomy fund and support for the indigenous economy, and is expanding road, air and telecom connectivity.",
+   "leader": "Six provincial governors",
+   "status": {
+    "capital": "Jayapura (Papua) and five other provincial capitals",
+    "established": "2001 Papua Special Autonomy Law; split into six provinces after the 2021 amendment",
+    "law": "Law 21/2001 and Law 2/2021",
+    "government": "Governors, provincial councils and the Papuan People's Assembly (MRP)",
+    "powers": [
+     "Special autonomy fund",
+     "Indigenous rights protection",
+     "Education and health"
+    ],
+    "reserved": [
+     "Foreign affairs",
+     "Defence",
+     "Currency"
+    ],
+    "next": "Rp16.8 trillion special autonomy fund in the 2027 draft state budget"
+   },
+   "agenda": [
+    "Focus the fund on indigenous livelihoods, education and health",
+    "Expand road, air and telecom links",
+    "West Papua's seven priority programmes (2026)"
+   ],
+   "biz": [
+    {
+     "title": "Remote telecom and satellite internet"
+    },
+    {
+     "title": "Clinic telemedicine and medicine logistics"
+    }
+   ],
+   "needs": [
+    "Transport and telecom links",
+    "Indigenous income projects",
+    "Health and education services"
+   ],
+   "watch": [
+    "Armed conflict and security",
+    "Audits of fund spending"
+   ]
+  },
+  "source_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+  "source_blob": "d61f042ec8b186279011fed83e6a495fa0a3d48e",
+  "scope": "TRANSLATION_OF_EXISTING_BRIEF_NOT_NEW_RESEARCH"
+ },
+ "translation": {
+  "summary": "Otonomi khusus yang mencakup enam provinsi paling timur Indonesia. Jakarta meminta penggunaan dana otonomi khusus secara transparan dan dukungan bagi ekonomi masyarakat adat, serta memperluas konektivitas jalan, udara, dan telekomunikasi.",
+  "leader": "Enam gubernur provinsi",
+  "status": {
+   "capital": "Jayapura (Papua) and five other provincial capitals",
+   "established": "Undang-Undang Otonomi Khusus Papua 2001; pemekaran menjadi enam provinsi setelah perubahan 2021",
+   "law": "UU 21/2001 dan UU 2/2021",
+   "government": "Gubernur, dewan perwakilan provinsi, dan Majelis Rakyat Papua (MRP)",
+   "powers": [
+    "Dana otonomi khusus",
+    "Perlindungan hak masyarakat adat",
+    "Pendidikan dan kesehatan"
+   ],
+   "reserved": [
+    "Urusan luar negeri",
+    "Pertahanan",
+    "Mata uang"
+   ],
+   "next": "Dana otonomi khusus Rp16,8 triliun dalam rancangan APBN 2027"
+  },
+  "agenda": [
+   "Memusatkan dana pada mata pencaharian masyarakat adat, pendidikan, dan kesehatan",
+   "Memperluas konektivitas jalan, udara, dan telekomunikasi",
+   "Tujuh program prioritas Papua Barat (2026)"
+  ],
+  "biz": [
+   {
+    "title": "Telekomunikasi daerah terpencil dan internet satelit"
+   },
+   {
+    "title": "Telemedisin klinik dan logistik obat"
+   }
+  ],
+  "needs": [
+   "Konektivitas transportasi dan telekomunikasi",
+   "Proyek pendapatan masyarakat adat",
+   "Layanan kesehatan dan pendidikan"
+  ],
+  "watch": [
+   "Konflik bersenjata dan keamanan",
+   "Audit penggunaan dana"
+  ]
+ }
+}

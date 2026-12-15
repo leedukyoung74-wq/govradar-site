@@ -1,0 +1,95 @@
+{
+ "_wmm_pin": {
+  "iso": "ID-PP",
+  "updated": "2026-11-14",
+  "en": {
+   "summary": "Special autonomy covering Indonesia's six easternmost provinces. Jakarta asks for transparent use of the special autonomy fund and support for the indigenous economy, and is expanding road, air and telecom connectivity.",
+   "leader": "Six provincial governors",
+   "status": {
+    "capital": "Jayapura (Papua) and five other provincial capitals",
+    "established": "2001 Papua Special Autonomy Law; split into six provinces after the 2021 amendment",
+    "law": "Law 21/2001 and Law 2/2021",
+    "government": "Governors, provincial councils and the Papuan People's Assembly (MRP)",
+    "powers": [
+     "Special autonomy fund",
+     "Indigenous rights protection",
+     "Education and health"
+    ],
+    "reserved": [
+     "Foreign affairs",
+     "Defence",
+     "Currency"
+    ],
+    "next": "Rp16.8 trillion special autonomy fund in the 2027 draft state budget"
+   },
+   "agenda": [
+    "Focus the fund on indigenous livelihoods, education and health",
+    "Expand road, air and telecom links",
+    "West Papua's seven priority programmes (2026)"
+   ],
+   "biz": [
+    {
+     "title": "Remote telecom and satellite internet"
+    },
+    {
+     "title": "Clinic telemedicine and medicine logistics"
+    }
+   ],
+   "needs": [
+    "Transport and telecom links",
+    "Indigenous income projects",
+    "Health and education services"
+   ],
+   "watch": [
+    "Armed conflict and security",
+    "Audits of fund spending"
+   ]
+  },
+  "source_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+  "source_blob": "d61f042ec8b186279011fed83e6a495fa0a3d48e",
+  "scope": "TRANSLATION_OF_EXISTING_BRIEF_NOT_NEW_RESEARCH"
+ },
+ "translation": {
+  "summary": "Chế độ tự trị đặc biệt bao phủ sáu tỉnh cực đông Indonesia. Jakarta yêu cầu minh bạch trong sử dụng quỹ tự trị đặc biệt và hỗ trợ kinh tế của người bản địa, đồng thời mở rộng kết nối đường bộ, hàng không và viễn thông.",
+  "leader": "Sáu thống đốc tỉnh",
+  "status": {
+   "capital": "Jayapura (Papua) and five other provincial capitals",
+   "established": "Luật Tự trị đặc biệt Papua năm 2001; chia thành sáu tỉnh sau sửa đổi năm 2021",
+   "law": "Luật 21/2001 và Luật 2/2021",
+   "government": "Các thống đốc, hội đồng tỉnh và Hội đồng Nhân dân Papua (MRP)",
+   "powers": [
+    "Quỹ tự trị đặc biệt",
+    "Bảo vệ quyền của người bản địa",
+    "Giáo dục và y tế"
+   ],
+   "reserved": [
+    "Đối ngoại",
+    "Quốc phòng",
+    "Tiền tệ"
+   ],
+   "next": "Quỹ tự trị đặc biệt 16,8 nghìn tỷ rupiah trong dự thảo ngân sách nhà nước năm 2027"
+  },
+  "agenda": [
+   "Tập trung quỹ vào sinh kế người bản địa, giáo dục và y tế",
+   "Mở rộng kết nối đường bộ, hàng không và viễn thông",
+   "Bảy chương trình ưu tiên của Tây Papua (2026)"
+  ],
+  "biz": [
+   {
+    "title": "Viễn thông vùng xa và internet vệ tinh"
+   },
+   {
+    "title": "Y tế từ xa cho phòng khám và hậu cần thuốc"
+   }
+  ],
+  "needs": [
+   "Kết nối giao thông và viễn thông",
+   "Dự án tạo thu nhập cho người bản địa",
+   "Dịch vụ y tế và giáo dục"
+  ],
+  "watch": [
+   "Xung đột vũ trang và an ninh",
+   "Kiểm toán chi tiêu của quỹ"
+  ]
+ }
+}

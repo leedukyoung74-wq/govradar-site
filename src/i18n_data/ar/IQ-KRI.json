@@ -1,0 +1,95 @@
+{
+ "_wmm_pin": {
+  "iso": "IQ-KRI",
+  "updated": "2026-11-14",
+  "en": {
+   "summary": "A federal autonomous region in northern Iraq. Talks with Baghdad on salaries and the region's budget share continue, alongside Peshmerga unification reform and fuel supply issues.",
+   "leader": "Prime Minister Masrour Barzani (KRG)",
+   "status": {
+    "capital": "Erbil",
+    "established": "Recognised as a federal region by the 2005 Iraqi constitution",
+    "law": "Iraqi constitution, Articles 117 and 121",
+    "government": "Parliamentary — the Kurdistan Parliament elects the prime minister",
+    "powers": [
+     "Regional budget and security (Peshmerga)",
+     "Education and health",
+     "Investment approval"
+    ],
+    "reserved": [
+     "Foreign affairs",
+     "Defence",
+     "Currency"
+    ],
+    "next": "Negotiation of the region's share (14.1% sought) in Iraq's 2027 budget"
+   },
+   "agenda": [
+    "Budget and salary talks with Baghdad (14.1% share sought)",
+    "Peshmerga unification and reform",
+    "Regular salary and pension payments"
+   ],
+   "biz": [
+    {
+     "title": "Electronic payroll and pension payment system"
+    },
+    {
+     "title": "Power and fuel stabilisation (storage, small generation)"
+    }
+   ],
+   "needs": [
+    "Stable power and fuel supply",
+    "Public finance transparency",
+    "Agricultural (wheat) distribution"
+   ],
+   "watch": [
+    "Iraq's 2027 budget vote and the region's share",
+    "Spillover from regional conflict"
+   ]
+  },
+  "source_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+  "source_blob": "bf4949a08d2fcb32d43c61c451c0bf8a4e106151",
+  "scope": "TRANSLATION_OF_EXISTING_BRIEF_NOT_NEW_RESEARCH"
+ },
+ "translation": {
+  "summary": "إقليم اتحادي يتمتع بالحكم الذاتي في شمال العراق. تتواصل المحادثات مع بغداد بشأن الرواتب وحصة الإقليم من الميزانية، إلى جانب إصلاح توحيد قوات البيشمركة وقضايا إمدادات الوقود.",
+  "leader": "رئيس الوزراء مسرور بارزاني (حكومة إقليم كردستان)",
+  "status": {
+   "capital": "Erbil",
+   "established": "اعترف به الدستور العراقي لعام 2005 إقليماً اتحادياً",
+   "law": "الدستور العراقي، المادتان 117 و121",
+   "government": "نظام برلماني: ينتخب برلمان كردستان رئيس الوزراء",
+   "powers": [
+    "ميزانية الإقليم والأمن (البيشمركة)",
+    "التعليم والصحة",
+    "الموافقة على الاستثمارات"
+   ],
+   "reserved": [
+    "الشؤون الخارجية",
+    "الدفاع",
+    "العملة"
+   ],
+   "next": "التفاوض بشأن حصة الإقليم (المطلوب 14.1%) في ميزانية العراق لعام 2027"
+  },
+  "agenda": [
+   "محادثات الميزانية والرواتب مع بغداد (المطلوب 14.1%)",
+   "توحيد قوات البيشمركة وإصلاحها",
+   "انتظام دفع الرواتب والمعاشات"
+  ],
+  "biz": [
+   {
+    "title": "نظام إلكتروني للرواتب ودفع المعاشات"
+   },
+   {
+    "title": "استقرار الكهرباء والوقود (التخزين والتوليد على نطاق صغير)"
+   }
+  ],
+  "needs": [
+   "استقرار إمدادات الكهرباء والوقود",
+   "شفافية المالية العامة",
+   "توزيع المنتجات الزراعية (القمح)"
+  ],
+  "watch": [
+   "التصويت على ميزانية العراق لعام 2027 وحصة الإقليم",
+   "امتداد آثار النزاع الإقليمي"
+  ]
+ }
+}
