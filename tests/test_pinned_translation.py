@@ -14,6 +14,14 @@ class PinnedTranslationTests(unittest.TestCase):
             stale=copy.deepcopy(record);stale['en']['summary']='different'
             self.assertIsNone(approved_translation(stale,t))
             self.assertIsNone(approved_translation(dict(record,iso='CN-HK'),t))
+    def test_legacy_cannot_overwrite_existing_locale(self):
+        existing={'i18n':{'es':{'summary':'new source translation'},'fr':{}}}
+        legacy={'summary':'old source translation','agenda':['old']}
+        self.assertIsNone(approved_translation(existing,legacy,locale='es'))
+        self.assertEqual(approved_translation(existing,legacy,locale='fr'),legacy)
+        self.assertEqual(approved_translation(existing,legacy,locale='id'),legacy)
+        self.assertEqual(existing['i18n']['es'],{'summary':'new source translation'})
+
     def test_legacy_and_invalid_pin(self):
         self.assertEqual(approved_translation({}, {'summary':'legacy'}),{'summary':'legacy'})
         self.assertIsNone(approved_translation({}, {'_wmm_pin':None}))

@@ -1,8 +1,13 @@
-"""Pinned translation protection. Legacy unpinned translations retain prior behavior."""
-def approved_translation(record, translation):
+"""Pinned translation protection. Legacy translations can fill an empty locale but cannot replace an existing one."""
+def approved_translation(record, translation, *, locale=None):
     if not isinstance(record, dict) or not isinstance(translation, dict):
         return None
     if "_wmm_pin" not in translation:
+        # Existing locale data comes from the authoritative export. An unpinned
+        # legacy file has no evidence that it matches the current source date.
+        existing = record.get("i18n")
+        if locale and isinstance(existing, dict) and existing.get(locale):
+            return None
         return translation
     pin = translation["_wmm_pin"]
     if not isinstance(pin, dict):
