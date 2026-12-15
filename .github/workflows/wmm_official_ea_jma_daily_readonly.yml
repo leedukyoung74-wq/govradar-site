@@ -104,7 +104,7 @@ jobs:
         if: ${{ !cancelled() && steps.setup_python.outcome == 'success' }}
         uses: actions/checkout@v4
         with:
-          ref: e267eb72b0fd9e96a5aa20b03ad38aaff6601a14
+          ref: 02f00ab07ce3013341f362155810658292eb5d17
           path: uk_ca
           persist-credentials: false
       - name: Test public UK Met Office and Canada Toronto ECCC reader
