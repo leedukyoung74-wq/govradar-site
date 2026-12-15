@@ -1,4 +1,4 @@
-name: WMM twenty-one-region pinned translation build proof (OFFLINE ONLY)
+name: WMM full public country rebuild (OFFLINE ONLY)
 on:
   push:
     branches: ['cr13-regional-live-probe-20261216']
@@ -9,7 +9,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 6
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
         with:
@@ -21,51 +21,74 @@ jobs:
           path: snapshot
           persist-credentials: false
           sparse-checkout: |
-            public/data/c
-            public/data/todo.json
+            public/data
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Verify all 105 translations and render disposable pages
+      - name: Rebuild from all 216 exact public records
         run: |
           set -e
-          python3 -m unittest discover -s tests -p 'test_pinned_translation.py' -v
-          mkdir -p export/regions
-          for iso in CN-MO DK-FO DK-GL ES-CT ES-PV FI-AX FR-NC GB-NIR GB-SCT GB-WLS ID-AC ID-PP IQ-KRI MY-SBH MY-SWK PG-NSB PT-20 PT-30 SO-SL TZ-ZAN US-PR; do cp "snapshot/public/data/c/$iso.json" "export/regions/$iso.json"; done
-          python3 build.py --base https://radar.wmm-hoa.com
           python3 - <<'PY'
-          import copy, json, html, sys
+          import json, shutil
           from pathlib import Path
-          sys.path.insert(0,'tools')
-          from pinned_translation import approved_translation
-          queue=json.loads(Path('snapshot/public/data/todo.json').read_text())
-          slugs={r['iso']:r['slug'] for r in queue['regions']}
-          def shape(a,b):
-              if isinstance(a,str): return isinstance(b,str) and bool(b.strip())
-              if isinstance(a,list): return isinstance(b,list) and len(a)==len(b) and all(shape(x,y) for x,y in zip(a,b))
-              if isinstance(a,dict): return isinstance(b,dict) and a.keys()==b.keys() and all(shape(a[k],b[k]) for k in a)
-              return a==b
-          n=0
-          for iso in ('CN-MO','DK-FO','DK-GL','ES-CT','ES-PV','FI-AX','FR-NC','GB-NIR','GB-SCT','GB-WLS','ID-AC','ID-PP','IQ-KRI','MY-SBH','MY-SWK','PG-NSB','PT-20','PT-30','SO-SL','TZ-ZAN','US-PR'):
-              src=json.loads(Path('snapshot/public/data/c',iso+'.json').read_text())
-              out=json.loads(Path('dist/data/c',iso+'.json').read_text())
-              assert src['updated']==out['updated']=='2026-11-14',iso
-              assert src['en']==out['en'],iso
-              assert src['sources']==out['sources'],iso
-              for lang in ('es','fr','ar','vi','id'):
-                  wrapper=json.loads(Path('src/i18n_data',lang,iso+'.json').read_text())
-                  tr=wrapper['translation']
-                  assert shape(src['en'],tr),(iso,lang,'shape')
-                  assert approved_translation(src,wrapper)==tr,(iso,lang,'pin')
-                  stale=copy.deepcopy(src); stale['en']['summary']+=' changed'
-                  assert approved_translation(stale,wrapper) is None
-                  assert approved_translation(dict(src,updated='2026-12-01'),wrapper) is None
-                  assert out['i18n'][lang]==tr,(iso,lang,'output')
-                  page=Path('dist',lang,slugs[iso],'index.html').read_text()
-                  assert html.escape(tr['summary'][:60],quote=True) in page,(iso,lang,'render')
-                  assert '2026-11-14' in page,(iso,lang,'date')
-                  print('TRANSLATED_PAGE_PASS',iso,lang)
-                  n+=1
-          assert n==105
-          print('PINNED_TRANSLATION_BUILD_PASS',n,'NO NEW RESEARCH; NO DEPLOY')
+          q=json.loads(Path('snapshot/public/data/todo.json').read_text())
+          assert len(q['countries'])==193 and len(q['regions'])==23
+          for group in ('countries','regions'):
+              dst=Path('export',group);dst.mkdir(parents=True,exist_ok=True)
+              for row in q[group]:
+                  iso=row['iso']
+                  shutil.copyfile(Path('snapshot/public/data/c',iso+'.json'),dst/(iso+'.json'))
           PY
+          python3 build.py --base https://radar.wmm-hoa.com
+          python3 tools/todo_list.py dist --require-complete
+      - name: Audit full inventory and translation coverage
+        run: |
+          python3 - <<'PY'
+          import json, html
+          from pathlib import Path
+          from collections import Counter
+          q=json.loads(Path('snapshot/public/data/todo.json').read_text())
+          rows=q['countries']+q['regions']
+          expected={r['iso'] for r in rows}
+          out={p.stem for p in Path('dist/data/c').glob('*.json')}
+          issues={k:[] for k in ('missing_records','extra_records','identity','date_changed','source_changed','missing_language','missing_page','pinned_translation_mismatch','original_field_changed','existing_translation_changed')}
+          issues['missing_records']=sorted(expected-out)
+          issues['extra_records']=sorted(out-expected)
+          pages=0; pins=0
+          for row in rows:
+              iso=row['iso']
+              old=json.loads(Path('snapshot/public/data/c',iso+'.json').read_text())
+              p=Path('dist/data/c',iso+'.json')
+              if not p.is_file(): continue
+              new=json.loads(p.read_text())
+              if new.get('iso')!=iso: issues['identity'].append(iso)
+              if old.get('updated')!=new.get('updated'): issues['date_changed'].append(iso)
+              if old.get('sources')!=new.get('sources'): issues['source_changed'].append(iso)
+              for field in ('summary','agenda','biz','needs','watch','leader','status','en'):
+                  if old.get(field)!=new.get(field): issues['original_field_changed'].append(iso+':'+field)
+              for lang in ('ko','en','es','fr','ar','vi','id'):
+                  if lang=='en' and not new.get('en'): issues['missing_language'].append(iso+':en')
+                  if lang not in ('ko','en'):
+                      payload=(new.get('i18n') or {}).get(lang)
+                      if not payload: issues['missing_language'].append(iso+':'+lang)
+                      prev=(old.get('i18n') or {}).get(lang)
+                      if prev and prev!=payload: issues['existing_translation_changed'].append(iso+':'+lang)
+                      tr=Path('src/i18n_data',lang,iso+'.json')
+                      if tr.is_file():
+                          wrapper=json.loads(tr.read_text())
+                          if '_wmm_pin' in wrapper:
+                              pins+=1
+                              if payload!=wrapper['translation']: issues['pinned_translation_mismatch'].append(iso+':'+lang)
+                  page=Path('dist',lang,row['slug'],'index.html')
+                  if page.is_file(): pages+=1
+                  else: issues['missing_page'].append(iso+':'+lang)
+          todo=json.loads(Path('dist/data/todo.json').read_text())
+          result={'records':len(out),'pages':pages,'pinned_translations':pins,'queue_complete':todo['queue_complete'],'missing_payload_counts':todo['missing_translation_payloads_by_language'],'backlog':[todo['country_refresh_backlog'],todo['region_refresh_backlog']],'counts':{k:len(v) for k,v in issues.items()},'issues':issues}
+          print('FULL_COUNTRY_REBUILD_AUDIT '+json.dumps(result,ensure_ascii=False,sort_keys=True))
+          assert pages==1512 and pins==105
+          assert not any(issues.values()),'full rebuild differences require review'
+          PY
+      - name: Existing release parity guard
+        if: always()
+        run: |
+          python3 tools/check_country_release_parity.py --candidate dist --baseline-repo snapshot --baseline-ref 1f9b60989f37fc0a38a3a0239c2f2f60711ce23d
