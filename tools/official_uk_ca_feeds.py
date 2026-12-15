@@ -5,6 +5,10 @@ validated current emergency notifications; human confirmation before alert.
 No customer data, no public redistributions, no paid API credentials.
 """
 import argparse
+import errno
+import http.client
+import socket
+import ssl
 import datetime as dt
 from email.utils import parsedate_to_datetime
 import json
@@ -171,13 +175,23 @@ def parse_canada_eccc(raw,now):return parse(raw,now,"ca")
 
 def safe_error(exc):
     if isinstance(exc,urllib.error.HTTPError):return "HTTP_"+str(exc.code)
+    if isinstance(exc,urllib.error.URLError):
+        exc=exc.reason
     if isinstance(exc,TimeoutError):return "TIMEOUT"
+    if isinstance(exc,socket.gaierror):return "DNS_ERROR"
+    if isinstance(exc,ssl.SSLCertVerificationError):return "TLS_CERT_ERROR"
+    if isinstance(exc,ssl.SSLError):return "TLS_ERROR"
+    if isinstance(exc,http.client.IncompleteRead):return "INCOMPLETE_RESPONSE"
+    if isinstance(exc,http.client.RemoteDisconnected):return "REMOTE_DISCONNECTED"
+    if isinstance(exc,ConnectionRefusedError):return "CONNECTION_REFUSED"
+    if isinstance(exc,ConnectionResetError):return "CONNECTION_RESET"
+    if isinstance(exc,OSError) and exc.errno in (errno.ENETUNREACH,errno.EHOSTUNREACH):return "NETWORK_UNREACHABLE"
     if isinstance(exc,ValueError) and str(exc) in ("nonofficial_source","cross_provider_redirect",
         "unexpected_source_response","source_too_large","broken_xml","invalid_rss_channel",
-        "invalid_atom_channel","unsupported_official_feed_format","xml_entities_forbidden"):
+        "invalid_atom_channel","unsupported_official_feed_format","xml_entities_forbidden",
+        "invalid_xml_payload","too_many_items"):
         return str(exc)
     return "SOURCE_ERROR"
-
 
 def collect(outpath,now,fetchers):
     p=Path(outpath).resolve()
@@ -199,7 +213,7 @@ def collect(outpath,now,fetchers):
             obj["feeds"][provider]=parser(fetchers[provider](),now)
             obj["health"][provider]={"status":"OK","checked_at":iso(now),
                                       "last_success_at":iso(now),"stale":False,"error":None}
-        except (OSError,ValueError,TypeError,ET.ParseError) as e:
+        except (OSError,ValueError,TypeError,ET.ParseError,http.client.HTTPException) as e:
             obj["feeds"][provider]=before if isinstance(before,dict) else {"provider":provider,"count":None,"items":[]}
             obj["health"][provider]={
                 "status":"STALE" if isinstance(before,dict) else "ERROR",
