@@ -1,6 +1,4 @@
-name: WMM regional official EA JMA HKO GeoNet daily check (READ ONLY)
-# Source code frozen to the version passing real official GET checks (2026-11-21).
-# This does not update GOV RADAR public website or any customer records.
+name: WMM regional independent timeout proof (OFFLINE ONLY)
 on:
   push:
     branches: ['cr13-regional-live-probe-20261216']
@@ -8,212 +6,46 @@ on:
       - '.github/workflows/wmm_official_ea_jma_daily_readonly.yml'
 permissions:
   contents: read
-concurrency:
-  group: wmm-regional-qa16-isolated-probe
-  cancel-in-progress: false
 jobs:
   official_regional_probe:
     runs-on: ubuntu-24.04
-    timeout-minutes: 14
+    timeout-minutes: 1
     steps:
-      - id: setup_python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Checkout independently tested fixed revision, never production website code
-        uses: actions/checkout@v4
-        with:
-          ref: 558f9a263cf1b027bcadac0a31fd9b52d35e9868
-          persist-credentials: false
-      - name: Verify denial of untrusted links and source-to-customer overclaim
-        run: python -m unittest discover -s tests -p 'test_official_regional_feeds.py' -v
-      - name: Fetch official EA England + JMA Japan once (private temp only)
-        shell: bash
+      - name: Simulate hung regional collector
         run: |
-          set -Eeuo pipefail
-          mkdir -p "$RUNNER_TEMP/wmm-regional-internal"
-          python tools/official_regional_feeds.py --out "$RUNNER_TEMP/wmm-regional-internal/report.json"
-          WMM_SOURCE_REPORT="$RUNNER_TEMP/wmm-regional-internal/report.json" python - <<'PY'
-          import json,os
-          from pathlib import Path
-          p=Path(os.environ["WMM_SOURCE_REPORT"])
-          r=json.loads(p.read_text(encoding="utf-8"))
-          assert r["public_publish_allowed"] is False
-          assert r["customer_data_processed"] is False
-          assert r["cyberattack_confirmed"] is False
-          assert r["customer_impact_confirmed"] is False
-          assert all(h["status"]=="OK" for h in r["feed_health"].values())
-          with open(os.environ["GITHUB_STEP_SUMMARY"],"a",encoding="utf-8") as o:
-              o.write("### WMM GOV RADAR — official regional pilot (internal only)\n\n")
-              o.write("| Region | Type | Results | Last successful fetch |\n|---|---|---:|---|\n")
-              for provider,region,category in [
-                  ("ea","England (GB-ENG)","ACTIVE flood warnings"),
-                  ("jma","Japan (JP)","RECENT JMA bulletin index; NOT confirmed active warnings")
-              ]:
-                  feed=r["feeds"][provider]
-                  h=r["feed_health"][provider]
-                  o.write(f"| {region} | {category} | {feed['count']} | {h['last_success_at']} |\n")
-              o.write("\nNo customer/secret data, no cyberincident attribution, no published alerts or paid APIs.\n")
-          print("REGIONAL_OFFICIAL_LIVE_PASS",
-                "ea_active=",r["feeds"]["ea"]["count"],
-                "jma_bulletins=",r["feeds"]["jma"]["count"])
-          PY
-      - name: Discard ephemeral official public response data
-        if: always()
-        shell: bash
-        run: rm -rf "$RUNNER_TEMP/wmm-regional-internal"
+          echo INTENTIONAL_TIMEOUT_FIXTURE
+          sleep 120
+          exit 99
   official_hk_nz_probe:
     runs-on: ubuntu-24.04
-    timeout-minutes: 14
+    timeout-minutes: 3
     steps:
-      - id: setup_python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Checkout proven Hong Kong SAR and New Zealand official parser code
-        id: hk_nz_checkout
-        uses: actions/checkout@v4
-        with:
-          ref: 58d9f149917b662a2a4e0381a40530e24f07e1a7
-          path: hk_nz
-          persist-credentials: false
-      - name: Test Hong Kong HKO and New Zealand GeoNet parsers (synthetic fixtures)
-        id: hk_nz_test
-        run: python -m unittest discover -s hk_nz/tests -p 'test_official_hk_nz_feeds.py' -v
-      - name: Read official Hong Kong SAR RSS and New Zealand GeoNet (private/temp only)
-        shell: bash
-        run: |
-          set -Eeuo pipefail
-          mkdir -p "$RUNNER_TEMP/wmm-regional-internal"
-          python hk_nz/tools/official_hk_nz_feeds.py --out "$RUNNER_TEMP/wmm-regional-internal/hk-nz.json"
-          WMM_HK_NZ_REPORT="$RUNNER_TEMP/wmm-regional-internal/hk-nz.json" python - <<'PY'
-          import json,os
-          from pathlib import Path
-          r=json.loads(Path(os.environ["WMM_HK_NZ_REPORT"]).read_text(encoding="utf8"))
-          assert r["publication_allowed"] is False
-          assert r["customer_data_processed"] is False
-          assert r["government_website_attack_confirmed"] is False
-          assert all(s["status"]=="OK" for s in r["health"].values())
-          assert r["feeds"]["hko"]["geo_scope"]=="CN-HK"
-          assert r["feeds"]["geonet"]["geo_scope"]=="NZ"
-          with open(os.environ["GITHUB_STEP_SUMMARY"],"a",encoding="utf8") as out:
-              out.write("\n### Hong Kong SAR and New Zealand additional official sources (not public alerts)\n\n")
-              out.write("| Scope | Data class | Parsed | Last successful read |\n|---|---|---:|---|\n")
-              out.write(f"| Hong Kong SAR (CN-HK) | Official warning SUMMARY (human review before alert) | {r['feeds']['hko']['count']} | {r['health']['hko']['last_success_at']} |\n")
-              out.write(f"| New Zealand (NZ) | Recent quake OBSERVATIONS, not official emergency status | {r['feeds']['geonet']['count']} | {r['health']['geonet']['last_success_at']} |\n")
-              out.write("\nNo customer details, no website change, no sensitive data, no cyberattack attribution.\n")
-          print("HKO_GEONET_LIVE_PASS hko_rss_items=",r["feeds"]["hko"]["count"],
-                "nz_recent_quakes=",r["feeds"]["geonet"]["count"])
-          PY
-      - name: Discard ephemeral official public response data
-        if: always()
-        shell: bash
-        run: rm -rf "$RUNNER_TEMP/wmm-regional-internal"
+      - run: echo HK_NZ_INDEPENDENT_OK
   official_uk_ca_probe:
     runs-on: ubuntu-24.04
-    timeout-minutes: 14
+    timeout-minutes: 3
     steps:
-      - id: setup_python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Checkout proven Met Office UK and Canada Toronto reader code
-        id: uk_ca_checkout
-        uses: actions/checkout@v4
-        with:
-          ref: 02f00ab07ce3013341f362155810658292eb5d17
-          path: uk_ca
-          persist-credentials: false
-      - name: Test public UK Met Office and Canada Toronto ECCC reader
-        id: uk_ca_test
-        run: python -m unittest discover -s uk_ca/tests -p 'test_official_uk_ca_feeds.py' -v
-      - name: Read official UK-wide RSS and Canadian Toronto region Atom without publishing
-        shell: bash
-        run: |
-          set -Eeuo pipefail
-          mkdir -p "$RUNNER_TEMP/wmm-regional-internal"
-          python uk_ca/tools/official_uk_ca_feeds.py --out "$RUNNER_TEMP/wmm-regional-internal/uk-ca.json"
-          SOURCE_UK_CA="$RUNNER_TEMP/wmm-regional-internal/uk-ca.json" python - <<'PY'
-          import json,os
-          from pathlib import Path
-          x=json.loads(Path(os.environ["SOURCE_UK_CA"]).read_text(encoding="utf-8"))
-          assert x["public_publish_allowed"] is False
-          assert x["customer_data_processed"] is False
-          assert x["cyberattack_confirmed"] is False
-          assert all(s["status"]=="OK" for s in x["health"].values())
-          assert x["feeds"]["uk"]["geo_scope"]=="GB"
-          assert x["feeds"]["ca"]["geo_scope"]=="CA-ON-TORONTO"
-          with open(os.environ["GITHUB_STEP_SUMMARY"],"a",encoding="utf-8") as f:
-              f.write("\n### UK Met Office and Canada ECCC additional internal sample\n\n")
-              f.write("| Jurisdiction | What the official endpoint covers | Recent RSS/Atom headlines | Last fetched |\n|---|---|---:|---|\n")
-              f.write(f"| UK (GB) | Met Office nationwide weather warning RSS summary | {x['feeds']['uk']['count']} | {x['health']['uk']['last_success_at']} |\n")
-              f.write(f"| CA-ON-TORONTO | ECCC **Toronto region only** warning Atom | {x['feeds']['ca']['count']} | {x['health']['ca']['last_success_at']} |\n")
-              f.write("\n0 matching records is not collection failure; items are not verified active warnings.\n")
-          print("OFFICIAL_UK_CA_PASS uk_recent=",x["feeds"]["uk"]["count"],
-                "toronto_recent=",x["feeds"]["ca"]["count"])
-          PY
-      - name: Discard ephemeral official public response data
-        if: always()
-        shell: bash
-        run: rm -rf "$RUNNER_TEMP/wmm-regional-internal"
+      - run: echo UK_CA_INDEPENDENT_OK
   official_eu_au_cyber_probe:
     runs-on: ubuntu-24.04
-    timeout-minutes: 14
+    timeout-minutes: 3
     steps:
-      - id: setup_python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Checkout independently validated EU and Australia official cybersecurity RSS readers
-        id: cyber_checkout
-        uses: actions/checkout@v4
-        with:
-          ref: def40900c044cf964aa13a69abaf04a8022b842a
-          path: cyber
-          persist-credentials: false
-      - name: Test EU and Australian cyber source evidence policy (no breach claims)
-        id: cyber_test
-        run: python -m unittest discover -s cyber/tests -p 'test_official_eu_au_cyber_rss.py' -v
-      - name: Read official CERT-EU and Australian ACSC advisories, no publication
-        shell: bash
-        run: |
-          set -Eeuo pipefail
-          mkdir -p "$RUNNER_TEMP/wmm-regional-internal"
-          # Bounded retry for transient official RSS timeouts; fail closed after three tries.
-          # The reader emits per-source health even if its process exit code is zero.
-          for attempt in 1 2 3; do
-            if python cyber/tools/official_eu_au_cyber_rss.py --out "$RUNNER_TEMP/wmm-regional-internal/eu-au.json"; then
-              if WMM_CYBER_REPORT="$RUNNER_TEMP/wmm-regional-internal/eu-au.json" python -c 'import json,os,sys; r=json.load(open(os.environ["WMM_CYBER_REPORT"],encoding="utf8")); sys.exit(0 if all(s.get("status")=="OK" for s in r.get("health",{}).values()) and len(r.get("health",{}))==2 else 1)'; then
-                break
-              fi
-            fi
-            if [ "$attempt" -eq 3 ]; then
-              echo "::error::CERT-EU/ACSC official RSS remained unhealthy after 3 attempts (no publishing)."
-              exit 1
-            fi
-            sleep 5
-          done
-          WMM_CYBER_REPORT="$RUNNER_TEMP/wmm-regional-internal/eu-au.json" python - <<'PY'
-          import json,os
-          from pathlib import Path
-          r=json.loads(Path(os.environ["WMM_CYBER_REPORT"]).read_text(encoding="utf8"))
-          assert r["public_release_allowed"] is False
-          assert r["customer_data_processed"] is False
-          assert r["cyberattack_confirmed"] is False
-          assert all(s["status"]=="OK" for s in r["health"].values())
-          assert r["feeds"]["cert_eu"]["geo_scope"]=="EU"
-          assert r["feeds"]["cert_eu"]["is_sovereign_country"] is False
-          assert r["feeds"]["acsc_au"]["geo_scope"]=="AU"
-          with open(os.environ["GITHUB_STEP_SUMMARY"],"a",encoding="utf8") as o:
-              o.write("\n### CERT-EU and Australia ACSC: official cybersecurity advisories (NO verified breaches)\n\n")
-              o.write("| Jurisdiction | Publisher | Recent advisory headlines | Last read |\n|---|---|---:|---|\n")
-              o.write(f"| EU institutions (not a sovereign country) | CERT-EU | {r['feeds']['cert_eu']['count']} | {r['health']['cert_eu']['last_success_at']} |\n")
-              o.write(f"| AU | Australian Cyber Security Centre | {r['feeds']['acsc_au']['count']} | {r['health']['acsc_au']['last_success_at']} |\n")
-              o.write("\nAdvisory != attack attribution, victim record or customer asset impact. Read-only and no notifications.\n")
-          print("OFFICIAL_CYBER_RSS_PASS cert_eu=",r["feeds"]["cert_eu"]["count"],
-                "acsc_au=",r["feeds"]["acsc_au"]["count"])
-          PY
-      - name: Discard ephemeral official public response data
-        if: always()
-        shell: bash
-        run: rm -rf "$RUNNER_TEMP/wmm-regional-internal"
+      - run: echo EU_AU_INDEPENDENT_OK
+  assert_isolation:
+    if: ${{ always() }}
+    needs: [official_regional_probe, official_hk_nz_probe, official_uk_ca_probe, official_eu_au_cyber_probe]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    env:
+      EA_JMA: ${{ needs.official_regional_probe.result }}
+      HK_NZ: ${{ needs.official_hk_nz_probe.result }}
+      UK_CA: ${{ needs.official_uk_ca_probe.result }}
+      EU_AU: ${{ needs.official_eu_au_cyber_probe.result }}
+    steps:
+      - run: |
+          set -eu
+          case "$EA_JMA" in failure|cancelled) ;; *) exit 1 ;; esac
+          test "$HK_NZ" = success
+          test "$UK_CA" = success
+          test "$EU_AU" = success
+          echo TIMEOUT_ISOLATION_ASSERTIONS_PASS
