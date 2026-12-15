@@ -1,0 +1,89 @@
+{
+ "_wmm_pin": {
+  "iso": "CN-MO",
+  "updated": "2026-11-14",
+  "en": {
+   "summary": "A Special Administrative Region of China. Chief Executive Sam Hou Fai made 2026 a year of reform and diversification, though some say results remain limited.",
+   "leader": "Chief Executive Sam Hou Fai",
+   "status": {
+    "capital": "—",
+    "established": "Returned to China in 1999; one country, two systems",
+    "law": "Macao Basic Law",
+    "government": "Chief Executive and Legislative Assembly",
+    "powers": [
+     "Own courts, customs and currency (pataca)"
+    ],
+    "reserved": [
+     "Defence",
+     "Foreign affairs"
+    ],
+    "next": "'1+4' diversification away from casinos and the Hengqin cooperation zone"
+   },
+   "agenda": [
+    "Grow tourism and MICE, traditional Chinese medicine, modern finance, high tech",
+    "Hengqin cooperation zone",
+    "Public administration reform"
+   ],
+   "biz": [
+    {
+     "title": "Tourism data and smart tourism"
+    },
+    {
+     "title": "Partnerships with Portuguese-speaking markets"
+    }
+   ],
+   "needs": [
+    "Diversification",
+    "Talent",
+    "Links with Hengqin"
+   ],
+   "watch": [
+    "Casino revenue trend",
+    "Diversification results"
+   ]
+  },
+  "source_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+  "source_blob": "515866ab43e6df62e5e8422f78479b6583459ca3",
+  "scope": "TRANSLATION_OF_EXISTING_BRIEF_NOT_NEW_RESEARCH"
+ },
+ "translation": {
+  "summary": "Wilayah administratif khusus Tiongkok. Kepala Eksekutif Sam Hou Fai menjadikan 2026 sebagai tahun reformasi dan diversifikasi ekonomi, meskipun sebagian penilaian menyebut hasilnya masih terbatas.",
+  "leader": "Kepala Eksekutif Sam Hou Fai",
+  "status": {
+   "capital": "—",
+   "established": "Kembali ke Tiongkok pada 1999; satu negara, dua sistem",
+   "law": "Undang-Undang Dasar Makau",
+   "government": "Kepala Eksekutif dan Majelis Legislatif",
+   "powers": [
+    "Pengadilan, bea cukai, dan mata uang sendiri (pataca)"
+   ],
+   "reserved": [
+    "Pertahanan",
+    "Urusan luar negeri"
+   ],
+   "next": "Diversifikasi «1+4» di luar kasino dan zona kerja sama Hengqin"
+  },
+  "agenda": [
+   "Mengembangkan pariwisata dan sektor pertemuan, insentif, konferensi, serta pameran (MICE), pengobatan tradisional Tiongkok, keuangan modern, dan teknologi tinggi",
+   "Zona kerja sama Hengqin",
+   "Reformasi administrasi publik"
+  ],
+  "biz": [
+   {
+    "title": "Data pariwisata dan pariwisata cerdas"
+   },
+   {
+    "title": "Kemitraan dengan pasar berbahasa Portugis"
+   }
+  ],
+  "needs": [
+   "Diversifikasi",
+   "Talenta",
+   "Keterhubungan dengan Hengqin"
+  ],
+  "watch": [
+   "Tren pendapatan kasino",
+   "Hasil diversifikasi"
+  ]
+ }
+}

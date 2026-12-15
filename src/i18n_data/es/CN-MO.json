@@ -1,0 +1,89 @@
+{
+ "_wmm_pin": {
+  "iso": "CN-MO",
+  "updated": "2026-11-14",
+  "en": {
+   "summary": "A Special Administrative Region of China. Chief Executive Sam Hou Fai made 2026 a year of reform and diversification, though some say results remain limited.",
+   "leader": "Chief Executive Sam Hou Fai",
+   "status": {
+    "capital": "—",
+    "established": "Returned to China in 1999; one country, two systems",
+    "law": "Macao Basic Law",
+    "government": "Chief Executive and Legislative Assembly",
+    "powers": [
+     "Own courts, customs and currency (pataca)"
+    ],
+    "reserved": [
+     "Defence",
+     "Foreign affairs"
+    ],
+    "next": "'1+4' diversification away from casinos and the Hengqin cooperation zone"
+   },
+   "agenda": [
+    "Grow tourism and MICE, traditional Chinese medicine, modern finance, high tech",
+    "Hengqin cooperation zone",
+    "Public administration reform"
+   ],
+   "biz": [
+    {
+     "title": "Tourism data and smart tourism"
+    },
+    {
+     "title": "Partnerships with Portuguese-speaking markets"
+    }
+   ],
+   "needs": [
+    "Diversification",
+    "Talent",
+    "Links with Hengqin"
+   ],
+   "watch": [
+    "Casino revenue trend",
+    "Diversification results"
+   ]
+  },
+  "source_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+  "source_blob": "515866ab43e6df62e5e8422f78479b6583459ca3",
+  "scope": "TRANSLATION_OF_EXISTING_BRIEF_NOT_NEW_RESEARCH"
+ },
+ "translation": {
+  "summary": "Región administrativa especial de China. El jefe del Ejecutivo, Sam Hou Fai, hizo de 2026 un año de reforma y diversificación, aunque algunas evaluaciones señalan que los resultados siguen siendo limitados.",
+  "leader": "Jefe del Ejecutivo Sam Hou Fai",
+  "status": {
+   "capital": "—",
+   "established": "Retorno a China en 1999; un país, dos sistemas",
+   "law": "Ley Básica de Macao",
+   "government": "Jefe del Ejecutivo y Asamblea Legislativa",
+   "powers": [
+    "Tribunales, aduanas y moneda propios (pataca)"
+   ],
+   "reserved": [
+    "Defensa",
+    "Asuntos exteriores"
+   ],
+   "next": "Diversificación «1+4» más allá de los casinos y zona de cooperación de Hengqin"
+  },
+  "agenda": [
+   "Impulsar el turismo y las reuniones, incentivos, congresos y exposiciones (MICE), la medicina tradicional china, las finanzas modernas y la alta tecnología",
+   "Zona de cooperación de Hengqin",
+   "Reforma de la administración pública"
+  ],
+  "biz": [
+   {
+    "title": "Datos turísticos y turismo inteligente"
+   },
+   {
+    "title": "Alianzas con mercados de habla portuguesa"
+   }
+  ],
+  "needs": [
+   "Diversificación",
+   "Talento",
+   "Vínculos con Hengqin"
+  ],
+  "watch": [
+   "Evolución de los ingresos de los casinos",
+   "Resultados de la diversificación"
+  ]
+ }
+}

@@ -108,6 +108,11 @@ for _L in ("es", "fr", "ar", "vi", "id"):
         try: tr = json.load(open(f, encoding="utf8"))
         except Exception: continue
         if isinstance(tr, dict) and iso in tr and len(tr) == 1: tr = tr[iso]
+        from pinned_translation import approved_translation
+        tr = approved_translation({**d, "iso": iso}, tr)
+        if tr is None:
+            print("TRANSLATION_PIN_MISMATCH_OR_INVALID", iso, _L)
+            continue
         m = {k: _merge_tr(d["en"].get(k), v) for k, v in tr.items() if k in d["en"]}
         d.setdefault("i18n", {}).setdefault(_L, {}).update(m)
 def is_reg(iso): return bool(BY.get(iso, {}).get("reg"))

@@ -1,0 +1,89 @@
+{
+ "_wmm_pin": {
+  "iso": "CN-MO",
+  "updated": "2026-11-14",
+  "en": {
+   "summary": "A Special Administrative Region of China. Chief Executive Sam Hou Fai made 2026 a year of reform and diversification, though some say results remain limited.",
+   "leader": "Chief Executive Sam Hou Fai",
+   "status": {
+    "capital": "—",
+    "established": "Returned to China in 1999; one country, two systems",
+    "law": "Macao Basic Law",
+    "government": "Chief Executive and Legislative Assembly",
+    "powers": [
+     "Own courts, customs and currency (pataca)"
+    ],
+    "reserved": [
+     "Defence",
+     "Foreign affairs"
+    ],
+    "next": "'1+4' diversification away from casinos and the Hengqin cooperation zone"
+   },
+   "agenda": [
+    "Grow tourism and MICE, traditional Chinese medicine, modern finance, high tech",
+    "Hengqin cooperation zone",
+    "Public administration reform"
+   ],
+   "biz": [
+    {
+     "title": "Tourism data and smart tourism"
+    },
+    {
+     "title": "Partnerships with Portuguese-speaking markets"
+    }
+   ],
+   "needs": [
+    "Diversification",
+    "Talent",
+    "Links with Hengqin"
+   ],
+   "watch": [
+    "Casino revenue trend",
+    "Diversification results"
+   ]
+  },
+  "source_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+  "source_blob": "515866ab43e6df62e5e8422f78479b6583459ca3",
+  "scope": "TRANSLATION_OF_EXISTING_BRIEF_NOT_NEW_RESEARCH"
+ },
+ "translation": {
+  "summary": "منطقة إدارية خاصة تابعة للصين. جعل الرئيس التنفيذي سام هو فاي عام 2026 عاماً للإصلاح والتنويع الاقتصادي، رغم أن بعض التقييمات ترى أن النتائج لا تزال محدودة.",
+  "leader": "الرئيس التنفيذي سام هو فاي",
+  "status": {
+   "capital": "—",
+   "established": "عادت إلى الصين عام 1999؛ دولة واحدة ونظامان",
+   "law": "القانون الأساسي لماكاو",
+   "government": "الرئيس التنفيذي والمجلس التشريعي",
+   "powers": [
+    "محاكم وجمارك وعملة خاصة بها (الباتاكا)"
+   ],
+   "reserved": [
+    "الدفاع",
+    "الشؤون الخارجية"
+   ],
+   "next": "التنويع وفق استراتيجية «1+4» بعيداً عن الكازينوهات ومنطقة التعاون في هنغتشين"
+  },
+  "agenda": [
+   "تنمية السياحة وقطاع الاجتماعات والحوافز والمؤتمرات والمعارض (MICE)، والطب الصيني التقليدي، والتمويل الحديث، والتكنولوجيا المتقدمة",
+   "منطقة التعاون في هنغتشين",
+   "إصلاح الإدارة العامة"
+  ],
+  "biz": [
+   {
+    "title": "بيانات السياحة والسياحة الذكية"
+   },
+   {
+    "title": "شراكات مع الأسواق الناطقة بالبرتغالية"
+   }
+  ],
+  "needs": [
+   "التنويع",
+   "الكفاءات",
+   "الروابط مع هنغتشين"
+  ],
+  "watch": [
+   "اتجاه إيرادات الكازينوهات",
+   "نتائج التنويع الاقتصادي"
+  ]
+ }
+}

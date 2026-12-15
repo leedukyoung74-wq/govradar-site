@@ -1,0 +1,89 @@
+{
+ "_wmm_pin": {
+  "iso": "CN-MO",
+  "updated": "2026-11-14",
+  "en": {
+   "summary": "A Special Administrative Region of China. Chief Executive Sam Hou Fai made 2026 a year of reform and diversification, though some say results remain limited.",
+   "leader": "Chief Executive Sam Hou Fai",
+   "status": {
+    "capital": "—",
+    "established": "Returned to China in 1999; one country, two systems",
+    "law": "Macao Basic Law",
+    "government": "Chief Executive and Legislative Assembly",
+    "powers": [
+     "Own courts, customs and currency (pataca)"
+    ],
+    "reserved": [
+     "Defence",
+     "Foreign affairs"
+    ],
+    "next": "'1+4' diversification away from casinos and the Hengqin cooperation zone"
+   },
+   "agenda": [
+    "Grow tourism and MICE, traditional Chinese medicine, modern finance, high tech",
+    "Hengqin cooperation zone",
+    "Public administration reform"
+   ],
+   "biz": [
+    {
+     "title": "Tourism data and smart tourism"
+    },
+    {
+     "title": "Partnerships with Portuguese-speaking markets"
+    }
+   ],
+   "needs": [
+    "Diversification",
+    "Talent",
+    "Links with Hengqin"
+   ],
+   "watch": [
+    "Casino revenue trend",
+    "Diversification results"
+   ]
+  },
+  "source_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+  "source_blob": "515866ab43e6df62e5e8422f78479b6583459ca3",
+  "scope": "TRANSLATION_OF_EXISTING_BRIEF_NOT_NEW_RESEARCH"
+ },
+ "translation": {
+  "summary": "Đặc khu hành chính của Trung Quốc. Trưởng đặc khu Sam Hou Fai coi năm 2026 là năm cải cách và đa dạng hóa kinh tế, dù một số đánh giá cho rằng kết quả vẫn còn hạn chế.",
+  "leader": "Trưởng đặc khu Sam Hou Fai",
+  "status": {
+   "capital": "—",
+   "established": "Trở về Trung Quốc năm 1999; một quốc gia, hai chế độ",
+   "law": "Luật Cơ bản của Ma Cao",
+   "government": "Trưởng đặc khu và Hội đồng Lập pháp",
+   "powers": [
+    "Có hệ thống tòa án, hải quan và tiền tệ riêng (pataca)"
+   ],
+   "reserved": [
+    "Quốc phòng",
+    "Đối ngoại"
+   ],
+   "next": "Đa dạng hóa theo chiến lược «1+4» ngoài ngành sòng bạc và khu hợp tác Hoành Cầm"
+  },
+  "agenda": [
+   "Phát triển du lịch và lĩnh vực hội họp, khen thưởng, hội nghị, triển lãm (MICE), y học cổ truyền Trung Quốc, tài chính hiện đại và công nghệ cao",
+   "Khu hợp tác Hoành Cầm",
+   "Cải cách hành chính công"
+  ],
+  "biz": [
+   {
+    "title": "Dữ liệu du lịch và du lịch thông minh"
+   },
+   {
+    "title": "Hợp tác với các thị trường nói tiếng Bồ Đào Nha"
+   }
+  ],
+  "needs": [
+   "Đa dạng hóa",
+   "Nhân tài",
+   "Kết nối với Hoành Cầm"
+  ],
+  "watch": [
+   "Xu hướng doanh thu sòng bạc",
+   "Kết quả đa dạng hóa"
+  ]
+ }
+}
