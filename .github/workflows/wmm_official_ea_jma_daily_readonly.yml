@@ -24,7 +24,8 @@ jobs:
         with:
           ref: 558f9a263cf1b027bcadac0a31fd9b52d35e9868
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - id: setup_python
+        uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Verify denial of untrusted links and source-to-customer overclaim
@@ -61,14 +62,19 @@ jobs:
                 "jma_bulletins=",r["feeds"]["jma"]["count"])
           PY
       - name: Checkout proven Hong Kong SAR and New Zealand official parser code
+        id: hk_nz_checkout
+        if: ${{ !cancelled() && steps.setup_python.outcome == 'success' }}
         uses: actions/checkout@v4
         with:
           ref: 58d9f149917b662a2a4e0381a40530e24f07e1a7
           path: hk_nz
           persist-credentials: false
       - name: Test Hong Kong HKO and New Zealand GeoNet parsers (synthetic fixtures)
+        id: hk_nz_test
+        if: ${{ !cancelled() && steps.hk_nz_checkout.outcome == 'success' }}
         run: python -m unittest discover -s hk_nz/tests -p 'test_official_hk_nz_feeds.py' -v
       - name: Read official Hong Kong SAR RSS and New Zealand GeoNet (private/temp only)
+        if: ${{ !cancelled() && steps.hk_nz_test.outcome == 'success' }}
         shell: bash
         run: |
           set -Eeuo pipefail
@@ -94,14 +100,19 @@ jobs:
                 "nz_recent_quakes=",r["feeds"]["geonet"]["count"])
           PY
       - name: Checkout proven Met Office UK and Canada Toronto reader code
+        id: uk_ca_checkout
+        if: ${{ !cancelled() && steps.setup_python.outcome == 'success' }}
         uses: actions/checkout@v4
         with:
           ref: e267eb72b0fd9e96a5aa20b03ad38aaff6601a14
           path: uk_ca
           persist-credentials: false
       - name: Test public UK Met Office and Canada Toronto ECCC reader
+        id: uk_ca_test
+        if: ${{ !cancelled() && steps.uk_ca_checkout.outcome == 'success' }}
         run: python -m unittest discover -s uk_ca/tests -p 'test_official_uk_ca_feeds.py' -v
       - name: Read official UK-wide RSS and Canadian Toronto region Atom without publishing
+        if: ${{ !cancelled() && steps.uk_ca_test.outcome == 'success' }}
         shell: bash
         run: |
           set -Eeuo pipefail
@@ -127,14 +138,19 @@ jobs:
                 "toronto_recent=",x["feeds"]["ca"]["count"])
           PY
       - name: Checkout independently validated EU and Australia official cybersecurity RSS readers
+        id: cyber_checkout
+        if: ${{ !cancelled() && steps.setup_python.outcome == 'success' }}
         uses: actions/checkout@v4
         with:
           ref: def40900c044cf964aa13a69abaf04a8022b842a
           path: cyber
           persist-credentials: false
       - name: Test EU and Australian cyber source evidence policy (no breach claims)
+        id: cyber_test
+        if: ${{ !cancelled() && steps.cyber_checkout.outcome == 'success' }}
         run: python -m unittest discover -s cyber/tests -p 'test_official_eu_au_cyber_rss.py' -v
       - name: Read official CERT-EU and Australian ACSC advisories, no publication
+        if: ${{ !cancelled() && steps.cyber_test.outcome == 'success' }}
         shell: bash
         run: |
           set -Eeuo pipefail
