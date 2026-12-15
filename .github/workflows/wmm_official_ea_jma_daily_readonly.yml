@@ -1,4 +1,4 @@
-name: WMM full public country rebuild (OFFLINE ONLY)
+name: WMM public rebuild exact field diagnostics (OFFLINE ONLY)
 on:
   push:
     branches: ['cr13-regional-live-probe-20261216']
@@ -86,6 +86,21 @@ jobs:
           result={'records':len(out),'pages':pages,'pinned_translations':pins,'queue_complete':todo['queue_complete'],'missing_payload_counts':todo['missing_translation_payloads_by_language'],'backlog':[todo['country_refresh_backlog'],todo['region_refresh_backlog']],'counts':{k:len(v) for k,v in issues.items()},'issues':issues}
           print('FULL_COUNTRY_REBUILD_AUDIT '+json.dumps(result,ensure_ascii=False,sort_keys=True))
           assert pages==1512 and pins==105
+          def diff(a,b,path=''):
+              if a==b:return []
+              if isinstance(a,dict) and isinstance(b,dict):
+                  return [z for k in sorted(a.keys()|b.keys()) for z in diff(a.get(k),b.get(k),path+'/'+k)]
+              if isinstance(a,list) and isinstance(b,list):
+                  return [z for i in range(max(len(a),len(b))) for z in diff(a[i] if i<len(a) else None,b[i] if i<len(b) else None,path+'/'+str(i))]
+              return [{'path':path,'old':str(a)[:180],'new':str(b)[:180]}]
+          for issue in issues['original_field_changed']+issues['existing_translation_changed']:
+              iso,field=issue.split(':')
+              old=json.loads(Path('snapshot/public/data/c',iso+'.json').read_text())
+              new=json.loads(Path('dist/data/c',iso+'.json').read_text())
+              a=old.get(field) if field=='en' else (old.get('i18n') or {}).get(field)
+              b=new.get(field) if field=='en' else (new.get('i18n') or {}).get(field)
+              differences=diff(a,b)
+              print('FIELD_DIAGNOSTIC '+json.dumps({'iso':iso,'field':field,'count':len(differences),'sample':differences[:4]},ensure_ascii=False))
           assert not any(issues.values()),'full rebuild differences require review'
           PY
       - name: Existing release parity guard
