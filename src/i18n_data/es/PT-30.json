@@ -1,0 +1,87 @@
+{
+ "_wmm_pin": {
+  "iso": "PT-30",
+  "updated": "2026-11-14",
+  "en": {
+   "summary": "A Portuguese autonomous region in the Atlantic. The 2026 budget, centred on tax relief, passed and tourism-led growth continues; over €300m of national support was confirmed.",
+   "leader": "President of the Regional Government Miguel Albuquerque",
+   "status": {
+    "capital": "Funchal",
+    "established": "1976 Portuguese constitution",
+    "law": "Political-Administrative Statute of Madeira",
+    "government": "Regional government and Legislative Assembly",
+    "powers": [
+     "Regional budget, some taxes",
+     "Tourism, education, health"
+    ],
+    "reserved": [
+     "Defence",
+     "Foreign affairs",
+     "Currency"
+    ],
+    "next": "Corporate tax cut plan and €300m+ national support"
+   },
+   "agenda": [
+    "Tax relief (€222m)",
+    "Lower corporate tax",
+    "More renewables"
+   ],
+   "biz": [
+    {
+     "title": "Island renewables and storage"
+    }
+   ],
+   "needs": [
+    "Housing",
+    "Transport",
+    "Spreading tourism"
+   ],
+   "watch": [
+    "Political stability",
+    "Tourism demand"
+   ]
+  },
+  "source_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+  "source_blob": "6868a4cf11aed716e7c9d0e171f546da30d983fb",
+  "scope": "TRANSLATION_OF_EXISTING_BRIEF_NOT_NEW_RESEARCH"
+ },
+ "translation": {
+  "summary": "Región autónoma portuguesa del Atlántico. Se aprobó el presupuesto de 2026, centrado en el alivio fiscal, y continúa el crecimiento impulsado por el turismo; se confirmó un apoyo nacional de más de 300 millones de euros.",
+  "leader": "Presidente del Gobierno Regional Miguel Albuquerque",
+  "status": {
+   "capital": "Funchal",
+   "established": "Constitución portuguesa de 1976",
+   "law": "Estatuto político-administrativo de Madeira",
+   "government": "Gobierno regional y Asamblea Legislativa",
+   "powers": [
+    "Presupuesto regional y algunos impuestos",
+    "Turismo, educación y sanidad"
+   ],
+   "reserved": [
+    "Defensa",
+    "Asuntos exteriores",
+    "Moneda"
+   ],
+   "next": "Plan de reducción del impuesto de sociedades y apoyo nacional superior a 300 millones de euros"
+  },
+  "agenda": [
+   "Alivio fiscal (222 millones de euros)",
+   "Reducir el impuesto de sociedades",
+   "Más energías renovables"
+  ],
+  "biz": [
+   {
+    "title": "Energías renovables y almacenamiento en las islas"
+   }
+  ],
+  "needs": [
+   "Vivienda",
+   "Transporte",
+   "Distribuir los flujos turísticos"
+  ],
+  "watch": [
+   "Estabilidad política",
+   "Demanda turística"
+  ]
+ }
+}

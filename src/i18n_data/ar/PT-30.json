@@ -1,0 +1,87 @@
+{
+ "_wmm_pin": {
+  "iso": "PT-30",
+  "updated": "2026-11-14",
+  "en": {
+   "summary": "A Portuguese autonomous region in the Atlantic. The 2026 budget, centred on tax relief, passed and tourism-led growth continues; over €300m of national support was confirmed.",
+   "leader": "President of the Regional Government Miguel Albuquerque",
+   "status": {
+    "capital": "Funchal",
+    "established": "1976 Portuguese constitution",
+    "law": "Political-Administrative Statute of Madeira",
+    "government": "Regional government and Legislative Assembly",
+    "powers": [
+     "Regional budget, some taxes",
+     "Tourism, education, health"
+    ],
+    "reserved": [
+     "Defence",
+     "Foreign affairs",
+     "Currency"
+    ],
+    "next": "Corporate tax cut plan and €300m+ national support"
+   },
+   "agenda": [
+    "Tax relief (€222m)",
+    "Lower corporate tax",
+    "More renewables"
+   ],
+   "biz": [
+    {
+     "title": "Island renewables and storage"
+    }
+   ],
+   "needs": [
+    "Housing",
+    "Transport",
+    "Spreading tourism"
+   ],
+   "watch": [
+    "Political stability",
+    "Tourism demand"
+   ]
+  },
+  "source_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+  "source_blob": "6868a4cf11aed716e7c9d0e171f546da30d983fb",
+  "scope": "TRANSLATION_OF_EXISTING_BRIEF_NOT_NEW_RESEARCH"
+ },
+ "translation": {
+  "summary": "إقليم برتغالي يتمتع بالحكم الذاتي في المحيط الأطلسي. أُقرت ميزانية 2026 التي تركز على التخفيف الضريبي، ويستمر النمو المدفوع بالسياحة؛ وتأكد دعم وطني يتجاوز 300 مليون يورو.",
+  "leader": "رئيس الحكومة الإقليمية ميغيل ألبوكيركي",
+  "status": {
+   "capital": "Funchal",
+   "established": "الدستور البرتغالي لعام 1976",
+   "law": "النظام السياسي والإداري لماديرا",
+   "government": "الحكومة الإقليمية والمجلس التشريعي",
+   "powers": [
+    "ميزانية الإقليم وبعض الضرائب",
+    "السياحة والتعليم والصحة"
+   ],
+   "reserved": [
+    "الدفاع",
+    "الشؤون الخارجية",
+    "العملة"
+   ],
+   "next": "خطة خفض ضريبة الشركات ودعم وطني يتجاوز 300 مليون يورو"
+  },
+  "agenda": [
+   "تخفيف ضريبي (222 مليون يورو)",
+   "خفض ضريبة الشركات",
+   "زيادة الطاقة المتجددة"
+  ],
+  "biz": [
+   {
+    "title": "الطاقة المتجددة والتخزين في الجزر"
+   }
+  ],
+  "needs": [
+   "الإسكان",
+   "النقل",
+   "توزيع التدفقات السياحية"
+  ],
+  "watch": [
+   "الاستقرار السياسي",
+   "الطلب السياحي"
+  ]
+ }
+}

@@ -1,0 +1,95 @@
+{
+ "_wmm_pin": {
+  "iso": "TZ-ZAN",
+  "updated": "2026-11-14",
+  "en": {
+   "summary": "An autonomous island region within Tanzania. President Mwinyi's government makes the blue economy (marine, tourism, fisheries) its growth engine and set a record budget for 2026/27.",
+   "leader": "President Hussein Mwinyi",
+   "status": {
+    "capital": "Zanzibar City",
+    "established": "1964 union with Tanganyika",
+    "law": "Constitution of Zanzibar (1984) and the Union constitution",
+    "government": "Presidential — the President of Zanzibar heads the Revolutionary Government",
+    "powers": [
+     "Part of budget and taxation",
+     "Tourism, fisheries, marine economy",
+     "Education and health"
+    ],
+    "reserved": [
+     "Foreign affairs",
+     "Defence",
+     "Currency"
+    ],
+    "next": "Delivery of the 2026/27 budget (blue economy, deep-sea vessels, oil and gas)"
+   },
+   "agenda": [
+    "Blue economy — deep-sea fleet, fish processing, ocean protection",
+    "Oil and gas exploration",
+    "Upmarket tourism and infrastructure"
+   ],
+   "biz": [
+    {
+     "title": "Fish cold chain and processing"
+    },
+    {
+     "title": "Smart tourism management and digital payments"
+    }
+   ],
+   "needs": [
+    "Fish processing and storage",
+    "Ocean monitoring",
+    "Power and water"
+   ],
+   "watch": [
+    "Budget execution",
+    "Oil and gas exploration results"
+   ]
+  },
+  "source_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+  "source_blob": "57a99b61dd3cf7734c31c27e18581460caca72e7",
+  "scope": "TRANSLATION_OF_EXISTING_BRIEF_NOT_NEW_RESEARCH"
+ },
+ "translation": {
+  "summary": "Région insulaire autonome de Tanzanie. Le gouvernement du président Mwinyi fait de l’économie bleue (activités maritimes, tourisme et pêche) son moteur de croissance et a établi un budget record pour 2026/27.",
+  "leader": "Président Hussein Mwinyi",
+  "status": {
+   "capital": "Zanzibar City",
+   "established": "Union avec le Tanganyika en 1964",
+   "law": "Constitution de Zanzibar (1984) et Constitution de l’Union",
+   "government": "Régime présidentiel : le président de Zanzibar dirige le gouvernement révolutionnaire",
+   "powers": [
+    "Une partie du budget et de la fiscalité",
+    "Tourisme, pêche et économie maritime",
+    "Éducation et santé"
+   ],
+   "reserved": [
+    "Affaires étrangères",
+    "Défense",
+    "Monnaie"
+   ],
+   "next": "Exécution du budget 2026/27 (économie bleue, navires hauturiers, pétrole et gaz)"
+  },
+  "agenda": [
+   "Économie bleue : flotte hauturière, transformation du poisson et protection des océans",
+   "Exploration pétrolière et gazière",
+   "Tourisme haut de gamme et infrastructures"
+  ],
+  "biz": [
+   {
+    "title": "Chaîne du froid et transformation du poisson"
+   },
+   {
+    "title": "Gestion intelligente du tourisme et paiements numériques"
+   }
+  ],
+  "needs": [
+   "Transformation et stockage du poisson",
+   "Surveillance des océans",
+   "Électricité et eau"
+  ],
+  "watch": [
+   "Exécution budgétaire",
+   "Résultats de l’exploration pétrolière et gazière"
+  ]
+ }
+}

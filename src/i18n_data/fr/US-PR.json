@@ -1,0 +1,93 @@
+{
+ "_wmm_pin": {
+  "iso": "US-PR",
+  "updated": "2026-11-14",
+  "en": {
+   "summary": "A US territory. Governor González-Colón has promised to end power and water shortages, and the US Department of Energy keeps issuing reliability orders.",
+   "leader": "Governor Jenniffer González-Colón",
+   "status": {
+    "capital": "San Juan",
+    "established": "Commonwealth since 1952",
+    "law": "Constitution of Puerto Rico and federal law (PROMESA)",
+    "government": "Governor and Legislative Assembly; federal oversight board",
+    "powers": [
+     "Local administration, some taxes"
+    ],
+    "reserved": [
+     "Defence",
+     "Foreign affairs",
+     "Currency",
+     "Finance (oversight board)"
+    ],
+    "next": "Grid stabilisation and oversight board"
+   },
+   "agenda": [
+    "Stabilise the grid",
+    "Improve water supply",
+    "Restore finances (PROMESA)"
+   ],
+   "biz": [
+    {
+     "title": "Storage, small generation, microgrids"
+    },
+    {
+     "title": "Water leakage management"
+    }
+   ],
+   "needs": [
+    "Power",
+    "Water",
+    "Finance"
+   ],
+   "watch": [
+    "Hurricane season",
+    "Federal support"
+   ]
+  },
+  "source_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+  "source_blob": "7a11e1c376a7f207c20986f5b97bca85dec15953",
+  "scope": "TRANSLATION_OF_EXISTING_BRIEF_NOT_NEW_RESEARCH"
+ },
+ "translation": {
+  "summary": "Territoire des États-Unis. La gouverneure González-Colón a promis de mettre fin aux pénuries d’électricité et d’eau, et le département américain de l’Énergie continue de publier des ordonnances visant à garantir la fiabilité de l’approvisionnement.",
+  "leader": "Gouverneure Jenniffer González-Colón",
+  "status": {
+   "capital": "San Juan",
+   "established": "État libre associé depuis 1952",
+   "law": "Constitution de Porto Rico et droit fédéral (PROMESA)",
+   "government": "Gouverneure et assemblée législative ; conseil fédéral de supervision",
+   "powers": [
+    "Administration locale et certains impôts"
+   ],
+   "reserved": [
+    "Défense",
+    "Affaires étrangères",
+    "Monnaie",
+    "Finances (conseil de supervision)"
+   ],
+   "next": "Stabilisation du réseau électrique et conseil de supervision"
+  },
+  "agenda": [
+   "Stabiliser le réseau électrique",
+   "Améliorer l’approvisionnement en eau",
+   "Redresser les finances (PROMESA)"
+  ],
+  "biz": [
+   {
+    "title": "Stockage, petite production électrique et microréseaux"
+   },
+   {
+    "title": "Gestion des fuites d’eau"
+   }
+  ],
+  "needs": [
+   "Électricité",
+   "Eau",
+   "Finances"
+  ],
+  "watch": [
+   "Saison des ouragans",
+   "Soutien fédéral"
+  ]
+ }
+}

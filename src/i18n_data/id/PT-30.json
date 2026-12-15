@@ -1,0 +1,87 @@
+{
+ "_wmm_pin": {
+  "iso": "PT-30",
+  "updated": "2026-11-14",
+  "en": {
+   "summary": "A Portuguese autonomous region in the Atlantic. The 2026 budget, centred on tax relief, passed and tourism-led growth continues; over €300m of national support was confirmed.",
+   "leader": "President of the Regional Government Miguel Albuquerque",
+   "status": {
+    "capital": "Funchal",
+    "established": "1976 Portuguese constitution",
+    "law": "Political-Administrative Statute of Madeira",
+    "government": "Regional government and Legislative Assembly",
+    "powers": [
+     "Regional budget, some taxes",
+     "Tourism, education, health"
+    ],
+    "reserved": [
+     "Defence",
+     "Foreign affairs",
+     "Currency"
+    ],
+    "next": "Corporate tax cut plan and €300m+ national support"
+   },
+   "agenda": [
+    "Tax relief (€222m)",
+    "Lower corporate tax",
+    "More renewables"
+   ],
+   "biz": [
+    {
+     "title": "Island renewables and storage"
+    }
+   ],
+   "needs": [
+    "Housing",
+    "Transport",
+    "Spreading tourism"
+   ],
+   "watch": [
+    "Political stability",
+    "Tourism demand"
+   ]
+  },
+  "source_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+  "source_blob": "6868a4cf11aed716e7c9d0e171f546da30d983fb",
+  "scope": "TRANSLATION_OF_EXISTING_BRIEF_NOT_NEW_RESEARCH"
+ },
+ "translation": {
+  "summary": "Wilayah otonom Portugal di Atlantik. Anggaran 2026 yang berfokus pada keringanan pajak telah disahkan dan pertumbuhan berbasis pariwisata berlanjut; dukungan nasional lebih dari 300 juta euro telah dikonfirmasi.",
+  "leader": "Presiden Pemerintah Regional Miguel Albuquerque",
+  "status": {
+   "capital": "Funchal",
+   "established": "Konstitusi Portugal 1976",
+   "law": "Statuta Politik-Administratif Madeira",
+   "government": "Pemerintah regional dan Majelis Legislatif",
+   "powers": [
+    "Anggaran regional dan beberapa pajak",
+    "Pariwisata, pendidikan, kesehatan"
+   ],
+   "reserved": [
+    "Pertahanan",
+    "Urusan luar negeri",
+    "Mata uang"
+   ],
+   "next": "Rencana penurunan pajak perusahaan dan dukungan nasional lebih dari 300 juta euro"
+  },
+  "agenda": [
+   "Keringanan pajak (222 juta euro)",
+   "Menurunkan pajak perusahaan",
+   "Memperbanyak energi terbarukan"
+  ],
+  "biz": [
+   {
+    "title": "Energi terbarukan dan penyimpanan energi di pulau"
+   }
+  ],
+  "needs": [
+   "Perumahan",
+   "Transportasi",
+   "Pemerataan arus wisatawan"
+  ],
+  "watch": [
+   "Stabilitas politik",
+   "Permintaan pariwisata"
+  ]
+ }
+}

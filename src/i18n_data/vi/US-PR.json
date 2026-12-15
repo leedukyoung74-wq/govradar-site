@@ -1,0 +1,93 @@
+{
+ "_wmm_pin": {
+  "iso": "US-PR",
+  "updated": "2026-11-14",
+  "en": {
+   "summary": "A US territory. Governor González-Colón has promised to end power and water shortages, and the US Department of Energy keeps issuing reliability orders.",
+   "leader": "Governor Jenniffer González-Colón",
+   "status": {
+    "capital": "San Juan",
+    "established": "Commonwealth since 1952",
+    "law": "Constitution of Puerto Rico and federal law (PROMESA)",
+    "government": "Governor and Legislative Assembly; federal oversight board",
+    "powers": [
+     "Local administration, some taxes"
+    ],
+    "reserved": [
+     "Defence",
+     "Foreign affairs",
+     "Currency",
+     "Finance (oversight board)"
+    ],
+    "next": "Grid stabilisation and oversight board"
+   },
+   "agenda": [
+    "Stabilise the grid",
+    "Improve water supply",
+    "Restore finances (PROMESA)"
+   ],
+   "biz": [
+    {
+     "title": "Storage, small generation, microgrids"
+    },
+    {
+     "title": "Water leakage management"
+    }
+   ],
+   "needs": [
+    "Power",
+    "Water",
+    "Finance"
+   ],
+   "watch": [
+    "Hurricane season",
+    "Federal support"
+   ]
+  },
+  "source_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+  "source_blob": "7a11e1c376a7f207c20986f5b97bca85dec15953",
+  "scope": "TRANSLATION_OF_EXISTING_BRIEF_NOT_NEW_RESEARCH"
+ },
+ "translation": {
+  "summary": "Lãnh thổ của Hoa Kỳ. Thống đốc González-Colón cam kết chấm dứt tình trạng thiếu điện và nước, và Bộ Năng lượng Hoa Kỳ tiếp tục ban hành các lệnh bảo đảm độ tin cậy của nguồn cung.",
+  "leader": "Thống đốc Jenniffer González-Colón",
+  "status": {
+   "capital": "San Juan",
+   "established": "Quy chế Commonwealth từ năm 1952",
+   "law": "Hiến pháp Puerto Rico và luật liên bang (PROMESA)",
+   "government": "Thống đốc và Hội đồng lập pháp; hội đồng giám sát liên bang",
+   "powers": [
+    "Quản lý địa phương và một số loại thuế"
+   ],
+   "reserved": [
+    "Quốc phòng",
+    "Đối ngoại",
+    "Tiền tệ",
+    "Tài chính (hội đồng giám sát)"
+   ],
+   "next": "Ổn định lưới điện và hội đồng giám sát"
+  },
+  "agenda": [
+   "Ổn định lưới điện",
+   "Cải thiện cấp nước",
+   "Khôi phục tài chính (PROMESA)"
+  ],
+  "biz": [
+   {
+    "title": "Lưu trữ điện, phát điện quy mô nhỏ và lưới điện siêu nhỏ"
+   },
+   {
+    "title": "Quản lý rò rỉ nước"
+   }
+  ],
+  "needs": [
+   "Điện",
+   "Nước",
+   "Tài chính"
+  ],
+  "watch": [
+   "Mùa bão",
+   "Hỗ trợ liên bang"
+  ]
+ }
+}

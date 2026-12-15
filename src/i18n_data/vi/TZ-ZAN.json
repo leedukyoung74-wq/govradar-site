@@ -1,0 +1,95 @@
+{
+ "_wmm_pin": {
+  "iso": "TZ-ZAN",
+  "updated": "2026-11-14",
+  "en": {
+   "summary": "An autonomous island region within Tanzania. President Mwinyi's government makes the blue economy (marine, tourism, fisheries) its growth engine and set a record budget for 2026/27.",
+   "leader": "President Hussein Mwinyi",
+   "status": {
+    "capital": "Zanzibar City",
+    "established": "1964 union with Tanganyika",
+    "law": "Constitution of Zanzibar (1984) and the Union constitution",
+    "government": "Presidential — the President of Zanzibar heads the Revolutionary Government",
+    "powers": [
+     "Part of budget and taxation",
+     "Tourism, fisheries, marine economy",
+     "Education and health"
+    ],
+    "reserved": [
+     "Foreign affairs",
+     "Defence",
+     "Currency"
+    ],
+    "next": "Delivery of the 2026/27 budget (blue economy, deep-sea vessels, oil and gas)"
+   },
+   "agenda": [
+    "Blue economy — deep-sea fleet, fish processing, ocean protection",
+    "Oil and gas exploration",
+    "Upmarket tourism and infrastructure"
+   ],
+   "biz": [
+    {
+     "title": "Fish cold chain and processing"
+    },
+    {
+     "title": "Smart tourism management and digital payments"
+    }
+   ],
+   "needs": [
+    "Fish processing and storage",
+    "Ocean monitoring",
+    "Power and water"
+   ],
+   "watch": [
+    "Budget execution",
+    "Oil and gas exploration results"
+   ]
+  },
+  "source_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+  "source_blob": "57a99b61dd3cf7734c31c27e18581460caca72e7",
+  "scope": "TRANSLATION_OF_EXISTING_BRIEF_NOT_NEW_RESEARCH"
+ },
+ "translation": {
+  "summary": "Vùng đảo tự trị thuộc Tanzania. Chính quyền của Tổng thống Mwinyi lấy kinh tế xanh dương (biển, du lịch, thủy sản) làm động lực tăng trưởng và lập ngân sách kỷ lục cho năm 2026/27.",
+  "leader": "Tổng thống Hussein Mwinyi",
+  "status": {
+   "capital": "Zanzibar City",
+   "established": "Liên hiệp với Tanganyika năm 1964",
+   "law": "Hiến pháp Zanzibar (1984) và Hiến pháp Liên hiệp",
+   "government": "Chế độ tổng thống: Tổng thống Zanzibar đứng đầu Chính phủ Cách mạng",
+   "powers": [
+    "Một phần ngân sách và thuế",
+    "Du lịch, thủy sản, kinh tế biển",
+    "Giáo dục và y tế"
+   ],
+   "reserved": [
+    "Đối ngoại",
+    "Quốc phòng",
+    "Tiền tệ"
+   ],
+   "next": "Thực hiện ngân sách 2026/27 (kinh tế xanh dương, tàu biển xa bờ, dầu khí)"
+  },
+  "agenda": [
+   "Kinh tế xanh dương — đội tàu xa bờ, chế biến cá, bảo vệ đại dương",
+   "Thăm dò dầu khí",
+   "Du lịch cao cấp và cơ sở hạ tầng"
+  ],
+  "biz": [
+   {
+    "title": "Chuỗi lạnh và chế biến cá"
+   },
+   {
+    "title": "Quản lý du lịch thông minh và thanh toán số"
+   }
+  ],
+  "needs": [
+   "Chế biến và bảo quản cá",
+   "Quan trắc đại dương",
+   "Điện và nước"
+  ],
+  "watch": [
+   "Thực hiện ngân sách",
+   "Kết quả thăm dò dầu khí"
+  ]
+ }
+}

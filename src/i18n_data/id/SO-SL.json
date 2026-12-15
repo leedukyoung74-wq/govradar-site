@@ -1,0 +1,87 @@
+{
+ "_wmm_pin": {
+  "iso": "SO-SL",
+  "updated": "2026-11-14",
+  "en": {
+   "summary": "A de facto independent region in northern Somalia. After Israel's recognition, President Irro visited the US offering Berbera port and minerals cooperation in exchange for recognition. Somalia's federal government rejects it.",
+   "leader": "President Abdirahman Irro",
+   "status": {
+    "capital": "Hargeisa",
+    "established": "Declared independence in 1991 (not recognised by Somalia)",
+    "law": "Constitution of Somaliland (2001)",
+    "government": "Presidential",
+    "powers": [
+     "De facto all areas (limited recognition)"
+    ],
+    "reserved": [
+     "Most international recognition lacking"
+    ],
+    "next": "US recognition bid — Berbera port and minerals offer"
+   },
+   "agenda": [
+    "International recognition (US first)",
+    "Berbera port and corridor",
+    "Minerals cooperation"
+   ],
+   "biz": [
+    {
+     "title": "Port logistics and customs systems"
+    },
+    {
+     "title": "Solar and small power"
+    }
+   ],
+   "needs": [
+    "Infrastructure",
+    "Power",
+    "Investment law"
+   ],
+   "watch": [
+    "Outcome of recognition diplomacy",
+    "Conflict with Somalia"
+   ]
+  },
+  "source_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+  "source_blob": "71167712e68358771c533af135c8476f0b71b5d7",
+  "scope": "TRANSLATION_OF_EXISTING_BRIEF_NOT_NEW_RESEARCH"
+ },
+ "translation": {
+  "summary": "Wilayah yang merdeka secara de facto di Somalia utara. Setelah pengakuan Israel, Presiden Irro mengunjungi Amerika Serikat dan menawarkan kerja sama pelabuhan Berbera dan mineral sebagai imbalan atas pengakuan. Pemerintah federal Somalia menolaknya.",
+  "leader": "Presiden Abdirahman Irro",
+  "status": {
+   "capital": "Hargeisa",
+   "established": "Mendeklarasikan kemerdekaan pada 1991 (tidak diakui Somalia)",
+   "law": "Konstitusi Somaliland (2001)",
+   "government": "Sistem presidensial",
+   "powers": [
+    "Secara de facto semua bidang (pengakuan terbatas)"
+   ],
+   "reserved": [
+    "Belum memperoleh sebagian besar pengakuan internasional"
+   ],
+   "next": "Upaya memperoleh pengakuan AS — tawaran pelabuhan Berbera dan mineral"
+  },
+  "agenda": [
+   "Pengakuan internasional (AS diprioritaskan)",
+   "Pelabuhan dan koridor Berbera",
+   "Kerja sama mineral"
+  ],
+  "biz": [
+   {
+    "title": "Logistik pelabuhan dan sistem kepabeanan"
+   },
+   {
+    "title": "Energi surya dan pembangkitan listrik skala kecil"
+   }
+  ],
+  "needs": [
+   "Infrastruktur",
+   "Listrik",
+   "Undang-undang investasi"
+  ],
+  "watch": [
+   "Hasil diplomasi pengakuan",
+   "Konflik dengan Somalia"
+  ]
+ }
+}

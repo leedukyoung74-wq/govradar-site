@@ -1,0 +1,93 @@
+{
+ "_wmm_pin": {
+  "iso": "US-PR",
+  "updated": "2026-11-14",
+  "en": {
+   "summary": "A US territory. Governor González-Colón has promised to end power and water shortages, and the US Department of Energy keeps issuing reliability orders.",
+   "leader": "Governor Jenniffer González-Colón",
+   "status": {
+    "capital": "San Juan",
+    "established": "Commonwealth since 1952",
+    "law": "Constitution of Puerto Rico and federal law (PROMESA)",
+    "government": "Governor and Legislative Assembly; federal oversight board",
+    "powers": [
+     "Local administration, some taxes"
+    ],
+    "reserved": [
+     "Defence",
+     "Foreign affairs",
+     "Currency",
+     "Finance (oversight board)"
+    ],
+    "next": "Grid stabilisation and oversight board"
+   },
+   "agenda": [
+    "Stabilise the grid",
+    "Improve water supply",
+    "Restore finances (PROMESA)"
+   ],
+   "biz": [
+    {
+     "title": "Storage, small generation, microgrids"
+    },
+    {
+     "title": "Water leakage management"
+    }
+   ],
+   "needs": [
+    "Power",
+    "Water",
+    "Finance"
+   ],
+   "watch": [
+    "Hurricane season",
+    "Federal support"
+   ]
+  },
+  "source_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+  "source_blob": "7a11e1c376a7f207c20986f5b97bca85dec15953",
+  "scope": "TRANSLATION_OF_EXISTING_BRIEF_NOT_NEW_RESEARCH"
+ },
+ "translation": {
+  "summary": "إقليم تابع للولايات المتحدة. تعهدت الحاكمة غونزاليس كولون بإنهاء نقص الكهرباء والمياه، وتواصل وزارة الطاقة الأمريكية إصدار أوامر لضمان موثوقية الإمدادات.",
+  "leader": "الحاكمة جينيفر غونزاليس كولون",
+  "status": {
+   "capital": "San Juan",
+   "established": "كومنولث منذ عام 1952",
+   "law": "دستور بورتوريكو والقانون الاتحادي (PROMESA)",
+   "government": "الحاكمة والمجلس التشريعي؛ مجلس رقابة اتحادي",
+   "powers": [
+    "الإدارة المحلية وبعض الضرائب"
+   ],
+   "reserved": [
+    "الدفاع",
+    "الشؤون الخارجية",
+    "العملة",
+    "المالية (مجلس الرقابة)"
+   ],
+   "next": "استقرار شبكة الكهرباء ومجلس الرقابة"
+  },
+  "agenda": [
+   "تحقيق استقرار شبكة الكهرباء",
+   "تحسين إمدادات المياه",
+   "إصلاح المالية العامة (PROMESA)"
+  ],
+  "biz": [
+   {
+    "title": "التخزين والتوليد على نطاق صغير والشبكات المصغرة"
+   },
+   {
+    "title": "إدارة تسرب المياه"
+   }
+  ],
+  "needs": [
+   "الكهرباء",
+   "المياه",
+   "المالية"
+  ],
+  "watch": [
+   "موسم الأعاصير",
+   "الدعم الاتحادي"
+  ]
+ }
+}

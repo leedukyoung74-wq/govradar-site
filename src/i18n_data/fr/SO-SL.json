@@ -1,0 +1,87 @@
+{
+ "_wmm_pin": {
+  "iso": "SO-SL",
+  "updated": "2026-11-14",
+  "en": {
+   "summary": "A de facto independent region in northern Somalia. After Israel's recognition, President Irro visited the US offering Berbera port and minerals cooperation in exchange for recognition. Somalia's federal government rejects it.",
+   "leader": "President Abdirahman Irro",
+   "status": {
+    "capital": "Hargeisa",
+    "established": "Declared independence in 1991 (not recognised by Somalia)",
+    "law": "Constitution of Somaliland (2001)",
+    "government": "Presidential",
+    "powers": [
+     "De facto all areas (limited recognition)"
+    ],
+    "reserved": [
+     "Most international recognition lacking"
+    ],
+    "next": "US recognition bid — Berbera port and minerals offer"
+   },
+   "agenda": [
+    "International recognition (US first)",
+    "Berbera port and corridor",
+    "Minerals cooperation"
+   ],
+   "biz": [
+    {
+     "title": "Port logistics and customs systems"
+    },
+    {
+     "title": "Solar and small power"
+    }
+   ],
+   "needs": [
+    "Infrastructure",
+    "Power",
+    "Investment law"
+   ],
+   "watch": [
+    "Outcome of recognition diplomacy",
+    "Conflict with Somalia"
+   ]
+  },
+  "source_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+  "source_blob": "71167712e68358771c533af135c8476f0b71b5d7",
+  "scope": "TRANSLATION_OF_EXISTING_BRIEF_NOT_NEW_RESEARCH"
+ },
+ "translation": {
+  "summary": "Région indépendante de fait du nord de la Somalie. Après la reconnaissance par Israël, le président Irro s’est rendu aux États-Unis et a proposé une coopération concernant le port de Berbera et les minerais en échange d’une reconnaissance. Le gouvernement fédéral somalien la rejette.",
+  "leader": "Président Abdirahman Irro",
+  "status": {
+   "capital": "Hargeisa",
+   "established": "Indépendance proclamée en 1991 (non reconnue par la Somalie)",
+   "law": "Constitution du Somaliland (2001)",
+   "government": "Régime présidentiel",
+   "powers": [
+    "De fait, tous les domaines (reconnaissance limitée)"
+   ],
+   "reserved": [
+    "Absence de la majeure partie de la reconnaissance internationale"
+   ],
+   "next": "Demande de reconnaissance américaine : offre concernant le port de Berbera et les minerais"
+  },
+  "agenda": [
+   "Reconnaissance internationale (États-Unis en priorité)",
+   "Port et corridor de Berbera",
+   "Coopération dans le domaine des minerais"
+  ],
+  "biz": [
+   {
+    "title": "Logistique portuaire et systèmes douaniers"
+   },
+   {
+    "title": "Énergie solaire et petite production électrique"
+   }
+  ],
+  "needs": [
+   "Infrastructures",
+   "Électricité",
+   "Législation sur l’investissement"
+  ],
+  "watch": [
+   "Résultat de la diplomatie de reconnaissance",
+   "Conflit avec la Somalie"
+  ]
+ }
+}

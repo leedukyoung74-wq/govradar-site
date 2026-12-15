@@ -1,0 +1,87 @@
+{
+ "_wmm_pin": {
+  "iso": "PT-30",
+  "updated": "2026-11-14",
+  "en": {
+   "summary": "A Portuguese autonomous region in the Atlantic. The 2026 budget, centred on tax relief, passed and tourism-led growth continues; over €300m of national support was confirmed.",
+   "leader": "President of the Regional Government Miguel Albuquerque",
+   "status": {
+    "capital": "Funchal",
+    "established": "1976 Portuguese constitution",
+    "law": "Political-Administrative Statute of Madeira",
+    "government": "Regional government and Legislative Assembly",
+    "powers": [
+     "Regional budget, some taxes",
+     "Tourism, education, health"
+    ],
+    "reserved": [
+     "Defence",
+     "Foreign affairs",
+     "Currency"
+    ],
+    "next": "Corporate tax cut plan and €300m+ national support"
+   },
+   "agenda": [
+    "Tax relief (€222m)",
+    "Lower corporate tax",
+    "More renewables"
+   ],
+   "biz": [
+    {
+     "title": "Island renewables and storage"
+    }
+   ],
+   "needs": [
+    "Housing",
+    "Transport",
+    "Spreading tourism"
+   ],
+   "watch": [
+    "Political stability",
+    "Tourism demand"
+   ]
+  },
+  "source_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+  "source_blob": "6868a4cf11aed716e7c9d0e171f546da30d983fb",
+  "scope": "TRANSLATION_OF_EXISTING_BRIEF_NOT_NEW_RESEARCH"
+ },
+ "translation": {
+  "summary": "Vùng tự trị của Bồ Đào Nha ở Đại Tây Dương. Ngân sách 2026 tập trung giảm thuế đã được thông qua và tăng trưởng do du lịch thúc đẩy tiếp tục; hỗ trợ từ trung ương trên 300 triệu euro đã được xác nhận.",
+  "leader": "Chủ tịch Chính quyền vùng Miguel Albuquerque",
+  "status": {
+   "capital": "Funchal",
+   "established": "Hiến pháp Bồ Đào Nha năm 1976",
+   "law": "Quy chế chính trị và hành chính Madeira",
+   "government": "Chính quyền vùng và Hội đồng lập pháp",
+   "powers": [
+    "Ngân sách vùng, một số loại thuế",
+    "Du lịch, giáo dục, y tế"
+   ],
+   "reserved": [
+    "Quốc phòng",
+    "Đối ngoại",
+    "Tiền tệ"
+   ],
+   "next": "Kế hoạch giảm thuế doanh nghiệp và hỗ trợ trung ương trên 300 triệu euro"
+  },
+  "agenda": [
+   "Giảm thuế (222 triệu euro)",
+   "Hạ thuế doanh nghiệp",
+   "Tăng năng lượng tái tạo"
+  ],
+  "biz": [
+   {
+    "title": "Năng lượng tái tạo và lưu trữ điện trên đảo"
+   }
+  ],
+  "needs": [
+   "Nhà ở",
+   "Giao thông",
+   "Phân bổ luồng khách du lịch"
+  ],
+  "watch": [
+   "Ổn định chính trị",
+   "Nhu cầu du lịch"
+  ]
+ }
+}

@@ -1,0 +1,95 @@
+{
+ "_wmm_pin": {
+  "iso": "TZ-ZAN",
+  "updated": "2026-11-14",
+  "en": {
+   "summary": "An autonomous island region within Tanzania. President Mwinyi's government makes the blue economy (marine, tourism, fisheries) its growth engine and set a record budget for 2026/27.",
+   "leader": "President Hussein Mwinyi",
+   "status": {
+    "capital": "Zanzibar City",
+    "established": "1964 union with Tanganyika",
+    "law": "Constitution of Zanzibar (1984) and the Union constitution",
+    "government": "Presidential — the President of Zanzibar heads the Revolutionary Government",
+    "powers": [
+     "Part of budget and taxation",
+     "Tourism, fisheries, marine economy",
+     "Education and health"
+    ],
+    "reserved": [
+     "Foreign affairs",
+     "Defence",
+     "Currency"
+    ],
+    "next": "Delivery of the 2026/27 budget (blue economy, deep-sea vessels, oil and gas)"
+   },
+   "agenda": [
+    "Blue economy — deep-sea fleet, fish processing, ocean protection",
+    "Oil and gas exploration",
+    "Upmarket tourism and infrastructure"
+   ],
+   "biz": [
+    {
+     "title": "Fish cold chain and processing"
+    },
+    {
+     "title": "Smart tourism management and digital payments"
+    }
+   ],
+   "needs": [
+    "Fish processing and storage",
+    "Ocean monitoring",
+    "Power and water"
+   ],
+   "watch": [
+    "Budget execution",
+    "Oil and gas exploration results"
+   ]
+  },
+  "source_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+  "source_blob": "57a99b61dd3cf7734c31c27e18581460caca72e7",
+  "scope": "TRANSLATION_OF_EXISTING_BRIEF_NOT_NEW_RESEARCH"
+ },
+ "translation": {
+  "summary": "إقليم جزري يتمتع بالحكم الذاتي ضمن تنزانيا. تجعل حكومة الرئيس مويني الاقتصاد الأزرق (الأنشطة البحرية والسياحة ومصايد الأسماك) محركاً للنمو، ووضعت ميزانية قياسية لعام 2026/27.",
+  "leader": "الرئيس حسين مويني",
+  "status": {
+   "capital": "Zanzibar City",
+   "established": "الاتحاد مع تنجانيقا عام 1964",
+   "law": "دستور زنجبار (1984) ودستور الاتحاد",
+   "government": "نظام رئاسي: يرأس رئيس زنجبار الحكومة الثورية",
+   "powers": [
+    "جزء من الميزانية والضرائب",
+    "السياحة ومصايد الأسماك والاقتصاد البحري",
+    "التعليم والصحة"
+   ],
+   "reserved": [
+    "الشؤون الخارجية",
+    "الدفاع",
+    "العملة"
+   ],
+   "next": "تنفيذ ميزانية 2026/27 (الاقتصاد الأزرق وسفن أعالي البحار والنفط والغاز)"
+  },
+  "agenda": [
+   "الاقتصاد الأزرق: أسطول أعالي البحار ومعالجة الأسماك وحماية المحيطات",
+   "استكشاف النفط والغاز",
+   "السياحة الراقية والبنية التحتية"
+  ],
+  "biz": [
+   {
+    "title": "سلسلة تبريد الأسماك ومعالجتها"
+   },
+   {
+    "title": "إدارة السياحة الذكية والمدفوعات الرقمية"
+   }
+  ],
+  "needs": [
+   "معالجة الأسماك وتخزينها",
+   "رصد المحيطات",
+   "الكهرباء والمياه"
+  ],
+  "watch": [
+   "تنفيذ الميزانية",
+   "نتائج استكشاف النفط والغاز"
+  ]
+ }
+}

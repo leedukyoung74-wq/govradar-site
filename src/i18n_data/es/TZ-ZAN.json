@@ -1,0 +1,95 @@
+{
+ "_wmm_pin": {
+  "iso": "TZ-ZAN",
+  "updated": "2026-11-14",
+  "en": {
+   "summary": "An autonomous island region within Tanzania. President Mwinyi's government makes the blue economy (marine, tourism, fisheries) its growth engine and set a record budget for 2026/27.",
+   "leader": "President Hussein Mwinyi",
+   "status": {
+    "capital": "Zanzibar City",
+    "established": "1964 union with Tanganyika",
+    "law": "Constitution of Zanzibar (1984) and the Union constitution",
+    "government": "Presidential — the President of Zanzibar heads the Revolutionary Government",
+    "powers": [
+     "Part of budget and taxation",
+     "Tourism, fisheries, marine economy",
+     "Education and health"
+    ],
+    "reserved": [
+     "Foreign affairs",
+     "Defence",
+     "Currency"
+    ],
+    "next": "Delivery of the 2026/27 budget (blue economy, deep-sea vessels, oil and gas)"
+   },
+   "agenda": [
+    "Blue economy — deep-sea fleet, fish processing, ocean protection",
+    "Oil and gas exploration",
+    "Upmarket tourism and infrastructure"
+   ],
+   "biz": [
+    {
+     "title": "Fish cold chain and processing"
+    },
+    {
+     "title": "Smart tourism management and digital payments"
+    }
+   ],
+   "needs": [
+    "Fish processing and storage",
+    "Ocean monitoring",
+    "Power and water"
+   ],
+   "watch": [
+    "Budget execution",
+    "Oil and gas exploration results"
+   ]
+  },
+  "source_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+  "source_blob": "57a99b61dd3cf7734c31c27e18581460caca72e7",
+  "scope": "TRANSLATION_OF_EXISTING_BRIEF_NOT_NEW_RESEARCH"
+ },
+ "translation": {
+  "summary": "Región insular autónoma de Tanzania. El gobierno del presidente Mwinyi convierte la economía azul (actividades marítimas, turismo y pesca) en motor de crecimiento y estableció un presupuesto récord para 2026/27.",
+  "leader": "Presidente Hussein Mwinyi",
+  "status": {
+   "capital": "Zanzibar City",
+   "established": "Unión con Tanganica en 1964",
+   "law": "Constitución de Zanzíbar (1984) y Constitución de la Unión",
+   "government": "Sistema presidencial: el presidente de Zanzíbar dirige el Gobierno Revolucionario",
+   "powers": [
+    "Parte del presupuesto y la fiscalidad",
+    "Turismo, pesca y economía marítima",
+    "Educación y sanidad"
+   ],
+   "reserved": [
+    "Asuntos exteriores",
+    "Defensa",
+    "Moneda"
+   ],
+   "next": "Ejecución del presupuesto 2026/27 (economía azul, buques de altura, petróleo y gas)"
+  },
+  "agenda": [
+   "Economía azul: flota de altura, procesamiento de pescado y protección oceánica",
+   "Exploración de petróleo y gas",
+   "Turismo de alta gama e infraestructura"
+  ],
+  "biz": [
+   {
+    "title": "Cadena de frío y procesamiento de pescado"
+   },
+   {
+    "title": "Gestión turística inteligente y pagos digitales"
+   }
+  ],
+  "needs": [
+   "Procesamiento y almacenamiento de pescado",
+   "Vigilancia oceánica",
+   "Electricidad y agua"
+  ],
+  "watch": [
+   "Ejecución presupuestaria",
+   "Resultados de la exploración de petróleo y gas"
+  ]
+ }
+}

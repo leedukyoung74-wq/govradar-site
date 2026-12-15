@@ -1,0 +1,95 @@
+{
+ "_wmm_pin": {
+  "iso": "TZ-ZAN",
+  "updated": "2026-11-14",
+  "en": {
+   "summary": "An autonomous island region within Tanzania. President Mwinyi's government makes the blue economy (marine, tourism, fisheries) its growth engine and set a record budget for 2026/27.",
+   "leader": "President Hussein Mwinyi",
+   "status": {
+    "capital": "Zanzibar City",
+    "established": "1964 union with Tanganyika",
+    "law": "Constitution of Zanzibar (1984) and the Union constitution",
+    "government": "Presidential — the President of Zanzibar heads the Revolutionary Government",
+    "powers": [
+     "Part of budget and taxation",
+     "Tourism, fisheries, marine economy",
+     "Education and health"
+    ],
+    "reserved": [
+     "Foreign affairs",
+     "Defence",
+     "Currency"
+    ],
+    "next": "Delivery of the 2026/27 budget (blue economy, deep-sea vessels, oil and gas)"
+   },
+   "agenda": [
+    "Blue economy — deep-sea fleet, fish processing, ocean protection",
+    "Oil and gas exploration",
+    "Upmarket tourism and infrastructure"
+   ],
+   "biz": [
+    {
+     "title": "Fish cold chain and processing"
+    },
+    {
+     "title": "Smart tourism management and digital payments"
+    }
+   ],
+   "needs": [
+    "Fish processing and storage",
+    "Ocean monitoring",
+    "Power and water"
+   ],
+   "watch": [
+    "Budget execution",
+    "Oil and gas exploration results"
+   ]
+  },
+  "source_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+  "source_blob": "57a99b61dd3cf7734c31c27e18581460caca72e7",
+  "scope": "TRANSLATION_OF_EXISTING_BRIEF_NOT_NEW_RESEARCH"
+ },
+ "translation": {
+  "summary": "Wilayah kepulauan otonom dalam Tanzania. Pemerintahan Presiden Mwinyi menjadikan ekonomi biru (kelautan, pariwisata, perikanan) sebagai penggerak pertumbuhan dan menetapkan anggaran rekor untuk 2026/27.",
+  "leader": "Presiden Hussein Mwinyi",
+  "status": {
+   "capital": "Zanzibar City",
+   "established": "Penyatuan dengan Tanganyika pada 1964",
+   "law": "Konstitusi Zanzibar (1984) dan Konstitusi Persatuan",
+   "government": "Sistem presidensial: Presiden Zanzibar memimpin Pemerintah Revolusioner",
+   "powers": [
+    "Sebagian anggaran dan perpajakan",
+    "Pariwisata, perikanan, ekonomi kelautan",
+    "Pendidikan dan kesehatan"
+   ],
+   "reserved": [
+    "Urusan luar negeri",
+    "Pertahanan",
+    "Mata uang"
+   ],
+   "next": "Pelaksanaan anggaran 2026/27 (ekonomi biru, kapal laut dalam, minyak dan gas)"
+  },
+  "agenda": [
+   "Ekonomi biru — armada laut lepas, pengolahan ikan, perlindungan laut",
+   "Eksplorasi minyak dan gas",
+   "Pariwisata kelas atas dan infrastruktur"
+  ],
+  "biz": [
+   {
+    "title": "Rantai dingin dan pengolahan ikan"
+   },
+   {
+    "title": "Pengelolaan pariwisata cerdas dan pembayaran digital"
+   }
+  ],
+  "needs": [
+   "Pengolahan dan penyimpanan ikan",
+   "Pemantauan laut",
+   "Listrik dan air"
+  ],
+  "watch": [
+   "Pelaksanaan anggaran",
+   "Hasil eksplorasi minyak dan gas"
+  ]
+ }
+}

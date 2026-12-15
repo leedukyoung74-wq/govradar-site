@@ -1,0 +1,93 @@
+{
+ "_wmm_pin": {
+  "iso": "US-PR",
+  "updated": "2026-11-14",
+  "en": {
+   "summary": "A US territory. Governor González-Colón has promised to end power and water shortages, and the US Department of Energy keeps issuing reliability orders.",
+   "leader": "Governor Jenniffer González-Colón",
+   "status": {
+    "capital": "San Juan",
+    "established": "Commonwealth since 1952",
+    "law": "Constitution of Puerto Rico and federal law (PROMESA)",
+    "government": "Governor and Legislative Assembly; federal oversight board",
+    "powers": [
+     "Local administration, some taxes"
+    ],
+    "reserved": [
+     "Defence",
+     "Foreign affairs",
+     "Currency",
+     "Finance (oversight board)"
+    ],
+    "next": "Grid stabilisation and oversight board"
+   },
+   "agenda": [
+    "Stabilise the grid",
+    "Improve water supply",
+    "Restore finances (PROMESA)"
+   ],
+   "biz": [
+    {
+     "title": "Storage, small generation, microgrids"
+    },
+    {
+     "title": "Water leakage management"
+    }
+   ],
+   "needs": [
+    "Power",
+    "Water",
+    "Finance"
+   ],
+   "watch": [
+    "Hurricane season",
+    "Federal support"
+   ]
+  },
+  "source_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+  "source_blob": "7a11e1c376a7f207c20986f5b97bca85dec15953",
+  "scope": "TRANSLATION_OF_EXISTING_BRIEF_NOT_NEW_RESEARCH"
+ },
+ "translation": {
+  "summary": "Territorio de Estados Unidos. La gobernadora González-Colón ha prometido acabar con la escasez de electricidad y agua, y el Departamento de Energía estadounidense sigue emitiendo órdenes para garantizar la fiabilidad del suministro.",
+  "leader": "Gobernadora Jenniffer González-Colón",
+  "status": {
+   "capital": "San Juan",
+   "established": "Estado Libre Asociado desde 1952",
+   "law": "Constitución de Puerto Rico y legislación federal (PROMESA)",
+   "government": "Gobernadora y Asamblea Legislativa; junta federal de supervisión",
+   "powers": [
+    "Administración local y algunos impuestos"
+   ],
+   "reserved": [
+    "Defensa",
+    "Asuntos exteriores",
+    "Moneda",
+    "Finanzas (junta de supervisión)"
+   ],
+   "next": "Estabilización de la red eléctrica y junta de supervisión"
+  },
+  "agenda": [
+   "Estabilizar la red eléctrica",
+   "Mejorar el abastecimiento de agua",
+   "Sanear las finanzas (PROMESA)"
+  ],
+  "biz": [
+   {
+    "title": "Almacenamiento, pequeña generación y microrredes"
+   },
+   {
+    "title": "Gestión de fugas de agua"
+   }
+  ],
+  "needs": [
+   "Electricidad",
+   "Agua",
+   "Finanzas"
+  ],
+  "watch": [
+   "Temporada de huracanes",
+   "Apoyo federal"
+  ]
+ }
+}

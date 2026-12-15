@@ -1,0 +1,87 @@
+{
+ "_wmm_pin": {
+  "iso": "PT-30",
+  "updated": "2026-11-14",
+  "en": {
+   "summary": "A Portuguese autonomous region in the Atlantic. The 2026 budget, centred on tax relief, passed and tourism-led growth continues; over €300m of national support was confirmed.",
+   "leader": "President of the Regional Government Miguel Albuquerque",
+   "status": {
+    "capital": "Funchal",
+    "established": "1976 Portuguese constitution",
+    "law": "Political-Administrative Statute of Madeira",
+    "government": "Regional government and Legislative Assembly",
+    "powers": [
+     "Regional budget, some taxes",
+     "Tourism, education, health"
+    ],
+    "reserved": [
+     "Defence",
+     "Foreign affairs",
+     "Currency"
+    ],
+    "next": "Corporate tax cut plan and €300m+ national support"
+   },
+   "agenda": [
+    "Tax relief (€222m)",
+    "Lower corporate tax",
+    "More renewables"
+   ],
+   "biz": [
+    {
+     "title": "Island renewables and storage"
+    }
+   ],
+   "needs": [
+    "Housing",
+    "Transport",
+    "Spreading tourism"
+   ],
+   "watch": [
+    "Political stability",
+    "Tourism demand"
+   ]
+  },
+  "source_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+  "source_blob": "6868a4cf11aed716e7c9d0e171f546da30d983fb",
+  "scope": "TRANSLATION_OF_EXISTING_BRIEF_NOT_NEW_RESEARCH"
+ },
+ "translation": {
+  "summary": "Région autonome portugaise de l’Atlantique. Le budget 2026, axé sur les allégements fiscaux, a été adopté et la croissance portée par le tourisme se poursuit ; un soutien national de plus de 300 millions d’euros a été confirmé.",
+  "leader": "Président du gouvernement régional Miguel Albuquerque",
+  "status": {
+   "capital": "Funchal",
+   "established": "Constitution portugaise de 1976",
+   "law": "Statut politico-administratif de Madère",
+   "government": "Gouvernement régional et assemblée législative",
+   "powers": [
+    "Budget régional et certains impôts",
+    "Tourisme, éducation et santé"
+   ],
+   "reserved": [
+    "Défense",
+    "Affaires étrangères",
+    "Monnaie"
+   ],
+   "next": "Projet de baisse de l’impôt sur les sociétés et soutien national de plus de 300 millions d’euros"
+  },
+  "agenda": [
+   "Allégements fiscaux (222 millions d’euros)",
+   "Réduire l’impôt sur les sociétés",
+   "Développer les énergies renouvelables"
+  ],
+  "biz": [
+   {
+    "title": "Énergies renouvelables et stockage insulaires"
+   }
+  ],
+  "needs": [
+   "Logement",
+   "Transports",
+   "Répartition des flux touristiques"
+  ],
+  "watch": [
+   "Stabilité politique",
+   "Demande touristique"
+  ]
+ }
+}

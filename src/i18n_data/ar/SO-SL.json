@@ -1,0 +1,87 @@
+{
+ "_wmm_pin": {
+  "iso": "SO-SL",
+  "updated": "2026-11-14",
+  "en": {
+   "summary": "A de facto independent region in northern Somalia. After Israel's recognition, President Irro visited the US offering Berbera port and minerals cooperation in exchange for recognition. Somalia's federal government rejects it.",
+   "leader": "President Abdirahman Irro",
+   "status": {
+    "capital": "Hargeisa",
+    "established": "Declared independence in 1991 (not recognised by Somalia)",
+    "law": "Constitution of Somaliland (2001)",
+    "government": "Presidential",
+    "powers": [
+     "De facto all areas (limited recognition)"
+    ],
+    "reserved": [
+     "Most international recognition lacking"
+    ],
+    "next": "US recognition bid — Berbera port and minerals offer"
+   },
+   "agenda": [
+    "International recognition (US first)",
+    "Berbera port and corridor",
+    "Minerals cooperation"
+   ],
+   "biz": [
+    {
+     "title": "Port logistics and customs systems"
+    },
+    {
+     "title": "Solar and small power"
+    }
+   ],
+   "needs": [
+    "Infrastructure",
+    "Power",
+    "Investment law"
+   ],
+   "watch": [
+    "Outcome of recognition diplomacy",
+    "Conflict with Somalia"
+   ]
+  },
+  "source_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+  "source_blob": "71167712e68358771c533af135c8476f0b71b5d7",
+  "scope": "TRANSLATION_OF_EXISTING_BRIEF_NOT_NEW_RESEARCH"
+ },
+ "translation": {
+  "summary": "إقليم مستقل بحكم الأمر الواقع في شمال الصومال. بعد اعتراف إسرائيل به، زار الرئيس عرو الولايات المتحدة وعرض التعاون بشأن ميناء بربرة والمعادن مقابل الاعتراف. وترفض الحكومة الاتحادية الصومالية ذلك.",
+  "leader": "الرئيس عبد الرحمن عرو",
+  "status": {
+   "capital": "Hargeisa",
+   "established": "أعلن الاستقلال عام 1991 (لا يعترف به الصومال)",
+   "law": "دستور أرض الصومال (2001)",
+   "government": "نظام رئاسي",
+   "powers": [
+    "جميع المجالات بحكم الأمر الواقع (اعتراف محدود)"
+   ],
+   "reserved": [
+    "يفتقر إلى معظم الاعتراف الدولي"
+   ],
+   "next": "مسعى الاعتراف الأمريكي: عرض بشأن ميناء بربرة والمعادن"
+  },
+  "agenda": [
+   "الاعتراف الدولي (الولايات المتحدة أولاً)",
+   "ميناء بربرة والممر المرتبط به",
+   "التعاون في المعادن"
+  ],
+  "biz": [
+   {
+    "title": "لوجستيات الموانئ وأنظمة الجمارك"
+   },
+   {
+    "title": "الطاقة الشمسية وتوليد الكهرباء على نطاق صغير"
+   }
+  ],
+  "needs": [
+   "البنية التحتية",
+   "الكهرباء",
+   "قانون الاستثمار"
+  ],
+  "watch": [
+   "نتائج دبلوماسية الاعتراف",
+   "النزاع مع الصومال"
+  ]
+ }
+}
