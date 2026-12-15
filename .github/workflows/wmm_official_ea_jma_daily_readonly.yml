@@ -1,4 +1,4 @@
-name: WMM published country snapshot audit (READ ONLY)
+name: WMM country queue and publication guard (OFFLINE ONLY)
 on:
   push:
     branches: ['cr13-regional-live-probe-20261216']
@@ -13,76 +13,36 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: c1d4b61a2621cf148af4fe37bd68ba32b6193ee4
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Execute queue and publication protection tests
+        run: |
+          set -e
+          python3 -m unittest discover -s tests -p 'test_todo_full_queue.py' -v
+          python3 -m unittest discover -s tests -p 'test_country_overlay_transaction.py' -v
+          python3 -m unittest discover -s tests -p 'test_publish_export_preflight.py' -v
+          python3 -m unittest discover -s tests -p 'test_country_release_parity.py' -v
+          bash -n tools/publish_cf.sh
+      - uses: actions/checkout@v4
+        with:
           ref: 1f9b60989f37fc0a38a3a0239c2f2f60711ce23d
-          path: current
+          path: snapshot
           persist-credentials: false
           sparse-checkout: |
             public/data
-            public/ko
-            public/en
-            public/es
-            public/fr
-            public/ar
-            public/vi
-            public/id
-      - uses: actions/checkout@v4
-        with:
-          ref: ae5dd8be7af3de6fcc0283a8c803930ffa9d10d2
-          path: previous
-          persist-credentials: false
-          sparse-checkout: |
-            public/data/c
-      - name: Inspect all public records against queue, prior dates and language paths
+      - name: Run new queue builder on disposable public snapshot
         run: |
+          python3 tools/todo_list.py snapshot/public --require-complete
           python3 - <<'PY'
-          import json, datetime as dt, re
+          import json
           from pathlib import Path
-          from collections import Counter
-          today=dt.date(2026,12,16)
-          root=Path('current/public')
-          old=Path('previous/public/data/c')
-          queue=json.loads((root/'data/todo.json').read_text(encoding='utf-8'))
-          rows=queue['countries']+queue['regions']
-          assert len(queue['countries'])==193 and len(queue['regions'])==23
-          assert len({r['iso'] for r in rows})==216
-          issues={k:[] for k in ('missing_json','invalid_json','identity_mismatch','queue_date_mismatch','invalid_date','future_date','historical_date_rollback','missing_previous','missing_page','missing_language_payload','missing_summary','missing_sources')}
-          ages=Counter()
-          latest=None
-          def day(v):
-              if not isinstance(v,str) or not re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}',v): return None
-              try: return dt.date.fromisoformat(v)
-              except ValueError: return None
-          for row in rows:
-              iso=row['iso']
-              f=root/'data/c'/(iso+'.json')
-              if not f.is_file():
-                  issues['missing_json'].append(iso);continue
-              try:
-                  d=json.loads(f.read_text(encoding='utf-8'))
-                  assert isinstance(d,dict)
-              except (OSError,ValueError,AssertionError):
-                  issues['invalid_json'].append(iso);continue
-              if d.get('iso')!=iso: issues['identity_mismatch'].append(iso)
-              if d.get('updated')!=row.get('updated'): issues['queue_date_mismatch'].append(iso)
-              t=day(d.get('updated'))
-              if t is None: issues['invalid_date'].append(iso)
-              elif t>today: issues['future_date'].append(iso)
-              else:
-                  age=(today-t).days
-                  ages['0-14' if age<=14 else '15-30' if age<=30 else '31-45' if age<=45 else '46+']+=1
-                  latest=max(latest,t) if latest else t
-              prior=old/(iso+'.json')
-              if prior.is_file():
-                  p=day(json.loads(prior.read_text(encoding='utf-8')).get('updated'))
-                  if p and (not t or t<p):
-                      issues['historical_date_rollback'].append({'iso':iso,'old':p.isoformat(),'current':d.get('updated')})
-              else: issues['missing_previous'].append(iso)
-              if not d.get('summary'): issues['missing_summary'].append(iso)
-              if not d.get('sources'): issues['missing_sources'].append(iso)
-              for lang in ('ko','en','es','fr','ar','vi','id'):
-                  if not (root/lang/row['slug']/'index.html').is_file(): issues['missing_page'].append(iso+':'+lang)
-                  if lang=='en' and not d.get('en'): issues['missing_language_payload'].append(iso+':en')
-                  if lang not in ('ko','en') and not (d.get('i18n') or {}).get(lang): issues['missing_language_payload'].append(iso+':'+lang)
-          result={'scope':'PINNED_PUBLIC_GIT_SNAPSHOT_NOT_LIVE_HTTP_OR_FACT_QA','as_of':today.isoformat(),'queue_generated':queue['generated'],'records':len(rows),'age_bands':dict(ages),'latest':latest.isoformat() if latest else None,'issue_counts':{k:len(v) for k,v in issues.items()},'issues':issues,'production_writes':0,'private_data_access':False}
-          print('COUNTRY_SNAPSHOT_AUDIT '+json.dumps(result,ensure_ascii=False,sort_keys=True))
+          d=json.loads(Path('snapshot/public/data/todo.json').read_text())
+          assert d['queue_complete']
+          assert d['total_countries']==193 and d['total_regions']==23
+          assert d['missing_translation_payloads_by_language']=={'en':0,'es':21,'fr':21,'ar':21,'vi':21,'id':21}
+          assert d['translation_quality_verified'] is False
+          print('EXACT_PUBLIC_QUEUE_READBACK_PASS',json.dumps({k:d[k] for k in ('total_countries','total_regions','country_refresh_backlog','region_refresh_backlog','missing_translation_payloads_by_language','translation_quality_verified')}))
           PY
