@@ -1,0 +1,93 @@
+{
+ "_wmm_pin": {
+  "iso": "DK-FO",
+  "updated": "2026-11-14",
+  "en": {
+   "summary": "A self-governing territory within the Kingdom of Denmark. Beinir Johannesen was elected prime minister in April 2026. It runs a fisheries-based economy outside the EU.",
+   "leader": "Prime Minister Beinir Johannesen (elected 13 April 2026)",
+   "status": {
+    "capital": "Tórshavn",
+    "established": "Home Rule Act 1948; Takeover Act 2005",
+    "law": "Home Rule Act (1948) and Takeover Act (2005)",
+    "government": "Parliamentary — the Løgting elects the prime minister",
+    "powers": [
+     "Fisheries and marine resources",
+     "Tax, education",
+     "Outside the EU (own trade deals)"
+    ],
+    "reserved": [
+     "Some defence and foreign affairs (Denmark)",
+     "Currency"
+    ],
+    "next": "Delivery of the new government's programme (from April 2026)"
+   },
+   "agenda": [
+    "Fisheries and aquaculture competitiveness",
+    "Transport (subsea tunnels)",
+    "Renewable energy"
+   ],
+   "biz": [
+    {
+     "title": "Fish farm monitoring and automation"
+    },
+    {
+     "title": "Wind and storage"
+    }
+   ],
+   "needs": [
+    "Fish export markets",
+    "Renewables",
+    "Transport"
+   ],
+   "watch": [
+    "New government's policy direction",
+    "Fisheries deal with Russia"
+   ]
+  },
+  "source_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+  "source_blob": "895e95695cce576683e353567355075280155639",
+  "scope": "TRANSLATION_OF_EXISTING_BRIEF_NOT_NEW_RESEARCH"
+ },
+ "translation": {
+  "summary": "Territorio autónomo del Reino de Dinamarca. Beinir Johannesen fue elegido primer ministro en abril de 2026. Su economía se basa en la pesca y se encuentra fuera de la UE.",
+  "leader": "Primer ministro Beinir Johannesen (elegido el 13 de abril de 2026)",
+  "status": {
+   "capital": "Tórshavn",
+   "established": "Ley de autonomía de 1948; Ley de asunción de competencias de 2005",
+   "law": "Ley de autonomía (1948) y Ley de asunción de competencias (2005)",
+   "government": "Sistema parlamentario: el Løgting elige al primer ministro",
+   "powers": [
+    "Pesca y recursos marinos",
+    "Fiscalidad y educación",
+    "Fuera de la UE (acuerdos comerciales propios)"
+   ],
+   "reserved": [
+    "Parte de la defensa y los asuntos exteriores (Dinamarca)",
+    "Moneda"
+   ],
+   "next": "Ejecución del programa del nuevo gobierno (desde abril de 2026)"
+  },
+  "agenda": [
+   "Competitividad de la pesca y la acuicultura",
+   "Transporte (túneles submarinos)",
+   "Energías renovables"
+  ],
+  "biz": [
+   {
+    "title": "Supervisión y automatización de piscifactorías"
+   },
+   {
+    "title": "Energía eólica y almacenamiento"
+   }
+  ],
+  "needs": [
+   "Mercados de exportación de pescado",
+   "Energías renovables",
+   "Transporte"
+  ],
+  "watch": [
+   "Orientación política del nuevo gobierno",
+   "Acuerdo pesquero con Rusia"
+  ]
+ }
+}

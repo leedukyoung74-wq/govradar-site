@@ -1,0 +1,93 @@
+{
+ "_wmm_pin": {
+  "iso": "DK-FO",
+  "updated": "2026-11-14",
+  "en": {
+   "summary": "A self-governing territory within the Kingdom of Denmark. Beinir Johannesen was elected prime minister in April 2026. It runs a fisheries-based economy outside the EU.",
+   "leader": "Prime Minister Beinir Johannesen (elected 13 April 2026)",
+   "status": {
+    "capital": "Tórshavn",
+    "established": "Home Rule Act 1948; Takeover Act 2005",
+    "law": "Home Rule Act (1948) and Takeover Act (2005)",
+    "government": "Parliamentary — the Løgting elects the prime minister",
+    "powers": [
+     "Fisheries and marine resources",
+     "Tax, education",
+     "Outside the EU (own trade deals)"
+    ],
+    "reserved": [
+     "Some defence and foreign affairs (Denmark)",
+     "Currency"
+    ],
+    "next": "Delivery of the new government's programme (from April 2026)"
+   },
+   "agenda": [
+    "Fisheries and aquaculture competitiveness",
+    "Transport (subsea tunnels)",
+    "Renewable energy"
+   ],
+   "biz": [
+    {
+     "title": "Fish farm monitoring and automation"
+    },
+    {
+     "title": "Wind and storage"
+    }
+   ],
+   "needs": [
+    "Fish export markets",
+    "Renewables",
+    "Transport"
+   ],
+   "watch": [
+    "New government's policy direction",
+    "Fisheries deal with Russia"
+   ]
+  },
+  "source_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+  "source_blob": "895e95695cce576683e353567355075280155639",
+  "scope": "TRANSLATION_OF_EXISTING_BRIEF_NOT_NEW_RESEARCH"
+ },
+ "translation": {
+  "summary": "Territoire autonome du Royaume du Danemark. Beinir Johannesen a été élu Premier ministre en avril 2026. Son économie repose sur la pêche et il ne fait pas partie de l’Union européenne.",
+  "leader": "Premier ministre Beinir Johannesen (élu le 13 avril 2026)",
+  "status": {
+   "capital": "Tórshavn",
+   "established": "Loi sur l’autonomie de 1948 ; loi sur la prise en charge des compétences de 2005",
+   "law": "Loi sur l’autonomie (1948) et loi sur la prise en charge des compétences (2005)",
+   "government": "Régime parlementaire : le Løgting élit le Premier ministre",
+   "powers": [
+    "Pêche et ressources marines",
+    "Fiscalité et éducation",
+    "Hors de l’UE (accords commerciaux propres)"
+   ],
+   "reserved": [
+    "Une partie de la défense et des affaires étrangères (Danemark)",
+    "Monnaie"
+   ],
+   "next": "Mise en œuvre du programme du nouveau gouvernement (depuis avril 2026)"
+  },
+  "agenda": [
+   "Compétitivité de la pêche et de l’aquaculture",
+   "Transports (tunnels sous-marins)",
+   "Énergies renouvelables"
+  ],
+  "biz": [
+   {
+    "title": "Surveillance et automatisation des exploitations piscicoles"
+   },
+   {
+    "title": "Énergie éolienne et stockage"
+   }
+  ],
+  "needs": [
+   "Marchés d’exportation du poisson",
+   "Énergies renouvelables",
+   "Transports"
+  ],
+  "watch": [
+   "Orientation politique du nouveau gouvernement",
+   "Accord de pêche avec la Russie"
+  ]
+ }
+}

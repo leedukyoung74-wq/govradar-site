@@ -1,0 +1,93 @@
+{
+ "_wmm_pin": {
+  "iso": "DK-FO",
+  "updated": "2026-11-14",
+  "en": {
+   "summary": "A self-governing territory within the Kingdom of Denmark. Beinir Johannesen was elected prime minister in April 2026. It runs a fisheries-based economy outside the EU.",
+   "leader": "Prime Minister Beinir Johannesen (elected 13 April 2026)",
+   "status": {
+    "capital": "Tórshavn",
+    "established": "Home Rule Act 1948; Takeover Act 2005",
+    "law": "Home Rule Act (1948) and Takeover Act (2005)",
+    "government": "Parliamentary — the Løgting elects the prime minister",
+    "powers": [
+     "Fisheries and marine resources",
+     "Tax, education",
+     "Outside the EU (own trade deals)"
+    ],
+    "reserved": [
+     "Some defence and foreign affairs (Denmark)",
+     "Currency"
+    ],
+    "next": "Delivery of the new government's programme (from April 2026)"
+   },
+   "agenda": [
+    "Fisheries and aquaculture competitiveness",
+    "Transport (subsea tunnels)",
+    "Renewable energy"
+   ],
+   "biz": [
+    {
+     "title": "Fish farm monitoring and automation"
+    },
+    {
+     "title": "Wind and storage"
+    }
+   ],
+   "needs": [
+    "Fish export markets",
+    "Renewables",
+    "Transport"
+   ],
+   "watch": [
+    "New government's policy direction",
+    "Fisheries deal with Russia"
+   ]
+  },
+  "source_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+  "source_blob": "895e95695cce576683e353567355075280155639",
+  "scope": "TRANSLATION_OF_EXISTING_BRIEF_NOT_NEW_RESEARCH"
+ },
+ "translation": {
+  "summary": "Lãnh thổ tự quản thuộc Vương quốc Đan Mạch. Beinir Johannesen được bầu làm thủ tướng vào tháng 4 năm 2026. Nền kinh tế dựa vào thủy sản và lãnh thổ này nằm ngoài EU.",
+  "leader": "Thủ tướng Beinir Johannesen (được bầu ngày 13 tháng 4 năm 2026)",
+  "status": {
+   "capital": "Tórshavn",
+   "established": "Đạo luật tự trị năm 1948; Đạo luật tiếp nhận thẩm quyền năm 2005",
+   "law": "Đạo luật tự trị (1948) và Đạo luật tiếp nhận thẩm quyền (2005)",
+   "government": "Chế độ nghị viện: nghị viện Løgting bầu thủ tướng",
+   "powers": [
+    "Thủy sản và tài nguyên biển",
+    "Thuế và giáo dục",
+    "Ngoài EU (có các thỏa thuận thương mại riêng)"
+   ],
+   "reserved": [
+    "Một phần quốc phòng và đối ngoại (Đan Mạch)",
+    "Tiền tệ"
+   ],
+   "next": "Thực hiện chương trình của chính phủ mới (từ tháng 4 năm 2026)"
+  },
+  "agenda": [
+   "Năng lực cạnh tranh của ngành khai thác và nuôi trồng thủy sản",
+   "Giao thông (đường hầm dưới biển)",
+   "Năng lượng tái tạo"
+  ],
+  "biz": [
+   {
+    "title": "Giám sát và tự động hóa trang trại nuôi cá"
+   },
+   {
+    "title": "Điện gió và lưu trữ năng lượng"
+   }
+  ],
+  "needs": [
+   "Thị trường xuất khẩu cá",
+   "Năng lượng tái tạo",
+   "Giao thông"
+  ],
+  "watch": [
+   "Định hướng chính sách của chính phủ mới",
+   "Thỏa thuận đánh bắt cá với Nga"
+  ]
+ }
+}

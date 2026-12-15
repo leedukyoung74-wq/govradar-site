@@ -1,0 +1,93 @@
+{
+ "_wmm_pin": {
+  "iso": "DK-FO",
+  "updated": "2026-11-14",
+  "en": {
+   "summary": "A self-governing territory within the Kingdom of Denmark. Beinir Johannesen was elected prime minister in April 2026. It runs a fisheries-based economy outside the EU.",
+   "leader": "Prime Minister Beinir Johannesen (elected 13 April 2026)",
+   "status": {
+    "capital": "Tórshavn",
+    "established": "Home Rule Act 1948; Takeover Act 2005",
+    "law": "Home Rule Act (1948) and Takeover Act (2005)",
+    "government": "Parliamentary — the Løgting elects the prime minister",
+    "powers": [
+     "Fisheries and marine resources",
+     "Tax, education",
+     "Outside the EU (own trade deals)"
+    ],
+    "reserved": [
+     "Some defence and foreign affairs (Denmark)",
+     "Currency"
+    ],
+    "next": "Delivery of the new government's programme (from April 2026)"
+   },
+   "agenda": [
+    "Fisheries and aquaculture competitiveness",
+    "Transport (subsea tunnels)",
+    "Renewable energy"
+   ],
+   "biz": [
+    {
+     "title": "Fish farm monitoring and automation"
+    },
+    {
+     "title": "Wind and storage"
+    }
+   ],
+   "needs": [
+    "Fish export markets",
+    "Renewables",
+    "Transport"
+   ],
+   "watch": [
+    "New government's policy direction",
+    "Fisheries deal with Russia"
+   ]
+  },
+  "source_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+  "source_blob": "895e95695cce576683e353567355075280155639",
+  "scope": "TRANSLATION_OF_EXISTING_BRIEF_NOT_NEW_RESEARCH"
+ },
+ "translation": {
+  "summary": "Wilayah berpemerintahan sendiri dalam Kerajaan Denmark. Beinir Johannesen terpilih sebagai perdana menteri pada April 2026. Perekonomiannya bertumpu pada perikanan dan wilayah ini berada di luar Uni Eropa.",
+  "leader": "Perdana Menteri Beinir Johannesen (terpilih pada 13 April 2026)",
+  "status": {
+   "capital": "Tórshavn",
+   "established": "Undang-Undang Otonomi 1948; Undang-Undang Pengambilalihan Kewenangan 2005",
+   "law": "Undang-Undang Otonomi (1948) dan Undang-Undang Pengambilalihan Kewenangan (2005)",
+   "government": "Sistem parlementer: Løgting memilih perdana menteri",
+   "powers": [
+    "Perikanan dan sumber daya laut",
+    "Pajak dan pendidikan",
+    "Di luar Uni Eropa (perjanjian dagang sendiri)"
+   ],
+   "reserved": [
+    "Sebagian urusan pertahanan dan luar negeri (Denmark)",
+    "Mata uang"
+   ],
+   "next": "Pelaksanaan program pemerintahan baru (sejak April 2026)"
+  },
+  "agenda": [
+   "Daya saing perikanan dan akuakultur",
+   "Transportasi (terowongan bawah laut)",
+   "Energi terbarukan"
+  ],
+  "biz": [
+   {
+    "title": "Pemantauan dan otomatisasi budidaya ikan"
+   },
+   {
+    "title": "Energi angin dan penyimpanan energi"
+   }
+  ],
+  "needs": [
+   "Pasar ekspor ikan",
+   "Energi terbarukan",
+   "Transportasi"
+  ],
+  "watch": [
+   "Arah kebijakan pemerintahan baru",
+   "Perjanjian perikanan dengan Rusia"
+  ]
+ }
+}
