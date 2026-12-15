@@ -1,4 +1,4 @@
-name: WMM country queue and publication guard (OFFLINE ONLY)
+name: WMM Macao pinned translation build proof (OFFLINE ONLY)
 on:
   push:
     branches: ['cr13-regional-live-probe-20261216']
@@ -9,40 +9,42 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 6
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: c1d4b61a2621cf148af4fe37bd68ba32b6193ee4
+          ref: 8cd68ad3e4c36cf71945f4b1e8259b3f973ba3e3
           persist-credentials: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Execute queue and publication protection tests
-        run: |
-          set -e
-          python3 -m unittest discover -s tests -p 'test_todo_full_queue.py' -v
-          python3 -m unittest discover -s tests -p 'test_country_overlay_transaction.py' -v
-          python3 -m unittest discover -s tests -p 'test_publish_export_preflight.py' -v
-          python3 -m unittest discover -s tests -p 'test_country_release_parity.py' -v
-          bash -n tools/publish_cf.sh
       - uses: actions/checkout@v4
         with:
           ref: 1f9b60989f37fc0a38a3a0239c2f2f60711ce23d
           path: snapshot
           persist-credentials: false
           sparse-checkout: |
-            public/data
-      - name: Run new queue builder on disposable public snapshot
+            public/data/c/CN-MO.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate pinned translations and render disposable pages
         run: |
-          python3 tools/todo_list.py snapshot/public --require-complete
+          set -e
+          python3 -m unittest discover -s tests -p 'test_pinned_translation.py' -v
+          mkdir -p export/regions
+          cp snapshot/public/data/c/CN-MO.json export/regions/CN-MO.json
+          python3 build.py --base https://radar.wmm-hoa.com
           python3 - <<'PY'
-          import json
+          import json, html
           from pathlib import Path
-          d=json.loads(Path('snapshot/public/data/todo.json').read_text())
-          assert d['queue_complete']
-          assert d['total_countries']==193 and d['total_regions']==23
-          assert d['missing_translation_payloads_by_language']=={'en':0,'es':21,'fr':21,'ar':21,'vi':21,'id':21}
-          assert d['translation_quality_verified'] is False
-          print('EXACT_PUBLIC_QUEUE_READBACK_PASS',json.dumps({k:d[k] for k in ('total_countries','total_regions','country_refresh_backlog','region_refresh_backlog','missing_translation_payloads_by_language','translation_quality_verified')}))
+          src=json.loads(Path('snapshot/public/data/c/CN-MO.json').read_text())
+          out=json.loads(Path('dist/data/c/CN-MO.json').read_text())
+          assert src['updated']==out['updated']=='2026-11-14'
+          assert src['en']==out['en']
+          for lang in ('es','fr','ar','vi','id'):
+              tr=json.loads(Path('src/i18n_data',lang,'CN-MO.json').read_text())['translation']
+              assert out['i18n'][lang]==tr,lang
+              page=Path('dist',lang,'china/macao-sar/index.html').read_text()
+              assert html.escape(tr['summary'][:60],quote=True) in page,lang
+              assert '2026-11-14' in page,lang
+              print('TRANSLATED_PAGE_PASS',lang)
+          print('MACAO_PINNED_TRANSLATION_BUILD_PASS 5; NO NEW RESEARCH; NO DEPLOY')
           PY
