@@ -60,7 +60,7 @@ class RecoveryTests(unittest.TestCase):
  def test_naive_time_rejected(self):
   with self.assertRaises(ValueError):needs(self.root,dt.datetime(2026,11,21,5,0))
  def test_limits(self):
-  self.assertEqual((USGS_LIMIT,NWS_LIMIT,CISA_LIMIT),(2100,4500,28800))
+  self.assertEqual((USGS_LIMIT,NWS_LIMIT,CISA_LIMIT),(2100,900,28800))
  def test_owner_comment_does_not_force_recovery(self):
   workflow=(Path(__file__).resolve().parents[2]/'.github'/'workflows'/
             'wmm_official_gap_recovery.yml').read_text(encoding='utf-8')
@@ -136,4 +136,14 @@ class RecoveryTests(unittest.TestCase):
  def test_valid_daily_and_fast_timestamps_preserved(self):
   self.write('official.json',{'usgs_fast_checked':'2026-11-21T13:55','sources':{'usgs':{'ok':True,'last_ok':'2026-11-21T13:59'}}})
   self.assertFalse(needs(self.root,NOW)['usgs'])
+ def test_nws_target_boundary(self):
+  self.fill(5,14,10);self.assertFalse(needs(self.root,NOW)['nws'])
+  self.fill(5,15,10);self.assertTrue(needs(self.root,NOW)['nws'])
+ def test_healthy_nws_stale_at_recovery_tick(self):
+  self.fill(35,35,314)
+  r=needs(self.root,NOW)
+  self.assertTrue(r['usgs'] and r['nws'] and r['nws_cisa']);self.assertFalse(r['cisa'])
+ def test_failure_cooldown_not_shortened_by_nws_target(self):
+  self.write('nws_active.json',{'source_health':{'ok':False,'stale':True,'checked_at':(NOW-dt.timedelta(minutes=16)).isoformat()}})
+  self.assertFalse(needs(self.root,NOW)['nws'])
 if __name__=='__main__':unittest.main()

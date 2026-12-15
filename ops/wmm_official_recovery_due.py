@@ -10,7 +10,7 @@ from pathlib import Path
 UTC=dt.timezone.utc
 KST=dt.timezone(dt.timedelta(hours=9))
 USGS_LIMIT=35*60
-NWS_LIMIT=75*60
+NWS_LIMIT=15*60  # match public NWS freshness target; existing recovery cadence unchanged
 CISA_LIMIT=8*3600
 FAIL_RETRY=20*60
 SKEW=5*60
