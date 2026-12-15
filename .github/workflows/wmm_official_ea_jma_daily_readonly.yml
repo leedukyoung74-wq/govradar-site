@@ -1,4 +1,4 @@
-name: WMM research candidate and transactional locale contract (OFFLINE ONLY)
+name: WMM Belgium and Brunei research draft checks (OFFLINE ONLY)
 on:
   push:
     branches: ['cr13-regional-live-probe-20261216']
@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 3cf7ab6e0ac139514816f47dcbdce7be921377ab
+          ref: 609e05e266d468576571067b35141c54ef1d095d
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
@@ -38,4 +38,18 @@ jobs:
           assert v['risk']['checked']=='2026-11-07'
           assert d['tenders']==[]
           print('BELGIUM_DRAFT_PASS; NOT INDEPENDENT FACT QA; NO IMPORT OR PUBLISH')
+          d=json.loads(Path('docs/ops/research-drafts/2026-12-16/BN.json').read_text())
+          assert d['status']=='HOLD_SOURCE_READBACK_REQUIRED'
+          assert d['review']['eligible_for_import'] is False
+          assert d['review']['direct_source_readback'] is False
+          assert d['review']['risk_rechecked'] is False
+          assert d['review']['leader_rechecked'] is False
+          assert d['tenders']==[]
+          assert len(d['tender_watch_only'])==2
+          assert all(t['status']=='UNVERIFIED_SEARCH_EXTRACT' for t in d['tender_watch_only'])
+          v=d['countries']['BN']
+          errors=check_country('BN',v,d['tr'],net=False)+quality(v)+submission_quality('BN',v,d['tr'])
+          print('BRUNEI_STRUCTURAL_QA',json.dumps(errors,ensure_ascii=False))
+          assert not errors,errors
+          print('BRUNEI_DRAFT_STRUCTURAL_PASS; HOLD; NO IMPORT OR PUBLISH')
           PY
