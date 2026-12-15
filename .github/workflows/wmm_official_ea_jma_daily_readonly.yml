@@ -1,4 +1,4 @@
-name: WMM Belgium and Brunei research draft checks (OFFLINE ONLY)
+name: WMM three research draft checks (OFFLINE ONLY)
 on:
   push:
     branches: ['cr13-regional-live-probe-20261216']
@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 609e05e266d468576571067b35141c54ef1d095d
+          ref: eca0ff713ae02be0efed0c9f393cc1fe46febdfc
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
@@ -52,4 +52,16 @@ jobs:
           print('BRUNEI_STRUCTURAL_QA',json.dumps(errors,ensure_ascii=False))
           assert not errors,errors
           print('BRUNEI_DRAFT_STRUCTURAL_PASS; HOLD; NO IMPORT OR PUBLISH')
+          d=json.loads(Path('docs/ops/research-drafts/2026-12-16/CO.json').read_text())
+          assert d['status']=='REVIEW_ONLY_NOT_AUTHORIZED_FOR_IMPORT'
+          assert d['review']['eligible_for_import'] is False
+          assert d['review']['risk_rechecked'] is False
+          assert d['review']['leader_rechecked'] is False
+          assert d['review']['closed_program_not_active_tender'] is True
+          assert d['tenders']==[]
+          v=d['countries']['CO']
+          errors=check_country('CO',v,d['tr'],net=False)+quality(v)+submission_quality('CO',v,d['tr'])
+          print('COLOMBIA_STRUCTURAL_QA',json.dumps(errors,ensure_ascii=False))
+          assert not errors,errors
+          print('COLOMBIA_DRAFT_STRUCTURAL_PASS; NO IMPORT OR PUBLISH')
           PY
