@@ -1,0 +1,342 @@
+{
+  "status": "HOLD_SOURCE_READBACK_REQUIRED",
+  "review": {
+    "baseline_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+    "baseline_blob": "589a41e45dc5fabd0a32d12a2a63d95d868060ee",
+    "previous_updated": "2026-10-30",
+    "source_evidence": "OFFICIAL_INDEXED_TEXT_ONLY",
+    "direct_source_readback": false,
+    "risk_rechecked": false,
+    "leader_rechecked": false,
+    "independent_review": false,
+    "eligible_for_import": false
+  },
+  "countries": {
+    "DK": {
+      "asof": "2026-12-16",
+      "summary": "덴마크 재무부의 2026-11-29 예산 합의 발표는 복지와 녹색 전환을 강조하며 해양 자연환경 복원에 2억 크로네를 배정하고 건설업의 녹색 전환을 추진한다고 설명한다. 에너지청 검색 자료는 2026-12-08 정치적 합의에 따른 북해 남부 해상풍력 기존 입찰 취소를 안내한다. 공식 원문 직접 열람은 미완료다.",
+      "leader": "국왕 프레데리크 10세 / 총리 메테 프레데릭센(사회민주당, 2026-06-03 출범 3기 중도좌파 소수연정) (기존 자료, 재확인 필요)",
+      "agenda": [
+        "해양 자연환경 복원 사업 후속 공고 확인",
+        "건설 분야 녹색 전환 기술 검토",
+        "해상풍력 입찰 취소 및 재공고 추적"
+      ],
+      "needs": [
+        "해양 생태 모니터링 및 데이터 분석",
+        "저탄소 건축 자재와 성과 측정",
+        "취소된 입찰의 신규 일정 검증"
+      ],
+      "biz": [
+        {
+          "title": "해양 환경 데이터 분석 협력",
+          "why": "11월 29일 예산 합의는 해양 자연환경 복원에 2억 크로네를 배정한다고 발표했다.",
+          "target": "해양 복원 기관 및 환경 기술기업",
+          "basis": "https://fm.dk/nyheder/nyhedsarkiv/2026/november/aftale-om-finansloven-for-2027-med-fokus-paa-velfaerd-danskernes-hverdag-og-groen-omstilling?trk=public_post_comment-text",
+          "fit": "medium"
+        },
+        {
+          "title": "녹색 건설 기술 공급망 협력",
+          "why": "같은 발표는 건설 산업의 녹색 전환 추진을 명시했다.",
+          "target": "덴마크 건설기업 및 기술 공급자",
+          "basis": "https://fm.dk/nyheder/nyhedsarkiv/2026/november/aftale-om-finansloven-for-2027-med-fokus-paa-velfaerd-danskernes-hverdag-og-groen-omstilling?trk=public_post_comment-text",
+          "fit": "medium"
+        },
+        {
+          "title": "해상풍력 공고 상태 검증 서비스",
+          "why": "에너지청은 12월 8일 합의 이후 북해 남부 기존 입찰 취소를 안내해 상태 검증 필요성을 보여준다.",
+          "target": "해상풍력 개발사 및 조달 정보 담당기관",
+          "basis": "https://ens.dk/energikilder/havvindmoeller/kommende-havvindmoelleprojekter/udbud-af-28-gw-havvind",
+          "fit": "medium"
+        }
+      ],
+      "watch": [
+        "소수연정으로 예산 통과에 지지 정당 협상 필요",
+        "공공조달은 덴마크어 문서·현지 운영 요건이 많음",
+        "GDPR·공공부문 AI 활용 규제 준수 필요"
+      ],
+      "risk": {
+        "checked": "2026-11-07",
+        "conflict": [],
+        "disaster": [],
+        "epidemic": [],
+        "level": "low"
+      },
+      "sources": [
+        {
+          "url": "https://fm.dk/nyheder/nyhedsarkiv/2026/november/aftale-om-finansloven-for-2027-med-fokus-paa-velfaerd-danskernes-hverdag-og-groen-omstilling?trk=public_post_comment-text",
+          "title": "덴마크 재무부 2027 예산 합의 2026-11-29"
+        },
+        {
+          "url": "https://ens.dk/energikilder/havvindmoeller/kommende-havvindmoelleprojekter/udbud-af-28-gw-havvind",
+          "title": "덴마크 에너지청 2.8GW 해상풍력 입찰 안내 — 2026-12-08 합의 관련"
+        }
+      ],
+      "_change": "2026-10-30 기존 자료에 11월 29일 예산 합의와 12월 8일 해상풍력 입찰 변경에 관한 공식 검색 근거를 추가 검토 후보로 기록했다.",
+      "_change_en": "Adds recent official indexed evidence for review; not approved for import.",
+      "en": {
+        "agenda": [
+          "Track marine restoration notices",
+          "Explore greener construction technology",
+          "Track wind tender cancellation and replacement"
+        ],
+        "biz": [
+          {
+            "title": "Marine environmental data analytics cooperation",
+            "why": "The 29 November budget announcement allocates DKK 200 million to marine nature restoration.",
+            "target": "Restoration bodies and environmental technology firms"
+          },
+          {
+            "title": "Green construction supply-chain cooperation",
+            "why": "The same announcement addresses a greener construction industry.",
+            "target": "Danish builders and technology suppliers"
+          },
+          {
+            "title": "Offshore wind notice status verification",
+            "why": "The agency reports cancellation following the 8 December agreement, indicating a need for status verification.",
+            "target": "Wind developers and procurement information teams"
+          }
+        ],
+        "gov": {
+          "notices": [
+            "2026-10-29 Finance minister attends opening of Ilulissat international airport in Greenland",
+            "2026-10-09 2027 finance bill presented, focused on security, welfare and green transition"
+          ],
+          "title": "Danish Ministry of Finance (Finansministeriet)"
+        },
+        "krsupport": [
+          {
+            "detail": "Supports Danish/Nordic market intelligence and green-industry buyer sourcing.",
+            "org": "KOTRA",
+            "title": "KOTRA Copenhagen Trade Office",
+            "url": "https://dream.kotra.or.kr"
+          },
+          {
+            "detail": "Covers overseas certification, market research and marketing costs through vouchers.",
+            "org": "MOTIE / MSS",
+            "title": "Export Voucher Program",
+            "url": "https://www.exportvoucher.com"
+          }
+        ],
+        "leader": "King Frederik X; Prime Minister Mette Frederiksen (prior record, not rechecked)",
+        "needs": [
+          "Marine ecosystem monitoring and analytics",
+          "Low-carbon building materials and performance measurement",
+          "Verify new tender schedules after cancellation"
+        ],
+        "projects": [
+          {
+            "budget": "DKK 1.2bn (education/daycare, 2027)",
+            "detail": "Focus on security, welfare and green transition; DKK 1.2bn for schools and daycare in 2027",
+            "isNew": true,
+            "ministry": "Ministry of Finance",
+            "period": "2027-2030",
+            "status": "Planned",
+            "title": "2027 finance bill (Finanslovforslag 2027)",
+            "url": "https://fm.dk/nyheder/nyhedsarkiv/2026/oktober/finanslovforslag-med-fokus-paa-tryghed-og-sikkerhed-loeft-af-velfaerden-og-groen-omstilling/"
+          },
+          {
+            "budget": "DKK 650m (2027)",
+            "detail": "DKK 650m in 2027 and DKK 850m a year in 2028-2030",
+            "isNew": true,
+            "ministry": "Ministry of Finance / Ministry of Climate and Energy",
+            "period": "2027-2030",
+            "status": "Planned",
+            "title": "Electrification and fossil phase-out support",
+            "url": "https://fm.dk/nyheder/nyhedsarkiv/2026/oktober/finanslovforslag-med-fokus-paa-tryghed-og-sikkerhed-loeft-af-velfaerden-og-groen-omstilling/"
+          }
+        ],
+        "summary": "The Danish finance ministry's 29 November 2026 budget agreement announcement emphasises welfare and the green transition, allocating DKK 200 million to marine nature restoration and addressing greener construction. Danish Energy Agency indexed text reports cancellation of the existing North Sea South offshore wind tender following the political agreement of 8 December. Direct page readback remains pending.",
+        "tenders": [
+          {
+            "buyer": "Lægemiddelstyrelsen (Danish Medicines Agency)",
+            "deadline": "2026-12-02",
+            "isNew": true,
+            "source": "Polytender (TED)",
+            "title": "Development of the Danish Veterinary Prescription solution (DVR)",
+            "url": "https://polytender.com/tenders/ted-eu/56581995-b9cf-4461-8115-b54b15dde53e",
+            "value": "DKK 19,600,000"
+          },
+          {
+            "buyer": "Staten og Kommunernes Indkøbsservice A/S (SKI)",
+            "deadline": "2049-08-26",
+            "isNew": true,
+            "source": "Polytender (TED)",
+            "title": "02.14 IT consultants dynamic purchasing system (DPS)",
+            "url": "https://polytender.com/tenders/ted-eu/e1f01410-bc43-4f9f-9370-6a4552719894"
+          }
+        ],
+        "watch": [
+          "As a minority coalition, the government must negotiate with support parties to pass the budget",
+          "Public tenders often require Danish documentation and local operations",
+          "Compliance with GDPR and rules on public-sector AI use"
+        ],
+        "asof": "2026-12-16"
+      }
+    }
+  },
+  "tr": {
+    "es": {
+      "DK": {
+        "s": "El anuncio presupuestario danés del 29 de noviembre de 2026 destina 200 millones de coronas a restauración marina e impulsa construcción más verde. El texto indexado de la agencia energética informa de la cancelación de la licitación eólica del mar del Norte sur tras el acuerdo del 8 de diciembre. Lectura directa pendiente.",
+        "l": "Rey Federico X; primera ministra Mette Frederiksen (datos anteriores)",
+        "a": [
+          "Seguir anuncios de restauración marina",
+          "Explorar construcción verde",
+          "Seguir cancelación y nueva convocatoria"
+        ],
+        "n": [
+          "Vigilancia y análisis marinos",
+          "Materiales bajos en carbono y medición",
+          "Verificar nuevos calendarios"
+        ],
+        "b": [
+          "Análisis ambiental marino",
+          "Cooperación en construcción verde",
+          "Verificación de licitaciones eólicas"
+        ],
+        "w": [
+          "El anuncio del 29 de noviembre destina 200 millones de coronas a restauración marina.",
+          "El mismo anuncio impulsa una construcción más verde.",
+          "La cancelación anunciada tras el acuerdo del 8 de diciembre requiere verificar el estado."
+        ],
+        "t": [
+          "Entidades de restauración y empresas ambientales",
+          "Constructoras y proveedores daneses",
+          "Promotores eólicos y equipos de contratación"
+        ]
+      }
+    },
+    "fr": {
+      "DK": {
+        "s": "L’annonce budgétaire danoise du 29 novembre 2026 affecte 200 millions de couronnes à la restauration marine et encourage la construction verte. Le texte indexé de l’agence énergétique annonce l’annulation de l’appel éolien de la mer du Nord Sud après l’accord du 8 décembre. Lecture directe en attente.",
+        "l": "Roi Frederik X ; Première ministre Mette Frederiksen (données antérieures)",
+        "a": [
+          "Suivre les avis de restauration marine",
+          "Explorer la construction verte",
+          "Suivre annulation et nouvel appel"
+        ],
+        "n": [
+          "Suivi et analyse des milieux marins",
+          "Matériaux bas carbone et mesure",
+          "Vérifier les nouveaux calendriers"
+        ],
+        "b": [
+          "Analyse environnementale marine",
+          "Coopération en construction verte",
+          "Vérification des appels éoliens"
+        ],
+        "w": [
+          "L’annonce du 29 novembre affecte 200 millions de couronnes à la restauration marine.",
+          "La même annonce prévoit une construction plus verte.",
+          "L’annulation annoncée après l’accord du 8 décembre nécessite une vérification du statut."
+        ],
+        "t": [
+          "Organismes de restauration et entreprises environnementales",
+          "Constructeurs et fournisseurs danois",
+          "Développeurs éoliens et équipes d’achat"
+        ]
+      }
+    },
+    "ar": {
+      "DK": {
+        "s": "يخصص إعلان الميزانية الدنماركية في 29 نوفمبر 2026 مبلغ 200 مليون كرونة لاستعادة الطبيعة البحرية ويشجع البناء الأخضر. ويشير النص المفهرس لوكالة الطاقة إلى إلغاء مناقصة الرياح البحرية في جنوب بحر الشمال بعد اتفاق 8 ديسمبر. ولا يزال الاطلاع المباشر معلقاً.",
+        "l": "الملك فريدريك العاشر ورئيسة الوزراء ميته فريدريكسن (بيانات سابقة)",
+        "a": [
+          "متابعة إعلانات الاستعادة البحرية",
+          "دراسة تقنيات البناء الأخضر",
+          "متابعة الإلغاء وإعادة الطرح"
+        ],
+        "n": [
+          "رصد البيئة البحرية وتحليلها",
+          "مواد منخفضة الكربون وقياس الأداء",
+          "التحقق من الجداول الجديدة"
+        ],
+        "b": [
+          "تحليل البيانات البيئية البحرية",
+          "التعاون في البناء الأخضر",
+          "التحقق من حالة مناقصات الرياح"
+        ],
+        "w": [
+          "يخصص إعلان 29 نوفمبر 200 مليون كرونة لاستعادة الطبيعة البحرية.",
+          "يشجع الإعلان نفسه البناء الأكثر مراعاة للبيئة.",
+          "يتطلب الإلغاء المعلن بعد اتفاق 8 ديسمبر التحقق من حالة المناقصة."
+        ],
+        "t": [
+          "هيئات الاستعادة وشركات البيئة",
+          "شركات البناء والموردون الدنماركيون",
+          "مطورو طاقة الرياح وفرق المشتريات"
+        ]
+      }
+    },
+    "vi": {
+      "DK": {
+        "s": "Thông báo ngân sách Đan Mạch ngày 29 tháng 11 năm 2026 dành 200 triệu kroner cho phục hồi thiên nhiên biển và thúc đẩy xây dựng xanh. Văn bản được lập chỉ mục của cơ quan năng lượng nêu hủy thầu điện gió ngoài khơi phía nam Biển Bắc sau thỏa thuận 8 tháng 12. Chưa đọc trực tiếp.",
+        "l": "Vua Frederik X; Thủ tướng Mette Frederiksen (dữ liệu trước)",
+        "a": [
+          "Theo dõi thông báo phục hồi biển",
+          "Tìm hiểu xây dựng xanh",
+          "Theo dõi hủy thầu và mời thầu lại"
+        ],
+        "n": [
+          "Quan trắc và phân tích biển",
+          "Vật liệu carbon thấp và đo hiệu quả",
+          "Xác minh lịch mới"
+        ],
+        "b": [
+          "Phân tích dữ liệu môi trường biển",
+          "Hợp tác xây dựng xanh",
+          "Xác minh trạng thái thầu điện gió"
+        ],
+        "w": [
+          "Thông báo 29 tháng 11 dành 200 triệu kroner cho phục hồi biển.",
+          "Thông báo này thúc đẩy xây dựng xanh hơn.",
+          "Việc hủy thầu sau thỏa thuận 8 tháng 12 đòi hỏi xác minh trạng thái."
+        ],
+        "t": [
+          "Cơ quan phục hồi và doanh nghiệp môi trường",
+          "Nhà xây dựng và nhà cung cấp Đan Mạch",
+          "Nhà phát triển điện gió và đơn vị mua sắm"
+        ]
+      }
+    },
+    "id": {
+      "DK": {
+        "s": "Pengumuman anggaran Denmark 29 November 2026 mengalokasikan 200 juta kroner untuk pemulihan alam laut dan mendorong konstruksi hijau. Teks terindeks badan energi melaporkan pembatalan tender angin lepas pantai Laut Utara Selatan setelah kesepakatan 8 Desember. Pembacaan langsung belum dilakukan.",
+        "l": "Raja Frederik X; Perdana Menteri Mette Frederiksen (data sebelumnya)",
+        "a": [
+          "Memantau pengumuman pemulihan laut",
+          "Mengkaji konstruksi hijau",
+          "Memantau pembatalan dan tender ulang"
+        ],
+        "n": [
+          "Pemantauan dan analisis laut",
+          "Material rendah karbon dan pengukuran",
+          "Memverifikasi jadwal baru"
+        ],
+        "b": [
+          "Analisis data lingkungan laut",
+          "Kerja sama konstruksi hijau",
+          "Verifikasi status tender angin"
+        ],
+        "w": [
+          "Pengumuman 29 November mengalokasikan 200 juta kroner untuk pemulihan laut.",
+          "Pengumuman yang sama mendorong konstruksi lebih hijau.",
+          "Pembatalan setelah kesepakatan 8 Desember memerlukan verifikasi status."
+        ],
+        "t": [
+          "Badan pemulihan dan perusahaan lingkungan",
+          "Kontraktor dan pemasok Denmark",
+          "Pengembang angin dan tim pengadaan"
+        ]
+      }
+    }
+  },
+  "tenders": [],
+  "opportunity_watch_only": [
+    {
+      "name": "North Sea South offshore wind tender",
+      "status": "CANCELLATION_REPORTED_DO_NOT_LIST_AS_OPEN",
+      "url": "https://ens.dk/energikilder/havvindmoeller/kommende-havvindmoelleprojekter/udbud-af-28-gw-havvind"
+    }
+  ]
+}

@@ -1,0 +1,347 @@
+{
+  "status": "HOLD_SOURCE_READBACK_REQUIRED",
+  "review": {
+    "baseline_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+    "baseline_blob": "d9571b54d408a11c06ee9f70c908f8315032231a",
+    "previous_updated": "2026-10-30",
+    "source_evidence": "OFFICIAL_INDEXED_TEXT_ONLY",
+    "direct_source_readback": false,
+    "risk_rechecked": false,
+    "leader_rechecked": false,
+    "independent_review": false,
+    "eligible_for_import": false
+  },
+  "countries": {
+    "CY": {
+      "asof": "2026-12-16",
+      "summary": "키프로스 공식 지원사업 포털의 2026-11-02 사전 공고는 STEP-ONE에 총 180만 유로, 사업당 최대 90만 유로를 예정한다. 2026-12-04 시작된 EU Innovation Fund 2026 SME 공고는 저탄소 혁신 기술을 대상으로 하며 2027-03-23 마감으로 안내된다. 직접 원문 열람 및 신청 자격 확인은 미완료다.",
+      "leader": "대통령 니코스 흐리스토둘리디스(국가원수 겸 정부수반) · 재무장관 마키스 케라브노스 (기존 자료, 재확인 필요)",
+      "agenda": [
+        "혁신 생산시설 확대 지원 검토",
+        "저탄소 기술 실증 지원 검토",
+        "지원 공고별 신청 조건 확인"
+      ],
+      "needs": [
+        "생산설비 사업계획 및 기술 검토",
+        "배출 저감 성과의 측정 검증",
+        "현지 법인 및 사업장 요건 확인"
+      ],
+      "biz": [
+        {
+          "title": "혁신 제조 생산라인 기술 협력",
+          "why": "STEP-ONE 사전 공고는 혁신 제품 생산시설 신설을 지원할 계획이다.",
+          "target": "키프로스 제조 중소기업 및 설비기업",
+          "basis": "https://www.fundingprogrammesportal.gov.cy/en/2026/11/step-one/",
+          "fit": "medium"
+        },
+        {
+          "title": "저탄소 실증 및 성과 측정",
+          "why": "EU 혁신기금 중소기업 공고는 저탄소 기술과 공정을 대상으로 한다.",
+          "target": "저탄소 기술기업 및 실증기관",
+          "basis": "https://www.fundingprogrammesportal.gov.cy/en/call/innovation-fund-2026-sme-en-2026/",
+          "fit": "medium"
+        },
+        {
+          "title": "현지 기업 공동사업 기획",
+          "why": "STEP-ONE은 키프로스 기업 지원을 목표로 하므로 현지 파트너 요건부터 확인해야 한다.",
+          "target": "키프로스 기업 및 연구 협력기관",
+          "basis": "https://www.fundingprogrammesportal.gov.cy/en/2026/11/step-one/",
+          "fit": "medium"
+        }
+      ],
+      "watch": [
+        "EU 2028~2034 예산 협상이 미타결이라 35억 유로 규모가 줄어들 수 있음",
+        "섬 분단 문제(북부 지역)와 대러 제재 관련 금융 규제 준수 필요",
+        "EU 공공조달은 그리스어 서류·현지 대리인 요건이 있을 수 있음"
+      ],
+      "risk": {
+        "checked": "2026-11-07",
+        "conflict": [],
+        "disaster": [],
+        "epidemic": [],
+        "level": "low"
+      },
+      "sources": [
+        {
+          "url": "https://www.fundingprogrammesportal.gov.cy/en/2026/11/step-one/",
+          "title": "RIF STEP-ONE 사전 공고 2026-11-02"
+        },
+        {
+          "url": "https://www.fundingprogrammesportal.gov.cy/en/call/innovation-fund-2026-sme-en-2026/",
+          "title": "EU Innovation Fund 2026 – SME 공고 2026-12-04"
+        }
+      ],
+      "_change": "2026-10-30 기존 자료에 11월 2일 생산시설 사전 공고와 12월 4일 EU 저탄소 지원에 관한 공식 검색 근거를 추가 검토 후보로 기록했다.",
+      "_change_en": "Adds recent official indexed evidence for review; not approved for import.",
+      "en": {
+        "agenda": [
+          "Explore innovative manufacturing support",
+          "Explore low-carbon demonstration support",
+          "Verify individual call eligibility"
+        ],
+        "biz": [
+          {
+            "title": "Innovative production-line technology cooperation",
+            "why": "The STEP-ONE pre-announcement targets facilities producing innovative products.",
+            "target": "Cyprus manufacturers and equipment vendors"
+          },
+          {
+            "title": "Low-carbon demonstration and performance measurement",
+            "why": "The EU SME innovation call targets low-carbon technologies and processes.",
+            "target": "Low-carbon firms and demonstration bodies"
+          },
+          {
+            "title": "Joint project planning with local businesses",
+            "why": "STEP-ONE targets Cyprus enterprises; local partner requirements must be checked.",
+            "target": "Cyprus enterprises and research partners"
+          }
+        ],
+        "gov": {
+          "notices": [
+            "2026-09-16 Cabinet approved the 2027 budget and the 2027-2029 medium-term fiscal framework",
+            "2026-09-24 2027 budget submitted to the House"
+          ],
+          "title": "Cyprus News Agency / Ministry of Finance"
+        },
+        "krsupport": [
+          {
+            "detail": "Provides EU market regulation and procurement information.",
+            "org": "KOTRA",
+            "title": "KOTRA overseas market news (Cyprus/EU)",
+            "url": "https://dream.kotra.or.kr"
+          },
+          {
+            "detail": "Vouchers cover EU certification, legal and localisation costs.",
+            "org": "MOTIE · MSS",
+            "title": "Export Voucher Program",
+            "url": "https://www.exportvoucher.com"
+          }
+        ],
+        "leader": "President Nikos Christodoulides; Finance Minister Makis Keravnos (prior record, not rechecked)",
+        "needs": [
+          "Production facility planning and technical review",
+          "Measure and verify emissions reductions",
+          "Check local entity and project location requirements"
+        ],
+        "projects": [
+          {
+            "budget": "EUR 14.4bn",
+            "detail": "EUR 14.4bn total spending, EUR 1.165bn development spending; committee review then December plenary vote",
+            "isNew": true,
+            "ministry": "Ministry of Finance",
+            "period": "2027",
+            "status": "Under review",
+            "title": "2027 State Budget"
+          },
+          {
+            "budget": "EUR 1.28bn (2027-2029)",
+            "detail": "Defence spending rises from EUR 176.8m in 2026 to EUR 430m in 2027",
+            "isNew": true,
+            "ministry": "Ministry of Defence",
+            "period": "2027-2029",
+            "status": "Planned",
+            "title": "Defence investment programme"
+          }
+        ],
+        "summary": "The Cyprus official funding portal's 2 November 2026 STEP-ONE pre-announcement gives an indicative total of EUR 1.8 million and maximum EUR 900,000 per project. The EU Innovation Fund 2026 SME call is listed as opening on 4 December and closing on 23 March 2027, focusing on low-carbon innovation. Direct article readback and applicant eligibility remain pending.",
+        "tenders": [
+          {
+            "buyer": "Department of Fisheries and Marine Research",
+            "deadline": "2026-12-04",
+            "isNew": true,
+            "source": "EU TED (seen via TenderMetric)",
+            "title": "Hydrographic and oceanographic investigation services (HYDROCEAN-Cy, Tender 26/2026)",
+            "url": "https://ted.europa.eu/en/notice/-/detail/748286-2026",
+            "value": "EUR 670,000"
+          },
+          {
+            "buyer": "Department of Fisheries and Marine Research",
+            "deadline": "2026-11-30",
+            "isNew": true,
+            "source": "EU TED (seen via TenderMetric)",
+            "title": "Two rigid inflatable patrol boats (Tender 17/2026)",
+            "url": "https://ted.europa.eu/en/notice/-/detail/748337-2026",
+            "value": "EUR 800,000"
+          }
+        ],
+        "watch": [
+          "The 2028-2034 EU budget is not yet agreed, so the EUR 3.5bn figure may shrink",
+          "The island's division (the north) and compliance with Russia-related financial sanctions need care",
+          "EU public tenders may require Greek-language documents or a local representative"
+        ],
+        "asof": "2026-12-16"
+      }
+    }
+  },
+  "tr": {
+    "es": {
+      "CY": {
+        "s": "El anuncio previo STEP-ONE del 2 de noviembre de 2026 prevé 1,8 millones de euros y hasta 900.000 por proyecto. La convocatoria europea Innovation Fund SME figura del 4 de diciembre al 23 de marzo de 2027 para innovación baja en carbono. Pendiente la lectura directa y la elegibilidad.",
+        "l": "Presidente Nikos Christodoulides; ministro Makis Keravnos (datos anteriores)",
+        "a": [
+          "Apoyo a fabricación innovadora",
+          "Demostración baja en carbono",
+          "Verificar requisitos"
+        ],
+        "n": [
+          "Planificación de instalaciones",
+          "Medición de emisiones",
+          "Requisitos de entidad y ubicación"
+        ],
+        "b": [
+          "Cooperación en líneas de producción",
+          "Demostración y medición de resultados",
+          "Proyectos con socios locales"
+        ],
+        "w": [
+          "STEP-ONE prevé apoyar instalaciones de productos innovadores.",
+          "La convocatoria europea se dirige a tecnologías y procesos bajos en carbono.",
+          "STEP-ONE se dirige a empresas chipriotas; deben verificarse los requisitos de socios."
+        ],
+        "t": [
+          "Fabricantes y proveedores chipriotas",
+          "Empresas de bajas emisiones",
+          "Empresas y centros de investigación chipriotas"
+        ]
+      }
+    },
+    "fr": {
+      "CY": {
+        "s": "La préannonce STEP-ONE du 2 novembre 2026 prévoit 1,8 million d’euros et jusqu’à 900 000 euros par projet. L’appel européen Innovation Fund PME est indiqué du 4 décembre au 23 mars 2027 pour l’innovation bas carbone. Lecture directe et admissibilité à vérifier.",
+        "l": "Président Nikos Christodoulides ; ministre Makis Keravnos (données antérieures)",
+        "a": [
+          "Soutien à la fabrication innovante",
+          "Démonstration bas carbone",
+          "Vérifier les critères"
+        ],
+        "n": [
+          "Planification des installations",
+          "Mesure des émissions",
+          "Conditions d’établissement et de localisation"
+        ],
+        "b": [
+          "Coopération sur les lignes de production",
+          "Démonstration et mesure des résultats",
+          "Projets avec partenaires locaux"
+        ],
+        "w": [
+          "STEP-ONE prévoit des installations pour produits innovants.",
+          "L’appel européen cible les technologies et procédés bas carbone.",
+          "STEP-ONE vise les entreprises chypriotes ; vérifier les conditions de partenariat."
+        ],
+        "t": [
+          "Fabricants et fournisseurs chypriotes",
+          "Entreprises bas carbone",
+          "Entreprises et centres de recherche chypriotes"
+        ]
+      }
+    },
+    "ar": {
+      "CY": {
+        "s": "يشير الإعلان التمهيدي لبرنامج STEP-ONE في 2 نوفمبر 2026 إلى 1.8 مليون يورو وبحد أقصى 900 ألف يورو للمشروع. وتدرج البوابة دعوة صندوق الابتكار الأوروبي للمؤسسات الصغيرة والمتوسطة من 4 ديسمبر إلى 23 مارس 2027 للابتكار منخفض الكربون. ولا يزال الاطلاع المباشر والتحقق من الأهلية معلقين.",
+        "l": "الرئيس نيكوس خريستودوليديس والوزير ماكيس كيرافنوس (بيانات سابقة)",
+        "a": [
+          "دعم التصنيع المبتكر",
+          "اختبار التقنيات منخفضة الكربون",
+          "التحقق من الشروط"
+        ],
+        "n": [
+          "تخطيط المنشآت",
+          "قياس الانبعاثات",
+          "شروط الكيان وموقع المشروع"
+        ],
+        "b": [
+          "التعاون في خطوط الإنتاج",
+          "التجارب وقياس النتائج",
+          "مشاريع مع شركاء محليين"
+        ],
+        "w": [
+          "يستهدف الإعلان التمهيدي منشآت إنتاج المنتجات المبتكرة.",
+          "تستهدف الدعوة الأوروبية التقنيات والعمليات منخفضة الكربون.",
+          "يستهدف STEP-ONE الشركات القبرصية ويجب التحقق من شروط الشراكة."
+        ],
+        "t": [
+          "المصنعون والموردون القبارصة",
+          "شركات التقنيات منخفضة الكربون",
+          "الشركات والمراكز البحثية القبرصية"
+        ]
+      }
+    },
+    "vi": {
+      "CY": {
+        "s": "Thông báo trước STEP-ONE ngày 2 tháng 11 năm 2026 dự kiến 1,8 triệu euro, tối đa 900.000 euro mỗi dự án. Đợt gọi đề xuất Innovation Fund SME của EU được ghi từ 4 tháng 12 đến 23 tháng 3 năm 2027 cho đổi mới carbon thấp. Chưa xác minh trực tiếp và điều kiện tham gia.",
+        "l": "Tổng thống Nikos Christodoulides; Bộ trưởng Makis Keravnos (dữ liệu trước)",
+        "a": [
+          "Hỗ trợ sản xuất đổi mới",
+          "Thử nghiệm carbon thấp",
+          "Xác minh điều kiện"
+        ],
+        "n": [
+          "Lập kế hoạch cơ sở sản xuất",
+          "Đo phát thải",
+          "Điều kiện pháp nhân và địa điểm"
+        ],
+        "b": [
+          "Hợp tác dây chuyền sản xuất",
+          "Thử nghiệm và đo kết quả",
+          "Dự án với đối tác địa phương"
+        ],
+        "w": [
+          "STEP-ONE dự kiến hỗ trợ cơ sở sản xuất sản phẩm đổi mới.",
+          "Đợt gọi EU hướng tới công nghệ và quy trình carbon thấp.",
+          "STEP-ONE hướng tới doanh nghiệp Síp; cần xác minh điều kiện đối tác."
+        ],
+        "t": [
+          "Nhà sản xuất và nhà cung cấp Síp",
+          "Doanh nghiệp carbon thấp",
+          "Doanh nghiệp và viện nghiên cứu Síp"
+        ]
+      }
+    },
+    "id": {
+      "CY": {
+        "s": "Pra-pengumuman STEP-ONE 2 November 2026 menyebut 1,8 juta euro dan maksimum 900.000 euro per proyek. Panggilan Innovation Fund SME Uni Eropa tercantum 4 Desember hingga 23 Maret 2027 untuk inovasi rendah karbon. Pembacaan langsung dan kelayakan pemohon belum diverifikasi.",
+        "l": "Presiden Nikos Christodoulides; Menteri Makis Keravnos (data sebelumnya)",
+        "a": [
+          "Dukungan manufaktur inovatif",
+          "Demonstrasi rendah karbon",
+          "Verifikasi persyaratan"
+        ],
+        "n": [
+          "Perencanaan fasilitas",
+          "Pengukuran emisi",
+          "Persyaratan badan dan lokasi"
+        ],
+        "b": [
+          "Kerja sama lini produksi",
+          "Demonstrasi dan pengukuran hasil",
+          "Proyek bersama mitra lokal"
+        ],
+        "w": [
+          "STEP-ONE merencanakan dukungan fasilitas produk inovatif.",
+          "Panggilan Uni Eropa menyasar teknologi dan proses rendah karbon.",
+          "STEP-ONE menyasar usaha Siprus; persyaratan kemitraan perlu diperiksa."
+        ],
+        "t": [
+          "Produsen dan pemasok Siprus",
+          "Perusahaan rendah karbon",
+          "Perusahaan dan lembaga penelitian Siprus"
+        ]
+      }
+    }
+  },
+  "tenders": [],
+  "opportunity_watch_only": [
+    {
+      "name": "STEP-ONE",
+      "status": "PRE_ANNOUNCEMENT_ONLY",
+      "url": "https://www.fundingprogrammesportal.gov.cy/en/2026/11/step-one/"
+    },
+    {
+      "name": "INNOVFUND-2026-SME",
+      "status": "LISTED_OPEN_NOT_INDEPENDENTLY_VERIFIED",
+      "deadline": "2027-03-23",
+      "url": "https://www.fundingprogrammesportal.gov.cy/en/call/innovation-fund-2026-sme-en-2026/"
+    }
+  ]
+}
