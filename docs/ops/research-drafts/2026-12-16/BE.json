@@ -1,0 +1,283 @@
+{
+  "status": "REVIEW_ONLY_NOT_AUTHORIZED_FOR_IMPORT",
+  "review": {
+    "baseline_commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+    "baseline_blob": "37767bf6cbf8377cd0110aa1a6345bf5f47fee5c",
+    "previous_updated": "2026-10-30",
+    "risk_rechecked": false,
+    "individual_tender_verified": false,
+    "independent_review": false,
+    "notes": "Recent official decisions checked in browser search; policy opportunities are not live tenders. Risk fields carried from prior public record, not independently reassessed. Full private record and new locale import path require review."
+  },
+  "countries": {
+    "BE": {
+      "asof": "2026-12-16",
+      "summary": "벨기에 연방 내각은 2026-12-04 공동구매 효율화, 중소기업 참여와 혁신·지속가능성, 전자조달 데이터 분석을 포함한 2025~2029년 조달정책 개정을 승인했다. 같은 날 야간열차 지원 시행령 초안(2027~2029년, 최대 1km당 12유로)을 승인해 국무원 자문으로 보냈다. 2026-11-20에는 2027년 1~3월 잠정예산 법안 초안을 승인했으며, 2026-12-07 발표된 11월 말 연방정부 부채는 5,867억 6,500만 유로다.",
+      "leader": "총리 바르트 더 베버르(총리실 공식 약력 확인)",
+      "agenda": [
+        "연방 공동구매 효율과 중소기업 조달 참여 개선",
+        "전자조달 데이터 교환·분석 및 지속가능 조달",
+        "야간열차 지원 제도의 법제화와 잠정예산 절차"
+      ],
+      "needs": [
+        "공공조달 데이터 상호운용 및 분석",
+        "중소기업의 실제 공고·참가자격 검토",
+        "야간열차 운행거리 기반 지원 정산·검증"
+      ],
+      "biz": [
+        {
+          "title": "전자조달 데이터 분석 및 상호운용 솔루션",
+          "why": "12월 4일 조달정책 개정이 전자조달 플랫폼의 데이터 교환과 분석 개선을 명시했다.",
+          "target": "연방 조달 담당 기관 및 전자조달 시스템 공급업체",
+          "basis": "https://news.belgium.be/fr/actualisation-de-la-politique-federale-dachats-2025-2029",
+          "fit": "medium"
+        },
+        {
+          "title": "중소기업 조달 참여·지속가능 조달 지원",
+          "why": "개정 정책은 중소기업 접근 헌장 안내 개선과 지속가능 구매 분석을 포함한다.",
+          "target": "공공 구매 담당자와 조달 참여 중소기업",
+          "basis": "https://news.belgium.be/fr/actualisation-de-la-politique-federale-dachats-2025-2029",
+          "fit": "medium"
+        },
+        {
+          "title": "철도 운행거리 검증 및 지원금 정산 솔루션",
+          "why": "야간열차 지원 초안은 실제 운행거리와 분기별 정산을 기준으로 삼으며 상한은 1km당 12유로다.",
+          "target": "야간열차 운영사 및 관련 정산 시스템 공급업체",
+          "basis": "https://news.belgium.be/fr/definition-dun-systeme-de-soutien-financier-pour-les-trains-de-nuit",
+          "fit": "medium"
+        }
+      ],
+      "watch": [
+        "잠정예산 법안의 의회 통과 여부",
+        "야간열차 지원 시행령의 국무원 자문 및 최종 공포 여부",
+        "전자조달 관련 개별 공고·참가자격과 실제 사업 예산"
+      ],
+      "risk": {
+        "level": "low",
+        "checked": "2026-11-07",
+        "conflict": [],
+        "disaster": [],
+        "epidemic": []
+      },
+      "sources": [
+        {
+          "url": "https://news.belgium.be/fr/actualisation-de-la-politique-federale-dachats-2025-2029",
+          "title": "연방 조달정책 2025~2029 개정 — 2026-12-04"
+        },
+        {
+          "url": "https://news.belgium.be/fr/definition-dun-systeme-de-soutien-financier-pour-les-trains-de-nuit",
+          "title": "야간열차 지원제도 시행령 초안 — 2026-12-04"
+        },
+        {
+          "url": "https://news.belgium.be/nl/toekenning-voorlopige-twaalfden-voor-januari-februari-en-maart-2027",
+          "title": "2027년 1~3월 잠정예산 법안 초안 — 2026-11-20"
+        },
+        {
+          "url": "https://news.belgium.be/en/federal-government-debt-end-november-2026",
+          "title": "2026년 11월 말 연방정부 부채 — 2026-12-07"
+        },
+        {
+          "url": "https://premier.be/en/biography",
+          "title": "벨기에 총리실 공식 약력"
+        }
+      ],
+      "_change": "10월 30일의 예산 협상 중심 자료에 2026-12-04 조달정책 개정 및 야간열차 지원 초안, 12월 7일 부채 발표를 반영했다.",
+      "_change_en": "Adds the 4 December procurement policy revision and night-train draft support scheme, and the 7 December debt release to the 30 October budget-focused brief.",
+      "en": {
+        "asof": "2026-12-16",
+        "summary": "On 4 December 2026 Belgium's federal cabinet agreed to update the 2025–2029 procurement policy, focusing on joint purchasing, SME access, innovation, sustainability and e-procurement data analysis. It also approved a draft night-train support scheme for 2027–2029 capped at EUR 12 per kilometre, referred for Council of State advice. On 20 November it approved a draft provisional appropriations law for January–March 2027. The 7 December debt release reported EUR 586.765 billion in federal debt at end-November.",
+        "leader": "Prime Minister Bart De Wever (official biography checked)",
+        "agenda": [
+          "Improve joint purchasing and SME access to federal procurement",
+          "Improve e-procurement data exchange, analytics and sustainable purchasing",
+          "Advance the night-train support legal process and provisional appropriations"
+        ],
+        "needs": [
+          "Procurement data interoperability and analytics",
+          "SME review of actual notices and eligibility",
+          "Distance-based railway support reconciliation and verification"
+        ],
+        "biz": [
+          {
+            "title": "E-procurement analytics and interoperability",
+            "why": "The 4 December policy revision explicitly calls for improved platform data exchange and analysis.",
+            "target": "Federal purchasing bodies and e-procurement vendors"
+          },
+          {
+            "title": "SME procurement access and sustainable purchasing support",
+            "why": "The updated policy includes better communication of the SME access charter and sustainable procurement analytics.",
+            "target": "Public buyers and participating SMEs"
+          },
+          {
+            "title": "Railway distance verification and subsidy reconciliation",
+            "why": "The draft bases quarterly support on actual distance travelled, capped at EUR 12 per kilometre.",
+            "target": "Night-train operators and reconciliation-system vendors"
+          }
+        ],
+        "watch": [
+          "Parliamentary passage of provisional appropriations",
+          "Council of State advice and final promulgation of the night-train scheme",
+          "Individual procurement notices, eligibility and actual project budgets"
+        ]
+      }
+    }
+  },
+  "tr": {
+    "es": {
+      "BE": {
+        "s": "El 4 de diciembre de 2026, el Consejo de Ministros federal aprobó actualizar la política de compras 2025–2029 y un proyecto de apoyo a trenes nocturnos para 2027–2029, con un máximo de 12 euros por kilómetro, remitido al Consejo de Estado. El 20 de noviembre aprobó un proyecto de créditos provisionales para enero–marzo de 2027. El 7 de diciembre comunicó una deuda federal de 586.765 millones de euros al cierre de noviembre.",
+        "l": "Primer ministro Bart De Wever",
+        "a": [
+          "Mejorar las compras conjuntas y el acceso de las pymes",
+          "Intercambio y análisis de datos de contratación electrónica y compras sostenibles",
+          "Tramitación de ayudas a trenes nocturnos y créditos provisionales"
+        ],
+        "n": [
+          "Interoperabilidad y análisis de datos",
+          "Revisión de anuncios y requisitos para pymes",
+          "Verificación y liquidación de ayudas por distancia"
+        ],
+        "b": [
+          "Análisis e interoperabilidad de contratación electrónica",
+          "Acceso de pymes y compras sostenibles",
+          "Verificación de distancias y liquidación de ayudas ferroviarias"
+        ],
+        "w": [
+          "La revisión del 4 de diciembre prevé mejorar el intercambio y análisis de datos de la plataforma.",
+          "La política incluye información sobre el acceso de pymes y análisis de compras sostenibles.",
+          "El proyecto prevé ayudas trimestrales por distancia real, con un máximo de 12 euros por kilómetro."
+        ],
+        "t": [
+          "Organismos federales de compras y proveedores de plataformas",
+          "Compradores públicos y pymes participantes",
+          "Operadores de trenes nocturnos y proveedores de sistemas de liquidación"
+        ]
+      }
+    },
+    "fr": {
+      "BE": {
+        "s": "Le 4 décembre 2026, le Conseil des ministres fédéral a approuvé l’actualisation de la politique d’achats 2025–2029 et un projet d’aide aux trains de nuit pour 2027–2029, plafonné à 12 euros par kilomètre et soumis au Conseil d’État. Le 20 novembre, il a approuvé un projet de crédits provisoires pour janvier–mars 2027. Le 7 décembre, la dette fédérale à fin novembre a été annoncée à 586,765 milliards d’euros.",
+        "l": "Premier ministre Bart De Wever",
+        "a": [
+          "Améliorer les achats communs et l’accès des PME",
+          "Échanges et analyses de données de marchés électroniques et achats durables",
+          "Procédure d’aide aux trains de nuit et crédits provisoires"
+        ],
+        "n": [
+          "Interopérabilité et analyse des données",
+          "Examen des avis et conditions d’accès des PME",
+          "Vérification et liquidation des aides selon la distance"
+        ],
+        "b": [
+          "Analyse et interopérabilité des marchés électroniques",
+          "Accès des PME et achats durables",
+          "Vérification des distances et liquidation des aides ferroviaires"
+        ],
+        "w": [
+          "L’actualisation du 4 décembre prévoit d’améliorer les échanges et analyses de données de la plateforme.",
+          "La politique prévoit une meilleure information sur l’accès des PME et l’analyse des achats durables.",
+          "Le projet prévoit une aide trimestrielle selon la distance réelle, plafonnée à 12 euros par kilomètre."
+        ],
+        "t": [
+          "Organismes fédéraux d’achat et fournisseurs de plateformes",
+          "Acheteurs publics et PME participantes",
+          "Opérateurs de trains de nuit et fournisseurs de systèmes de liquidation"
+        ]
+      }
+    },
+    "ar": {
+      "BE": {
+        "s": "في 4 ديسمبر 2026 وافق مجلس الوزراء الاتحادي على تحديث سياسة المشتريات 2025–2029 ومشروع دعم القطارات الليلية للفترة 2027–2029 بحد أقصى 12 يورو لكل كيلومتر، وأحاله إلى مجلس الدولة. وفي 20 نوفمبر وافق على مشروع اعتمادات مؤقتة للأشهر الثلاثة الأولى من 2027. وفي 7 ديسمبر أُعلن أن الدين الاتحادي بلغ 586.765 مليار يورو بنهاية نوفمبر.",
+        "l": "رئيس الوزراء بارت دي ويفر",
+        "a": [
+          "تحسين الشراء المشترك ومشاركة المنشآت الصغيرة والمتوسطة",
+          "تبادل بيانات المشتريات الإلكترونية وتحليلها والشراء المستدام",
+          "إجراءات دعم القطارات الليلية والاعتمادات المؤقتة"
+        ],
+        "n": [
+          "التشغيل البيني للبيانات وتحليلها",
+          "مراجعة الإعلانات وشروط مشاركة المنشآت الصغيرة والمتوسطة",
+          "التحقق من المسافات وتسوية الدعم"
+        ],
+        "b": [
+          "تحليل بيانات المشتريات الإلكترونية والتشغيل البيني",
+          "دعم مشاركة المنشآت الصغيرة والمتوسطة والشراء المستدام",
+          "التحقق من مسافات السكك الحديدية وتسوية الدعم"
+        ],
+        "w": [
+          "ينص تحديث 4 ديسمبر على تحسين تبادل بيانات المنصة وتحليلها.",
+          "تشمل السياسة تحسين التعريف بحقوق مشاركة المنشآت الصغيرة والمتوسطة وتحليل الشراء المستدام.",
+          "يقترح المشروع دعماً ربع سنوي حسب المسافة الفعلية بحد أقصى 12 يورو لكل كيلومتر."
+        ],
+        "t": [
+          "جهات الشراء الاتحادية وموردو المنصات",
+          "المشترون العموميون والمنشآت المشاركة",
+          "مشغلو القطارات الليلية وموردو أنظمة التسوية"
+        ]
+      }
+    },
+    "vi": {
+      "BE": {
+        "s": "Ngày 4 tháng 12 năm 2026, nội các liên bang Bỉ thông qua cập nhật chính sách mua sắm 2025–2029 và dự thảo hỗ trợ tàu đêm giai đoạn 2027–2029, tối đa 12 euro mỗi km, chuyển Hội đồng Nhà nước lấy ý kiến. Ngày 20 tháng 11, nội các thông qua dự thảo cấp ngân sách tạm thời cho tháng 1–3 năm 2027. Ngày 7 tháng 12, nợ liên bang cuối tháng 11 được công bố là 586,765 tỷ euro.",
+        "l": "Thủ tướng Bart De Wever",
+        "a": [
+          "Cải thiện mua sắm chung và khả năng tham gia của doanh nghiệp nhỏ và vừa",
+          "Trao đổi, phân tích dữ liệu đấu thầu điện tử và mua sắm bền vững",
+          "Thủ tục hỗ trợ tàu đêm và cấp ngân sách tạm thời"
+        ],
+        "n": [
+          "Liên thông và phân tích dữ liệu",
+          "Rà soát thông báo và điều kiện tham gia của doanh nghiệp nhỏ và vừa",
+          "Xác minh khoảng cách và quyết toán hỗ trợ"
+        ],
+        "b": [
+          "Phân tích và liên thông dữ liệu đấu thầu điện tử",
+          "Hỗ trợ doanh nghiệp nhỏ và vừa tham gia mua sắm bền vững",
+          "Xác minh quãng đường và quyết toán trợ cấp đường sắt"
+        ],
+        "w": [
+          "Cập nhật ngày 4 tháng 12 đề cập cải thiện trao đổi và phân tích dữ liệu nền tảng.",
+          "Chính sách tăng cường thông tin về quyền tham gia của doanh nghiệp nhỏ và vừa và phân tích mua sắm bền vững.",
+          "Dự thảo đề xuất hỗ trợ theo quý dựa trên quãng đường thực tế, tối đa 12 euro mỗi km."
+        ],
+        "t": [
+          "Cơ quan mua sắm liên bang và nhà cung cấp nền tảng",
+          "Bên mua công và doanh nghiệp nhỏ và vừa tham gia",
+          "Đơn vị vận hành tàu đêm và nhà cung cấp hệ thống quyết toán"
+        ]
+      }
+    },
+    "id": {
+      "BE": {
+        "s": "Pada 4 Desember 2026, kabinet federal Belgia menyetujui pembaruan kebijakan pengadaan 2025–2029 dan rancangan dukungan kereta malam 2027–2029, maksimum 12 euro per kilometer, yang diajukan kepada Dewan Negara. Pada 20 November kabinet menyetujui rancangan alokasi sementara Januari–Maret 2027. Pada 7 Desember utang federal akhir November diumumkan sebesar 586,765 miliar euro.",
+        "l": "Perdana Menteri Bart De Wever",
+        "a": [
+          "Meningkatkan pengadaan bersama dan akses UKM",
+          "Pertukaran dan analisis data pengadaan elektronik serta pengadaan berkelanjutan",
+          "Proses dukungan kereta malam dan alokasi sementara"
+        ],
+        "n": [
+          "Interoperabilitas dan analisis data",
+          "Peninjauan pengumuman dan persyaratan UKM",
+          "Verifikasi jarak dan rekonsiliasi dukungan"
+        ],
+        "b": [
+          "Analisis dan interoperabilitas pengadaan elektronik",
+          "Dukungan akses UKM dan pengadaan berkelanjutan",
+          "Verifikasi jarak dan rekonsiliasi subsidi kereta"
+        ],
+        "w": [
+          "Pembaruan 4 Desember mencakup peningkatan pertukaran dan analisis data platform.",
+          "Kebijakan mencakup informasi akses UKM dan analisis pengadaan berkelanjutan.",
+          "Rancangan mengatur dukungan triwulanan berdasarkan jarak aktual, maksimum 12 euro per kilometer."
+        ],
+        "t": [
+          "Badan pengadaan federal dan penyedia platform",
+          "Pembeli publik dan UKM peserta",
+          "Operator kereta malam dan penyedia sistem rekonsiliasi"
+        ]
+      }
+    }
+  },
+  "tenders": []
+}
