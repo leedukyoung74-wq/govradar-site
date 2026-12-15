@@ -17,7 +17,7 @@ class RecoveryTests(unittest.TestCase):
   (self.root/'hz'/name).write_text(json.dumps(obj),encoding='utf-8')
  def fill(self,usgs,nws,cisa):
   stamp=(NOW-dt.timedelta(minutes=usgs)).astimezone(KST).strftime('%Y-%m-%dT%H:%M')
-  self.write('official.json',{'usgs_fast_checked':stamp,'sources':{'usgs':{'ok':True}},'items':{}})
+  self.write('official.json',{'usgs_fast_checked':stamp,'sources':{'usgs':{'ok':True,'last_ok':stamp}},'items':{}})
   for n,a in [('nws_active.json',nws),('cisa_kev.json',cisa)]:
    val=(NOW-dt.timedelta(minutes=a)).isoformat()
    self.write(n,{'source_health':{'ok':True,'stale':False,'last_ok':val,'checked_at':val},'items':[]})
@@ -99,4 +99,41 @@ class RecoveryTests(unittest.TestCase):
  def test_source_unchanged(self):
   p=self.root/'hz'/'official.json';b=p.read_bytes();needs(self.root,NOW)
   self.assertEqual(p.read_bytes(),b)
+ def test_corrupt_sources_container_keeps_other_recovery_available(self):
+  self.fill(5,80,10)
+  self.write('official.json',{'sources':['invalid'],'usgs_fast_checked':'2026-11-21T13:55'})
+  r=needs(self.root,NOW);self.assertTrue(r['usgs'] and r['nws'])
+ def test_corrupt_usgs_health_keeps_nws_recovery_available(self):
+  self.fill(5,80,10)
+  self.write('official.json',{'sources':{'usgs':'invalid'},'usgs_fast_checked':'2026-11-21T13:55'})
+  r=needs(self.root,NOW);self.assertTrue(r['usgs'] and r['nws'])
+ def test_corrupt_nws_health_keeps_usgs_recovery_available(self):
+  self.fill(40,10,10)
+  self.write('nws_active.json',{'source_health':[True]})
+  r=needs(self.root,NOW);self.assertTrue(r['usgs'] and r['nws'])
+ def test_corrupt_cisa_health_does_not_stop_independent_sources(self):
+  self.fill(40,80,10)
+  self.write('cisa_kev.json',{'source_health':'invalid'})
+  r=needs(self.root,NOW);self.assertTrue(r['usgs'] and r['nws'] and r['cisa'])
+ def test_usgs_stale_last_success_even_if_fast_stamp_recent(self):
+  self.write('official.json',{'usgs_fast_checked':'2026-11-21T13:55','sources':{'usgs':{'ok':True,'last_ok':'2026-11-21T12:00'}}})
+  self.assertTrue(needs(self.root,NOW)['usgs'])
+ def test_usgs_missing_last_success_not_proven_fresh(self):
+  self.write('official.json',{'usgs_fast_checked':'2026-11-21T13:55','sources':{'usgs':{'ok':True}}})
+  self.assertTrue(needs(self.root,NOW)['usgs'])
+ def test_unknown_usgs_health_does_not_claim_failed_cooldown(self):
+  self.write('official.json',{'usgs_fast_checked':'2026-11-21T13:55','sources':{'usgs':{}}})
+  self.assertTrue(needs(self.root,NOW)['usgs'])
+ def test_unknown_nws_health_not_a_recent_confirmed_failure(self):
+  self.write('nws_active.json',{'source_health':{'ok':'false','stale':True,'checked_at':NOW.isoformat()}})
+  self.assertTrue(needs(self.root,NOW)['nws'])
+ def test_inconsistent_nws_status_is_due(self):
+  self.write('nws_active.json',{'source_health':{'ok':True,'stale':True,'checked_at':NOW.isoformat(),'last_ok':NOW.isoformat()}})
+  self.assertTrue(needs(self.root,NOW)['nws'])
+ def test_date_only_not_a_success_timestamp(self):
+  self.assertIsNone(kst_stamp('2026-11-21'))
+  self.assertIsNone(utc_stamp('2026-11-21'))
+ def test_valid_daily_and_fast_timestamps_preserved(self):
+  self.write('official.json',{'usgs_fast_checked':'2026-11-21T13:55','sources':{'usgs':{'ok':True,'last_ok':'2026-11-21T13:59'}}})
+  self.assertFalse(needs(self.root,NOW)['usgs'])
 if __name__=='__main__':unittest.main()
