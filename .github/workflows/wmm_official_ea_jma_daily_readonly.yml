@@ -61,9 +61,20 @@ jobs:
                 "ea_active=",r["feeds"]["ea"]["count"],
                 "jma_bulletins=",r["feeds"]["jma"]["count"])
           PY
+      - name: Discard ephemeral official public response data
+        if: always()
+        shell: bash
+        run: rm -rf "$RUNNER_TEMP/wmm-regional-internal"
+  official_hk_nz_probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - id: setup_python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - name: Checkout proven Hong Kong SAR and New Zealand official parser code
         id: hk_nz_checkout
-        if: ${{ !cancelled() && steps.setup_python.outcome == 'success' }}
         uses: actions/checkout@v4
         with:
           ref: 58d9f149917b662a2a4e0381a40530e24f07e1a7
@@ -71,10 +82,8 @@ jobs:
           persist-credentials: false
       - name: Test Hong Kong HKO and New Zealand GeoNet parsers (synthetic fixtures)
         id: hk_nz_test
-        if: ${{ !cancelled() && steps.hk_nz_checkout.outcome == 'success' }}
         run: python -m unittest discover -s hk_nz/tests -p 'test_official_hk_nz_feeds.py' -v
       - name: Read official Hong Kong SAR RSS and New Zealand GeoNet (private/temp only)
-        if: ${{ !cancelled() && steps.hk_nz_test.outcome == 'success' }}
         shell: bash
         run: |
           set -Eeuo pipefail
@@ -99,9 +108,20 @@ jobs:
           print("HKO_GEONET_LIVE_PASS hko_rss_items=",r["feeds"]["hko"]["count"],
                 "nz_recent_quakes=",r["feeds"]["geonet"]["count"])
           PY
+      - name: Discard ephemeral official public response data
+        if: always()
+        shell: bash
+        run: rm -rf "$RUNNER_TEMP/wmm-regional-internal"
+  official_uk_ca_probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - id: setup_python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - name: Checkout proven Met Office UK and Canada Toronto reader code
         id: uk_ca_checkout
-        if: ${{ !cancelled() && steps.setup_python.outcome == 'success' }}
         uses: actions/checkout@v4
         with:
           ref: 02f00ab07ce3013341f362155810658292eb5d17
@@ -109,10 +129,8 @@ jobs:
           persist-credentials: false
       - name: Test public UK Met Office and Canada Toronto ECCC reader
         id: uk_ca_test
-        if: ${{ !cancelled() && steps.uk_ca_checkout.outcome == 'success' }}
         run: python -m unittest discover -s uk_ca/tests -p 'test_official_uk_ca_feeds.py' -v
       - name: Read official UK-wide RSS and Canadian Toronto region Atom without publishing
-        if: ${{ !cancelled() && steps.uk_ca_test.outcome == 'success' }}
         shell: bash
         run: |
           set -Eeuo pipefail
@@ -137,9 +155,20 @@ jobs:
           print("OFFICIAL_UK_CA_PASS uk_recent=",x["feeds"]["uk"]["count"],
                 "toronto_recent=",x["feeds"]["ca"]["count"])
           PY
+      - name: Discard ephemeral official public response data
+        if: always()
+        shell: bash
+        run: rm -rf "$RUNNER_TEMP/wmm-regional-internal"
+  official_eu_au_cyber_probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - id: setup_python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - name: Checkout independently validated EU and Australia official cybersecurity RSS readers
         id: cyber_checkout
-        if: ${{ !cancelled() && steps.setup_python.outcome == 'success' }}
         uses: actions/checkout@v4
         with:
           ref: def40900c044cf964aa13a69abaf04a8022b842a
@@ -147,10 +176,8 @@ jobs:
           persist-credentials: false
       - name: Test EU and Australian cyber source evidence policy (no breach claims)
         id: cyber_test
-        if: ${{ !cancelled() && steps.cyber_checkout.outcome == 'success' }}
         run: python -m unittest discover -s cyber/tests -p 'test_official_eu_au_cyber_rss.py' -v
       - name: Read official CERT-EU and Australian ACSC advisories, no publication
-        if: ${{ !cancelled() && steps.cyber_test.outcome == 'success' }}
         shell: bash
         run: |
           set -Eeuo pipefail
