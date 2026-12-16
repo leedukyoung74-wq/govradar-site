@@ -1,0 +1,62 @@
+{
+  "schema": "wmm.research_evidence.v1",
+  "iso": "PH-BARMM",
+  "status": "HOLD_SOURCE_READBACK_REQUIRED",
+  "eligible_for_import": false,
+  "baseline": {
+    "commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+    "blob": "af1e8537808bab6ddffd503c8e78509b8f2dae04",
+    "updated": "2026-10-31"
+  },
+  "research_date": "2026-12-16",
+  "direct_source_readback": false,
+  "independent_review": false,
+  "leader_rechecked": false,
+  "risk_rechecked": false,
+  "scope": "EVIDENCE_AND_MULTILINGUAL_SUMMARY_ONLY_NOT_COMPLETE_COUNTRY_UPDATE",
+  "sources": [
+    {
+      "published": "2026-11-03",
+      "url": "https://beza.bangsamoro.gov.ph/news/beza-minda-forge-partnership-to-advance-investment-promotion-and-economic-zone-development-in-barmm-and-mindanao",
+      "title": "BEZA and MinDA investment and economic-zone cooperation",
+      "fact_ko": "10월 28일 MOU 체결을 11월 3일 발표. 경제특구 개발 및 투자촉진 협력 틀 마련.",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    },
+    {
+      "published": "2026-12-01",
+      "url": "https://officialgazette.bangsamoro.gov.ph/2026/12/01/2nd-bangsamoro-development-plan-2023-2028/",
+      "title": "Second Bangsamoro Development Plan 2023–2028",
+      "fact_ko": "공식 관보에 개발계획 등록. 계획의 세부 신규 재원 및 사업별 발주는 확인하지 못함.",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    }
+  ],
+  "summary": {
+    "ko": "방사모로 경제특구청은 11월 3일 민다나오 개발청과의 투자촉진 협력 MOU를 발표했다. 12월 1일 제2차 방사모로 개발계획이 관보에 등록됐다. 개별 계약과 신규 지원금은 미확인이다.",
+    "en": "BEZA announced investment-promotion cooperation with MinDA on 3 November. The second Bangsamoro development plan was indexed in the official gazette on 1 December. Individual contracts and new grants remain unverified.",
+    "es": "BEZA anunció cooperación de promoción de inversiones con MinDA el 3 de noviembre. El segundo plan de desarrollo de Bangsamoro se registró en la gaceta oficial el 1 de diciembre. Contratos y nuevas subvenciones no verificados.",
+    "fr": "BEZA a annoncé le 3 novembre une coopération avec MinDA pour promouvoir les investissements. Le deuxième plan de développement de Bangsamoro a été répertorié au journal officiel le 1er décembre. Contrats et nouvelles aides non vérifiés.",
+    "ar": "أعلنت هيئة المناطق الاقتصادية في بانغسامورو في 3 نوفمبر تعاوناً مع هيئة تنمية مينداناو لتشجيع الاستثمار. وأُدرجت خطة التنمية الثانية في الجريدة الرسمية في 1 ديسمبر. لم تتحقق العقود والمنح الجديدة.",
+    "vi": "BEZA thông báo hợp tác xúc tiến đầu tư với MinDA ngày 3 tháng 11. Kế hoạch phát triển Bangsamoro thứ hai được đăng trong công báo ngày 1 tháng 12. Chưa xác minh hợp đồng và hỗ trợ mới.",
+    "id": "BEZA mengumumkan kerja sama promosi investasi dengan MinDA pada 3 November. Rencana pembangunan Bangsamoro kedua tercatat dalam lembaran resmi pada 1 Desember. Kontrak dan hibah baru belum diverifikasi."
+  },
+  "opportunity_hypotheses": [
+    {
+      "title_ko": "경제특구 민간기업 매칭 조건 조사",
+      "basis": "https://beza.bangsamoro.gov.ph/news/beza-minda-forge-partnership-to-advance-investment-promotion-and-economic-zone-development-in-barmm-and-mindanao",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    },
+    {
+      "title_ko": "지역개발 공개사업 추적",
+      "basis": "https://officialgazette.bangsamoro.gov.ph/2026/12/01/2nd-bangsamoro-development-plan-2023-2028/",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    },
+    {
+      "title_ko": "현지 중소기업 지원기관 협력 검토",
+      "basis": "https://beza.bangsamoro.gov.ph/news/beza-minda-forge-partnership-to-advance-investment-promotion-and-economic-zone-development-in-barmm-and-mindanao",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    }
+  ],
+  "tenders": []
+}
