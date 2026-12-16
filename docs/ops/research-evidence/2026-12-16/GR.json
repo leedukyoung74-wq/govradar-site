@@ -1,0 +1,52 @@
+{
+  "schema": "wmm.research_evidence.v1",
+  "iso": "GR",
+  "status": "HOLD_SOURCE_READBACK_REQUIRED",
+  "eligible_for_import": false,
+  "baseline": {
+    "commit": "9e5e692ae33418082b434eac016375a6a402d1fe",
+    "blob": "23d0071a4ae96bb007a8af165614b2c82c43cc7d",
+    "updated": "2026-11-07"
+  },
+  "research_date": "2026-12-16",
+  "direct_source_readback": false,
+  "independent_review": false,
+  "leader_rechecked": false,
+  "risk_rechecked": false,
+  "scope": "EVIDENCE_AND_MULTILINGUAL_SUMMARY_ONLY_NOT_COMPLETE_COUNTRY_UPDATE",
+  "sources": [
+    {
+      "published": "2026-09-29",
+      "url": "https://greece20.gov.gr/en/greece-submits-final-payment-requests-under-the-recovery-and-resilience-facility/",
+      "title": "Greece final RRF requests submitted",
+      "fact_ko": "그리스 2.0 최종 보조금·대출 지급 요청 제출 발표.",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    },
+    {
+      "published": "2026-12-15",
+      "url": "https://www.ekathimerini.com/economy/1324472/brussels-approves-greeces-final-rrf-funding-package/",
+      "title": "Reported final RRF funding approval",
+      "fact_ko": "언론은 12월 14일 집행 결정에 따른 113억2000만 유로 지급 승인 보도. 실제 송금 및 결정문 직접 확인 필요.",
+      "evidence": "MEDIA_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    }
+  ],
+  "summary": {
+    "ko": "그리스는 9월 29일 최종 회복기금 지급 요청 제출을 발표했다. 12월 15일 언론은 전날 113억2000만 유로 지급 승인을 보도했다. 공식 결정문 및 실제 지급은 미확인이다.",
+    "en": "Greece announced final recovery-fund payment requests on 29 September. Media reported approval of EUR11.32 billion on 14 December, in a 15 December report. Official decisions and actual disbursement remain unverified.",
+    "es": "Grecia anunció solicitudes finales del fondo de recuperación el 29 de septiembre. La prensa del 15 de diciembre informó de la aprobación de 11.320 millones EUR el día 14. Decisiones oficiales y desembolso no verificados.",
+    "fr": "La Grèce a annoncé les demandes finales le 29 septembre. La presse du 15 décembre a rapporté une approbation de 11,32 milliards EUR le 14 décembre. Décisions officielles et versement non vérifiés.",
+    "ar": "أعلنت اليونان طلبات الدفع النهائية في 29 سبتمبر. وأفادت الصحافة في 15 ديسمبر بالموافقة على 11.32 مليار يورو في اليوم السابق. لم تتحقق القرارات الرسمية والصرف.",
+    "vi": "Hy Lạp công bố yêu cầu thanh toán cuối ngày 29 tháng 9. Báo chí ngày 15 tháng 12 đưa tin phê duyệt 11,32 tỷ EUR ngày 14. Chưa xác minh quyết định chính thức và giải ngân.",
+    "id": "Yunani mengumumkan permintaan pembayaran akhir 29 September. Media 15 Desember melaporkan persetujuan EUR11,32 miliar pada 14 Desember. Keputusan resmi dan pencairan belum diverifikasi."
+  },
+  "opportunity_hypotheses": [
+    {
+      "title_ko": "회복기금 지원사업 후속 집행 확인",
+      "basis": "https://greece20.gov.gr/en/greece-submits-final-payment-requests-under-the-recovery-and-resilience-facility/",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    }
+  ],
+  "tenders": []
+}
