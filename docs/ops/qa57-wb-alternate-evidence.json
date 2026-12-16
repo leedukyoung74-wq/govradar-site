@@ -1,0 +1,132 @@
+{
+  "schema": "wmm.wb_alternate_review_evidence.v1",
+  "as_of": "2026-12-16",
+  "documentation": "https://financesone.worldbank.org/api-explorer?id=DS00979",
+  "dataset": "DS00979",
+  "resource": "RS00909",
+  "tests": [
+    {
+      "id": 49757223150,
+      "job": 153282945151,
+      "result": {
+        "schema": "wmm.wb_alternate_review.v1",
+        "checked_at": "2026-12-16T08:49:59+00:00",
+        "official_documentation": "https://financesone.worldbank.org/api-explorer?id=DS00979",
+        "publication_approved": false,
+        "automatic_substitution_allowed": false,
+        "requests": 2,
+        "steps": [
+          {
+            "route": "primary",
+            "http": 200,
+            "content_type": "text/plain",
+            "bytes": 19842,
+            "sha256": "702f6453bf58679bc602385d5501ec8ea5424cc89d030fc715661d348bc5da74"
+          },
+          {
+            "route": "alternate",
+            "http": 200,
+            "content_type": "application/json",
+            "bytes": 16071,
+            "sha256": "053310b04ebb287e8c73c0a29f1bf3643363c124c3c4609a6347aa366d848a17"
+          }
+        ],
+        "returned_field_names": [
+          "bid_description",
+          "country_code",
+          "country_name",
+          "deadline_date",
+          "id",
+          "notice_type",
+          "procurement_category",
+          "procurement_method",
+          "project_id",
+          "publication___calendar_year",
+          "publication___fiscal_year",
+          "publication_date",
+          "region",
+          "sector",
+          "url"
+        ],
+        "primary_rows": 5,
+        "alternate_rows": 20,
+        "primary_identifiable": 5,
+        "alternate_identifiable": 20,
+        "overlap": 0,
+        "exact_field_matches": 0,
+        "conflicts": [],
+        "incomplete_matches": 0,
+        "alternate_latest_sample_publication": "2005-11-08",
+        "recent_sample_only": false,
+        "verdict": "HOLD_INSUFFICIENT_OR_CONFLICTING_EVIDENCE"
+      }
+    },
+    {
+      "id": 49757425879,
+      "job": 153283623657,
+      "result": {
+        "schema": "wmm.wb_alternate_review.v1",
+        "checked_at": "2026-12-16T08:51:09+00:00",
+        "official_documentation": "https://financesone.worldbank.org/api-explorer?id=DS00979",
+        "publication_approved": false,
+        "automatic_substitution_allowed": false,
+        "requests": 3,
+        "steps": [
+          {
+            "route": "primary",
+            "http": 200,
+            "content_type": "text/plain",
+            "bytes": 19842,
+            "sha256": "702f6453bf58679bc602385d5501ec8ea5424cc89d030fc715661d348bc5da74"
+          },
+          {
+            "route": "alternate_count",
+            "http": 200,
+            "content_type": "application/json",
+            "bytes": 853,
+            "sha256": "5ecc7e97c3f0f05f4708b45cb7610352c88c02e4a9077aea8feb8401cd650697"
+          },
+          {
+            "route": "alternate_tail",
+            "http": 200,
+            "content_type": "application/json",
+            "bytes": 16212,
+            "sha256": "3ed944a4f030d5bc9716ad97f5a6453578ae700654ccd1aa1e936102316a97af"
+          }
+        ],
+        "dataset_reported_count": 429695,
+        "returned_field_names": [
+          "bid_description",
+          "country_code",
+          "country_name",
+          "deadline_date",
+          "id",
+          "notice_type",
+          "procurement_category",
+          "procurement_method",
+          "project_id",
+          "publication___calendar_year",
+          "publication___fiscal_year",
+          "publication_date",
+          "region",
+          "sector",
+          "url"
+        ],
+        "primary_rows": 5,
+        "alternate_rows": 20,
+        "primary_identifiable": 5,
+        "alternate_identifiable": 20,
+        "overlap": 0,
+        "exact_field_matches": 0,
+        "conflicts": [],
+        "incomplete_matches": 0,
+        "alternate_latest_sample_publication": "2026-12-13",
+        "recent_sample_only": true,
+        "verdict": "HOLD_INSUFFICIENT_OR_CONFLICTING_EVIDENCE",
+        "tail_order_not_guaranteed_by_publication_date": true
+      }
+    }
+  ],
+  "conclusion": "HTTP and JSON readback confirmed; last-page sample contains recent publications, but neither test matched primary notice IDs. Filter behavior and full equivalence remain unverified. Do not automatically substitute or publish.",
+  "production_approved": false
+}
