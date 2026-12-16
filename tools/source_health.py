@@ -163,7 +163,8 @@ def probe(spec, previous, now, transport=fetch, sleep=time.sleep):
     if old.get("defer_until"):
         until = dt.datetime.fromisoformat(old["defer_until"])
         if now < until:
-            row.update(status="RATE_LIMIT_DEFERRED", defer_until=old["defer_until"])
+            row.update(status="RATE_LIMIT_DEFERRED", defer_until=old["defer_until"],
+                       checked_at=old.get("checked_at"))
             return row
     for i in range(MAX_ATTEMPTS):
         row["attempts"] += 1
