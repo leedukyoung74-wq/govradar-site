@@ -1,0 +1,49 @@
+{
+  "schema": "wmm.research_evidence.v1",
+  "iso": "BH",
+  "status": "HOLD_SOURCE_READBACK_REQUIRED",
+  "eligible_for_import": false,
+  "baseline": {
+    "commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+    "blob": "de1fe1471b23ccc4f80978fa1e6d3e2bd5331c8b",
+    "updated": "2026-11-07"
+  },
+  "research_date": "2026-12-16",
+  "direct_source_readback": false,
+  "independent_review": false,
+  "leader_rechecked": false,
+  "risk_rechecked": false,
+  "scope": "EVIDENCE_AND_MULTILINGUAL_SUMMARY_ONLY_NOT_COMPLETE_COUNTRY_UPDATE",
+  "sources": [
+    {
+      "published": "2026-12-11",
+      "url": "https://www.sdgs.gov.bh/NewsDetails?nid=LrrgLDuWTUgZ2%2FWlvUwdjg%3D%3D",
+      "title": "Bahrain EDB India delegation",
+      "fact_ko": "경제개발위원회의 인도 방문 및 양국 무역·투자 협력 논의 발표. 개별 투자 계약 아님.",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    }
+  ],
+  "summary": {
+    "ko": "12월 11일 바레인 정부는 경제개발위원회의 인도 방문 및 투자협력 논의를 발표했다. 신규 계약 및 기업별 지원 자격은 미확인이다.",
+    "en": "Bahrain reported an EDB delegation visit to India and discussions on trade and investment cooperation on 11 December. Individual contracts and eligibility are unverified.",
+    "es": "Baréin informó el 11 de diciembre de una visita de su agencia de desarrollo económico a India y conversaciones de inversión y comercio. Contratos y requisitos no verificados.",
+    "fr": "Bahreïn a annoncé le 11 décembre une visite de son agence de développement économique en Inde et des discussions commerciales et d’investissement. Contrats et éligibilité non vérifiés.",
+    "ar": "أعلنت البحرين في 11 ديسمبر عن زيارة وفد مجلس التنمية الاقتصادية للهند ومناقشات التعاون التجاري والاستثماري. لم تتحقق العقود الفردية أو الأهلية.",
+    "vi": "Bahrain ngày 11 tháng 12 thông báo chuyến thăm Ấn Độ của hội đồng phát triển kinh tế và thảo luận thương mại, đầu tư. Chưa xác minh hợp đồng và điều kiện.",
+    "id": "Bahrain pada 11 Desember melaporkan kunjungan delegasi EDB ke India dan pembahasan perdagangan serta investasi. Kontrak dan kelayakan belum diverifikasi."
+  },
+  "opportunity_hypotheses": [
+    {
+      "title_ko": "민간 국제투자 협력기관 조사",
+      "basis": "https://www.sdgs.gov.bh/NewsDetails?nid=LrrgLDuWTUgZ2%2FWlvUwdjg%3D%3D",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    },
+    {
+      "title_ko": "기업 매칭 수요 확인",
+      "basis": "https://www.sdgs.gov.bh/NewsDetails?nid=LrrgLDuWTUgZ2%2FWlvUwdjg%3D%3D",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    }
+  ],
+  "tenders": []
+}
