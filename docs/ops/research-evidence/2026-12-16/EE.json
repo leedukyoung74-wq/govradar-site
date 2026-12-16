@@ -1,7 +1,7 @@
 {
   "schema": "wmm.research_evidence.v1",
   "iso": "EE",
-  "status": "HOLD_SOURCE_READBACK_REQUIRED",
+  "status": "HOLD_PARTIAL_READBACK_AND_COUNTRY_QA_REQUIRED",
   "eligible_for_import": false,
   "baseline": {
     "commit": "9e5e692ae33418082b434eac016375a6a402d1fe",
@@ -20,11 +20,20 @@
       "url": "https://www.e-resident.gov.ee/et/blog/posts/estonia-ai-strategy/",
       "title": "Estonia AI strategy and draft legislation",
       "fact_ko": "전자거주 공식 블로그는 정부의 11월 12일 법안 승인 및 의회 제출 상태를 설명한다. 기사 발행일 미확인.",
-      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
-      "direct_readback": false,
+      "evidence": "DIRECT_BODY_MARKERS_MATCHED_SEMANTIC_REVIEW_PENDING",
+      "direct_readback": true,
       "event_date": "2026-11-12",
       "publication_date_unverified": true,
-      "date_type": "EVENT_DATE_PUBLICATION_UNVERIFIED"
+      "date_type": "EVENT_DATE_PUBLICATION_UNVERIFIED",
+      "direct_probe": {
+        "run_id": 49749840090,
+        "sha256": "54fb25ff19349bb2c94528c8b1634d7b0ec5befb54eeb1cf325ae7ac37524c9f",
+        "markers": {
+          "12 november 2026": true,
+          "riigikogu": true
+        },
+        "semantic_review_required": true
+      }
     }
   ],
   "summary": {
