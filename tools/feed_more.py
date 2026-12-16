@@ -581,6 +581,42 @@ def sam_page_plan(total, day, per_page=1000):
     return [0, 1 + start, 1 + (start + 1) % tail]
 
 
+def write_sam_review_snapshot(path, rows, *, checked_at, offsets, reported_total):
+    """Keep a bounded, redacted run artifact separate from public feeds.
+
+    Input rows are already normalized eligible search candidates. This is
+    observation evidence only, never an active catalogue or carry source.
+    """
+    import tempfile
+    evidence = []
+    for row in rows[:3000]:
+        url = urllib.parse.urlsplit(row.get("url", ""))
+        if (url.scheme != "https" or url.hostname not in ("sam.gov", "www.sam.gov")
+                or url.username or url.password):
+            continue
+        evidence.append({"sid": row["sid"], "title": row["title"],
+                         "buyer": row.get("buyer", ""), "deadline_at": row["deadline_at"],
+                         "url": urllib.parse.urlunsplit(("https", url.hostname, url.path, "", "")),
+                         "source": "SAM.gov (US)"})
+    payload = {"schema": "sam_review_snapshot_v1", "checked_at": checked_at,
+               "source": "SAM.gov (US)", "review_only": True,
+               "production_import": False, "open_verified": False,
+               "page_offsets": list(offsets), "reported_total": reported_total,
+               "count": len(evidence), "items": evidence}
+    parent = os.path.dirname(os.path.abspath(path))
+    tmp = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf8", dir=parent,
+                                         delete=False) as fp:
+            tmp = fp.name
+            json.dump(payload, fp, ensure_ascii=False)
+        os.replace(tmp, path)
+    finally:
+        if tmp is not None and os.path.exists(tmp):
+            os.unlink(tmp)
+    return len(evidence)
+
+
 def sam():
     """SAM.gov public solicitations: preserve official active state, posted/deadline filters,
     bounded pagination and explicitly report incomplete provider coverage.
@@ -689,6 +725,19 @@ def sam():
         st["notes"].append("selection_cap_reached; eligible notices omitted")
     if len(out) > cap:
         for unused in out[cap:]: drop(S, "source-cap")
+    # Opt-in runner artifact, never a file under data_branch/feeds.
+    # Do not create an alternative collector or change the public 80-row cap.
+    review_path = os.environ.get("WMM_SAM_REVIEW_SNAPSHOT")
+    if review_path:
+        try:
+            st["review_snapshot_count"] = write_sam_review_snapshot(
+                review_path, out, checked_at=datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                offsets=scanned_offsets, reported_total=total)
+            st["review_snapshot_state"] = "WRITTEN_REVIEW_ONLY"
+        except (OSError, ValueError, TypeError, KeyError):
+            st["review_snapshot_state"] = "ERROR"
+            st["notes"].append("sam_review_snapshot_write_failed")
+            st["coverage_partial"] = True
     # Some official uiLink pages require SAM.gov login/role; this is not
     # evidence that an unauthenticated visitor can open the record.
     return out[:cap]
