@@ -32,7 +32,7 @@ class HomeTenderBoardTests(unittest.TestCase):
             html=P.country_tender_preview(lang,"ET")
             self.assertIn('"iso": "ET"',html)
             self.assertIn('"limit": 2',html)
-            self.assertIn('cfg.limit,cfg.iso',html)
+            self.assertIn('countryTenderSnapshot(j,now,cfg.iso,cfg.limit)',html)
             self.assertNotIn('<li class=',html)
         self.assertIn('"iso": "GB-SCT"',P.country_tender_preview("en","GB-SCT"))
         with self.assertRaises(ValueError):
@@ -81,6 +81,26 @@ console.log(JSON.stringify([result(now,"ET"),result(now+60000,"ET"),result(now+1
             [2,{"exact":1,"uncertain":1},["fourth","third"]],
             [1,{"exact":1,"uncertain":0},["foreign"]],
             None,[0,{"exact":0,"uncertain":0},[]],None])
+
+    @unittest.skipUnless(shutil.which("node"),"Node.js required")
+    def test_global_snapshot_counts_match_preview_and_kst_day(self):
+        script="global.window={};\n"+P.DLJS+"\n"+P.HOME_TENDER_JS+"""
+const now=Date.parse("2026-12-16T15:00:00Z");
+function row(id,iso,deadline_at,added,extra={}){return {title:id,iso,slug:"test",url:"https://example.org/"+id,deadline_at,added,...extra}}
+const items=[
+row("near","ET","2026-12-16T15:01:00Z","2026-12-17"),
+row("dateonly","ET","2026-12-17","2026-12-17"),
+row("later","GB","2026-12-19T15:00:00Z","2026-12-16"),
+row("stale","US","2026-12-17T00:00:00Z","2026-12-17",{stale:true})];
+const j={updated:"2026-12-16T14:00Z",count:items.length,items};
+function result(at){const s=globalTenderSnapshot(j,at,1);return s&&[s.total,s.breakdown,s.countries,s.fresh.length,s.urgent.length,s.rows.map(r=>r.x.title)]}
+console.log(JSON.stringify([result(now),result(now+60000),result(now+31*3600000)]));
+"""
+        out=json.loads(subprocess.check_output(["node","-e",script],text=True))
+        self.assertEqual(out,[
+            [3,{"exact":2,"uncertain":1},2,2,1,["near"]],
+            [2,{"exact":1,"uncertain":1},2,1,0,["dateonly"]],
+            None])
 
 if __name__=="__main__":
     unittest.main()
