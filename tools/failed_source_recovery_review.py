@@ -12,7 +12,9 @@ ROUTES = {
         "action": "VERIFY_AUTHORIZED_FILE_ACCESS",
         "references": [
             ("https://open.canada.ca/data/en/dataset/6abd20d4-7a1c-4b38-baa2-9525d0bb2fd2", "CATALOG_SAME_HOST_NOT_ALTERNATE"),
-            ("https://donnees-data.tpsgc-pwgsc.gc.ca/ba2/ac-cb/soutien-support-eng.html", "SCHEMA_REFERENCE")],
+            ("https://donnees-data.tpsgc-pwgsc.gc.ca/ba2/ac-cb/soutien-support-eng.html", "SCHEMA_REFERENCE"),
+            ("https://donnees-data.tpsgc-pwgsc.gc.ca/ba2/ac-cb/achatscanada-canadabuys-dd.xml", "DATA_DICTIONARY_NOT_RETRIEVED"),
+            ("https://canadabuys.canada.ca/en/support/following-saved-search-or-tender-notice", "OFFICIAL_SUBSCRIPTION_INSTRUCTIONS_NOT_FEED")],
     },
     "INT-ADB": {
         "primary": "https://www.adb.org/projects/tenders",
@@ -21,7 +23,8 @@ ROUTES = {
             ("https://www.adb.org/business/opportunities-outreach", "PROJECT_PROCUREMENT_DIRECTORY"),
             ("https://www.adb.org/business/how-to/what-consultant-management-system", "CONSULTING_ONLY"),
             ("https://www.adb.org/business/institutional-procurement/notices", "CORPORATE_ONLY"),
-            ("https://data.adb.org/terms-use-data", "DATA_LIBRARY_TERMS_NOT_NOTICE_LICENSE")],
+            ("https://data.adb.org/terms-use-data", "DATA_LIBRARY_TERMS_NOT_NOTICE_LICENSE"),
+            ("https://data.adb.org/dataset/operational-procurement-database", "HISTORICAL_AWARDS_NOT_OPEN_TENDERS")],
     },
     "INT-AFDB": {
         "primary": "https://www.afdb.org/en/projects-and-operations/procurement",
@@ -29,7 +32,8 @@ ROUTES = {
         "references": [
             ("https://www.afdb.org/en/rss-feeds", "RSS_DIRECTORY_NOT_VERIFIED_ENDPOINT"),
             ("https://www.afdb.org/en/documents/category/specific-procurement-notices", "SPECIFIC_NOTICE_DIRECTORY"),
-            ("https://www.afdb.org/en/documents/category/general-procurement-notices", "GENERAL_NOTICE_NOT_OPEN_BID")],
+            ("https://www.afdb.org/en/documents/category/general-procurement-notices", "GENERAL_NOTICE_NOT_OPEN_BID"),
+            ("https://www.afdb.org/en/newsletter", "OFFICIAL_ALERT_SUBSCRIPTION_NOT_FEED")],
     },
     "INT-UNGM": {
         "primary": "https://www.ungm.org/Public/Notice",
