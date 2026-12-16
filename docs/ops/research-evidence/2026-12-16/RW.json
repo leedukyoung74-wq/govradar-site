@@ -1,0 +1,70 @@
+{
+  "schema": "wmm.research_evidence.v1",
+  "iso": "RW",
+  "status": "HOLD_SOURCE_READBACK_REQUIRED",
+  "eligible_for_import": false,
+  "baseline": {
+    "commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+    "blob": "862acc1e5bf10b93630a5f3850d886826df1ff63",
+    "updated": "2026-10-30"
+  },
+  "research_date": "2026-12-16",
+  "direct_source_readback": false,
+  "independent_review": false,
+  "leader_rechecked": false,
+  "risk_rechecked": false,
+  "scope": "EVIDENCE_AND_MULTILINGUAL_SUMMARY_ONLY_NOT_COMPLETE_COUNTRY_UPDATE",
+  "sources": [
+    {
+      "published": "2026-11-23",
+      "url": "https://www.minaffet.gov.rw/updates/news-details/rwanda-and-denmark-strengthen-bilateral-partnership-through-signing-of-three-instruments",
+      "title": "Rwanda and Denmark bilateral partnership",
+      "fact_ko": "르완다 외교부는 덴마크 기업들과 에너지·보건·인프라·농업·디지털 전환 투자 기회를 논의했다고 발표했다.",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    },
+    {
+      "published": "2026-12-07",
+      "url": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099120726124041631",
+      "title": "Rwanda Digital Acceleration Project P173373 procurement plan",
+      "fact_ko": "세계은행 디지털 가속화 사업 조달계획 문서 등록. 개별 입찰 공고 아님.",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    },
+    {
+      "published": "2026-12-03",
+      "url": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099120326101015064",
+      "title": "Kigali Logistics Platform Connectivity Development Project P180228 procurement plan",
+      "fact_ko": "키갈리 물류 플랫폼 연결성 개발사업 조달계획 문서 등록.",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    }
+  ],
+  "summary": {
+    "ko": "11월 23일 르완다 외교부는 덴마크와 디지털 전환·에너지 등 투자협력을 논의했다고 밝혔다. 세계은행은 12월 7일 디지털 가속화, 12월 3일 키갈리 물류 연결 사업 조달계획을 등록했다. 개별 발주는 미확인이다.",
+    "en": "Rwanda reported investment discussions with Denmark on 23 November. World Bank indexed records list procurement plans for digital acceleration on 7 December and Kigali logistics connectivity on 3 December. Individual tenders are unverified.",
+    "es": "Ruanda informó el 23 de noviembre de conversaciones de inversión con Dinamarca. El Banco Mundial registra planes de contratación digital del 7 de diciembre y logística de Kigali del 3 de diciembre. No se verificaron licitaciones individuales.",
+    "fr": "Le Rwanda a annoncé le 23 novembre des discussions d’investissement avec le Danemark. La Banque mondiale répertorie des plans de passation numérique du 7 décembre et logistique de Kigali du 3 décembre. Les marchés individuels restent à vérifier.",
+    "ar": "أعلنت رواندا في 23 نوفمبر محادثات استثمار مع الدنمارك. وتدرج وثائق البنك الدولي خطط مشتريات للتسريع الرقمي في 7 ديسمبر وربط الخدمات اللوجستية في كيغالي في 3 ديسمبر. لم تتحقق المناقصات الفردية.",
+    "vi": "Rwanda thông báo đàm phán đầu tư với Đan Mạch ngày 23 tháng 11. Hồ sơ Ngân hàng Thế giới ghi kế hoạch mua sắm số ngày 7 tháng 12 và kết nối logistics Kigali ngày 3 tháng 12. Chưa xác minh từng gói thầu.",
+    "id": "Rwanda melaporkan pembahasan investasi dengan Denmark pada 23 November. Bank Dunia mencatat rencana pengadaan percepatan digital 7 Desember dan konektivitas logistik Kigali 3 Desember. Tender individual belum diverifikasi."
+  },
+  "opportunity_hypotheses": [
+    {
+      "title_ko": "디지털 가속화 후속 조달 추적",
+      "basis": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099120726124041631",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    },
+    {
+      "title_ko": "민간 에너지·디지털 기업 매칭 검토",
+      "basis": "https://www.minaffet.gov.rw/updates/news-details/rwanda-and-denmark-strengthen-bilateral-partnership-through-signing-of-three-instruments",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    },
+    {
+      "title_ko": "물류 인프라 공급기업 조건 조사",
+      "basis": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099120326101015064",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    }
+  ],
+  "tenders": []
+}
