@@ -1,0 +1,62 @@
+{
+  "schema": "wmm.research_evidence.v1",
+  "iso": "OM",
+  "status": "HOLD_SOURCE_READBACK_REQUIRED",
+  "eligible_for_import": false,
+  "baseline": {
+    "commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+    "blob": "5e12810e212496a2561ab0926362f32ae9c29497",
+    "updated": "2026-10-30"
+  },
+  "research_date": "2026-12-16",
+  "direct_source_readback": false,
+  "independent_review": false,
+  "leader_rechecked": false,
+  "risk_rechecked": false,
+  "scope": "EVIDENCE_AND_MULTILINGUAL_SUMMARY_ONLY_NOT_COMPLETE_COUNTRY_UPDATE",
+  "sources": [
+    {
+      "published": "2026-12-07",
+      "url": "https://www.fm.gov.om/en/67940/",
+      "title": "Oman–Korea Joint Committee",
+      "fact_ko": "두큼 경제특구 전기차·배터리셀 제조 투자 및 Invest Oman–KOTRA 협력, 공동 투자 플랫폼 논의. 신규 계약 확정 아님.",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    },
+    {
+      "published": "2026-11-04",
+      "url": "https://duqm.gov.om/en/sezad/media/news/2026/duqm-now-explores-customers-abroad-suppliers-at-home",
+      "title": "Duqm investment and local suppliers",
+      "fact_ko": "경제특구 입주 투자조건 및 현지 중소기업 공급망 참여 방안 논의. 개별 입찰 아님.",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    }
+  ],
+  "summary": {
+    "ko": "12월 7일 한국·오만 공동위원회는 두큼 전기차·배터리 제조 투자와 공동 투자 플랫폼을 논의했다. 11월 4일 두큼 경제특구는 해외 고객 및 현지 공급기업 참여를 다뤘다. 개별 계약 및 공고는 미확인이다.",
+    "en": "On 7 December the Oman–Korea Joint Committee discussed Duqm electric vehicle and battery investment and a joint investment platform. On 4 November the Duqm zone discussed international customers and local suppliers. Individual contracts and tenders remain unverified.",
+    "es": "El comité Omán–Corea debatió el 7 de diciembre inversiones en vehículos eléctricos y baterías en Duqm y una plataforma conjunta. El 4 de noviembre Duqm trató clientes internacionales y proveedores locales. No se verificaron contratos.",
+    "fr": "Le comité Oman–Corée a discuté le 7 décembre des investissements dans les véhicules électriques et batteries à Duqm et d’une plateforme commune. Le 4 novembre Duqm a abordé les clients étrangers et fournisseurs locaux. Marchés non vérifiés.",
+    "ar": "ناقشت اللجنة العمانية الكورية في 7 ديسمبر استثمارات المركبات الكهربائية والبطاريات في الدقم ومنصة استثمار مشتركة. وفي 4 نوفمبر تناولت المنطقة العملاء الدوليين والموردين المحليين. لم تتحقق العقود والمناقصات.",
+    "vi": "Ủy ban Oman–Hàn Quốc ngày 7 tháng 12 thảo luận đầu tư xe điện và pin tại Duqm cùng nền tảng đầu tư chung. Ngày 4 tháng 11 Duqm bàn về khách hàng quốc tế và nhà cung ứng địa phương. Chưa xác minh hợp đồng.",
+    "id": "Komite Oman–Korea pada 7 Desember membahas investasi kendaraan listrik dan baterai di Duqm serta platform investasi bersama. Pada 4 November Duqm membahas pelanggan internasional dan pemasok lokal. Kontrak belum diverifikasi."
+  },
+  "opportunity_hypotheses": [
+    {
+      "title_ko": "한국·오만 투자기관 협력 조건 조사",
+      "basis": "https://www.fm.gov.om/en/67940/",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    },
+    {
+      "title_ko": "전기차·배터리 민간 공급망 기업 매칭 검토",
+      "basis": "https://www.fm.gov.om/en/67940/",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    },
+    {
+      "title_ko": "두큼 현지 공급기업 등록 및 자격 조사",
+      "basis": "https://duqm.gov.om/en/sezad/media/news/2026/duqm-now-explores-customers-abroad-suppliers-at-home",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    }
+  ],
+  "tenders": []
+}
