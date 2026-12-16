@@ -32,6 +32,54 @@ def _read(root, path):
     return json.loads((root / path).read_text(encoding="utf-8"))
 
 
+# Explicit regional association only, not an assertion that a parent source
+# covers every territory. These exact IDs already exist in the registry.
+REGIONAL_PROCUREMENT_IDS = {"GB-SCT":"SUB-GB-12", "GB-WLS":"SUB-GB-13", "GB-NIR":"SUB-GB-14"}
+MISSING_PORTAL_REFERENCES = {
+    "LI": {"url":"https://vergaben.llv.li/",
+           "evidence":"https://www.llv.li/de/landesverwaltung/amt-fuer-informatik/wissenswertes/vergabewesen"},
+    "SM": {"url":"https://www.gov.sm/?instance=42",
+           "evidence":"https://www.gov.sm/pub2/GovSM/Dipartimenti/Dipartimento-Funzione-Pubblica/Ufficio-Approvvigionamenti-e-Contratti.html"},
+}
+POLICY_REVIEW = {"KP":"https://main.un.org/securitycouncil/en/sanctions/1718"}
+
+
+def procurement_scope_review(country_index, region_index, legacy):
+    """Reconcile exact place IDs; URLs are review references, not live feeds."""
+    national = [r for r in legacy if r.get("kind") == "national-portal"]
+    by_id = {r["id"]: r for r in legacy}
+    if len(by_id) != len(legacy):
+        raise ValueError("duplicate procurement registry ID")
+    by_iso = {}
+    for row in national:
+        by_iso.setdefault(row.get("iso"), []).append(row)
+    records = []
+    for iso in sorted(country_index):
+        rows = by_iso.get(iso, [])
+        reference = MISSING_PORTAL_REFERENCES.get(iso) if not rows else None
+        status = ("REGISTERED_NOT_LIVE_VERIFIED" if rows else
+                  "POLICY_REVIEW" if iso in POLICY_REVIEW else
+                  "OFFICIAL_REFERENCE_REVIEW" if reference else "MISSING_PORTAL")
+        records.append({"iso":iso,"scope":"sovereign","status":status,
+                        "registry_ids":[r["id"] for r in rows],
+                        "reference":reference,"policy_reference":POLICY_REVIEW.get(iso),
+                        "live_feed_verified":False,"publication_approved":False})
+    for iso, region in sorted(region_index.items()):
+        sid = REGIONAL_PROCUREMENT_IDS.get(iso)
+        row = by_id.get(sid) if sid else None
+        if sid and (not row or row.get("kind") != "sub-national" or row.get("iso") != region["parent"]):
+            raise ValueError("regional procurement registry association mismatch: " + iso)
+        records.append({"iso":iso,"scope":"special_region",
+                        "status":"REGIONAL_REGISTRY_REFERENCE" if row else "REGIONAL_PORTAL_REVIEW",
+                        "registry_ids":[sid] if row else [],"reference":None,
+                        "policy_reference":None,"live_feed_verified":False,
+                        "publication_approved":False})
+    return {"records":records,"sovereign_missing":sorted(set(country_index)-set(by_iso)),
+            "out_of_scope_national_codes":sorted(set(by_iso)-set(country_index)),
+            "regional_registry_associations":sum(r["status"]=="REGIONAL_REGISTRY_REFERENCE" for r in records),
+            "network_requests":0,"production_feed_connected":False}
+
+
 def build_coverage(root):
     """Return a self-consistent, source-backed offline audit, with gaps explicit."""
     root = Path(root)
@@ -164,6 +212,7 @@ def build_coverage(root):
         "live_verified_url_count": 0,
         "production_feed_connected": False,
         "legacy_collector_registry": legacy_coverage,
+        "procurement_scope_review": procurement_scope_review(country_index, region_index, legacy),
         "government": {
             "source_evidence_countries_with_3": gov_report["verified_countries"],
             "source_evidence_links": gov_report["verified_links"],
