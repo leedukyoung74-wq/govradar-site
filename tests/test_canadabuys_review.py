@@ -45,6 +45,25 @@ class CanadaReviewTests(unittest.TestCase):
         self.assertFalse(result["production_import"])
         self.assertTrue(result["review_only"])
         self.assertEqual(result["network_requests"],0)
+    def test_current_catalog_status_alias(self):
+        headers=list(self.HEAD)
+        headers[2]="tenderStatus-tenderStatut-eng"
+        result=C.review_csv(self.sample([self.row()],head=headers),self.NOW)
+        self.assertEqual([r["sid"] for r in result["items"]],["A"])
+        self.assertEqual(result["status_fields_observed"],["tenderstatus-tenderstatut-eng"])
+    def test_both_documented_status_fields_must_agree(self):
+        headers=self.HEAD+["tenderStatus-tenderStatut-eng"]
+        for states in (("Open","Cancelled"),("Expired","Open"),("Open","")):
+            result=C.review_csv(self.sample([self.row(state=states[0])+[states[1]]],head=headers),self.NOW)
+            self.assertEqual(result["items"],[])
+            self.assertEqual(result["held_ids"],["A"])
+        result=C.review_csv(self.sample([self.row()+["OPEN"]],head=headers),self.NOW)
+        self.assertEqual(len(result["items"]),1)
+    def test_no_documented_status_field_rejects_schema(self):
+        headers=list(self.HEAD)
+        headers[2]="status"
+        with self.assertRaises(ValueError):
+            C.review_csv(self.sample([self.row()],head=headers),self.NOW)
     def test_bad_schema_rejected(self):
         with self.assertRaises(ValueError):
             C.review_csv(self.sample([self.row()],head=self.HEAD[:-1]),self.NOW)
