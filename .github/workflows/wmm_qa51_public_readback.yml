@@ -1,0 +1,29 @@
+name: QA51 public reference catalog readback
+on:
+  push:
+    branches: ['qa51-public-readback-20261216']
+    paths: ['.github/workflows/wmm_qa51_public_readback.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 26464fd68388751fef23e7bb4023f660812dd1b3
+          persist-credentials: false
+      - name: Check actual public catalog against merged bytes
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request, hashlib
+          from pathlib import Path
+          expected=Path('public/sources/catalog.json').read_bytes()
+          req=urllib.request.Request('https://radar.wmm-hoa.com/sources/catalog.json',headers={'User-Agent':'WMM-SiteQA/1.0','Cache-Control':'no-cache'})
+          with urllib.request.urlopen(req,timeout=20) as r:
+              raw=r.read(1000000);d=json.loads(raw)
+              result={'http':r.status,'rows':len(d['rows']),'places':len(d['places']),'exact_bytes':raw==expected,'sha256':hashlib.sha256(raw).hexdigest(),'new_rows':[x[0] for x in d['rows'][-5:]]}
+              print('QA51_PUBLIC '+json.dumps(result,sort_keys=True))
+              assert result['http']==200 and result['rows']==2146 and result['places']==216 and result['exact_bytes']
+          PY
