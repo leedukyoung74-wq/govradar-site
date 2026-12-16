@@ -1,0 +1,62 @@
+{
+  "schema": "wmm.research_evidence.v1",
+  "iso": "UA",
+  "status": "HOLD_SOURCE_READBACK_REQUIRED",
+  "eligible_for_import": false,
+  "baseline": {
+    "commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+    "blob": "9952b1140468cba9433f82326fd57b560e0ebd4f",
+    "updated": "2026-10-30"
+  },
+  "research_date": "2026-12-16",
+  "direct_source_readback": false,
+  "independent_review": false,
+  "leader_rechecked": false,
+  "risk_rechecked": false,
+  "scope": "EVIDENCE_AND_MULTILINGUAL_SUMMARY_ONLY_NOT_COMPLETE_COUNTRY_UPDATE",
+  "sources": [
+    {
+      "published": "2026-11-17",
+      "url": "https://www.me.gov.ua/News/Print/a391ff90-be23-4c1b-8f84-a4e36482e68c?lang=uk-UA",
+      "title": "New EUR376m Ukraine Investment Framework programmes",
+      "fact_ko": "우크라이나 경제환경부는 ReBuild Ukraine 행사에서 에너지·기업 지원 관련 3억7600만 유로 투자 프로그램 패키지가 발표됐다고 보도했다.",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    },
+    {
+      "published": "2026-11-04",
+      "url": "https://www.me.gov.ua/News/Print/54e0e29e-55f3-4ae0-88e8-4482336522f4?lang=en-GB",
+      "title": "Swiss CORE programme CHF30m for Ukraine",
+      "fact_ko": "2026~2031 경쟁력 회복 프로그램이 11월 4일 키이우에서 소개됐다. 총액 CHF3000만이며 기업 단체·우크라이나 기업 장기지원 관련 내용.",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    }
+  ],
+  "summary": {
+    "ko": "11월 17일 ReBuild Ukraine에서 3억7600만 유로의 에너지·기업지원 투자 프로그램 패키지가 소개됐다. 11월 4일에는 스위스의 3000만 스위스프랑 규모 CORE 프로그램이 소개됐다. 개별 사업 자격과 모집 여부는 미확인이다.",
+    "en": "A EUR376 million package for energy and business support was presented at ReBuild Ukraine on 17 November. The Swiss CHF30 million CORE programme was presented on 4 November. Individual eligibility and application status remain unverified.",
+    "es": "El 17 de noviembre se presentó en ReBuild Ukraine un paquete de 376 millones de euros para energía y empresas. El 4 de noviembre se presentó CORE de Suiza por 30 millones de francos. No se verificaron requisitos ni solicitudes.",
+    "fr": "Un ensemble de programmes de 376 millions d’euros pour l’énergie et les entreprises a été présenté le 17 novembre à ReBuild Ukraine. CORE, programme suisse de 30 millions CHF, a été présenté le 4 novembre. Éligibilité et appels restent à vérifier.",
+    "ar": "عُرضت في 17 نوفمبر حزمة بقيمة 376 مليون يورو لدعم الطاقة والأعمال في ReBuild Ukraine. وعُرض برنامج CORE السويسري بقيمة 30 مليون فرنك في 4 نوفمبر. لم تتحقق الأهلية وحالة التقديم.",
+    "vi": "Gói chương trình 376 triệu EUR hỗ trợ năng lượng và doanh nghiệp được giới thiệu tại ReBuild Ukraine ngày 17 tháng 11. Chương trình CORE của Thụy Sĩ trị giá 30 triệu CHF được giới thiệu ngày 4 tháng 11. Chưa xác minh điều kiện và tiếp nhận.",
+    "id": "Paket program EUR376 juta untuk energi dan usaha dipresentasikan di ReBuild Ukraine pada 17 November. Program CORE Swiss CHF30 juta diperkenalkan pada 4 November. Kelayakan dan status aplikasi belum diverifikasi."
+  },
+  "opportunity_hypotheses": [
+    {
+      "title_ko": "민간 에너지 복구 공식 조달 조건 추적",
+      "basis": "https://www.me.gov.ua/News/Print/a391ff90-be23-4c1b-8f84-a4e36482e68c?lang=uk-UA",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    },
+    {
+      "title_ko": "중소기업 경쟁력 회복 지원 참여요건 조사",
+      "basis": "https://www.me.gov.ua/News/Print/54e0e29e-55f3-4ae0-88e8-4482336522f4?lang=en-GB",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    },
+    {
+      "title_ko": "민간 재건 기업단체 협력 가능성 검토",
+      "basis": "https://www.me.gov.ua/News/Print/54e0e29e-55f3-4ae0-88e8-4482336522f4?lang=en-GB",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    }
+  ],
+  "tenders": []
+}
