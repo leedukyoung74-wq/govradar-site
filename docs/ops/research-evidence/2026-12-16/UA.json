@@ -1,7 +1,7 @@
 {
   "schema": "wmm.research_evidence.v1",
   "iso": "UA",
-  "status": "HOLD_SOURCE_READBACK_REQUIRED",
+  "status": "HOLD_SOURCE_READBACK_AND_PUBLICATION_DATE_REQUIRED",
   "eligible_for_import": false,
   "baseline": {
     "commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
@@ -24,12 +24,15 @@
       "direct_readback": false
     },
     {
-      "published": "2026-11-04",
+      "published": null,
       "url": "https://www.me.gov.ua/News/Print/54e0e29e-55f3-4ae0-88e8-4482336522f4?lang=en-GB",
       "title": "Swiss CORE programme CHF30m for Ukraine",
       "fact_ko": "2026~2031 경쟁력 회복 프로그램이 11월 4일 키이우에서 소개됐다. 총액 CHF3000만이며 기업 단체·우크라이나 기업 장기지원 관련 내용.",
       "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
-      "direct_readback": false
+      "direct_readback": false,
+      "event_date": "2026-11-04",
+      "date_type": "EVENT_DATE_PUBLICATION_UNVERIFIED",
+      "publication_date_unverified": true
     }
   ],
   "summary": {
