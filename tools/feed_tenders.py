@@ -77,12 +77,12 @@ def worldbank():
         if not rows: break
         FM.stat(S)["raw"] += len(rows)
         for r in rows:
+            from wb_notice_policy import check as wb_check
+            if not isinstance(r, dict): FM.drop(S, "malformed-notice"); continue
             nt = str(r.get("notice_type") or "")
-            if "Award" in nt: FM.drop(S, "award-notice"); continue
-            if str(r.get("notice_status") or "") not in ("Published", ""): FM.drop(S, "not-published"); continue
-            if str(r.get("procurement_method_code") or "") == "INDV": FM.drop(S, "individual-consultant"); continue
-            d = str(r.get("submission_deadline_date") or "")[:10]; tm = str(r.get("submission_deadline_time") or "")
-            if not d: FM.drop(S, "no-deadline"); continue
+            policy = wb_check(r)
+            if policy["reason"]: FM.drop(S, policy["reason"]); continue
+            d = policy["deadline"]; tm = str(r.get("submission_deadline_time") or "")
             # World Bank gives the date and a local clock time without a time zone
             raw = d + ("T" + tm if re.match(r"\d{2}:\d{2}$", tm) and tm != "00:00" else "")
             if not FM._keep(S, raw): continue
