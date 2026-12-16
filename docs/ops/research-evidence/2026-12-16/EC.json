@@ -1,0 +1,57 @@
+{
+  "schema": "wmm.research_evidence.v1",
+  "iso": "EC",
+  "status": "HOLD_SOURCE_READBACK_REQUIRED",
+  "eligible_for_import": false,
+  "baseline": {
+    "commit": "9e5e692ae33418082b434eac016375a6a402d1fe",
+    "blob": "0691bdaf654f4923460c0d4f8541ac9c86c58f12",
+    "updated": "2026-11-07"
+  },
+  "research_date": "2026-12-16",
+  "direct_source_readback": false,
+  "independent_review": false,
+  "leader_rechecked": false,
+  "risk_rechecked": false,
+  "scope": "EVIDENCE_AND_MULTILINGUAL_SUMMARY_ONLY_NOT_COMPLETE_COUNTRY_UPDATE",
+  "sources": [
+    {
+      "published": "2026-11-25",
+      "url": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099112526110523673",
+      "title": "Guayas resilient rural roads P504400 procurement plan",
+      "fact_ko": "과야스 농촌도로 회복력 사업 조달계획 색인.",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    },
+    {
+      "published": "2026-12-02",
+      "url": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099120226122528170",
+      "title": "TEEIPAM P173283 procurement plan",
+      "fact_ko": "원주민·아프리카계·몬투비오 공동체 경제역량 사업 조달계획 색인.",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    }
+  ],
+  "summary": {
+    "ko": "세계은행은 11월 25일 과야스 농촌도로와 12월 2일 지역공동체 경제역량 사업 조달계획을 색인에 등록했다. 개별 입찰은 확인되지 않았다.",
+    "en": "World Bank indexed procurement plans for Guayas rural roads on 25 November and community economic empowerment on 2 December. Individual tenders remain unverified.",
+    "es": "El Banco Mundial registra planes de contratación de caminos rurales de Guayas del 25 de noviembre y fortalecimiento económico comunitario del 2 de diciembre. Licitaciones individuales no verificadas.",
+    "fr": "La Banque mondiale répertorie les plans de passation pour les routes rurales du Guayas du 25 novembre et l’autonomisation économique communautaire du 2 décembre. Marchés individuels non vérifiés.",
+    "ar": "تدرج وثائق البنك الدولي خطط مشتريات للطرق الريفية في غواياس في 25 نوفمبر والتمكين الاقتصادي المجتمعي في 2 ديسمبر. لم تتحقق المناقصات الفردية.",
+    "vi": "Ngân hàng Thế giới ghi kế hoạch mua sắm đường nông thôn Guayas ngày 25 tháng 11 và trao quyền kinh tế cộng đồng ngày 2 tháng 12. Chưa xác minh từng gói thầu.",
+    "id": "Bank Dunia mencatat rencana pengadaan jalan pedesaan Guayas 25 November dan pemberdayaan ekonomi masyarakat 2 Desember. Tender individual belum diverifikasi."
+  },
+  "opportunity_hypotheses": [
+    {
+      "title_ko": "농촌도로 설계 및 유지관리 조달 추적",
+      "basis": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099112526110523673",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    },
+    {
+      "title_ko": "지역기업 역량지원 협력 조건 조사",
+      "basis": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099120226122528170",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    }
+  ],
+  "tenders": []
+}
