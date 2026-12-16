@@ -36,6 +36,11 @@ def build_tender_gap_review(countries, regions, registry, feed):
             action="REVIEW_EXISTING_SAMPLE_COVERAGE"
         elif iso=="KP":
             action="POLICY_REVIEW"
+        elif iso=="NZ":
+            # GETS Terms 3.2(i)(e), 3.5(iv): robots status cannot grant reuse rights.
+            action="REQUIRE_GETS_PERMISSION_OR_LICENSED_ALTERNATIVE"
+        elif iso=="CO":
+            action="VERIFY_SECOP_OPEN_DATA_SCHEMA_AND_STATUS"
         elif not p or not p.get("url"):
             action="FIND_OFFICIAL_REFERENCE"
         elif p.get("robots")=="disallowed":
@@ -53,6 +58,9 @@ def build_tender_gap_review(countries, regions, registry, feed):
           "historical_probe_date":p.get("checked",""),"robots_recorded":p.get("robots","unknown"),
           "collector_recorded":p.get("collect","UNKNOWN"),"reuse_recorded":p.get("reuse","UNKNOWN"),
           "registry_id":p.get("id"),"reference_url":p.get("url") or None,"next_action":action,
+          "policy_reference":("https://www.gets.govt.nz/GetsTermsAndConditions.htm" if iso=="NZ" else
+                              "https://www.colombiacompra.gov.co/transparencia/datos-abiertos" if iso=="CO" else None),
+          "review_reference":("https://www.datos.gov.co/d/p6dx-8zbt/visualization" if iso=="CO" else None),
           "live_feed_verified":False,"publication_approved":False})
     for iso,place in sorted(region.items()):
         rows.append({"iso":iso,"scope":"special_region","parent_iso":place["parent"],
