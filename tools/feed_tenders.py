@@ -56,8 +56,14 @@ def iso_of(name, desc=""):
     return None
 
 def get(url):
+    import source_host_guard as guard
+    guard.before_request(url)
     req = urllib.request.Request(url, headers={"User-Agent": "GOV RADAR tender collector (leedukyoung74@gmail.com)"})
-    with urllib.request.urlopen(req, timeout=60) as r: return json.loads(r.read().decode("utf8", "replace"))
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r: return json.loads(r.read().decode("utf8", "replace"))
+    except urllib.error.HTTPError as ex:
+        guard.observe_http_error(url, ex)
+        raise
 
 def worldbank():
     import feed_more as FM
