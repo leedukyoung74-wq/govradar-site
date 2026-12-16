@@ -1,0 +1,58 @@
+{
+  "schema": "wmm.research_evidence.v1",
+  "iso": "GY",
+  "status": "HOLD_SOURCE_READBACK_REQUIRED",
+  "eligible_for_import": false,
+  "baseline": {
+    "commit": "26464fd68388751fef23e7bb4023f660812dd1b3",
+    "blob": "e62b4b5f6b059b366380530bd9ce0b315df7fcbd",
+    "updated": "2026-11-07"
+  },
+  "research_date": "2026-12-16",
+  "direct_source_readback": false,
+  "independent_review": false,
+  "leader_rechecked": false,
+  "risk_rechecked": false,
+  "scope": "EVIDENCE_AND_MULTILINGUAL_SUMMARY_ONLY_NOT_COMPLETE_COUNTRY_UPDATE",
+  "sources": [
+    {
+      "published": "2026-12-14",
+      "event_date": "2026-12-08",
+      "url": "https://dpi.gov.gy/press-release-government-secures-new-financing-for-biodiversity-conservation-and-housing-infrastructure/",
+      "title": "Government secures new financing for biodiversity conservation and housing infrastructure",
+      "fact_ko": "12월 8일 SFD 주택 기반시설 대출 SAR187.5m(약 USD50m) 증액 협정 체결.",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    },
+    {
+      "published": "2026-11-18",
+      "url": "https://dpi.gov.gy/press-release-minister-singh-tables-amendments-to-financing-agreements-in-the-national-assembly/",
+      "title": "Amendments to financing agreements tabled",
+      "fact_ko": "가스발전 및 공항 도착터미널 금융협정 수정안 4건 의회 제출.",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    }
+  ],
+  "summary": {
+    "ko": "12월 8일 주택 기반시설 대출 증액 협정이 체결됐다. 11월 18일 발전 및 공항 금융협정 수정안이 제출됐다. 개별 발주 미확인.",
+    "en": "A housing infrastructure loan increase was agreed on 8 December; energy and airport financing amendments were tabled on 18 November. Individual tenders remain unverified.",
+    "es": "El 8 de diciembre se acordó ampliar el préstamo para infraestructura de vivienda; el 18 de noviembre se presentaron enmiendas financieras para energía y aeropuerto. Licitaciones sin verificar.",
+    "fr": "Un accord d’augmentation du prêt pour les infrastructures de logement a été signé le 8 décembre; des amendements de financement énergétique et aéroportuaire ont été déposés le 18 novembre. Marchés non vérifiés.",
+    "ar": "تم الاتفاق على زيادة قرض البنية التحتية للإسكان في 8 ديسمبر، وعرضت تعديلات تمويل الطاقة والمطار في 18 نوفمبر. المناقصات الفردية غير مؤكدة.",
+    "vi": "Ngày 8/12 ký thỏa thuận tăng khoản vay hạ tầng nhà ở; ngày 18/11 trình sửa đổi tài chính năng lượng và sân bay. Chưa xác minh từng gói thầu.",
+    "id": "Kenaikan pinjaman infrastruktur perumahan disepakati 8 Desember; amendemen pembiayaan energi dan bandara diajukan 18 November. Tender individual belum terverifikasi."
+  },
+  "opportunity_hypotheses": [
+    {
+      "title_ko": "주택 기반시설 후속 조달 추적",
+      "basis": "https://dpi.gov.gy/press-release-government-secures-new-financing-for-biodiversity-conservation-and-housing-infrastructure/",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    },
+    {
+      "title_ko": "전력·공항 민간 공급망 검토",
+      "basis": "https://dpi.gov.gy/press-release-minister-singh-tables-amendments-to-financing-agreements-in-the-national-assembly/",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    }
+  ],
+  "tenders": []
+}
