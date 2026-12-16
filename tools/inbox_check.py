@@ -6,7 +6,7 @@
          <출력>/<이름>.ready.json  (통과한 나라만: {"d1":{ISO:..}, "tr":{언어:{ISO:..}}, "tenders":[...]})
  - 의미 검수(내용이 출처와 맞는지)는 하지 않는다 — 그건 Claude/ChatGPT 표본 검수 몫.
 """
-import datetime, hashlib, json, re, sys, pathlib, urllib.request, ssl
+import datetime, hashlib, json, re, sys, pathlib, urllib.request, ssl, os, tempfile
 
 HANGUL = re.compile(r"[가-힣]")
 PHONE = re.compile(r"01[016789][-. ]?\d{3,4}[-. ]?\d{4}")
@@ -302,8 +302,27 @@ def template_repeats(C):
     return {iso for isos in sig.values() if len(isos) >= 3 for iso in isos}   # 3개국 이상 똑같으면 틀 반복
 
 
+def atomic_json(path, payload):
+    """Publish a complete JSON file or leave the destination unchanged."""
+    path = pathlib.Path(path)
+    tmp = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent,
+                                         prefix="." + path.name + ".", suffix=".tmp", delete=False) as f:
+            tmp = pathlib.Path(f.name)
+            json.dump(payload, f, ensure_ascii=False, indent=1)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp, path)
+    finally:
+        if tmp is not None:
+            tmp.unlink(missing_ok=True)
+
+
 def retry_due(previous, digest, net, ready_path, now):
     """A prior offline verdict or transient link outage is not permanent QA."""
+    if not isinstance(previous, dict):
+        return True
     if previous.get("sha256") != digest or previous.get("network_checked") is not net:
         return True
     if previous.get("pass", 0) and not ready_path.exists():
@@ -328,7 +347,16 @@ def run(inbox, out, net=True, now=None):
         ready_path = out / f"{name}.ready.json"
         # Same-day corrected documents keep their filename. Re-evaluate by content,
         # not by the existence of yesterday's/earlier review verdict.
-        digest = hashlib.sha256(f.read_bytes()).hexdigest()
+        try:
+            raw = f.read_bytes()
+        except OSError as e:
+            ready_path.unlink(missing_ok=True)
+            rep = {"file": f.name, "sha256": None, "countries": {}, "error": f"INPUT_READ_FAILED: {type(e).__name__}",
+                   "network_checked": net, "checked_at": now.isoformat(), "retry_after": None}
+            atomic_json(report_path, rep)
+            done.append(rep)
+            continue
+        digest = hashlib.sha256(raw).hexdigest()
         if report_path.exists():
             try:
                 previous = json.loads(report_path.read_text(encoding="utf-8"))
@@ -343,10 +371,10 @@ def run(inbox, out, net=True, now=None):
         rep = {"file": f.name, "sha256": digest, "countries": {}, "error": None,
                "network_checked": net, "checked_at": now.isoformat(), "retry_after": None}
         try:
-            j = json.load(open(f, encoding="utf-8"))
+            j = json.loads(raw.decode("utf-8"))
             if not isinstance(j, dict):
                 raise ValueError("submission must be an object")
-            review = j.get("review") or {}
+            review = j.get("review", {})
             if not isinstance(review, dict):
                 raise ValueError("invalid review metadata")
             status = j.get("status", "")
@@ -361,7 +389,7 @@ def run(inbox, out, net=True, now=None):
                 raise ValueError("countries·tr는 객체여야 함")
         except Exception as e:
             rep["error"] = f"JSON 읽기 실패: {e}"
-            json.dump(rep, open(report_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            atomic_json(report_path, rep)
             done.append(rep)
             continue
         ready = {"d1": {}, "tr": {L: {} for L in LANGS}, "tenders": []}
@@ -386,11 +414,25 @@ def run(inbox, out, net=True, now=None):
         for t in j.get("tenders", []):
             if isinstance(t, list) and len(t) == 8 and t[0] in ok and str(t[4]).startswith("https://"):
                 ready["tenders"].append(t)
+        # Do not emit a ready artifact if the source changed while validation ran.
+        try:
+            unchanged = f.read_bytes() == raw
+        except OSError:
+            unchanged = False
+        if not unchanged:
+            rep["error"] = "INPUT_CHANGED_DURING_CHECK"
+            rep["countries"] = {}
+            rep["pass"] = 0
+            rep["fail"] = len(C)
+            rep["retry_after"] = now.isoformat()
+            atomic_json(report_path, rep)
+            done.append(rep)
+            continue
         rep["pass"] = len(ok)
         rep["fail"] = len(C) - len(ok)
-        json.dump(rep, open(report_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        atomic_json(report_path, rep)
         if ok:
-            json.dump(ready, open(ready_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            atomic_json(ready_path, ready)
         done.append(rep)
     return done
 
