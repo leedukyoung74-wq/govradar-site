@@ -78,5 +78,24 @@
       "direct_readback": false,
       "relationship": "RELATED_POLICY_NOT_EQUIVALENT_TO_ORIGINAL_CLAIM"
     }
-  ]
+  ],
+  "latest_source_probe": {
+    "run_id": 49750869738,
+    "results": [
+      {
+        "final_url": "https://egyptinnovate.com/en/news/deloitte-innovation-hub-to-invest-additional-40-million-and-expand-global-technology-services",
+        "http": 200,
+        "id": "EG_ALT",
+        "markers": {
+          "110 million": false,
+          "40 million": true,
+          "deloitte": true
+        },
+        "match": false,
+        "sha256": "16f5a4ecd97e69940dc0047ce96f12e6187f2791b9f8c9c7088c4f149857852b",
+        "url": "https://egyptinnovate.com/en/news/deloitte-innovation-hub-to-invest-additional-40-million-and-expand-global-technology-services"
+      }
+    ]
+  },
+  "alternate_source_diagnostic": "EgyptInnovate returns HTTP200 and 40 million / Deloitte markers but 110 million marker absent; not accepted as full claim verification."
 }
