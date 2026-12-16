@@ -1,0 +1,70 @@
+name: QA52 official source and canonical delivery verification
+on:
+  push:
+    branches: ['qa52-source-probe-20261216']
+    paths: ['.github/workflows/wmm_qa52_source_probe.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 209bec3543afcf128db521309c9771c5b16e1462
+          persist-credentials: false
+      - name: Check four research records and public source content
+        run: |
+          python3 - <<'PY'
+          import json,re,hashlib,concurrent.futures,urllib.request,urllib.error,html.parser
+          from pathlib import Path
+          from urllib.parse import urlsplit
+          rows=[]
+          markers={'GY':[['housing','187.5','50 million'],['gas-to-energy','terminal']], 'HR':[['eureka','200,000','1 december']], 'JO':[['1.5 billion','national water carrier']], 'KG':[['p167428','procurement plan'],['p175587','procurement plan']]}
+          for iso in markers:
+              d=json.loads(Path('docs/ops/research-evidence/2026-12-16',iso+'.json').read_text())
+              assert d['iso']==iso and d['eligible_for_import'] is False and not d['tenders']
+              assert set(d['summary'])=={'ko','en','es','fr','ar','vi','id'}
+              assert all(x['basis'] in {s['url'] for s in d['sources']} for x in d['opportunity_hypotheses'])
+              for n,s in enumerate(d['sources']): rows.append((iso+'_'+str(n),s['url'],markers[iso][n]))
+          print('QA52_STRUCTURAL 4/4')
+          rows.extend([
+              ('EG_ALT','https://egyptinnovate.com/en/news/deloitte-innovation-hub-to-invest-additional-40-million-and-expand-global-technology-services',['40 million','110 million','deloitte']),
+              ('MT','https://mdia.gov.mt/services/growthlab/',['growthlab','18 december 2026']),
+              ('SITE','https://radar.wmm-hoa.com/sources/catalog.json',[]),
+              ('FI_ALT','https://www.consilium.europa.eu/en/meetings/compet/2026/12/03/',['public procurement']),
+              ('CI_PROJECT','https://projects.worldbank.org/en/projects-operations/project-detail/P171613',['p171613'])
+          ])
+          class Parser(html.parser.HTMLParser):
+              def __init__(self): super().__init__(); self.parts=[]; self.skip=0
+              def handle_starttag(self,t,a):
+                  if t in ('script','style'): self.skip+=1
+              def handle_endtag(self,t):
+                  if t in ('script','style') and self.skip: self.skip-=1
+              def handle_data(self,s):
+                  if not self.skip: self.parts.append(s)
+          def probe(row):
+              key,url,terms=row; d={'id':key,'url':url,'http':None,'match':False}
+              try:
+                  req=urllib.request.Request(url,headers={'User-Agent':'WMM-SourceQA/1.0 (public evidence readback)','Cache-Control':'no-cache'})
+                  with urllib.request.urlopen(req,timeout=18) as r:
+                      d.update(http=r.status,final_url=r.url)
+                      raw=r.read(2000001)
+                      if len(raw)>2000000: raise ValueError('body limit')
+                      d['sha256']=hashlib.sha256(raw).hexdigest()
+                      if key=='SITE':
+                          obj=json.loads(raw); d['rows']=len(obj['rows']); d['places']=len(obj['places']); d['match']=d['rows']==2146 and d['places']==216
+                      else:
+                          if urlsplit(r.url).hostname.removeprefix('www.')!=urlsplit(url).hostname.removeprefix('www.'): raise ValueError('redirect host mismatch')
+                          if 'html' not in r.headers.get('Content-Type','').lower(): raise ValueError('not HTML')
+                          p=Parser();p.feed(raw.decode(r.headers.get_content_charset() or 'utf-8',errors='replace'))
+                          txt=re.sub(r'\s+',' ',' '.join(p.parts)).casefold()
+                          d['markers']={m:m.casefold() in txt for m in terms};d['match']=all(d['markers'].values())
+              except urllib.error.HTTPError as e: d['http']=e.code;d['error']='HTTPError'
+              except Exception as e: d['error']=type(e).__name__+': '+str(e)[:120]
+              return d
+          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool: out=list(pool.map(probe,rows))
+          for d in out: print('QA52_SOURCE '+json.dumps(d,sort_keys=True))
+          print('QA52_TOTAL '+json.dumps({'attempted':len(out),'http_200':sum(d['http']==200 for d in out),'markers_matched':sum(d['match'] for d in out),'country_import_approved':0}))
+          PY
