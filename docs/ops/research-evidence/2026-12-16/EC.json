@@ -1,7 +1,7 @@
 {
   "schema": "wmm.research_evidence.v1",
   "iso": "EC",
-  "status": "HOLD_SOURCE_READBACK_REQUIRED",
+  "status": "HOLD_PARTIAL_READBACK_AND_COUNTRY_QA_REQUIRED",
   "eligible_for_import": false,
   "baseline": {
     "commit": "9e5e692ae33418082b434eac016375a6a402d1fe",
@@ -20,8 +20,17 @@
       "url": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099112526110523673",
       "title": "Guayas resilient rural roads P504400 procurement plan",
       "fact_ko": "과야스 농촌도로 회복력 사업 조달계획 색인.",
-      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
-      "direct_readback": false
+      "evidence": "DIRECT_BODY_MARKERS_MATCHED_SEMANTIC_REVIEW_PENDING",
+      "direct_readback": true,
+      "direct_probe": {
+        "run_id": 49749840090,
+        "sha256": "2c8b844e35c276e50cec15f070d972c5ea5462100995f45ba72c9d16585c3229",
+        "markers": {
+          "p504400": true,
+          "rural roads": true
+        },
+        "semantic_review_required": true
+      }
     },
     {
       "published": "2026-12-02",
