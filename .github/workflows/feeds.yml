@@ -102,8 +102,9 @@ jobs:
         if: inputs.task == 'sources'
         run: python tools/world_source_coverage_audit.py --root . --output review-evidence
       - name: Common source health inventory and bounded approved API pilot
+        id: source_health_prepare
         if: inputs.task == 'sources'
-        run: python tools/source_health.py --probe --output review-evidence/source-health.json
+        run: python tools/source_health_state.py prepare data_branch --output review-evidence/source-health.json --candidate review-evidence/source-health-state.json
       - name: Weekly source registry check
         if: inputs.task == 'sources'
         run: python tools/probe_sources.py data_branch/feeds/sources_registry.json
@@ -175,6 +176,9 @@ jobs:
             "$RUNNER_TEMP/wmm_optional_collectors.tsv" \
             "$RUNNER_TEMP/wmm_optional_collectors.json" \
             data_branch
+      - name: Persist validated source health state without overwriting other feeds
+        if: ${{ always() && inputs.task == 'sources' && !inputs.dry_run && steps.source_health_prepare.outcome == 'success' }}
+        run: python tools/source_health_state.py persist data_branch --candidate review-evidence/source-health-state.json
       - name: Keep the outputs of this run
         if: always()
         uses: actions/upload-artifact@v4
@@ -190,6 +194,7 @@ jobs:
             review-evidence/world-source-coverage.json
             review-evidence/world-source-gap-queue.csv
             review-evidence/source-health.json
+            review-evidence/source-health-state.json
             ${{ runner.temp }}/wmm_optional_collectors.json
           if-no-files-found: ignore
           retention-days: 30
