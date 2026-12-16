@@ -44,7 +44,33 @@ MISSING_PORTAL_REFERENCES = {
 POLICY_REVIEW = {"KP":"https://main.un.org/securitycouncil/en/sanctions/1718"}
 
 
-def procurement_scope_review(country_index, region_index, legacy):
+# Exact URLs from the existing curated territory directory. A related
+# government or legal reference is deliberately NOT labeled a tender feed.
+REGIONAL_REVIEW_ROUTES = {
+    "PH-BARMM": ("https://bangsamoro.gov.ph/BAC/", "PROCUREMENT_CANDIDATE"),
+    "IQ-KRI": ("https://gov.krd/english/", "GOVERNMENT_REFERENCE"),
+    "TZ-ZAN": ("https://www.zanzibar.go.tz/", "GOVERNMENT_REFERENCE"),
+    "ID-AC": ("https://eproc.lkpp.go.id/lpse/read/106/lpse-provinsi-aceh", "PROCUREMENT_CANDIDATE"),
+    "ID-PP": ("https://sikap-oap.papua.go.id/spse", "PROCUREMENT_CANDIDATE"),
+    "PG-NSB": ("https://abg.gov.pg/acts-laws", "LEGAL_REFERENCE"),
+    "MY-SBH": ("https://water.sabah.gov.my/tender", "PROCUREMENT_CANDIDATE"),
+    "MY-SWK": ("https://etendernotice.sarawak.gov.my/etender/public/public_tender_list.jsp", "PROCUREMENT_CANDIDATE"),
+    "CN-HK": ("https://www.investhk.gov.hk/en/business-opportunities-government-tender-notices/", "PROCUREMENT_CANDIDATE"),
+    "CN-MO": ("https://www.dspa.gov.mo/tender.aspx", "PROCUREMENT_CANDIDATE"),
+    "DK-GL": ("https://naalakkersuisut.gl/", "GOVERNMENT_REFERENCE"),
+    "DK-FO": ("https://www.government.fo/", "GOVERNMENT_REFERENCE"),
+    "FI-AX": ("https://www.regeringen.ax/anslagstavla", "PROCUREMENT_CANDIDATE"),
+    "PT-20": ("https://www.base.gov.pt/", "PARENT_PORTAL_REGION_FILTER_REVIEW"),
+    "PT-30": ("https://www.base.gov.pt/", "PARENT_PORTAL_REGION_FILTER_REVIEW"),
+    "ES-PV": ("https://www.contratacion.euskadi.eus/", "PROCUREMENT_CANDIDATE"),
+    "ES-CT": ("https://contractaciopublica.cat/", "PROCUREMENT_CANDIDATE"),
+    "FR-NC": ("https://gouv.nc/direction/achats-patrimoine-et-moyens", "PROCUREMENT_AUTHORITY_REFERENCE"),
+    "US-PR": ("https://asg.pr.gov/subastas", "PROCUREMENT_CANDIDATE"),
+    "SO-SL": ("https://www.slmof.org/", "GOVERNMENT_REFERENCE"),
+}
+
+
+def procurement_scope_review(country_index, region_index, legacy, territories=None):
     """Reconcile exact place IDs; URLs are review references, not live feeds."""
     national = [r for r in legacy if r.get("kind") == "national-portal"]
     by_id = {r["id"]: r for r in legacy}
@@ -69,9 +95,16 @@ def procurement_scope_review(country_index, region_index, legacy):
         row = by_id.get(sid) if sid else None
         if sid and (not row or row.get("kind") != "sub-national" or row.get("iso") != region["parent"]):
             raise ValueError("regional procurement registry association mismatch: " + iso)
+        reference = None
+        if not row and iso in REGIONAL_REVIEW_ROUTES and territories is not None:
+            url, kind = REGIONAL_REVIEW_ROUTES[iso]
+            candidates = territories.get(iso, {}).get("government_business", [])
+            if not any(x.get("url") == url and x.get("access") == "not_live_tested" for x in candidates):
+                raise ValueError("regional review reference missing or changed: " + iso)
+            reference = {"url":url,"kind":kind,"access":"not_live_tested"}
         records.append({"iso":iso,"scope":"special_region",
                         "status":"REGIONAL_REGISTRY_REFERENCE" if row else "REGIONAL_PORTAL_REVIEW",
-                        "registry_ids":[sid] if row else [],"reference":None,
+                        "registry_ids":[sid] if row else [],"reference":reference,
                         "policy_reference":None,"live_feed_verified":False,
                         "publication_approved":False})
     return {"records":records,"sovereign_missing":sorted(set(country_index)-set(by_iso)),
@@ -212,7 +245,7 @@ def build_coverage(root):
         "live_verified_url_count": 0,
         "production_feed_connected": False,
         "legacy_collector_registry": legacy_coverage,
-        "procurement_scope_review": procurement_scope_review(country_index, region_index, legacy),
+        "procurement_scope_review": procurement_scope_review(country_index, region_index, legacy, territories),
         "government": {
             "source_evidence_countries_with_3": gov_report["verified_countries"],
             "source_evidence_links": gov_report["verified_links"],
