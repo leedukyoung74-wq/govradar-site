@@ -267,6 +267,26 @@ def exclude_uk_terminal_carry(prev, terminal_ids):
             if not (x.get("source") == "UK Find a Tender" and x.get("sid") in terminal_ids)}
 
 
+def uk_terminal_history(previous, observed):
+    """Persist exact FTS OCID holds between runs; no automatic reopening.
+
+    A missing field is compatible with old snapshots. A malformed present
+    field is an error rather than an empty history. Keep the previous
+    same-run field during migration to persistent history.
+    """
+    if not isinstance(previous, dict):
+        raise ValueError("invalid FTS source state")
+    result = set()
+    for ids in (previous.get("terminal_hold_ids", []),
+                previous.get("observed_terminal_ids", []), observed):
+        if not isinstance(ids, list) or any(
+                not isinstance(x, str) or not x.strip() or x != x.strip()
+                for x in ids):
+            raise ValueError("invalid FTS terminal hold history")
+        result.update(ids)
+    return sorted(result)
+
+
 def main():
     import feed_more as FM
     prev = {}
@@ -275,8 +295,16 @@ def main():
         except Exception: prev = {}
     now = datetime.datetime.now(datetime.timezone.utc); stamp = now.strftime("%Y-%m-%dT%H:%MZ")
     stp = os.path.join(os.path.dirname(OUT), "sources_status.json")
-    try: status = json.load(open(stp, encoding="utf8"))
-    except Exception: status = {}
+    # An unreadable existing source status could hide a previous terminal
+    # hold. Fail the collection instead of publishing a reset history.
+    try:
+        with open(stp, encoding="utf8") as fp:
+            status = json.load(fp)
+    except FileNotFoundError:
+        status = {}
+    if not isinstance(status, dict):
+        raise ValueError("invalid source status snapshot")
+    uk_terminal_history(status.get("UK Find a Tender", {}), [])
     groups = []
     import verify_samples as VS
     import time as _clock
@@ -299,9 +327,17 @@ def main():
         # snapshot via carry. Retain the observed IDs in source evidence.
         carry_prev = prev
         if nm_ == "UK Find a Tender":
-            terminal_ids = set(FM.stat(nm_).get("observed_terminal_ids", []))
+            uk_st = FM.stat(nm_)
+            history = uk_terminal_history(status.get(nm_, {}),
+                                          uk_st.get("observed_terminal_ids", []))
+            terminal_ids = set(history)
+            uk_st["terminal_hold_ids"] = history
+            uk_st["terminal_hold_count"] = len(history)
             carry_prev = exclude_uk_terminal_carry(prev, terminal_ids)
-            FM.stat(nm_)["prior_terminal_held"] = len(prev) - len(carry_prev)
+            uk_st["prior_terminal_held"] = len(prev) - len(carry_prev)
+            before = len(got)
+            got = [x for x in got if x.get("sid") not in terminal_ids]
+            uk_st["search_terminal_held"] = before - len(got)
         extra, cc = carry(nm_, got, state, carry_prev, now, stamp, VS.official_record, budget)
         got = got + extra
         groups.append((nm_, got)); FM.stat(nm_)["state"] = state; FM.stat(nm_).update(cc)
