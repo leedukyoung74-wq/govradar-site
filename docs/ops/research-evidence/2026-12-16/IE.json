@@ -1,7 +1,7 @@
 {
   "schema": "wmm.research_evidence.v1",
   "iso": "IE",
-  "status": "HOLD_SOURCE_READBACK_REQUIRED",
+  "status": "HOLD_SOURCE_VERSION_CONFLICT",
   "eligible_for_import": false,
   "baseline": {
     "commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
@@ -19,7 +19,7 @@
       "published": "2026-11-16",
       "url": "https://www.sbci.gov.ie/news/finance-ireland-opens-for-applications-under-expanded-growth-and-sustainability-loan-scheme",
       "title": "SBCI expanded Growth and Sustainability Loan Scheme",
-      "fact_ko": "Finance Ireland의 대출 신청 접수 개시 발표; 아일랜드 중소기업 및 농업 사업체 대상 금융 선택지",
+      "fact_ko": "2026-11-16 추가 금융기관 신청 접수 개시 발표의 검색 색인. 과거 발표이며 현재 접수 상태를 확정하지 않는다.",
       "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
       "direct_readback": false
     },
@@ -30,23 +30,34 @@
       "fact_ko": "EU 단일시장 통합, 규제 간소화, 산업 발전, 디지털 전환 및 에너지 경쟁력 의제",
       "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
       "direct_readback": false
+    },
+    {
+      "published": "2026-10-12",
+      "url": "https://enterprise.gov.ie/en/news-and-events/department-news/2026/october/10112026.html",
+      "title": "DETE announcement of GSLS expansion",
+      "fact_ko": "총 대출 한도 5억 유로에서 10억 유로 확대 및 2029년 연장 발표의 공식 검색 색인",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    },
+    {
+      "published": "2026-11-16",
+      "url": "https://www.financeireland.ie/announcements/finance-ireland-opens-for-applications-under-the-expanded-growth-and-sustainability-loan-scheme/",
+      "title": "Finance Ireland lender announcement",
+      "fact_ko": "11월 16일 접수 개시 발표의 금융기관 검색 색인",
+      "evidence": "LENDER_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
     }
   ],
   "summary": {
-    "ko": "아일랜드 SBCI의 2026-11-16 검색 자료는 성장·지속가능성 대출사업 추가 금융기관의 접수 개시를 안내한다. 2026-12-03 기업부 발표는 EU 단일시장 통합 및 디지털 전환을 다룬다. 대출은 보조금이 아니며 원문과 현재 신청 자격 확인이 필요하다.",
-    "en": "SBCI indexed material dated 16 November 2026 reports an additional lender opening applications under the Growth and Sustainability Loan Scheme. The 3 December enterprise department release concerns EU single-market integration and digital transformation. This is lending, not a grant; direct readback and current eligibility are pending.",
-    "es": "El extracto de SBCI del 16 de noviembre de 2026 anuncia otro prestamista del programa de crecimiento y sostenibilidad. El comunicado del 3 de diciembre trata del mercado único europeo y la transformación digital. Es un préstamo, no una subvención; requisitos pendientes.",
-    "fr": "L’extrait SBCI du 16 novembre 2026 annonce un prêteur supplémentaire pour le dispositif croissance et durabilité. Le communiqué du 3 décembre concerne le marché unique et la transformation numérique. Il s’agit d’un prêt, non d’une subvention ; admissibilité à vérifier.",
-    "ar": "يشير مقتطف SBCI في 16 نوفمبر 2026 إلى بدء استقبال طلبات القروض لدى جهة تمويل إضافية ضمن برنامج النمو والاستدامة. ويتناول إعلان 3 ديسمبر السوق الأوروبية الموحدة والتحول الرقمي. التمويل قرض وليس منحة، والأهلية تحتاج إلى تحقق.",
-    "vi": "Trích đoạn SBCI ngày 16 tháng 11 năm 2026 thông báo thêm đơn vị cho vay thuộc chương trình tăng trưởng và bền vững. Thông báo ngày 3 tháng 12 đề cập thị trường chung EU và chuyển đổi số. Đây là khoản vay, không phải trợ cấp; cần xác minh điều kiện.",
-    "id": "Kutipan SBCI tanggal 16 November 2026 mengumumkan pemberi pinjaman tambahan dalam skema pertumbuhan dan keberlanjutan. Rilis 3 Desember membahas pasar tunggal UE dan transformasi digital. Ini pinjaman, bukan hibah; kelayakan perlu diverifikasi."
+    "ko": "2026년 11월 16일 Finance Ireland 접수 개시 발표 및 10월 12일 대출사업 확대 발표가 검색 색인에서 교차 확인된다. 상품 직접 열람본은 이전 종료 안내를 포함해 버전이 충돌한다. 현재 접수 상태는 미확인이다. 12월 3일 기업부 발표는 EU 시장 통합과 디지털 전환 의제이며, 대출은 보조금이 아니다.",
+    "en": "Indexed announcements corroborate the 12 October loan expansion and the 16 November Finance Ireland opening announcement. A retrieved older product snapshot conflicts with the newer index. Current application availability is unknown. The 3 December enterprise release concerns EU market integration and digital transition. Loans are not grants.",
+    "es": "Los anuncios indexados corroboran la ampliación del préstamo del 12 de octubre y el anuncio de apertura de Finance Ireland del 16 de noviembre. Una versión anterior del producto contradice el índice reciente. Se desconoce la admisión actual. El comunicado del 3 de diciembre trata de integración y digitalización de la UE. Los préstamos no son subvenciones.",
+    "fr": "Les annonces indexées corroborent l’extension du prêt du 12 octobre et l’annonce d’ouverture de Finance Ireland du 16 novembre. Une version ancienne du produit contredit l’index récent. La disponibilité actuelle est inconnue. Le communiqué du 3 décembre porte sur l’intégration et le numérique européens. Il s’agit de prêts, non de subventions.",
+    "ar": "تؤيد الإعلانات المفهرسة توسعة القرض في 12 أكتوبر وإعلان فتح الطلبات لدى Finance Ireland في 16 نوفمبر. تتعارض نسخة قديمة من صفحة المنتج مع الفهرس الأحدث. حالة استقبال الطلبات الحالية غير معروفة. ويتناول إعلان 3 ديسمبر التكامل الأوروبي والتحول الرقمي. القروض ليست منحاً.",
+    "vi": "Các thông báo được lập chỉ mục xác nhận thông báo mở rộng khoản vay ngày 12 tháng 10 và thông báo mở nhận hồ sơ của Finance Ireland ngày 16 tháng 11. Bản cũ của trang sản phẩm mâu thuẫn với chỉ mục mới. Chưa biết tình trạng nhận hồ sơ hiện tại. Thông báo ngày 3 tháng 12 nói về hội nhập EU và chuyển đổi số. Khoản vay không phải trợ cấp.",
+    "id": "Pengumuman terindeks menguatkan perluasan pinjaman 12 Oktober dan pengumuman pembukaan Finance Ireland 16 November. Versi lama halaman produk bertentangan dengan indeks terbaru. Status penerimaan saat ini tidak diketahui. Rilis 3 Desember membahas integrasi pasar UE dan digitalisasi. Pinjaman bukan hibah."
   },
   "opportunity_hypotheses": [
-    {
-      "title_ko": "현지 중소기업 설비·디지털 투자 협력",
-      "basis": "https://www.sbci.gov.ie/news/finance-ireland-opens-for-applications-under-expanded-growth-and-sustainability-loan-scheme",
-      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
-    },
     {
       "title_ko": "EU 시장 진출 기업 매칭",
       "basis": "https://enterprise.gov.ie/en/news-and-events/department-news/2026/december/202612021.html",
@@ -58,5 +69,21 @@
       "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
     }
   ],
-  "tenders": []
+  "tenders": [],
+  "source_conflicts": [
+    {
+      "issue": "SOURCE_VERSION_CONFLICT",
+      "url": "https://www.sbci.gov.ie/products/growth-and-sustainability-loan-scheme",
+      "observed_on": "2026-12-16",
+      "readback_type": "DIRECT_TOOL_RETURNED_ARCHIVED_SNAPSHOT",
+      "snapshot_age_reported": "5 months",
+      "observed": "Archived page reports closure and 2026-06-30 deadline",
+      "indexed": "Newer index reports extension to 2029-06-30 or full subscription",
+      "resolution": "Historical expansion corroborated by DETE and lender index; live application availability remains unknown",
+      "current_availability": "UNKNOWN",
+      "block_active_recommendation": true
+    }
+  ],
+  "availability": "UNKNOWN",
+  "recommendation_status": "NO_ACTIVE_FINANCE_RECOMMENDATION_UNTIL_VERSION_CONFLICT_RESOLVED"
 }
