@@ -484,8 +484,11 @@ def dapa():
     today = TODAY
     def get_list(page, rows=500):
         q = {"serviceKey": key, "pageNo": page, "numOfRows": rows,
-             "inqryBgnDt": (today-datetime.timedelta(days=60)).strftime("%Y%m%d"),
-             "inqryEndDt": today.strftime("%Y%m%d")}
+             # Official data.go.kr dataset 15158420 documents bidFrom/bidTo,
+             # not inqryBgnDt/inqryEndDt. Include future closing dates in the
+             # bounded sample; coverage/filter semantics remain unverified.
+             "bidFrom": (today-datetime.timedelta(days=60)).strftime("%Y%m%d"),
+             "bidTo": (today+datetime.timedelta(days=180)).strftime("%Y%m%d")}
         raw = _get(S, "https://apis.data.go.kr/1690000/DCAIBidInfoService/getDCAIBidInfoList?" + urllib.parse.urlencode(q, safe="%"))
         root = ET.fromstring(raw)
         items = [{c.tag.rsplit("}", 1)[-1]: (c.text or "").strip() for c in item} for item in root.findall(".//item")]
@@ -525,8 +528,9 @@ def dapa():
     stat(S)["date_filter_verified"] = False
     # The provider's date filtering and complete coverage have not been established.
     stat(S)["coverage_partial"] = True
-    # The date-filter parameters previously returned the same 7,205 historic
-    # rows with and without filters. Do not assert that the provider applied them.
+    # The former undocumented parameter names returned historical rows.
+    # Correct documented names are not evidence that the provider applied them.
+    # Keep the existing partial/unknown coverage flags until live verification.
     # First and last pages give a bounded sample without exhausting the free quota.
     # A skipped or failed page is not proof there are zero open bids elsewhere.
     candidates = list(latest) + (first if last_page > 1 else [])
