@@ -1,0 +1,165 @@
+{
+  "schema": "wmm.source_probe.v1",
+  "probe_commit": "05686eb3a66d7ab79601def9bf52b52319fc6dde",
+  "run_id": 49747841522,
+  "job_id": 153251689183,
+  "total": {
+    "attempted": 10,
+    "http_200": 5,
+    "body_marker_match": 4,
+    "release_approved": 0
+  },
+  "rows": [
+    {
+      "age": null,
+      "body_match": true,
+      "bytes": 76077,
+      "checked_at": "2026-12-16T07:53:15.919344+00:00",
+      "content_type": "text/html; charset=UTF-8",
+      "extended_deadline": true,
+      "final_url": "https://www.sbci.gov.ie/news/finance-ireland-opens-for-applications-under-expanded-growth-and-sustainability-loan-scheme",
+      "http": 200,
+      "id": "IE_SBCI_NEWS",
+      "last_modified": null,
+      "markers": {
+        "2026": true,
+        "2029": true,
+        "finance ireland": true
+      },
+      "old_closed_notice": false,
+      "opening_announcement": true,
+      "semantic_review_required": true,
+      "sha256": "d58cdb8c7770332994921ba017b8da47d6c8a93e5f58210ebf1c4934cc25fcf4",
+      "url": "https://www.sbci.gov.ie/news/finance-ireland-opens-for-applications-under-expanded-growth-and-sustainability-loan-scheme"
+    },
+    {
+      "age": null,
+      "body_match": true,
+      "bytes": 42673,
+      "checked_at": "2026-12-16T07:53:15.920023+00:00",
+      "content_type": "text/html; charset=utf-8",
+      "extended_deadline": true,
+      "final_url": "https://enterprise.gov.ie/en/news-and-events/department-news/2026/october/10112026.html",
+      "http": 200,
+      "id": "IE_GOV_NEWS",
+      "last_modified": null,
+      "markers": {
+        "2026": true,
+        "2029": true,
+        "growth and sustainability loan scheme": true
+      },
+      "old_closed_notice": false,
+      "opening_announcement": false,
+      "semantic_review_required": true,
+      "sha256": "28bdda1ca0b7aaaa2b4e023fe9f309f519adcfeb7b7e89aef87d9bf96945a04e",
+      "url": "https://enterprise.gov.ie/en/news-and-events/department-news/2026/october/10112026.html"
+    },
+    {
+      "age": null,
+      "body_match": true,
+      "bytes": 248980,
+      "checked_at": "2026-12-16T07:53:15.920504+00:00",
+      "content_type": "text/html; charset=UTF-8",
+      "extended_deadline": true,
+      "final_url": "https://www.financeireland.ie/announcements/finance-ireland-opens-for-applications-under-the-expanded-growth-and-sustainability-loan-scheme/",
+      "http": 200,
+      "id": "IE_LENDER",
+      "last_modified": "Wed, 16 Dec 2026 04:26:07 GMT",
+      "markers": {
+        "2026": true,
+        "2029": true,
+        "growth and sustainability loan scheme": true
+      },
+      "old_closed_notice": false,
+      "opening_announcement": true,
+      "semantic_review_required": true,
+      "sha256": "ef8606d711806de6bb7384f622ce9d69ff573e81c8872c382493418403569e0a",
+      "url": "https://www.financeireland.ie/announcements/finance-ireland-opens-for-applications-under-the-expanded-growth-and-sustainability-loan-scheme/"
+    },
+    {
+      "age": null,
+      "body_match": true,
+      "bytes": 183818,
+      "checked_at": "2026-12-16T07:53:16.539824+00:00",
+      "content_type": "text/html; charset=UTF-8",
+      "extended_deadline": true,
+      "final_url": "https://www.sbci.gov.ie/products/growth-and-sustainability-loan-scheme",
+      "http": 200,
+      "id": "IE_PRODUCT",
+      "last_modified": null,
+      "markers": {
+        "2029": true,
+        "growth and sustainability loan scheme": true
+      },
+      "old_closed_notice": false,
+      "opening_announcement": false,
+      "semantic_review_required": true,
+      "sha256": "67f8fd73ad6a613bbfa9b6d8ae8558b71bbbddcc77e0f0151eed94eae6dfc978",
+      "url": "https://www.sbci.gov.ie/products/growth-and-sustainability-loan-scheme"
+    },
+    {
+      "body_match": false,
+      "checked_at": "2026-12-16T07:53:16.740582+00:00",
+      "error": "URLError: <urlopen error [Errno 104] Connection reset by peer>",
+      "http": null,
+      "id": "EG_AI",
+      "semantic_review_required": true,
+      "url": "https://mcit.gov.eg/en/Media_Center/Latest_News/News/121720"
+    },
+    {
+      "body_match": false,
+      "checked_at": "2026-12-16T07:53:16.744699+00:00",
+      "error": "URLError: <urlopen error [Errno 104] Connection reset by peer>",
+      "http": null,
+      "id": "EG_IT",
+      "semantic_review_required": true,
+      "url": "https://mcit.gov.eg/en/Media_Center/Latest_News/News/121702"
+    },
+    {
+      "body_match": false,
+      "checked_at": "2026-12-16T07:53:17.002501+00:00",
+      "error": "HTTPError",
+      "http": 403,
+      "id": "FI_BUDGET",
+      "semantic_review_required": true,
+      "url": "https://valtioneuvosto.fi/en/-/government-proposes-amendments-to-2027-budget-proposal"
+    },
+    {
+      "body_match": false,
+      "checked_at": "2026-12-16T07:53:17.443702+00:00",
+      "error": "HTTPError",
+      "http": 403,
+      "id": "FI_COUNCIL",
+      "semantic_review_required": true,
+      "url": "https://valtioneuvosto.fi/en/-/1410877/marttinen-and-puisto-to-attend-eu-competitiveness-council-public-procurement-and-innovation-on-the-agenda"
+    },
+    {
+      "body_match": false,
+      "checked_at": "2026-12-16T07:53:17.919214+00:00",
+      "error": "HTTPError",
+      "http": 403,
+      "id": "MT_WATCH",
+      "semantic_review_required": true,
+      "url": "https://mdia.gov.mt/services/growthlab/"
+    },
+    {
+      "age": null,
+      "body_match": false,
+      "bytes": 35481,
+      "checked_at": "2026-12-16T07:53:17.947572+00:00",
+      "content_type": "text/html;charset=utf-8",
+      "final_url": "https://projects.worldbank.org/en/projects-operations/opportunities?project_ctry_name_exact=Cote+d%27Ivoire%5ECameroon",
+      "http": 200,
+      "id": "CI_WATCH",
+      "last_modified": "Wed, 16 Dec 2026 07:53:18 GMT",
+      "markers": {
+        "p171613": false,
+        "p177800": false
+      },
+      "semantic_review_required": true,
+      "sha256": "e99aa0de9b7b9b7760dc386989c96544b1fa0f03e70854df4b4c1deddcac5c18",
+      "url": "https://projects.worldbank.org/en/projects-operations/opportunities?project_ctry_name_exact=Cote+d%27Ivoire%5ECameroon"
+    }
+  ],
+  "disclaimer": "A marker match proves retrieved HTML contained the required markers, not complete semantic verification or active eligibility."
+}
