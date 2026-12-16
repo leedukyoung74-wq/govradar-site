@@ -1,7 +1,7 @@
 {
   "schema": "wmm.research_evidence.v1",
   "iso": "GT",
-  "status": "HOLD_SOURCE_READBACK_REQUIRED",
+  "status": "HOLD_PARTIAL_READBACK_AND_COUNTRY_QA_REQUIRED",
   "eligible_for_import": false,
   "baseline": {
     "commit": "9e5e692ae33418082b434eac016375a6a402d1fe",
@@ -20,8 +20,17 @@
       "url": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099121126060041218",
       "title": "Natural gas sector development P516567 procurement plan",
       "fact_ko": "천연가스 부문 개발지원 조달계획 색인.",
-      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
-      "direct_readback": false
+      "evidence": "DIRECT_BODY_MARKERS_MATCHED_SEMANTIC_REVIEW_PENDING",
+      "direct_readback": true,
+      "direct_probe": {
+        "run_id": 49749840090,
+        "sha256": "156255bb513baea9de47defa71b52a794134e6c17bc03f355d4699fa57cb458e",
+        "markers": {
+          "natural gas": true,
+          "p516567": true
+        },
+        "semantic_review_required": true
+      }
     },
     {
       "published": "2026-12-04",
