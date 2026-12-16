@@ -1,0 +1,290 @@
+{
+  "schema": "wmm.wb_shadow_evidence.v1",
+  "run_id": 49760422827,
+  "job_id": 153293677703,
+  "source_commit": "29a487b8a332d8facb30f9eba791ef80a6b07e02",
+  "state_commit": "e4082856d74c129285efdfae6a557b821f0066f7",
+  "targeted_regressions": 144,
+  "report": {
+    "schema": "wmm.wb_shadow_intake.v1",
+    "checked_at": "2026-12-16T09:08:14+00:00",
+    "requests": 7,
+    "steps": [
+      {
+        "route": "count",
+        "http": 200,
+        "content_type": "application/json",
+        "bytes": 853,
+        "sha256": "cd6105441b2fcfde09a1fda36c77f461a4b4c2f4fcd66afa0c4524b9a1f11742"
+      },
+      {
+        "route": "tail",
+        "http": 200,
+        "content_type": "application/json",
+        "bytes": 17047,
+        "sha256": "6c963590ed88fe3d6c4145acd2e0c800476f800f220e18b738922217828a3fad"
+      },
+      {
+        "route": "exact_notice_review",
+        "http": 200,
+        "content_type": "text/plain",
+        "bytes": 19423,
+        "sha256": "f98893b9bb0e91ceb600ba4c81b3262f7c60d7d2ca421b9bb13db491dd790a0f"
+      },
+      {
+        "route": "exact_notice_review",
+        "http": 200,
+        "content_type": "text/plain",
+        "bytes": 7813,
+        "sha256": "4916268bbe4b8a753c20f2aab944d2f69ce67158dffb2e625d9757f90ec8966e"
+      },
+      {
+        "route": "exact_notice_review",
+        "http": 200,
+        "content_type": "text/plain",
+        "bytes": 12677,
+        "sha256": "a2b9ce0612698e219d0d1085d74bdb236f4c6ad173571f624c026e70018d1de5"
+      },
+      {
+        "route": "exact_notice_review",
+        "http": 200,
+        "content_type": "text/plain",
+        "bytes": 8028,
+        "sha256": "4e9f037eacbeeeaa6d70b2aaec03e6777790dc0452bd8343611fb2e54afcc70a"
+      },
+      {
+        "route": "exact_notice_review",
+        "http": 200,
+        "content_type": "text/plain",
+        "bytes": 4292,
+        "sha256": "366ede9f0494f37388385bdfa01c00cac6207ba266fe62b1edb325ee8a170f2c"
+      }
+    ],
+    "records": [
+      {
+        "notice_id": "OP00487457",
+        "kind": "SOLICITATION",
+        "fields": {
+          "project_id": {
+            "primary": "P179509",
+            "alternate": "P179509",
+            "comparison": "MATCH"
+          },
+          "notice_type": {
+            "primary": "request for expression of interest",
+            "alternate": "request for expression of interest",
+            "comparison": "MATCH"
+          },
+          "published": {
+            "primary": "2026-12-14",
+            "alternate": "2026-12-14",
+            "comparison": "MATCH"
+          },
+          "deadline": {
+            "primary": "2027-01-09",
+            "alternate": "2027-01-09",
+            "comparison": "MATCH"
+          }
+        },
+        "primary_response_sha256": "f98893b9bb0e91ceb600ba4c81b3262f7c60d7d2ca421b9bb13db491dd790a0f",
+        "alternate_response_sha256": "6c963590ed88fe3d6c4145acd2e0c800476f800f220e18b738922217828a3fad",
+        "field_source": {
+          "primary": "https://search.worldbank.org/api/v2/procnotices",
+          "alternate": "https://datacatalogapi.worldbank.org/dexapps/fone/api/apiservice",
+          "dataset": "DS00979",
+          "resource": "RS00909"
+        },
+        "primary_policy_reason": "individual-consultant",
+        "primary_status": "published",
+        "deadline_required": true,
+        "current_open_status": "UNVERIFIED",
+        "verdict": "HOLD_PRIMARY_POLICY",
+        "publication_approved": false,
+        "automatic_substitution_allowed": false
+      },
+      {
+        "notice_id": "OP00487460",
+        "kind": "AWARD",
+        "fields": {
+          "project_id": {
+            "primary": "P173671",
+            "alternate": "P173671",
+            "comparison": "MATCH"
+          },
+          "notice_type": {
+            "primary": "contract award",
+            "alternate": "contract award",
+            "comparison": "MATCH"
+          },
+          "published": {
+            "primary": "2026-12-14",
+            "alternate": "2026-12-14",
+            "comparison": "MATCH"
+          },
+          "deadline": {
+            "primary": null,
+            "alternate": "2026-12-14",
+            "comparison": "MISSING_PRIMARY"
+          }
+        },
+        "primary_response_sha256": "4916268bbe4b8a753c20f2aab944d2f69ce67158dffb2e625d9757f90ec8966e",
+        "alternate_response_sha256": "6c963590ed88fe3d6c4145acd2e0c800476f800f220e18b738922217828a3fad",
+        "field_source": {
+          "primary": "https://search.worldbank.org/api/v2/procnotices",
+          "alternate": "https://datacatalogapi.worldbank.org/dexapps/fone/api/apiservice",
+          "dataset": "DS00979",
+          "resource": "RS00909"
+        },
+        "primary_policy_reason": "award-notice",
+        "primary_status": "published",
+        "deadline_required": false,
+        "current_open_status": "UNVERIFIED",
+        "verdict": "HISTORY_REVIEW_ONLY",
+        "publication_approved": false,
+        "automatic_substitution_allowed": false
+      },
+      {
+        "notice_id": "OP00487459",
+        "kind": "AWARD",
+        "fields": {
+          "project_id": {
+            "primary": "P144271",
+            "alternate": "P144271",
+            "comparison": "MATCH"
+          },
+          "notice_type": {
+            "primary": "contract award",
+            "alternate": "contract award",
+            "comparison": "MATCH"
+          },
+          "published": {
+            "primary": "2026-12-14",
+            "alternate": "2026-12-14",
+            "comparison": "MATCH"
+          },
+          "deadline": {
+            "primary": null,
+            "alternate": "2026-12-14",
+            "comparison": "MISSING_PRIMARY"
+          }
+        },
+        "primary_response_sha256": "a2b9ce0612698e219d0d1085d74bdb236f4c6ad173571f624c026e70018d1de5",
+        "alternate_response_sha256": "6c963590ed88fe3d6c4145acd2e0c800476f800f220e18b738922217828a3fad",
+        "field_source": {
+          "primary": "https://search.worldbank.org/api/v2/procnotices",
+          "alternate": "https://datacatalogapi.worldbank.org/dexapps/fone/api/apiservice",
+          "dataset": "DS00979",
+          "resource": "RS00909"
+        },
+        "primary_policy_reason": "award-notice",
+        "primary_status": "published",
+        "deadline_required": false,
+        "current_open_status": "UNVERIFIED",
+        "verdict": "HISTORY_REVIEW_ONLY",
+        "publication_approved": false,
+        "automatic_substitution_allowed": false
+      },
+      {
+        "notice_id": "OP00487456",
+        "kind": "AWARD",
+        "fields": {
+          "project_id": {
+            "primary": "P178684",
+            "alternate": "P178684",
+            "comparison": "MATCH"
+          },
+          "notice_type": {
+            "primary": "contract award",
+            "alternate": "contract award",
+            "comparison": "MATCH"
+          },
+          "published": {
+            "primary": "2026-12-14",
+            "alternate": "2026-12-14",
+            "comparison": "MATCH"
+          },
+          "deadline": {
+            "primary": null,
+            "alternate": "2026-12-14",
+            "comparison": "MISSING_PRIMARY"
+          }
+        },
+        "primary_response_sha256": "4e9f037eacbeeeaa6d70b2aaec03e6777790dc0452bd8343611fb2e54afcc70a",
+        "alternate_response_sha256": "6c963590ed88fe3d6c4145acd2e0c800476f800f220e18b738922217828a3fad",
+        "field_source": {
+          "primary": "https://search.worldbank.org/api/v2/procnotices",
+          "alternate": "https://datacatalogapi.worldbank.org/dexapps/fone/api/apiservice",
+          "dataset": "DS00979",
+          "resource": "RS00909"
+        },
+        "primary_policy_reason": "award-notice",
+        "primary_status": "published",
+        "deadline_required": false,
+        "current_open_status": "UNVERIFIED",
+        "verdict": "HISTORY_REVIEW_ONLY",
+        "publication_approved": false,
+        "automatic_substitution_allowed": false
+      },
+      {
+        "notice_id": "OP00487455",
+        "kind": "AWARD",
+        "fields": {
+          "project_id": {
+            "primary": "P504171",
+            "alternate": "P504171",
+            "comparison": "MATCH"
+          },
+          "notice_type": {
+            "primary": "contract award",
+            "alternate": "contract award",
+            "comparison": "MATCH"
+          },
+          "published": {
+            "primary": "2026-12-14",
+            "alternate": "2026-12-14",
+            "comparison": "MATCH"
+          },
+          "deadline": {
+            "primary": null,
+            "alternate": "2026-12-14",
+            "comparison": "MISSING_PRIMARY"
+          }
+        },
+        "primary_response_sha256": "366ede9f0494f37388385bdfa01c00cac6207ba266fe62b1edb325ee8a170f2c",
+        "alternate_response_sha256": "6c963590ed88fe3d6c4145acd2e0c800476f800f220e18b738922217828a3fad",
+        "field_source": {
+          "primary": "https://search.worldbank.org/api/v2/procnotices",
+          "alternate": "https://datacatalogapi.worldbank.org/dexapps/fone/api/apiservice",
+          "dataset": "DS00979",
+          "resource": "RS00909"
+        },
+        "primary_policy_reason": "award-notice",
+        "primary_status": "published",
+        "deadline_required": false,
+        "current_open_status": "UNVERIFIED",
+        "verdict": "HISTORY_REVIEW_ONLY",
+        "publication_approved": false,
+        "automatic_substitution_allowed": false
+      }
+    ],
+    "sample_scope": "LAST_PAGE_NOT_COMPLETE_OR_DATE_SORTED",
+    "publication_approved": false,
+    "automatic_substitution_allowed": false,
+    "verdict": "SHADOW_SAMPLE_ONLY",
+    "reported_count": 429854,
+    "sample_rows": 20,
+    "identifiable_rows": 20,
+    "eligible_rows": 20,
+    "selected_rows": 5,
+    "classification_counts": {
+      "HOLD_PRIMARY_POLICY": 1,
+      "HISTORY_REVIEW_ONLY": 4
+    }
+  },
+  "limitations": [
+    "Five selected records from a 20-row last-page sample; not representative of the whole dataset.",
+    "Response hashes and selected normalized field values, not full raw responses.",
+    "Four historical awards; one individual consultant excluded under current WMM policy. No solicitation review candidate in this sample.",
+    "No production or alternate ingestion approval."
+  ]
+}
