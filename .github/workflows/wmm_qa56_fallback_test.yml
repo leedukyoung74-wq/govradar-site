@@ -1,0 +1,43 @@
+name: QA56 official fallback routing regression
+on:
+  push:
+    branches: ['qa56-fallback-test-20261216']
+    paths: ['.github/workflows/wmm_qa56_fallback_test.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 93fceaad89706a2f46c655745a37a9dfc16b6ce6
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ab2b22a36ffd7fa820a1aa2e0892749ebbd6f20a
+          path: state-data
+          persist-credentials: false
+      - name: Regression and actual committed health evidence
+        run: |
+          set -e
+          python3 -m unittest discover -s tests -p 'test_source_*.py' -v
+          python3 -m unittest discover -s tests -p 'test_inbox_check.py' -v
+          python3 - <<'PY'
+          import sys,pathlib,datetime,json
+          sys.path.insert(0,'tools')
+          import source_health_state as st
+          import source_fallback as f
+          import source_health as sh
+          s=st.read_committed(pathlib.Path('state-data'))
+          config=json.loads(pathlib.Path('tools/sources/fallback_routes.json').read_text())
+          registry=json.loads(pathlib.Path('tools/sources/registry.json').read_text())
+          result=f.plan(config,registry,s['report'],datetime.datetime.now(sh.UTC))
+          assert len(result['routes'])==2 and not result['publication_approved']
+          assert result['network_requests']==0 and result['automatic_substitutions']==0
+          print('QA56_ACTUAL '+json.dumps(result))
+          w=pathlib.Path('.github/workflows/feeds.yml').read_text()
+          assert w.count('run: python tools/source_fallback.py --health-report review-evidence/source-health.json --output review-evidence/source-fallback-plan.json')==1
+          print('QA56_WORKFLOW_GUARD_PASS')
+          PY
