@@ -186,6 +186,9 @@ jobs:
       - name: Persist validated source health state without overwriting other feeds
         if: ${{ always() && inputs.task == 'sources' && !inputs.dry_run && steps.source_health_prepare.outcome == 'success' }}
         run: python tools/source_health_state.py persist data_branch --candidate review-evidence/source-health-state.json
+      - name: Persist observed World Bank daily cooldown
+        if: ${{ always() && inputs.task == 'daily' && !inputs.dry_run }}
+        run: python3 tools/source_host_guard.py data_branch --cooldown "$RUNNER_TEMP/wmm-wb-cooldown.json"
       - name: Keep the outputs of this run
         if: always()
         uses: actions/upload-artifact@v4
