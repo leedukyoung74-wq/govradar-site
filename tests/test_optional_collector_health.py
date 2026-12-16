@@ -126,9 +126,35 @@ class CollectorHealthTests(unittest.TestCase):
         self.assertIn("tools/optional_collector_health.py report",s)
         self.assertIn("tools/optional_collector_health.py gate",s)
         self.assertIn("runner.temp",s)
-        self.assertIn("data_branch\n      - name: Keep the outputs",s)
-        self.assertLess(s.index("Keep the outputs of this run"),
-                        s.index("Fail closed if optional collectors failed or did not run"))
+        # Later source-health/cooldown steps may occur between report and
+        # artifact upload. Verify the actual named step contracts, not adjacency.
+        import re
+        steps = {}
+        for m in re.finditer(r"(?m)^      - name: ([^\n]+)\n((?:(?!^      - name: ).*\n?)*)", s):
+            name, body = m.group(1), m.group(2)
+            self.assertNotIn(name, steps, "duplicate workflow step")
+            steps[name] = (m.start(), body)
+        report = steps["Summarize any optional collector failure without suppressing the publish evidence"]
+        upload = steps["Keep the outputs of this run"]
+        gate = steps["Fail closed if optional collectors failed or did not run"]
+        publish = steps["Publish to data branch"]
+        self.assertLess(publish[0], report[0])
+        self.assertLess(report[0], upload[0])
+        self.assertLess(upload[0], gate[0])
+        self.assertIn("always()", report[1])
+        self.assertIn("always()", upload[1])
+        self.assertIn("always()", gate[1])
+        self.assertIn("inputs.task == 'daily'", report[1])
+        self.assertIn("inputs.task == 'daily'", gate[1])
+        self.assertIn("!inputs.dry_run", publish[1])
+        self.assertIn("tools/optional_collector_health.py report", report[1])
+        self.assertIn('"$RUNNER_TEMP/wmm_optional_collectors.tsv"', report[1])
+        self.assertIn('"$RUNNER_TEMP/wmm_optional_collectors.json"', report[1])
+        self.assertRegex(report[1], r"(?m)^ +data_branch$")
+        self.assertIn("actions/upload-artifact@", upload[1])
+        self.assertIn("${{ runner.temp }}/wmm_optional_collectors.json", upload[1])
+        self.assertIn('tools/optional_collector_health.py gate "$RUNNER_TEMP/wmm_optional_collectors.json"', gate[1])
+        self.assertNotIn("continue-on-error", gate[1])
 
 
 if __name__=="__main__":
