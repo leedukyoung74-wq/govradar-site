@@ -1,0 +1,34 @@
+name: QA58 bounded identity reconciliation
+on:
+  push:
+    branches: ['qa58-wb-identity-test-20261216']
+    paths: ['.github/workflows/wmm_qa58_identity_test.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 271442432dfe69437f6f16c013092e4f9fda34c3
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ab2b22a36ffd7fa820a1aa2e0892749ebbd6f20a
+          path: state-data
+          persist-credentials: false
+      - name: Regression and bounded targeted comparison
+        run: |
+          set -e
+          python3 -m unittest discover -s tests -p 'test_wb_*.py' -v
+          python3 -m unittest discover -s tests -p 'test_source_*.py' -v
+          python3 -m unittest discover -s tests -p 'test_inbox_check.py' -v
+          python3 tools/wb_identity_review.py state-data --output "$RUNNER_TEMP/wb-identity-review.json"
+          python3 - <<'PY'
+          import json,os,pathlib
+          d=json.loads((pathlib.Path(os.environ['RUNNER_TEMP'])/'wb-identity-review.json').read_text())
+          assert d['requests']<=5 and not d['publication_approved'] and not d['automatic_substitution_allowed']
+          print('QA58_GUARD_PASS')
+          PY
