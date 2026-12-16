@@ -1,0 +1,35 @@
+name: QA53 common source health test
+on:
+  push:
+    branches: ['qa53-health-test-20261216']
+    paths: ['.github/workflows/wmm_qa53_health_test.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 3011488431446caf9d2d52cfa35d5b6edaaabfd3
+          persist-credentials: false
+      - name: Regression and full offline inventory
+        run: |
+          set -e
+          python3 -m unittest discover -s tests -p 'test_source_health.py' -v
+          python3 -m unittest discover -s tests -p 'test_inbox_check.py' -v
+          python3 tools/source_health.py --output "$RUNNER_TEMP/source-health-offline.json"
+      - name: Explicit public API pilot
+        run: |
+          python3 tools/source_health.py --probe --output "$RUNNER_TEMP/source-health-pilot.json"
+          python3 - <<'PY'
+          import os,json,pathlib
+          d=json.loads((pathlib.Path(os.environ['RUNNER_TEMP'])/'source-health-pilot.json').read_text())
+          assert d['inventory']['directory_rows']==2151 and d['inventory']['places']==216
+          assert d['approved_pilot_count']==2
+          assert not d['publication_approved']
+          for r in d['sources'].values():
+              assert not r['semantic_verified'] and not r['publication_approved'] and r['attempts']<=2
+          print('QA53_PILOT '+json.dumps(d,ensure_ascii=False))
+          PY
