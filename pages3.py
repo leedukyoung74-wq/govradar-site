@@ -548,9 +548,9 @@ fetch("https://raw.githubusercontent.com/leedukyoung74-wq/govradar-site/data/fee
    li.dataset.gr="1";li.dataset.at=x.deadline_at||"";li.dataset.dl=i.date;
    li.dataset.s=Array.isArray(x.sec)?x.sec.filter(function(s){return typeof s==="string"&&/^[-a-z0-9]+$/.test(s)}).join(" ")||"other":"other";
    // Preparation panel consumes these values. Only expected type codes
-   // and finite numeric amounts are retained; no untrusted HTML.
+   // and finite numeric amounts are retained; method text is escaped by PREP_JS.
    li.dataset.pg=["CW","GO","CS","NC"].includes(x.pg)?x.pg:"";
-   li.dataset.pm="";
+   li.dataset.pm=typeof x.pm==="string"?x.pm.slice(0,80):"";
    li.dataset.est=x.cur==="USD"&&Number.isFinite(Number(x.est))&&Number(x.est)>0?String(Number(x.est)):"";
    var name=(x.n&&(x.n[cfg.L]||x.n.en))||x.iso;
    var c=el(x.slug?"a":"span","",name);
@@ -558,6 +558,9 @@ fetch("https://raw.githubusercontent.com/leedukyoung74-wq/govradar-site/data/fee
    tt.append(c,el("b","",x.title));
    var small=el("small","",String(x.buyer||"")+" · ");small.append(el("span","grl",GRDL.label(i,cfg.L)));
    if(x.source)small.append(document.createTextNode(" · "+String(x.source)));tt.append(small);
+   var added=String(x.added||""), day=new Date(Date.now()+9*3600000).toISOString().slice(0,10);
+   var age=(Date.parse(day+"T00:00:00Z")-Date.parse(added+"T00:00:00Z"))/86400000;
+   if(/^\d{4}-\d{2}-\d{2}$/.test(added)&&Number.isFinite(age)&&age>=0&&age<=7){li.classList.add("new");dd.append(el("em","nb",cfg.new));}
    // Unknown clock does not receive a countdown or urgent styling.
    if(i.timed&&GRDL.days(i)<=15){li.classList.add("hot");dd.classList.add("soon");}
    var secondary=cfg.secondaryHosts.includes(new URL(row.url).hostname.toLowerCase())||/경유|TenderMetric/.test(String(x.source||""));
@@ -596,7 +599,7 @@ var W=ko?{btn:"준비할 것",type:{CW:"공사",GO:"물품",CS:"컨설팅",NC:"�
 function guess(t){t=t.toLowerCase();if(/consult|용역|진단|수립|마스터플랜|연구|조사|technical assistance|\bta\b|study|assessment|design|audit|evaluation|advisor|expert|컨설팅|자문|설계|평가|감사|전문가/.test(t))return"CS";if(/construct|rehabilit|works|road|bridge|building|civil|공사|개보수|건설|개량|도로/.test(t))return"CW";if(/supply|equipment|procure|purchase|deliver|공급|장비|구매|설치/.test(t))return"GO";return""}
 var t0=new Date();t0.setHours(0,0,0,0);
 function box(li){var tt=(li.querySelector(".tt b")||{}).textContent||"",g=li.dataset.pg||"",gs=0;if(!W.type[g]){g=guess(tt)||"GO";gs=1}
-var n=Math.round((new Date(li.dataset.dl+"T00:00:00")-t0)/864e5),est=+li.dataset.est||0,h='<div class="pp"><p><b>'+W.tl+"</b> "+W.type[g]+(li.dataset.pm?" · "+li.dataset.pm:"")+(gs?' <small>('+W.gs+")</small>":"")+"</p>";
+var n=Math.round((new Date(li.dataset.dl+"T00:00:00")-t0)/864e5),est=+li.dataset.est||0,h='<div class="pp"><p><b>'+W.tl+"</b> "+W.type[g]+(li.dataset.pm?" · "+String(li.dataset.pm).replace(/[&<>"']/g,function(ch){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]}):"")+(gs?' <small>('+W.gs+")</small>":"")+"</p>";
 h+="<p><b>"+W.sch+"</b></p><div class=\"pl\">";var any=0;W.s.forEach(function(s){if(s[0]<=n){var d=new Date(li.dataset.dl+"T00:00:00");d.setDate(d.getDate()-s[0]);h+="<div><span>D-"+s[0]+" · "+(d.getMonth()+1)+"/"+d.getDate()+"</span> "+s[1]+"</div>";any=1}});h+="</div>";if(!any||n<10)h+='<p class="pw">'+W.short+"</p>";
 h+="<p><b>"+W.docs+"</b></p><div class=\"pd\">"+W.d[g].map(function(x){return"<span>"+x+"</span>"}).join("")+"</div><p><b>"+W.jv+"</b> "+(g==="CW"||est>5e6?W.jvy:W.jvn)+"</p>";
 h+='<p class="pa"><a class="btn pri" href="/'+L+'/pricing/?p=fit#order">'+W.fit+'</a> <a class="btn" href="/'+L+'/consortium/">'+W.par+'</a> <a class="btn" href="/'+L+'/win/#steps">'+W.win+"</a></p></div>";return h}
