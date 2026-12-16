@@ -532,6 +532,8 @@ function countryTenderSnapshot(j,now,iso,limit){
   if(!/^[A-Z]{2}$/.test(iso||""))return null;
   var rows=homeTenderCandidates(j,now,null,iso);
   if(rows===null)return null;
+  // No attributed rows in the sampled feed means unknown coverage, not zero.
+  if(!j.items.some(function(x){return x&&x.iso===iso;}))return null;
   var exact=rows.filter(function(r){return r.i.timed;}).length;
   return {total:rows.length,breakdown:{exact:exact,uncertain:rows.length-exact},rows:rows.slice(0,limit)};
 }
@@ -569,12 +571,35 @@ fetch("https://raw.githubusercontent.com/leedukyoung74-wq/govradar-site/data/fee
 })();</script>"""
 
 
+COUNTRY_TENDER_SCOPE_NOTE = {
+    "ko": "이 지역에 배정된 수집 자료만 집계합니다. 자료 미확인은 입찰 0건이나 전체 시장 조사를 뜻하지 않습니다.",
+    "en": "Only collected records attributed to this place are counted. Unavailable data does not mean zero tenders or complete market coverage.",
+    "es": "Solo se cuentan registros recopilados atribuidos a este lugar. La falta de datos no significa cero licitaciones ni cobertura completa.",
+    "fr": "Seuls les avis collectés attribués à ce lieu sont comptés. Les données indisponibles ne signifient ni zéro marché ni une couverture complète.",
+    "ar": "يُحسب فقط ما جُمع ونُسب إلى هذا المكان. عدم توفر البيانات لا يعني عدم وجود مناقصات أو تغطية السوق بالكامل.",
+    "vi": "Chỉ đếm hồ sơ đã thu thập được gán cho địa phương này. Thiếu dữ liệu không có nghĩa là không có gói thầu hoặc đã khảo sát toàn bộ thị trường.",
+    "id": "Hanya catatan yang dikumpulkan dan dikaitkan dengan wilayah ini yang dihitung. Data yang tidak tersedia bukan berarti nol tender atau cakupan pasar lengkap.",
+}
+COUNTRY_TENDER_SCOPE_MISSING = {
+    "ko": "이 지역의 개별 수집 자료가 아직 확인되지 않았습니다.",
+    "en": "No collected records have been attributed to this place yet.",
+    "es": "Aún no se han atribuido registros recopilados a este lugar.",
+    "fr": "Aucun avis collecté n’a encore été attribué à ce lieu.",
+    "ar": "لم تُنسب سجلات مجمعة إلى هذا المكان بعد.",
+    "vi": "Chưa xác nhận hồ sơ thu thập nào thuộc địa phương này.",
+    "id": "Belum ada catatan yang dikumpulkan dan dikaitkan dengan wilayah ini.",
+}
+def country_tender_compact(L, iso):
+    labels = DEADLINE_COUNT_LABELS.get(L,DEADLINE_COUNT_LABELS["en"])
+    return f'<p><b id="ci-t">–</b> · {labels[0]}</p><p id="ci-deadline-count" aria-live="polite"></p><p class="fine" id="ci-t-source"></p>' + country_tender_preview(L,iso)
+
+
 def country_tender_preview(L, iso):
     if not re.fullmatch(r"[A-Z]{2}(?:-[A-Z0-9]+)?", iso):
         raise ValueError("invalid country page code")
     # Keep the current two-notice preview scope; no automatic attribution
     # from parent-country tenders to a special region.
-    return home_deadline_board(L, limit=2, iso=iso)
+    return f'<p class="note">{COUNTRY_TENDER_SCOPE_NOTE.get(L,COUNTRY_TENDER_SCOPE_NOTE["en"])}</p>' + home_deadline_board(L, limit=2, iso=iso)
 
 def home_deadline_board(L, limit=6, full=False, iso=None):
     status = HOME_TENDER_STATUS.get(L, HOME_TENDER_STATUS["en"])
@@ -583,7 +608,7 @@ def home_deadline_board(L, limit=6, full=False, iso=None):
                            "watch":SV.get(L,SV["en"]), "new":pt("new",L),
                            "external":TENDER_DISCLOSURE.get(L,TENDER_DISCLOSURE["en"])["external"],
                            "secondary":SECONDARY_LABEL.get(L,SECONDARY_LABEL["en"]),
-                           "secondaryHosts":sorted(SECONDARY_HOSTS), "counts":DEADLINE_COUNT_LABELS.get(L,DEADLINE_COUNT_LABELS["en"]), "countries":TD.get(L,TD["en"])[15]}, ensure_ascii=False)
+                           "secondaryHosts":sorted(SECONDARY_HOSTS), "counts":DEADLINE_COUNT_LABELS.get(L,DEADLINE_COUNT_LABELS["en"]), "countries":TD.get(L,TD["en"])[15], "scopeMissing":COUNTRY_TENDER_SCOPE_MISSING.get(L,COUNTRY_TENDER_SCOPE_MISSING["en"])}, ensure_ascii=False)
     chips = ('<div class="filters dlf"><button class="chip on" data-s="all">'+("전체" if ko else "All")+'</button>'+
              "".join(f'<button class="chip" data-s="{k}">{nk if ko else ne}</button>' for k,nk,ne,*_ in SECT)+"</div>") if full else ""
     attrs = f' data-feed="1" data-l="{L}"' if full else ""
@@ -630,7 +655,7 @@ fetch("https://raw.githubusercontent.com/leedukyoung74-wq/govradar-site/data/fee
  function update(){
  var now=Date.now(), snap=cfg.iso?countryTenderSnapshot(j,now,cfg.iso,cfg.limit):globalTenderSnapshot(j,now,cfg.limit);
  var rows=snap?snap.rows:null;
- if(rows===null){unavailable();if(timer!==null)clearInterval(timer);return;}
+ if(rows===null){unavailable();if(cfg.iso&&globalTenderSnapshot(j,now,0)!==null)msg.textContent=cfg.scopeMissing;if(timer!==null)clearInterval(timer);return;}
  if(cfg.iso){var count=document.getElementById("ci-t"), detail=document.getElementById("ci-deadline-count");
    if(count)count.textContent=String(snap.total);
    var stamp=document.getElementById("ci-t-source");if(stamp)stamp.textContent=j.updated;
