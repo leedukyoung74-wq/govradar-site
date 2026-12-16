@@ -1,0 +1,62 @@
+{
+  "schema": "wmm.research_evidence.v1",
+  "iso": "PG",
+  "status": "HOLD_SOURCE_READBACK_REQUIRED",
+  "eligible_for_import": false,
+  "baseline": {
+    "commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+    "blob": "6ad7a13b4dc5c9fbc046bf2ec07055b1e585eb23",
+    "updated": "2026-10-30"
+  },
+  "research_date": "2026-12-16",
+  "direct_source_readback": false,
+  "independent_review": false,
+  "leader_rechecked": false,
+  "risk_rechecked": false,
+  "scope": "EVIDENCE_AND_MULTILINGUAL_SUMMARY_ONLY_NOT_COMPLETE_COUNTRY_UPDATE",
+  "sources": [
+    {
+      "published": "2026-12-08",
+      "url": "https://www.adb.org/news/adb-approves-20-million-support-preparation-high-quality-energy-projects-papua-new-guinea",
+      "title": "ADB energy project preparation loan",
+      "fact_ko": "ADB 2,000만 USD 양허성 대출 승인; 수력발전, 송전망, 농촌 전력공급 등 준비 지원.",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    },
+    {
+      "published": "2026-12-09",
+      "url": "https://www.adb.org/news/adb-and-australia-partner-help-expand-quality-rural-health-care-papua-new-guinea",
+      "title": "ADB rural healthcare loan",
+      "fact_ko": "ADB 1억 USD 양허성 대출 승인; 농촌 보건서비스 범위·품질 개선. 개별 기업 보조금 아님.",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    }
+  ],
+  "summary": {
+    "ko": "ADB는 12월 8일 에너지 사업 준비에 2,000만 달러, 12월 9일 농촌 보건서비스에 1억 달러의 양허성 대출을 승인했다. 개별 구매공고 및 공급사 선정은 미확인이다.",
+    "en": "ADB approved concessional loans of USD 20 million for energy project preparation on 8 December and USD 100 million for rural health services on 9 December. Individual procurement and supplier awards are unverified.",
+    "es": "El ADB aprobó préstamos concesionales de 20 millones de USD para preparación energética el 8 de diciembre y 100 millones para salud rural el 9 de diciembre. No se verificaron licitaciones ni adjudicaciones.",
+    "fr": "La BAD a approuvé des prêts concessionnels de 20 millions USD pour la préparation énergétique le 8 décembre et 100 millions USD pour la santé rurale le 9 décembre. Les marchés individuels ne sont pas vérifiés.",
+    "ar": "وافق بنك التنمية الآسيوي في 8 ديسمبر على قرض ميسر بقيمة 20 مليون دولار لإعداد مشاريع الطاقة، وفي 9 ديسمبر على قرض بقيمة 100 مليون دولار للصحة الريفية. لم تتحقق المناقصات أو الترسيات.",
+    "vi": "ADB phê duyệt khoản vay ưu đãi 20 triệu USD chuẩn bị dự án năng lượng ngày 8 tháng 12 và 100 triệu USD cho y tế nông thôn ngày 9 tháng 12. Chưa xác minh gói mua sắm và nhà thầu.",
+    "id": "ADB menyetujui pinjaman lunak USD20 juta untuk persiapan proyek energi pada 8 Desember dan USD100 juta untuk kesehatan pedesaan pada 9 Desember. Pengadaan individual belum diverifikasi."
+  },
+  "opportunity_hypotheses": [
+    {
+      "title_ko": "송전·전력설비 사업 준비 조달 추적",
+      "basis": "https://www.adb.org/news/adb-approves-20-million-support-preparation-high-quality-energy-projects-papua-new-guinea",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    },
+    {
+      "title_ko": "수력발전 타당성 조사 엔지니어링 수요 검토",
+      "basis": "https://www.adb.org/news/adb-approves-20-million-support-preparation-high-quality-energy-projects-papua-new-guinea",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    },
+    {
+      "title_ko": "농촌 의료 인프라 공급기업 조사",
+      "basis": "https://www.adb.org/news/adb-and-australia-partner-help-expand-quality-rural-health-care-papua-new-guinea",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    }
+  ],
+  "tenders": []
+}
