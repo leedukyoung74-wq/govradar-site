@@ -17,6 +17,7 @@ if str(ROOT_TOOLS) not in sys.path:
 from government_business_sites import load_directory as load_government
 from country_news_sources import load_directory as load_news
 from failed_source_recovery_review import build_recovery_review
+from tender_gap_review import build_tender_gap_review
 from environment_weather_emergency_sites import load_catalog as load_ewe, CATEGORIES
 
 REGION_CATEGORIES = (
@@ -114,7 +115,7 @@ def procurement_scope_review(country_index, region_index, legacy, territories=No
             "network_requests":0,"production_feed_connected":False}
 
 
-def build_coverage(root):
+def build_coverage(root, runtime_dir=None):
     """Return a self-consistent, source-backed offline audit, with gaps explicit."""
     root = Path(root)
     meta = _read(root, "src/countries_meta.json")
@@ -238,6 +239,11 @@ def build_coverage(root):
         "evidence_of_live_193_country_feeds": False,
         "warning": "Historical collector status is not evidence of current runtime success or authorized redistribution.",
     }
+    runtime_review = None
+    if runtime_dir is not None:
+        runtime_dir = Path(runtime_dir)
+        runtime_review = build_tender_gap_review(meta, regions,
+            _read(runtime_dir, "sources_registry.json"), _read(runtime_dir, "tenders.json"))
     gov_gaps = sorted(iso for iso, row in countries.items() if row["government_gap_to_three"] > 0)
     return {
         "schema": "wmm-world-source-coverage-offline.v1",
@@ -247,6 +253,7 @@ def build_coverage(root):
         "production_feed_connected": False,
         "legacy_collector_registry": legacy_coverage,
         "failed_source_recovery_review": build_recovery_review(legacy),
+        "runtime_tender_gap_review": runtime_review,
         "procurement_scope_review": procurement_scope_review(country_index, region_index, legacy, territories),
         "government": {
             "source_evidence_countries_with_3": gov_report["verified_countries"],
@@ -315,8 +322,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", default=".")
     parser.add_argument("--output", required=True, help="New internal review directory (not dist/public)")
+    parser.add_argument("--runtime-feeds", help="Explicit local directory containing stored tenders.json and sources_registry.json; no network access")
     args = parser.parse_args()
-    report = build_coverage(args.root)
+    report = build_coverage(args.root, args.runtime_feeds)
     paths = export_coverage(report, args.output)
     print(json.dumps({
         "193_countries": report["scope"]["sovereign_countries"],
