@@ -27,6 +27,17 @@ class HomeTenderBoardTests(unittest.TestCase):
             self.assertIn("new MutationObserver",html)
             self.assertNotIn('<li class=',html)
 
+    def test_country_preview_is_scoped_and_limited(self):
+        for lang in ("ko","en","es","fr","ar","vi","id"):
+            html=P.country_tender_preview(lang,"ET")
+            self.assertIn('"iso": "ET"',html)
+            self.assertIn('"limit": 2',html)
+            self.assertIn('cfg.limit,cfg.iso',html)
+            self.assertNotIn('<li class=',html)
+        self.assertIn('"iso": "GB-SCT"',P.country_tender_preview("en","GB-SCT"))
+        with self.assertRaises(ValueError):
+            P.country_tender_preview("en","../GB")
+
     @unittest.skipUnless(shutil.which("node"),"Node.js required")
     def test_fresh_candidate_selection_and_rejection(self):
         script="global.window={};\n"+P.DLJS+"\n"+P.HOME_TENDER_JS+"""
@@ -43,12 +54,15 @@ homeTenderCandidates(feed,now,1).length,
 homeTenderCandidates({...feed,items:[],count:0},now,6),
 homeTenderCandidates(feed,now,null).length,
 homeTenderCandidates({...feed,items:[row("no-country-page",{iso:"BL",slug:""})],count:1},now,null).map(r=>r.x.iso),
-homeTenderCandidates({...feed,updated:"2026-02-30T00:00Z"},now,null)
+homeTenderCandidates({...feed,updated:"2026-02-30T00:00Z"},now,null),
+homeTenderCandidates(feed,now,null,"GB").length,
+homeTenderCandidates(feed,now,null,"GB-SCT").length,
+homeTenderCandidates(feed,now,null,"ET").length
 ];console.log(JSON.stringify(results));
 """
         out=json.loads(subprocess.check_output(["node","-e",script],text=True))
         self.assertEqual(out[0],[["open",True],["dateonly",False]])
         self.assertEqual(out[1:4],[None,None,None])
-        self.assertEqual(out[4:], [1,[],2,["BL"],None])
+        self.assertEqual(out[4:], [1,[],2,["BL"],None,2,0,0])
 if __name__=="__main__":
     unittest.main()
