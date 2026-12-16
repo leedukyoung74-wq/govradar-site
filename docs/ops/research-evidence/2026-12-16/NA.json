@@ -1,0 +1,62 @@
+{
+  "schema": "wmm.research_evidence.v1",
+  "iso": "NA",
+  "status": "HOLD_SOURCE_READBACK_REQUIRED",
+  "eligible_for_import": false,
+  "baseline": {
+    "commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+    "blob": "2c7a92f4ad155f6d2118fdb596d800390ccb3d18",
+    "updated": "2026-10-30"
+  },
+  "research_date": "2026-12-16",
+  "direct_source_readback": false,
+  "independent_review": false,
+  "leader_rechecked": false,
+  "risk_rechecked": false,
+  "scope": "EVIDENCE_AND_MULTILINGUAL_SUMMARY_ONLY_NOT_COMPLETE_COUNTRY_UPDATE",
+  "sources": [
+    {
+      "published": "2026-12-15",
+      "url": "https://www.undp.org/namibia/blog/beyond-extraction-what-namibias-new-10-year-critical-and-strategic-minerals-strategy-2026/27-2035/36-really-means-part",
+      "title": "UNDP analysis of Namibia critical minerals strategy",
+      "fact_ko": "12월 9일 핵심광물 10개년 전략 발표; 2030년 가공광물 수출 비중 57% 목표(기준 46.6%).",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    },
+    {
+      "published": "2026-12-15",
+      "url": "https://www.eeas.europa.eu/delegations/namibia/eu-grants-strategic-project-status-andradas-uis-lithium-project_en",
+      "title": "EU strategic project designation for Uis lithium",
+      "fact_ko": "Uis 리튬 확장 전략사업 지정; EIB는 타당성 조사 기술지원 최대 NAD 3,800만 제공에 합의. 일반 공개 보조금 아님.",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    }
+  ],
+  "summary": {
+    "ko": "나미비아는 12월 9일 핵심광물 가공·산업화 전략을 발표했다. EU는 Uis 리튬 확장사업의 전략사업 지정을 알렸고 타당성 조사 기술지원이 제시됐다. 개별 구매공고와 기업 자격은 미확인이다.",
+    "en": "Namibia launched a critical minerals processing and industrialisation strategy on 9 December. The EU announced strategic status for the Uis lithium expansion project and feasibility-study technical assistance. Procurement notices and supplier eligibility are unverified.",
+    "es": "Namibia presentó una estrategia de procesamiento de minerales críticos el 9 de diciembre. La UE anunció la designación estratégica de la ampliación de litio de Uis y asistencia técnica para su viabilidad. No se verificaron licitaciones ni requisitos.",
+    "fr": "La Namibie a lancé une stratégie de transformation des minerais critiques le 9 décembre. L’UE a annoncé le statut stratégique de l’extension du lithium à Uis et une assistance technique pour l’étude de faisabilité. Les marchés restent à vérifier.",
+    "ar": "أطلقت ناميبيا في 9 ديسمبر استراتيجية لمعالجة المعادن الحرجة والتصنيع. وأعلن الاتحاد الأوروبي الصفة الاستراتيجية لتوسعة مشروع الليثيوم في أويس ومساعدة فنية لدراسة الجدوى. لم تتحقق المشتريات أو الأهلية.",
+    "vi": "Namibia công bố chiến lược chế biến khoáng sản quan trọng ngày 9 tháng 12. EU thông báo quy chế chiến lược cho dự án mở rộng lithium Uis và hỗ trợ kỹ thuật nghiên cứu khả thi. Chưa xác minh gói thầu.",
+    "id": "Namibia meluncurkan strategi pengolahan mineral kritis pada 9 Desember. UE mengumumkan status strategis perluasan litium Uis serta bantuan teknis studi kelayakan. Pengadaan dan kelayakan pemasok belum diverifikasi."
+  },
+  "opportunity_hypotheses": [
+    {
+      "title_ko": "광물 가공설비 및 현지 부가가치 요건 조사",
+      "basis": "https://www.undp.org/namibia/blog/beyond-extraction-what-namibias-new-10-year-critical-and-strategic-minerals-strategy-2026/27-2035/36-really-means-part",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    },
+    {
+      "title_ko": "리튬 타당성 조사 후속 엔지니어링 수요 추적",
+      "basis": "https://www.eeas.europa.eu/delegations/namibia/eu-grants-strategic-project-status-andradas-uis-lithium-project_en",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    },
+    {
+      "title_ko": "배터리 공급망 기업 매칭 및 현지 파트너 조사",
+      "basis": "https://www.undp.org/namibia/blog/beyond-extraction-what-namibias-new-10-year-critical-and-strategic-minerals-strategy-2026/27-2035/36-really-means-part",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    }
+  ],
+  "tenders": []
+}
