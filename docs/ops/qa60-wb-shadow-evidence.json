@@ -286,5 +286,30 @@
     "Response hashes and selected normalized field values, not full raw responses.",
     "Four historical awards; one individual consultant excluded under current WMM policy. No solicitation review candidate in this sample.",
     "No production or alternate ingestion approval."
-  ]
+  ],
+  "existing_feed_comparison": {
+    "data_commit": "e4082856d74c129285efdfae6a557b821f0066f7",
+    "feeds": {
+      "feeds/tenders.json": {
+        "updated": "2026-12-15T15:22Z",
+        "rows": 1204,
+        "blob": "b05bded6fc5ba509fcbebd0f92e8a108fea9cee4",
+        "matched_ids": []
+      },
+      "feeds/awards.json": {
+        "updated": "2026-12-15T15:24Z",
+        "rows": 1500,
+        "blob": "3f1c55ff99f6589d51441cd8f482ba98b65c1105",
+        "matched_ids": [
+          "OP00487459",
+          "OP00487456",
+          "OP00487455"
+        ]
+      }
+    },
+    "unmatched_award_candidates": [
+      "OP00487460"
+    ],
+    "interpretation": "Absence from bounded published award feed is not proof of missed collection or ingestion eligibility; no feed mutation."
+  }
 }
