@@ -1,0 +1,70 @@
+name: QA49 source body readback (isolated public HTTP)
+on:
+  push:
+    branches: ['qa49-source-probe-20261216']
+    paths: ['.github/workflows/wmm_qa49_source_probe.yml']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check public official pages, not just HTTP status
+        run: |
+          python3 - <<'PY'
+          import concurrent.futures, hashlib, html.parser, json, re, urllib.request, urllib.error
+          from datetime import datetime, timezone
+          from urllib.parse import urlsplit
+          sources = [
+              ('IE_SBCI_NEWS','https://www.sbci.gov.ie/news/finance-ireland-opens-for-applications-under-expanded-growth-and-sustainability-loan-scheme',['finance ireland','2026','2029']),
+              ('IE_GOV_NEWS','https://enterprise.gov.ie/en/news-and-events/department-news/2026/october/10112026.html',['growth and sustainability loan scheme','2026','2029']),
+              ('IE_LENDER','https://www.financeireland.ie/announcements/finance-ireland-opens-for-applications-under-the-expanded-growth-and-sustainability-loan-scheme/',['growth and sustainability loan scheme','2026','2029']),
+              ('IE_PRODUCT','https://www.sbci.gov.ie/products/growth-and-sustainability-loan-scheme',['growth and sustainability loan scheme','2029']),
+              ('EG_AI','https://mcit.gov.eg/en/Media_Center/Latest_News/News/121720',['artificial intelligence','karnak','2026']),
+              ('EG_IT','https://mcit.gov.eg/en/Media_Center/Latest_News/News/121702',['investment','services','2026']),
+              ('FI_BUDGET','https://valtioneuvosto.fi/en/-/government-proposes-amendments-to-2027-budget-proposal',['budget proposal','business finland','riyadh']),
+              ('FI_COUNCIL','https://valtioneuvosto.fi/en/-/1410877/marttinen-and-puisto-to-attend-eu-competitiveness-council-public-procurement-and-innovation-on-the-agenda',['public procurement','innovation','2026']),
+              ('MT_WATCH','https://mdia.gov.mt/services/growthlab/',['growthlab','2026']),
+              ('CI_WATCH','https://projects.worldbank.org/en/projects-operations/opportunities?project_ctry_name_exact=Cote+d%27Ivoire%5ECameroon',['p177800','p171613'])
+          ]
+          class Page(html.parser.HTMLParser):
+              def __init__(self):
+                  super().__init__(); self.parts=[]; self.skip=0
+              def handle_starttag(self, tag, attrs):
+                  if tag in ('script','style'): self.skip+=1
+              def handle_endtag(self, tag):
+                  if tag in ('script','style') and self.skip: self.skip-=1
+              def handle_data(self, data):
+                  if not self.skip: self.parts.append(data)
+          def probe(row):
+              key,url,markers=row
+              d={'id':key,'url':url,'checked_at':datetime.now(timezone.utc).isoformat(),'http':None,'body_match':False,'semantic_review_required':True}
+              try:
+                  req=urllib.request.Request(url,headers={'User-Agent':'WMM-SourceQA/1.0 (public evidence readback)','Accept':'text/html','Cache-Control':'no-cache'})
+                  with urllib.request.urlopen(req,timeout=18) as resp:
+                      d['http']=resp.status; d['final_url']=resp.url; d['content_type']=resp.headers.get('Content-Type','')
+                      d['last_modified']=resp.headers.get('Last-Modified'); d['age']=resp.headers.get('Age')
+                      raw=resp.read(2_000_001)
+                      if len(raw)>2_000_000: raise ValueError('body limit')
+                      d['bytes']=len(raw); d['sha256']=hashlib.sha256(raw).hexdigest()
+                      if 'html' not in d['content_type'].lower(): raise ValueError('not HTML')
+                      if urlsplit(resp.url).hostname!=urlsplit(url).hostname: raise ValueError('redirect host changed')
+                      p=Page(); p.feed(raw.decode(resp.headers.get_content_charset() or 'utf-8',errors='replace'))
+                      txt=re.sub(r'\s+',' ',' '.join(p.parts)).casefold()
+                      d['markers']={m:m.casefold() in txt for m in markers}
+                      d['body_match']=all(d['markers'].values())
+                      if key.startswith('IE_'):
+                          d['old_closed_notice']='closed to new applications' in txt
+                          d['extended_deadline']=bool(re.search(r'30\s+june\s+2029',txt))
+                          d['opening_announcement']='open for loan applications' in txt or 'opens for applications' in txt
+              except urllib.error.HTTPError as e:
+                  d['http']=e.code;d['error']='HTTPError'
+              except Exception as e:
+                  d['error']=type(e).__name__+': '+str(e)[:140]
+              return d
+          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
+              rows=list(pool.map(probe,sources))
+          for row in rows: print('QA49_SOURCE '+json.dumps(row,ensure_ascii=False,sort_keys=True))
+          print('QA49_TOTAL '+json.dumps({'attempted':len(rows),'http_200':sum(r['http']==200 for r in rows),'body_marker_match':sum(r['body_match'] for r in rows),'release_approved':0}))
+          PY
