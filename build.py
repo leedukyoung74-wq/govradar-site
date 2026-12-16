@@ -460,6 +460,10 @@ def country_page(iso, L):
         body.append(f'<p class="regbar"><span>{e(tx(L,"rg_h"))}</span> ' + " ".join(f'<a class="chip" href="{url(L,x["iso"])}">{e(nm(x["iso"],L))}</a>' for x in regs_of(iso)) + '</p>')
     if not done(iso):
         body.append(f'<p class="summary">{e(tx(L,"rg_wait") if c.get("reg") else t["notyet"])}</p>')
+        # Tender feed availability is independent of research-brief completion.
+        # Use a compact counter rather than an unverified project/award panel.
+        current = f'<p class="note">{e(P3.TENDER_DISCLOSURE.get(L,P3.TENDER_DISCLOSURE["en"])["warning"])}</p>{P3.country_tender_compact(L,iso)}'
+        body.append(sec("tenders", t["tenders"], current))
     else:
         body.append(f'<p class="summary">{e(summ)}</p>')
         body.append(glance(iso, L, d, name))
