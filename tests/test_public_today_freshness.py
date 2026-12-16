@@ -13,10 +13,11 @@ class PublicTodayTimestampGateTests(unittest.TestCase):
         self.assertIn("total:rows.length",source)
 
     def test_home_requires_current_source_before_overwriting_static_fallback(self):
-        source=(ROOT/"build.py").read_text(encoding="utf-8")
-        self.assertIn("age>108000000)return",source)
+        source=(ROOT/"pages3.py").read_text(encoding="utf-8")
+        self.assertIn("age>108000000) return null",source)
         self.assertIn("age< -300000",source)
-        self.assertIn("Date.parse(String(d.updated",source)
+        self.assertIn('GRDL.info(j.updated,"",now)',source)
+        self.assertIn("if(rows===null){unavailable()",source)
 
     def test_today_band_never_marks_old_feed_as_today(self):
         source=(ROOT/"pages3.py").read_text(encoding="utf-8")
