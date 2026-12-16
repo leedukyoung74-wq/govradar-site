@@ -54,5 +54,24 @@
       "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
     }
   ],
-  "tenders": []
+  "tenders": [],
+  "latest_source_probe": {
+    "run_id": 49750869738,
+    "results": [
+      {
+        "error": "TimeoutError: The read operation timed out",
+        "http": null,
+        "id": "GY_0",
+        "match": false,
+        "url": "https://dpi.gov.gy/press-release-government-secures-new-financing-for-biodiversity-conservation-and-housing-infrastructure/"
+      },
+      {
+        "error": "TimeoutError: The read operation timed out",
+        "http": null,
+        "id": "GY_1",
+        "match": false,
+        "url": "https://dpi.gov.gy/press-release-minister-singh-tables-amendments-to-financing-agreements-in-the-national-assembly/"
+      }
+    ]
+  }
 }
