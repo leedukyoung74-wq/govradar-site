@@ -1,0 +1,72 @@
+name: QA51 source recovery and country evidence readback
+on:
+  push:
+    branches: ['qa51-recovery-probe-20261216']
+    paths: ['.github/workflows/wmm_qa51_recovery_probe.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 6ae2b1014f200b0bcddfe568dc3a7b04f6ad9e42
+          persist-credentials: false
+      - name: Verify new evidence and probe independent public sources
+        run: |
+          python3 - <<'PY'
+          import json,re,hashlib,concurrent.futures,urllib.request,urllib.error,html.parser
+          from pathlib import Path
+          from urllib.parse import urlsplit
+          for iso in ('EC','EE','GR','GT'):
+              d=json.loads(Path('docs/ops/research-evidence/2026-12-16',iso+'.json').read_text())
+              assert d['iso']==iso and d['eligible_for_import'] is False and not d['tenders']
+              assert set(d['summary'])=={'ko','en','es','fr','ar','vi','id'}
+              assert all(x['basis'] in {s['url'] for s in d['sources']} for x in d['opportunity_hypotheses'])
+          print('QA51_STRUCTURAL 4/4')
+          rows=[
+            ('EG_ITIDA_NOV','https://www.itida.gov.eg/english/PressReleases/Pages/itida-ceo-inaugurates-noventiq-new-cairo-office.aspx',['noventiq','double','2026']),
+            ('EG_ITIDA_DEL','https://itida.gov.eg/English/MediaCenter/News/Pages/deloitte-adds-40m-cairo-innovation-hub-investment.aspx',['deloitte','40 million','110 million']),
+            ('FI_EU_3','https://www.consilium.europa.eu/en/meetings/compet/2026/12/03/',['public procurement','industrial accelerator act']),
+            ('FI_EU_4','https://irish-presidency.consilium.europa.eu/en/news/results-of-the-competitiveness-council-research-and-space/',['regulatory sandboxes','public procurement']),
+            ('MT','https://mdia.gov.mt/services/growthlab/',['growthlab','18 december 2026']),
+            ('CI_WB_DOC','https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099120426122796092',['p171613','resettlement']),
+            ('EC','https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099112526110523673',['p504400','rural roads']),
+            ('GT','https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099121126060041218',['p516567','natural gas']),
+            ('EE','https://www.e-resident.gov.ee/et/blog/posts/estonia-ai-strategy/',['12 november 2026','riigikogu']),
+            ('GR','https://greece20.gov.gr/en/greece-submits-final-payment-requests-under-the-recovery-and-resilience-facility/',['final','payment request','29 september 2026']),
+            ('SITE','https://radar.wmm-hoa.com/sources/catalog.json',[])
+          ]
+          class Parser(html.parser.HTMLParser):
+              def __init__(self): super().__init__(); self.parts=[]; self.skip=0
+              def handle_starttag(self,t,a):
+                  if t in ('script','style'): self.skip+=1
+              def handle_endtag(self,t):
+                  if t in ('script','style') and self.skip: self.skip-=1
+              def handle_data(self,s):
+                  if not self.skip: self.parts.append(s)
+          def probe(row):
+              key,url,markers=row; d={'id':key,'url':url,'http':None,'match':False}
+              try:
+                  req=urllib.request.Request(url,headers={'User-Agent':'WMM-SourceQA/1.0 (public evidence readback)','Cache-Control':'no-cache'})
+                  with urllib.request.urlopen(req,timeout=18) as r:
+                      d.update(http=r.status,final_url=r.url)
+                      raw=r.read(2000001)
+                      if len(raw)>2000000: raise ValueError('body limit')
+                      d['sha256']=hashlib.sha256(raw).hexdigest()
+                      if key=='SITE':
+                          obj=json.loads(raw); d['rows']=len(obj['rows']); d['places']=len(obj['places']); d['match']=d['rows']==2141 and d['places']==216
+                      else:
+                          if 'html' not in r.headers.get('Content-Type','').lower(): raise ValueError('not HTML')
+                          p=Parser();p.feed(raw.decode(r.headers.get_content_charset() or 'utf-8',errors='replace'))
+                          txt=re.sub(r'\s+',' ',' '.join(p.parts)).casefold()
+                          d['markers']={m:m.casefold() in txt for m in markers};d['match']=all(d['markers'].values())
+              except urllib.error.HTTPError as e: d['http']=e.code;d['error']='HTTPError'
+              except Exception as e: d['error']=type(e).__name__+': '+str(e)[:120]
+              return d
+          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool: out=list(pool.map(probe,rows))
+          for d in out: print('QA51_SOURCE '+json.dumps(d,sort_keys=True))
+          print('QA51_TOTAL '+json.dumps({'attempted':len(out),'http_200':sum(d['http']==200 for d in out),'markers_matched':sum(d['match'] for d in out),'country_import_approved':0}))
+          PY
