@@ -1,0 +1,62 @@
+{
+  "schema": "wmm.research_evidence.v1",
+  "iso": "BB",
+  "status": "HOLD_SOURCE_READBACK_REQUIRED",
+  "eligible_for_import": false,
+  "baseline": {
+    "commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+    "blob": "38ff812aaa7ad2331a13ccd9df3d717ab1dc14a8",
+    "updated": "2026-11-07"
+  },
+  "research_date": "2026-12-16",
+  "direct_source_readback": false,
+  "independent_review": false,
+  "leader_rechecked": false,
+  "risk_rechecked": false,
+  "scope": "EVIDENCE_AND_MULTILINGUAL_SUMMARY_ONLY_NOT_COMPLETE_COUNTRY_UPDATE",
+  "sources": [
+    {
+      "published": "2026-11-18",
+      "url": "https://www.worldbank.org/en/news/press-release/2026/11/18/barbados-secures-us-600-million-in-guarantees-in-landmark-collaborative-debt-for-r",
+      "title": "Barbados debt-for-resilience guarantees",
+      "fact_ko": "4개 개발은행의 6억 USD 보증으로 기존 채무의 유리한 재조달을 지원한다는 발표. 기업 보조금 아님.",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    },
+    {
+      "published": "2026-11-03",
+      "url": "https://www.caribank.org/newsroom/news-and-events/cdb-and-gcf-sign-agreement-scale-clean-energy-barbados-belize-and-jamaica",
+      "title": "CDB–GCF clean energy agreement",
+      "fact_ko": "바베이도스·벨리즈·자메이카 공동 청정에너지 사업 6870만 USD 투자 협정. 개별 국가 배정 및 기업별 지급액 미확인.",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    }
+  ],
+  "summary": {
+    "ko": "11월 18일 바베이도스 채무 재조달을 위한 6억 달러 보증이 발표됐다. 11월 3일 CDB와 GCF는 3개국 공동 청정에너지 사업 6,870만 달러 투자 협정을 발표했다. 개별 기업 지원 및 발주는 미확인이다.",
+    "en": "On 18 November USD600 million in guarantees for Barbados debt refinancing were announced. On 3 November CDB and GCF announced an agreement supporting USD68.7 million in clean-energy investment across three countries. Individual enterprise support and procurement are unverified.",
+    "es": "El 18 de noviembre se anunciaron garantías de 600 millones USD para refinanciar deuda de Barbados. El 3 de noviembre CDB y GCF anunciaron un acuerdo de inversión limpia de 68,7 millones USD para tres países. Apoyos individuales no verificados.",
+    "fr": "Le 18 novembre, des garanties de 600 millions USD pour le refinancement de la dette de la Barbade ont été annoncées. Le 3 novembre, CDB et GCF ont annoncé un accord énergétique de 68,7 millions USD pour trois pays. Aides individuelles non vérifiées.",
+    "ar": "أُعلن في 18 نوفمبر عن ضمانات بقيمة 600 مليون دولار لإعادة تمويل ديون باربادوس. وفي 3 نوفمبر أعلن بنك التنمية الكاريبي والصندوق الأخضر اتفاق استثمار للطاقة النظيفة بقيمة 68.7 مليون دولار لثلاث دول. لم تتحقق المشتريات الفردية.",
+    "vi": "Ngày 18 tháng 11 công bố bảo lãnh 600 triệu USD tái cấp vốn nợ Barbados. Ngày 3 tháng 11 CDB và GCF công bố thỏa thuận đầu tư năng lượng sạch 68,7 triệu USD cho ba nước. Chưa xác minh hỗ trợ từng doanh nghiệp.",
+    "id": "Pada 18 November diumumkan jaminan USD600 juta untuk pembiayaan kembali utang Barbados. Pada 3 November CDB dan GCF mengumumkan perjanjian investasi energi bersih USD68,7 juta untuk tiga negara. Dukungan individual belum diverifikasi."
+  },
+  "opportunity_hypotheses": [
+    {
+      "title_ko": "에너지 효율화 기술 수요 조사",
+      "basis": "https://www.caribank.org/newsroom/news-and-events/cdb-and-gcf-sign-agreement-scale-clean-energy-barbados-belize-and-jamaica",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    },
+    {
+      "title_ko": "재생에너지 민간 공급기업 등록 조건 추적",
+      "basis": "https://www.caribank.org/newsroom/news-and-events/cdb-and-gcf-sign-agreement-scale-clean-energy-barbados-belize-and-jamaica",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    },
+    {
+      "title_ko": "기후 회복력 후속 공개사업 조사",
+      "basis": "https://www.worldbank.org/en/news/press-release/2026/11/18/barbados-secures-us-600-million-in-guarantees-in-landmark-collaborative-debt-for-r",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    }
+  ],
+  "tenders": []
+}
