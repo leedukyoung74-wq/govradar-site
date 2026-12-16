@@ -104,5 +104,26 @@
         "semantic_review_required": true
       }
     }
-  ]
+  ],
+  "latest_source_probe": {
+    "run_id": 49750869738,
+    "results": [
+      {
+        "final_url": "https://projects.worldbank.org/en/projects-operations/project-detail/P171613",
+        "http": 200,
+        "id": "CI_PROJECT",
+        "markers": {
+          "p171613": true
+        },
+        "match": true,
+        "sha256": "0077c177a71782227c48ddbb707709917bf296958639bd17ac435e112163e93d",
+        "url": "https://projects.worldbank.org/en/projects-operations/project-detail/P171613"
+      }
+    ]
+  },
+  "project_portal_probe": {
+    "url": "https://projects.worldbank.org/en/projects-operations/project-detail/P171613",
+    "project": "P171613",
+    "status": "PROJECT_IDENTIFIER_ONLY_NOT_INDIVIDUAL_TENDER"
+  }
 }
