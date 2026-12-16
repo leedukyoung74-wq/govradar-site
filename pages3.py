@@ -495,7 +495,7 @@ HOME_TENDER_STATUS = {
  "id": ["Memeriksa pengumuman terbaru", "Pengumuman terbaru tidak tersedia. Periksa sumber asli.", "Tidak ada kandidat tender."],
 }
 HOME_TENDER_JS = r"""
-function homeTenderCandidates(j, now, limit) {
+function homeTenderCandidates(j, now, limit, iso) {
   if (!j || !Array.isArray(j.items) || j.count!==j.items.length ||
       !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?Z$/.test(String(j.updated||""))) return null;
   var updated=GRDL.info(j.updated,"",now), stamp=updated.ms, age=now-stamp;
@@ -503,7 +503,7 @@ function homeTenderCandidates(j, now, limit) {
   if(!Number.isFinite(stamp)||age< -300000||age>108000000) return null;
   var seen=new Set(), rows=[];
   j.items.forEach(function(x){
-    if(!x||x.stale||x.verify==="partial"||typeof x.title!=="string"||!x.title.trim()||
+    if(!x||(iso&&x.iso!==iso)||x.stale||x.verify==="partial"||typeof x.title!=="string"||!x.title.trim()||
        typeof x.url!=="string"||!/^https:\/\//.test(x.url)||
        !/^[A-Z]{2}$/.test(String(x.iso||""))||!/^[-a-z0-9]*$/.test(String(x.slug||""))) return;
     var u;
@@ -517,10 +517,27 @@ function homeTenderCandidates(j, now, limit) {
   return limit==null?rows:rows.slice(0,limit);
 }
 """
-def home_deadline_board(L, limit=6, full=False):
+COUNTRY_TENDER_ARCHIVE = {
+    "ko": "기존 조사 기록 · 현재 접수 상태 미검증",
+    "en": "Earlier research records · current status unverified",
+    "es": "Registros de investigación previos · estado actual sin verificar",
+    "fr": "Recherches antérieures · statut actuel non vérifié",
+    "ar": "سجلات بحث سابقة · الحالة الحالية غير مؤكدة",
+    "vi": "Hồ sơ nghiên cứu trước đây · chưa xác minh trạng thái hiện tại",
+    "id": "Catatan riset terdahulu · status terkini belum diverifikasi",
+}
+
+def country_tender_preview(L, iso):
+    if not re.fullmatch(r"[A-Z]{2}(?:-[A-Z0-9]+)?", iso):
+        raise ValueError("invalid country page code")
+    # Keep the current two-notice preview scope; no automatic attribution
+    # from parent-country tenders to a special region.
+    return home_deadline_board(L, limit=2, iso=iso)
+
+def home_deadline_board(L, limit=6, full=False, iso=None):
     status = HOME_TENDER_STATUS.get(L, HOME_TENDER_STATUS["en"])
     ko = L == "ko"
-    settings = _json.dumps({"L":L,"limit":limit,"status":status,"full":full,
+    settings = _json.dumps({"L":L,"limit":limit,"status":status,"full":full,"iso":iso,
                            "watch":SV.get(L,SV["en"]), "new":pt("new",L),
                            "external":TENDER_DISCLOSURE.get(L,TENDER_DISCLOSURE["en"])["external"],
                            "secondary":SECONDARY_LABEL.get(L,SECONDARY_LABEL["en"]),
@@ -540,7 +557,7 @@ if(Array.from(cs).some(function(c){return c.dataset.s===q;}))filter(q);
 fetch("https://raw.githubusercontent.com/leedukyoung74-wq/govradar-site/data/feeds/tenders.json",{cache:"no-store"})
 .then(function(r){if(!r.ok)throw Error("feed");return r.json();})
 .then(function(j){
- var rows=homeTenderCandidates(j,Date.now(),cfg.limit);
+ var rows=homeTenderCandidates(j,Date.now(),cfg.limit,cfg.iso);
  if(rows===null)throw Error("stale or invalid feed");
  ul.replaceChildren();
  rows.forEach(function(row){
@@ -615,7 +632,7 @@ def next_box(iso, L, C, d):
     T = [x for x in all_tenders({iso: d}, C["BY"], C["TODAY"])]
     if T:
         x = T[0]; tt = (x["te"].get("title") if not ko else None) or x["t"].get("title", "")
-        out.append((f'열린 입찰 {len(T)}건 — 가장 빠른 마감 {x["dl"]}' if ko else f'{len(T)} open tenders — next deadline {x["dl"]}', tt, "#tenders"))
+        out.append((COUNTRY_TENDER_ARCHIVE.get(L, COUNTRY_TENDER_ARCHIVE['en']), tt, '#tenders'))
     ks = G(d, "krsupport", L) or []
     if ks and isinstance(ks[0], dict):
         out.append(("쓸 수 있는 한국 지원" if ko else "Korean support you can use", f'{ks[0].get("title","")} · {ks[0].get("org","")}', "#krsupport"))
