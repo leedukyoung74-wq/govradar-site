@@ -1,0 +1,62 @@
+{
+  "schema": "wmm.research_evidence.v1",
+  "iso": "JM",
+  "status": "HOLD_SOURCE_READBACK_REQUIRED",
+  "eligible_for_import": false,
+  "baseline": {
+    "commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+    "blob": "92b78de3fa4a5b890ce6608f8a1b7a32332465b1",
+    "updated": "2026-10-30"
+  },
+  "research_date": "2026-12-16",
+  "direct_source_readback": false,
+  "independent_review": false,
+  "leader_rechecked": false,
+  "risk_rechecked": false,
+  "scope": "EVIDENCE_AND_MULTILINGUAL_SUMMARY_ONLY_NOT_COMPLETE_COUNTRY_UPDATE",
+  "sources": [
+    {
+      "published": "2026-12-04",
+      "url": "https://jis.gov.jm/field-assessments-under-way-for-msme-restoration-grant/",
+      "title": "MSME restoration grant field assessments",
+      "fact_ko": "재해 피해 중소기업 지원 현장평가 진행; FASST Biz 최대 JMD 350,000, Tools of Trade 최대 JMD 100,000.",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    },
+    {
+      "published": "2026-12-05",
+      "url": "https://jis.gov.jm/senate-approves-legislation-to-establish-procurement-framework-for-narra/",
+      "title": "Senate approves NaRRA procurement framework legislation",
+      "fact_ko": "재건·회복력 기관 조달체계 관련 법제 상원 승인 발표; 경쟁적 대화 방식 도입 관련 설명.",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    }
+  ],
+  "summary": {
+    "ko": "12월 4일 재해 피해 영세·소기업 복구지원 현장평가가 보도됐다. 12월 5일 재건기관 NaRRA 조달체계 관련 상원 승인 발표가 있었다. 보조금의 현재 접수 여부 및 조달 시행 조건은 미확인이다.",
+    "en": "Government information reports field assessments for disaster-affected small-business restoration grants on 4 December and Senate approval of legislation for NaRRA procurement on 5 December. Current grant intake and procurement implementation conditions are unverified.",
+    "es": "La información oficial del 4 de diciembre describe evaluaciones para subvenciones de recuperación de pequeñas empresas, y la del 5 de diciembre, aprobación senatorial del marco de contratación de NaRRA. No se verificó la recepción actual de solicitudes.",
+    "fr": "Les informations officielles des 4 et 5 décembre concernent l’évaluation des aides à la reconstruction des petites entreprises et l’approbation sénatoriale du cadre de passation de NaRRA. Les conditions d’application restent à vérifier.",
+    "ar": "أفادت المعلومات الحكومية في 4 ديسمبر بتقييمات منح تعافي الشركات الصغيرة، وفي 5 ديسمبر بموافقة مجلس الشيوخ على تشريع إطار مشتريات NaRRA. لم تتحقق شروط التنفيذ أو استقبال الطلبات.",
+    "vi": "Tin chính phủ ngày 4 tháng 12 nói về đánh giá hỗ trợ phục hồi doanh nghiệp nhỏ sau thiên tai, và ngày 5 tháng 12 về Thượng viện thông qua luật khung mua sắm NaRRA. Chưa xác minh điều kiện thực hiện.",
+    "id": "Informasi pemerintah 4 Desember membahas penilaian hibah pemulihan usaha kecil terdampak bencana, dan 5 Desember persetujuan Senat atas legislasi pengadaan NaRRA. Persyaratan pelaksanaan belum diverifikasi."
+  },
+  "opportunity_hypotheses": [
+    {
+      "title_ko": "현지 중소기업 복구지원 파트너 조사",
+      "basis": "https://jis.gov.jm/field-assessments-under-way-for-msme-restoration-grant/",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    },
+    {
+      "title_ko": "재건 인프라 조달 공고 추적",
+      "basis": "https://jis.gov.jm/senate-approves-legislation-to-establish-procurement-framework-for-narra/",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    },
+    {
+      "title_ko": "현지 기업과 복구 장비 공급 협력 검토",
+      "basis": "https://jis.gov.jm/senate-approves-legislation-to-establish-procurement-framework-for-narra/",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    }
+  ],
+  "tenders": []
+}
