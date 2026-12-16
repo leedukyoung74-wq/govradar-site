@@ -1,4 +1,4 @@
-name: WMM five drafts and three evidence holds (OFFLINE ONLY)
+name: WMM source gate regression and bounded public source diagnostics
 on:
   push:
     branches: ['cr13-regional-live-probe-20261216']
@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 29e8392f21f424850e4b4b99232e6623a28b4c82
+          ref: bae2ba4fb375d882b7e94b49b062921576e0eef6
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
@@ -21,6 +21,8 @@ jobs:
       - name: Verify transaction regression and draft structural contract
         run: |
           set -e
+          python3 -m unittest discover -s tests -p 'test_inbox_check.py' -v
+          python3 -m unittest discover -s tests -p 'test_inbox_quality_gate.py' -v
           python3 -m unittest discover -s tests -p 'test_country_overlay_recovery.py' -v
           python3 -m unittest discover -s tests -p 'test_pinned_translation.py' -v
           python3 -m unittest discover -s tests -p 'test_country_overlay_transaction.py' -v
@@ -107,4 +109,40 @@ jobs:
               assert d['baseline']['updated']=='2026-10-30'
               print('EVIDENCE_HOLD_PASS',iso)
           print('THREE_EVIDENCE_HOLDS_PASS; NO IMPORT OR PUBLISH')
+          PY
+      - name: Bounded read-only public URL diagnostics, no credentials
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request, urllib.error, urllib.parse, ssl, socket, concurrent.futures
+          from pathlib import Path
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl): return None
+          urls=[]
+          for iso in ('EG','FI','IE'):
+              d=json.loads(Path('docs/ops/research-evidence/2026-12-16',iso+'.json').read_text())
+              for source in d['sources']: urls.append((iso,source['url']))
+          allowed={'mcit.gov.eg','valtioneuvosto.fi','www.sbci.gov.ie','enterprise.gov.ie'}
+          assert len(urls)==6
+          def probe(item):
+              iso,url=item
+              p=urllib.parse.urlsplit(url)
+              assert p.scheme=='https' and p.hostname in allowed and p.username is None and p.password is None and p.port in (None,443)
+              result={'iso':iso,'host':p.hostname,'path':p.path,'semantic_verified':False}
+              try:
+                  opener=urllib.request.build_opener(urllib.request.ProxyHandler({}),NoRedirect(),urllib.request.HTTPSHandler(context=ssl.create_default_context()))
+                  req=urllib.request.Request(url,headers={'User-Agent':'WMM GOV RADAR public source diagnostic'})
+                  with opener.open(req,timeout=8) as r:
+                      result.update(http=r.status,content_type=r.headers.get_content_type(),status='HTTP_RESPONSE_ONLY')
+              except urllib.error.HTTPError as e:
+                  result.update(http=e.code,status=('NOT_FOUND' if e.code in (404,410) else 'ACCESS_RESTRICTED' if e.code in (401,403) else 'RATE_LIMITED' if e.code==429 else 'REDIRECT_NOT_FOLLOWED' if 300<=e.code<400 else 'SERVER_ERROR' if e.code>=500 else 'OTHER_HTTP_ERROR'))
+              except urllib.error.URLError as e:
+                  reason=e.reason
+                  result.update(status='DNS_ERROR' if isinstance(reason,socket.gaierror) else 'TLS_ERROR' if isinstance(reason,ssl.SSLError) else 'TIMEOUT' if isinstance(reason,TimeoutError) else 'NETWORK_ERROR')
+              except TimeoutError: result.update(status='TIMEOUT')
+              except Exception as e: result.update(status='OTHER_ERROR',error_type=type(e).__name__)
+              return result
+          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:
+              results=list(ex.map(probe,urls))
+          for row in results: print('PUBLIC_SOURCE_DIAGNOSTIC '+json.dumps(row))
+          print('PUBLIC_SOURCE_DIAGNOSTIC_COMPLETE 6; NO REDIRECT FOLLOW; NO SEMANTIC PASS; NO IMPORT')
           PY
