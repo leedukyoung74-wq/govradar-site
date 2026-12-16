@@ -1,0 +1,42 @@
+"""Home board never bakes in stale notices; live candidate checks run offline."""
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import unittest
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT))
+import pages3 as P
+
+class HomeTenderBoardTests(unittest.TestCase):
+    def test_all_seven_languages_initial_markup_contains_no_old_rows(self):
+        for lang in ("ko","en","es","fr","ar","vi","id"):
+            html=P.deadline_board(lang,{},limit=6,home=True)
+            self.assertIn('<ul class="dl" id="home-tender-live"></ul>',html)
+            self.assertIn(P.HOME_TENDER_STATUS[lang][0],html)
+            self.assertIn("data/feeds/tenders.json",html)
+            self.assertIn("noscript",html)
+            self.assertNotIn('<li class=',html)
+    @unittest.skipUnless(shutil.which("node"),"Node.js required")
+    def test_fresh_candidate_selection_and_rejection(self):
+        script="global.window={};\n"+P.DLJS+"\n"+P.HOME_TENDER_JS+"""
+const now=Date.parse("2026-12-16T15:00:00Z");
+function row(id, extra={}){return {title:id,iso:"GB",slug:"united-kingdom",url:"https://example.org/"+id,deadline:"2026-12-17",deadline_at:"2026-12-17T12:00:00Z",...extra}}
+const items=[row("open"),row("closed",{deadline_at:"2026-12-16T14:00:00Z"}),row("unknown",{deadline_at:"bad"}),row("stale",{stale:true}),row("partial",{verify:"partial"}),row("invalid",{url:"javascript:alert(1)"}),row("badslug",{slug:"../other"}),row("auth",{url:"https://name:secret@example.org/auth"}),row("dateonly",{deadline_at:"2026-12-17"}),row("open")];
+const feed={updated:"2026-12-16T14:00Z",count:items.length,items};
+const results=[
+homeTenderCandidates(feed,now,6).map(r=>[r.x.title,r.i.timed]),
+homeTenderCandidates({...feed,updated:"2026-12-14T00:00Z"},now,6),
+homeTenderCandidates({...feed,updated:"2026-12-17T00:00Z"},now,6),
+homeTenderCandidates({...feed,count:100},now,6),
+homeTenderCandidates(feed,now,1).length,
+homeTenderCandidates({...feed,items:[],count:0},now,6)
+];console.log(JSON.stringify(results));
+"""
+        out=json.loads(subprocess.check_output(["node","-e",script],text=True))
+        self.assertEqual(out[0],[["open",True],["dateonly",False]])
+        self.assertEqual(out[1:4],[None,None,None])
+        self.assertEqual(out[4:], [1,[]])
+if __name__=="__main__":
+    unittest.main()
