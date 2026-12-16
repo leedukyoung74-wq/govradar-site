@@ -1,4 +1,4 @@
-name: QA50 public site readback (read only)
+name: QA50 targeted Spanish delivery check
 on:
   push:
     branches: ['qa50-public-readback-20261216']
@@ -8,35 +8,24 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 3
     steps:
-      - name: Check real HTTPS site and exact public assets
+      - name: Check normal URL, explicit index, and uncached variant
         run: |
           python3 - <<'PY'
-          import concurrent.futures, json, urllib.request, urllib.error, hashlib
+          import urllib.request,urllib.error,concurrent.futures,json,hashlib
           base='https://radar.wmm-hoa.com'
-          paths=['/sources/','/sources/catalog.json','/sources/directory.js']+['/'+l+'/' for l in ['ko','en','es','fr','ar','vi','id']]
+          paths=['/es/','/es/index.html','/es/?wmm_qa=9e5e692a','/sources/?l=en']
           def check(path):
               d={'path':path,'http':None,'match':False}
               try:
                   req=urllib.request.Request(base+path,headers={'User-Agent':'WMM-SiteQA/1.0','Cache-Control':'no-cache'})
                   with urllib.request.urlopen(req,timeout=15) as r:
-                      d['http']=r.status;d['final_url']=r.url
-                      raw=r.read(3000001);d['sha256']=hashlib.sha256(raw).hexdigest()
-                      if len(raw)>3000000: raise ValueError('response too large')
-                      if path.endswith('catalog.json'):
-                          obj=json.loads(raw);d['rows']=len(obj['rows']);d['places']=len(obj['places'])
-                          d['match']=obj.get('schema')=='wmm.source.directory.v1' and d['rows']==2141 and d['places']==216
-                      elif path.endswith('directory.js'):
-                          d['match']=b'catalog.json' in raw and b'function render' in raw
-                      elif path=='/sources/':
-                          d['match']=b'directory.js' in raw and b'catalog.json' in raw
-                      else:
-                          d['match']=b'id="wmm-source-directory"' in raw and b'href="/sources/' in raw
-              except urllib.error.HTTPError as e: d['http']=e.code;d['error']='HTTPError'
-              except Exception as e: d['error']=type(e).__name__+': '+str(e)[:150]
+                      raw=r.read(2000001)
+                      d.update(http=r.status,final_url=r.url,cache=r.headers.get('cf-cache-status'),age=r.headers.get('Age'),sha256=hashlib.sha256(raw).hexdigest())
+                      d['match']=(b'directory.js' in raw and b'catalog.json' in raw) if path.startswith('/sources/') else (b'id="wmm-source-directory"' in raw and b'href="/sources/' in raw)
+              except Exception as e: d['error']=type(e).__name__+': '+str(e)[:120]
               return d
           with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool: rows=list(pool.map(check,paths))
-          for row in rows: print('QA50_PUBLIC '+json.dumps(row,sort_keys=True))
-          print('QA50_PUBLIC_TOTAL '+json.dumps({'checked':len(rows),'http_200':sum(x['http']==200 for x in rows),'matched':sum(x['match'] for x in rows)}))
+          for row in rows: print('QA50_ES '+json.dumps(row,sort_keys=True))
           PY
