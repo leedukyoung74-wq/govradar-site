@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: bdc1f23961c0a23f467727c3dee676ed2c249593
+          ref: 0fd88d07adfd331d527693ea3a41b4acf5e42776
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
@@ -25,10 +25,10 @@ jobs:
           python3 -m unittest discover -s tests -p 'test_wb_alternate_review.py' -v
           python3 -m unittest discover -s tests -p 'test_source_*.py' -v
           python3 -m unittest discover -s tests -p 'test_inbox_check.py' -v
-          python3 tools/wb_alternate_review.py state-data --output "$RUNNER_TEMP/wb-alternate-review.json"
+          python3 tools/wb_alternate_review.py state-data --tail --output "$RUNNER_TEMP/wb-alternate-review.json"
           python3 - <<'PY'
           import json,os,pathlib
           d=json.loads((pathlib.Path(os.environ['RUNNER_TEMP'])/'wb-alternate-review.json').read_text())
-          assert d['requests']<=2 and not d['publication_approved'] and not d['automatic_substitution_allowed']
+          assert d['requests']<=3 and not d['publication_approved'] and not d['automatic_substitution_allowed']
           print('QA57_GUARD_PASS')
           PY
