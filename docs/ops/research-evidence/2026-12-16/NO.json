@@ -1,0 +1,62 @@
+{
+  "schema": "wmm.research_evidence.v1",
+  "iso": "NO",
+  "status": "HOLD_SOURCE_READBACK_REQUIRED",
+  "eligible_for_import": false,
+  "baseline": {
+    "commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+    "blob": "3713c01f6143ef0af11b4ab9c7da5d878bfdccae",
+    "updated": "2026-10-30"
+  },
+  "research_date": "2026-12-16",
+  "direct_source_readback": false,
+  "independent_review": false,
+  "leader_rechecked": false,
+  "risk_rechecked": false,
+  "scope": "EVIDENCE_AND_MULTILINGUAL_SUMMARY_ONLY_NOT_COMPLETE_COUNTRY_UPDATE",
+  "sources": [
+    {
+      "published": "2026-11-10",
+      "url": "https://www.regjeringen.no/en/whats-new/government-seeks-controlled-growth-of-data-centres-in-norway/id3192054/",
+      "title": "Controlled growth of data centres",
+      "fact_ko": "데이터센터 확대와 산업계의 발전용량 확충 기여를 위한 협의 방향 발표; 해상풍력 등 검토.",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    },
+    {
+      "published": "2026-11-17",
+      "url": "https://www.regjeringen.no/no/aktuelt/vil-apne-nye-havomrader-for-oppdrett/id3193178/",
+      "title": "Proposed opening of new offshore aquaculture areas",
+      "fact_ko": "해상 양식업 신규 해역 개방 추진 발표; 실제 허가 또는 입찰 확정 아님.",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    }
+  ],
+  "summary": {
+    "ko": "노르웨이 정부는 11월 10일 데이터센터 성장과 전력확충 연계 방향을 발표하고 11월 17일 해상 양식 신규 해역 개방을 추진한다고 밝혔다. 구체적 사업 허가와 조달은 미확인이다.",
+    "en": "Norway announced policy measures linking data-centre growth and power capacity on 10 November and proposed opening new offshore aquaculture areas on 17 November. Specific permits and procurement are unverified.",
+    "es": "Noruega anunció medidas para vincular centros de datos y capacidad eléctrica el 10 de noviembre y propuso abrir nuevas zonas de acuicultura marina el 17 de noviembre. No se verificaron permisos ni contratación.",
+    "fr": "La Norvège a annoncé le 10 novembre des mesures associant centres de données et capacité électrique, puis le 17 novembre un projet d’ouverture de zones aquacoles en mer. Permis et marchés restent à vérifier.",
+    "ar": "أعلنت النرويج في 10 نوفمبر تدابير لربط نمو مراكز البيانات بقدرة توليد الكهرباء، وفي 17 نوفمبر اقتراح فتح مناطق جديدة للاستزراع البحري. لم تتحقق التراخيص والمشتريات.",
+    "vi": "Na Uy công bố biện pháp gắn phát triển trung tâm dữ liệu với công suất điện ngày 10 tháng 11 và đề xuất mở vùng nuôi biển mới ngày 17 tháng 11. Chưa xác minh giấy phép và mua sắm.",
+    "id": "Norwegia mengumumkan kebijakan pertumbuhan pusat data terkait kapasitas listrik pada 10 November dan usulan pembukaan wilayah akuakultur lepas pantai pada 17 November. Izin dan pengadaan belum diverifikasi."
+  },
+  "opportunity_hypotheses": [
+    {
+      "title_ko": "데이터센터 효율·전력관리 기술 협력 검토",
+      "basis": "https://www.regjeringen.no/en/whats-new/government-seeks-controlled-growth-of-data-centres-in-norway/id3192054/",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    },
+    {
+      "title_ko": "해상풍력 연계 발전설비 사업 추적",
+      "basis": "https://www.regjeringen.no/en/whats-new/government-seeks-controlled-growth-of-data-centres-in-norway/id3192054/",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    },
+    {
+      "title_ko": "스마트 양식 및 해양설비 기업 매칭 조사",
+      "basis": "https://www.regjeringen.no/no/aktuelt/vil-apne-nye-havomrader-for-oppdrett/id3193178/",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    }
+  ],
+  "tenders": []
+}
