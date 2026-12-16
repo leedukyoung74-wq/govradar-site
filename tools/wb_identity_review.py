@@ -16,6 +16,17 @@ import source_health_state as st
 
 MAX_TARGETS = 3
 
+def field_diagnostics(primary, alternate):
+    a,b=wb.normalized(primary),wb.normalized(alternate,True)
+    result={}
+    for key in ("project_id","notice_type","published","deadline"):
+        x,y=a[key],b[key]
+        status=("MISSING_BOTH" if x is None and y is None else
+                "MISSING_PRIMARY" if x is None else "MISSING_ALTERNATE" if y is None else
+                "MATCH" if x==y else "CONFLICT")
+        result[key]=status
+    return result
+
 def reconcile(health, registry, now, transport=wb.get):
     generated=st.validate_report(health)
     out={"schema":"wmm.wb_identity_review.v1","checked_at":sh.stamp(now),
@@ -65,6 +76,8 @@ def reconcile(health, registry, now, transport=wb.get):
             original=next(x for x in raw if wb.notice_id(x)==ident)
             alternate=next(x for x in data if wb.notice_id(x,True)==ident)
             row["comparison"]=wb.compare([original],[alternate],now.date())
+            row["field_diagnostics"]=field_diagnostics(original,alternate)
+            row["has_field_conflict"]=any(v=="CONFLICT" for v in row["field_diagnostics"].values())
             # Do not conflate type and date agreement with present open status.
             row["verdict"]=row["comparison"]["verdict"]
             row["current_open_status"]="UNKNOWN"
