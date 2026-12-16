@@ -18,6 +18,15 @@ class HomeTenderBoardTests(unittest.TestCase):
             self.assertIn("data/feeds/tenders.json",html)
             self.assertIn("noscript",html)
             self.assertNotIn('<li class=',html)
+    def test_full_board_has_no_static_rows_and_keeps_filters_and_preparation(self):
+        for lang in ("ko","en","es","fr","ar","vi","id"):
+            html=P.deadline_board(lang,{},home=False)
+            self.assertIn('id="home-tender-live" data-feed="1"',html)
+            self.assertIn('class="filters dlf"',html)
+            self.assertIn("watch.dataset.act=",html)
+            self.assertIn("new MutationObserver",html)
+            self.assertNotIn('<li class=',html)
+
     @unittest.skipUnless(shutil.which("node"),"Node.js required")
     def test_fresh_candidate_selection_and_rejection(self):
         script="global.window={};\n"+P.DLJS+"\n"+P.HOME_TENDER_JS+"""
@@ -31,12 +40,15 @@ homeTenderCandidates({...feed,updated:"2026-12-14T00:00Z"},now,6),
 homeTenderCandidates({...feed,updated:"2026-12-17T00:00Z"},now,6),
 homeTenderCandidates({...feed,count:100},now,6),
 homeTenderCandidates(feed,now,1).length,
-homeTenderCandidates({...feed,items:[],count:0},now,6)
+homeTenderCandidates({...feed,items:[],count:0},now,6),
+homeTenderCandidates(feed,now,null).length,
+homeTenderCandidates({...feed,items:[row("no-country-page",{iso:"BL",slug:""})],count:1},now,null).map(r=>r.x.iso),
+homeTenderCandidates({...feed,updated:"2026-02-30T00:00Z"},now,null)
 ];console.log(JSON.stringify(results));
 """
         out=json.loads(subprocess.check_output(["node","-e",script],text=True))
         self.assertEqual(out[0],[["open",True],["dateonly",False]])
         self.assertEqual(out[1:4],[None,None,None])
-        self.assertEqual(out[4:], [1,[]])
+        self.assertEqual(out[4:], [1,[],2,["BL"],None])
 if __name__=="__main__":
     unittest.main()
