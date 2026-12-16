@@ -60,12 +60,26 @@ class TenderDisclosureGeneratedTests(unittest.TestCase):
                 html=(ROOT/'dist'/lang/'mdb'/'index.html').read_text(encoding='utf8')
                 visible=html_lib.unescape(html)
                 active=visible.split('<h2 id="deadlines">',1)[1].split('<h2 id="past">',1)[0]
-                self.assertIn('WMM_QA_SYNTHETIC_FUTURE_TENDER',active)
+                # The current board has no baked-in rows. Run its actual
+                # embedded selector against the synthetic future/past pair.
+                self.assertNotIn('WMM_QA_SYNTHETIC_FUTURE_TENDER',active)
                 self.assertNotIn('WMM_QA_SYNTHETIC_PAST_TENDER',active)
-                self.assertIn('data-dl="'+dates['future']+'"',active)
-                self.assertNotIn('data-dl="'+dates['past']+'"',active)
-                self.assertIn('https://example.org/wmm-qa-future',active)
+                self.assertIn('id="home-tender-live" data-feed="1"',active)
+                self.assertIn('data/feeds/tenders.json',active)
                 self.assertIn(self.labels[lang]['external'],active)
+                import re, subprocess, datetime
+                scripts=re.findall(r"<script>(.*?)</script>",active,re.S)
+                dl=next(s for s in scripts if "var GRDL = window.GRDL" in s)
+                selector=next(s for s in scripts if "function homeTenderCandidates(" in s)
+                now=datetime.datetime.now(datetime.timezone.utc)
+                feed={"updated":now.strftime("%Y-%m-%dT%H:%MZ"),"count":2,"items":[
+                    {"title":"WMM_QA_SYNTHETIC_FUTURE_TENDER","iso":"GB","slug":"united-kingdom",
+                     "deadline_at":dates["future"]+"T23:59:59Z","url":"https://example.org/wmm-qa-future"},
+                    {"title":"WMM_QA_SYNTHETIC_PAST_TENDER","iso":"GB","slug":"united-kingdom",
+                     "deadline_at":dates["past"]+"T00:00:00Z","url":"https://example.org/wmm-qa-past"}]}
+                code="global.window={};"+dl+";"+selector+";console.log(JSON.stringify(homeTenderCandidates("+json.dumps(feed)+",Date.parse("+json.dumps(now.isoformat())+"),null).map(r=>r.x.title)));"
+                selected=json.loads(subprocess.check_output(["node","-e",code],text=True))
+                self.assertEqual(selected,["WMM_QA_SYNTHETIC_FUTURE_TENDER"])
 
 if __name__=="__main__":
     unittest.main()
