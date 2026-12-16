@@ -82,5 +82,17 @@
       "published": null,
       "publication_date_unverified": true
     }
-  ]
+  ],
+  "latest_source_probe": {
+    "run_id": 49750869738,
+    "results": [
+      {
+        "error": "HTTPError",
+        "http": 403,
+        "id": "FI_ALT",
+        "match": false,
+        "url": "https://www.consilium.europa.eu/en/meetings/compet/2026/12/03/"
+      }
+    ]
+  }
 }
