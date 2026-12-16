@@ -23,6 +23,11 @@ def check(new, old, now=None, require_country_summary=False):
     oc = len({x.get("iso") for x in ot}); nc = len({x.get("iso") for x in items})
     if oc and nc < 0.7 * oc: bad.append(f"countries fell from {oc} to {nc} (more than 30% drop)")
     if t.get("count") != len(items): bad.append(f"count field {t.get('count')} != {len(items)} items")
+    if "eligible_count" in t or "omitted_by_publish_cap" in t:
+        eligible, omitted = t.get("eligible_count"), t.get("omitted_by_publish_cap")
+        if (type(eligible) is not int or type(omitted) is not int
+                or omitted < 0 or eligible != len(items) + omitted):
+            bad.append("tender selection counts inconsistent")
     inval = {}
     for x in items:
         why = FT.valid(x, now)
