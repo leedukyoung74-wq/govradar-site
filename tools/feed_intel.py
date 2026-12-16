@@ -28,7 +28,7 @@ def awards():
     for os_ in range(0, 2000, 500):
         q = urllib.parse.urlencode({"format": "json", "rows": 500, "os": os_, "notice_type_exact": "Contract Award", "srt": "noticedate", "order": "desc", "fl": "*"})
         try: j = get("https://search.worldbank.org/api/v2/procnotices?" + q)
-        except Exception as ex: print("awards page", os_, "failed:", ex); break
+        except Exception as ex: print("awards page", os_, "failed:", type(ex).__name__); raise
         rows = j.get("procnotices") or []
         if not rows: break
         for r in rows:
@@ -68,7 +68,7 @@ def pipeline(status="Pipeline", pages=3):
         q = urllib.parse.urlencode({"format": "json", "rows": 500, "os": os_, "status_exact": status,
                                     "fl": "id,project_name,countryshortname,totalamt,totalcommamt,boardapprovaldate,sector1,sector,status,regionname,closingdate,url,mjtheme_namecode,lendinginstr"})
         try: j = get("https://search.worldbank.org/api/v2/projects?" + q)
-        except Exception as ex: print("pipeline page", os_, "failed:", ex); break
+        except Exception as ex: print("pipeline page", os_, "failed:", type(ex).__name__); raise
         rows = list((j.get("projects") or {}).values())
         if not rows: break
         for r in rows:
