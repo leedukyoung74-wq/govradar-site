@@ -1,7 +1,7 @@
 {
   "schema": "wmm.research_evidence.v1",
   "iso": "FI",
-  "status": "HOLD_SOURCE_READBACK_REQUIRED",
+  "status": "HOLD_ALTERNATE_SOURCE_REVIEW_REQUIRED",
   "eligible_for_import": false,
   "baseline": {
     "commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
@@ -58,5 +58,29 @@
       "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
     }
   ],
-  "tenders": []
+  "tenders": [],
+  "alternate_source_candidates": [
+    {
+      "url": "https://www.consilium.europa.eu/en/meetings/compet/2026/12/03/",
+      "event_date": "2026-12-03",
+      "title": "EU Competitiveness Council industry meeting",
+      "fact_ko": "EU 산업 가속화 법안 및 공공조달 정책 논의. 핀란드 예산안과 별개.",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false,
+      "relationship": "RELATED_POLICY_NOT_EQUIVALENT_TO_ORIGINAL_CLAIM",
+      "published": null,
+      "publication_date_unverified": true
+    },
+    {
+      "url": "https://irish-presidency.consilium.europa.eu/en/news/results-of-the-competitiveness-council-research-and-space/",
+      "event_date": "2026-12-04",
+      "title": "EU presidency research and space council outcomes",
+      "fact_ko": "규제 샌드박스 공통 원칙 권고 및 연구·우주 분야 논의. 핀란드 국가별 집행 확정 아님.",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false,
+      "relationship": "RELATED_POLICY_NOT_EQUIVALENT_TO_ORIGINAL_CLAIM",
+      "published": null,
+      "publication_date_unverified": true
+    }
+  ]
 }
