@@ -1,0 +1,120 @@
+{
+  "schema": "wmm.source_probe.v1",
+  "run_id": 49749840090,
+  "job_id": 153258231819,
+  "total": {
+    "attempted": 11,
+    "http_200": 6,
+    "markers_matched": 6,
+    "country_import_approved": 0
+  },
+  "rows": [
+    {
+      "error": "URLError: <urlopen error [Errno 104] Connection reset by peer>",
+      "http": null,
+      "id": "EG_ITIDA_NOV",
+      "match": false,
+      "url": "https://www.itida.gov.eg/english/PressReleases/Pages/itida-ceo-inaugurates-noventiq-new-cairo-office.aspx"
+    },
+    {
+      "error": "URLError: <urlopen error [Errno 104] Connection reset by peer>",
+      "http": null,
+      "id": "EG_ITIDA_DEL",
+      "match": false,
+      "url": "https://itida.gov.eg/English/MediaCenter/News/Pages/deloitte-adds-40m-cairo-innovation-hub-investment.aspx"
+    },
+    {
+      "error": "HTTPError",
+      "http": 403,
+      "id": "FI_EU_3",
+      "match": false,
+      "url": "https://www.consilium.europa.eu/en/meetings/compet/2026/12/03/"
+    },
+    {
+      "error": "HTTPError",
+      "http": 403,
+      "id": "FI_EU_4",
+      "match": false,
+      "url": "https://irish-presidency.consilium.europa.eu/en/news/results-of-the-competitiveness-council-research-and-space/"
+    },
+    {
+      "error": "HTTPError",
+      "http": 403,
+      "id": "MT",
+      "match": false,
+      "url": "https://mdia.gov.mt/services/growthlab/"
+    },
+    {
+      "final_url": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099120426122796092",
+      "http": 200,
+      "id": "CI_WB_DOC",
+      "markers": {
+        "p171613": true,
+        "resettlement": true
+      },
+      "match": true,
+      "sha256": "b143608b63d099d1a42c507dbba3ae4bde0f6e1a4fecf850beb83e5ddbae912d",
+      "url": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099120426122796092"
+    },
+    {
+      "final_url": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099112526110523673",
+      "http": 200,
+      "id": "EC",
+      "markers": {
+        "p504400": true,
+        "rural roads": true
+      },
+      "match": true,
+      "sha256": "2c8b844e35c276e50cec15f070d972c5ea5462100995f45ba72c9d16585c3229",
+      "url": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099112526110523673"
+    },
+    {
+      "final_url": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099121126060041218",
+      "http": 200,
+      "id": "GT",
+      "markers": {
+        "natural gas": true,
+        "p516567": true
+      },
+      "match": true,
+      "sha256": "156255bb513baea9de47defa71b52a794134e6c17bc03f355d4699fa57cb458e",
+      "url": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099121126060041218"
+    },
+    {
+      "final_url": "https://www.e-resident.gov.ee/et/blog/posts/estonia-ai-strategy/",
+      "http": 200,
+      "id": "EE",
+      "markers": {
+        "12 november 2026": true,
+        "riigikogu": true
+      },
+      "match": true,
+      "sha256": "54fb25ff19349bb2c94528c8b1634d7b0ec5befb54eeb1cf325ae7ac37524c9f",
+      "url": "https://www.e-resident.gov.ee/et/blog/posts/estonia-ai-strategy/"
+    },
+    {
+      "final_url": "https://greece20.gov.gr/en/greece-submits-final-payment-requests-under-the-recovery-and-resilience-facility/",
+      "http": 200,
+      "id": "GR",
+      "markers": {
+        "29 september 2026": true,
+        "final": true,
+        "payment request": true
+      },
+      "match": true,
+      "sha256": "2ec086ceb054c1927e1d07ab2d9c407a10d6b471a2a8f6e3f282aa862591ba4c",
+      "url": "https://greece20.gov.gr/en/greece-submits-final-payment-requests-under-the-recovery-and-resilience-facility/"
+    },
+    {
+      "final_url": "https://radar.wmm-hoa.com/sources/catalog.json",
+      "http": 200,
+      "id": "SITE",
+      "match": true,
+      "places": 216,
+      "rows": 2141,
+      "sha256": "0eef6e5680d1a5aea05b83e130b9b4d7fbe92065ace7072cdea8dcf45a2fad33",
+      "url": "https://radar.wmm-hoa.com/sources/catalog.json"
+    }
+  ],
+  "disclaimer": "HTTP/body marker checks only, not semantic approval. CI resettlement plan is not the requested individual tender."
+}
