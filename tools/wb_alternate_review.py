@@ -4,6 +4,7 @@
 Official API contract: https://financesone.worldbank.org/api-explorer?id=DS00979
 A dataset record is not proof a notice remains open. No requests during a known
 primary-host cooldown; no redirects, retries, bulk downloads or credentials.
+Default two requests; explicit tail diagnostic at most three.
 """
 import argparse
 import datetime as dt
@@ -140,7 +141,7 @@ def get(base, params):
         return obj, {"http":r.status,"content_type":media,"bytes":len(body),"sha256":hashlib.sha256(body).hexdigest()}
 
 
-def pilot(health, registry, now, transport=get):
+def pilot(health, registry, now, transport=get, tail=False):
     st.validate_report(health)
     result={"schema":"wmm.wb_alternate_review.v1","checked_at":sh.stamp(now),
             "official_documentation":DOC,"publication_approved":False,
@@ -165,14 +166,35 @@ def pilot(health, registry, now, transport=get):
         d=target["published"]
         # Official API docs use DD-MMM-YYYY. Limit output to 20 records.
         result["requests"]+=1
-        alt,meta=transport(ALTERNATE,{"datasetId":"DS00979","resourceId":"RS00909","top":MAX_ROWS,"type":"json",
-                           "project_id":target["project_id"],"publication_date":f"{d.day:02d}-{MONTHS[d.month-1]}-{d.year}"})
-        result["steps"].append({"route":"alternate",**meta})
+        params={"datasetId":"DS00979","resourceId":"RS00909","type":"json"}
+        if tail:
+            # Official pagination: determine count with one record, then request
+            # only the last page. No exhaustive scan or guessed pagination.
+            first,meta=transport(ALTERNATE,{**params,"top":1,"skip":0})
+            count=first.get("count")
+            result["steps"].append({"route":"alternate_count",**meta})
+            if type(count) is not int or not 1<=count<=1000000 or not isinstance(first.get("data"),list) or len(first["data"])!=1:
+                return {**result,"verdict":"HOLD_ALTERNATE_COUNT_INVALID"}
+            result["dataset_reported_count"]=count
+            result["requests"]+=1
+            alt,meta=transport(ALTERNATE,{**params,"top":MAX_ROWS,"skip":max(0,count-MAX_ROWS)})
+            result["steps"].append({"route":"alternate_tail",**meta})
+        else:
+            alt,meta=transport(ALTERNATE,{**params,"top":MAX_ROWS,
+                               "project_id":target["project_id"],"publication_date":f"{d.day:02d}-{MONTHS[d.month-1]}-{d.year}"})
+            result["steps"].append({"route":"alternate",**meta})
         data=alt.get("data")
         if not isinstance(data,list) or len(data)>MAX_ROWS:
             raise ValueError("alternate sample invalid")
         result["returned_field_names"]=sorted({k for x in data if isinstance(x,dict) for k in x})[:50]
         result.update(compare(rows,data,now.date()))
+        if not tail:
+            outside=sum(1 for row in data if normalized(row,True)["project_id"]!=target["project_id"] or normalized(row,True)["published"]!=d)
+            result["outside_requested_filter"]=outside
+            if outside:
+                result["verdict"]="HOLD_ALTERNATE_FILTER_MISMATCH"
+        else:
+            result["tail_order_not_guaranteed_by_publication_date"]=True
     except urllib.error.HTTPError as e:
         result.update(verdict="HOLD_HTTP_ERROR",http=e.code,rate_limited=e.code==429 or (e.code==503 and bool(e.headers and e.headers.get("Retry-After"))))
     except (ValueError,TypeError,TimeoutError,OSError,urllib.error.URLError) as e:
@@ -184,10 +206,11 @@ def main():
     p=argparse.ArgumentParser()
     p.add_argument("state_repo",type=pathlib.Path)
     p.add_argument("--output",type=pathlib.Path,required=True)
+    p.add_argument("--tail",action="store_true",help="explicit bounded diagnostic, not automatic fallback")
     args=p.parse_args()
     state=st.read_committed(args.state_repo)
     registry=json.loads((sh.ROOT/"tools/sources/registry.json").read_text())
-    result=pilot(state["report"],registry,dt.datetime.now(sh.UTC))
+    result=pilot(state["report"],registry,dt.datetime.now(sh.UTC),tail=args.tail)
     sh.atomic_write(args.output,result)
     print("QA57_RECONCILE "+json.dumps(result,ensure_ascii=False))
 
