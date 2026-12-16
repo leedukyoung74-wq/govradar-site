@@ -32,7 +32,16 @@ class DeadlineCountDisplayTests(unittest.TestCase):
                 self.assertIn("countryTenderSnapshot(j,now,cfg.iso,cfg.limit)",preview)
                 self.assertIn('count.textContent="–"',preview)
                 self.assertIn("setInterval(update,30000)",preview)
-                self.assertIn("deadlineCountText(d.deadline_breakdown,n.open",home)
+                board=P.deadline_board(lang,{},limit=6,home=True)
+                about=P.about_tender_summary(lang)
+                self.assertIn('id="td-open">–</b>',home)
+                self.assertNotIn('$("td-open").textContent=F(n.open)',home)
+                self.assertIn('put("td-open",s?fmt.format(s.total)',board)
+                self.assertIn('put("kp-t",s?fmt.format(s.total)',board)
+                self.assertIn("deadlineCountText(s.breakdown,s.total",board)
+                self.assertIn("globalTenderSnapshot(j,Date.now(),0)",about)
+                self.assertIn('id="abt-t">–</b>',about)
+                self.assertIn(labels[0],about)
 
     @unittest.skipUnless(shutil.which("node"),"Node.js required")
     def test_display_valid_and_legacy_or_invalid_counts(self):
