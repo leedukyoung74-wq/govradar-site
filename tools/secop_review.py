@@ -1,8 +1,9 @@
 """SECOP II review policy for explicitly mapped, supplied public records.
 
 The official catalogue includes historical, direct and awarded procedures.
-A visible 'Abierto' or phase alone is not sufficient. The live JSON schema
-and floating timestamp convention are not verified. No HTTP or publishing.
+A visible 'Abierto' or phase alone is not sufficient. Eight API columns were
+confirmed in one bounded live sample; export clock semantics remain unverified.
+No HTTP or publishing.
 """
 import re
 from urllib.parse import urlsplit, parse_qs, urlencode
@@ -67,3 +68,63 @@ def review_rows(rows, now):
             first={"decision":"HOLD","reason":"conflicting_process_versions","production_import":False,"open_verified":False}
         out.append({"process_id":k,**first})
     return {"review_only":True,"production_import":False,"network_requests":0,"records":out}
+
+# Confirmed from official dataset metadata and projected sample:
+# GitHub evidence run 49830810175, job 153537964495 (2026-12-16T15:18Z).
+API_FIELDS = {
+    "process_id":"id_del_proceso",
+    "status":"estado_del_procedimiento",
+    "opening":"estado_de_apertura_del_proceso",
+    "awarded":"adjudicado",
+    "phase":"fase",
+    "modality":"modalidad_de_contratacion",
+    "deadline_at":"fecha_de_recepcion_de",
+    "notice_url":"urlproceso",
+}
+API_SCHEMA_EVIDENCE = "https://github.com/leedukyoung74-wq/govradar-site/actions/runs/49830810175/job/153537964495"
+SCHEDULE_CLOCK_REFERENCE = "https://www.colombiacompra.gov.co/base-conocimiento/configuracion-de-cuentas-secop-ii-2"
+FLOATING = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?")
+
+def normalize_api_record(row):
+    """Strictly project only the eight evidenced columns; URL is a Socrata object."""
+    if not isinstance(row,dict):
+        return {}
+    out={k:row.get(v) for k,v in API_FIELDS.items()}
+    u=out["notice_url"]
+    out["notice_url"]=u.get("url") if isinstance(u,dict) and isinstance(u.get("url"),str) else None
+    return out
+
+def review_api_rows(rows, now):
+    """Review raw SECOP rows, never assume a floating API timestamp is local.
+    A UTC-5 interpretation is a diagnostic hypothesis, not an accepted deadline.
+    """
+    if not isinstance(rows,list) or len(rows)>1000:
+        raise ValueError("bounded review input required")
+    groups={}
+    invalid=0
+    for raw in rows:
+        row=normalize_api_record(raw)
+        sid=row.get("process_id")
+        if not isinstance(sid,str) or not PROCESS.fullmatch(sid.strip()):
+            invalid+=1
+            continue
+        groups.setdefault(sid.strip(),[]).append(row)
+    records=[]
+    for sid, versions in sorted(groups.items()):
+        row=versions[0]
+        if any(v!=row for v in versions[1:]):
+            verdict={"decision":"HOLD","reason":"conflicting_process_versions","production_import":False,"open_verified":False}
+        else:
+            verdict=review_record(row,now)
+            stamp=row.get("deadline_at")
+            if isinstance(stamp,str) and FLOATING.fullmatch(stamp):
+                candidate=review_record({**row,"deadline_at":stamp+"-05:00"},now)
+                if candidate["decision"]=="REVIEW_CANDIDATE":
+                    verdict={**verdict,"decision":"HOLD","reason":"api_clock_requires_original_notice_match",
+                             "tentative_deadline_at":candidate["deadline_at"],
+                             "tentative_notice_url":candidate["notice_url"],
+                             "clock_reference":SCHEDULE_CLOCK_REFERENCE}
+        records.append({"process_id":sid,**verdict})
+    return {"review_only":True,"production_import":False,"open_verified":False,
+            "network_requests":0,"input_rows":len(rows),"invalid_identity_rows":invalid,
+            "schema_evidence":API_SCHEMA_EVIDENCE,"records":records}
