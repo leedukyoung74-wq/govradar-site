@@ -1,0 +1,39 @@
+name: QA49 source evidence gate regression (offline)
+on:
+  push:
+    branches: ['qa49-source-gate-test-20261216']
+    paths: ['.github/workflows/wmm_qa49_source_gate_test.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ae4e43f2302e70f0112f0aec0228c44d24e56bef
+          persist-credentials: false
+      - name: Run inbox gate tests and verify real corrected evidence records
+        run: |
+          set -e
+          python3 -m unittest discover -s tests -p 'test_inbox_check.py' -v
+          python3 - <<'PY'
+          import json, sys, pathlib
+          sys.path.insert(0, 'tools')
+          import inbox_check as ic
+          root=pathlib.Path('docs/ops/research-evidence/2026-12-16')
+          ids='EG FI IE IL IQ JM KR LA MT NA NO OM PE PG RO RU RW SK UA UG ZM SE PH-BARMM AO AZ BB BG BH BS CI CR'.split()
+          for iso in ids:
+              d=json.loads((root/(iso+'.json')).read_text())
+              assert ic.explicit_review_hold(d),iso
+              assert d['eligible_for_import'] is False,iso
+          ie=json.loads((root/'IE.json').read_text())
+          assert sum(s['direct_readback'] is True for s in ie['sources'])==3
+          assert ie['direct_source_readback'] is False
+          assert ie['availability']=='UNKNOWN'
+          for iso in ('UA','CR'):
+              d=json.loads((root/(iso+'.json')).read_text())
+              assert any(s.get('published') is None and s.get('event_date') and s.get('publication_date_unverified') is True for s in d['sources']),iso
+          print('QA49 REAL_RECORD_GATE_PASS 31/31; IE partial body readback 3 source rows; CR/UA event-date correction PASS')
+          PY
