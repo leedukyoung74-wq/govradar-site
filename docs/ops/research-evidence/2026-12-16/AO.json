@@ -1,0 +1,70 @@
+{
+  "schema": "wmm.research_evidence.v1",
+  "iso": "AO",
+  "status": "HOLD_SOURCE_READBACK_REQUIRED",
+  "eligible_for_import": false,
+  "baseline": {
+    "commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+    "blob": "5ff7b462f9e18a2ec52908e3833f52856b5ab693",
+    "updated": "2026-11-07"
+  },
+  "research_date": "2026-12-16",
+  "direct_source_readback": false,
+  "independent_review": false,
+  "leader_rechecked": false,
+  "risk_rechecked": false,
+  "scope": "EVIDENCE_AND_MULTILINGUAL_SUMMARY_ONLY_NOT_COMPLETE_COUNTRY_UPDATE",
+  "sources": [
+    {
+      "published": "2026-12-07",
+      "url": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099120726050025500",
+      "title": "Angola Digital Acceleration P180693 procurement plan",
+      "fact_ko": "세계은행 디지털 가속화 사업 조달계획 색인 등록.",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    },
+    {
+      "published": "2026-12-11",
+      "url": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099121126154572204",
+      "title": "Accelerating Economic Diversification and Job Creation P178035 procurement plan",
+      "fact_ko": "경제 다각화·일자리 창출 사업 조달계획 색인 등록.",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    },
+    {
+      "published": "2026-12-01",
+      "url": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099120126070042665",
+      "title": "Electricity Sector Improvement and Access P166805 procurement plan",
+      "fact_ko": "전력부문 개선 및 접근성 사업 조달계획 색인 등록.",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    }
+  ],
+  "summary": {
+    "ko": "세계은행 색인에는 12월 7일 디지털 가속화, 12월 11일 경제 다각화·일자리, 12월 1일 전력 접근성 사업 조달계획이 등록됐다. 개별 입찰 및 참여 자격은 미확인이다.",
+    "en": "World Bank indexed records list procurement plans for digital acceleration on 7 December, economic diversification and jobs on 11 December, and electricity access on 1 December. Individual tenders and eligibility are unverified.",
+    "es": "El Banco Mundial registra planes de contratación de digitalización del 7 de diciembre, diversificación y empleo del 11 y acceso eléctrico del 1. No se verificaron licitaciones individuales ni requisitos.",
+    "fr": "La Banque mondiale répertorie des plans de passation pour le numérique le 7 décembre, la diversification et l’emploi le 11 et l’accès à l’électricité le 1er. Marchés et éligibilité non vérifiés.",
+    "ar": "تدرج وثائق البنك الدولي خطط مشتريات للتسريع الرقمي في 7 ديسمبر والتنويع الاقتصادي والوظائف في 11 ديسمبر والكهرباء في 1 ديسمبر. لم تتحقق المناقصات الفردية أو الأهلية.",
+    "vi": "Hồ sơ Ngân hàng Thế giới ghi kế hoạch mua sắm tăng tốc số ngày 7 tháng 12, đa dạng hóa và việc làm ngày 11, tiếp cận điện ngày 1. Chưa xác minh từng gói thầu và điều kiện.",
+    "id": "Bank Dunia mencatat rencana pengadaan percepatan digital 7 Desember, diversifikasi dan pekerjaan 11 Desember, serta akses listrik 1 Desember. Tender individual dan kelayakan belum diverifikasi."
+  },
+  "opportunity_hypotheses": [
+    {
+      "title_ko": "디지털 사업 후속 조달 추적",
+      "basis": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099120726050025500",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    },
+    {
+      "title_ko": "기업 다각화 지원 서비스 조사",
+      "basis": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099121126154572204",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    },
+    {
+      "title_ko": "민간 전력 접근성 사업 공급 조건 조사",
+      "basis": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099120126070042665",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    }
+  ],
+  "tenders": []
+}
