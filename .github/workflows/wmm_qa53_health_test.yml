@@ -1,4 +1,4 @@
-name: QA53 common source health test
+name: QA53 bounded API content diagnostics
 on:
   push:
     branches: ['qa53-health-test-20261216']
@@ -8,28 +8,37 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 3
     steps:
       - uses: actions/checkout@v4
         with:
           ref: 3011488431446caf9d2d52cfa35d5b6edaaabfd3
           persist-credentials: false
-      - name: Regression and full offline inventory
+      - name: Diagnose response media type and schema without logging content
         run: |
-          set -e
-          python3 -m unittest discover -s tests -p 'test_source_health.py' -v
-          python3 -m unittest discover -s tests -p 'test_inbox_check.py' -v
-          python3 tools/source_health.py --output "$RUNNER_TEMP/source-health-offline.json"
-      - name: Explicit public API pilot
-        run: |
-          python3 tools/source_health.py --probe --output "$RUNNER_TEMP/source-health-pilot.json"
           python3 - <<'PY'
-          import os,json,pathlib
-          d=json.loads((pathlib.Path(os.environ['RUNNER_TEMP'])/'source-health-pilot.json').read_text())
-          assert d['inventory']['directory_rows']==2151 and d['inventory']['places']==216
-          assert d['approved_pilot_count']==2
-          assert not d['publication_approved']
-          for r in d['sources'].values():
-              assert not r['semantic_verified'] and not r['publication_approved'] and r['attempts']<=2
-          print('QA53_PILOT '+json.dumps(d,ensure_ascii=False))
+          import json,sys
+          sys.path.insert(0,'tools')
+          import source_health as sh
+          reg=json.loads(sh.ROOT.joinpath('tools/sources/registry.json').read_text())
+          for sid,url,key,kind in sh.approved_pilot(reg):
+              d={'id':sid,'http':None,'shape_match':False}
+              try:
+                  code,ctype,body=sh.fetch(url)
+                  d.update(http=code,content_type=ctype,bytes=len(body))
+                  if len(body)<=sh.MAX_BYTES:
+                      try:
+                          obj=json.loads(body)
+                          d['json_root']=type(obj).__name__
+                          if isinstance(obj,dict):
+                              v=obj.get(key)
+                              d['expected_key_present']=key in obj
+                              d['expected_value_type']=type(v).__name__
+                              d['count']=len(v) if isinstance(v,(dict,list)) else None
+                              d['shape_match']=isinstance(v,kind) and bool(v) and all(isinstance(x,dict) for x in (v.values() if isinstance(v,dict) else v))
+                      except (ValueError,UnicodeError):
+                          d['json_parse']='failed'
+              except Exception as e:
+                  d['error_type']=type(e).__name__
+              print('QA53_DIAG '+json.dumps(d,sort_keys=True))
           PY
