@@ -1,7 +1,7 @@
 {
   "schema": "wmm.research_evidence.v1",
   "iso": "HR",
-  "status": "HOLD_SOURCE_READBACK_REQUIRED",
+  "status": "HOLD_PARTIAL_READBACK_AND_COUNTRY_QA_REQUIRED",
   "eligible_for_import": false,
   "baseline": {
     "commit": "26464fd68388751fef23e7bb4023f660812dd1b3",
@@ -23,8 +23,18 @@
       "url": "https://investcroatia.gov.hr/en/eureka-programme/",
       "title": "Announcement of the Opening of a Call under the Eureka Programme",
       "fact_ko": "12월 1일 공모 발표 예정, 프로젝트당 최대 EUR200000 비상환 지원. 실제 접수·자격 미확인.",
-      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
-      "direct_readback": false
+      "evidence": "DIRECT_BODY_MARKERS_MATCHED_SEMANTIC_REVIEW_PENDING",
+      "direct_readback": true,
+      "direct_probe": {
+        "run_id": 49750869738,
+        "sha256": "6bf7afd921197c229c0bd94c3ba1d1d24de9d812dd2b0b792edf969f40bf90e3",
+        "markers": {
+          "1 december": true,
+          "200,000": true,
+          "eureka": true
+        },
+        "semantic_review_required": true
+      }
     }
   ],
   "summary": {
@@ -43,5 +53,23 @@
       "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
     }
   ],
-  "tenders": []
+  "tenders": [],
+  "latest_source_probe": {
+    "run_id": 49750869738,
+    "results": [
+      {
+        "final_url": "https://investcroatia.gov.hr/en/eureka-programme/",
+        "http": 200,
+        "id": "HR_0",
+        "markers": {
+          "1 december": true,
+          "200,000": true,
+          "eureka": true
+        },
+        "match": true,
+        "sha256": "6bf7afd921197c229c0bd94c3ba1d1d24de9d812dd2b0b792edf969f40bf90e3",
+        "url": "https://investcroatia.gov.hr/en/eureka-programme/"
+      }
+    ]
+  }
 }
