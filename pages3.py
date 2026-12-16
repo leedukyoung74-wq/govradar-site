@@ -516,6 +516,14 @@ function homeTenderCandidates(j, now, limit, iso) {
   rows.sort(function(a,b){return a.i.ms-b.i.ms||a.url.localeCompare(b.url);});
   return limit==null?rows:rows.slice(0,limit);
 }
+function countryTenderSnapshot(j,now,iso,limit){
+  // Region codes need explicitly attributed data; absence is not a zero count.
+  if(!/^[A-Z]{2}$/.test(iso||""))return null;
+  var rows=homeTenderCandidates(j,now,null,iso);
+  if(rows===null)return null;
+  var exact=rows.filter(function(r){return r.i.timed;}).length;
+  return {total:rows.length,breakdown:{exact:exact,uncertain:rows.length-exact},rows:rows.slice(0,limit)};
+}
 """
 COUNTRY_TENDER_ARCHIVE = {
     "ko": "기존 조사 기록 · 현재 접수 상태 미검증",
@@ -541,13 +549,14 @@ def home_deadline_board(L, limit=6, full=False, iso=None):
                            "watch":SV.get(L,SV["en"]), "new":pt("new",L),
                            "external":TENDER_DISCLOSURE.get(L,TENDER_DISCLOSURE["en"])["external"],
                            "secondary":SECONDARY_LABEL.get(L,SECONDARY_LABEL["en"]),
-                           "secondaryHosts":sorted(SECONDARY_HOSTS)}, ensure_ascii=False)
+                           "secondaryHosts":sorted(SECONDARY_HOSTS), "counts":DEADLINE_COUNT_LABELS.get(L,DEADLINE_COUNT_LABELS["en"])}, ensure_ascii=False)
     chips = ('<div class="filters dlf"><button class="chip on" data-s="all">'+("전체" if ko else "All")+'</button>'+
              "".join(f'<button class="chip" data-s="{k}">{nk if ko else ne}</button>' for k,nk,ne,*_ in SECT)+"</div>") if full else ""
     attrs = f' data-feed="1" data-l="{L}"' if full else ""
-    return chips + f'<p class="note" id="home-tender-state" role="status">{status[0]}</p><ul class="dl" id="home-tender-live"{attrs}></ul><noscript><p class="note">{status[1]}</p></noscript>' + "<script>" + DLJS + "</script><script>" + HOME_TENDER_JS + "</script><script>(function(){" + "var cfg="+settings+";" + r"""
+    return chips + f'<p class="note" id="home-tender-state" role="status">{status[0]}</p><ul class="dl" id="home-tender-live"{attrs}></ul><noscript><p class="note">{status[1]}</p></noscript>' + "<script>" + DLJS + "</script><script>" + HOME_TENDER_JS + "</script><script>" + DEADLINE_COUNT_JS + "</script><script>(function(){" + "var cfg="+settings+";" + r"""
 var ul=document.getElementById("home-tender-live"),msg=document.getElementById("home-tender-state");
 if(!ul||!msg)return;
+function unavailable(){ul.replaceChildren();msg.textContent=cfg.status[1];if(cfg.iso){var count=document.getElementById("ci-t"), detail=document.getElementById("ci-deadline-count");if(count)count.textContent="–";if(detail)detail.textContent="";}}
 function el(tag,cls,value){var n=document.createElement(tag);if(cls)n.className=cls;if(value!=null)n.textContent=value;return n;}
 var cs=document.querySelectorAll(".dlf .chip"), selected="all";
 function filter(k){selected=k;cs.forEach(function(c){c.classList.toggle("on",c.dataset.s===k)});Array.from(ul.children).forEach(function(li){li.hidden=k!=="all"&&!String(li.dataset.s||"").split(" ").includes(k);});}
@@ -557,8 +566,17 @@ if(Array.from(cs).some(function(c){return c.dataset.s===q;}))filter(q);
 fetch("https://raw.githubusercontent.com/leedukyoung74-wq/govradar-site/data/feeds/tenders.json",{cache:"no-store"})
 .then(function(r){if(!r.ok)throw Error("feed");return r.json();})
 .then(function(j){
- var rows=homeTenderCandidates(j,Date.now(),cfg.limit,cfg.iso);
- if(rows===null)throw Error("stale or invalid feed");
+ var lastKey=null, timer=null;
+ function update(){
+ var now=Date.now(), snap=cfg.iso?countryTenderSnapshot(j,now,cfg.iso,cfg.limit):null;
+ var rows=cfg.iso?(snap?snap.rows:null):homeTenderCandidates(j,now,cfg.limit,cfg.iso);
+ if(rows===null){unavailable();if(timer!==null)clearInterval(timer);return;}
+ if(cfg.iso){var count=document.getElementById("ci-t"), detail=document.getElementById("ci-deadline-count");
+   if(count)count.textContent=String(snap.total);
+   if(detail)detail.textContent=deadlineCountText(snap.breakdown,snap.total,cfg.counts,cfg.L==="ar"?"ar-u-nu-latn":cfg.L);
+ }
+ var key=JSON.stringify(rows.map(function(r){return [r.url,r.i.ms];}));
+ if(key===lastKey)return;lastKey=key;
  ul.replaceChildren();
  rows.forEach(function(row){
    var x=row.x,i=row.i,li=el("li"),dd=el("span","dd",i.date.slice(5).replace("-","/")),tt=el("span","tt");
@@ -587,12 +605,14 @@ fetch("https://raw.githubusercontent.com/leedukyoung74-wq/govradar-site/data/fee
    ul.append(li);
  });
  filter(selected);msg.textContent=rows.length?"":cfg.status[2];GRDL.watch(cfg.L);
- // Check freshness on tab resume too; background timer may be throttled.
+ }
+ update();
+ if(cfg.iso)timer=setInterval(update,30000);
  var expires=Date.parse(j.updated)+108000000;
- function expire(){if(Date.now()>=expires){ul.replaceChildren();msg.textContent=cfg.status[1];}}
+ function expire(){if(Date.now()>=expires){unavailable();if(timer!==null)clearInterval(timer);}else if(cfg.iso)update();}
  setTimeout(expire,Math.max(0,expires-Date.now()));
  document.addEventListener("visibilitychange",function(){if(!document.hidden)expire();});
-}).catch(function(){ul.replaceChildren();msg.textContent=cfg.status[1];});
+}).catch(unavailable);
 })();</script>""" + (lic_note(L)+PREP_JS if full else "")
 
 
@@ -1282,14 +1302,15 @@ function E(x){{return String(x==null?"":x).replace(/[&<>"]/g,function(c){{return
 function U(v){{v=+v||0;return v>=1e9?"US$"+(v/1e9).toFixed(1)+"bn":v>=1e6?"US$"+(v/1e6).toFixed(1)+"M":v>0?"US$"+Math.round(v/1e3)+"k":""}}
 function $(i){{return document.getElementById(i)}}
 {_cty_fetch(iso)}.then(function(r){{if(!r.ok)throw 0;return r.json()}}).then(function(d){{
-$("ci-t").textContent=d.t.n;$("ci-deadline-count").textContent=deadlineCountText(d.t.deadline_breakdown,d.t.n,DC,"{L}"==="ar"?"ar-u-nu-latn":"{L}");$("ci-p").textContent=d.p.n;$("ci-a").textContent=d.a.n;
+// Tender totals are owned by the shared country preview, not this older summary.
+$("ci-p").textContent=d.p.n;$("ci-a").textContent=d.a.n;
 if(d.p.usd)$("ci-pu").textContent=U(d.p.usd);var v=d.v||{{n:0,usd:0,items:[]}};$("ci-v").textContent=v.n;if(v.usd)$("ci-vu").textContent=U(v.usd);
 $("ci-vl").innerHTML=v.items.length?v.items.map(function(x){{return'<li dir="auto"><a href="'+E(x.url)+'" target="_blank" rel="noopener">'+E(x.title)+'</a><small>'+U(x.usd)+(x.close&&x.close>=new Date().toISOString().slice(0,10)?" · "+S[17]+" "+E(x.close):"")+(x.sec&&x.sec.length?" · "+E(x.sec.join(", ")):"")+'</small></li>'}}).join(""):'<li>—</li>';
 if(d.a.n)$("ci-al").textContent=d.a.local+" "+S[5]+(d.a.kr?" · "+S[14]+" "+d.a.kr:"");
 $("ci-pl").innerHTML=d.p.items.length?d.p.items.map(function(x){{return'<li dir="auto"><a href="'+E(x.url)+'" target="_blank" rel="noopener">'+E(x.title)+'</a><small>'+U(x.usd)+(x.sec&&x.sec.length?" · "+E(x.sec.join(", ")):"")+'</small></li>'}}).join(""):'<li>—</li>';
 $("ci-al2").innerHTML=d.a.items.length?d.a.items.map(function(x){{return'<li dir="auto"><a href="'+E(x.url)+'" target="_blank" rel="noopener">'+E(x.title)+'</a><small>'+E(x.date)+" · "+E(x.winner)+" ("+E(x.wctry)+")"+(x.usd?" · ≈ "+U(x.usd):"")+'</small></li>'}}).join(""):'<li>—</li>';
 $("ci-src").textContent=S[12]+" "+String(d.updated).slice(0,10);
-}}).catch(function(){{sec.querySelector(".cist").remove();sec.querySelector(".cicols").remove();sec.querySelector(".note").textContent=S[9];}});}})();</script>'''
+}}).catch(function(){{["ci-p","ci-a","ci-v"].forEach(function(id){{$(id).textContent="–";}});["ci-pu","ci-al","ci-vu"].forEach(function(id){{$(id).textContent="";}});sec.querySelector(".cicols").remove();sec.querySelector(".note").textContent=S[9];}});}})();</script>'''
 
 
 # Country "at a glance" economy strip — reads data/feeds/econ.json (World Bank + exchange rates, collected daily, no AI)
