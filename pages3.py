@@ -484,7 +484,73 @@ def is_secondary(t):
     from urllib.parse import urlsplit
     src = str(t.get("source") or "")
     return (urlsplit(str(t.get("url") or "")).hostname or "").lower() in SECONDARY_HOSTS or "경유" in src or "TenderMetric" in src
+# The home page must not expose build-time tender rows as current notices.
+HOME_TENDER_STATUS = {
+ "ko": ["최근 수집 공고 확인 중", "최신 공고를 불러오지 못했습니다. 원문을 확인하세요.", "표시할 입찰 후보가 없습니다."],
+ "en": ["Checking latest collected notices", "Recent notices unavailable. Check the original sources.", "No tender candidates to display."],
+ "es": ["Consultando los avisos recientes", "Avisos recientes no disponibles. Consulte las fuentes originales.", "No hay avisos candidatos."],
+ "fr": ["Vérification des avis récents", "Avis récents indisponibles. Consultez les sources originales.", "Aucun avis à afficher."],
+ "ar": ["جارٍ التحقق من الإعلانات الحديثة", "الإعلانات الحديثة غير متاحة. راجع المصادر الأصلية.", "لا توجد مناقصات مرشحة للعرض."],
+ "vi": ["Đang kiểm tra thông báo mới thu thập", "Không tải được thông báo gần đây. Xem nguồn gốc.", "Không có gói thầu ứng viên."],
+ "id": ["Memeriksa pengumuman terbaru", "Pengumuman terbaru tidak tersedia. Periksa sumber asli.", "Tidak ada kandidat tender."],
+}
+HOME_TENDER_JS = r"""
+function homeTenderCandidates(j, now, limit) {
+  if (!j || !Array.isArray(j.items) || j.count!==j.items.length ||
+      !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?Z$/.test(String(j.updated||""))) return null;
+  var stamp=Date.parse(j.updated), age=now-stamp;
+  if(!Number.isFinite(stamp)||age< -300000||age>108000000) return null;
+  var seen=new Set(), rows=[];
+  j.items.forEach(function(x){
+    if(!x||x.stale||x.verify==="partial"||typeof x.title!=="string"||!x.title.trim()||
+       typeof x.url!=="string"||!/^https:\/\//.test(x.url)||
+       !/^[A-Z]{2}$/.test(String(x.iso||""))||!/^[-a-z0-9]+$/.test(String(x.slug||""))) return;
+    var u;
+    try { u=new URL(x.url); } catch(e){return;}
+    if(u.protocol!=="https:"||u.username||u.password||seen.has(u.href))return;
+    var i=GRDL.info(x.deadline_at,x.deadline,now);
+    if(!i.open)return;
+    seen.add(u.href);rows.push({x:x,i:i,url:u.href});
+  });
+  rows.sort(function(a,b){return a.i.ms-b.i.ms||a.url.localeCompare(b.url);});
+  return rows.slice(0,limit);
+}
+"""
+def home_deadline_board(L, limit=6):
+    status = HOME_TENDER_STATUS.get(L, HOME_TENDER_STATUS["en"])
+    # Static HTML has no historical records; JS renders only a fresh snapshot.
+    settings = _json.dumps({"L":L,"limit":limit,"status":status,
+                           "external":TENDER_DISCLOSURE.get(L,TENDER_DISCLOSURE["en"])["external"]}, ensure_ascii=False)
+    return f'<p class="note" id="home-tender-state" role="status">{status[0]}</p><ul class="dl" id="home-tender-live"></ul><noscript><p class="note">{status[1]}</p></noscript>' + "<script>" + DLJS + "</script><script>" + HOME_TENDER_JS + "</script><script>(function(){" + "var cfg="+settings+";" + r"""
+var ul=document.getElementById("home-tender-live"),msg=document.getElementById("home-tender-state");
+if(!ul||!msg)return;
+function el(tag,cls,value){var n=document.createElement(tag);if(cls)n.className=cls;if(value!=null)n.textContent=value;return n;}
+fetch("https://raw.githubusercontent.com/leedukyoung74-wq/govradar-site/data/feeds/tenders.json",{cache:"no-store"})
+.then(function(r){if(!r.ok)throw Error("feed");return r.json();})
+.then(function(j){
+ var rows=homeTenderCandidates(j,Date.now(),cfg.limit);
+ if(rows===null)throw Error("stale or invalid feed");
+ ul.replaceChildren();
+ rows.forEach(function(row){
+   var x=row.x,i=row.i,li=el("li"),dd=el("span","dd",i.date.slice(5).replace("-","/")),tt=el("span","tt");
+   li.dataset.gr="1";li.dataset.at=x.deadline_at||"";li.dataset.dl=x.deadline||"";
+   var c=el("a","",(x.n&&(x.n[cfg.L]||x.n.en))||x.iso);
+   c.href="/"+cfg.L+"/"+x.slug+"/#tenders";tt.append(c,el("b","",x.title));
+   var small=el("small","",String(x.buyer||"")+" · ");small.append(el("span","grl",GRDL.label(i,cfg.L)));tt.append(small);
+   var link=el("a","src",cfg.external+" ↗");link.href=row.url;link.target="_blank";link.rel="noopener nofollow";
+   li.append(dd,tt,link);ul.append(li);
+ });
+ msg.textContent=rows.length?"":cfg.status[2];GRDL.watch(cfg.L);
+ // Do not leave a previously fetched snapshot visible beyond its freshness window.
+ var expires=Date.parse(j.updated)+108000000;
+ setTimeout(function(){ul.replaceChildren();msg.textContent=cfg.status[1];},Math.max(0,expires-Date.now()));
+}).catch(function(){ul.replaceChildren();msg.textContent=cfg.status[1];});
+})();</script>"""
+
+
 def deadline_board(L, C, limit=None, home=False):
+    if home:
+        return home_deadline_board(L, limit or 6)
     ko = L == "ko"; e = C["e"]; T = all_tenders(C["DATA"], C["BY"], C["TODAY"])
     if limit: T = T[:limit]
     free = set(range(12)); seen = {}
