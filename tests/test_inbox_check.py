@@ -107,6 +107,29 @@ class T(unittest.TestCase):
                 self.assertEqual(again["sha256"], first["sha256"])
                 self.assertIsNone(again["retry_after"])
 
+    def test_revised_submission_requires_all_sources_reachable(self):
+        v,tr=good()
+        v["asof"]="2026-12-16"
+        with patch.object(ic,"reach",side_effect=[True,None]):
+            self.assertIn("일부 출처 접근 미확인 — 신규 조사 보류",ic.check_country("KE",v,tr,net=True))
+        v["asof"]="2026-11-21"
+        with patch.object(ic,"reach",side_effect=[True,None]):
+            self.assertEqual(ic.check_country("KE",v,tr,net=True),[])
+    def test_review_hold_cannot_be_ingested_and_invalidates_old_ready(self):
+        v,tr=good()
+        with tempfile.TemporaryDirectory() as folder:
+            root=pathlib.Path(folder); inbox=root/"inbox"; inbox.mkdir(); out=root/"out"
+            source=inbox/"GPT_COUNTRY_20261123.json"
+            ready=out/"GPT_COUNTRY_20261123.ready.json"
+            d={"countries":{"KE":v},"tr":tr}
+            source.write_text(json.dumps(d))
+            self.assertEqual(ic.run(inbox,out,net=False)[0]["pass"],1)
+            self.assertTrue(ready.exists())
+            for flags in ({"status":"HOLD_SOURCE_READBACK_REQUIRED"},{"status":"REVIEW_ONLY_NOT_AUTHORIZED_FOR_IMPORT"},{"eligible_for_import":False},{"review":{"eligible_for_import":False}},{"review":{"direct_source_readback":False}},{"direct_source_readback":False}):
+                source.write_text(json.dumps({**d,**flags}))
+                result=ic.run(inbox,out,net=False)[0]
+                self.assertIn("REVIEW_HOLD_NOT_ELIGIBLE_FOR_IMPORT",result["error"])
+                self.assertFalse(ready.exists())
     def test_offline_verdict_does_not_skip_live_link_check(self):
         v, tr = good()
         with tempfile.TemporaryDirectory() as folder:

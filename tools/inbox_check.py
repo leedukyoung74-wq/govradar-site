@@ -114,6 +114,8 @@ def check_country(iso, v, tr, net=True):
             why.append(f"열리지 않는 출처 {res.count(False)}개(404/DNS)")
         if res.count(True) == 0:
             why.append("열리는 출처 0개(모두 차단·시간초과) — 사람 확인 필요")
+        elif revised_contract(v.get("asof")) and res.count(None):
+            why.append("일부 출처 접근 미확인 — 신규 조사 보류")
     return why
 
 
@@ -342,6 +344,18 @@ def run(inbox, out, net=True, now=None):
                "network_checked": net, "checked_at": now.isoformat(), "retry_after": None}
         try:
             j = json.load(open(f, encoding="utf-8"))
+            if not isinstance(j, dict):
+                raise ValueError("submission must be an object")
+            review = j.get("review") or {}
+            if not isinstance(review, dict):
+                raise ValueError("invalid review metadata")
+            status = j.get("status", "")
+            if (not isinstance(status, str) or status.startswith(("HOLD", "REVIEW_ONLY"))
+                    or j.get("eligible_for_import") is False
+                    or review.get("eligible_for_import") is False
+                    or review.get("direct_source_readback") is False
+                    or j.get("direct_source_readback") is False):
+                raise ValueError("REVIEW_HOLD_NOT_ELIGIBLE_FOR_IMPORT")
             C, tr = j["countries"], j.get("tr", {})
             if not isinstance(C, dict) or not isinstance(tr, dict):
                 raise ValueError("countries·tr는 객체여야 함")
@@ -361,7 +375,7 @@ def run(inbox, out, net=True, now=None):
                 why.append("다른 나라와 agenda·needs·watch 가 똑같음(틀 반복)")
             # A temporarily unreachable source may recover; keep the failed
             # row out of ready, but retry identical input after one hour.
-            if net and any("열리는 출처 0개" in reason or "열리지 않는 출처" in reason for reason in why):
+            if net and any("열리는 출처 0개" in reason or "열리지 않는 출처" in reason or "일부 출처 접근 미확인" in reason for reason in why):
                 rep["retry_after"] = (now + datetime.timedelta(hours=1)).isoformat()
             rep["countries"][iso] = {"verdict": "PASS" if not why else "FAIL", "why": why}
             if not why:
