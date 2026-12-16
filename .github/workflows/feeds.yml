@@ -112,6 +112,9 @@ jobs:
         id: source_health_prepare
         if: inputs.task == 'sources'
         run: python tools/source_health_state.py prepare data_branch --output review-evidence/source-health.json --candidate review-evidence/source-health-state.json
+      - name: Select official fallback review routes (offline; no alternate network requests)
+        if: inputs.task == 'sources'
+        run: python tools/source_fallback.py --health-report review-evidence/source-health.json --output review-evidence/source-fallback-plan.json
       - name: Weekly source registry check
         if: inputs.task == 'sources'
         run: python tools/probe_sources.py data_branch/feeds/sources_registry.json --health-report review-evidence/source-health.json
@@ -205,6 +208,7 @@ jobs:
             review-evidence/world-source-gap-queue.csv
             review-evidence/source-health.json
             review-evidence/source-health-state.json
+            review-evidence/source-fallback-plan.json
             ${{ runner.temp }}/wmm-wb-cooldown.json
             ${{ runner.temp }}/wmm_optional_collectors.json
           if-no-files-found: ignore

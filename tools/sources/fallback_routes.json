@@ -1,0 +1,51 @@
+{
+  "schema": "wmm.fallback_routes.v1",
+  "routes": [
+    {
+      "source_id": "INT-WB-NOTICES",
+      "primary": "https://search.worldbank.org/api/v2/procnotices",
+      "record_kind": "procurement_notice",
+      "alternates": [
+        {
+          "url": "https://financesone.worldbank.org/procurement-notice/DS00979",
+          "relationship": "SAME_DATASET_CANDIDATE",
+          "identity_keys": [
+            "notice_id"
+          ],
+          "evidence": "OFFICIAL_METADATA_READBACK",
+          "review": "FRESHNESS_SCHEMA_IDENTITY_AND_ACCESS_REVIEW_REQUIRED"
+        },
+        {
+          "url": "https://datacatalog.worldbank.org/search/dataset/0037776/procurement-notice",
+          "relationship": "METADATA_ONLY",
+          "identity_keys": [],
+          "evidence": "EXISTING_REGISTRY_LICENSE_REFERENCE",
+          "review": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "source_id": "INT-WB-PIPELINE",
+      "primary": "https://search.worldbank.org/api/v2/projects",
+      "record_kind": "project_pipeline",
+      "alternates": [
+        {
+          "url": "https://datacatalog.worldbank.org/search/dataset/0037800/world-bank-projects-operations",
+          "relationship": "METADATA_ONLY",
+          "identity_keys": [],
+          "evidence": "OFFICIAL_METADATA_READBACK",
+          "review": "REFERENCE_ONLY"
+        },
+        {
+          "url": "https://projects.worldbank.org/",
+          "relationship": "RELATED_PORTAL",
+          "identity_keys": [
+            "project_id"
+          ],
+          "evidence": "OFFICIAL_METADATA_READBACK",
+          "review": "PROJECT_RECORD_NOT_PIPELINE_STATUS"
+        }
+      ]
+    }
+  ]
+}
