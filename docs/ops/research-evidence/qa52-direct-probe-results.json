@@ -1,0 +1,125 @@
+{
+  "schema": "wmm.source_probe.v1",
+  "run_id": 49750869738,
+  "job_id": 153261698782,
+  "total": {
+    "attempted": 11,
+    "http_200": 7,
+    "markers_matched": 6,
+    "country_import_approved": 0
+  },
+  "rows": [
+    {
+      "error": "TimeoutError: The read operation timed out",
+      "http": null,
+      "id": "GY_0",
+      "match": false,
+      "url": "https://dpi.gov.gy/press-release-government-secures-new-financing-for-biodiversity-conservation-and-housing-infrastructure/"
+    },
+    {
+      "error": "TimeoutError: The read operation timed out",
+      "http": null,
+      "id": "GY_1",
+      "match": false,
+      "url": "https://dpi.gov.gy/press-release-minister-singh-tables-amendments-to-financing-agreements-in-the-national-assembly/"
+    },
+    {
+      "final_url": "https://investcroatia.gov.hr/en/eureka-programme/",
+      "http": 200,
+      "id": "HR_0",
+      "markers": {
+        "1 december": true,
+        "200,000": true,
+        "eureka": true
+      },
+      "match": true,
+      "sha256": "6bf7afd921197c229c0bd94c3ba1d1d24de9d812dd2b0b792edf969f40bf90e3",
+      "url": "https://investcroatia.gov.hr/en/eureka-programme/"
+    },
+    {
+      "final_url": "https://www.petra.gov.jo/openforum/index.php/en/news/jordan-launches-15-billion-plus-investment-program-for-national-water-carrier",
+      "http": 200,
+      "id": "JO_0",
+      "markers": {
+        "1.5 billion": true,
+        "national water carrier": true
+      },
+      "match": true,
+      "sha256": "14cc4ed5fc7db08318dee83981212c713e1244529b219d529965b1be1dd67bab",
+      "url": "https://www.petra.gov.jo/openforum/index.php/en/news/jordan-launches-15-billion-plus-investment-program-for-national-water-carrier"
+    },
+    {
+      "final_url": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099121026093038438",
+      "http": 200,
+      "id": "KG_0",
+      "markers": {
+        "p167428": true,
+        "procurement plan": true
+      },
+      "match": true,
+      "sha256": "43a1a68b08569417b28434c968ef38494c1a70c108cce396148efdbeb8864349",
+      "url": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099121026093038438"
+    },
+    {
+      "final_url": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099110826212041584",
+      "http": 200,
+      "id": "KG_1",
+      "markers": {
+        "p175587": true,
+        "procurement plan": true
+      },
+      "match": true,
+      "sha256": "3ff16d9f4dc19a393b42253d29ec0f4ab39f89a8a9854b4ac6df15d7ce67d81a",
+      "url": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099110826212041584"
+    },
+    {
+      "final_url": "https://egyptinnovate.com/en/news/deloitte-innovation-hub-to-invest-additional-40-million-and-expand-global-technology-services",
+      "http": 200,
+      "id": "EG_ALT",
+      "markers": {
+        "110 million": false,
+        "40 million": true,
+        "deloitte": true
+      },
+      "match": false,
+      "sha256": "16f5a4ecd97e69940dc0047ce96f12e6187f2791b9f8c9c7088c4f149857852b",
+      "url": "https://egyptinnovate.com/en/news/deloitte-innovation-hub-to-invest-additional-40-million-and-expand-global-technology-services"
+    },
+    {
+      "error": "HTTPError",
+      "http": 403,
+      "id": "MT",
+      "match": false,
+      "url": "https://mdia.gov.mt/services/growthlab/"
+    },
+    {
+      "final_url": "https://radar.wmm-hoa.com/sources/catalog.json",
+      "http": 200,
+      "id": "SITE",
+      "match": true,
+      "places": 216,
+      "rows": 2146,
+      "sha256": "2288b657ce97d7b620b1bf316c4dab0b77783eee30a505e7f8c88621671d8eaf",
+      "url": "https://radar.wmm-hoa.com/sources/catalog.json"
+    },
+    {
+      "error": "HTTPError",
+      "http": 403,
+      "id": "FI_ALT",
+      "match": false,
+      "url": "https://www.consilium.europa.eu/en/meetings/compet/2026/12/03/"
+    },
+    {
+      "final_url": "https://projects.worldbank.org/en/projects-operations/project-detail/P171613",
+      "http": 200,
+      "id": "CI_PROJECT",
+      "markers": {
+        "p171613": true
+      },
+      "match": true,
+      "sha256": "0077c177a71782227c48ddbb707709917bf296958639bd17ac435e112163e93d",
+      "url": "https://projects.worldbank.org/en/projects-operations/project-detail/P171613"
+    }
+  ],
+  "disclaimer": "HTTP and keyword match, not semantic verification or tender approval."
+}
