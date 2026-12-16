@@ -28,7 +28,7 @@ class TenderDisclosureSourceTests(unittest.TestCase):
     def test_tender_page_disclaims_live_status(self):
         self.assertIn('P3.TENDER_DISCLOSURE.get(L, P3.TENDER_DISCLOSURE["en"])["heading"]', self.build)
         self.assertIn('P3.TENDER_DISCLOSURE.get(L, P3.TENDER_DISCLOSURE["en"])["warning"]', self.build)
-        self.assertIn('TENDER_DISCLOSURE.get(L, TENDER_DISCLOSURE["en"])["external"]', self.pages)
+        self.assertIn('TENDER_DISCLOSURE.get(L,TENDER_DISCLOSURE["en"])["external"]', self.pages)
         self.assertIn("입찰 일정 목록 — 실제 접수 상태 재확인", self.pages)
         self.assertIn("Tender listings by deadline — confirm live status", self.pages)
 
@@ -51,8 +51,15 @@ class TenderDisclosureSourceTests(unittest.TestCase):
     def test_existing_date_and_feed_safety_kept(self):
         self.assertIn('def all_tenders(DATA, BY, today):', self.pages)
         self.assertIn('if not re.match(r"\\d{4}-\\d{2}-\\d{2}$", dl) or dl < today: continue', self.pages)
-        self.assertIn('GRDL.info(s.dataset.at,s.dataset.dl)', self.pages)
-        self.assertIn('if(I.state==="closed")', self.pages)
+        self.assertIn('GRDL.info(x.deadline_at,x.deadline,now)', self.pages)
+        self.assertIn('if(!i.open)return;', self.pages)
+        self.assertIn('x.stale||x.verify==="partial"', self.pages)
+        self.assertIn('if(!r.ok)throw Error("feed")', self.pages)
+        self.assertIn('rows===null', self.pages)
+        self.assertIn('GRDL.watch(cfg.L)', self.pages)
+        self.assertIn('cfg.secondaryHosts.includes', self.pages)
+        dl=(ROOT/"web"/"dl.js").read_text(encoding="utf8")
+        self.assertIn('if (i.state === "closed") { li.remove(); return; }',dl)
 
 if __name__ == "__main__":
     unittest.main()
