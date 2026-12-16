@@ -1,0 +1,289 @@
+{
+  "schema": "wmm.wb_identity_evidence.v1",
+  "as_of": "2026-12-16",
+  "runs": [
+    {
+      "run_id": 49757995158,
+      "job_id": 153285526962,
+      "result": {
+        "schema": "wmm.wb_identity_review.v1",
+        "checked_at": "2026-12-16T08:54:27+00:00",
+        "requests": 5,
+        "steps": [
+          {
+            "route": "count",
+            "http": 200,
+            "content_type": "application/json",
+            "bytes": 853,
+            "sha256": "5ecc7e97c3f0f05f4708b45cb7610352c88c02e4a9077aea8feb8401cd650697"
+          },
+          {
+            "route": "tail",
+            "http": 200,
+            "content_type": "application/json",
+            "bytes": 16212,
+            "sha256": "3ed944a4f030d5bc9716ad97f5a6453578ae700654ccd1aa1e936102316a97af"
+          },
+          {
+            "route": "search_by_notice",
+            "http": 200,
+            "content_type": "text/plain",
+            "bytes": 2899,
+            "sha256": "a0ff566a2380eeb0cf9dbf8b29fd42b5c2967d444176a796521bf6a0a90cc08d"
+          },
+          {
+            "route": "search_by_notice",
+            "http": 200,
+            "content_type": "text/plain",
+            "bytes": 2135,
+            "sha256": "3ecc6a0e2707c4469473535755db34d530fa20e788d9afd09ae4d488068cb4a2"
+          },
+          {
+            "route": "search_by_notice",
+            "http": 200,
+            "content_type": "text/plain",
+            "bytes": 6953,
+            "sha256": "5af6d67e9887d876c1ce3d2c190c7621c7393c21c69c0fa1d01cd93f4119a967"
+          }
+        ],
+        "targets": [
+          {
+            "notice_id": "OP00487224",
+            "project_id": "P508806",
+            "published": "2026-12-13",
+            "returned_rows": 1,
+            "exact_identity_found": true,
+            "other_identity_rows": 0,
+            "comparison": {
+              "primary_rows": 1,
+              "alternate_rows": 1,
+              "primary_identifiable": 1,
+              "alternate_identifiable": 1,
+              "overlap": 1,
+              "exact_field_matches": 0,
+              "conflicts": [],
+              "incomplete_matches": 1,
+              "alternate_latest_sample_publication": "2026-12-13",
+              "recent_sample_only": true,
+              "publication_approved": false,
+              "automatic_substitution_allowed": false,
+              "verdict": "HOLD_INSUFFICIENT_OR_CONFLICTING_EVIDENCE"
+            },
+            "verdict": "HOLD_INSUFFICIENT_OR_CONFLICTING_EVIDENCE",
+            "current_open_status": "UNKNOWN"
+          },
+          {
+            "notice_id": "OP00487223",
+            "project_id": "P166693",
+            "published": "2026-12-13",
+            "returned_rows": 1,
+            "exact_identity_found": true,
+            "other_identity_rows": 0,
+            "comparison": {
+              "primary_rows": 1,
+              "alternate_rows": 1,
+              "primary_identifiable": 1,
+              "alternate_identifiable": 1,
+              "overlap": 1,
+              "exact_field_matches": 0,
+              "conflicts": [],
+              "incomplete_matches": 1,
+              "alternate_latest_sample_publication": "2026-12-13",
+              "recent_sample_only": true,
+              "publication_approved": false,
+              "automatic_substitution_allowed": false,
+              "verdict": "HOLD_INSUFFICIENT_OR_CONFLICTING_EVIDENCE"
+            },
+            "verdict": "HOLD_INSUFFICIENT_OR_CONFLICTING_EVIDENCE",
+            "current_open_status": "UNKNOWN"
+          },
+          {
+            "notice_id": "OP00487221",
+            "project_id": "P169930",
+            "published": "2026-12-13",
+            "returned_rows": 1,
+            "exact_identity_found": true,
+            "other_identity_rows": 0,
+            "comparison": {
+              "primary_rows": 1,
+              "alternate_rows": 1,
+              "primary_identifiable": 1,
+              "alternate_identifiable": 1,
+              "overlap": 1,
+              "exact_field_matches": 1,
+              "conflicts": [],
+              "incomplete_matches": 0,
+              "alternate_latest_sample_publication": "2026-12-13",
+              "recent_sample_only": true,
+              "publication_approved": false,
+              "automatic_substitution_allowed": false,
+              "verdict": "SAMPLE_MATCH_REVIEW_REQUIRED"
+            },
+            "verdict": "SAMPLE_MATCH_REVIEW_REQUIRED",
+            "current_open_status": "UNKNOWN"
+          }
+        ],
+        "publication_approved": false,
+        "automatic_substitution_allowed": false,
+        "reported_count": 429695,
+        "recent_identifiable_candidates": 20,
+        "exact_identity_count": 3,
+        "exact_field_count": 1,
+        "verdict": "HOLD_FULL_EQUIVALENCE_UNVERIFIED"
+      }
+    },
+    {
+      "run_id": 49758154959,
+      "job_id": 153286062335,
+      "result": {
+        "schema": "wmm.wb_identity_review.v1",
+        "checked_at": "2026-12-16T08:55:21+00:00",
+        "requests": 5,
+        "steps": [
+          {
+            "route": "count",
+            "http": 200,
+            "content_type": "application/json",
+            "bytes": 853,
+            "sha256": "5ecc7e97c3f0f05f4708b45cb7610352c88c02e4a9077aea8feb8401cd650697"
+          },
+          {
+            "route": "tail",
+            "http": 200,
+            "content_type": "application/json",
+            "bytes": 16212,
+            "sha256": "3ed944a4f030d5bc9716ad97f5a6453578ae700654ccd1aa1e936102316a97af"
+          },
+          {
+            "route": "search_by_notice",
+            "http": 200,
+            "content_type": "text/plain",
+            "bytes": 2899,
+            "sha256": "a0ff566a2380eeb0cf9dbf8b29fd42b5c2967d444176a796521bf6a0a90cc08d"
+          },
+          {
+            "route": "search_by_notice",
+            "http": 200,
+            "content_type": "text/plain",
+            "bytes": 2135,
+            "sha256": "3ecc6a0e2707c4469473535755db34d530fa20e788d9afd09ae4d488068cb4a2"
+          },
+          {
+            "route": "search_by_notice",
+            "http": 200,
+            "content_type": "text/plain",
+            "bytes": 6953,
+            "sha256": "5af6d67e9887d876c1ce3d2c190c7621c7393c21c69c0fa1d01cd93f4119a967"
+          }
+        ],
+        "targets": [
+          {
+            "notice_id": "OP00487224",
+            "project_id": "P508806",
+            "published": "2026-12-13",
+            "returned_rows": 1,
+            "exact_identity_found": true,
+            "other_identity_rows": 0,
+            "comparison": {
+              "primary_rows": 1,
+              "alternate_rows": 1,
+              "primary_identifiable": 1,
+              "alternate_identifiable": 1,
+              "overlap": 1,
+              "exact_field_matches": 0,
+              "conflicts": [],
+              "incomplete_matches": 1,
+              "alternate_latest_sample_publication": "2026-12-13",
+              "recent_sample_only": true,
+              "publication_approved": false,
+              "automatic_substitution_allowed": false,
+              "verdict": "HOLD_INSUFFICIENT_OR_CONFLICTING_EVIDENCE"
+            },
+            "field_diagnostics": {
+              "project_id": "MATCH",
+              "notice_type": "MATCH",
+              "published": "MATCH",
+              "deadline": "MISSING_PRIMARY"
+            },
+            "has_field_conflict": false,
+            "verdict": "HOLD_INSUFFICIENT_OR_CONFLICTING_EVIDENCE",
+            "current_open_status": "UNKNOWN"
+          },
+          {
+            "notice_id": "OP00487223",
+            "project_id": "P166693",
+            "published": "2026-12-13",
+            "returned_rows": 1,
+            "exact_identity_found": true,
+            "other_identity_rows": 0,
+            "comparison": {
+              "primary_rows": 1,
+              "alternate_rows": 1,
+              "primary_identifiable": 1,
+              "alternate_identifiable": 1,
+              "overlap": 1,
+              "exact_field_matches": 0,
+              "conflicts": [],
+              "incomplete_matches": 1,
+              "alternate_latest_sample_publication": "2026-12-13",
+              "recent_sample_only": true,
+              "publication_approved": false,
+              "automatic_substitution_allowed": false,
+              "verdict": "HOLD_INSUFFICIENT_OR_CONFLICTING_EVIDENCE"
+            },
+            "field_diagnostics": {
+              "project_id": "MATCH",
+              "notice_type": "MATCH",
+              "published": "MATCH",
+              "deadline": "MISSING_PRIMARY"
+            },
+            "has_field_conflict": false,
+            "verdict": "HOLD_INSUFFICIENT_OR_CONFLICTING_EVIDENCE",
+            "current_open_status": "UNKNOWN"
+          },
+          {
+            "notice_id": "OP00487221",
+            "project_id": "P169930",
+            "published": "2026-12-13",
+            "returned_rows": 1,
+            "exact_identity_found": true,
+            "other_identity_rows": 0,
+            "comparison": {
+              "primary_rows": 1,
+              "alternate_rows": 1,
+              "primary_identifiable": 1,
+              "alternate_identifiable": 1,
+              "overlap": 1,
+              "exact_field_matches": 1,
+              "conflicts": [],
+              "incomplete_matches": 0,
+              "alternate_latest_sample_publication": "2026-12-13",
+              "recent_sample_only": true,
+              "publication_approved": false,
+              "automatic_substitution_allowed": false,
+              "verdict": "SAMPLE_MATCH_REVIEW_REQUIRED"
+            },
+            "field_diagnostics": {
+              "project_id": "MATCH",
+              "notice_type": "MATCH",
+              "published": "MATCH",
+              "deadline": "MATCH"
+            },
+            "has_field_conflict": false,
+            "verdict": "SAMPLE_MATCH_REVIEW_REQUIRED",
+            "current_open_status": "UNKNOWN"
+          }
+        ],
+        "publication_approved": false,
+        "automatic_substitution_allowed": false,
+        "reported_count": 429695,
+        "recent_identifiable_candidates": 20,
+        "exact_identity_count": 3,
+        "exact_field_count": 1,
+        "verdict": "HOLD_FULL_EQUIVALENCE_UNVERIFIED"
+      }
+    }
+  ],
+  "conclusion": "Exact IDs 3/3; project, type and publication fields 3/3; deadlines 1/3, two primary deadline fields missing. No confirmed field conflict among comparable fields. Open status and full equivalence unverified; no substitution or publication.",
+  "production_approved": false
+}
