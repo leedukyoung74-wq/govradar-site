@@ -1,0 +1,62 @@
+{
+  "schema": "wmm.research_evidence.v1",
+  "iso": "AZ",
+  "status": "HOLD_SOURCE_READBACK_REQUIRED",
+  "eligible_for_import": false,
+  "baseline": {
+    "commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+    "blob": "4d4f25897d52102d8045c997c60de921e03718e3",
+    "updated": "2026-11-07"
+  },
+  "research_date": "2026-12-16",
+  "direct_source_readback": false,
+  "independent_review": false,
+  "leader_rechecked": false,
+  "risk_rechecked": false,
+  "scope": "EVIDENCE_AND_MULTILINGUAL_SUMMARY_ONLY_NOT_COMPLETE_COUNTRY_UPDATE",
+  "sources": [
+    {
+      "published": "2026-12-02",
+      "url": "https://economy.gov.az/en/post/3748/ixrac-dasima-desteyi-barede-onlayn-gorusler-kecirilib",
+      "title": "Online meetings on export transportation support",
+      "fact_ko": "비석유·가스 수출품 운송비 지원제도 설명회 개최. 지급 조건은 운송 방식, 비현금 운송비 지출 및 통관 가격 등에 따라 달라짐.",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    },
+    {
+      "published": "2026-11-26",
+      "url": "https://transport.ec.europa.eu/news-events/news/eu-and-azerbaijan-advance-cooperation-third-high-level-transport-dialogue-2026-11-26_en?prefLang=lv",
+      "title": "Third EU–Azerbaijan High-Level Transport Dialogue",
+      "fact_ko": "11월 26일 바쿠에서 EU와 아제르바이잔 고위급 교통협력 회의 개최.",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    }
+  ],
+  "summary": {
+    "ko": "12월 2일 경제부는 비석유·가스 수출품 운송비 지원 설명회를 발표했다. 11월 26일 EU와 고위급 교통협력 회의가 개최됐다. 개별 지원 자격과 계약은 미확인이다.",
+    "en": "On 2 December the economy ministry reported meetings on non-oil and gas export transport support. The EU–Azerbaijan transport dialogue took place on 26 November. Individual eligibility and contracts remain unverified.",
+    "es": "El ministerio informó el 2 de diciembre de reuniones sobre apoyo al transporte de exportaciones no petroleras ni gasíferas. El diálogo de transporte con la UE se celebró el 26 de noviembre. Requisitos y contratos no verificados.",
+    "fr": "Le ministère a annoncé le 2 décembre des réunions sur le soutien au transport des exportations hors pétrole et gaz. Le dialogue avec l’UE s’est tenu le 26 novembre. Éligibilité et contrats non vérifiés.",
+    "ar": "أعلنت وزارة الاقتصاد في 2 ديسمبر اجتماعات بشأن دعم نقل الصادرات غير النفطية والغازية. وعُقد حوار النقل مع الاتحاد الأوروبي في 26 نوفمبر. لم تتحقق الأهلية الفردية أو العقود.",
+    "vi": "Bộ Kinh tế ngày 2 tháng 12 thông báo các cuộc họp về hỗ trợ vận chuyển xuất khẩu ngoài dầu khí. Đối thoại giao thông với EU diễn ra ngày 26 tháng 11. Chưa xác minh điều kiện và hợp đồng.",
+    "id": "Kementerian ekonomi pada 2 Desember melaporkan pertemuan dukungan angkutan ekspor nonmigas. Dialog transportasi dengan UE berlangsung 26 November. Kelayakan dan kontrak belum diverifikasi."
+  },
+  "opportunity_hypotheses": [
+    {
+      "title_ko": "현지 비석유 수출기업 지원 조건 조사",
+      "basis": "https://economy.gov.az/en/post/3748/ixrac-dasima-desteyi-barede-onlayn-gorusler-kecirilib",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    },
+    {
+      "title_ko": "국제 물류기업 협력 수요 조사",
+      "basis": "https://transport.ec.europa.eu/news-events/news/eu-and-azerbaijan-advance-cooperation-third-high-level-transport-dialogue-2026-11-26_en?prefLang=lv",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    },
+    {
+      "title_ko": "교통 디지털화 후속 공개사업 추적",
+      "basis": "https://transport.ec.europa.eu/news-events/news/eu-and-azerbaijan-advance-cooperation-third-high-level-transport-dialogue-2026-11-26_en?prefLang=lv",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    }
+  ],
+  "tenders": []
+}
