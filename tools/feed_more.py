@@ -565,6 +565,22 @@ def dapa():
     if not out: stat(S)["notes"].append("no_verified_open_notice_in_bounded_pages")
     return out
 
+def sam_page_plan(total, day, per_page=1000):
+    """Anchor page zero plus at most two rotating pages; no extra requests.
+
+    This is sampling, not a cursor over a stable dataset. A changing result
+    set may shift rows between pages; never infer exhaustive US coverage.
+    """
+    if type(total) is not int or total < 0 or per_page < 1:
+        return [0]
+    page_count = (total + per_page - 1) // per_page
+    if page_count <= 3:
+        return list(range(max(1, page_count)))
+    tail = page_count - 1
+    start = (day.toordinal() * 2) % tail
+    return [0, 1 + start, 1 + (start + 1) % tail]
+
+
 def sam():
     """SAM.gov public solicitations: preserve official active state, posted/deadline filters,
     bounded pagination and explicitly report incomplete provider coverage.
@@ -587,8 +603,11 @@ def sam():
     collected = {}
     total = None
     scanned_pages = 0
-    for page in range(max_pages):
-        if total is not None and page * per_page >= total: break
+    page_plan = [0]
+    scanned_offsets = []
+    total_consistent = True
+    for page in page_plan:
+        if len(scanned_offsets) >= max_pages: break
         # SAM.gov offset is the zero-based PAGE INDEX, not an absolute row offset.
         q = dict(base, offset=page)
         try:
@@ -603,9 +622,24 @@ def sam():
         rows = result["opportunitiesData"]
         scanned_pages += 1
         stat(S)["raw"] += len(rows)
-        if total is None:
-            try: total = max(0, int(result.get("totalRecords", len(rows))))
-            except (TypeError, ValueError): total = len(rows)
+        scanned_offsets.append(page)
+        reported = result.get("totalRecords")
+        if isinstance(reported, str) and reported.isascii() and reported.isdigit():
+            reported = int(reported)
+        if type(reported) is not int or reported < 0:
+            total_consistent = False
+            stat(S)["notes"].append("sam_total_records_unverified")
+        elif page == 0:
+            total = reported
+            page_plan.extend(sam_page_plan(total, TODAY, per_page)[1:])
+        elif total != reported:
+            total_consistent = False
+            stat(S)["notes"].append("sam_total_records_changed_during_scan")
+        if type(reported) is int and reported >= 0:
+            expected = max(0, min(per_page, reported - page * per_page))
+            if len(rows) != expected:
+                total_consistent = False
+                stat(S)["notes"].append("sam_page_length_mismatch")
         for r in rows:
             # The response's 'active' field denotes official current state.
             # Unknown state must NOT be quietly advertised as active.
@@ -633,7 +667,6 @@ def sam():
                               "type": str(r.get("type") or "")[:40],
                               "project": "", "pm": "", "pmn": "",
                               "pg": "", "ma": "", "est": "", "cur": ""}
-        if len(rows) < per_page: break
     out = sorted(collected.values(), key=lambda r: (r["deadline"], r["sid"]))
     st = stat(S)
     st["upstream_total"] = total if total is not None else 0
@@ -643,7 +676,12 @@ def sam():
     st["search_window_days"] = 30
     st["closing_window_days"] = 180
     st["coverage"] = "BOUNDED_PAGES_NOT_ALL_US_NOTICES"
-    pagination_partial = total is None or total > st["raw"]
+    st["page_offsets_scanned"] = scanned_offsets
+    st["page_offsets_planned"] = page_plan
+    st["total_records_consistent"] = total_consistent
+    st["sampling_policy"] = "ANCHOR_ZERO_ROTATING_TWO"
+    pagination_partial = (not total_consistent or total is None
+                          or total > st["raw"] or len(scanned_offsets) < len(page_plan))
     st["coverage_partial"] = bool(pagination_partial or len(out) > cap)
     if pagination_partial:
         st["notes"].append("upstream_pagination_not_exhaustive; not an all-US count")
