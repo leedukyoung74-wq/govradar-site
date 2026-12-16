@@ -11,6 +11,28 @@ def load(p):
     try: return json.load(open(p, encoding="utf8"))
     except Exception: return None
 
+def check_uk_terminal_history(new, old, items):
+    """Refuse publish or concurrent retry that loses an existing FTS hold."""
+    import feed_tenders as FT
+    if new is None and old is None:
+        return []
+    try:
+        if new is not None and not isinstance(new, dict):
+            raise ValueError("invalid new source status")
+        if old is not None and not isinstance(old, dict):
+            raise ValueError("invalid prior source status")
+        before = set(FT.uk_terminal_history((old or {}).get("UK Find a Tender", {}), []))
+        after = set(FT.uk_terminal_history((new or {}).get("UK Find a Tender", {}), []))
+    except ValueError:
+        return ["UK terminal hold history is malformed"]
+    problems = []
+    if not before.issubset(after):
+        problems.append("UK terminal hold history lost prior IDs; recollect from latest data base")
+    if any(x.get("source") == "UK Find a Tender" and x.get("sid") in after for x in items):
+        problems.append("UK terminal held notice reappeared in published tenders")
+    return problems
+
+
 def check_deadline_breakdown(record, total, label):
     """Optional additive fields must reconcile with the existing snapshot count."""
     if "deadline_breakdown" not in record:
@@ -30,6 +52,7 @@ def check(new, old, now=None, require_country_summary=False):
     t = new.get("tenders.json")
     if not t or not isinstance(t.get("items"), list): return ["tenders.json missing or unreadable"]
     items = t["items"]; ot = (old.get("tenders.json") or {}).get("items") or []
+    bad.extend(check_uk_terminal_history(new.get("sources_status.json"), old.get("sources_status.json"), items))
     if len(items) < 100: bad.append(f"only {len(items)} notices (minimum 100)")
     if ot and len(items) < 0.6 * len(ot): bad.append(f"notices fell from {len(ot)} to {len(items)} (more than 40% drop)")
     oc = len({x.get("iso") for x in ot}); nc = len({x.get("iso") for x in items})
@@ -121,7 +144,7 @@ def published(path, d):
 
 if __name__ == "__main__":
     d = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "data_branch")
-    names = ["tenders.json", "awards.json", "pipeline.json", "cty/_summary.json"]
+    names = ["tenders.json", "awards.json", "pipeline.json", "cty/_summary.json", "sources_status.json"]
     new = {k: load(os.path.join(d, "feeds", k)) for k in names}
     old = {k: published(k, d) for k in names}
     if os.path.exists(os.path.join(d, "feeds", "today.json")): new["today.json"] = load(os.path.join(d, "feeds", "today.json"))
