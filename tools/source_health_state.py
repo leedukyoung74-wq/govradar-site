@@ -152,8 +152,13 @@ def check_transition(current, candidate):
         raise ValueError("non-monotonic report")
     for sid, old in current["report"]["sources"].items():
         new = candidate["report"]["sources"][sid]
-        if old.get("defer_until") and clock(old["defer_until"]) > clock(candidate["report"]["generated_at"]):
-            if new["attempts"] != 0 or new.get("defer_until") != old["defer_until"]:
+        when = clock(candidate["report"]["generated_at"])
+        until = sh.host_defer_until(current["report"]["sources"], old["url"], when)
+        if until and candidate["report"]["network_enabled"] and new["status"] != "POLICY_HOLD":
+            if new["attempts"] != 0 or not new.get("defer_until") or clock(new["defer_until"]) < clock(until):
+                raise ValueError("active host defer window was lost")
+        if old.get("defer_until") and clock(old["defer_until"]) > when:
+            if new["attempts"] != 0 or not new.get("defer_until") or clock(new["defer_until"]) < clock(old["defer_until"]):
                 raise ValueError("active defer window was lost")
         if new["status"] != "API_SHAPE_MATCH":
             for key in ("last_shape_match_at", "last_good_sha256", "last_good_content_changed_at"):
