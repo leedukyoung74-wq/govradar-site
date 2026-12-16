@@ -1,0 +1,47 @@
+{
+  "schema": "wmm.research_evidence.v1",
+  "iso": "EE",
+  "status": "HOLD_SOURCE_READBACK_REQUIRED",
+  "eligible_for_import": false,
+  "baseline": {
+    "commit": "9e5e692ae33418082b434eac016375a6a402d1fe",
+    "blob": "43dfec918a866a4e3a4d21742e9ceccc22aaca9a",
+    "updated": "2026-11-07"
+  },
+  "research_date": "2026-12-16",
+  "direct_source_readback": false,
+  "independent_review": false,
+  "leader_rechecked": false,
+  "risk_rechecked": false,
+  "scope": "EVIDENCE_AND_MULTILINGUAL_SUMMARY_ONLY_NOT_COMPLETE_COUNTRY_UPDATE",
+  "sources": [
+    {
+      "published": null,
+      "url": "https://www.e-resident.gov.ee/et/blog/posts/estonia-ai-strategy/",
+      "title": "Estonia AI strategy and draft legislation",
+      "fact_ko": "전자거주 공식 블로그는 정부의 11월 12일 법안 승인 및 의회 제출 상태를 설명한다. 기사 발행일 미확인.",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false,
+      "event_date": "2026-11-12",
+      "publication_date_unverified": true,
+      "date_type": "EVENT_DATE_PUBLICATION_UNVERIFIED"
+    }
+  ],
+  "summary": {
+    "ko": "에스토니아 전자거주 공식 블로그는 11월 12일 정부의 AI 관련 법안 승인 및 의회 심의 상태를 설명한다. 법률 제정 및 시행은 확인되지 않았다.",
+    "en": "Estonia's official e-Residency blog describes government approval of an AI-related bill on 12 November and parliamentary consideration. Enactment and entry into force are unverified.",
+    "es": "El blog oficial de residencia electrónica de Estonia describe la aprobación gubernamental de un proyecto relacionado con IA el 12 de noviembre y su examen parlamentario. Promulgación no verificada.",
+    "fr": "Le blog officiel e-Residency estonien décrit l’approbation gouvernementale d’un projet lié à l’IA le 12 novembre et son examen parlementaire. Promulgation non vérifiée.",
+    "ar": "توضح مدونة الإقامة الإلكترونية الرسمية في إستونيا موافقة الحكومة على مشروع قانون متعلق بالذكاء الاصطناعي في 12 نوفمبر ونظره في البرلمان. لم يتحقق صدور القانون.",
+    "vi": "Blog e-Residency chính thức Estonia mô tả chính phủ thông qua dự luật liên quan AI ngày 12 tháng 11 và việc quốc hội xem xét. Chưa xác minh ban hành và hiệu lực.",
+    "id": "Blog resmi e-Residency Estonia menjelaskan persetujuan pemerintah atas rancangan terkait AI pada 12 November dan pembahasan parlemen. Pengesahan belum diverifikasi."
+  },
+  "opportunity_hypotheses": [
+    {
+      "title_ko": "AI 법제 및 디지털 서비스 협력 검토",
+      "basis": "https://www.e-resident.gov.ee/et/blog/posts/estonia-ai-strategy/",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    }
+  ],
+  "tenders": []
+}
