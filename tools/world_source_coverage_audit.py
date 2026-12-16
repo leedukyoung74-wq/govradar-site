@@ -16,6 +16,7 @@ if str(ROOT_TOOLS) not in sys.path:
     sys.path.insert(0, str(ROOT_TOOLS))
 from government_business_sites import load_directory as load_government
 from country_news_sources import load_directory as load_news
+from failed_source_recovery_review import build_recovery_review
 from environment_weather_emergency_sites import load_catalog as load_ewe, CATEGORIES
 
 REGION_CATEGORIES = (
@@ -245,6 +246,7 @@ def build_coverage(root):
         "live_verified_url_count": 0,
         "production_feed_connected": False,
         "legacy_collector_registry": legacy_coverage,
+        "failed_source_recovery_review": build_recovery_review(legacy),
         "procurement_scope_review": procurement_scope_review(country_index, region_index, legacy, territories),
         "government": {
             "source_evidence_countries_with_3": gov_report["verified_countries"],
