@@ -489,12 +489,14 @@ def country_page(iso, L):
             return f'<a class="card locked" data-mi="{i}" data-iso="{iso}" href="{P3.paylink(L, "biz", iso)}"><h3>{e(b.get("title"))}</h3><p class="note">🔒 {ux("lockcard", L)}</p></a>'
         body.append(sec("biz", t["biz"], (f'<div class="cards">{"".join(bz(b, i) for i, b in enumerate(bzs))}</div>' + (lockbox(L, iso, len(bzs) - 1) if len(bzs) > 1 else "")) if bzs else ""))
         def td(x):
-            _dl = str(x.get("deadline") or ""); _past = bool(re.match(r"\d{4}-\d{2}-\d{2}$", _dl)) and _dl < TODAY; _new = P3._is_new(x, TODAY) and not _past
-            _hot = (not _past) and bool(re.match(r"\d{4}-\d{2}-\d{2}$", _dl)) and (datetime.date.fromisoformat(_dl) - datetime.date.fromisoformat(TODAY)).days <= 15
-            _mk = ("📁 " + P3.pt("closed", L) + " · ") if _past else ""
-            return f'<li class="{"tpast" if _past else ("thot" if _hot else "")}{" tnew" if _new else ""}">{_mk}<b>{e(x.get("title"))}</b>{P3.NB(L) if _new else ""}<span class="note"> · {e(x.get("buyer",""))}{" · "+e(t["deadline"])+" "+e(x.get("deadline")) if x.get("deadline") else ""}</span> <button class="btn xs member" data-act="watch" data-iso="{iso}" data-title="{e(x.get("title"))}" data-deadline="{e(x.get("deadline",""))}">{e(t["watch"])}</button></li>'
-        tds = sorted([x for x in (G(d, "tenders", L) or []) if x], key=_open_first)
-        body.append(sec("tenders", t["tenders"], mlock(L, iso, "tenders", [td(x) for x in tds])))
+            # Earlier research is never an active tender, even with a future date.
+            # Keep the original stored text/date without new/urgent or alert actions.
+            return f'<li><b>{e(x.get("title"))}</b><span class="note"> · {e(x.get("buyer",""))}{" · "+e(t["deadline"])+" "+e(x.get("deadline")) if x.get("deadline") else ""}</span></li>'
+        tds = sorted([x for x in (G(d, "tenders", L) or []) if isinstance(x, dict)], key=_open_first)
+        research = mlock(L, iso, "tenders", [td(x) for x in tds])
+        archive = f'<p class="note">{e(P3.COUNTRY_TENDER_ARCHIVE.get(L,P3.COUNTRY_TENDER_ARCHIVE["en"]))}</p>{research}' if research else ""
+        current = f'<p class="note">{e(P3.TENDER_DISCLOSURE.get(L,P3.TENDER_DISCLOSURE["en"])["warning"])}</p>{P3.country_tender_preview(L,iso)}'
+        body.append(sec("tenders", t["tenders"], current + archive))
         def oda(x): return f'<li><b>{e(x.get("title"))}</b><span class="note"> · {e(" · ".join(str(v) for v in [x.get("program"), x.get("stage"), x.get("amount")] if v))}</span></li>'
         body.append(sec("oda", t["oda"], mlock(L, iso, "oda", [oda(x) for x in (G(d, "oda", L) or []) if x])))
         def kw(x): return f'<li><b>{e(x.get("company"))}</b> — {e(x.get("title"))} <span class="note">{e(" · ".join(str(v) for v in [x.get("year"), x.get("value")] if v))}</span></li>'
