@@ -367,7 +367,24 @@ def uk():
     fmt = lambda d: d.strftime("%Y-%m-%dT%H:%M:%SZ")
     recent_url = endpoint + urllib.parse.urlencode({
         "limit": 100, "updatedFrom": fmt(recent_start), "updatedTo": fmt(cutoff)})
-    mk = lambda r: _ocds_item(S, r, f"https://www.find-tender.service.gov.uk/Notice/{r.get('id')}")
+    terminal = set()
+    def mk(r):
+        # Observe terminal events BEFORE eligibility filters discard them.
+        if not isinstance(r, dict):
+            drop(S, "malformed-release")
+            return None
+        sid = r.get("ocid")
+        tender = r.get("tender")
+        state = tender.get("status") if isinstance(tender, dict) else None
+        tags = r.get("tag")
+        if (isinstance(sid, str) and sid.strip() and
+                (state in ("cancelled", "unsuccessful", "complete", "withdrawn")
+                 or isinstance(tags, list) and "tenderCancellation" in tags)):
+            terminal.add(sid)
+            return None
+        if not isinstance(tender, dict):
+            return None
+        return _ocds_item(S, r, f"https://www.find-tender.service.gov.uk/Notice/{r.get('id')}")
 
     out = _ocds(S, recent_url, mk, max_pages=8, timeout=20, tries=2,
                 time_budget=70, min_interval=2)
@@ -401,7 +418,16 @@ def uk():
                              tries=1, time_budget=40, min_interval=2))
     # The historical shard runs AFTER the recent window; arrival order is not
     # publication order. Never let an older eligible release overwrite a newer one.
-    res = sorted(uk_latest_eligible(out, S), key=lambda x: -float(x["est"] or 0))
+    # Conservative hold: even a historical terminal event needs individual
+    # official review before reopening. Do not infer closure date or delete evidence.
+    st["observed_terminal_ids"] = sorted(terminal)
+    eligible = []
+    for x in out:
+        if x.get("sid") in terminal:
+            drop(S, "terminal-event-hold")
+        else:
+            eligible.append(x)
+    res = sorted(uk_latest_eligible(eligible, S), key=lambda x: -float(x["est"] or 0))
     for _ in res[40:]: drop(S, "source-cap")
     return res[:40]
 
