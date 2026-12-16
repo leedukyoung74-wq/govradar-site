@@ -1,0 +1,73 @@
+{
+  "schema": "wmm.source_health_state.v1",
+  "previous_sha256": null,
+  "report": {
+    "schema": "wmm.source_health.v1",
+    "generated_at": "2026-12-16T08:20:37+00:00",
+    "inventory": {
+      "directory_rows": 2151,
+      "distinct_urls": 2062,
+      "duplicate_country_url_rows": 31,
+      "places": 216,
+      "places_with_rows": 216,
+      "directory_record_states": {
+        "candidate": 743,
+        "collector_record": 19,
+        "official_record": 746,
+        "publisher_record": 560,
+        "reference": 70,
+        "restricted_automation": 13
+      },
+      "registry_rows": 232,
+      "registry_collection_records": {
+        "UNKNOWN": 220,
+        "PASS": 7,
+        "FAIL": 5
+      },
+      "registry_reuse_records": {
+        "UNKNOWN": 226,
+        "PASS": 6
+      },
+      "network_scope": "EXPLICIT_PUBLIC_API_PILOT_ONLY",
+      "directory_rows_not_automatically_approved_for_collection": 2151
+    },
+    "network_enabled": true,
+    "approved_pilot_count": 2,
+    "sources": {
+      "INT-WB-NOTICES": {
+        "id": "INT-WB-NOTICES",
+        "url": "https://search.worldbank.org/api/v2/procnotices?format=json&rows=1&os=0",
+        "checked_at": "2026-12-16T08:20:37+00:00",
+        "attempts": 1,
+        "http": 200,
+        "status": "API_SHAPE_MATCH",
+        "last_shape_match_at": "2026-12-16T08:20:37+00:00",
+        "last_good_sha256": "5d9db0ece91d730e2e0d72815fb151be6d705022bef6b699af0638a396aec41b",
+        "last_good_content_changed_at": "2026-12-16T08:20:37+00:00",
+        "semantic_verified": false,
+        "publication_approved": false,
+        "content_type": "text/plain; charset=utf-8",
+        "sample_count": 1,
+        "sample_changed": true
+      },
+      "INT-WB-PIPELINE": {
+        "id": "INT-WB-PIPELINE",
+        "url": "https://search.worldbank.org/api/v2/projects?format=json&rows=1&os=0",
+        "checked_at": "2026-12-16T08:20:37+00:00",
+        "attempts": 1,
+        "http": 200,
+        "status": "API_SHAPE_MATCH",
+        "last_shape_match_at": "2026-12-16T08:20:37+00:00",
+        "last_good_sha256": "e29614e1461aa0ae0b327bf809f1bb416937be197ffffda70bd37f19bd892e73",
+        "last_good_content_changed_at": "2026-12-16T08:20:37+00:00",
+        "semantic_verified": false,
+        "publication_approved": false,
+        "content_type": "text/plain; charset=utf-8",
+        "sample_count": 1,
+        "sample_changed": true
+      }
+    },
+    "publication_approved": false
+  },
+  "sha256": "8c9c4857e61b185b43fa9d1082962ecc9694ad985bc9597a58d02abc840c3217"
+}
