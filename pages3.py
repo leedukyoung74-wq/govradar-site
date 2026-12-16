@@ -484,39 +484,229 @@ def is_secondary(t):
     from urllib.parse import urlsplit
     src = str(t.get("source") or "")
     return (urlsplit(str(t.get("url") or "")).hostname or "").lower() in SECONDARY_HOSTS or "경유" in src or "TenderMetric" in src
+# The home page must not expose build-time tender rows as current notices.
+HOME_TENDER_STATUS = {
+ "ko": ["최근 수집 공고 확인 중", "최신 공고를 불러오지 못했습니다. 원문을 확인하세요.", "표시할 입찰 후보가 없습니다."],
+ "en": ["Checking latest collected notices", "Recent notices unavailable. Check the original sources.", "No tender candidates to display."],
+ "es": ["Consultando los avisos recientes", "Avisos recientes no disponibles. Consulte las fuentes originales.", "No hay avisos candidatos."],
+ "fr": ["Vérification des avis récents", "Avis récents indisponibles. Consultez les sources originales.", "Aucun avis à afficher."],
+ "ar": ["جارٍ التحقق من الإعلانات الحديثة", "الإعلانات الحديثة غير متاحة. راجع المصادر الأصلية.", "لا توجد مناقصات مرشحة للعرض."],
+ "vi": ["Đang kiểm tra thông báo mới thu thập", "Không tải được thông báo gần đây. Xem nguồn gốc.", "Không có gói thầu ứng viên."],
+ "id": ["Memeriksa pengumuman terbaru", "Pengumuman terbaru tidak tersedia. Periksa sumber asli.", "Tidak ada kandidat tender."],
+}
+HOME_TENDER_JS = r"""
+function homeTenderCandidates(j, now, limit, iso) {
+  if (!j || !Array.isArray(j.items) || j.count!==j.items.length ||
+      !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?Z$/.test(String(j.updated||""))) return null;
+  var updated=GRDL.info(j.updated,"",now), stamp=updated.ms, age=now-stamp;
+  if(!updated.timed)return null;
+  if(!Number.isFinite(stamp)||age< -300000||age>108000000) return null;
+  var seen=new Set(), rows=[];
+  j.items.forEach(function(x){
+    if(!x||(iso&&x.iso!==iso)||x.stale||x.verify==="partial"||typeof x.title!=="string"||!x.title.trim()||
+       typeof x.url!=="string"||!/^https:\/\//.test(x.url)||
+       !/^[A-Z]{2}$/.test(String(x.iso||""))||!/^[-a-z0-9]*$/.test(String(x.slug||""))) return;
+    var u;
+    try { u=new URL(x.url); } catch(e){return;}
+    if(u.protocol!=="https:"||u.username||u.password||seen.has(u.href))return;
+    var i=GRDL.info(x.deadline_at,x.deadline,now);
+    if(!i.open)return;
+    seen.add(u.href);rows.push({x:x,i:i,url:u.href});
+  });
+  rows.sort(function(a,b){return a.i.ms-b.i.ms||a.url.localeCompare(b.url);});
+  return limit==null?rows:rows.slice(0,limit);
+}
+function globalTenderSnapshot(j,now,limit){
+  var rows=homeTenderCandidates(j,now,null);
+  if(rows===null)return null;
+  var exact=rows.filter(function(r){return r.i.timed;}).length;
+  var day=new Date(now+9*3600000).toISOString().slice(0,10);
+  return {total:rows.length,breakdown:{exact:exact,uncertain:rows.length-exact},
+    countries:new Set(rows.map(function(r){return r.x.iso;})).size,
+    fresh:rows.filter(function(r){return r.x.added===day;}),
+    urgent:rows.filter(function(r){return r.i.timed&&r.i.left<=172800000;}),
+    rows:limit==null?rows:rows.slice(0,limit)};
+}
+function countryTenderSnapshot(j,now,iso,limit){
+  // Region codes need explicitly attributed data; absence is not a zero count.
+  if(!/^[A-Z]{2}$/.test(iso||""))return null;
+  var rows=homeTenderCandidates(j,now,null,iso);
+  if(rows===null)return null;
+  // No attributed rows in the sampled feed means unknown coverage, not zero.
+  if(!j.items.some(function(x){return x&&x.iso===iso;}))return null;
+  var exact=rows.filter(function(r){return r.i.timed;}).length;
+  return {total:rows.length,breakdown:{exact:exact,uncertain:rows.length-exact},rows:rows.slice(0,limit)};
+}
+"""
+COUNTRY_TENDER_ARCHIVE = {
+    "ko": "기존 조사 기록 · 현재 접수 상태 미검증",
+    "en": "Earlier research records · current status unverified",
+    "es": "Registros de investigación previos · estado actual sin verificar",
+    "fr": "Recherches antérieures · statut actuel non vérifié",
+    "ar": "سجلات بحث سابقة · الحالة الحالية غير مؤكدة",
+    "vi": "Hồ sơ nghiên cứu trước đây · chưa xác minh trạng thái hiện tại",
+    "id": "Catatan riset terdahulu · status terkini belum diverifikasi",
+}
+
+def about_tender_summary(L):
+    labels = DEADLINE_COUNT_LABELS.get(L,DEADLINE_COUNT_LABELS["en"])
+    status = HOME_TENDER_STATUS.get(L,HOME_TENDER_STATUS["en"])
+    cfg = _json.dumps({"L":L,"labels":labels,"status":status,"countries":TD.get(L,TD["en"])[15]},ensure_ascii=False)
+    return f'<section class="band" id="about-tender-summary"><div class="in"><h2>{labels[0]}</h2><p class="note">{labels[3]}</p><p><b id="abt-t">–</b> <span id="abt-c"></span></p><p id="abt-split" aria-live="polite"></p><p class="fine" id="abt-stamp"></p><p class="note" role="status" id="abt-status">{status[0]}</p></div></section>' + "<script>"+DLJS+"</script><script>"+HOME_TENDER_JS+"</script><script>"+DEADLINE_COUNT_JS+"</script><script>(function(){var cfg="+cfg+";"+r"""
+function put(id,v){document.getElementById(id).textContent=v;}
+function clear(){put("abt-t","–");put("abt-c","");put("abt-split","");put("abt-stamp","");put("abt-status",cfg.status[1]);}
+fetch("https://raw.githubusercontent.com/leedukyoung74-wq/govradar-site/data/feeds/tenders.json",{cache:"no-store"})
+.then(function(r){if(!r.ok)throw Error("feed");return r.json();}).then(function(j){
+ var timer=null;
+ function update(){
+   var s=globalTenderSnapshot(j,Date.now(),0);
+   if(!s){clear();if(timer!==null)clearInterval(timer);return false;}
+   var loc=cfg.L==="ar"?"ar-u-nu-latn":cfg.L,f=new Intl.NumberFormat(loc);
+   put("abt-t",f.format(s.total));put("abt-c",f.format(s.countries)+" "+cfg.countries);
+   put("abt-split",deadlineCountText(s.breakdown,s.total,cfg.labels,loc));put("abt-stamp",j.updated);put("abt-status","");return true;
+ }
+ if(update())timer=setInterval(update,30000);
+ document.addEventListener("visibilitychange",function(){if(!document.hidden)update();});
+}).catch(clear);
+})();</script>"""
+
+
+COUNTRY_TENDER_SCOPE_NOTE = {
+    "ko": "이 지역에 배정된 수집 자료만 집계합니다. 자료 미확인은 입찰 0건이나 전체 시장 조사를 뜻하지 않습니다.",
+    "en": "Only collected records attributed to this place are counted. Unavailable data does not mean zero tenders or complete market coverage.",
+    "es": "Solo se cuentan registros recopilados atribuidos a este lugar. La falta de datos no significa cero licitaciones ni cobertura completa.",
+    "fr": "Seuls les avis collectés attribués à ce lieu sont comptés. Les données indisponibles ne signifient ni zéro marché ni une couverture complète.",
+    "ar": "يُحسب فقط ما جُمع ونُسب إلى هذا المكان. عدم توفر البيانات لا يعني عدم وجود مناقصات أو تغطية السوق بالكامل.",
+    "vi": "Chỉ đếm hồ sơ đã thu thập được gán cho địa phương này. Thiếu dữ liệu không có nghĩa là không có gói thầu hoặc đã khảo sát toàn bộ thị trường.",
+    "id": "Hanya catatan yang dikumpulkan dan dikaitkan dengan wilayah ini yang dihitung. Data yang tidak tersedia bukan berarti nol tender atau cakupan pasar lengkap.",
+}
+COUNTRY_TENDER_SCOPE_MISSING = {
+    "ko": "이 지역의 개별 수집 자료가 아직 확인되지 않았습니다.",
+    "en": "No collected records have been attributed to this place yet.",
+    "es": "Aún no se han atribuido registros recopilados a este lugar.",
+    "fr": "Aucun avis collecté n’a encore été attribué à ce lieu.",
+    "ar": "لم تُنسب سجلات مجمعة إلى هذا المكان بعد.",
+    "vi": "Chưa xác nhận hồ sơ thu thập nào thuộc địa phương này.",
+    "id": "Belum ada catatan yang dikumpulkan dan dikaitkan dengan wilayah ini.",
+}
+def country_tender_compact(L, iso):
+    labels = DEADLINE_COUNT_LABELS.get(L,DEADLINE_COUNT_LABELS["en"])
+    return f'<p><b id="ci-t">–</b> · {labels[0]}</p><p id="ci-deadline-count" aria-live="polite"></p><p class="fine" id="ci-t-source"></p>' + country_tender_preview(L,iso)
+
+
+def country_tender_preview(L, iso):
+    if not re.fullmatch(r"[A-Z]{2}(?:-[A-Z0-9]+)?", iso):
+        raise ValueError("invalid country page code")
+    # Keep the current two-notice preview scope; no automatic attribution
+    # from parent-country tenders to a special region.
+    return f'<p class="note">{COUNTRY_TENDER_SCOPE_NOTE.get(L,COUNTRY_TENDER_SCOPE_NOTE["en"])}</p>' + home_deadline_board(L, limit=2, iso=iso)
+
+def home_deadline_board(L, limit=6, full=False, iso=None):
+    status = HOME_TENDER_STATUS.get(L, HOME_TENDER_STATUS["en"])
+    ko = L == "ko"
+    settings = _json.dumps({"L":L,"limit":limit,"status":status,"full":full,"iso":iso,
+                           "watch":SV.get(L,SV["en"]), "new":pt("new",L),
+                           "external":TENDER_DISCLOSURE.get(L,TENDER_DISCLOSURE["en"])["external"],
+                           "secondary":SECONDARY_LABEL.get(L,SECONDARY_LABEL["en"]),
+                           "secondaryHosts":sorted(SECONDARY_HOSTS), "counts":DEADLINE_COUNT_LABELS.get(L,DEADLINE_COUNT_LABELS["en"]), "countries":TD.get(L,TD["en"])[15], "scopeMissing":COUNTRY_TENDER_SCOPE_MISSING.get(L,COUNTRY_TENDER_SCOPE_MISSING["en"])}, ensure_ascii=False)
+    chips = ('<div class="filters dlf"><button class="chip on" data-s="all">'+("전체" if ko else "All")+'</button>'+
+             "".join(f'<button class="chip" data-s="{k}">{nk if ko else ne}</button>' for k,nk,ne,*_ in SECT)+"</div>") if full else ""
+    attrs = f' data-feed="1" data-l="{L}"' if full else ""
+    return chips + f'<p class="note" id="home-tender-state" role="status">{status[0]}</p><ul class="dl" id="home-tender-live"{attrs}></ul><noscript><p class="note">{status[1]}</p></noscript>' + "<script>" + DLJS + "</script><script>" + HOME_TENDER_JS + "</script><script>" + DEADLINE_COUNT_JS + "</script><script>(function(){" + "var cfg="+settings+";" + r"""
+var ul=document.getElementById("home-tender-live"),msg=document.getElementById("home-tender-state");
+if(!ul||!msg)return;
+function unavailable(){ul.replaceChildren();msg.textContent=cfg.status[1];if(!cfg.iso&&!cfg.full)homeTotals(null,null);if(cfg.iso){var count=document.getElementById("ci-t"), detail=document.getElementById("ci-deadline-count");if(count)count.textContent="–";if(detail)detail.textContent="";var stamp=document.getElementById("ci-t-source");if(stamp)stamp.textContent="";}}
+function el(tag,cls,value){var n=document.createElement(tag);if(cls)n.className=cls;if(value!=null)n.textContent=value;return n;}
+function homeTotals(s,j){
+ var loc=cfg.L==="ar"?"ar-u-nu-latn":cfg.L, fmt=new Intl.NumberFormat(loc);
+ function put(id,value){var a=document.getElementById(id);if(a)a.textContent=value;}
+ put("kp-t",s?fmt.format(s.total):"–");put("td-open",s?fmt.format(s.total):"–");
+ put("td-new",s?fmt.format(s.fresh.length):"–");put("td-urg",s?fmt.format(s.urgent.length):"–");
+ put("td-c",s?fmt.format(s.countries)+" "+cfg.countries:"");
+ put("td-deadline-count",s?deadlineCountText(s.breakdown,s.total,cfg.counts,loc):"");
+ put("td-t-source",s?j.updated:"");
+ put("kp-u",s?j.updated:"–");
+ function list(id,rows){
+   var ul=document.getElementById(id);if(!ul)return;ul.replaceChildren();
+   if(!s){ul.append(el("li","",cfg.status[1]));return;}
+   if(!rows.length){ul.append(el("li","",cfg.status[2]));return;}
+   rows.slice(0,6).forEach(function(r){
+     var x=r.x,li=el("li","tdf"),a=el("a","",x.title),wrap=el("div");
+     a.href=r.url;a.target="_blank";a.rel="noopener nofollow";
+     var tr=(window.WMMTenderTitles||{})[x.title]||(window.WMMTenderTitles||{})[x.title.slice(0,140)];
+     var translated=tr&&(tr[cfg.L]||tr.en);
+     if(typeof translated==="string"&&translated!==x.title){a.textContent=translated;wrap.append(a,el("small","tdo",x.title));}
+     else wrap.append(a);
+     wrap.append(el("small","",String(x.source||"")+" · "+GRDL.label(r.i,cfg.L)));
+     li.append(wrap);ul.append(li);
+   });
+ }
+ list("td-nl",s?s.fresh:[]);list("td-ul",s?s.urgent:[]);
+}
+var cs=document.querySelectorAll(".dlf .chip"), selected="all";
+function filter(k){selected=k;cs.forEach(function(c){c.classList.toggle("on",c.dataset.s===k)});Array.from(ul.children).forEach(function(li){li.hidden=k!=="all"&&!String(li.dataset.s||"").split(" ").includes(k);});}
+cs.forEach(function(c){c.addEventListener("click",function(){filter(c.dataset.s);});});
+var q=new URLSearchParams(location.search).get("s");
+if(Array.from(cs).some(function(c){return c.dataset.s===q;}))filter(q);
+fetch("https://raw.githubusercontent.com/leedukyoung74-wq/govradar-site/data/feeds/tenders.json",{cache:"no-store"})
+.then(function(r){if(!r.ok)throw Error("feed");return r.json();})
+.then(function(j){
+ var lastKey=null, timer=null;
+ function update(){
+ var now=Date.now(), snap=cfg.iso?countryTenderSnapshot(j,now,cfg.iso,cfg.limit):globalTenderSnapshot(j,now,cfg.limit);
+ var rows=snap?snap.rows:null;
+ if(rows===null){unavailable();if(cfg.iso&&globalTenderSnapshot(j,now,0)!==null)msg.textContent=cfg.scopeMissing;if(timer!==null)clearInterval(timer);return;}
+ if(cfg.iso){var count=document.getElementById("ci-t"), detail=document.getElementById("ci-deadline-count");
+   if(count)count.textContent=String(snap.total);
+   var stamp=document.getElementById("ci-t-source");if(stamp)stamp.textContent=j.updated;
+   if(detail)detail.textContent=deadlineCountText(snap.breakdown,snap.total,cfg.counts,cfg.L==="ar"?"ar-u-nu-latn":cfg.L);
+ }
+ if(!cfg.iso&&!cfg.full)homeTotals(snap,j);
+ var key=JSON.stringify(rows.map(function(r){return [r.url,r.i.ms];}));
+ if(key===lastKey)return;lastKey=key;
+ ul.replaceChildren();
+ rows.forEach(function(row){
+   var x=row.x,i=row.i,li=el("li"),dd=el("span","dd",i.date.slice(5).replace("-","/")),tt=el("span","tt");
+   li.dataset.gr="1";li.dataset.at=x.deadline_at||"";li.dataset.dl=i.date;
+   li.dataset.s=Array.isArray(x.sec)?x.sec.filter(function(s){return typeof s==="string"&&/^[-a-z0-9]+$/.test(s)}).join(" ")||"other":"other";
+   // Preparation panel consumes these values. Only expected type codes
+   // and finite numeric amounts are retained; method text is escaped by PREP_JS.
+   li.dataset.pg=["CW","GO","CS","NC"].includes(x.pg)?x.pg:"";
+   li.dataset.pm=typeof x.pm==="string"?x.pm.slice(0,80):"";
+   li.dataset.est=x.cur==="USD"&&Number.isFinite(Number(x.est))&&Number(x.est)>0?String(Number(x.est)):"";
+   var name=(x.n&&(x.n[cfg.L]||x.n.en))||x.iso;
+   var c=el(x.slug?"a":"span","",name);
+   if(x.slug)c.href="/"+cfg.L+"/"+x.slug+"/#tenders";
+   tt.append(c,el("b","",x.title));
+   var small=el("small","",String(x.buyer||"")+" · ");small.append(el("span","grl",GRDL.label(i,cfg.L)));
+   if(x.source)small.append(document.createTextNode(" · "+String(x.source)));tt.append(small);
+   var added=String(x.added||""), day=new Date(Date.now()+9*3600000).toISOString().slice(0,10);
+   var age=(Date.parse(day+"T00:00:00Z")-Date.parse(added+"T00:00:00Z"))/86400000;
+   if(/^\d{4}-\d{2}-\d{2}$/.test(added)&&Number.isFinite(age)&&age>=0&&age<=7){li.classList.add("new");dd.append(el("em","nb",cfg.new));}
+   // Unknown clock does not receive a countdown or urgent styling.
+   if(i.timed&&GRDL.days(i)<=15){li.classList.add("hot");dd.classList.add("soon");}
+   var secondary=cfg.secondaryHosts.includes(new URL(row.url).hostname.toLowerCase())||/경유|TenderMetric/.test(String(x.source||""));
+   var link=el("a","src",(secondary?cfg.secondary:cfg.external)+" ↗");link.href=row.url;link.target="_blank";link.rel="noopener nofollow";
+   li.append(dd,tt,link);
+   if(cfg.full){var watch=el("button","sv","☆");watch.type="button";watch.dataset.act="watch";watch.dataset.iso=x.iso;watch.dataset.title=x.title;watch.dataset.deadline=i.date;watch.title=cfg.watch;watch.setAttribute("aria-label",cfg.watch);li.append(watch);}
+   ul.append(li);
+ });
+ filter(selected);msg.textContent=rows.length?"":cfg.status[2];GRDL.watch(cfg.L);
+ }
+ update();
+ if(lastKey!==null)timer=setInterval(update,30000);
+ var expires=Date.parse(j.updated)+108000000;
+ function expire(){if(Date.now()>=expires){unavailable();if(timer!==null)clearInterval(timer);}else update();}
+ setTimeout(expire,Math.max(0,expires-Date.now()));
+ document.addEventListener("visibilitychange",function(){if(!document.hidden)expire();});
+}).catch(unavailable);
+})();</script>""" + (lic_note(L)+PREP_JS if full else "")
+
+
 def deadline_board(L, C, limit=None, home=False):
-    ko = L == "ko"; e = C["e"]; T = all_tenders(C["DATA"], C["BY"], C["TODAY"])
-    if limit: T = T[:limit]
-    free = set(range(12)); seen = {}
-    for i, x in enumerate(T):
-        for s in (x["sec"] or ["other"]):
-            if seen.get(s, 0) < 2: free.add(i); seen[s] = seen.get(s, 0) + 1
-    free = set(range(len(T)))
-    def lockrow(x):
-        tt = (x["te"].get("title") if not ko else None) or x["t"].get("title", "")
-        return f'''<li class="lk" data-s="{" ".join(x["sec"]) or "other"}" data-dl="{x["dl"]}"><span class="dd" data-dl="{x["dl"]}">{"회원" if ko else "Members"}</span>
-<a class="tt" href="{paylink(L, "tenders", x["iso"])}"><span class="cn">{C["flag"](x["iso"])} {e(C["nm"](x["iso"], L))}</span><b>{e(tt[:38])}…</b><small>{"발주처·마감일·원문 링크 — BUILD M1 월 49,000원부터" if ko else "Buyer, deadline and notice link — from BUILD M1 ₩49,000/mo"}</small></a>
-<a class="src" href="{paylink(L, "tenders", x["iso"])}">{"🔒 보기" if ko else "🔒 Unlock"}</a></li>'''
-    nlk = len(T) - len([i for i in range(len(T)) if i in free])
-    rows = "".join(lockrow(x) if i not in free else f'''<li class="{"new" if x.get("new") else ""}" data-s="{" ".join(x["sec"]) or "other"}" data-dl="{x["dl"]}" data-gr="1" data-at="{e(str(x["t"].get("deadline_at") or ""))}"><span class="dd" data-dl="{x["dl"]}" data-at="{e(str(x["t"].get("deadline_at") or ""))}">{x["dl"][5:].replace("-", "/")}{NB(L) if x.get("new") else ""}</span>
-<span class="tt"><a href="{C["url"](L, x["iso"])}#tenders">{C["flag"](x["iso"])} {e(C["nm"](x["iso"], L))}</a><b>{e((x["te"].get("title") if not ko else None) or x["t"].get("title", ""))}</b><small>{e((x["te"].get("buyer") if not ko else None) or x["t"].get("buyer", "") or ("발주처: 원문에서 확인" if ko else "Buyer: see notice"))} · <span class="grl"></span></small></span>
-{f'<a class="src" href="{e(x["t"]["url"])}" target="_blank" rel="noopener nofollow">{SECONDARY_LABEL.get(L, SECONDARY_LABEL["en"]) if is_secondary(x["t"]) else TENDER_DISCLOSURE.get(L, TENDER_DISCLOSURE["en"])["external"]} ↗</a>' if str(x["t"].get("url", "")).startswith("https://") else ""}<button class="sv" type="button" data-act="watch" data-iso="{x["iso"]}" data-title="{e((x["te"].get("title") if not ko else None) or x["t"].get("title", ""))}" data-deadline="{x["dl"]}" title="{SV.get(L, SV["en"])}" aria-label="{SV.get(L, SV["en"])}">☆</button></li>''' for i, x in enumerate(T))
-    chips = "" if home else (f'<div class="filters dlf"><button class="chip on" data-s="all">{"전체" if ko else "All"}</button>' + "".join(f'<button class="chip" data-s="{k}">{nk if ko else ne}</button>' for k, nk, ne, *_ in SECT) + "</div>")
-    js = "<script>" + DLJS + "</script>" + '''<script>(function(){var t=new Date();t.setHours(0,0,0,0);document.querySelectorAll(".dl .dd").forEach(function(s){var I=GRDL.info(s.dataset.at,s.dataset.dl),n=GRDL.days(I);if(I.state==="closed"){s.closest("li").remove();return}if(n==null)return;if(s.closest(".lk"))return;s.insertAdjacentHTML("beforeend","<i>D-"+(n||"day")+"</i>");if(n<=15){s.classList.add("soon");s.closest("li").classList.add("hot")}});
-var cs=document.querySelectorAll(".dlf .chip");function f(k){cs.forEach(function(c){c.classList.toggle("on",c.dataset.s===k)});document.querySelectorAll(".dl li").forEach(function(li){li.hidden=!(k==="all"||li.dataset.s.split(" ").indexOf(k)>=0)})}
-cs.forEach(function(c){c.addEventListener("click",function(){f(c.dataset.s)})});var q=new URLSearchParams(location.search).get("s");if(q&&cs.length)f(q);
-GRDL.watch(document.documentElement.lang||"en");var ul=document.querySelector(".dl[data-feed]");if(!ul)return;fetch("https://raw.githubusercontent.com/leedukyoung74-wq/govradar-site/data/feeds/tenders.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
-var L=ul.dataset.l,have={},es=function(x){return String(x||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};ul.querySelectorAll("a.src").forEach(function(a){have[a.href]=1});
-var lis=[].slice.call(ul.children),add=0,wk=new Date(t);wk.setDate(wk.getDate()-7);
-(j.items||[]).forEach(function(x){if(have[x.url])return;var I=GRDL.info(x.deadline_at,x.deadline),n=GRDL.days(I);if(!I.open||n==null)return;var nw=new Date(x.added+"T00:00:00")>=wk;
-var li=document.createElement("li");li.className=(nw?"new ":"")+(n<=15?"hot":"");li.dataset.s=(x.sec||[]).join(" ")||"other";li.dataset.dl=x.deadline;li.dataset.gr="1";li.dataset.at=x.deadline_at||"";if(x.stale){li.dataset.stale=x.last_verified_at||"-";li.classList.add("stale")}li.dataset.pg=x.pg||"";li.dataset.pm=x.pm||"";li.dataset.est=x.est&&x.cur==="USD"?x.est:"";
-li.innerHTML='<span class="dd'+(n<=15?" soon":"")+'">'+x.deadline.slice(5).replace("-","/")+(nw?'<em class="nb">'+ul.dataset.nw+'</em>':'')+"<i>D-"+(n||"day")+'</i></span><span class="tt"><a href="/'+L+'/'+x.slug+'/#tenders"><span class="fi fi-'+x.iso.toLowerCase()+'" aria-hidden="true"></span> '+es((x.n||{})[L]||(x.n||{}).en||x.iso)+'</a><b>'+es(x.title)+'</b><small>'+es(x.buyer)+' · <span class="grl">'+es(GRDL.label(I,L,x.stale?(x.last_verified_at||'-'):''))+'</span> · ⚙ '+es((L=="ko"?{"World Bank":"세계은행","EU TED":"EU 조달공보(TED)","UK Find a Tender":"영국 정부조달","DAPA (Korea)":"방위사업청 해외입찰","UK Contracts Finder":"영국 Contracts Finder","CanadaBuys":"캐나다 CanadaBuys","Prozorro (Ukraine)":"우크라이나 Prozorro","SAM.gov (US)":"미국 SAM.gov"}[x.source]:x.source)||ul.dataset.au)+'</small></span><a class="src" href="'+es(x.url)+'" target="_blank" rel="noopener nofollow">'+ul.dataset.sr+' ↗</a>';
-var at=lis.find(function(o){return o.dataset.dl&&o.dataset.dl>x.deadline});ul.insertBefore(li,at||null);add++});
-GRDL.watch(L);var on=document.querySelector(".dlf .chip.on");if(on)f(on.dataset.s);var c=document.querySelector(".dfc");if(c&&add)c.textContent=c.dataset.t.replace("{n}",add).replace("{d}",String(j.updated||"").slice(0,10))}).catch(function(){})})();</script>'''
-    leg = '<p class="dleg"><span class="lg-new">' + pt("lg_new", L) + '</span><span class="lg-hot">' + pt("lg_hot", L) + "</span></p>"
-    feed = "" if home else f' data-feed="1" data-l="{L}" data-nw="{pt("new", L)}" data-sr="{"원문" if ko else "Notice"}" data-au="{pt("auto", L)}"'
-    leg += "" if home else f'<p class="note dfc" data-t="{e(pt("autoc", L))}"></p>'
-    return f'{chips}{leg}<ul class="dl"{feed}>{rows or "<li>—</li>"}</ul>' + ("" if home else lic_note(L)) + (tier_cta(L, "tenders", "", nlk) if nlk else "") + js + ("" if home else PREP_JS)
+    # Both boards use the same current snapshot. The historical research board
+    # remains separate; never mix its static rows with this candidate list.
+    return home_deadline_board(L, limit or (6 if home else None), full=not home)
 
 
 PREP_JS = r"""<script>(function(){GRDL.watch(document.documentElement.lang||"en");var ul=document.querySelector(".dl[data-feed]");if(!ul)return;var L=ul.dataset.l,ko=L==="ko";
@@ -533,7 +723,7 @@ var W=ko?{btn:"준비할 것",type:{CW:"공사",GO:"물품",CS:"컨설팅",NC:"�
 function guess(t){t=t.toLowerCase();if(/consult|용역|진단|수립|마스터플랜|연구|조사|technical assistance|\bta\b|study|assessment|design|audit|evaluation|advisor|expert|컨설팅|자문|설계|평가|감사|전문가/.test(t))return"CS";if(/construct|rehabilit|works|road|bridge|building|civil|공사|개보수|건설|개량|도로/.test(t))return"CW";if(/supply|equipment|procure|purchase|deliver|공급|장비|구매|설치/.test(t))return"GO";return""}
 var t0=new Date();t0.setHours(0,0,0,0);
 function box(li){var tt=(li.querySelector(".tt b")||{}).textContent||"",g=li.dataset.pg||"",gs=0;if(!W.type[g]){g=guess(tt)||"GO";gs=1}
-var n=Math.round((new Date(li.dataset.dl+"T00:00:00")-t0)/864e5),est=+li.dataset.est||0,h='<div class="pp"><p><b>'+W.tl+"</b> "+W.type[g]+(li.dataset.pm?" · "+li.dataset.pm:"")+(gs?' <small>('+W.gs+")</small>":"")+"</p>";
+var n=Math.round((new Date(li.dataset.dl+"T00:00:00")-t0)/864e5),est=+li.dataset.est||0,h='<div class="pp"><p><b>'+W.tl+"</b> "+W.type[g]+(li.dataset.pm?" · "+String(li.dataset.pm).replace(/[&<>"']/g,function(ch){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]}):"")+(gs?' <small>('+W.gs+")</small>":"")+"</p>";
 h+="<p><b>"+W.sch+"</b></p><div class=\"pl\">";var any=0;W.s.forEach(function(s){if(s[0]<=n){var d=new Date(li.dataset.dl+"T00:00:00");d.setDate(d.getDate()-s[0]);h+="<div><span>D-"+s[0]+" · "+(d.getMonth()+1)+"/"+d.getDate()+"</span> "+s[1]+"</div>";any=1}});h+="</div>";if(!any||n<10)h+='<p class="pw">'+W.short+"</p>";
 h+="<p><b>"+W.docs+"</b></p><div class=\"pd\">"+W.d[g].map(function(x){return"<span>"+x+"</span>"}).join("")+"</div><p><b>"+W.jv+"</b> "+(g==="CW"||est>5e6?W.jvy:W.jvn)+"</p>";
 h+='<p class="pa"><a class="btn pri" href="/'+L+'/pricing/?p=fit#order">'+W.fit+'</a> <a class="btn" href="/'+L+'/consortium/">'+W.par+'</a> <a class="btn" href="/'+L+'/win/#steps">'+W.win+"</a></p></div>";return h}
@@ -549,7 +739,7 @@ def next_box(iso, L, C, d):
     T = [x for x in all_tenders({iso: d}, C["BY"], C["TODAY"])]
     if T:
         x = T[0]; tt = (x["te"].get("title") if not ko else None) or x["t"].get("title", "")
-        out.append((f'열린 입찰 {len(T)}건 — 가장 빠른 마감 {x["dl"]}' if ko else f'{len(T)} open tenders — next deadline {x["dl"]}', tt, "#tenders"))
+        out.append((COUNTRY_TENDER_ARCHIVE.get(L, COUNTRY_TENDER_ARCHIVE['en']), tt, '#tenders'))
     ks = G(d, "krsupport", L) or []
     if ks and isinstance(ks[0], dict):
         out.append(("쓸 수 있는 한국 지원" if ko else "Korean support you can use", f'{ks[0].get("title","")} · {ks[0].get("org","")}', "#krsupport"))
@@ -1190,7 +1380,7 @@ def cty_intel(iso, L):
     s = CI.get(L) or CI["en"]; S = _json.dumps(s, ensure_ascii=False)
     dc = DEADLINE_COUNT_LABELS.get(L, DEADLINE_COUNT_LABELS["en"]); DC = _json.dumps(dc, ensure_ascii=False)
     return f'''<section class="ci" id="tender-intel" data-iso="{iso}"><h2>{s[0]}</h2><p class="note">{s[1]}</p>
-<div class="cist"><div><b id="ci-t">–</b><span>{dc[0]}</span><small id="ci-deadline-count" aria-live="polite"></small><small>{dc[3]}</small></div><div><b id="ci-p">–</b><span>{s[3]}</span><small id="ci-pu"></small></div><div><b id="ci-a">–</b><span>{s[4]}</span><small id="ci-al"></small></div><div><b id="ci-v">–</b><span>{s[15]}</span><small id="ci-vu"></small></div></div>
+<div class="cist"><div><b id="ci-t">–</b><span>{dc[0]}</span><small id="ci-deadline-count" aria-live="polite"></small><small id="ci-t-source"></small><small>{dc[3]}</small></div><div><b id="ci-p">–</b><span>{s[3]}</span><small id="ci-pu"></small></div><div><b id="ci-a">–</b><span>{s[4]}</span><small id="ci-al"></small></div><div><b id="ci-v">–</b><span>{s[15]}</span><small id="ci-vu"></small></div></div>
 <div class="cicols"><div><h3>{s[6]}</h3><ol id="ci-pl" class="cil"></ol><p class="fine">{s[13]}</p></div><div><h3>{s[16]}</h3><ol id="ci-vl" class="cil"></ol></div><div><h3>{s[7]}</h3><ol id="ci-al2" class="cil"></ol></div></div>
 <p class="cta"><a class="btn pri" href="/{L}/win/">{s[10]}</a> <a class="btn" href="/{L}/pricing/?p=fit#order">{s[11]}</a></p><p class="fine" id="ci-src"></p>{lic_note(L)}</section>
 <style>.ci{{margin:48px 0}}.cist{{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}}.cist div{{background:var(--bg2,#f3f5f8);padding:16px;border-radius:10px}}.cist b{{display:block;font-size:30px;line-height:1.1}}.cist span{{display:block;font-size:14px}}.cist small{{display:block;font-size:13px;opacity:.75;margin-top:4px}}.cicols{{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}}.cil{{padding:0;margin:0;list-style:none}}.cil li{{padding:10px 0;border-bottom:1px solid rgba(127,127,127,.18);font-size:15px;line-height:1.45}}.cil li a{{color:inherit}}.cil li small{{display:block;opacity:.72;font-size:13px}}@media(max-width:760px){{.cist{{grid-template-columns:1fr 1fr;gap:8px}}.cist div{{padding:12px 10px}}.cist b{{font-size:22px}}.cist span{{font-size:12px}}.cicols{{grid-template-columns:1fr}}}}</style>
@@ -1199,14 +1389,15 @@ function E(x){{return String(x==null?"":x).replace(/[&<>"]/g,function(c){{return
 function U(v){{v=+v||0;return v>=1e9?"US$"+(v/1e9).toFixed(1)+"bn":v>=1e6?"US$"+(v/1e6).toFixed(1)+"M":v>0?"US$"+Math.round(v/1e3)+"k":""}}
 function $(i){{return document.getElementById(i)}}
 {_cty_fetch(iso)}.then(function(r){{if(!r.ok)throw 0;return r.json()}}).then(function(d){{
-$("ci-t").textContent=d.t.n;$("ci-deadline-count").textContent=deadlineCountText(d.t.deadline_breakdown,d.t.n,DC,"{L}"==="ar"?"ar-u-nu-latn":"{L}");$("ci-p").textContent=d.p.n;$("ci-a").textContent=d.a.n;
+// Tender totals are owned by the shared country preview, not this older summary.
+$("ci-p").textContent=d.p.n;$("ci-a").textContent=d.a.n;
 if(d.p.usd)$("ci-pu").textContent=U(d.p.usd);var v=d.v||{{n:0,usd:0,items:[]}};$("ci-v").textContent=v.n;if(v.usd)$("ci-vu").textContent=U(v.usd);
 $("ci-vl").innerHTML=v.items.length?v.items.map(function(x){{return'<li dir="auto"><a href="'+E(x.url)+'" target="_blank" rel="noopener">'+E(x.title)+'</a><small>'+U(x.usd)+(x.close&&x.close>=new Date().toISOString().slice(0,10)?" · "+S[17]+" "+E(x.close):"")+(x.sec&&x.sec.length?" · "+E(x.sec.join(", ")):"")+'</small></li>'}}).join(""):'<li>—</li>';
 if(d.a.n)$("ci-al").textContent=d.a.local+" "+S[5]+(d.a.kr?" · "+S[14]+" "+d.a.kr:"");
 $("ci-pl").innerHTML=d.p.items.length?d.p.items.map(function(x){{return'<li dir="auto"><a href="'+E(x.url)+'" target="_blank" rel="noopener">'+E(x.title)+'</a><small>'+U(x.usd)+(x.sec&&x.sec.length?" · "+E(x.sec.join(", ")):"")+'</small></li>'}}).join(""):'<li>—</li>';
 $("ci-al2").innerHTML=d.a.items.length?d.a.items.map(function(x){{return'<li dir="auto"><a href="'+E(x.url)+'" target="_blank" rel="noopener">'+E(x.title)+'</a><small>'+E(x.date)+" · "+E(x.winner)+" ("+E(x.wctry)+")"+(x.usd?" · ≈ "+U(x.usd):"")+'</small></li>'}}).join(""):'<li>—</li>';
 $("ci-src").textContent=S[12]+" "+String(d.updated).slice(0,10);
-}}).catch(function(){{sec.querySelector(".cist").remove();sec.querySelector(".cicols").remove();sec.querySelector(".note").textContent=S[9];}});}})();</script>'''
+}}).catch(function(){{["ci-p","ci-a","ci-v"].forEach(function(id){{$(id).textContent="–";}});["ci-pu","ci-al","ci-vu"].forEach(function(id){{$(id).textContent="";}});sec.querySelector(".cicols").remove();sec.querySelector(".note").textContent=S[9];}});}})();</script>'''
 
 
 # Country "at a glance" economy strip — reads data/feeds/econ.json (World Bank + exchange rates, collected daily, no AI)
@@ -1297,7 +1488,7 @@ def today_band(L):
     initial_update = (s[13] + " " + _html.escape(str(up).replace("T"," ").replace("Z"," UTC"), quote=True)) if up else ""
     hz = f'/hazards/{"" if L == "ko" else "?l=en"}'
     return f'''<section class="band td" id="today"><div class="in"><h2>{s[0]}</h2><p class="note">{s[1]}</p>
-<div class="tdk"><a href="/{L}/win/"><b id="td-new">{fm("new")}</b><span>{s[2]}</span></a><a href="/{L}/win/"><b id="td-urg">{fm("urgent")}</b><span>{s[3]}</span></a><a href="/{L}/win/"><b id="td-open">{fm("open")}</b><span>{s[4]}</span><small id="td-c"></small><small id="td-deadline-count" aria-live="polite"></small></a><a href="{hz}"><b id="td-al">{fm("alerts")}</b><span>{s[5]}</span></a></div>
+<div class="tdk"><a href="/{L}/win/"><b id="td-new">–</b><span>{s[2]}</span></a><a href="/{L}/win/"><b id="td-urg">–</b><span>{s[3]}</span></a><a href="/{L}/win/"><b id="td-open">–</b><span>{s[4]}</span><small id="td-c"></small><small id="td-deadline-count" aria-live="polite"></small><small id="td-t-source"></small></a><a href="{hz}"><b id="td-al">{fm("alerts")}</b><span>{s[5]}</span></a></div>
 <div class="tdc"><div><h3>{s[6]}</h3><ol class="cil" id="td-nl"></ol></div><div><h3>{s[7]}</h3><ol class="cil" id="td-ul"></ol></div><div><h3>{s[8]}</h3><ol class="cil" id="td-al2"></ol></div></div>
 <h3 class="tds-h">{s[9]}</h3><ul class="tds" id="td-src"></ul>{lic_note(L)}<p class="cta"><a class="btn pri" href="/{L}/win/">{s[17]} →</a></p><p class="fine" id="td-up">{initial_update}</p></div></section>
 <style>.tdk{{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 28px}}.tdk a{{display:block;background:var(--bg2,#f3f5f8);padding:18px;border-radius:12px;color:inherit;text-decoration:none;transition:transform .2s}}.tdk a:hover{{transform:translateY(-2px)}}.tdk b{{display:block;font-size:36px;line-height:1.1}}.tdk span{{display:block;font-size:14px;margin-top:4px}}.tdk small{{display:block;font-size:13px;opacity:.7}}
@@ -1317,12 +1508,12 @@ var TT={{}},OT={{ko:"원문",en:"Original",es:"Original",fr:"Original",ar:"ال�
 var HS={{ko:"과거 자료만",en:"Archive only",es:"Solo histórico",fr:"Archives uniquement",ar:"أرشيف فقط",vi:"Chỉ dữ liệu cũ",id:"Hanya arsip"}}[L]||"Archive only";
 function li(x){{var I=GRDL.info(x.dla,x.dl);if(!I.open)return"";var c=(x.n&&(x.n[L]||x.n.en))||x.iso||"";return'<li dir="auto" class="tdf" data-gr="1" data-at="'+E(x.dla)+'" data-dl="'+E(x.dl)+'">'+F_(x.iso)+'<div>'+((x.sec||[]).length&&window.ATR?'<span class="tdsec">'+x.sec.map(function(k){{return E(ATR.sec(k,L))}}).join(" · ")+'</span>':'')+(function(){{var tr=TT[x.t],tl=tr&&(tr[L]||tr.en);if(tl&&tl!==x.t)return'<a href="'+E(x.url)+'" target="_blank" rel="noopener">'+E(tl)+'</a><small class="tdo" lang="'+E(tr.src||"")+'"><i>'+OT+'</i> '+E(x.t)+'</small>';return'<a href="'+E(x.url)+'" target="_blank" rel="noopener">'+E(x.t)+'</a>'}})()+'<small>'+E(c)+" · "+E(x.src)+' · <span class="grl">'+E(GRDL.label(I,L))+'</span></small></div></li>'}}
 fetch("https://raw.githubusercontent.com/leedukyoung74-wq/govradar-site/data/feeds/today.json",{{cache:"no-store"}}).then(function(r){{if(!r.ok)throw 0;return r.json()}}).then(function(d){{if(!d||!d.n)throw 0;var stamp=Date.parse(String(d.updated||"").replace(/Z$/,":00Z"));var age=Date.now()-stamp;if(!Number.isFinite(stamp)||age< -300000||age>108000000)throw 0;return fetch("https://raw.githubusercontent.com/leedukyoung74-wq/govradar-site/data/tr/titles.json",{{cache:"no-store"}}).then(function(r){{return r.ok?r.json():{{}}}}).then(function(j){{TT=(j&&j.items)||{{}};return d}},function(){{return d}})}}).then(function(d){{return new Promise(function(ok){{window.ATR?ATR.load(function(){{ok(d)}}):ok(d)}})}}).then(function(d){{
-var n=d.n||{{}};$("td-new").textContent=F(n.new);$("td-urg").textContent=F(n.urgent);$("td-open").textContent=F(n.open);$("td-deadline-count").textContent=deadlineCountText(d.deadline_breakdown,n.open,DC,loc);$("td-c").textContent=F(n.countries)+" "+S[15];$("td-al").textContent=F(n.alerts);
-var no='<li>'+S[18]+'</li>';$("td-nl").innerHTML=(d.new||[]).map(li).join("")||no;$("td-ul").innerHTML=(d.urgent||[]).map(li).join("")||no;if(Object.keys(TT).length&&!$("td-trn")){{var q=document.createElement("p");q.id="td-trn";q.className="fine";q.textContent=TM;sec.querySelector(".tdc").after(q)}}
+var n=d.n||{{}};$("td-al").textContent=F(n.alerts);window.WMMTenderTitles=TT;
+var no='<li>'+S[18]+'</li>';if(Object.keys(TT).length&&!$("td-trn")){{var q=document.createElement("p");q.id="td-trn";q.className="fine";q.textContent=TM;sec.querySelector(".tdc").after(q)}}
 $("td-al2").innerHTML=(d.alerts||[]).map(function(a){{return'<li dir="auto" class="tdf">'+F_(SF[a.src]||SF[String(a.src).toUpperCase()]||"un")+'<div><a href="'+E(a.url)+'" target="_blank" rel="noopener" title="'+E(a.t)+'">'+E(window.ATR?ATR.t(a,L):a.t)+'</a><small>'+E(a.src)+" · "+E(a.date)+'</small></div></li>'}}).join("")||no;
 $("td-src").innerHTML=(d.src||[]).map(function(x){{var st=x.state,c=st==="SUCCESS"||st==="EMPTY_SUCCESS"?"":st==="PARTIAL"?"p":"f",w=st==="HISTORICAL_ONLY"?HS:c===""?S[10]:c==="p"?S[11]:S[12];return'<li class="'+c+'">'+F_(SF[x.name]||"un")+'<span>'+E(x.name)+'</span><b>'+w+(x.kept?" · "+F(x.kept):"")+'</b><i></i></li>'}}).join("");
 $("td-up").textContent=S[13]+" "+String(d.updated).replace("T"," ").replace("Z"," UTC");GRDL.watch(L);
-}}).catch(function(){{sec.querySelector(".tdk").remove();sec.querySelector(".tdc").remove();sec.querySelector(".note").textContent=S[14]}});}})();</script>'''
+}}).catch(function(){{$("td-al").textContent="–";$("td-al2").replaceChildren();$("td-src").replaceChildren();$("td-up").textContent="";sec.querySelector(".note").textContent=S[14]}});}})();</script>'''
 
 
 # Source credits and reuse terms shown under every tender list (registry: tools/sources/registry.json reuse_*)

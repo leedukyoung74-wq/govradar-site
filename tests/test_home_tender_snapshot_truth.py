@@ -34,9 +34,12 @@ class HomeTenderTruth(unittest.TestCase):
             with self.subTest(locale=locale):
                 self.assertEqual(text.count('k_tend="'+value+'"'),1)
         build=(ROOT/"build.py").read_text(encoding="utf8")
-        self.assertIn("t['k_tend']",build)
+        pages=(ROOT/"pages3.py").read_text(encoding="utf8")
+        self.assertIn('P3.DEADLINE_COUNT_LABELS.get(L,P3.DEADLINE_COUNT_LABELS["en"])[0]',build)
         self.assertIn('kp-u',build)
-        self.assertIn("data/feeds/today.json",build)
+        self.assertIn('put("kp-u",s?j.updated:"–")',pages)
+        self.assertIn("data/feeds/tenders.json",pages)
+        self.assertIn("globalTenderSnapshot(j,now,cfg.limit)",pages)
     def test_no_javascript_still_shows_collection_timestamp(self):
         src=(ROOT/"pages3.py").read_text(encoding="utf8")
         self.assertIn('initial_update = (s[13]',src)

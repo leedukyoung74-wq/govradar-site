@@ -460,6 +460,10 @@ def country_page(iso, L):
         body.append(f'<p class="regbar"><span>{e(tx(L,"rg_h"))}</span> ' + " ".join(f'<a class="chip" href="{url(L,x["iso"])}">{e(nm(x["iso"],L))}</a>' for x in regs_of(iso)) + '</p>')
     if not done(iso):
         body.append(f'<p class="summary">{e(tx(L,"rg_wait") if c.get("reg") else t["notyet"])}</p>')
+        # Tender feed availability is independent of research-brief completion.
+        # Use a compact counter rather than an unverified project/award panel.
+        current = f'<p class="note">{e(P3.TENDER_DISCLOSURE.get(L,P3.TENDER_DISCLOSURE["en"])["warning"])}</p>{P3.country_tender_compact(L,iso)}'
+        body.append(sec("tenders", t["tenders"], current))
     else:
         body.append(f'<p class="summary">{e(summ)}</p>')
         body.append(glance(iso, L, d, name))
@@ -489,12 +493,14 @@ def country_page(iso, L):
             return f'<a class="card locked" data-mi="{i}" data-iso="{iso}" href="{P3.paylink(L, "biz", iso)}"><h3>{e(b.get("title"))}</h3><p class="note">🔒 {ux("lockcard", L)}</p></a>'
         body.append(sec("biz", t["biz"], (f'<div class="cards">{"".join(bz(b, i) for i, b in enumerate(bzs))}</div>' + (lockbox(L, iso, len(bzs) - 1) if len(bzs) > 1 else "")) if bzs else ""))
         def td(x):
-            _dl = str(x.get("deadline") or ""); _past = bool(re.match(r"\d{4}-\d{2}-\d{2}$", _dl)) and _dl < TODAY; _new = P3._is_new(x, TODAY) and not _past
-            _hot = (not _past) and bool(re.match(r"\d{4}-\d{2}-\d{2}$", _dl)) and (datetime.date.fromisoformat(_dl) - datetime.date.fromisoformat(TODAY)).days <= 15
-            _mk = ("📁 " + P3.pt("closed", L) + " · ") if _past else ""
-            return f'<li class="{"tpast" if _past else ("thot" if _hot else "")}{" tnew" if _new else ""}">{_mk}<b>{e(x.get("title"))}</b>{P3.NB(L) if _new else ""}<span class="note"> · {e(x.get("buyer",""))}{" · "+e(t["deadline"])+" "+e(x.get("deadline")) if x.get("deadline") else ""}</span> <button class="btn xs member" data-act="watch" data-iso="{iso}" data-title="{e(x.get("title"))}" data-deadline="{e(x.get("deadline",""))}">{e(t["watch"])}</button></li>'
-        tds = sorted([x for x in (G(d, "tenders", L) or []) if x], key=_open_first)
-        body.append(sec("tenders", t["tenders"], mlock(L, iso, "tenders", [td(x) for x in tds])))
+            # Earlier research is never an active tender, even with a future date.
+            # Keep the original stored text/date without new/urgent or alert actions.
+            return f'<li><b>{e(x.get("title"))}</b><span class="note"> · {e(x.get("buyer",""))}{" · "+e(t["deadline"])+" "+e(x.get("deadline")) if x.get("deadline") else ""}</span></li>'
+        tds = sorted([x for x in (G(d, "tenders", L) or []) if isinstance(x, dict)], key=_open_first)
+        research = mlock(L, iso, "tenders", [td(x) for x in tds])
+        archive = f'<p class="note">{e(P3.COUNTRY_TENDER_ARCHIVE.get(L,P3.COUNTRY_TENDER_ARCHIVE["en"]))}</p>{research}' if research else ""
+        current = f'<p class="note">{e(P3.TENDER_DISCLOSURE.get(L,P3.TENDER_DISCLOSURE["en"])["warning"])}</p>{P3.country_tender_preview(L,iso)}'
+        body.append(sec("tenders", t["tenders"], current + archive))
         def oda(x): return f'<li><b>{e(x.get("title"))}</b><span class="note"> · {e(" · ".join(str(v) for v in [x.get("program"), x.get("stage"), x.get("amount")] if v))}</span></li>'
         body.append(sec("oda", t["oda"], mlock(L, iso, "oda", [oda(x) for x in (G(d, "oda", L) or []) if x])))
         def kw(x): return f'<li><b>{e(x.get("company"))}</b> — {e(x.get("title"))} <span class="note">{e(" · ".join(str(v) for v in [x.get("year"), x.get("value")] if v))}</span></li>'
@@ -762,7 +768,7 @@ def about_page(L):
     jl = ld({"@context": "https://schema.org", "@type": "AboutPage", "name": a["h"], "inLanguage": L, "publisher": ORG, "description": a["lede"]})
     tl = ABOUT_TOC.get(L) or ABOUT_TOC["en"]
     sec_ = sec_.replace('<div class="grb-top">', f'<div class="grb-top" id="about-top" data-toc="{tl[0]}">', 1).replace('<div class="grb-mods">', f'<div class="grb-mods" id="about-built" data-toc="{tl[1]}">', 1).replace('<div class="grb-road">', f'<div class="grb-road" id="about-road" data-toc="{tl[2]}">', 1)
-    return head(L, a["h"] + " · GOV RADAR", a["lede"][:150], f"/{L}/about/", {l: f"/{l}/about/" for l in LANGS}, jl + GB.CSS) + sec_ + foot(L)
+    return head(L, a["h"] + " · GOV RADAR", a["lede"][:150], f"/{L}/about/", {l: f"/{l}/about/" for l in LANGS}, jl + GB.CSS) + sec_ + P3.about_tender_summary(L) + foot(L)
 
 RB = {"ko": ("재난 대비센터", "지금 위험할 때 할 일, 우리 집 30·60·90일·1년 준비 계획, 물·식량·전원 계산기, 가족 대피·연락카드를 한 곳에서. 공식기관 지침 기반이며 무료입니다.", "재난 대비센터 열기"),
       "en": ("Preparedness centre", "What to do when danger strikes, a 30/60/90-day and 1-year home plan, water, food and power calculators, and a family contact card — free and based on official guidance.", "Open the preparedness centre"),
@@ -1104,11 +1110,11 @@ def home(L):
 {hsearch(L)}{purpose3(L)}
 <p class="byline"><img src="/assets/emblem.png" alt="" width="24" height="24">WORLD MAKING MEMBERS × GCSME</p></div>
 <a class="hradar" href="#map" aria-label="GOV RADAR"><span class="hp"></span><span class="hp p2"></span><img src="/assets/govradar-logo.webp" alt="GOV RADAR" width="640" height="709"><span class="hsw"></span><span class="hbl b1"></span><span class="hbl b2"></span><span class="hbl b3"></span><span class="hbl b4"></span>{"".join(f'<span class="htg t{i+1}">{x}</span>' for i, x in enumerate((["🇻🇳 정부 사업", "🇰🇪 입찰 마감 D-7", "🇸🇦 ODA", "🌐 세계은행 공고"] if L=="ko" else ["🇻🇳 Programmes", "🇰🇪 Tender D-7", "🇸🇦 Aid projects", "🌐 World Bank"])))}</a>
-<div class="kpis"><div><b>{n_done}<small>/193</small></b><span>{e(COUNTRY_SCOPE_KPI.get(L, COUNTRY_SCOPE_KPI["en"]))}</span></div><div><b id="kp-t">—</b><span>{e(t['k_tend'])}</span></div><div><b>{n_b}</b><span>{e(t['k_biz'])}</span><small>{e(BIZ_SNAPSHOT_NOTICE.get(L, BIZ_SNAPSHOT_NOTICE["en"]))}</small></div><div><b id="kp-u">—</b><span>{e(t['k_last'])}</span></div></div><script>/* live numbers from the daily no-AI refresh (data/feeds/today.json): open tenders and refresh date */fetch("https://raw.githubusercontent.com/leedukyoung74-wq/govradar-site/data/feeds/today.json",{{cache:"no-store"}}).then(function(r){{return r.ok?r.json():null}}).then(function(d){{if(!d||!d.n)return;var stamp=Date.parse(String(d.updated||""));var age=Date.now()-stamp;if(!Number.isFinite(stamp)||age< -300000||age>108000000)return;var a=document.getElementById("kp-t"),b=document.getElementById("kp-u");if(a&&Number.isInteger(d.n.open)&&d.n.open>=0)a.textContent=new Intl.NumberFormat("{L}"==="ar"?"ar-u-nu-latn":"{L}").format(d.n.open);var u=new Date(String(d.updated||""));if(b&&!isNaN(u)){{var k=new Date(u.getTime()+9*3600e3);b.textContent=(k.getUTCMonth()+1)+"/"+k.getUTCDate()}}}}).catch(function(){{}})</script>
+<div class="kpis"><div><b>{n_done}<small>/193</small></b><span>{e(COUNTRY_SCOPE_KPI.get(L, COUNTRY_SCOPE_KPI["en"]))}</span></div><div><b id="kp-t">—</b><span>{e(P3.DEADLINE_COUNT_LABELS.get(L,P3.DEADLINE_COUNT_LABELS["en"])[0])}</span></div><div><b>{n_b}</b><span>{e(t['k_biz'])}</span><small>{e(BIZ_SNAPSHOT_NOTICE.get(L, BIZ_SNAPSHOT_NOTICE["en"]))}</small></div><div><b id="kp-u">—</b><span>{e(t['k_last'])}</span></div></div>
 </div></section>
 {ticker(L)}
 {P3.today_band(L)}
-<section class="band alt" id="deadlines"><div class="in"><h2>{"마감이 다가오는 입찰" if L=="ko" else "Tenders closing soon"}</h2><p class="note">{"원문 공고 기준 · 분야별로 보려면 입찰·마감 보드로" if L=="ko" else "Dates from the original notices · filter by field on the tender board"}</p>{P3.deadline_board(L, C3(), limit=6, home=True)}<p class="cta"><a class="btn" href="/{L}/mdb/#past">{P3.pt("all", L)}</a></p><p class="cta"><a class="btn pri" href="/{L}/mdb/#deadlines">{"입찰·마감 보드 전체 보기" if L=="ko" else "Open the full tender board"}</a> <button class="btn" data-auth="signup">{e(t['cta_join'])}</button></p></div></section>
+<section class="band alt" id="deadlines"><div class="in"><h2>{e(P3.TENDER_DISCLOSURE.get(L, P3.TENDER_DISCLOSURE["en"])["heading"])}</h2><p class="note">{e(P3.TENDER_DISCLOSURE.get(L, P3.TENDER_DISCLOSURE["en"])["warning"])}</p>{P3.deadline_board(L, C3(), limit=6, home=True)}<p class="cta"><a class="btn" href="/{L}/mdb/#past">{P3.pt("all", L)}</a></p><p class="cta"><a class="btn pri" href="/{L}/mdb/#deadlines">{"입찰·마감 보드 전체 보기" if L=="ko" else "Open the full tender board"}</a> <button class="btn" data-auth="signup">{e(t['cta_join'])}</button></p></div></section>
 {WIN.win_band(L, C3())}
 <section class="band" id="board"><div class="in"><h2>{e(t['board_h'])}</h2><p class="note">{e(t['board_p'])}</p><div class="board">{board}</div></div></section>
 {sample_band(L)}
