@@ -1,0 +1,62 @@
+{
+  "schema": "wmm.research_evidence.v1",
+  "iso": "LA",
+  "status": "HOLD_SOURCE_READBACK_REQUIRED",
+  "eligible_for_import": false,
+  "baseline": {
+    "commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+    "blob": "bd6b2d355670dfb92fcf9afe61d7854824158cd6",
+    "updated": "2026-10-30"
+  },
+  "research_date": "2026-12-16",
+  "direct_source_readback": false,
+  "independent_review": false,
+  "leader_rechecked": false,
+  "risk_rechecked": false,
+  "scope": "EVIDENCE_AND_MULTILINGUAL_SUMMARY_ONLY_NOT_COMPLETE_COUNTRY_UPDATE",
+  "sources": [
+    {
+      "published": "2026-11-24",
+      "url": "https://kpl.gov.la/EN/detail.aspx?id=111939",
+      "title": "November Cabinet XEV and infrastructure priorities",
+      "fact_ko": "11월 23일 내각은 2026~2035 전기·신에너지차 계획 초안을 원칙 승인하고 철도·도로 사업 추진 및 자금조달 검토를 지시했다.",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    },
+    {
+      "published": "2026-10-21",
+      "url": "https://investlaos.gov.la/investment-promotion-and-management-committee-office-and-klicea-host-second-lao-korea-investment-and-business-promotion-forum-to-expand-investment-opportunities/",
+      "title": "Second Lao–Korea investment and business forum",
+      "fact_ko": "10월 20일 포럼에서 청정에너지·농업·산업 및 중소기업 협력이 논의됐고 7개 MOU 교환이 발표됐다. 계약 수주로 간주하지 않는다.",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    }
+  ],
+  "summary": {
+    "ko": "11월 내각은 전기·신에너지차 10개년 계획 초안을 원칙 승인하고 지역 교통망 추진을 지시했다. 10월 한국·라오스 포럼에서는 청정에너지와 중소기업 협력을 논의했다. 개별 발주 및 계약은 미확인이다.",
+    "en": "The November Cabinet approved in principle a draft ten-year electric and new-energy vehicle plan and directed progress on transport links. The October Lao–Korea forum discussed clean energy and SME cooperation. Individual tenders and awards are unverified.",
+    "es": "El gabinete aprobó en principio un borrador de plan decenal de vehículos eléctricos y de nuevas energías en noviembre e impulsó conexiones de transporte. El foro Laos–Corea de octubre trató energía limpia y pymes. No se verificaron licitaciones ni adjudicaciones.",
+    "fr": "En novembre, le gouvernement a approuvé en principe un projet décennal pour les véhicules électriques et à énergies nouvelles et demandé des progrès dans les transports. Le forum Laos–Corée d’octobre a traité des PME et de l’énergie propre. Aucun marché n’est vérifié.",
+    "ar": "وافق مجلس الوزراء في نوفمبر من حيث المبدأ على مشروع خطة عشرية للمركبات الكهربائية والطاقة الجديدة ووجّه بتطوير النقل. وناقش منتدى لاوس وكوريا في أكتوبر الطاقة النظيفة والشركات الصغيرة. لم تتحقق المناقصات أو العقود.",
+    "vi": "Nội các tháng 11 chấp thuận về nguyên tắc dự thảo kế hoạch 10 năm về xe điện và năng lượng mới, đồng thời thúc đẩy kết nối giao thông. Diễn đàn Lào–Hàn tháng 10 bàn về năng lượng sạch và SME. Chưa xác minh gói thầu.",
+    "id": "Kabinet November menyetujui secara prinsip rancangan sepuluh tahun kendaraan listrik dan energi baru serta mendorong konektivitas transportasi. Forum Laos–Korea Oktober membahas energi bersih dan UKM. Tender dan kontrak belum diverifikasi."
+  },
+  "opportunity_hypotheses": [
+    {
+      "title_ko": "전기차 충전설비 및 배터리 관리 요구사항 조사",
+      "basis": "https://kpl.gov.la/EN/detail.aspx?id=111939",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    },
+    {
+      "title_ko": "철도·도로 민간투자 사업 공고 추적",
+      "basis": "https://kpl.gov.la/EN/detail.aspx?id=111939",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    },
+    {
+      "title_ko": "한국·라오스 청정에너지 기업 매칭 검토",
+      "basis": "https://investlaos.gov.la/investment-promotion-and-management-committee-office-and-klicea-host-second-lao-korea-investment-and-business-promotion-forum-to-expand-investment-opportunities/",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    }
+  ],
+  "tenders": []
+}
