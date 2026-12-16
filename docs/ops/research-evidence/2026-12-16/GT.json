@@ -1,0 +1,57 @@
+{
+  "schema": "wmm.research_evidence.v1",
+  "iso": "GT",
+  "status": "HOLD_SOURCE_READBACK_REQUIRED",
+  "eligible_for_import": false,
+  "baseline": {
+    "commit": "9e5e692ae33418082b434eac016375a6a402d1fe",
+    "blob": "a374d0a17efdf4af5c057e57724f7c9df2b8cd7c",
+    "updated": "2026-11-07"
+  },
+  "research_date": "2026-12-16",
+  "direct_source_readback": false,
+  "independent_review": false,
+  "leader_rechecked": false,
+  "risk_rechecked": false,
+  "scope": "EVIDENCE_AND_MULTILINGUAL_SUMMARY_ONLY_NOT_COMPLETE_COUNTRY_UPDATE",
+  "sources": [
+    {
+      "published": "2026-12-11",
+      "url": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099121126060041218",
+      "title": "Natural gas sector development P516567 procurement plan",
+      "fact_ko": "천연가스 부문 개발지원 조달계획 색인.",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    },
+    {
+      "published": "2026-12-04",
+      "url": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099120426185510683",
+      "title": "Rural infrastructure and mobility P178573 procurement plan",
+      "fact_ko": "농촌 인프라 및 이동성 사업 조달계획 색인.",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    }
+  ],
+  "summary": {
+    "ko": "세계은행은 12월 11일 천연가스 개발지원 및 12월 4일 농촌 인프라 사업 조달계획을 색인에 등록했다. 개별 입찰 및 자격은 미확인이다.",
+    "en": "World Bank indexed procurement plans for natural gas sector support on 11 December and rural infrastructure on 4 December. Individual tenders and eligibility remain unverified.",
+    "es": "El Banco Mundial registra planes de contratación del sector de gas natural del 11 de diciembre e infraestructura rural del 4 de diciembre. Licitaciones y requisitos no verificados.",
+    "fr": "La Banque mondiale répertorie les plans de passation du gaz naturel du 11 décembre et des infrastructures rurales du 4 décembre. Marchés et éligibilité non vérifiés.",
+    "ar": "تدرج وثائق البنك الدولي خطط مشتريات لدعم الغاز الطبيعي في 11 ديسمبر والبنية التحتية الريفية في 4 ديسمبر. لم تتحقق المناقصات والأهلية.",
+    "vi": "Ngân hàng Thế giới ghi kế hoạch mua sắm hỗ trợ khí tự nhiên ngày 11 tháng 12 và hạ tầng nông thôn ngày 4 tháng 12. Chưa xác minh gói thầu và điều kiện.",
+    "id": "Bank Dunia mencatat rencana pengadaan dukungan gas alam 11 Desember dan infrastruktur pedesaan 4 Desember. Tender dan kelayakan belum diverifikasi."
+  },
+  "opportunity_hypotheses": [
+    {
+      "title_ko": "에너지 인프라 후속 공개 조달 추적",
+      "basis": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099121126060041218",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    },
+    {
+      "title_ko": "농촌 교통·인프라 기업 협력 조사",
+      "basis": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099120426185510683",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    }
+  ],
+  "tenders": []
+}
