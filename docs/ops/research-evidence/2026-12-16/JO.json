@@ -1,7 +1,7 @@
 {
   "schema": "wmm.research_evidence.v1",
   "iso": "JO",
-  "status": "HOLD_SOURCE_READBACK_REQUIRED",
+  "status": "HOLD_PARTIAL_READBACK_AND_COUNTRY_QA_REQUIRED",
   "eligible_for_import": false,
   "baseline": {
     "commit": "26464fd68388751fef23e7bb4023f660812dd1b3",
@@ -20,8 +20,17 @@
       "url": "https://www.petra.gov.jo/openforum/index.php/en/news/jordan-launches-15-billion-plus-investment-program-for-national-water-carrier",
       "title": "Jordan Launches $1.5 Billion-Plus Investment Program for National Water Carrier",
       "fact_ko": "국가 송수사업 대비 수도망 및 폐수 재이용 투자 프로그램 USD1.5bn 초과 규모 발표. 개별 공고 미확인.",
-      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
-      "direct_readback": false
+      "evidence": "DIRECT_BODY_MARKERS_MATCHED_SEMANTIC_REVIEW_PENDING",
+      "direct_readback": true,
+      "direct_probe": {
+        "run_id": 49750869738,
+        "sha256": "14cc4ed5fc7db08318dee83981212c713e1244529b219d529965b1be1dd67bab",
+        "markers": {
+          "1.5 billion": true,
+          "national water carrier": true
+        },
+        "semantic_review_required": true
+      }
     }
   ],
   "summary": {
@@ -45,5 +54,22 @@
       "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
     }
   ],
-  "tenders": []
+  "tenders": [],
+  "latest_source_probe": {
+    "run_id": 49750869738,
+    "results": [
+      {
+        "final_url": "https://www.petra.gov.jo/openforum/index.php/en/news/jordan-launches-15-billion-plus-investment-program-for-national-water-carrier",
+        "http": 200,
+        "id": "JO_0",
+        "markers": {
+          "1.5 billion": true,
+          "national water carrier": true
+        },
+        "match": true,
+        "sha256": "14cc4ed5fc7db08318dee83981212c713e1244529b219d529965b1be1dd67bab",
+        "url": "https://www.petra.gov.jo/openforum/index.php/en/news/jordan-launches-15-billion-plus-investment-program-for-national-water-carrier"
+      }
+    ]
+  }
 }
