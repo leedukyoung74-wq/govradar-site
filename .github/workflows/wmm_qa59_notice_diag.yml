@@ -1,0 +1,50 @@
+name: QA59 notice field diagnostics
+on:
+  push:
+    branches: ['qa59-notice-diagnostic-20261216']
+    paths: ['.github/workflows/wmm_qa59_notice_diag.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: c3ccb8d36b669356a8273fe51d171ece8fc1429d
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ab2b22a36ffd7fa820a1aa2e0892749ebbd6f20a
+          path: state-data
+          persist-credentials: false
+      - name: Bounded exact ID field inspection
+        run: |
+          python3 - <<'PY'
+          import datetime,json,sys,urllib.error
+          from pathlib import Path
+          sys.path.insert(0,'tools')
+          import wb_alternate_review as wb, source_health as sh, source_health_state as st
+          state=st.read_committed(Path('state-data'))['report']
+          now=datetime.datetime.now(sh.UTC)
+          reg=json.loads(Path('tools/sources/registry.json').read_text())
+          assert not sh.host_defer_until(state['sources'],wb.PRIMARY,now)
+          assert 'INT-WB-NOTICES' in {p[0] for p in sh.approved_pilot(reg)}
+          for ident in ('OP00487224','OP00487223','OP00487221'):
+              try:
+                  obj,meta=wb.get(wb.PRIMARY,{'format':'json','rows':5,'os':0,'qterm':ident,'fl':'*'})
+                  rows=obj.get('procnotices')
+                  exact=[r for r in rows if r.get('id')==ident] if isinstance(rows,list) and len(rows)<=5 else []
+                  d={'id':ident,'exact':len(exact),'meta':meta}
+                  if len(exact)==1:
+                      r=exact[0]
+                      keys=('notice_type','notice_status','procurement_method_code','submission_date','noticedate','submission_deadline_date','submission_deadline_time','project_id')
+                      d['fields']={k:r.get(k) for k in keys}
+                      d['other_date_fields']={k:v for k,v in r.items() if ('deadline' in k.lower() or 'closing' in k.lower()) and isinstance(v,(str,int,type(None))) and len(str(v))<=100}
+                  print('QA59_DIAG '+json.dumps(d,sort_keys=True))
+              except urllib.error.HTTPError as e:
+                  print('QA59_STOP '+json.dumps({'http':e.code}));break
+              except Exception as e:
+                  print('QA59_STOP '+type(e).__name__);break
+          PY
