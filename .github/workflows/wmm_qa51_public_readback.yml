@@ -20,7 +20,7 @@ jobs:
           import json, urllib.request, hashlib
           from pathlib import Path
           expected=Path('public/sources/catalog.json').read_bytes()
-          req=urllib.request.Request('https://radar.wmm-hoa.com/sources/catalog.json',headers={'User-Agent':'WMM-SiteQA/1.0','Cache-Control':'no-cache'})
+          req=urllib.request.Request('https://radar.wmm-hoa.com/sources/catalog.json?wmm_qa=26464fd6',headers={'User-Agent':'WMM-SiteQA/1.0','Cache-Control':'no-cache'})
           with urllib.request.urlopen(req,timeout=20) as r:
               raw=r.read(1000000);d=json.loads(raw)
               result={'http':r.status,'rows':len(d['rows']),'places':len(d['places']),'exact_bytes':raw==expected,'sha256':hashlib.sha256(raw).hexdigest(),'new_rows':[x[0] for x in d['rows'][-5:]]}
