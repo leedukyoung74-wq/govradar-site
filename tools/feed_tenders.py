@@ -289,7 +289,15 @@ def main():
         for x in got:   # seen in today's official search = verified now
             x["last_verified_at"] = stamp; x["verify"] = "search"
         budget = [base_cap + int(index >= len(sources) - extra_cap), _clock.monotonic() + 120 / len(sources)]
-        extra, cc = carry(nm_, got, state, prev, now, stamp, VS.official_record, budget)
+        # Do not resurrect an observed terminal FTS event from the prior
+        # snapshot via carry. Retain the observed IDs in source evidence.
+        carry_prev = prev
+        if nm_ == "UK Find a Tender":
+            terminal_ids = set(FM.stat(nm_).get("observed_terminal_ids", []))
+            carry_prev = {url: x for url, x in prev.items()
+                          if not (x.get("source") == nm_ and x.get("sid") in terminal_ids)}
+            FM.stat(nm_)["prior_terminal_held"] = len(prev) - len(carry_prev)
+        extra, cc = carry(nm_, got, state, carry_prev, now, stamp, VS.official_record, budget)
         got = got + extra
         groups.append((nm_, got)); FM.stat(nm_)["state"] = state; FM.stat(nm_).update(cc)
         FM.stat(nm_)["carried_from_yesterday"] = cc["carried_verified"] + cc["carried_stale"]
