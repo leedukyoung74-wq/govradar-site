@@ -80,6 +80,11 @@ def validate_report(report):
             raise ValueError("invalid sample fingerprint")
         if row["status"] == "RATE_LIMIT_DEFERRED" and not row.get("defer_until"):
             raise ValueError("missing defer deadline")
+        evidence = [row.get(k) for k in ("last_shape_match_at", "last_good_sha256", "last_good_content_changed_at")]
+        if any(evidence) and not all(evidence):
+            raise ValueError("incomplete prior success evidence")
+        if row.get("last_good_content_changed_at") and clock(row["last_good_content_changed_at"]) > clock(row["last_shape_match_at"]):
+            raise ValueError("content changed after last success")
         if row["status"] == "API_SHAPE_MATCH":
             if row.get("http") != 200 or not row.get("last_good_sha256") or not row.get("last_shape_match_at") or row["attempts"] < 1:
                 raise ValueError("inconsistent shape success")
@@ -150,6 +155,10 @@ def check_transition(current, candidate):
         if old.get("defer_until") and clock(old["defer_until"]) > clock(candidate["report"]["generated_at"]):
             if new["attempts"] != 0 or new.get("defer_until") != old["defer_until"]:
                 raise ValueError("active defer window was lost")
+        if new["status"] != "API_SHAPE_MATCH":
+            for key in ("last_shape_match_at", "last_good_sha256", "last_good_content_changed_at"):
+                if new.get(key) != old.get(key):
+                    raise ValueError("failure or skip modified prior success evidence")
         for key in ("last_shape_match_at", "last_good_content_changed_at"):
             if old.get(key) and (not new.get(key) or clock(new[key]) < clock(old[key])):
                 raise ValueError("prior success evidence regressed")
