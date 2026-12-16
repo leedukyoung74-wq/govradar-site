@@ -546,6 +546,29 @@ COUNTRY_TENDER_ARCHIVE = {
     "id": "Catatan riset terdahulu · status terkini belum diverifikasi",
 }
 
+def about_tender_summary(L):
+    labels = DEADLINE_COUNT_LABELS.get(L,DEADLINE_COUNT_LABELS["en"])
+    status = HOME_TENDER_STATUS.get(L,HOME_TENDER_STATUS["en"])
+    cfg = _json.dumps({"L":L,"labels":labels,"status":status,"countries":TD.get(L,TD["en"])[15]},ensure_ascii=False)
+    return f'<section class="band" id="about-tender-summary"><div class="in"><h2>{labels[0]}</h2><p class="note">{labels[3]}</p><p><b id="abt-t">–</b> <span id="abt-c"></span></p><p id="abt-split" aria-live="polite"></p><p class="fine" id="abt-stamp"></p><p class="note" role="status" id="abt-status">{status[0]}</p></div></section>' + "<script>"+DLJS+"</script><script>"+HOME_TENDER_JS+"</script><script>"+DEADLINE_COUNT_JS+"</script><script>(function(){var cfg="+cfg+";"+r"""
+function put(id,v){document.getElementById(id).textContent=v;}
+function clear(){put("abt-t","–");put("abt-c","");put("abt-split","");put("abt-stamp","");put("abt-status",cfg.status[1]);}
+fetch("https://raw.githubusercontent.com/leedukyoung74-wq/govradar-site/data/feeds/tenders.json",{cache:"no-store"})
+.then(function(r){if(!r.ok)throw Error("feed");return r.json();}).then(function(j){
+ var timer=null;
+ function update(){
+   var s=globalTenderSnapshot(j,Date.now(),0);
+   if(!s){clear();if(timer!==null)clearInterval(timer);return false;}
+   var loc=cfg.L==="ar"?"ar-u-nu-latn":cfg.L,f=new Intl.NumberFormat(loc);
+   put("abt-t",f.format(s.total));put("abt-c",f.format(s.countries)+" "+cfg.countries);
+   put("abt-split",deadlineCountText(s.breakdown,s.total,cfg.labels,loc));put("abt-stamp",j.updated);put("abt-status","");return true;
+ }
+ if(update())timer=setInterval(update,30000);
+ document.addEventListener("visibilitychange",function(){if(!document.hidden)update();});
+}).catch(clear);
+})();</script>"""
+
+
 def country_tender_preview(L, iso):
     if not re.fullmatch(r"[A-Z]{2}(?:-[A-Z0-9]+)?", iso):
         raise ValueError("invalid country page code")
