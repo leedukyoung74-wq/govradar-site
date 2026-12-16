@@ -1,0 +1,29 @@
+name: WMM QA41 atomic inbox regression (review only)
+on:
+  push:
+    branches: ['qa41-inbox-atomic-probe-20261216']
+    paths:
+      - '.github/workflows/wmm_qa41_atomic_probe.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 82813e1cf427cce8c9d08b21aa96d89b34a5972f
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Offline regression tests only
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s tests -p 'test_inbox_check.py' -v
+          python3 -m unittest discover -s tests -p 'test_inbox_quality_gate.py' -v
+          python3 -m unittest discover -s tests -p 'test_country_overlay_recovery.py' -v
+          python3 -m unittest discover -s tests -p 'test_pinned_translation.py' -v
+          python3 -m unittest discover -s tests -p 'test_country_overlay_transaction.py' -v
+          echo 'QA41 REVIEW ONLY: no provider requests, import, publishing or production mutation'
