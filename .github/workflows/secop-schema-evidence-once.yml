@@ -1,0 +1,19 @@
+name: SECOP schema evidence (ONE SHOT, NO PUBLISH)
+on:
+  pull_request:
+    types: [opened]
+    paths:
+      - 'tools/secop_schema_evidence_once.py'
+permissions:
+  contents: read
+jobs:
+  secop-evidence:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'qa/secop-schema-evidence-once-20261217'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Metadata and projected sample (max two requests)
+        run: python3 tools/secop_schema_evidence_once.py
