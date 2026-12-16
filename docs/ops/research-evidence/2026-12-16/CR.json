@@ -1,0 +1,71 @@
+{
+  "schema": "wmm.research_evidence.v1",
+  "iso": "CR",
+  "status": "HOLD_SOURCE_READBACK_REQUIRED",
+  "eligible_for_import": false,
+  "baseline": {
+    "commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+    "blob": "6df5ca9d04763c3d588a347f9a511a03912d5926",
+    "updated": "2026-11-07"
+  },
+  "research_date": "2026-12-16",
+  "direct_source_readback": false,
+  "independent_review": false,
+  "leader_rechecked": false,
+  "risk_rechecked": false,
+  "scope": "EVIDENCE_AND_MULTILINGUAL_SUMMARY_ONLY_NOT_COMPLETE_COUNTRY_UPDATE",
+  "sources": [
+    {
+      "published": "2026-11-23",
+      "url": "https://procomer.com/costa-rica-acumula-19-621-millones-en-exportaciones-de-bienes-a-octubre-y-crecen-un-3-respecto-al-2025/",
+      "title": "Costa Rica goods exports through October",
+      "fact_ko": "1~10월 상품 수출 USD19.621bn, 전년 동기 대비 3% 증가 발표.",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    },
+    {
+      "published": "2026-12-04",
+      "url": "https://procomer.com/en/costa-rica-centro-regional-innovacion-agroalimentaria/",
+      "title": "AgriFoodTech 2026 event",
+      "fact_ko": "12월 4일 PROCOMER와 IICA 농식품 혁신 행사 개최. 날짜는 행사일이며 기사 발행일은 별도 확인 필요.",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false,
+      "date_type": "EVENT_DATE_PUBLICATION_UNVERIFIED"
+    },
+    {
+      "published": "2026-11-10",
+      "url": "https://procomer.com/johnson-johnson-medtech-planta-manufactura-costa-rica/",
+      "title": "Johnson & Johnson MedTech manufacturing plant",
+      "fact_ko": "11월 9일 제조시설 개소, 11월 10일 발표. 신규 공급계약 아님.",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    }
+  ],
+  "summary": {
+    "ko": "11월 23일 PROCOMER는 상품 수출 196억2100만 달러와 전년 대비 3% 증가를 발표했다. 12월 4일 농식품 혁신 행사가 개최됐고 11월 9일 의료기기 제조시설이 개소했다. 개별 사업 계약은 미확인이다.",
+    "en": "PROCOMER reported goods exports of USD19.621 billion, up 3%, on 23 November. An agrifood innovation event took place on 4 December and a medical-device manufacturing plant opened on 9 November. Individual contracts are unverified.",
+    "es": "PROCOMER informó el 23 de noviembre de exportaciones de bienes de 19.621 millones USD, un 3% más. El 4 de diciembre se celebró un evento agroalimentario y el 9 de noviembre abrió una planta médica. Contratos no verificados.",
+    "fr": "PROCOMER a annoncé le 23 novembre des exportations de biens de 19,621 milliards USD, en hausse de 3 %. Un événement agroalimentaire a eu lieu le 4 décembre et une usine médicale a ouvert le 9 novembre. Contrats non vérifiés.",
+    "ar": "أعلنت PROCOMER في 23 نوفمبر صادرات سلع بقيمة 19.621 مليار دولار بزيادة 3%. وعُقد حدث للابتكار الزراعي الغذائي في 4 ديسمبر وافتُتح مصنع أجهزة طبية في 9 نوفمبر. لم تتحقق العقود الفردية.",
+    "vi": "PROCOMER ngày 23 tháng 11 công bố xuất khẩu hàng hóa đạt 19,621 tỷ USD, tăng 3%. Sự kiện đổi mới nông thực phẩm diễn ra ngày 4 tháng 12 và nhà máy thiết bị y tế mở cửa ngày 9 tháng 11. Chưa xác minh hợp đồng.",
+    "id": "PROCOMER pada 23 November melaporkan ekspor barang USD19,621 miliar, naik 3%. Acara inovasi pangan berlangsung 4 Desember dan pabrik perangkat medis dibuka 9 November. Kontrak belum diverifikasi."
+  },
+  "opportunity_hypotheses": [
+    {
+      "title_ko": "수출기업 협력 수요 조사",
+      "basis": "https://procomer.com/costa-rica-acumula-19-621-millones-en-exportaciones-de-bienes-a-octubre-y-crecen-un-3-respecto-al-2025/",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    },
+    {
+      "title_ko": "농식품 기술 매칭 검토",
+      "basis": "https://procomer.com/en/costa-rica-centro-regional-innovacion-agroalimentaria/",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    },
+    {
+      "title_ko": "의료기기 민간 공급망 조건 조사",
+      "basis": "https://procomer.com/johnson-johnson-medtech-planta-manufactura-costa-rica/",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    }
+  ],
+  "tenders": []
+}
