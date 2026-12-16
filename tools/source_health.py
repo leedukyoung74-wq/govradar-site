@@ -309,6 +309,8 @@ def run(catalog, registry, previous, now, network=False, transport=fetch, sleep=
             sources[source_id] = {**old, "id": source_id, "url": spec[1],
                                   "status": "POLICY_HOLD" if spec not in approved else "OFFLINE_NOT_CHECKED",
                                   "attempts": 0, "semantic_verified": False, "publication_approved": False}
+            sources[source_id].pop("cooldown_origin", None)
+            sources[source_id].pop("cooldown_observed_at", None)
         else:
             # Include both prior committed rows and current-run responses. A 429
             # from the first endpoint stops the next endpoint on the same host.
