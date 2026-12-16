@@ -1,0 +1,62 @@
+{
+  "schema": "wmm.research_evidence.v1",
+  "iso": "UG",
+  "status": "HOLD_SOURCE_READBACK_REQUIRED",
+  "eligible_for_import": false,
+  "baseline": {
+    "commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+    "blob": "48658db021a6ddaab568a5ab63d8d00fcdcc0885",
+    "updated": "2026-10-30"
+  },
+  "research_date": "2026-12-16",
+  "direct_source_readback": false,
+  "independent_review": false,
+  "leader_rechecked": false,
+  "risk_rechecked": false,
+  "scope": "EVIDENCE_AND_MULTILINGUAL_SUMMARY_ONLY_NOT_COMPLETE_COUNTRY_UPDATE",
+  "sources": [
+    {
+      "published": "2026-11-26",
+      "url": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099112526220084570",
+      "title": "Uganda PIM Plus P511206 procurement plan",
+      "fact_ko": "공공투자 및 자산관리 개선사업 조달계획 문서 색인 등록.",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    },
+    {
+      "published": "2026-11-10",
+      "url": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099111026115035684",
+      "title": "Integrated Water Management and Development P163782 procurement plan",
+      "fact_ko": "통합 수자원 관리 및 개발사업 조달계획 문서 색인 등록.",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    }
+  ],
+  "summary": {
+    "ko": "세계은행은 11월 26일 공공투자·자산관리 개선사업, 11월 10일 통합 수자원 관리사업 조달계획을 등록했다. 개별 입찰 조건 및 현재 접수 여부는 미확인이다.",
+    "en": "World Bank indexed records list a public investment and asset management procurement plan on 26 November and a water management procurement plan on 10 November. Individual tender terms and intake remain unverified.",
+    "es": "El Banco Mundial registra planes de contratación de inversión pública y gestión de activos del 26 de noviembre y gestión hídrica del 10 de noviembre. No se verificaron licitaciones individuales.",
+    "fr": "La Banque mondiale répertorie des plans de passation pour les investissements publics et actifs du 26 novembre et la gestion de l’eau du 10 novembre. Les marchés individuels restent à vérifier.",
+    "ar": "تدرج وثائق البنك الدولي خطط مشتريات للاستثمار العام وإدارة الأصول في 26 نوفمبر وإدارة المياه في 10 نوفمبر. لم تتحقق شروط المناقصات الفردية.",
+    "vi": "Hồ sơ Ngân hàng Thế giới ghi kế hoạch mua sắm quản lý đầu tư công và tài sản ngày 26 tháng 11 và quản lý nước ngày 10 tháng 11. Chưa xác minh từng gói thầu.",
+    "id": "Bank Dunia mencatat rencana pengadaan investasi publik dan pengelolaan aset pada 26 November serta pengelolaan air pada 10 November. Tender individual belum diverifikasi."
+  },
+  "opportunity_hypotheses": [
+    {
+      "title_ko": "공공자산관리 디지털 솔루션 수요 조사",
+      "basis": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099112526220084570",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    },
+    {
+      "title_ko": "수자원 관리 기술 조달 추적",
+      "basis": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099111026115035684",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    },
+    {
+      "title_ko": "수자원 인프라 엔지니어링 파트너 조사",
+      "basis": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099111026115035684",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    }
+  ],
+  "tenders": []
+}
