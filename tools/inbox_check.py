@@ -41,10 +41,46 @@ def reach(url, timeout=12):
         return None
 
 
+def explicit_review_hold(obj):
+    """Negative evidence metadata must never be lost in a wrapper.
+    Absence is legacy/unknown, not affirmative semantic verification.
+    """
+    if not isinstance(obj, dict):
+        return True
+    status = obj.get("status", "")
+    if not isinstance(status, str) or status.upper().startswith(("HOLD", "REVIEW_ONLY", "BLOCKED")):
+        return True
+    if obj.get("schema") == "wmm.research_evidence.v1":
+        return True
+    if any(obj.get(k) is False for k in ("eligible_for_import", "direct_source_readback",
+                                        "direct_readback", "independent_review",
+                                        "leader_rechecked", "risk_rechecked")):
+        return True
+    if (obj.get("publication_date_unverified") is True
+            or obj.get("date_type") == "EVENT_DATE_PUBLICATION_UNVERIFIED"
+            or obj.get("semantic_review_required") is True
+            or obj.get("source_conflicts")):
+        return True
+    evidence = obj.get("evidence", "")
+    if isinstance(evidence, str) and (evidence.endswith("SEARCH_EXTRACT_ONLY")
+                                       or "SEMANTIC_REVIEW_PENDING" in evidence):
+        return True
+    probe = obj.get("direct_probe")
+    if isinstance(probe, dict) and probe.get("semantic_review_required") is True:
+        return True
+    return False
+
+
 def check_country(iso, v, tr, net=True):
     if not isinstance(v, dict):
         return ["국가 항목은 객체여야 함"]
     why = []
+    if explicit_review_hold(v) or ("review" in v and explicit_review_hold(v["review"])):
+        why.append("REVIEW_HOLD_NOT_ELIGIBLE_FOR_IMPORT")
+    for item in v.get("sources", []) if isinstance(v.get("sources"), list) else []:
+        if not isinstance(item, dict) or explicit_review_hold(item):
+            why.append("SOURCE_EVIDENCE_HOLD_NOT_ELIGIBLE_FOR_IMPORT")
+            break
     if not ISO.match(iso):
         why.append("ISO 코드 형식 아님")
     for k in REQ:
@@ -377,12 +413,7 @@ def run(inbox, out, net=True, now=None):
             review = j.get("review", {})
             if not isinstance(review, dict):
                 raise ValueError("invalid review metadata")
-            status = j.get("status", "")
-            if (not isinstance(status, str) or status.startswith(("HOLD", "REVIEW_ONLY"))
-                    or j.get("eligible_for_import") is False
-                    or review.get("eligible_for_import") is False
-                    or review.get("direct_source_readback") is False
-                    or j.get("direct_source_readback") is False):
+            if explicit_review_hold(j) or explicit_review_hold(review):
                 raise ValueError("REVIEW_HOLD_NOT_ELIGIBLE_FOR_IMPORT")
             C, tr = j["countries"], j.get("tr", {})
             if not isinstance(C, dict) or not isinstance(tr, dict):
