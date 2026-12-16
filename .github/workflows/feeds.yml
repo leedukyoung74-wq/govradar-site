@@ -101,6 +101,9 @@ jobs:
       - name: Reconcile 193 countries and 23 regions against registered source gaps (offline)
         if: inputs.task == 'sources'
         run: python tools/world_source_coverage_audit.py --root . --output review-evidence
+      - name: Common source health inventory and bounded approved API pilot
+        if: inputs.task == 'sources'
+        run: python tools/source_health.py --probe --output review-evidence/source-health.json
       - name: Weekly source registry check
         if: inputs.task == 'sources'
         run: python tools/probe_sources.py data_branch/feeds/sources_registry.json
@@ -186,6 +189,7 @@ jobs:
             data_branch/feeds/sources_registry.json
             review-evidence/world-source-coverage.json
             review-evidence/world-source-gap-queue.csv
+            review-evidence/source-health.json
             ${{ runner.temp }}/wmm_optional_collectors.json
           if-no-files-found: ignore
           retention-days: 30
