@@ -29,6 +29,16 @@ class IdentityTest(unittest.TestCase):
         self.assertEqual(r["exact_identity_count"],1)
         self.assertEqual(r["exact_field_count"],0)
         self.assertEqual(r["targets"][0]["current_open_status"],"UNKNOWN")
+    def test_missing_fields_do_not_hide_other_conflicts(self):
+        diagnostics=ir.field_diagnostics({**P,"project_id":"P654321","submission_deadline_date":None},A)
+        self.assertEqual(diagnostics["project_id"],"CONFLICT")
+        self.assertEqual(diagnostics["deadline"],"MISSING_PRIMARY")
+        self.assertEqual(diagnostics["published"],"MATCH")
+        t=Mock(side_effect=self.fixture()+[({"procnotices":[{**P,"project_id":"P654321","submission_deadline_date":None}]},META)])
+        row=ir.reconcile(report(),registry(),NOW,t)["targets"][0]
+        self.assertTrue(row["has_field_conflict"])
+        self.assertEqual(row["comparison"]["exact_field_matches"],0)
+
     def test_max_five_requests(self):
         rows=[{**A,"url":A["url"].replace("00000009",f"{i:08}")} for i in range(1,6)]
         t=Mock(side_effect=self.fixture(rows)+[({"procnotices":[]},META)]*3)
