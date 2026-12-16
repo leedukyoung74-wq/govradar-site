@@ -1,0 +1,47 @@
+{
+  "schema": "wmm.research_evidence.v1",
+  "iso": "HR",
+  "status": "HOLD_SOURCE_READBACK_REQUIRED",
+  "eligible_for_import": false,
+  "baseline": {
+    "commit": "26464fd68388751fef23e7bb4023f660812dd1b3",
+    "blob": "1bc1a7f17c9473627f8607abb5de8afa60d66661",
+    "updated": "2026-11-07"
+  },
+  "research_date": "2026-12-16",
+  "direct_source_readback": false,
+  "independent_review": false,
+  "leader_rechecked": false,
+  "risk_rechecked": false,
+  "scope": "EVIDENCE_AND_MULTILINGUAL_SUMMARY_ONLY_NOT_COMPLETE_COUNTRY_UPDATE",
+  "sources": [
+    {
+      "published": null,
+      "event_date": "2026-12-01",
+      "date_type": "ANNOUNCED_CALL_START_PUBLICATION_UNVERIFIED",
+      "publication_date_unverified": true,
+      "url": "https://investcroatia.gov.hr/en/eureka-programme/",
+      "title": "Announcement of the Opening of a Call under the Eureka Programme",
+      "fact_ko": "12월 1일 공모 발표 예정, 프로젝트당 최대 EUR200000 비상환 지원. 실제 접수·자격 미확인.",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    }
+  ],
+  "summary": {
+    "ko": "투자진흥기관은 12월 1일 Eureka 공모 발표 예정과 프로젝트당 최대 20만 유로 지원을 안내했다. 현재 접수 및 참여 자격은 미확인이다.",
+    "en": "Invest Croatia announced a planned 1 December Eureka call with up to EUR200,000 per project. Actual intake and eligibility remain unverified.",
+    "es": "Invest Croatia anunció una convocatoria Eureka prevista para el 1 de diciembre, hasta 200.000 EUR por proyecto. Admisión y elegibilidad sin verificar.",
+    "fr": "Invest Croatia a annoncé un appel Eureka prévu le 1er décembre, jusqu’à 200 000 EUR par projet. Admission et éligibilité non vérifiées.",
+    "ar": "أعلنت وكالة الاستثمار عن دعوة يوريكا مقررة في 1 ديسمبر بحد أقصى 200 ألف يورو للمشروع. لم يتم التحقق من التسجيل والأهلية.",
+    "vi": "Invest Croatia thông báo dự kiến mở Eureka ngày 1/12, tối đa 200.000 EUR mỗi dự án. Chưa xác minh tiếp nhận và điều kiện.",
+    "id": "Invest Croatia mengumumkan rencana panggilan Eureka 1 Desember hingga EUR200.000 per proyek. Penerimaan dan kelayakan belum terverifikasi."
+  },
+  "opportunity_hypotheses": [
+    {
+      "title_ko": "국제 공동 연구개발 지원 자격 조사",
+      "basis": "https://investcroatia.gov.hr/en/eureka-programme/",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    }
+  ],
+  "tenders": []
+}
