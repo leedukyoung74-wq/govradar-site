@@ -66,5 +66,17 @@
       "deadline": "2026-12-18T23:00:00+01:00",
       "basis": "https://mdia.gov.mt/services/growthlab/"
     }
-  ]
+  ],
+  "latest_source_probe": {
+    "run_id": 49750869738,
+    "results": [
+      {
+        "error": "HTTPError",
+        "http": 403,
+        "id": "MT",
+        "match": false,
+        "url": "https://mdia.gov.mt/services/growthlab/"
+      }
+    ]
+  }
 }
