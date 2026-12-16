@@ -1,0 +1,77 @@
+{
+  "schema": "wmm.wb_notice_policy_evidence.v1",
+  "as_of": "2026-12-16",
+  "run_id": 49759377117,
+  "job_id": 153290163921,
+  "rows": [
+    {
+      "exact": 1,
+      "fields": {
+        "notice_status": "Published",
+        "notice_type": "Contract Award",
+        "noticedate": "13-Dec-2026",
+        "procurement_method_code": "CQS",
+        "project_id": "P508806",
+        "submission_date": "2026-12-13T00:00:00Z",
+        "submission_deadline_date": null,
+        "submission_deadline_time": null
+      },
+      "id": "OP00487224",
+      "meta": {
+        "bytes": 3915,
+        "content_type": "text/plain",
+        "http": 200,
+        "sha256": "1a23a9c973905eeda3aad4650fc978b36e7c2baaf7711cae7c7b517e9aac20ec"
+      },
+      "other_date_fields": {}
+    },
+    {
+      "exact": 1,
+      "fields": {
+        "notice_status": "Published",
+        "notice_type": "Contract Award",
+        "noticedate": "13-Dec-2026",
+        "procurement_method_code": "RFQ",
+        "project_id": "P166693",
+        "submission_date": "2026-12-13T00:00:00Z",
+        "submission_deadline_date": null,
+        "submission_deadline_time": null
+      },
+      "id": "OP00487223",
+      "meta": {
+        "bytes": 3842,
+        "content_type": "text/plain",
+        "http": 200,
+        "sha256": "fa530cb803b2707e66bd94afcafd317ce4f740e355a16f91d22af9d8762e5908"
+      },
+      "other_date_fields": {}
+    },
+    {
+      "exact": 1,
+      "fields": {
+        "notice_status": "Published",
+        "notice_type": "Invitation for Bids",
+        "noticedate": "13-Dec-2026",
+        "procurement_method_code": "RFB",
+        "project_id": "P169930",
+        "submission_date": "2026-12-13T00:00:00Z",
+        "submission_deadline_date": "2027-01-13T00:00:00Z",
+        "submission_deadline_time": "15:00"
+      },
+      "id": "OP00487221",
+      "meta": {
+        "bytes": 8757,
+        "content_type": "text/plain",
+        "http": 200,
+        "sha256": "29f7fda822376dcd914355780e687ccf5de562bbd6c1ba0a9e5e170a823a7b58"
+      },
+      "other_date_fields": {
+        "submission_deadline_date": "2027-01-13T00:00:00Z",
+        "submission_deadline_time": "15:00"
+      }
+    }
+  ],
+  "production_policy_pr": 517,
+  "regression_run": 49759796605,
+  "conclusion": "Two missing-deadline records are Contract Award; the third is a solicitation with a date and local time without zone. No alternative ingestion authorized; exact ID and type guards are independent production fixes."
+}
