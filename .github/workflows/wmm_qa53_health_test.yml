@@ -1,4 +1,4 @@
-name: QA53 bounded API content diagnostics
+name: QA53 final common source health regression and integration
 on:
   push:
     branches: ['qa53-health-test-20261216']
@@ -8,37 +8,30 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 3011488431446caf9d2d52cfa35d5b6edaaabfd3
+          ref: 740deb77ed8a3020a09d554d1139088d4d59aba4
           persist-credentials: false
-      - name: Diagnose response media type and schema without logging content
+      - name: Regression and actual existing weekly workflow command
         run: |
+          set -e
+          python3 -m unittest discover -s tests -p 'test_source_health.py' -v
+          python3 -m unittest discover -s tests -p 'test_inbox_check.py' -v
+          python3 tools/source_health.py --output "$RUNNER_TEMP/source-health-offline.json"
+          python3 tools/source_health.py --probe --output review-evidence/source-health.json
           python3 - <<'PY'
-          import json,sys
-          sys.path.insert(0,'tools')
-          import source_health as sh
-          reg=json.loads(sh.ROOT.joinpath('tools/sources/registry.json').read_text())
-          for sid,url,key,kind in sh.approved_pilot(reg):
-              d={'id':sid,'http':None,'shape_match':False}
-              try:
-                  code,ctype,body=sh.fetch(url)
-                  d.update(http=code,content_type=ctype,bytes=len(body))
-                  if len(body)<=sh.MAX_BYTES:
-                      try:
-                          obj=json.loads(body)
-                          d['json_root']=type(obj).__name__
-                          if isinstance(obj,dict):
-                              v=obj.get(key)
-                              d['expected_key_present']=key in obj
-                              d['expected_value_type']=type(v).__name__
-                              d['count']=len(v) if isinstance(v,(dict,list)) else None
-                              d['shape_match']=isinstance(v,kind) and bool(v) and all(isinstance(x,dict) for x in (v.values() if isinstance(v,dict) else v))
-                      except (ValueError,UnicodeError):
-                          d['json_parse']='failed'
-              except Exception as e:
-                  d['error_type']=type(e).__name__
-              print('QA53_DIAG '+json.dumps(d,sort_keys=True))
+          import json,pathlib
+          d=json.loads(pathlib.Path('review-evidence/source-health.json').read_text())
+          assert d['inventory']['directory_rows']==2151 and d['inventory']['places']==216
+          assert d['approved_pilot_count']==2 and not d['publication_approved']
+          for r in d['sources'].values():
+              assert not r['semantic_verified'] and not r['publication_approved'] and r['attempts']<=2
+          w=pathlib.Path('.github/workflows/feeds.yml').read_text()
+          assert w.count("run: python tools/source_health.py --probe --output review-evidence/source-health.json")==1
+          assert "if: inputs.task == 'sources'\n        run: python tools/source_health.py" in w
+          assert "            review-evidence/source-health.json" in w
+          print('QA53_FINAL '+json.dumps(d,ensure_ascii=False))
+          assert all(r['status']=='API_SHAPE_MATCH' for r in d['sources'].values()),"pilot not recovered"
           PY
