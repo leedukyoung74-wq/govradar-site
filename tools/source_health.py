@@ -13,6 +13,7 @@ import json
 import os
 import pathlib
 import socket
+import ssl
 import tempfile
 import time
 import urllib.error
@@ -175,7 +176,12 @@ def probe(spec, previous, now, transport=fetch, sleep=time.sleep):
             if len(body) > MAX_BYTES:
                 row["status"] = "BODY_LIMIT"
                 break
-            if "application/json" not in ctype.lower():
+            row["content_type"] = ctype[:120]
+            media = ctype.split(";", 1)[0].strip().lower()
+            # QA53: these two exact approved WB APIs demonstrably return JSON as text/plain.
+            # Do not extend this exception to arbitrary hosts or HTML.
+            allowed_media = {"application/json", "text/plain"} if spec in PILOT else {"application/json"}
+            if media not in allowed_media:
                 row["status"] = "CONTENT_TYPE_MISMATCH"
                 break
             data = json.loads(body)
@@ -198,7 +204,7 @@ def probe(spec, previous, now, transport=fetch, sleep=time.sleep):
             break
         except urllib.error.HTTPError as e:
             row["http"] = e.code
-            if e.code == 429:
+            if e.code == 429 or (e.code == 503 and e.headers and e.headers.get("Retry-After")):
                 # No immediate retry. If Retry-After is absent/malformed, defer 24 hours.
                 from email.utils import parsedate_to_datetime
                 until = now + dt.timedelta(days=1)
@@ -225,7 +231,15 @@ def probe(spec, previous, now, transport=fetch, sleep=time.sleep):
                 row["status"] = "REDIRECT_REVIEW_REQUIRED"
                 break
             row["status"] = "TRANSIENT_HTTP" if e.code in (408, 500, 502, 503, 504) else "HTTP_ERROR"
-        except (TimeoutError, ConnectionError, urllib.error.URLError):
+        except urllib.error.URLError as e:
+            if isinstance(e.reason, ssl.SSLCertVerificationError):
+                row["status"] = "TLS_VERIFICATION_FAILED"
+                break
+            row["status"] = "TRANSIENT_NETWORK"
+        except ssl.SSLError:
+            row["status"] = "TLS_VERIFICATION_FAILED"
+            break
+        except (TimeoutError, ConnectionError, socket.gaierror):
             row["status"] = "TRANSIENT_NETWORK"
         except (ValueError, TypeError, UnicodeError, RecursionError):
             row["status"] = "INVALID_RESPONSE_OR_POLICY"
