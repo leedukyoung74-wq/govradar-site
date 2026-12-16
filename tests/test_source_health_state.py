@@ -70,7 +70,7 @@ class StateTest(unittest.TestCase):
         b = self.clone("b")
         t = Mock(side_effect=good)
         two = self.prepare(b, NOW+dt.timedelta(hours=2), t)
-        t.assert_called_once_with(sh.PILOT[1][1])
+        t.assert_not_called()
         row = two["report"]["sources"][sh.PILOT[0][0]]
         prior = one["report"]["sources"][sh.PILOT[0][0]]
         self.assertEqual(row["attempts"],0)
@@ -78,6 +78,38 @@ class StateTest(unittest.TestCase):
         self.assertEqual(row["defer_until"],prior["defer_until"])
         self.assertEqual(row["last_good_sha256"],prior["last_good_sha256"])
         self.assertEqual(state.publish(b,two),"PERSISTED")
+
+    def test_persisted_host_defer_rejects_forged_sibling_request(self):
+        def limited(url):
+            raise urllib.error.HTTPError(url,429,"",{"Retry-After":"172800"},None)
+        first = self.prepare(self.a,NOW+dt.timedelta(hours=1),limited)
+        self.assertEqual(state.publish(self.a,first),"PERSISTED")
+        b=self.clone("b")
+        next_state=self.prepare(b,NOW+dt.timedelta(hours=2),Mock(side_effect=AssertionError("no request")))
+        altered=copy.deepcopy(next_state["report"])
+        sibling=altered["sources"][sh.PILOT[1][0]]
+        sibling["attempts"]=1
+        with self.assertRaisesRegex(ValueError,"host defer"):
+            state.check_transition(first,state.envelope(altered,first["sha256"]))
+
+    def test_daily_http_cooldown_persists_across_fresh_checkout(self):
+        import source_host_guard as guard
+        from unittest.mock import patch
+        file=self.root/"daily.json"
+        observed=NOW+dt.timedelta(hours=1)
+        with patch.dict(guard.os.environ,{"WMM_SOURCE_STATE_REPO":str(self.a),"WMM_SOURCE_RUN_COOLDOWN":str(file)}):
+            guard.observe_http_error(sh.PILOT[0][1],urllib.error.HTTPError(sh.PILOT[0][1],429,"",{"Retry-After":"172800"},None),observed)
+        self.assertEqual(guard.persist_local(self.a,file,observed+dt.timedelta(seconds=1)),"PERSISTED")
+        b=self.clone("b")
+        current=state.read_committed(b)
+        for sid,row in current["report"]["sources"].items():
+            self.assertEqual(row["cooldown_origin"],"DAILY_HTTP_ERROR")
+            self.assertEqual(row["last_good_sha256"],self.seed["report"]["sources"][sid]["last_good_sha256"])
+            self.assertEqual(row["checked_at"],self.seed["report"]["sources"][sid]["checked_at"])
+            self.assertEqual(row["attempts"],0)
+        t=Mock(side_effect=AssertionError("no network"))
+        self.prepare(b,observed+dt.timedelta(hours=1),t)
+        t.assert_not_called()
 
     def test_preserves_concurrent_unrelated_commit_and_primary_checkout(self):
         candidate = self.prepare(self.a,NOW+dt.timedelta(hours=1))

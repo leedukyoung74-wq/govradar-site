@@ -73,6 +73,35 @@ class SourceHealthTest(unittest.TestCase):
         self.assertEqual(later["attempts"], 0)
         t.assert_not_called()
 
+    def test_host_rate_limit_stops_second_api_in_same_run(self):
+        t=Mock(side_effect=urllib.error.HTTPError(SPEC[1],429,"",{"Retry-After":"172800"},None))
+        r=sh.run(catalog(),registry(),{},NOW,True,t,Mock())
+        t.assert_called_once_with(SPEC[1])
+        first,second=[r["sources"][p[0]] for p in sh.PILOT]
+        self.assertEqual(first["defer_until"],second["defer_until"])
+        self.assertEqual(second["attempts"],0)
+        self.assertIsNone(second["checked_at"])
+        t.reset_mock()
+        sh.run(catalog(),registry(),r,NOW+dt.timedelta(hours=1),True,t,Mock())
+        t.assert_not_called()
+
+    def test_second_api_limit_blocks_first_on_next_run_until_expiry(self):
+        t=Mock(side_effect=[GOOD,urllib.error.HTTPError(sh.PILOT[1][1],429,"",{"Retry-After":"86400"},None)])
+        r=sh.run(catalog(),registry(),{},NOW,True,t,Mock())
+        self.assertEqual(r["sources"][SPEC[0]]["status"],"API_SHAPE_MATCH")
+        t.reset_mock()
+        q=sh.run(catalog(),registry(),r,NOW+dt.timedelta(hours=1),True,t,Mock())
+        t.assert_not_called()
+        self.assertEqual(q["sources"][SPEC[0]]["last_good_sha256"],r["sources"][SPEC[0]]["last_good_sha256"])
+        t=Mock(side_effect=[GOOD,(200,"text/plain",b'{"projects":{"x":{"id":"1"}}}')])
+        sh.run(catalog(),registry(),q,NOW+dt.timedelta(days=2),True,t,Mock())
+        self.assertEqual(t.call_count,2)
+
+    def test_unrelated_host_not_deferred(self):
+        rows={SPEC[0]:{"url":SPEC[1],"defer_until":sh.stamp(NOW+dt.timedelta(days=1))}}
+        self.assertIsNone(sh.host_defer_until(rows,"https://www.worldbank.org/",NOW))
+        self.assertIsNotNone(sh.host_defer_until(rows,sh.PILOT[1][1],NOW))
+
     def test_retry_only_transient(self):
         t = Mock(side_effect=[TimeoutError(), GOOD])
         delay = Mock()

@@ -42,8 +42,15 @@ jobs:
       - name: Collect tenders (keys are optional; sources without a key are SKIPPED)
         if: inputs.task == 'daily'
         run: python tools/feed_tenders.py
-        env: { DAPA_KEY: "${{ secrets.DAPA_KEY }}", SAM_KEY: "${{ secrets.SAM_KEY }}" }
+        env:
+          DAPA_KEY: "${{ secrets.DAPA_KEY }}"
+          SAM_KEY: "${{ secrets.SAM_KEY }}"
+          WMM_SOURCE_STATE_REPO: "${{ github.workspace }}/data_branch"
+          WMM_SOURCE_RUN_COOLDOWN: "${{ runner.temp }}/wmm-wb-cooldown.json"
       - if: inputs.task == 'daily'
+        env:
+          WMM_SOURCE_STATE_REPO: "${{ github.workspace }}/data_branch"
+          WMM_SOURCE_RUN_COOLDOWN: "${{ runner.temp }}/wmm-wb-cooldown.json"
         run: |
           if python3 tools/feed_intel.py; then
             printf 'feed_intel\tPASS\n' >> "$RUNNER_TEMP/wmm_optional_collectors.tsv"
@@ -107,7 +114,7 @@ jobs:
         run: python tools/source_health_state.py prepare data_branch --output review-evidence/source-health.json --candidate review-evidence/source-health-state.json
       - name: Weekly source registry check
         if: inputs.task == 'sources'
-        run: python tools/probe_sources.py data_branch/feeds/sources_registry.json
+        run: python tools/probe_sources.py data_branch/feeds/sources_registry.json --health-report review-evidence/source-health.json
       # Time may pass while numerous public sources are collected. Remove ONLY
       # notices that have actually closed, then rebuild country/home counters.
       # This preserves original source timestamps and still uses the strict gate.
@@ -179,6 +186,9 @@ jobs:
       - name: Persist validated source health state without overwriting other feeds
         if: ${{ always() && inputs.task == 'sources' && !inputs.dry_run && steps.source_health_prepare.outcome == 'success' }}
         run: python tools/source_health_state.py persist data_branch --candidate review-evidence/source-health-state.json
+      - name: Persist observed World Bank daily cooldown
+        if: ${{ always() && inputs.task == 'daily' && !inputs.dry_run }}
+        run: python3 tools/source_host_guard.py data_branch --cooldown "$RUNNER_TEMP/wmm-wb-cooldown.json"
       - name: Keep the outputs of this run
         if: always()
         uses: actions/upload-artifact@v4
@@ -195,6 +205,7 @@ jobs:
             review-evidence/world-source-gap-queue.csv
             review-evidence/source-health.json
             review-evidence/source-health-state.json
+            ${{ runner.temp }}/wmm-wb-cooldown.json
             ${{ runner.temp }}/wmm_optional_collectors.json
           if-no-files-found: ignore
           retention-days: 30

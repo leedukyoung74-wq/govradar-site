@@ -31,6 +31,7 @@ ROW_KEYS = {
     "id", "url", "checked_at", "attempts", "http", "status", "last_shape_match_at",
     "last_good_sha256", "last_good_content_changed_at", "semantic_verified",
     "publication_approved", "defer_until", "content_type", "sample_count", "sample_changed",
+    "cooldown_origin", "cooldown_observed_at",
 }
 
 
@@ -85,6 +86,12 @@ def validate_report(report):
             raise ValueError("incomplete prior success evidence")
         if row.get("last_good_content_changed_at") and clock(row["last_good_content_changed_at"]) > clock(row["last_shape_match_at"]):
             raise ValueError("content changed after last success")
+        if "cooldown_origin" in row or "cooldown_observed_at" in row:
+            if (row.get("cooldown_origin") != "DAILY_HTTP_ERROR" or row["status"] != "RATE_LIMIT_DEFERRED"
+                    or row["attempts"] != 0 or not row.get("cooldown_observed_at")
+                    or clock(row["cooldown_observed_at"]) > generated
+                    or clock(row["defer_until"]) < clock(row["cooldown_observed_at"]) + dt.timedelta(days=1)):
+                raise ValueError("invalid daily cooldown evidence")
         if row["status"] == "API_SHAPE_MATCH":
             if row.get("http") != 200 or not row.get("last_good_sha256") or not row.get("last_shape_match_at") or row["attempts"] < 1:
                 raise ValueError("inconsistent shape success")
@@ -152,8 +159,13 @@ def check_transition(current, candidate):
         raise ValueError("non-monotonic report")
     for sid, old in current["report"]["sources"].items():
         new = candidate["report"]["sources"][sid]
-        if old.get("defer_until") and clock(old["defer_until"]) > clock(candidate["report"]["generated_at"]):
-            if new["attempts"] != 0 or new.get("defer_until") != old["defer_until"]:
+        when = clock(candidate["report"]["generated_at"])
+        until = sh.host_defer_until(current["report"]["sources"], old["url"], when)
+        if until and candidate["report"]["network_enabled"] and new["status"] != "POLICY_HOLD":
+            if new["attempts"] != 0 or not new.get("defer_until") or clock(new["defer_until"]) < clock(until):
+                raise ValueError("active host defer window was lost")
+        if old.get("defer_until") and clock(old["defer_until"]) > when:
+            if new["attempts"] != 0 or not new.get("defer_until") or clock(new["defer_until"]) < clock(old["defer_until"]):
                 raise ValueError("active defer window was lost")
         if new["status"] != "API_SHAPE_MATCH":
             for key in ("last_shape_match_at", "last_good_sha256", "last_good_content_changed_at"):
