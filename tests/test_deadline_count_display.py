@@ -25,7 +25,13 @@ class DeadlineCountDisplayTests(unittest.TestCase):
                 for label in labels[1:3]:
                     self.assertIn(label,country)
                     self.assertIn(label,home)
-                self.assertIn("deadlineCountText(d.t.deadline_breakdown,d.t.n",country)
+                preview=P.country_tender_preview(lang,"GB")
+                self.assertNotIn('$("ci-t").textContent=d.t.n',country)
+                self.assertIn("deadlineCountText(snap.breakdown,snap.total",preview)
+                self.assertIn("count.textContent=String(snap.total)",preview)
+                self.assertIn("countryTenderSnapshot(j,now,cfg.iso,cfg.limit)",preview)
+                self.assertIn('count.textContent="–"',preview)
+                self.assertIn("setInterval(update,30000)",preview)
                 self.assertIn("deadlineCountText(d.deadline_breakdown,n.open",home)
 
     @unittest.skipUnless(shutil.which("node"),"Node.js required")
