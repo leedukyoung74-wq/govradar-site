@@ -14,11 +14,14 @@ def http(url, data=None, ctype=None, browser=False):
     h = dict(BROWSER if browser else UA)
     if ctype: h["Content-Type"] = ctype
     req = urllib.request.Request(url, data=data, headers=h)
+    import source_host_guard as guard
     try:
+        guard.before_request(url)
         with urllib.request.urlopen(req, timeout=60) as r:
             TRACE.append({"url": url, "status": r.status, "type": (r.headers.get("Content-Type") or "").split(";")[0]})
             return r.status, r.read().decode("utf8", "replace")
     except urllib.error.HTTPError as ex:
+        guard.observe_http_error(url, ex)
         TRACE.append({"url": url, "status": ex.code, "type": (ex.headers.get("Content-Type") or "").split(";")[0] if ex.headers else ""}); return ex.code, ""
     except Exception as ex:
         TRACE.append({"url": url, "status": type(ex).__name__, "type": ""}); return type(ex).__name__, ""
@@ -57,14 +60,30 @@ def official_record(x):
         if not rec["ok"]: rec["why"] = "no title or deadline in the official answer"
         return rec
     if s == "World Bank":
-        code, b = http("https://search.worldbank.org/api/v2/procnotices?format=json&id=" + urllib.parse.quote(sid))
-        try: r = (json.loads(b or "{}").get("procnotices") or [{}])[0]
-        except Exception: r = {}
-        if not r: rec["why"] = f"HTTP {code}, no notice"; return rec
-        st = "cancellation" if "cancel" in str(r.get("notice_type", "")).lower() else r.get("notice_status")
-        # the World Bank gives a local time ("17:00") without a time zone: keep the date only, never guess the zone
-        return fill(r.get("id"), r.get("bid_description") or r.get("project_name"), str(r.get("submission_deadline_date") or "")[:10], st,
-                    r.get("contact_organization") or r.get("project_name"))
+        import wb_notice_policy as policy
+        if not isinstance(sid,str) or not policy.OP.fullmatch(sid):
+            rec["why"] = "invalid World Bank notice id"; return rec
+        code, b = http("https://search.worldbank.org/api/v2/procnotices?" + urllib.parse.urlencode({"format":"json","qterm":sid,"rows":20,"os":0}))
+        if code != 200:
+            rec["why"] = "rate limited (429)" if code == 429 else f"HTTP {code}, no notice"; return rec
+        try: r = policy.exact_record(json.loads(b),sid)
+        except (ValueError,TypeError): r = None
+        if r is None: rec["why"] = "exact notice id missing or ambiguous"; return rec
+        checked = policy.check(r)
+        title = r.get("bid_description") or r.get("project_name")
+        buyer = r.get("contact_organization") or r.get("project_name")
+        if checked["reason"] == "cancelled-notice" or checked["kind"] == "AWARD":
+            # A uniquely identified terminal record does not need a deadline.
+            terminal = "cancellation" if checked["reason"] == "cancelled-notice" else "complete"
+            fill(sid,title,checked["deadline"],terminal,buyer)
+            rec["ok"] = bool(title)
+            rec["why"] = "" if title else "terminal record missing title"
+            return rec
+        if checked["reason"]:
+            rec.update(id=sid,title=title,buyer=buyer,status_raw=r.get("notice_status"),why=checked["reason"])
+            return rec
+        # No timezone supplied for local clock time; never infer an exact instant.
+        return fill(sid,title,checked["deadline"],r.get("notice_status"),buyer)
     if s == "EU TED":
         body = json.dumps({"query": f"publication-number={sid}", "fields": ["notice-title", "buyer-name", "deadline-receipt-tender-date-lot",
                            "deadline-receipt-tender-time-lot", "notice-type"], "limit": 1}).encode()
