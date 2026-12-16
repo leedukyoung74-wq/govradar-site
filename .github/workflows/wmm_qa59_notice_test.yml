@@ -1,0 +1,43 @@
+name: QA59 production notice policy regression
+on:
+  push:
+    branches: ['qa59-production-notice-test-20261216']
+    paths: ['.github/workflows/wmm_qa59_notice_test.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: faae97869073eb841c4c448b713589c76e9bfd64
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ab2b22a36ffd7fa820a1aa2e0892749ebbd6f20a
+          path: prior-data
+          persist-credentials: false
+      - name: Targeted regressions and existing publication preservation
+        run: |
+          set -e
+          python3 -m unittest discover -s tests -p 'test_wb_notice_policy.py' -v
+          python3 -m unittest discover -s tests -p 'test_source_*.py' -v
+          python3 -m unittest discover -s tests -p 'test_inbox_check.py' -v
+          python3 -m unittest discover -s tests -p 'test_*tender*.py' -v
+          python3 - <<'PY'
+          import sys,json,pathlib,collections
+          sys.path.insert(0,'tools')
+          import wb_notice_policy as p
+          rows=[r for r in json.loads(pathlib.Path('prior-data/feeds/tenders.json').read_text())['items'] if r['source']=='World Bank']
+          counts=collections.Counter(r['type'] for r in rows)
+          assert len(rows)==336
+          assert all(p.kind(r['type'])=='SOLICITATION' for r in rows)
+          assert all(p.OP.fullmatch(r['sid']) for r in rows)
+          w=pathlib.Path('.github/workflows/feeds.yml').read_text()
+          assert w.count('WMM_SOURCE_STATE_REPO:')==3
+          assert w.count('WMM_SOURCE_RUN_COOLDOWN:')==3
+          print('QA59_EXISTING_TYPES '+json.dumps(dict(counts)))
+          print('QA59_WORKFLOW_GUARD_PASS')
+          PY
