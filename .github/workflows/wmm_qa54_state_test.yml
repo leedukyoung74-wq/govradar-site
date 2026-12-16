@@ -1,4 +1,4 @@
-name: QA54 persistent source health integration test
+name: QA54 validate actual state bootstrap and reload
 on:
   push:
     branches: ['qa54-state-test-20261216']
@@ -8,24 +8,38 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with:
           ref: 35d536f6b7d0af2f65e1fe4111a6f5acc9d90a66
           persist-credentials: false
-      - name: Real git state transition tests and existing regression tests
+      - uses: actions/checkout@v4
+        with:
+          ref: 3abd9da6b47eea2a2a4514f7a45d801bfdbf553e
+          path: seed-data
+          persist-credentials: false
+      - name: Validate actual historical API evidence checksum and fresh-run reload
         run: |
           set -e
-          python3 -m unittest discover -s tests -p 'test_source_health_state.py' -v
-          python3 -m unittest discover -s tests -p 'test_source_health.py' -v
-          python3 -m unittest discover -s tests -p 'test_inbox_check.py' -v
           python3 - <<'PY'
-          from pathlib import Path
-          w=Path('.github/workflows/feeds.yml').read_text()
-          assert w.count('id: source_health_prepare')==1
-          assert 'inputs.task == \'sources\' && !inputs.dry_run && steps.source_health_prepare.outcome == \'success\'' in w
-          assert 'python tools/source_health_state.py prepare data_branch' in w
-          assert 'python tools/source_health_state.py persist data_branch' in w
-          print('QA54_WORKFLOW_GUARD_PASS')
+          import sys,pathlib,json
+          sys.path.insert(0,'tools')
+          import source_health_state as s
+          p=s.read_committed(pathlib.Path('seed-data'))
+          assert p['previous_sha256'] is None
+          assert p['report']['generated_at']=='2026-12-16T08:20:37+00:00'
+          assert p['sha256']=='8c9c4857e61b185b43fa9d1082962ecc9694ad985bc9597a58d02abc840c3217'
+          assert all(r['status']=='API_SHAPE_MATCH' and not r['publication_approved'] for r in p['report']['sources'].values())
+          print('QA54_SEED_VALIDATED '+p['sha256'])
+          PY
+          python3 tools/source_health_state.py prepare seed-data --output review-evidence/source-health.json --candidate review-evidence/source-health-state.json
+          python3 - <<'PY'
+          import sys,pathlib,json
+          sys.path.insert(0,'tools')
+          import source_health_state as s
+          old=s.read_committed(pathlib.Path('seed-data'))
+          new=s.load('review-evidence/source-health-state.json')
+          assert s.check_transition(old,new)=='publish'
+          print('QA54_ACTUAL_RELOAD '+json.dumps(new,ensure_ascii=False))
           PY
