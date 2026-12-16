@@ -1,0 +1,49 @@
+{
+  "schema": "wmm.research_evidence.v1",
+  "iso": "BS",
+  "status": "HOLD_SOURCE_READBACK_REQUIRED",
+  "eligible_for_import": false,
+  "baseline": {
+    "commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+    "blob": "06aa3caa9b8839513eb37cd6106c1b4d0e443c6f",
+    "updated": "2026-11-07"
+  },
+  "research_date": "2026-12-16",
+  "direct_source_readback": false,
+  "independent_review": false,
+  "leader_rechecked": false,
+  "risk_rechecked": false,
+  "scope": "EVIDENCE_AND_MULTILINGUAL_SUMMARY_ONLY_NOT_COMPLETE_COUNTRY_UPDATE",
+  "sources": [
+    {
+      "published": "2026-11-06",
+      "url": "https://www.iadb.org/es/proyecto/BH-T1149",
+      "title": "Support for digital transformation of agriculture in The Bahamas",
+      "fact_ko": "IDB 사업 BH-T1149의 11월 6일자 농업 디지털 전환 지원 자료. 금액 및 조달 상태 미확인.",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    }
+  ],
+  "summary": {
+    "ko": "미주개발은행은 11월 6일자 바하마 농업 디지털 전환 지원사업 BH-T1149 자료를 제공한다. 개별 조달 및 사업비는 미확인이다.",
+    "en": "IDB indexed material dated 6 November identifies Bahamas agricultural digital transformation support project BH-T1149. Individual procurement and funding amount remain unverified.",
+    "es": "El BID registra material del 6 de noviembre sobre la transformación digital agrícola en Bahamas, BH-T1149. Contratación e importe no verificados.",
+    "fr": "La BID répertorie des informations datées du 6 novembre sur la transformation numérique agricole aux Bahamas, BH-T1149. Marchés et montant non vérifiés.",
+    "ar": "يعرض بنك التنمية للبلدان الأمريكية مواد مؤرخة في 6 نوفمبر بشأن مشروع التحول الرقمي الزراعي في البهاما BH-T1149. لم تتحقق المشتريات الفردية أو قيمة التمويل.",
+    "vi": "Tài liệu IDB ngày 6 tháng 11 đề cập dự án hỗ trợ chuyển đổi số nông nghiệp Bahamas BH-T1149. Chưa xác minh mua sắm và kinh phí.",
+    "id": "Materi IDB tertanggal 6 November mencatat proyek transformasi digital pertanian Bahama BH-T1149. Pengadaan dan nilai pendanaan belum diverifikasi."
+  },
+  "opportunity_hypotheses": [
+    {
+      "title_ko": "스마트농업 기술 협력 수요 조사",
+      "basis": "https://www.iadb.org/es/proyecto/BH-T1149",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    },
+    {
+      "title_ko": "IDB 후속 공식 조달 추적",
+      "basis": "https://www.iadb.org/es/proyecto/BH-T1149",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    }
+  ],
+  "tenders": []
+}
