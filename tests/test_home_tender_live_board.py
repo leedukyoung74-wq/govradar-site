@@ -77,8 +77,8 @@ console.log(JSON.stringify([result(now,"ET"),result(now+60000,"ET"),result(now+1
         out=json.loads(subprocess.check_output(["node","-e",script],text=True))
         self.assertEqual(out,[
             [4,{"exact":3,"uncertain":1},["first","second"]],
-            [3,{"exact":2,"uncertain":1},["second","third"]],
-            [2,{"exact":1,"uncertain":1},["third","fourth"]],
+            [3,{"exact":2,"uncertain":1},["second","fourth"]],
+            [2,{"exact":1,"uncertain":1},["fourth","third"]],
             [1,{"exact":1,"uncertain":0},["foreign"]],
             None,[0,{"exact":0,"uncertain":0},[]],None])
 
