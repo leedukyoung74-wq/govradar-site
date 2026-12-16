@@ -1,0 +1,62 @@
+{
+  "schema": "wmm.research_evidence.v1",
+  "iso": "SE",
+  "status": "HOLD_SOURCE_READBACK_REQUIRED",
+  "eligible_for_import": false,
+  "baseline": {
+    "commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+    "blob": "b3c8daed121439020c772fc4441e5d15cd31dc06",
+    "updated": "2026-10-31"
+  },
+  "research_date": "2026-12-16",
+  "direct_source_readback": false,
+  "independent_review": false,
+  "leader_rechecked": false,
+  "risk_rechecked": false,
+  "scope": "EVIDENCE_AND_MULTILINGUAL_SUMMARY_ONLY_NOT_COMPLETE_COUNTRY_UPDATE",
+  "sources": [
+    {
+      "published": "2026-11-12",
+      "url": "https://www.government.se/articles/2026/11/the-budget-bill-for-2027-in-five-minutes/",
+      "title": "The Budget Bill for 2027 in five minutes",
+      "fact_ko": "2027년 정부 예산안 발표. 최종 의결 예산으로 간주하지 않음.",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    },
+    {
+      "published": "2026-12-04",
+      "url": "https://government.se/speeches/2026/12/statement-of-government-policy-2026/",
+      "title": "Statement of Government Policy 4 December 2026",
+      "fact_ko": "정부 정책연설은 신규 원자력 발전 확대 지속 및 해상풍력의 에너지·기후목표 기여를 강조했다.",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    }
+  ],
+  "summary": {
+    "ko": "스웨덴 정부는 11월 12일 2027년 예산안을 발표했다. 12월 4일 정책연설은 원자력 발전 확대와 해상풍력의 중요성을 강조했다. 최종 예산과 개별 사업 발주는 미확인이다.",
+    "en": "Sweden presented its 2027 budget bill on 12 November. The 4 December policy statement emphasised continued nuclear expansion and the importance of offshore wind. Final budget and individual procurement remain unverified.",
+    "es": "Suecia presentó el proyecto presupuestario de 2027 el 12 de noviembre. La declaración del 4 de diciembre destacó la expansión nuclear y la energía eólica marina. No se verificaron presupuesto definitivo ni licitaciones.",
+    "fr": "La Suède a présenté son projet de budget 2027 le 12 novembre. La déclaration du 4 décembre a souligné le développement nucléaire et l’éolien en mer. Budget final et marchés non vérifiés.",
+    "ar": "قدمت السويد مشروع ميزانية 2027 في 12 نوفمبر. وأكد بيان 4 ديسمبر استمرار التوسع النووي وأهمية طاقة الرياح البحرية. لم تتحقق الميزانية النهائية أو المشتريات.",
+    "vi": "Thụy Điển trình dự luật ngân sách 2027 ngày 12 tháng 11. Tuyên bố chính sách ngày 4 tháng 12 nhấn mạnh mở rộng điện hạt nhân và điện gió ngoài khơi. Chưa xác minh ngân sách cuối và gói thầu.",
+    "id": "Swedia mengajukan rancangan anggaran 2027 pada 12 November. Pernyataan kebijakan 4 Desember menekankan ekspansi nuklir dan pentingnya angin lepas pantai. Anggaran final dan pengadaan belum diverifikasi."
+  },
+  "opportunity_hypotheses": [
+    {
+      "title_ko": "해상풍력 민간 기자재 시장 조사",
+      "basis": "https://government.se/speeches/2026/12/statement-of-government-policy-2026/",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    },
+    {
+      "title_ko": "산업 에너지 효율화 협력 검토",
+      "basis": "https://government.se/speeches/2026/12/statement-of-government-policy-2026/",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    },
+    {
+      "title_ko": "확정 예산 및 공개 기업지원 공고 확인",
+      "basis": "https://www.government.se/articles/2026/11/the-budget-bill-for-2027-in-five-minutes/",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    }
+  ],
+  "tenders": []
+}
