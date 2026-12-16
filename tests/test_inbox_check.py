@@ -141,4 +141,56 @@ class T(unittest.TestCase):
                 self.assertEqual(ic.run(inbox, out, net=True)[0]["fail"], 1)
             self.assertFalse((out / "GPT_COUNTRY_20261202.ready.json").exists())
 
+    def test_atomic_json_failure_preserves_previous_and_cleans_temp(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = pathlib.Path(folder) / "ready.json"
+            path.write_text('{"old":true}', encoding="utf-8")
+            with patch.object(ic.os, "replace", side_effect=OSError("injected")):
+                with self.assertRaises(OSError):
+                    ic.atomic_json(path, {"new": True})
+            self.assertEqual(json.loads(path.read_text()), {"old": True})
+            self.assertEqual(list(path.parent.iterdir()), [path])
+            ic.atomic_json(path, {"new": True})
+            self.assertEqual(json.loads(path.read_text()), {"new": True})
+
+    def test_mutated_input_never_emits_ready(self):
+        v, tr = good()
+        with tempfile.TemporaryDirectory() as folder:
+            root = pathlib.Path(folder); inbox = root / "inbox"; inbox.mkdir()
+            out = root / "out"
+            source = inbox / "GPT_COUNTRY_20261123.json"
+            data = {"countries": {"KE": v}, "tr": tr}
+            source.write_text(json.dumps(data), encoding="utf-8")
+            original_check = ic.check_country
+            def mutate(*args, **kwargs):
+                result = original_check(*args, **kwargs)
+                source.write_text('{"changed":true}', encoding="utf-8")
+                return result
+            with patch.object(ic, "check_country", side_effect=mutate):
+                rep = ic.run(inbox, out, net=False)[0]
+            self.assertEqual(rep["error"], "INPUT_CHANGED_DURING_CHECK")
+            self.assertEqual(rep["pass"], 0)
+            self.assertFalse((out / "GPT_COUNTRY_20261123.ready.json").exists())
+
+    def test_invalid_report_object_is_rechecked(self):
+        v, tr = good()
+        with tempfile.TemporaryDirectory() as folder:
+            root = pathlib.Path(folder); inbox = root / "inbox"; inbox.mkdir()
+            out = root / "out"; out.mkdir()
+            (inbox / "GPT_COUNTRY_20261123.json").write_text(json.dumps({"countries":{"KE":v},"tr":tr}))
+            (out / "GPT_COUNTRY_20261123.report.json").write_text("[]")
+            self.assertEqual(ic.run(inbox, out, net=False)[0]["pass"], 1)
+
+    def test_falsey_invalid_review_metadata_is_rejected(self):
+        v, tr = good()
+        with tempfile.TemporaryDirectory() as folder:
+            root = pathlib.Path(folder); inbox = root / "inbox"; inbox.mkdir()
+            out = root / "out"
+            source = inbox / "GPT_COUNTRY_20261123.json"
+            for invalid in ([], False, "", None):
+                source.write_text(json.dumps({"countries":{"KE":v},"tr":tr,"review":invalid}))
+                rep = ic.run(inbox, out, net=False)[0]
+                self.assertIn("invalid review metadata", rep["error"])
+                self.assertFalse((out / "GPT_COUNTRY_20261123.ready.json").exists())
+
 if __name__ == "__main__": unittest.main()
