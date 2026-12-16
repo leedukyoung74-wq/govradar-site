@@ -14,11 +14,13 @@ class HomepageSafeFallbackTests(unittest.TestCase):
         self.assertNotIn('<b id="kp-t">{n_t}</b>',self.source)
 
     def test_only_recent_valid_feed_can_set_metric(self):
-        self.assertIn('data/feeds/today.json',self.source)
-        self.assertIn('age>108000000',self.source)
-        self.assertIn('Number.isInteger(d.n.open)&&d.n.open>=0',self.source)
-        self.assertIn('Date.parse(String(d.updated||""))',self.source)
-        self.assertNotIn('replace(/Z$/,":00Z")',self.source)
+        pages=(ROOT/"pages3.py").read_text(encoding="utf8")
+        self.assertIn('data/feeds/tenders.json',pages)
+        self.assertIn('age>108000000',pages)
+        self.assertIn('j.count!==j.items.length',pages)
+        self.assertIn('GRDL.info(j.updated,"",now)',pages)
+        self.assertIn('put("kp-t",s?fmt.format(s.total):"–")',pages)
+        self.assertNotIn('Number.isInteger(d.n.open)&&d.n.open>=0',self.source)
 
     def test_member_price_consistent_with_published_krw(self):
         self.assertIn('분석 회원 월 20,000원',self.source)
