@@ -1,0 +1,62 @@
+{
+  "schema": "wmm.research_evidence.v1",
+  "iso": "SK",
+  "status": "HOLD_SOURCE_READBACK_REQUIRED",
+  "eligible_for_import": false,
+  "baseline": {
+    "commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+    "blob": "cfb6b717c8dd3e8399ddc4f925313056a9b19e7f",
+    "updated": "2026-10-30"
+  },
+  "research_date": "2026-12-16",
+  "direct_source_readback": false,
+  "independent_review": false,
+  "leader_rechecked": false,
+  "risk_rechecked": false,
+  "scope": "EVIDENCE_AND_MULTILINGUAL_SUMMARY_ONLY_NOT_COMPLETE_COUNTRY_UPDATE",
+  "sources": [
+    {
+      "published": "2026-11-30",
+      "url": "https://economy-finance.ec.europa.eu/news/commission-greenlights-eur40-billion-payment-requests-italy-romania-and-slovakia-2026-11-30_en",
+      "title": "EU Commission assessment of final RRF payment request",
+      "fact_ko": "슬로바키아 6억4700만 유로 규모 9차 최종 지급 요청에 대한 부분 승인 발표. 실제 최종 지급 완료와 개별 기업 보조금은 구분.",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    },
+    {
+      "published": "2026-11-17",
+      "url": "https://economy-finance.ec.europa.eu/economic-surveillance-eu-member-states/country-pages-including-country-reports/slovakia/economic-forecast-slovakia_en?prefLang=da",
+      "title": "Autumn economic forecast Slovakia",
+      "fact_ko": "EU 기금의 공공투자 지원 지속, 재정 긴축과 불확실성에 따른 민간소비·투자 부진 및 하방위험 전망.",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    }
+  ],
+  "summary": {
+    "ko": "EU 집행위원회는 11월 30일 슬로바키아 최종 회복기금 지급 요청을 부분 승인했다. 11월 17일 경제전망은 EU 기금 공공투자 지원과 민간 투자 부진을 설명한다. 실제 지급 및 기업별 모집은 미확인이다.",
+    "en": "On 30 November the Commission partially greenlighted Slovakia's final recovery-fund payment request. Its 17 November forecast described EU-funded public investment and subdued private investment. Actual disbursement and enterprise calls remain unverified.",
+    "es": "La Comisión dio luz verde parcial el 30 de noviembre a la solicitud final de pago del fondo de recuperación de Eslovaquia. Su previsión del 17 de noviembre señaló inversión pública europea e inversión privada débil. Desembolso y convocatorias no verificados.",
+    "fr": "La Commission a donné un accord partiel le 30 novembre à la dernière demande de paiement du fonds de relance slovaque. Les prévisions du 17 novembre évoquent l’investissement public européen et la faiblesse de l’investissement privé. Versement et appels non vérifiés.",
+    "ar": "أعطت المفوضية في 30 نوفمبر موافقة جزئية على طلب الدفعة النهائية لصندوق التعافي السلوفاكي. وأشارت توقعات 17 نوفمبر إلى دعم الاستثمار العام وضعف الاستثمار الخاص. لم يتحقق الصرف أو طلبات الشركات.",
+    "vi": "Ủy ban châu Âu ngày 30 tháng 11 chấp thuận một phần yêu cầu thanh toán cuối của quỹ phục hồi Slovakia. Dự báo ngày 17 tháng 11 nêu đầu tư công được EU hỗ trợ và đầu tư tư nhân yếu. Chưa xác minh giải ngân và đợt tuyển.",
+    "id": "Komisi pada 30 November memberikan persetujuan sebagian atas permintaan pembayaran akhir dana pemulihan Slovakia. Prakiraan 17 November menyebut dukungan investasi publik UE dan lemahnya investasi swasta. Pencairan dan panggilan usaha belum diverifikasi."
+  },
+  "opportunity_hypotheses": [
+    {
+      "title_ko": "회복기금 사업 최종 지급·후속 공개자료 추적",
+      "basis": "https://economy-finance.ec.europa.eu/news/commission-greenlights-eur40-billion-payment-requests-italy-romania-and-slovakia-2026-11-30_en",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    },
+    {
+      "title_ko": "EU 공공투자 조달 공고 검토",
+      "basis": "https://economy-finance.ec.europa.eu/economic-surveillance-eu-member-states/country-pages-including-country-reports/slovakia/economic-forecast-slovakia_en?prefLang=da",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    },
+    {
+      "title_ko": "현지 제조업 투자 위험 및 자금조달 조건 조사",
+      "basis": "https://economy-finance.ec.europa.eu/economic-surveillance-eu-member-states/country-pages-including-country-reports/slovakia/economic-forecast-slovakia_en?prefLang=da",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    }
+  ],
+  "tenders": []
+}
