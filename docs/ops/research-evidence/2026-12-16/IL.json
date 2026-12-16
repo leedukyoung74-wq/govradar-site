@@ -1,0 +1,62 @@
+{
+  "schema": "wmm.research_evidence.v1",
+  "iso": "IL",
+  "status": "HOLD_SOURCE_READBACK_REQUIRED",
+  "eligible_for_import": false,
+  "baseline": {
+    "commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+    "blob": "79464ed583ecee5d05eb7ea900218780d10fedf5",
+    "updated": "2026-10-30"
+  },
+  "research_date": "2026-12-16",
+  "direct_source_readback": false,
+  "independent_review": false,
+  "leader_rechecked": false,
+  "risk_rechecked": false,
+  "scope": "EVIDENCE_AND_MULTILINGUAL_SUMMARY_ONLY_NOT_COMPLETE_COUNTRY_UPDATE",
+  "sources": [
+    {
+      "published": "2026-11-19",
+      "url": "https://e.space.gov.il/en/news-space/135071",
+      "title": "Israel–Germany space cooperation",
+      "fact_ko": "이스라엘 우주청은 독일과 장기 과학·기술 협력 협정 체결을 발표했다.",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    },
+    {
+      "published": "2026-11-03",
+      "url": "https://e.space.gov.il/en/news-space/135057",
+      "title": "Israel–Kazakhstan joint declaration",
+      "fact_ko": "11월 2일 지구관측·위성데이터 활용 등 우주협력 의향서에 서명했다고 발표했다.",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    }
+  ],
+  "summary": {
+    "ko": "11월 19일 독일과 우주 분야 장기 협력 발표, 11월 3일 카자흐스탄과 지구관측·위성데이터 협력 의향서 발표가 확인된다. 개별 계약이나 발주 확정은 아니다.",
+    "en": "Israel Space Agency indexed announcements describe long-term space cooperation with Germany on 19 November and a declaration with Kazakhstan on Earth observation and satellite data on 3 November. Neither establishes a specific award.",
+    "es": "Los anuncios de la agencia espacial israelí del 19 y 3 de noviembre describen cooperación espacial con Alemania y Kazajistán, incluida la observación terrestre y los datos satelitales. No acreditan adjudicaciones.",
+    "fr": "Les annonces des 19 et 3 novembre de l’agence spatiale israélienne portent sur la coopération avec l’Allemagne et le Kazakhstan, notamment l’observation terrestre et les données satellitaires. Aucun marché attribué n’est établi.",
+    "ar": "تشير إعلانات وكالة الفضاء الإسرائيلية في 19 و3 نوفمبر إلى تعاون فضائي مع ألمانيا وكازاخستان يشمل رصد الأرض وبيانات الأقمار الصناعية، دون إثبات ترسية عقد.",
+    "vi": "Thông báo ngày 19 và 3 tháng 11 của cơ quan vũ trụ Israel đề cập hợp tác với Đức và Kazakhstan, gồm quan sát Trái Đất và dữ liệu vệ tinh. Chưa xác nhận hợp đồng được trao.",
+    "id": "Pengumuman badan antariksa Israel pada 19 dan 3 November membahas kerja sama dengan Jerman dan Kazakhstan, termasuk observasi Bumi dan data satelit. Tidak membuktikan kontrak telah diberikan."
+  },
+  "opportunity_hypotheses": [
+    {
+      "title_ko": "민간 지구관측 데이터 서비스 매칭",
+      "basis": "https://e.space.gov.il/en/news-space/135057",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    },
+    {
+      "title_ko": "위성 데이터 활용 연구기관 협력 조사",
+      "basis": "https://e.space.gov.il/en/news-space/135057",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    },
+    {
+      "title_ko": "민간 우주기업 국제 기술협력 검토",
+      "basis": "https://e.space.gov.il/en/news-space/135071",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    }
+  ],
+  "tenders": []
+}
