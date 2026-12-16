@@ -1158,6 +1158,28 @@ CI = {
  "vi": ["Gói thầu và trao thầu tại quốc gia này", "Cập nhật hằng ngày. Gói thầu đang mở lấy từ Ngân hàng Thế giới, TED của EU và Find a Tender của Anh; dự án trước đấu thầu và trao thầu lấy từ Ngân hàng Thế giới.", "Gói thầu đang mở", "Dự án trước đấu thầu", "Trao thầu gần đây", "do doanh nghiệp địa phương thắng", "Dự án sắp mời thầu (chờ Ngân hàng Thế giới phê duyệt)", "Trao thầu gần đây — ai thắng, giá bao nhiêu", "Hạn", "Chưa có dữ liệu cho quốc gia này. Xem các nước lân cận trên bảng thầu.", "Xem tất cả tại trung tâm thắng thầu", "Xem xét mức phù hợp cho một thông báo ở đây (theo báo giá)", "Nguồn: API Ngân hàng Thế giới · TED của EU · Find a Tender của Anh · cập nhật", "Quy mô là tổng vốn dự án của Ngân hàng Thế giới, không phải một gói thầu.", "Doanh nghiệp Hàn Quốc", "Dự án Ngân hàng Thế giới đang triển khai", "Dự án đang triển khai (lớn nhất trước)", "kết thúc"],
  "id": ["Tender dan pemenang di negara ini", "Diperbarui setiap hari. Tender terbuka berasal dari Bank Dunia, TED Uni Eropa, dan Find a Tender Inggris; proyek pra-tender dan pemenang dari Bank Dunia.", "Tender terbuka", "Proyek pra-tender", "Pemenang terbaru", "dimenangkan perusahaan lokal", "Proyek yang segera ditenderkan (menunggu persetujuan Bank Dunia)", "Pemenang terbaru — siapa dan berapa nilainya", "Tutup", "Belum ada data untuk negara ini. Lihat negara tetangga di papan tender.", "Lihat semua di pusat memenangkan tender", "Tinjauan kesesuaian untuk pengumuman di sini (berdasarkan penawaran harga)", "Sumber: API Bank Dunia · TED Uni Eropa · Find a Tender Inggris · diperbarui", "Nilai adalah total proyek Bank Dunia, bukan satu tender.", "Perusahaan Korea", "Proyek Bank Dunia yang berjalan", "Proyek berjalan (terbesar dulu)", "berakhir"],
 }
+# Shared seven-language snapshot labels. Counts describe deadline precision,
+# never a live confirmation that a provider still accepts submissions.
+DEADLINE_COUNT_LABELS = {
+    "ko": ["최근 수집 입찰 후보", "시각·시간대 명시", "시각·시간대 미확정", "원문에서 현재 접수 상태와 마감 확인"],
+    "en": ["Tender candidates at last update", "Time and offset specified", "Time or offset uncertain", "Check current status and deadline in the original notice"],
+    "es": ["Licitaciones de la última recopilación", "Hora y desfase especificados", "Hora o desfase inciertos", "Compruebe el estado actual y el plazo en el aviso original"],
+    "fr": ["Avis recensés à la dernière collecte", "Heure et décalage précisés", "Heure ou décalage incertains", "Vérifiez le statut actuel et la date limite dans l’avis original"],
+    "ar": ["مناقصات رُصدت في آخر تحديث", "الوقت وفارق التوقيت محددان", "الوقت أو فارق التوقيت غير مؤكد", "تحقق من الحالة الحالية والموعد النهائي في الإعلان الأصلي"],
+    "vi": ["Gói thầu ghi nhận ở lần cập nhật gần nhất", "Có giờ và độ lệch múi giờ", "Chưa rõ giờ hoặc độ lệch múi giờ", "Kiểm tra trạng thái hiện tại và hạn chót trên thông báo gốc"],
+    "id": ["Tender tercatat pada pembaruan terakhir", "Waktu dan selisih zona waktu tercantum", "Waktu atau selisih zona waktu belum pasti", "Periksa status terkini dan tenggat pada pengumuman asli"],
+}
+
+# Return no text for old, missing or inconsistent data; never synthesize zero.
+DEADLINE_COUNT_JS = """function deadlineCountText(b,total,labels,locale){
+ if(!b||!Number.isSafeInteger(total)||total<0||
+ !Number.isSafeInteger(b.exact)||b.exact<0||
+ !Number.isSafeInteger(b.uncertain)||b.uncertain<0||
+ b.exact+b.uncertain!==total)return "";
+ var f=new Intl.NumberFormat(locale);
+ return labels[1]+": "+f.format(b.exact)+" · "+labels[2]+": "+f.format(b.uncertain);
+}"""
+
 def _cty_fetch(iso):
     """data 브랜치에 이 나라 파일이 있을 때만 불러옴 — 없는 나라에서 404 오류가 나던 문제 (2026-11-22 전수 점검)."""
     here = _os.path.dirname(_os.path.abspath(__file__))
@@ -1166,17 +1188,18 @@ def _cty_fetch(iso):
     return "Promise.resolve({ok:false})"
 def cty_intel(iso, L):
     s = CI.get(L) or CI["en"]; S = _json.dumps(s, ensure_ascii=False)
+    dc = DEADLINE_COUNT_LABELS.get(L, DEADLINE_COUNT_LABELS["en"]); DC = _json.dumps(dc, ensure_ascii=False)
     return f'''<section class="ci" id="tender-intel" data-iso="{iso}"><h2>{s[0]}</h2><p class="note">{s[1]}</p>
-<div class="cist"><div><b id="ci-t">–</b><span>{s[2]}</span></div><div><b id="ci-p">–</b><span>{s[3]}</span><small id="ci-pu"></small></div><div><b id="ci-a">–</b><span>{s[4]}</span><small id="ci-al"></small></div><div><b id="ci-v">–</b><span>{s[15]}</span><small id="ci-vu"></small></div></div>
+<div class="cist"><div><b id="ci-t">–</b><span>{dc[0]}</span><small id="ci-deadline-count" aria-live="polite"></small><small>{dc[3]}</small></div><div><b id="ci-p">–</b><span>{s[3]}</span><small id="ci-pu"></small></div><div><b id="ci-a">–</b><span>{s[4]}</span><small id="ci-al"></small></div><div><b id="ci-v">–</b><span>{s[15]}</span><small id="ci-vu"></small></div></div>
 <div class="cicols"><div><h3>{s[6]}</h3><ol id="ci-pl" class="cil"></ol><p class="fine">{s[13]}</p></div><div><h3>{s[16]}</h3><ol id="ci-vl" class="cil"></ol></div><div><h3>{s[7]}</h3><ol id="ci-al2" class="cil"></ol></div></div>
 <p class="cta"><a class="btn pri" href="/{L}/win/">{s[10]}</a> <a class="btn" href="/{L}/pricing/?p=fit#order">{s[11]}</a></p><p class="fine" id="ci-src"></p>{lic_note(L)}</section>
 <style>.ci{{margin:48px 0}}.cist{{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}}.cist div{{background:var(--bg2,#f3f5f8);padding:16px;border-radius:10px}}.cist b{{display:block;font-size:30px;line-height:1.1}}.cist span{{display:block;font-size:14px}}.cist small{{display:block;font-size:13px;opacity:.75;margin-top:4px}}.cicols{{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}}.cil{{padding:0;margin:0;list-style:none}}.cil li{{padding:10px 0;border-bottom:1px solid rgba(127,127,127,.18);font-size:15px;line-height:1.45}}.cil li a{{color:inherit}}.cil li small{{display:block;opacity:.72;font-size:13px}}@media(max-width:760px){{.cist{{grid-template-columns:1fr 1fr;gap:8px}}.cist div{{padding:12px 10px}}.cist b{{font-size:22px}}.cist span{{font-size:12px}}.cicols{{grid-template-columns:1fr}}}}</style>
-<script>(function(){{var S={S},sec=document.getElementById("tender-intel");if(!sec)return;
+<script>{DEADLINE_COUNT_JS}</script><script>(function(){{var S={S},DC={DC},sec=document.getElementById("tender-intel");if(!sec)return;
 function E(x){{return String(x==null?"":x).replace(/[&<>"]/g,function(c){{return{{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}}[c]}})}}
 function U(v){{v=+v||0;return v>=1e9?"US$"+(v/1e9).toFixed(1)+"bn":v>=1e6?"US$"+(v/1e6).toFixed(1)+"M":v>0?"US$"+Math.round(v/1e3)+"k":""}}
 function $(i){{return document.getElementById(i)}}
 {_cty_fetch(iso)}.then(function(r){{if(!r.ok)throw 0;return r.json()}}).then(function(d){{
-$("ci-t").textContent=d.t.n;$("ci-p").textContent=d.p.n;$("ci-a").textContent=d.a.n;
+$("ci-t").textContent=d.t.n;$("ci-deadline-count").textContent=deadlineCountText(d.t.deadline_breakdown,d.t.n,DC,"{L}"==="ar"?"ar-u-nu-latn":"{L}");$("ci-p").textContent=d.p.n;$("ci-a").textContent=d.a.n;
 if(d.p.usd)$("ci-pu").textContent=U(d.p.usd);var v=d.v||{{n:0,usd:0,items:[]}};$("ci-v").textContent=v.n;if(v.usd)$("ci-vu").textContent=U(v.usd);
 $("ci-vl").innerHTML=v.items.length?v.items.map(function(x){{return'<li dir="auto"><a href="'+E(x.url)+'" target="_blank" rel="noopener">'+E(x.title)+'</a><small>'+U(x.usd)+(x.close&&x.close>=new Date().toISOString().slice(0,10)?" · "+S[17]+" "+E(x.close):"")+(x.sec&&x.sec.length?" · "+E(x.sec.join(", ")):"")+'</small></li>'}}).join(""):'<li>—</li>';
 if(d.a.n)$("ci-al").textContent=d.a.local+" "+S[5]+(d.a.kr?" · "+S[14]+" "+d.a.kr:"");
@@ -1268,12 +1291,13 @@ def _today_n():
     return {}, ""
 def today_band(L):
     s = TD.get(L) or TD["en"]; S = _json.dumps(s, ensure_ascii=False)
+    dc = DEADLINE_COUNT_LABELS.get(L, DEADLINE_COUNT_LABELS["en"]); DC = _json.dumps(dc, ensure_ascii=False)
     n, up = _today_n(); fm = lambda k: f"{n[k]:,}" if isinstance(n.get(k), int) else "–"
     # Keep collection timestamp visible even with JS disabled or blocked.
     initial_update = (s[13] + " " + _html.escape(str(up).replace("T"," ").replace("Z"," UTC"), quote=True)) if up else ""
     hz = f'/hazards/{"" if L == "ko" else "?l=en"}'
     return f'''<section class="band td" id="today"><div class="in"><h2>{s[0]}</h2><p class="note">{s[1]}</p>
-<div class="tdk"><a href="/{L}/win/"><b id="td-new">{fm("new")}</b><span>{s[2]}</span></a><a href="/{L}/win/"><b id="td-urg">{fm("urgent")}</b><span>{s[3]}</span></a><a href="/{L}/win/"><b id="td-open">{fm("open")}</b><span>{s[4]}</span><small id="td-c"></small></a><a href="{hz}"><b id="td-al">{fm("alerts")}</b><span>{s[5]}</span></a></div>
+<div class="tdk"><a href="/{L}/win/"><b id="td-new">{fm("new")}</b><span>{s[2]}</span></a><a href="/{L}/win/"><b id="td-urg">{fm("urgent")}</b><span>{s[3]}</span></a><a href="/{L}/win/"><b id="td-open">{fm("open")}</b><span>{s[4]}</span><small id="td-c"></small><small id="td-deadline-count" aria-live="polite"></small></a><a href="{hz}"><b id="td-al">{fm("alerts")}</b><span>{s[5]}</span></a></div>
 <div class="tdc"><div><h3>{s[6]}</h3><ol class="cil" id="td-nl"></ol></div><div><h3>{s[7]}</h3><ol class="cil" id="td-ul"></ol></div><div><h3>{s[8]}</h3><ol class="cil" id="td-al2"></ol></div></div>
 <h3 class="tds-h">{s[9]}</h3><ul class="tds" id="td-src"></ul>{lic_note(L)}<p class="cta"><a class="btn pri" href="/{L}/win/">{s[17]} →</a></p><p class="fine" id="td-up">{initial_update}</p></div></section>
 <style>.tdk{{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 28px}}.tdk a{{display:block;background:var(--bg2,#f3f5f8);padding:18px;border-radius:12px;color:inherit;text-decoration:none;transition:transform .2s}}.tdk a:hover{{transform:translateY(-2px)}}.tdk b{{display:block;font-size:36px;line-height:1.1}}.tdk span{{display:block;font-size:14px;margin-top:4px}}.tdk small{{display:block;font-size:13px;opacity:.7}}
@@ -1283,7 +1307,7 @@ def today_band(L):
 .tdsec{{display:inline-block;font-size:12px;font-weight:700;color:#1d4ed8;background:rgba(59,130,246,.1);border-radius:6px;padding:2px 7px;margin-bottom:4px}}
 .tdc .cil li.tdf{{display:flex;gap:14px;align-items:flex-start}}.tdf>div{{min-width:0}}.tdfl{{flex:none;width:48px;height:36px;line-height:36px;background-size:cover;border-radius:5px;box-shadow:0 0 0 1px rgba(0,0,0,.1);margin-top:3px}}
 @media(max-width:760px){{.tdfl{{width:40px;height:30px;line-height:30px}}.tdk{{grid-template-columns:1fr 1fr;gap:8px}}.tdk a{{padding:14px 12px}}.tdk b{{font-size:26px}}.tdc{{grid-template-columns:1fr;gap:8px}}}}</style>
-<script>{DLJS}</script><script>{ATRJS}</script><script>(function(){{var S={S},L="{L}",sec=document.getElementById("today");if(!sec)return;var loc=L==="ar"?"ar-u-nu-latn":L;
+<script>{DLJS}</script><script>{ATRJS}</script><script>{DEADLINE_COUNT_JS}</script><script>(function(){{var S={S},DC={DC},L="{L}",sec=document.getElementById("today");if(!sec)return;var loc=L==="ar"?"ar-u-nu-latn":L;
 function E(x){{return String(x==null?"":x).replace(/[&<>"]/g,function(c){{return{{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}}[c]}})}}
 function $(i){{return document.getElementById(i)}}function F(n){{return new Intl.NumberFormat(loc).format(n||0)}}
 var SF={{"World Bank":"un","EU TED":"eu","UK Find a Tender":"gb","UK Contracts Finder":"gb","Prozorro (Ukraine)":"ua","DAPA (Korea)":"kr","SAM.gov (US)":"us",
@@ -1293,7 +1317,7 @@ var TT={{}},OT={{ko:"원문",en:"Original",es:"Original",fr:"Original",ar:"ال�
 var HS={{ko:"과거 자료만",en:"Archive only",es:"Solo histórico",fr:"Archives uniquement",ar:"أرشيف فقط",vi:"Chỉ dữ liệu cũ",id:"Hanya arsip"}}[L]||"Archive only";
 function li(x){{var I=GRDL.info(x.dla,x.dl);if(!I.open)return"";var c=(x.n&&(x.n[L]||x.n.en))||x.iso||"";return'<li dir="auto" class="tdf" data-gr="1" data-at="'+E(x.dla)+'" data-dl="'+E(x.dl)+'">'+F_(x.iso)+'<div>'+((x.sec||[]).length&&window.ATR?'<span class="tdsec">'+x.sec.map(function(k){{return E(ATR.sec(k,L))}}).join(" · ")+'</span>':'')+(function(){{var tr=TT[x.t],tl=tr&&(tr[L]||tr.en);if(tl&&tl!==x.t)return'<a href="'+E(x.url)+'" target="_blank" rel="noopener">'+E(tl)+'</a><small class="tdo" lang="'+E(tr.src||"")+'"><i>'+OT+'</i> '+E(x.t)+'</small>';return'<a href="'+E(x.url)+'" target="_blank" rel="noopener">'+E(x.t)+'</a>'}})()+'<small>'+E(c)+" · "+E(x.src)+' · <span class="grl">'+E(GRDL.label(I,L))+'</span></small></div></li>'}}
 fetch("https://raw.githubusercontent.com/leedukyoung74-wq/govradar-site/data/feeds/today.json",{{cache:"no-store"}}).then(function(r){{if(!r.ok)throw 0;return r.json()}}).then(function(d){{if(!d||!d.n)throw 0;var stamp=Date.parse(String(d.updated||"").replace(/Z$/,":00Z"));var age=Date.now()-stamp;if(!Number.isFinite(stamp)||age< -300000||age>108000000)throw 0;return fetch("https://raw.githubusercontent.com/leedukyoung74-wq/govradar-site/data/tr/titles.json",{{cache:"no-store"}}).then(function(r){{return r.ok?r.json():{{}}}}).then(function(j){{TT=(j&&j.items)||{{}};return d}},function(){{return d}})}}).then(function(d){{return new Promise(function(ok){{window.ATR?ATR.load(function(){{ok(d)}}):ok(d)}})}}).then(function(d){{
-var n=d.n||{{}};$("td-new").textContent=F(n.new);$("td-urg").textContent=F(n.urgent);$("td-open").textContent=F(n.open);$("td-c").textContent=F(n.countries)+" "+S[15];$("td-al").textContent=F(n.alerts);
+var n=d.n||{{}};$("td-new").textContent=F(n.new);$("td-urg").textContent=F(n.urgent);$("td-open").textContent=F(n.open);$("td-deadline-count").textContent=deadlineCountText(d.deadline_breakdown,n.open,DC,loc);$("td-c").textContent=F(n.countries)+" "+S[15];$("td-al").textContent=F(n.alerts);
 var no='<li>'+S[18]+'</li>';$("td-nl").innerHTML=(d.new||[]).map(li).join("")||no;$("td-ul").innerHTML=(d.urgent||[]).map(li).join("")||no;if(Object.keys(TT).length&&!$("td-trn")){{var q=document.createElement("p");q.id="td-trn";q.className="fine";q.textContent=TM;sec.querySelector(".tdc").after(q)}}
 $("td-al2").innerHTML=(d.alerts||[]).map(function(a){{return'<li dir="auto" class="tdf">'+F_(SF[a.src]||SF[String(a.src).toUpperCase()]||"un")+'<div><a href="'+E(a.url)+'" target="_blank" rel="noopener" title="'+E(a.t)+'">'+E(window.ATR?ATR.t(a,L):a.t)+'</a><small>'+E(a.src)+" · "+E(a.date)+'</small></div></li>'}}).join("")||no;
 $("td-src").innerHTML=(d.src||[]).map(function(x){{var st=x.state,c=st==="SUCCESS"||st==="EMPTY_SUCCESS"?"":st==="PARTIAL"?"p":"f",w=st==="HISTORICAL_ONLY"?HS:c===""?S[10]:c==="p"?S[11]:S[12];return'<li class="'+c+'">'+F_(SF[x.name]||"un")+'<span>'+E(x.name)+'</span><b>'+w+(x.kept?" · "+F(x.kept):"")+'</b><i></i></li>'}}).join("");
