@@ -1,0 +1,90 @@
+{
+  "schema": "wmm.research_evidence.v1",
+  "iso": "CI",
+  "status": "HOLD_SOURCE_READBACK_REQUIRED",
+  "eligible_for_import": false,
+  "baseline": {
+    "commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+    "blob": "9518b5ba7ca2bec5339fe1693b0e7587254e809f",
+    "updated": "2026-11-07"
+  },
+  "research_date": "2026-12-16",
+  "direct_source_readback": false,
+  "independent_review": false,
+  "leader_rechecked": false,
+  "risk_rechecked": false,
+  "scope": "EVIDENCE_AND_MULTILINGUAL_SUMMARY_ONLY_NOT_COMPLETE_COUNTRY_UPDATE",
+  "sources": [
+    {
+      "published": "2026-12-13",
+      "url": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099121326135534955",
+      "title": "CIV-SIRA P509925 procurement plan",
+      "fact_ko": "혁신·회복력·기술역량 개발사업 조달계획 색인 등록.",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    },
+    {
+      "published": "2026-12-01",
+      "url": "https://documents.worldbank.org/pt/publication/documents-reports/documentdetail/099120126092023770",
+      "title": "Inclusive digitalization P180059 procurement plan",
+      "fact_ko": "포용적 디지털화 사업 조달계획 색인 등록.",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    },
+    {
+      "published": "2026-11-12",
+      "url": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099111226083524893",
+      "title": "Inclusive connectivity and rural infrastructure P178362 procurement plan",
+      "fact_ko": "농촌 인프라 연결성 개발사업 조달계획 색인 등록.",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    }
+  ],
+  "summary": {
+    "ko": "세계은행은 12월 13일 기술역량, 12월 1일 디지털화, 11월 12일 농촌 인프라 관련 조달계획을 색인 등록했다. 개별 입찰과 자격은 미확인이다.",
+    "en": "World Bank indexed records list procurement plans for skills on 13 December, digital inclusion on 1 December, and rural connectivity on 12 November. Individual tenders and eligibility are unverified.",
+    "es": "El Banco Mundial registra planes de contratación de capacidades el 13 de diciembre, inclusión digital el 1 de diciembre y conectividad rural el 12 de noviembre. Licitaciones individuales no verificadas.",
+    "fr": "La Banque mondiale répertorie des plans de passation pour les compétences le 13 décembre, l’inclusion numérique le 1er décembre et la connectivité rurale le 12 novembre. Marchés individuels non vérifiés.",
+    "ar": "تدرج وثائق البنك الدولي خطط مشتريات للمهارات في 13 ديسمبر والإدماج الرقمي في 1 ديسمبر والربط الريفي في 12 نوفمبر. لم تتحقق المناقصات الفردية أو الأهلية.",
+    "vi": "Hồ sơ Ngân hàng Thế giới ghi kế hoạch mua sắm kỹ năng ngày 13 tháng 12, hòa nhập số ngày 1 tháng 12 và kết nối nông thôn ngày 12 tháng 11. Chưa xác minh từng gói thầu.",
+    "id": "Bank Dunia mencatat rencana pengadaan keterampilan 13 Desember, inklusi digital 1 Desember dan konektivitas pedesaan 12 November. Tender individual belum diverifikasi."
+  },
+  "opportunity_hypotheses": [
+    {
+      "title_ko": "직업교육 기술 공급조건 조사",
+      "basis": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099121326135534955",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    },
+    {
+      "title_ko": "디지털 전환 조달 추적",
+      "basis": "https://documents.worldbank.org/pt/publication/documents-reports/documentdetail/099120126092023770",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    },
+    {
+      "title_ko": "농촌 인프라 협력 검토",
+      "basis": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099111226083524893",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    }
+  ],
+  "tenders": [],
+  "opportunity_watch_only": [
+    {
+      "project": "P177800",
+      "title_ko": "기초교육 독립 검증기관 선정",
+      "listed_published": "2026-12-10",
+      "listed_deadline": "2026-12-21",
+      "basis": "https://projects.worldbank.org/en/projects-operations/opportunities?project_ctry_name_exact=Cote+d%27Ivoire%5ECameroon",
+      "status": "INDEXED_LISTING_NOT_VERIFIED_OPEN",
+      "direct_readback": false
+    },
+    {
+      "project": "P171613",
+      "title_ko": "농식품 연구실 가구 공급·설치",
+      "listed_published": "2026-11-25",
+      "listed_deadline": "2027-01-13",
+      "basis": "https://projects.worldbank.org/en/projects-operations/opportunities?project_ctry_name_exact=Cote+d%27Ivoire%5ECameroon",
+      "status": "INDEXED_LISTING_NOT_VERIFIED_OPEN",
+      "direct_readback": false
+    }
+  ]
+}
