@@ -46,3 +46,18 @@ def is_listed_open(x, now=None):
     """Open AND verified: items whose re-verification is delayed (stale) are shown with a label but kept out of
     open counts, new/urgent lists and alerts."""
     return is_open(x, now) and not x.get("stale") and x.get("verify") != "partial"
+
+
+def deadline_breakdown(items, now=None):
+    """Split the existing listed count without asserting live publisher status.
+
+    'exact' means an explicit time and UTC offset, not a fresh by-ID check.
+    'uncertain' remains a review candidate, never a precise countdown.
+    """
+    now = now or dt.datetime.now(dt.timezone.utc)
+    counts = {"exact": 0, "uncertain": 0}
+    for x in items:
+        if not is_listed_open(x, now):
+            continue
+        counts["exact" if state(x, now) == "open" else "uncertain"] += 1
+    return counts
