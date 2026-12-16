@@ -15,10 +15,12 @@ import deadline as DL
 FIELDS = {
     "sid": "referencenumber-numeroreference",
     "title": "title-titre-eng",
-    "status": "tenderstatus-appeloffresstatut-eng",
     "deadline": "tenderclosingdate-appeloffresdatecloture",
     "url": "noticeurl-urlavis-eng",
 }
+# Supporting documentation and the current Open Government catalogue
+# use different status column names; accept only these documented aliases.
+STATUS_FIELDS = ("tenderstatus-appeloffresstatut-eng", "tenderstatus-tenderstatut-eng")
 MAX_BYTES = 32 * 1024 * 1024
 MAX_ROWS = 10000
 CLOCK = re.compile(r"^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(?::\d{2}(?:\.\d{1,6})?)?$")
@@ -47,7 +49,9 @@ def review_csv(text, now):
     reader = csv.DictReader(io.StringIO(text.lstrip("\ufeff")))
     headers = reader.fieldnames or []
     normalized = [h.strip().casefold() for h in headers]
-    if len(set(normalized)) != len(normalized) or not set(FIELDS.values()).issubset(normalized):
+    status_fields = [name for name in STATUS_FIELDS if name in normalized]
+    if (len(set(normalized)) != len(normalized) or not status_fields
+            or not set(FIELDS.values()).issubset(normalized)):
         raise ValueError("CanadaBuys review schema mismatch")
     header = dict(zip(normalized, headers))
     seen = {}
@@ -55,13 +59,14 @@ def review_csv(text, now):
     for number, row in enumerate(reader, 1):
         if number > MAX_ROWS:
             raise ValueError("review row limit exceeded")
-        if None in row or any(row.get(header[k]) is None for k in FIELDS.values()):
+        if None in row or any(row.get(header[k]) is None for k in (*FIELDS.values(), *status_fields)):
             raise ValueError("malformed CSV row")
         x = {k: row[header[v]].strip() for k,v in FIELDS.items()}
         sid = x["sid"]
         if not sid:
             continue
-        if x["status"].casefold() != "open":
+        # No silent precedence: both fields must affirm Open if both exist.
+        if any(row[header[k]].strip().casefold() != "open" for k in status_fields):
             held.add(sid)
             continue
         deadline = documented_deadline(x["deadline"])
@@ -83,4 +88,4 @@ def review_csv(text, now):
     return {"schema":"canadabuys_offline_review_v1","coverage":"FEDERAL_FILE_SAMPLE_ONLY",
             "checked_at":now.isoformat(),"items":candidates,"held_ids":sorted(held),
             "review_only":True,"production_import":False,"open_verified":False,
-            "network_requests":0}
+            "status_fields_observed":status_fields,"network_requests":0}
