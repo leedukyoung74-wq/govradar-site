@@ -1,7 +1,7 @@
 {
   "schema": "wmm.research_evidence.v1",
   "iso": "KG",
-  "status": "HOLD_SOURCE_READBACK_REQUIRED",
+  "status": "HOLD_PARTIAL_READBACK_AND_COUNTRY_QA_REQUIRED",
   "eligible_for_import": false,
   "baseline": {
     "commit": "26464fd68388751fef23e7bb4023f660812dd1b3",
@@ -20,16 +20,34 @@
       "url": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099121026093038438",
       "title": "Kyrgyz Republic Regional Economic Development Project P167428 procurement plan",
       "fact_ko": "세계은행 지역경제 개발사업 조달계획 색인 등록.",
-      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
-      "direct_readback": false
+      "evidence": "DIRECT_BODY_MARKERS_MATCHED_SEMANTIC_REVIEW_PENDING",
+      "direct_readback": true,
+      "direct_probe": {
+        "run_id": 49750869738,
+        "sha256": "43a1a68b08569417b28434c968ef38494c1a70c108cce396148efdbeb8864349",
+        "markers": {
+          "p167428": true,
+          "procurement plan": true
+        },
+        "semantic_review_required": true
+      }
     },
     {
       "published": "2026-11-09",
       "url": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099110826212041584",
       "title": "Second Regional Economic Development Project P175587 procurement plan",
       "fact_ko": "세계은행 제2차 지역경제 개발사업 조달계획 색인 등록.",
-      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
-      "direct_readback": false
+      "evidence": "DIRECT_BODY_MARKERS_MATCHED_SEMANTIC_REVIEW_PENDING",
+      "direct_readback": true,
+      "direct_probe": {
+        "run_id": 49750869738,
+        "sha256": "3ff16d9f4dc19a393b42253d29ec0f4ab39f89a8a9854b4ac6df15d7ce67d81a",
+        "markers": {
+          "p175587": true,
+          "procurement plan": true
+        },
+        "semantic_review_required": true
+      }
     }
   ],
   "summary": {
@@ -53,5 +71,34 @@
       "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
     }
   ],
-  "tenders": []
+  "tenders": [],
+  "latest_source_probe": {
+    "run_id": 49750869738,
+    "results": [
+      {
+        "final_url": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099121026093038438",
+        "http": 200,
+        "id": "KG_0",
+        "markers": {
+          "p167428": true,
+          "procurement plan": true
+        },
+        "match": true,
+        "sha256": "43a1a68b08569417b28434c968ef38494c1a70c108cce396148efdbeb8864349",
+        "url": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099121026093038438"
+      },
+      {
+        "final_url": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099110826212041584",
+        "http": 200,
+        "id": "KG_1",
+        "markers": {
+          "p175587": true,
+          "procurement plan": true
+        },
+        "match": true,
+        "sha256": "3ff16d9f4dc19a393b42253d29ec0f4ab39f89a8a9854b4ac6df15d7ce67d81a",
+        "url": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099110826212041584"
+      }
+    ]
+  }
 }
