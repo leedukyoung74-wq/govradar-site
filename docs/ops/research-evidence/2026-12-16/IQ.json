@@ -1,0 +1,70 @@
+{
+  "schema": "wmm.research_evidence.v1",
+  "iso": "IQ",
+  "status": "HOLD_SOURCE_READBACK_REQUIRED",
+  "eligible_for_import": false,
+  "baseline": {
+    "commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+    "blob": "8d3dfea2e1e727e1a056820bab939fb66c1cef39",
+    "updated": "2026-10-30"
+  },
+  "research_date": "2026-12-16",
+  "direct_source_readback": false,
+  "independent_review": false,
+  "leader_rechecked": false,
+  "risk_rechecked": false,
+  "scope": "EVIDENCE_AND_MULTILINGUAL_SUMMARY_ONLY_NOT_COMPLETE_COUNTRY_UPDATE",
+  "sources": [
+    {
+      "published": "2026-11-28",
+      "url": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099112826090033902",
+      "title": "Iraq Railways Extension and Modernization Project P507282",
+      "fact_ko": "세계은행 철도 확장·현대화 사업 조달계획 문서 등록.",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    },
+    {
+      "published": "2026-12-01",
+      "url": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099120126140513160",
+      "title": "Enhancing Reliable Electricity Supply and Regional Integration P519112",
+      "fact_ko": "세계은행 전력공급·지역 통합 사업 1단계 환경사회영향평가 문서 등록.",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    },
+    {
+      "published": "2026-11-05",
+      "url": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099110526111578754",
+      "title": "Iraq Transport Economic Corridors P510293",
+      "fact_ko": "세계은행 교통경제회랑 조달계획 문서 등록.",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    }
+  ],
+  "summary": {
+    "ko": "세계은행은 11월 28일 철도 현대화 조달계획, 12월 1일 전력공급 사업 환경사회영향평가, 11월 5일 교통경제회랑 조달계획을 등록했다. 개별 입찰의 개방 여부와 조건은 미확인이다.",
+    "en": "World Bank indexed records list a railway modernization procurement plan on 28 November, an electricity supply environmental and social assessment on 1 December, and a transport corridor procurement plan on 5 November. Individual tender status and terms remain unverified.",
+    "es": "El Banco Mundial registra planes de contratación ferroviaria del 28 de noviembre y de corredores de transporte del 5 de noviembre, y una evaluación ambiental y social eléctrica del 1 de diciembre. Las licitaciones concretas no están verificadas.",
+    "fr": "La Banque mondiale répertorie des plans de passation ferroviaire du 28 novembre et de corridors de transport du 5 novembre, ainsi qu’une évaluation environnementale et sociale électrique du 1er décembre. Les appels d’offres individuels restent à vérifier.",
+    "ar": "تسجل وثائق البنك الدولي خطة مشتريات السكك الحديدية في 28 نوفمبر وخطة ممرات النقل في 5 نوفمبر وتقييماً بيئياً واجتماعياً للكهرباء في 1 ديسمبر. لم تتحقق حالة المناقصات الفردية.",
+    "vi": "Hồ sơ Ngân hàng Thế giới ghi kế hoạch mua sắm đường sắt ngày 28 tháng 11, hành lang giao thông ngày 5 tháng 11 và đánh giá môi trường xã hội ngành điện ngày 1 tháng 12. Chưa xác minh từng gói thầu.",
+    "id": "Dokumen Bank Dunia mencatat rencana pengadaan kereta 28 November dan koridor transportasi 5 November serta kajian lingkungan dan sosial kelistrikan 1 Desember. Status tender individual belum diverifikasi."
+  },
+  "opportunity_hypotheses": [
+    {
+      "title_ko": "철도 설비·엔지니어링 조달 일정 추적",
+      "basis": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099112826090033902",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    },
+    {
+      "title_ko": "전력 인프라 환경·사회 요건 조사",
+      "basis": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099120126140513160",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    },
+    {
+      "title_ko": "교통회랑 컨설팅 기업 매칭 검토",
+      "basis": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099110526111578754",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    }
+  ],
+  "tenders": []
+}
