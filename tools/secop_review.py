@@ -124,6 +124,11 @@ def review_api_rows(rows, now):
                              "tentative_deadline_at":candidate["deadline_at"],
                              "tentative_notice_url":candidate["notice_url"],
                              "clock_reference":SCHEDULE_CLOCK_REFERENCE}
+                else:
+                    # Retain the actual failed condition rather than masking
+                    # invalid, expired or mismatched notices as a clock issue.
+                    verdict={**candidate,"decision":"HOLD",
+                             "reason":"floating_"+candidate["reason"]}
         records.append({"process_id":sid,**verdict})
     return {"review_only":True,"production_import":False,"open_verified":False,
             "network_requests":0,"input_rows":len(rows),"invalid_identity_rows":invalid,
