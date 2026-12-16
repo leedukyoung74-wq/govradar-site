@@ -31,6 +31,9 @@ class FailedSourceRecoveryReviewTests(unittest.TestCase):
         self.assertEqual(rows["INT-UNGM"]["action"],"REQUIRE_WRITTEN_REUSE_AND_API_SCOPE_PERMISSION")
         self.assertEqual(rows["INT-AFDB"]["action"],"VERIFY_OFFICIAL_RSS_ENDPOINT_AND_PERMISSION")
         self.assertIn("CONSULTING_ONLY",{r["kind"] for r in rows["INT-ADB"]["references"]})
+        self.assertIn("HISTORICAL_AWARDS_NOT_OPEN_TENDERS",{r["kind"] for r in rows["INT-ADB"]["references"]})
+        self.assertIn("OFFICIAL_ALERT_SUBSCRIPTION_NOT_FEED",{r["kind"] for r in rows["INT-AFDB"]["references"]})
+        self.assertIn("OFFICIAL_SUBSCRIPTION_INSTRUCTIONS_NOT_FEED",{r["kind"] for r in rows["NAT-CA-CANADABUYS"]["references"]})
         self.assertIn("CATALOG_SAME_HOST_NOT_ALTERNATE",{r["kind"] for r in rows["NAT-CA-CANADABUYS"]["references"]})
     def test_missing_duplicate_or_changed_source_fails_closed(self):
         rows=self.registry()
