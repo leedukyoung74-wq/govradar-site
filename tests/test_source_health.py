@@ -112,6 +112,33 @@ class SourceHealthTest(unittest.TestCase):
                 self.assertIsNone(r["last_shape_match_at"])
                 self.assertEqual(t.call_count,1)
 
+    def test_world_bank_plain_text_json_exception_is_exact(self):
+        r = sh.probe(SPEC, {}, NOW, Mock(return_value=(200, "text/plain; charset=utf-8", GOOD[2])))
+        self.assertEqual(r["status"], "API_SHAPE_MATCH")
+        self.assertEqual(r["content_type"], "text/plain; charset=utf-8")
+        other = ("OTHER", "https://example.org/api", "procnotices", list)
+        r = sh.probe(other, {}, NOW, Mock(return_value=(200, "text/plain", GOOD[2])))
+        self.assertEqual(r["status"], "CONTENT_TYPE_MISMATCH")
+        for body in (b"<html>login</html>", b'{"procnotices":[]}'):
+            r = sh.probe(SPEC, {}, NOW, Mock(return_value=(200, "text/plain", body)))
+            self.assertNotEqual(r["status"], "API_SHAPE_MATCH")
+
+    def test_service_unavailable_retry_after_defers(self):
+        t = Mock(side_effect=urllib.error.HTTPError(SPEC[1], 503, "", {"Retry-After":"86400"}, None))
+        r = sh.probe(SPEC, {}, NOW, t, Mock())
+        self.assertEqual(r["status"], "RATE_LIMIT_DEFERRED")
+        self.assertEqual(r["attempts"], 1)
+
+    def test_dns_and_certificate_errors_are_distinguished(self):
+        t = Mock(side_effect=[sh.socket.gaierror("DNS"), GOOD])
+        r = sh.probe(SPEC, {}, NOW, t, Mock())
+        self.assertEqual(r["status"], "API_SHAPE_MATCH")
+        self.assertEqual(r["attempts"], 2)
+        t = Mock(side_effect=urllib.error.URLError(sh.ssl.SSLCertVerificationError("bad certificate")))
+        r = sh.probe(SPEC, {}, NOW, t, Mock())
+        self.assertEqual(r["status"], "TLS_VERIFICATION_FAILED")
+        self.assertEqual(r["attempts"], 1)
+
     def test_policy_rejects_unapproved_request_and_private_dns(self):
         with self.assertRaises(ValueError):
             sh.fetch("https://example.org")
