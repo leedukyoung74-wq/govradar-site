@@ -289,7 +289,7 @@ def _ocds_item(S, r, url, minv_eur=1.2e6):
             "deadline": raw[:10], "deadline_at": raw, "url": url, "sid": str(r.get("ocid") or r.get("id") or ""), "source": S,
             "type": "Tender notice", "project": "", "pm": "", "pmn": str(t.get("procurementMethodDetails") or "")[:60],
             "pg": PG.get(t.get("mainProcurementCategory"), ""), "ma": "", "est": str(round(amt)) if amt else "", "cur": v.get("currency", ""),
-            "est_gross": gross_only}
+            "est_gross": gross_only, "release_date": str(r.get("date") or "")}
 
 def uk_backfill_shard(cutoff, *, pieces=4):
     """Choose one rotating slice of the 19-day historical UK update window.
@@ -307,6 +307,50 @@ def uk_backfill_shard(cutoff, *, pieces=4):
     start = older_start + span * slot / pieces
     end = older_start + span * (slot + 1) / pieces
     return slot, start, end
+
+
+def uk_latest_eligible(rows, source="UK Find a Tender"):
+    """Select newest of observed eligible releases by aware publication time.
+
+    Conflicting duplicates without an unambiguous ordering are not eligible.
+    This does not establish current status of unobserved or filtered releases.
+    """
+    def published(row):
+        try:
+            v = datetime.datetime.fromisoformat(str(row.get("release_date") or "").replace("Z", "+00:00"))
+            return v.astimezone(datetime.timezone.utc) if v.tzinfo is not None else None
+        except (ValueError, TypeError, OverflowError):
+            return None
+    groups = {}
+    for row in rows:
+        if not row.get("sid"):
+            drop(source, "missing-ocid")
+            continue
+        groups.setdefault(row["sid"], []).append(row)
+    result = []
+    for group in groups.values():
+        unique = []
+        for row in group:
+            if row not in unique:
+                unique.append(row)
+        if len(unique) == 1:
+            result.append(unique[0])
+            for _ in group[1:]:
+                drop(source, "same-notice-update")
+            continue
+        dates = [published(row) for row in unique]
+        if any(d is None for d in dates):
+            drop(source, "release-order-unverified")
+            continue
+        latest = max(dates)
+        winners = [row for row, d in zip(unique, dates) if d == latest]
+        if len(winners) != 1:
+            drop(source, "release-order-conflict")
+            continue
+        result.append(winners[0])
+        for _ in group[1:]:
+            drop(source, "same-notice-update")
+    return result
 
 
 def uk():
@@ -355,13 +399,9 @@ def uk():
         if spare_pages > 0:
             out.extend(_ocds(S, older_url, mk, max_pages=spare_pages, timeout=20,
                              tries=1, time_budget=40, min_interval=2))
-    # The UK source releases can contain several updates for the same OCDS ID.
-    # Keep only the latest encountered release, without inventing a complete scan.
-    seen = {}
-    for x in out:
-        if x["sid"] in seen: drop(S, "same-notice-update")
-        seen[x["sid"]] = x
-    res = sorted(seen.values(), key=lambda x: -float(x["est"] or 0))
+    # The historical shard runs AFTER the recent window; arrival order is not
+    # publication order. Never let an older eligible release overwrite a newer one.
+    res = sorted(uk_latest_eligible(out, S), key=lambda x: -float(x["est"] or 0))
     for _ in res[40:]: drop(S, "source-cap")
     return res[:40]
 
