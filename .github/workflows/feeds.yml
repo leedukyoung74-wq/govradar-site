@@ -169,6 +169,9 @@ jobs:
       - name: Cross-check sample notices against official records (strict)
         if: inputs.task == 'daily'
         run: python tools/verify_samples.py 4
+        env:
+          WMM_SOURCE_STATE_REPO: "${{ github.workspace }}/data_branch"
+          WMM_SOURCE_RUN_COOLDOWN: "${{ runner.temp }}/wmm-wb-cooldown.json"
       - name: Check the public site reads fresh feeds (strict; stale = FAIL)
         if: inputs.task == 'daily' && always()
         run: python tools/check_site.py data_branch/feeds/site_check.json
