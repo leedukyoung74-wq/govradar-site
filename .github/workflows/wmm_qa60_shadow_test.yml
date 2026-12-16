@@ -1,0 +1,44 @@
+name: QA60 isolated shadow intake verification
+on:
+  push:
+    branches: ['qa60-wb-shadow-test-20261216']
+    paths: ['.github/workflows/wmm_qa60_shadow_test.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 29a487b8a332d8facb30f9eba791ef80a6b07e02
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: e4082856d74c129285efdfae6a557b821f0066f7
+          path: state-data
+          persist-credentials: false
+      - name: Regression and isolated bounded live sample
+        run: |
+          set -e
+          python3 -m unittest discover -s tests -p 'test_wb*.py' -v
+          python3 -m unittest discover -s tests -p 'test_source_*.py' -v
+          python3 -m unittest discover -s tests -p 'test_inbox_check.py' -v
+          python3 -m unittest discover -s tests -p 'test_*tender*.py' -v
+          python3 tools/wb_shadow_intake.py state-data --output "$RUNNER_TEMP/wb-shadow-intake.json"
+          python3 - <<'PY'
+          import json,os,pathlib
+          r=json.loads((pathlib.Path(os.environ['RUNNER_TEMP'])/'wb-shadow-intake.json').read_text())
+          assert r['requests']<=7 and len(r['records'])<=5
+          assert not r['publication_approved'] and not r['automatic_substitution_allowed']
+          assert all(x['publication_approved'] is False and x['automatic_substitution_allowed'] is False for x in r['records'])
+          print('QA60_SHADOW_GUARD_PASS')
+          PY
+          test -z "$(git status --porcelain --untracked-files=no)"
+          test -z "$(git -C state-data status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qa60-shadow-review
+          path: ${{ runner.temp }}/wb-shadow-intake.json
+          retention-days: 30
