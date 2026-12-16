@@ -1,0 +1,57 @@
+{
+  "schema": "wmm.research_evidence.v1",
+  "iso": "KG",
+  "status": "HOLD_SOURCE_READBACK_REQUIRED",
+  "eligible_for_import": false,
+  "baseline": {
+    "commit": "26464fd68388751fef23e7bb4023f660812dd1b3",
+    "blob": "58b2358e8e93bfb9dafa76993f62bb4c06ac4108",
+    "updated": "2026-11-07"
+  },
+  "research_date": "2026-12-16",
+  "direct_source_readback": false,
+  "independent_review": false,
+  "leader_rechecked": false,
+  "risk_rechecked": false,
+  "scope": "EVIDENCE_AND_MULTILINGUAL_SUMMARY_ONLY_NOT_COMPLETE_COUNTRY_UPDATE",
+  "sources": [
+    {
+      "published": "2026-12-10",
+      "url": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099121026093038438",
+      "title": "Kyrgyz Republic Regional Economic Development Project P167428 procurement plan",
+      "fact_ko": "세계은행 지역경제 개발사업 조달계획 색인 등록.",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    },
+    {
+      "published": "2026-11-09",
+      "url": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099110826212041584",
+      "title": "Second Regional Economic Development Project P175587 procurement plan",
+      "fact_ko": "세계은행 제2차 지역경제 개발사업 조달계획 색인 등록.",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    }
+  ],
+  "summary": {
+    "ko": "세계은행 지역경제 개발사업 P167428 및 P175587 조달계획이 각각 12월 10일과 11월 9일 색인에 등록됐다. 개별 입찰 미확인.",
+    "en": "World Bank procurement plans for regional economic development projects P167428 and P175587 were indexed on 10 December and 9 November. Individual tenders remain unverified.",
+    "es": "El Banco Mundial registró planes de contratación de P167428 y P175587 el 10 de diciembre y 9 de noviembre. Licitaciones individuales sin verificar.",
+    "fr": "La Banque mondiale a indexé les plans de passation P167428 et P175587 les 10 décembre et 9 novembre. Marchés individuels non vérifiés.",
+    "ar": "فهرس البنك الدولي خطط مشتريات المشروعين P167428 وP175587 في 10 ديسمبر و9 نوفمبر. المناقصات الفردية غير مؤكدة.",
+    "vi": "Ngân hàng Thế giới lập chỉ mục kế hoạch mua sắm P167428 và P175587 ngày 10/12 và 9/11. Chưa xác minh từng gói thầu.",
+    "id": "Bank Dunia mengindeks rencana pengadaan P167428 dan P175587 pada 10 Desember dan 9 November. Tender individual belum terverifikasi."
+  },
+  "opportunity_hypotheses": [
+    {
+      "title_ko": "지역개발 사업 개별 조달 추적",
+      "basis": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099121026093038438",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    },
+    {
+      "title_ko": "농촌 기반시설 협력 조사",
+      "basis": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099110826212041584",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    }
+  ],
+  "tenders": []
+}
