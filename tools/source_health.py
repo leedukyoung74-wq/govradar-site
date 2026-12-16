@@ -267,6 +267,34 @@ def atomic_write(path, obj):
             os.unlink(tmp)
 
 
+def host_defer_until(rows, url, now):
+    """Conservative exact-host cooldown shared across approved endpoints.
+    No inference about sibling domains or unrelated providers.
+    """
+    host = urllib.parse.urlsplit(url).hostname
+    deadlines = []
+    for row in rows.values():
+        if urllib.parse.urlsplit(row["url"]).hostname != host or not row.get("defer_until"):
+            continue
+        until = dt.datetime.fromisoformat(row["defer_until"])
+        if until.tzinfo is None:
+            raise ValueError("defer deadline lacks timezone")
+        if until > now:
+            deadlines.append(until)
+    return stamp(max(deadlines)) if deadlines else None
+
+
+def deferred_row(spec, old, until):
+    return {
+        "id": spec[0], "url": spec[1], "checked_at": old.get("checked_at"),
+        "attempts": 0, "http": None, "status": "RATE_LIMIT_DEFERRED",
+        "defer_until": until, "last_shape_match_at": old.get("last_shape_match_at"),
+        "last_good_sha256": old.get("last_good_sha256"),
+        "last_good_content_changed_at": old.get("last_good_content_changed_at"),
+        "semantic_verified": False, "publication_approved": False,
+    }
+
+
 def run(catalog, registry, previous, now, network=False, transport=fetch, sleep=time.sleep):
     inv = inventory(catalog, registry)
     if previous and (previous.get("schema") != SCHEMA or not isinstance(previous.get("sources"), dict)):
@@ -282,7 +310,14 @@ def run(catalog, registry, previous, now, network=False, transport=fetch, sleep=
                                   "status": "POLICY_HOLD" if spec not in approved else "OFFLINE_NOT_CHECKED",
                                   "attempts": 0, "semantic_verified": False, "publication_approved": False}
         else:
-            sources[source_id] = probe(spec, previous, now, transport, sleep)
+            # Include both prior committed rows and current-run responses. A 429
+            # from the first endpoint stops the next endpoint on the same host.
+            deadlines = [v for v in (host_defer_until(previous.get("sources", {}), spec[1], now),
+                                     host_defer_until(sources, spec[1], now)) if v]
+            if deadlines:
+                sources[source_id] = deferred_row(spec, old, stamp(max(dt.datetime.fromisoformat(v) for v in deadlines)))
+            else:
+                sources[source_id] = probe(spec, previous, now, transport, sleep)
     return {"schema": SCHEMA, "generated_at": stamp(now), "inventory": inv,
             "network_enabled": network, "approved_pilot_count": len(approved),
             "sources": sources, "publication_approved": False}
