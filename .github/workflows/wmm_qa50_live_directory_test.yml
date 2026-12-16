@@ -1,0 +1,58 @@
+name: QA50 additive public directory release check
+on:
+  push:
+    branches: ['qa50-live-directory-test-20261216']
+    paths: ['.github/workflows/wmm_qa50_live_directory_test.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 8e8ae88fb9c4d525b16c6de825735770d64507d5
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 1f9b60989f37fc0a38a3a0239c2f2f60711ce23d
+          path: baseline
+          persist-credentials: false
+      - name: Verify only public additive assets and home links changed
+        run: |
+          set -e
+          node --check public/sources/directory.js
+          python3 - <<'PY'
+          import json,re,hashlib
+          from pathlib import Path
+          from urllib.parse import urlsplit
+          a,b=Path('baseline/public'),Path('public')
+          langs=['ko','en','es','fr','ar','vi','id']
+          catalog=json.loads((b/'sources/catalog.json').read_text())
+          assert len(catalog['rows'])==2141 and len(catalog['places'])==216
+          assert catalog['scope']=='recorded links, not live feeds'
+          allowed={'official_record','publisher_record','candidate','restricted_automation','reference','collector_record'}
+          for row in catalog['rows']:
+              assert len(row)==5
+              u=urlsplit(row[3])
+              assert u.scheme=='https' and u.hostname and not u.username and not u.password and not u.port and not re.search(r'[?&](?:api[_-]?key|token|secret|password|access_token)=',u.query and '?'+u.query,re.I),row[:3]
+              assert row[4] in allowed
+          for l in langs:
+              old=(a/l/'index.html').read_bytes()
+              new=(b/l/'index.html').read_bytes()
+              clean,n=re.subn(rb'<div class="in" id="wmm-source-directory" style="margin:20px auto"><a class="btn" style="display:inline-block" href="/sources/(?:\?l=en)?">[^<]+</a></div>',b'',new)
+              assert n==1 and clean==old,l
+          old_files={str(p.relative_to(a)):p for p in a.rglob('*') if p.is_file()}
+          new_files={str(p.relative_to(b)):p for p in b.rglob('*') if p.is_file() and '.git' not in p.parts}
+          assert not (old_files.keys()-new_files.keys())
+          assert new_files.keys()-old_files.keys()=={'sources/index.html','sources/catalog.json','sources/directory.js'}
+          changes=[]
+          for k,p in old_files.items():
+              if hashlib.sha256(p.read_bytes()).digest()!=hashlib.sha256(new_files[k].read_bytes()).digest():
+                  changes.append(k)
+          assert set(changes)=={l+'/index.html' for l in langs},changes
+          countries=list((b/'data/c').glob('*.json'))
+          assert len(countries)==216,len(countries)
+          print('QA50 LIVE_ASSET_PASS 2141 source links; 7 home links; 216 country data files unchanged; no deleted public files')
+          PY
