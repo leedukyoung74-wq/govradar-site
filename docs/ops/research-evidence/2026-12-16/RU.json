@@ -1,0 +1,52 @@
+{
+  "schema": "wmm.research_evidence.v1",
+  "iso": "RU",
+  "status": "HOLD_SOURCE_READBACK_REQUIRED",
+  "eligible_for_import": false,
+  "baseline": {
+    "commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+    "blob": "93d35f9a3a823e862998ac8f5c79c851b13ed2f4",
+    "updated": "2026-10-30"
+  },
+  "research_date": "2026-12-16",
+  "direct_source_readback": false,
+  "independent_review": false,
+  "leader_rechecked": false,
+  "risk_rechecked": false,
+  "scope": "EVIDENCE_AND_MULTILINGUAL_SUMMARY_ONLY_NOT_COMPLETE_COUNTRY_UPDATE",
+  "sources": [
+    {
+      "published": "2026-11-05",
+      "url": "https://www.cbr.ru/press/event/?id=32963",
+      "title": "Summary of the Key Rate Discussion released",
+      "fact_ko": "러시아 중앙은행은 경제의 완만한 성장 및 2027~2028년 기준금리 전망 경로 상향을 설명했다.",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    },
+    {
+      "published": "2026-12-14",
+      "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/14/statement-by-the-high-representative-on-behalf-of-the-eu-on-russia-s-intensifying-hybrid-activity-against-the-eu-and-its-member-states/",
+      "title": "EU statement on Russian hybrid activity",
+      "fact_ko": "EU는 12월 14일 정보조작·개입에 대응하는 추가 제재 채택을 발표했다.",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    }
+  ],
+  "summary": {
+    "ko": "러시아 중앙은행은 11월 5일 완만한 경제성장과 금리 전망 경로 상향을 설명했다. EU는 12월 14일 추가 제재를 발표했다. 신규 거래 추천을 보류하고 법규 및 금융 위험 검토 대상으로만 관리한다.",
+    "en": "The Bank of Russia reported moderate growth and a higher projected policy-rate path on 5 November. The EU announced additional sanctions on 14 December. New transaction recommendations are withheld pending compliance and financial-risk review.",
+    "es": "El Banco de Rusia informó el 5 de noviembre de crecimiento moderado y una trayectoria prevista de tipos más alta. La UE anunció sanciones adicionales el 14 de diciembre. Se suspenden recomendaciones de nuevas transacciones hasta revisar riesgos y cumplimiento.",
+    "fr": "La Banque de Russie a indiqué le 5 novembre une croissance modérée et une trajectoire de taux relevée. L’UE a annoncé des sanctions supplémentaires le 14 décembre. Toute recommandation de transaction reste suspendue dans l’attente des vérifications.",
+    "ar": "أفاد بنك روسيا في 5 نوفمبر بنمو معتدل ورفع المسار المتوقع للفائدة. وأعلن الاتحاد الأوروبي عقوبات إضافية في 14 ديسمبر. تُعلّق توصيات المعاملات الجديدة إلى حين مراجعة الامتثال والمخاطر المالية.",
+    "vi": "Ngân hàng Nga ngày 5 tháng 11 nêu tăng trưởng vừa phải và điều chỉnh tăng lộ trình lãi suất dự kiến. EU công bố trừng phạt bổ sung ngày 14 tháng 12. Tạm dừng đề xuất giao dịch mới chờ rà soát tuân thủ và rủi ro.",
+    "id": "Bank Rusia pada 5 November melaporkan pertumbuhan moderat dan kenaikan proyeksi jalur suku bunga. UE mengumumkan sanksi tambahan pada 14 Desember. Rekomendasi transaksi baru ditahan hingga pemeriksaan kepatuhan dan risiko."
+  },
+  "opportunity_hypotheses": [],
+  "tenders": [],
+  "recommendation_status": "COMPLIANCE_HOLD_NO_NEW_TRANSACTION_RECOMMENDATION",
+  "risk_watch_only": [
+    "Sanctions and export controls",
+    "Financial and counterparty compliance",
+    "Legal review before any transaction"
+  ]
+}
