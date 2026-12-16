@@ -1,0 +1,49 @@
+{
+  "schema": "wmm.research_evidence.v1",
+  "iso": "JO",
+  "status": "HOLD_SOURCE_READBACK_REQUIRED",
+  "eligible_for_import": false,
+  "baseline": {
+    "commit": "26464fd68388751fef23e7bb4023f660812dd1b3",
+    "blob": "ca7ea0e9bcd52be873198f7cbe97ef3713454e5e",
+    "updated": "2026-11-07"
+  },
+  "research_date": "2026-12-16",
+  "direct_source_readback": false,
+  "independent_review": false,
+  "leader_rechecked": false,
+  "risk_rechecked": false,
+  "scope": "EVIDENCE_AND_MULTILINGUAL_SUMMARY_ONLY_NOT_COMPLETE_COUNTRY_UPDATE",
+  "sources": [
+    {
+      "published": "2026-12-15",
+      "url": "https://www.petra.gov.jo/openforum/index.php/en/news/jordan-launches-15-billion-plus-investment-program-for-national-water-carrier",
+      "title": "Jordan Launches $1.5 Billion-Plus Investment Program for National Water Carrier",
+      "fact_ko": "국가 송수사업 대비 수도망 및 폐수 재이용 투자 프로그램 USD1.5bn 초과 규모 발표. 개별 공고 미확인.",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    }
+  ],
+  "summary": {
+    "ko": "12월 15일 요르단은 국가 송수사업에 대비한 15억 달러 초과 수도망·폐수 인프라 투자 프로그램을 발표했다. 개별 계약 및 공급사 자격 미확인.",
+    "en": "Jordan announced a water-network and wastewater investment programme exceeding USD1.5 billion on 15 December. Individual contracts and supplier eligibility are unverified.",
+    "es": "Jordania anunció el 15 de diciembre un programa de inversión en redes de agua y aguas residuales superior a 1.500 millones USD. Contratos y elegibilidad sin verificar.",
+    "fr": "La Jordanie a annoncé le 15 décembre un programme d’investissement dans les réseaux d’eau et les eaux usées de plus de 1,5 milliard USD. Marchés et éligibilité non vérifiés.",
+    "ar": "أعلنت الأردن في 15 ديسمبر برنامج استثمار في شبكات المياه والصرف الصحي يتجاوز 1.5 مليار دولار. العقود والأهلية غير مؤكدة.",
+    "vi": "Jordan công bố ngày 15/12 chương trình đầu tư mạng nước và nước thải trên 1,5 tỷ USD. Chưa xác minh hợp đồng và điều kiện nhà cung cấp.",
+    "id": "Yordania mengumumkan program investasi jaringan air dan air limbah lebih dari USD1,5 miliar pada 15 Desember. Kontrak dan kelayakan belum terverifikasi."
+  },
+  "opportunity_hypotheses": [
+    {
+      "title_ko": "수처리 및 송수시설 후속 조달 확인",
+      "basis": "https://www.petra.gov.jo/openforum/index.php/en/news/jordan-launches-15-billion-plus-investment-program-for-national-water-carrier",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    },
+    {
+      "title_ko": "에너지 효율 설비 협력 검토",
+      "basis": "https://www.petra.gov.jo/openforum/index.php/en/news/jordan-launches-15-billion-plus-investment-program-for-national-water-carrier",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    }
+  ],
+  "tenders": []
+}
