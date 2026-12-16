@@ -1,0 +1,32 @@
+name: QA55 shared host cooldown integration tests
+on:
+  push:
+    branches: ['qa55-host-defer-test-20261216']
+    paths: ['.github/workflows/wmm_qa55_host_test.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 9a603ce2d22dceb056c4d9afadce4130e67a0691
+          persist-credentials: false
+      - name: Run regression suites with local HTTP fixtures and Git remotes
+        run: |
+          set -e
+          python3 -m unittest discover -s tests -p 'test_source_health*.py' -v
+          python3 -m unittest discover -s tests -p 'test_source_host_guard.py' -v
+          python3 -m unittest discover -s tests -p 'test_inbox_check.py' -v
+          python3 - <<'PY'
+          from pathlib import Path
+          w=Path('.github/workflows/feeds.yml').read_text()
+          assert w.count('WMM_SOURCE_STATE_REPO:')==2
+          assert w.count('WMM_SOURCE_RUN_COOLDOWN:')==2
+          assert '--health-report review-evidence/source-health.json' in w
+          assert 'python3 tools/source_host_guard.py data_branch --cooldown "$RUNNER_TEMP/wmm-wb-cooldown.json"' in w
+          assert "always() && inputs.task == 'daily' && !inputs.dry_run" in w
+          print('QA55_WORKFLOW_GUARD_PASS')
+          PY
