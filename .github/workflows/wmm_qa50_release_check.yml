@@ -1,0 +1,44 @@
+name: QA50 production candidate checks (offline)
+on:
+  push:
+    branches: ['qa50-release-test-20261216']
+    paths: ['.github/workflows/wmm_qa50_release_check.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 6d57c7e34f0bebe42a50cc365513bfe2099bce2a
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: a07fca04b075a78ab46edae97113da7b93730b9c
+          path: baseline
+          persist-credentials: false
+      - name: Guard regression and public source-directory preservation
+        run: |
+          set -e
+          python3 -m unittest discover -s tests -p 'test_inbox_check.py' -v
+          node --check cf/extra/sources/directory.js
+          python3 - <<'PY'
+          import json,collections
+          from pathlib import Path
+          from urllib.parse import urlsplit
+          p='cf/extra/sources/catalog.json'
+          a=json.loads(Path('baseline',p).read_text()); b=json.loads(Path(p).read_text())
+          assert a['places']==b['places']
+          old=collections.Counter(map(tuple,a['rows'])); new=collections.Counter(map(tuple,b['rows']))
+          assert not old-new
+          additions=list((new-old).elements())
+          assert len(additions)==9 and len(b['rows'])==2141
+          assert all(urlsplit(r[3]).scheme=='https' and not urlsplit(r[3]).username and not urlsplit(r[3]).password and r[4] in ('reference','collector_record','candidate','restricted_automation') for r in additions)
+          assert all(r[4]!='official_record' for r in additions)
+          assert len({(r[0],r[3]) for r in additions})==9
+          assert a['asof']==b['asof']
+          print('QA50 CATALOG_PASS 2132 preserved; 9 added; 2141 total; no fabricated freshness')
+          PY
+          git diff --name-only a07fca04b075a78ab46edae97113da7b93730b9c HEAD || true
