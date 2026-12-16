@@ -101,7 +101,9 @@ def plan(config, registry, health, now):
         elif until:
             action = "WAIT_FOR_ORIGINAL_HOST_COOLDOWN"
         elif status == "API_SHAPE_MATCH":
-            action = "KEEP_PRIMARY_SHAPE_CHECK_ONLY"
+            # Weekly check: a shape match older than eight days is not fresh.
+            last = state.clock(h["last_shape_match_at"])
+            action = "KEEP_PRIMARY_SHAPE_CHECK_ONLY" if now-last <= dt.timedelta(days=8) else "REVIEW_STALE_PRIMARY"
         else:
             action = RECOVERY.get(status, "REVIEW_PRIMARY_FAILURE")
         # Even an apparently healthy endpoint cannot be used as a replacement
