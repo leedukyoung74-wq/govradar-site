@@ -1,0 +1,62 @@
+{
+  "schema": "wmm.research_evidence.v1",
+  "iso": "ZM",
+  "status": "HOLD_SOURCE_READBACK_REQUIRED",
+  "eligible_for_import": false,
+  "baseline": {
+    "commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+    "blob": "32fbf424c366fc05acc7a209afcdc99c5ab36402",
+    "updated": "2026-10-30"
+  },
+  "research_date": "2026-12-16",
+  "direct_source_readback": false,
+  "independent_review": false,
+  "leader_rechecked": false,
+  "risk_rechecked": false,
+  "scope": "EVIDENCE_AND_MULTILINGUAL_SUMMARY_ONLY_NOT_COMPLETE_COUNTRY_UPDATE",
+  "sources": [
+    {
+      "published": "2026-11-06",
+      "url": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099110626104538753",
+      "title": "Irrigated and Sustainable Agriculture for Transformation P514111 procurement plan",
+      "fact_ko": "지속가능 농업 및 관개사업 조달계획 문서 등록.",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    },
+    {
+      "published": "2026-12-10",
+      "url": "https://www.mwds.gov.zm/?p=5613",
+      "title": "Zambia calls for expanded cooperation with Germany on water security",
+      "fact_ko": "12월 10일 수자원 관리 협력 확대 논의. 독일의 2024년 추가 1000만 유로 약속은 신규 2026년 지원금이 아님.",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    }
+  ],
+  "summary": {
+    "ko": "11월 6일 세계은행 관개·지속가능 농업사업 조달계획이 등록됐다. 12월 10일 잠비아 수자원부는 독일과 수자원 관리 및 에너지 효율 협력 확대를 논의했다. 개별 발주와 신규 자금 확정은 미확인이다.",
+    "en": "A World Bank irrigation and sustainable agriculture procurement plan was indexed on 6 November. Zambia discussed expanded water management and energy efficiency cooperation with Germany on 10 December. Individual awards and new funding remain unverified.",
+    "es": "El Banco Mundial registró un plan de riego y agricultura sostenible el 6 de noviembre. Zambia trató cooperación hídrica y eficiencia energética con Alemania el 10 de diciembre. No se verificaron adjudicaciones ni nuevos fondos.",
+    "fr": "Un plan de passation pour l’irrigation et l’agriculture durable a été répertorié le 6 novembre. La Zambie a discuté de coopération avec l’Allemagne sur l’eau et l’efficacité énergétique le 10 décembre. Marchés et nouveaux fonds non vérifiés.",
+    "ar": "أُدرجت خطة مشتريات للري والزراعة المستدامة في 6 نوفمبر. وناقشت زامبيا مع ألمانيا التعاون في المياه وكفاءة الطاقة في 10 ديسمبر. لم تتحقق العقود أو التمويلات الجديدة.",
+    "vi": "Kế hoạch mua sắm tưới tiêu và nông nghiệp bền vững được ghi nhận ngày 6 tháng 11. Zambia thảo luận hợp tác quản lý nước và hiệu quả năng lượng với Đức ngày 10 tháng 12. Chưa xác minh hợp đồng hay vốn mới.",
+    "id": "Rencana pengadaan irigasi dan pertanian berkelanjutan tercatat pada 6 November. Zambia membahas kerja sama air dan efisiensi energi dengan Jerman pada 10 Desember. Kontrak dan pendanaan baru belum diverifikasi."
+  },
+  "opportunity_hypotheses": [
+    {
+      "title_ko": "스마트 관개설비 조달 추적",
+      "basis": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099110626104538753",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    },
+    {
+      "title_ko": "수처리 설비 공급기업 조사",
+      "basis": "https://www.mwds.gov.zm/?p=5613",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    },
+    {
+      "title_ko": "에너지 효율화 협력사업 검토",
+      "basis": "https://www.mwds.gov.zm/?p=5613",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    }
+  ],
+  "tenders": []
+}
