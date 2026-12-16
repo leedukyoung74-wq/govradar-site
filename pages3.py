@@ -556,7 +556,7 @@ def home_deadline_board(L, limit=6, full=False, iso=None):
     return chips + f'<p class="note" id="home-tender-state" role="status">{status[0]}</p><ul class="dl" id="home-tender-live"{attrs}></ul><noscript><p class="note">{status[1]}</p></noscript>' + "<script>" + DLJS + "</script><script>" + HOME_TENDER_JS + "</script><script>" + DEADLINE_COUNT_JS + "</script><script>(function(){" + "var cfg="+settings+";" + r"""
 var ul=document.getElementById("home-tender-live"),msg=document.getElementById("home-tender-state");
 if(!ul||!msg)return;
-function unavailable(){ul.replaceChildren();msg.textContent=cfg.status[1];if(cfg.iso){var count=document.getElementById("ci-t"), detail=document.getElementById("ci-deadline-count");if(count)count.textContent="–";if(detail)detail.textContent="";}}
+function unavailable(){ul.replaceChildren();msg.textContent=cfg.status[1];if(cfg.iso){var count=document.getElementById("ci-t"), detail=document.getElementById("ci-deadline-count");if(count)count.textContent="–";if(detail)detail.textContent="";var stamp=document.getElementById("ci-t-source");if(stamp)stamp.textContent="";}}
 function el(tag,cls,value){var n=document.createElement(tag);if(cls)n.className=cls;if(value!=null)n.textContent=value;return n;}
 var cs=document.querySelectorAll(".dlf .chip"), selected="all";
 function filter(k){selected=k;cs.forEach(function(c){c.classList.toggle("on",c.dataset.s===k)});Array.from(ul.children).forEach(function(li){li.hidden=k!=="all"&&!String(li.dataset.s||"").split(" ").includes(k);});}
@@ -573,6 +573,7 @@ fetch("https://raw.githubusercontent.com/leedukyoung74-wq/govradar-site/data/fee
  if(rows===null){unavailable();if(timer!==null)clearInterval(timer);return;}
  if(cfg.iso){var count=document.getElementById("ci-t"), detail=document.getElementById("ci-deadline-count");
    if(count)count.textContent=String(snap.total);
+   var stamp=document.getElementById("ci-t-source");if(stamp)stamp.textContent=j.updated;
    if(detail)detail.textContent=deadlineCountText(snap.breakdown,snap.total,cfg.counts,cfg.L==="ar"?"ar-u-nu-latn":cfg.L);
  }
  var key=JSON.stringify(rows.map(function(r){return [r.url,r.i.ms];}));
@@ -607,7 +608,7 @@ fetch("https://raw.githubusercontent.com/leedukyoung74-wq/govradar-site/data/fee
  filter(selected);msg.textContent=rows.length?"":cfg.status[2];GRDL.watch(cfg.L);
  }
  update();
- if(cfg.iso)timer=setInterval(update,30000);
+ if(cfg.iso&&lastKey!==null)timer=setInterval(update,30000);
  var expires=Date.parse(j.updated)+108000000;
  function expire(){if(Date.now()>=expires){unavailable();if(timer!==null)clearInterval(timer);}else if(cfg.iso)update();}
  setTimeout(expire,Math.max(0,expires-Date.now()));
@@ -1293,7 +1294,7 @@ def cty_intel(iso, L):
     s = CI.get(L) or CI["en"]; S = _json.dumps(s, ensure_ascii=False)
     dc = DEADLINE_COUNT_LABELS.get(L, DEADLINE_COUNT_LABELS["en"]); DC = _json.dumps(dc, ensure_ascii=False)
     return f'''<section class="ci" id="tender-intel" data-iso="{iso}"><h2>{s[0]}</h2><p class="note">{s[1]}</p>
-<div class="cist"><div><b id="ci-t">–</b><span>{dc[0]}</span><small id="ci-deadline-count" aria-live="polite"></small><small>{dc[3]}</small></div><div><b id="ci-p">–</b><span>{s[3]}</span><small id="ci-pu"></small></div><div><b id="ci-a">–</b><span>{s[4]}</span><small id="ci-al"></small></div><div><b id="ci-v">–</b><span>{s[15]}</span><small id="ci-vu"></small></div></div>
+<div class="cist"><div><b id="ci-t">–</b><span>{dc[0]}</span><small id="ci-deadline-count" aria-live="polite"></small><small id="ci-t-source"></small><small>{dc[3]}</small></div><div><b id="ci-p">–</b><span>{s[3]}</span><small id="ci-pu"></small></div><div><b id="ci-a">–</b><span>{s[4]}</span><small id="ci-al"></small></div><div><b id="ci-v">–</b><span>{s[15]}</span><small id="ci-vu"></small></div></div>
 <div class="cicols"><div><h3>{s[6]}</h3><ol id="ci-pl" class="cil"></ol><p class="fine">{s[13]}</p></div><div><h3>{s[16]}</h3><ol id="ci-vl" class="cil"></ol></div><div><h3>{s[7]}</h3><ol id="ci-al2" class="cil"></ol></div></div>
 <p class="cta"><a class="btn pri" href="/{L}/win/">{s[10]}</a> <a class="btn" href="/{L}/pricing/?p=fit#order">{s[11]}</a></p><p class="fine" id="ci-src"></p>{lic_note(L)}</section>
 <style>.ci{{margin:48px 0}}.cist{{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}}.cist div{{background:var(--bg2,#f3f5f8);padding:16px;border-radius:10px}}.cist b{{display:block;font-size:30px;line-height:1.1}}.cist span{{display:block;font-size:14px}}.cist small{{display:block;font-size:13px;opacity:.75;margin-top:4px}}.cicols{{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}}.cil{{padding:0;margin:0;list-style:none}}.cil li{{padding:10px 0;border-bottom:1px solid rgba(127,127,127,.18);font-size:15px;line-height:1.45}}.cil li a{{color:inherit}}.cil li small{{display:block;opacity:.72;font-size:13px}}@media(max-width:760px){{.cist{{grid-template-columns:1fr 1fr;gap:8px}}.cist div{{padding:12px 10px}}.cist b{{font-size:22px}}.cist span{{font-size:12px}}.cicols{{grid-template-columns:1fr}}}}</style>
