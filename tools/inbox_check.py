@@ -6,7 +6,7 @@
          <출력>/<이름>.ready.json  (통과한 나라만: {"d1":{ISO:..}, "tr":{언어:{ISO:..}}, "tenders":[...]})
  - 의미 검수(내용이 출처와 맞는지)는 하지 않는다 — 그건 Claude/ChatGPT 표본 검수 몫.
 """
-import datetime, hashlib, json, re, sys, pathlib, urllib.request, ssl
+import datetime, hashlib, json, re, sys, pathlib, urllib.request, ssl, os, tempfile
 
 HANGUL = re.compile(r"[가-힣]")
 PHONE = re.compile(r"01[016789][-. ]?\d{3,4}[-. ]?\d{4}")
@@ -41,10 +41,46 @@ def reach(url, timeout=12):
         return None
 
 
+def explicit_review_hold(obj):
+    """Negative evidence metadata must never be lost in a wrapper.
+    Absence is legacy/unknown, not affirmative semantic verification.
+    """
+    if not isinstance(obj, dict):
+        return True
+    status = obj.get("status", "")
+    if not isinstance(status, str) or status.upper().startswith(("HOLD", "REVIEW_ONLY", "BLOCKED")):
+        return True
+    if obj.get("schema") == "wmm.research_evidence.v1":
+        return True
+    if any(obj.get(k) is False for k in ("eligible_for_import", "direct_source_readback",
+                                        "direct_readback", "independent_review",
+                                        "leader_rechecked", "risk_rechecked")):
+        return True
+    if (obj.get("publication_date_unverified") is True
+            or obj.get("date_type") == "EVENT_DATE_PUBLICATION_UNVERIFIED"
+            or obj.get("semantic_review_required") is True
+            or obj.get("source_conflicts")):
+        return True
+    evidence = obj.get("evidence", "")
+    if isinstance(evidence, str) and (evidence.endswith("SEARCH_EXTRACT_ONLY")
+                                       or "SEMANTIC_REVIEW_PENDING" in evidence):
+        return True
+    probe = obj.get("direct_probe")
+    if isinstance(probe, dict) and probe.get("semantic_review_required") is True:
+        return True
+    return False
+
+
 def check_country(iso, v, tr, net=True):
     if not isinstance(v, dict):
         return ["국가 항목은 객체여야 함"]
     why = []
+    if explicit_review_hold(v) or ("review" in v and explicit_review_hold(v["review"])):
+        why.append("REVIEW_HOLD_NOT_ELIGIBLE_FOR_IMPORT")
+    for item in v.get("sources", []) if isinstance(v.get("sources"), list) else []:
+        if not isinstance(item, dict) or explicit_review_hold(item):
+            why.append("SOURCE_EVIDENCE_HOLD_NOT_ELIGIBLE_FOR_IMPORT")
+            break
     if not ISO.match(iso):
         why.append("ISO 코드 형식 아님")
     for k in REQ:
@@ -114,6 +150,8 @@ def check_country(iso, v, tr, net=True):
             why.append(f"열리지 않는 출처 {res.count(False)}개(404/DNS)")
         if res.count(True) == 0:
             why.append("열리는 출처 0개(모두 차단·시간초과) — 사람 확인 필요")
+        elif revised_contract(v.get("asof")) and res.count(None):
+            why.append("일부 출처 접근 미확인 — 신규 조사 보류")
     return why
 
 
@@ -300,8 +338,27 @@ def template_repeats(C):
     return {iso for isos in sig.values() if len(isos) >= 3 for iso in isos}   # 3개국 이상 똑같으면 틀 반복
 
 
+def atomic_json(path, payload):
+    """Publish a complete JSON file or leave the destination unchanged."""
+    path = pathlib.Path(path)
+    tmp = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent,
+                                         prefix="." + path.name + ".", suffix=".tmp", delete=False) as f:
+            tmp = pathlib.Path(f.name)
+            json.dump(payload, f, ensure_ascii=False, indent=1)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp, path)
+    finally:
+        if tmp is not None:
+            tmp.unlink(missing_ok=True)
+
+
 def retry_due(previous, digest, net, ready_path, now):
     """A prior offline verdict or transient link outage is not permanent QA."""
+    if not isinstance(previous, dict):
+        return True
     if previous.get("sha256") != digest or previous.get("network_checked") is not net:
         return True
     if previous.get("pass", 0) and not ready_path.exists():
@@ -326,7 +383,16 @@ def run(inbox, out, net=True, now=None):
         ready_path = out / f"{name}.ready.json"
         # Same-day corrected documents keep their filename. Re-evaluate by content,
         # not by the existence of yesterday's/earlier review verdict.
-        digest = hashlib.sha256(f.read_bytes()).hexdigest()
+        try:
+            raw = f.read_bytes()
+        except OSError as e:
+            ready_path.unlink(missing_ok=True)
+            rep = {"file": f.name, "sha256": None, "countries": {}, "error": f"INPUT_READ_FAILED: {type(e).__name__}",
+                   "network_checked": net, "checked_at": now.isoformat(), "retry_after": None}
+            atomic_json(report_path, rep)
+            done.append(rep)
+            continue
+        digest = hashlib.sha256(raw).hexdigest()
         if report_path.exists():
             try:
                 previous = json.loads(report_path.read_text(encoding="utf-8"))
@@ -341,13 +407,20 @@ def run(inbox, out, net=True, now=None):
         rep = {"file": f.name, "sha256": digest, "countries": {}, "error": None,
                "network_checked": net, "checked_at": now.isoformat(), "retry_after": None}
         try:
-            j = json.load(open(f, encoding="utf-8"))
+            j = json.loads(raw.decode("utf-8"))
+            if not isinstance(j, dict):
+                raise ValueError("submission must be an object")
+            review = j.get("review", {})
+            if not isinstance(review, dict):
+                raise ValueError("invalid review metadata")
+            if explicit_review_hold(j) or explicit_review_hold(review):
+                raise ValueError("REVIEW_HOLD_NOT_ELIGIBLE_FOR_IMPORT")
             C, tr = j["countries"], j.get("tr", {})
             if not isinstance(C, dict) or not isinstance(tr, dict):
                 raise ValueError("countries·tr는 객체여야 함")
         except Exception as e:
             rep["error"] = f"JSON 읽기 실패: {e}"
-            json.dump(rep, open(report_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            atomic_json(report_path, rep)
             done.append(rep)
             continue
         ready = {"d1": {}, "tr": {L: {} for L in LANGS}, "tenders": []}
@@ -361,7 +434,7 @@ def run(inbox, out, net=True, now=None):
                 why.append("다른 나라와 agenda·needs·watch 가 똑같음(틀 반복)")
             # A temporarily unreachable source may recover; keep the failed
             # row out of ready, but retry identical input after one hour.
-            if net and any("열리는 출처 0개" in reason or "열리지 않는 출처" in reason for reason in why):
+            if net and any("열리는 출처 0개" in reason or "열리지 않는 출처" in reason or "일부 출처 접근 미확인" in reason for reason in why):
                 rep["retry_after"] = (now + datetime.timedelta(hours=1)).isoformat()
             rep["countries"][iso] = {"verdict": "PASS" if not why else "FAIL", "why": why}
             if not why:
@@ -372,11 +445,25 @@ def run(inbox, out, net=True, now=None):
         for t in j.get("tenders", []):
             if isinstance(t, list) and len(t) == 8 and t[0] in ok and str(t[4]).startswith("https://"):
                 ready["tenders"].append(t)
+        # Do not emit a ready artifact if the source changed while validation ran.
+        try:
+            unchanged = f.read_bytes() == raw
+        except OSError:
+            unchanged = False
+        if not unchanged:
+            rep["error"] = "INPUT_CHANGED_DURING_CHECK"
+            rep["countries"] = {}
+            rep["pass"] = 0
+            rep["fail"] = len(C)
+            rep["retry_after"] = now.isoformat()
+            atomic_json(report_path, rep)
+            done.append(rep)
+            continue
         rep["pass"] = len(ok)
         rep["fail"] = len(C) - len(ok)
-        json.dump(rep, open(report_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        atomic_json(report_path, rep)
         if ok:
-            json.dump(ready, open(ready_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            atomic_json(ready_path, ready)
         done.append(rep)
     return done
 
