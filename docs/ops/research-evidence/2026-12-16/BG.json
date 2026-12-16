@@ -1,0 +1,58 @@
+{
+  "schema": "wmm.research_evidence.v1",
+  "iso": "BG",
+  "status": "HOLD_SOURCE_READBACK_REQUIRED",
+  "eligible_for_import": false,
+  "baseline": {
+    "commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+    "blob": "3b7ee006e108dca3b03e796af79dbd609c8e5fcf",
+    "updated": "2026-11-07"
+  },
+  "research_date": "2026-12-16",
+  "direct_source_readback": false,
+  "independent_review": false,
+  "leader_rechecked": false,
+  "risk_rechecked": false,
+  "scope": "EVIDENCE_AND_MULTILINGUAL_SUMMARY_ONLY_NOT_COMPLETE_COUNTRY_UPDATE",
+  "sources": [
+    {
+      "published": "2026-12-04",
+      "url": "https://cinea.ec.europa.eu/funding-opportunities/calls-proposals/innovation-fund-2026-sme-call_en?prefLang=bg",
+      "title": "Innovation Fund 2026 SME call",
+      "fact_ko": "EU 공모 개시일 12월 4일, 총 2억 EUR. 불가리아 단독 배정 아님; 개별 자격 및 최신 접수 상태 미확인.",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    }
+  ],
+  "summary": {
+    "ko": "EU 혁신기금은 12월 4일 청정기술 중소기업 공모를 개시했으며 총 예산은 2억 유로다. 불가리아 단독 배정이나 개별 기업 수주가 아니다. 국가혁신기금의 별도 해외시장 지원은 안내 마감일 12월 1일 경과로 신규 모집에 포함하지 않는다.",
+    "en": "The EU Innovation Fund opened a EUR200 million clean-technology SME call on 4 December. This is not a Bulgaria-only allocation or an individual award. A separate national innovation fund market-entry call is excluded from new openings because its listed 1 December deadline has passed.",
+    "es": "El Fondo de Innovación de la UE abrió el 4 de diciembre una convocatoria de 200 millones EUR para pymes de tecnología limpia. No es exclusiva de Bulgaria ni una adjudicación. Se excluye la convocatoria nacional cuyo plazo indicado venció el 1 de diciembre.",
+    "fr": "Le Fonds européen pour l’innovation a lancé le 4 décembre un appel PME de technologies propres de 200 millions EUR. Il ne s’agit ni d’une enveloppe bulgare exclusive ni d’une attribution. L’appel national dont l’échéance annoncée était le 1er décembre est exclu.",
+    "ar": "أطلق صندوق الابتكار الأوروبي في 4 ديسمبر دعوة للشركات الصغيرة في التكنولوجيا النظيفة بقيمة 200 مليون يورو. لا يقتصر التمويل على بلغاريا ولا يمثل ترسية فردية. استُبعدت الدعوة الوطنية التي انتهى موعدها المعلن في 1 ديسمبر.",
+    "vi": "Quỹ Đổi mới EU mở đợt hỗ trợ SME công nghệ sạch trị giá 200 triệu EUR ngày 4 tháng 12. Không phải khoản riêng cho Bulgaria hoặc hợp đồng cá nhân. Đợt quỹ quốc gia có hạn công bố ngày 1 tháng 12 đã qua nên bị loại.",
+    "id": "Dana Inovasi UE membuka panggilan UKM teknologi bersih EUR200 juta pada 4 Desember. Ini bukan alokasi khusus Bulgaria atau hibah individual. Panggilan nasional dengan tenggat tercantum 1 Desember dikecualikan."
+  },
+  "opportunity_hypotheses": [
+    {
+      "title_ko": "EU 청정기술 공모 적격 현지 기업 조사",
+      "basis": "https://cinea.ec.europa.eu/funding-opportunities/calls-proposals/innovation-fund-2026-sme-call_en?prefLang=bg",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    },
+    {
+      "title_ko": "현지 SME 친환경 기술 협력 검토",
+      "basis": "https://cinea.ec.europa.eu/funding-opportunities/calls-proposals/innovation-fund-2026-sme-call_en?prefLang=bg",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    }
+  ],
+  "tenders": [],
+  "excluded_watch": [
+    {
+      "url": "https://www.nif.government.bg/en/news/85",
+      "listed_deadline": "2026-12-01",
+      "status": "PAST_LISTED_DEADLINE_NOT_CURRENT_OPENING",
+      "direct_readback": false,
+      "publication_date_unverified": true
+    }
+  ]
+}
