@@ -261,6 +261,12 @@ def all_empty_fallback(prev, now, stamp):
         keep.append(y)
     return keep
 
+def exclude_uk_terminal_carry(prev, terminal_ids):
+    """Only hold exact FTS OCIDs; never suppress another provider's record."""
+    return {url: x for url, x in prev.items()
+            if not (x.get("source") == "UK Find a Tender" and x.get("sid") in terminal_ids)}
+
+
 def main():
     import feed_more as FM
     prev = {}
@@ -294,8 +300,7 @@ def main():
         carry_prev = prev
         if nm_ == "UK Find a Tender":
             terminal_ids = set(FM.stat(nm_).get("observed_terminal_ids", []))
-            carry_prev = {url: x for url, x in prev.items()
-                          if not (x.get("source") == nm_ and x.get("sid") in terminal_ids)}
+            carry_prev = exclude_uk_terminal_carry(prev, terminal_ids)
             FM.stat(nm_)["prior_terminal_held"] = len(prev) - len(carry_prev)
         extra, cc = carry(nm_, got, state, carry_prev, now, stamp, VS.official_record, budget)
         got = got + extra
