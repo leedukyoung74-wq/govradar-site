@@ -35,6 +35,13 @@ class HomeTenderBoardTests(unittest.TestCase):
             self.assertIn('countryTenderSnapshot(j,now,cfg.iso,cfg.limit)',html)
             self.assertNotIn('<li class=',html)
         self.assertIn('"iso": "GB-SCT"',P.country_tender_preview("en","GB-SCT"))
+        for lang in ("ko","en","es","fr","ar","vi","id"):
+            compact=P.country_tender_compact(lang,"ET")
+            self.assertIn('id="ci-t">–</b>',compact)
+            self.assertIn('id="ci-deadline-count"',compact)
+            self.assertIn('id="ci-t-source"',compact)
+            self.assertIn(P.COUNTRY_TENDER_SCOPE_NOTE[lang],compact)
+            self.assertIn(P.COUNTRY_TENDER_SCOPE_MISSING[lang],compact)
         with self.assertRaises(ValueError):
             P.country_tender_preview("en","../GB")
 
@@ -80,7 +87,19 @@ console.log(JSON.stringify([result(now,"ET"),result(now+60000,"ET"),result(now+1
             [3,{"exact":2,"uncertain":1},["second","fourth"]],
             [2,{"exact":1,"uncertain":1},["fourth","third"]],
             [1,{"exact":1,"uncertain":0},["foreign"]],
-            None,[0,{"exact":0,"uncertain":0},[]],None])
+            None,None,None])
+
+    @unittest.skipUnless(shutil.which("node"),"Node.js required")
+    def test_unattributed_country_differs_from_observed_zero(self):
+        script="global.window={};\n"+P.DLJS+"\n"+P.HOME_TENDER_JS+"""
+const now=Date.parse("2026-12-16T15:00:00Z");
+const j={updated:"2026-12-16T14:00Z",count:2,items:[
+{title:"expired",iso:"ET",slug:"ethiopia",url:"https://example.org/expired",deadline_at:"2026-12-16T14:00:00Z"},
+{title:"other",iso:"GB",slug:"united-kingdom",url:"https://example.org/other",deadline_at:"2026-12-17T00:00:00Z"}]};
+console.log(JSON.stringify([countryTenderSnapshot(j,now,"ET",2),countryTenderSnapshot(j,now,"KR",2),countryTenderSnapshot(j,now,"GB-SCT",2)]));
+"""
+        out=json.loads(subprocess.check_output(["node","-e",script],text=True))
+        self.assertEqual(out,[{"total":0,"breakdown":{"exact":0,"uncertain":0},"rows":[]},None,None])
 
     @unittest.skipUnless(shutil.which("node"),"Node.js required")
     def test_global_snapshot_counts_match_preview_and_kst_day(self):
