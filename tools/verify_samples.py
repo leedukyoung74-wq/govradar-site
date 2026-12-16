@@ -72,11 +72,13 @@ def official_record(x):
         checked = policy.check(r)
         title = r.get("bid_description") or r.get("project_name")
         buyer = r.get("contact_organization") or r.get("project_name")
-        if checked["reason"] == "cancelled-notice":
-            return fill(sid,title,checked["deadline"],"cancellation",buyer)
-        if checked["kind"] == "AWARD":
-            # Published contract award is not an open solicitation.
-            return fill(sid,title,checked["deadline"],"complete",buyer)
+        if checked["reason"] == "cancelled-notice" or checked["kind"] == "AWARD":
+            # A uniquely identified terminal record does not need a deadline.
+            terminal = "cancellation" if checked["reason"] == "cancelled-notice" else "complete"
+            fill(sid,title,checked["deadline"],terminal,buyer)
+            rec["ok"] = bool(title)
+            rec["why"] = "" if title else "terminal record missing title"
+            return rec
         if checked["reason"]:
             rec.update(id=sid,title=title,buyer=buyer,status_raw=r.get("notice_status"),why=checked["reason"])
             return rec
