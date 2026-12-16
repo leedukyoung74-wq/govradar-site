@@ -1,7 +1,7 @@
 {
   "schema": "wmm.research_evidence.v1",
   "iso": "GR",
-  "status": "HOLD_SOURCE_READBACK_REQUIRED",
+  "status": "HOLD_PARTIAL_READBACK_AND_COUNTRY_QA_REQUIRED",
   "eligible_for_import": false,
   "baseline": {
     "commit": "9e5e692ae33418082b434eac016375a6a402d1fe",
@@ -20,8 +20,18 @@
       "url": "https://greece20.gov.gr/en/greece-submits-final-payment-requests-under-the-recovery-and-resilience-facility/",
       "title": "Greece final RRF requests submitted",
       "fact_ko": "그리스 2.0 최종 보조금·대출 지급 요청 제출 발표.",
-      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
-      "direct_readback": false
+      "evidence": "DIRECT_BODY_MARKERS_MATCHED_SEMANTIC_REVIEW_PENDING",
+      "direct_readback": true,
+      "direct_probe": {
+        "run_id": 49749840090,
+        "sha256": "2ec086ceb054c1927e1d07ab2d9c407a10d6b471a2a8f6e3f282aa862591ba4c",
+        "markers": {
+          "29 september 2026": true,
+          "final": true,
+          "payment request": true
+        },
+        "semantic_review_required": true
+      }
     },
     {
       "published": "2026-12-15",
