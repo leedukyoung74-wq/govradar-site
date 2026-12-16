@@ -498,13 +498,14 @@ HOME_TENDER_JS = r"""
 function homeTenderCandidates(j, now, limit) {
   if (!j || !Array.isArray(j.items) || j.count!==j.items.length ||
       !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?Z$/.test(String(j.updated||""))) return null;
-  var stamp=Date.parse(j.updated), age=now-stamp;
+  var updated=GRDL.info(j.updated,"",now), stamp=updated.ms, age=now-stamp;
+  if(!updated.timed)return null;
   if(!Number.isFinite(stamp)||age< -300000||age>108000000) return null;
   var seen=new Set(), rows=[];
   j.items.forEach(function(x){
     if(!x||x.stale||x.verify==="partial"||typeof x.title!=="string"||!x.title.trim()||
        typeof x.url!=="string"||!/^https:\/\//.test(x.url)||
-       !/^[A-Z]{2}$/.test(String(x.iso||""))||!/^[-a-z0-9]+$/.test(String(x.slug||""))) return;
+       !/^[A-Z]{2}$/.test(String(x.iso||""))||!/^[-a-z0-9]*$/.test(String(x.slug||""))) return;
     var u;
     try { u=new URL(x.url); } catch(e){return;}
     if(u.protocol!=="https:"||u.username||u.password||seen.has(u.href))return;
@@ -513,18 +514,29 @@ function homeTenderCandidates(j, now, limit) {
     seen.add(u.href);rows.push({x:x,i:i,url:u.href});
   });
   rows.sort(function(a,b){return a.i.ms-b.i.ms||a.url.localeCompare(b.url);});
-  return rows.slice(0,limit);
+  return limit==null?rows:rows.slice(0,limit);
 }
 """
-def home_deadline_board(L, limit=6):
+def home_deadline_board(L, limit=6, full=False):
     status = HOME_TENDER_STATUS.get(L, HOME_TENDER_STATUS["en"])
-    # Static HTML has no historical records; JS renders only a fresh snapshot.
-    settings = _json.dumps({"L":L,"limit":limit,"status":status,
-                           "external":TENDER_DISCLOSURE.get(L,TENDER_DISCLOSURE["en"])["external"]}, ensure_ascii=False)
-    return f'<p class="note" id="home-tender-state" role="status">{status[0]}</p><ul class="dl" id="home-tender-live"></ul><noscript><p class="note">{status[1]}</p></noscript>' + "<script>" + DLJS + "</script><script>" + HOME_TENDER_JS + "</script><script>(function(){" + "var cfg="+settings+";" + r"""
+    ko = L == "ko"
+    settings = _json.dumps({"L":L,"limit":limit,"status":status,"full":full,
+                           "watch":SV.get(L,SV["en"]), "new":pt("new",L),
+                           "external":TENDER_DISCLOSURE.get(L,TENDER_DISCLOSURE["en"])["external"],
+                           "secondary":SECONDARY_LABEL.get(L,SECONDARY_LABEL["en"]),
+                           "secondaryHosts":sorted(SECONDARY_HOSTS)}, ensure_ascii=False)
+    chips = ('<div class="filters dlf"><button class="chip on" data-s="all">'+("전체" if ko else "All")+'</button>'+
+             "".join(f'<button class="chip" data-s="{k}">{nk if ko else ne}</button>' for k,nk,ne,*_ in SECT)+"</div>") if full else ""
+    attrs = f' data-feed="1" data-l="{L}"' if full else ""
+    return chips + f'<p class="note" id="home-tender-state" role="status">{status[0]}</p><ul class="dl" id="home-tender-live"{attrs}></ul><noscript><p class="note">{status[1]}</p></noscript>' + "<script>" + DLJS + "</script><script>" + HOME_TENDER_JS + "</script><script>(function(){" + "var cfg="+settings+";" + r"""
 var ul=document.getElementById("home-tender-live"),msg=document.getElementById("home-tender-state");
 if(!ul||!msg)return;
 function el(tag,cls,value){var n=document.createElement(tag);if(cls)n.className=cls;if(value!=null)n.textContent=value;return n;}
+var cs=document.querySelectorAll(".dlf .chip"), selected="all";
+function filter(k){selected=k;cs.forEach(function(c){c.classList.toggle("on",c.dataset.s===k)});Array.from(ul.children).forEach(function(li){li.hidden=k!=="all"&&!String(li.dataset.s||"").split(" ").includes(k);});}
+cs.forEach(function(c){c.addEventListener("click",function(){filter(c.dataset.s);});});
+var q=new URLSearchParams(location.search).get("s");
+if(Array.from(cs).some(function(c){return c.dataset.s===q;}))filter(q);
 fetch("https://raw.githubusercontent.com/leedukyoung74-wq/govradar-site/data/feeds/tenders.json",{cache:"no-store"})
 .then(function(r){if(!r.ok)throw Error("feed");return r.json();})
 .then(function(j){
@@ -533,56 +545,41 @@ fetch("https://raw.githubusercontent.com/leedukyoung74-wq/govradar-site/data/fee
  ul.replaceChildren();
  rows.forEach(function(row){
    var x=row.x,i=row.i,li=el("li"),dd=el("span","dd",i.date.slice(5).replace("-","/")),tt=el("span","tt");
-   li.dataset.gr="1";li.dataset.at=x.deadline_at||"";li.dataset.dl=x.deadline||"";
-   var c=el("a","",(x.n&&(x.n[cfg.L]||x.n.en))||x.iso);
-   c.href="/"+cfg.L+"/"+x.slug+"/#tenders";tt.append(c,el("b","",x.title));
-   var small=el("small","",String(x.buyer||"")+" · ");small.append(el("span","grl",GRDL.label(i,cfg.L)));tt.append(small);
-   var link=el("a","src",cfg.external+" ↗");link.href=row.url;link.target="_blank";link.rel="noopener nofollow";
-   li.append(dd,tt,link);ul.append(li);
+   li.dataset.gr="1";li.dataset.at=x.deadline_at||"";li.dataset.dl=i.date;
+   li.dataset.s=Array.isArray(x.sec)?x.sec.filter(function(s){return typeof s==="string"&&/^[-a-z0-9]+$/.test(s)}).join(" ")||"other":"other";
+   // Preparation panel consumes these values. Only expected type codes
+   // and finite numeric amounts are retained; no untrusted HTML.
+   li.dataset.pg=["CW","GO","CS","NC"].includes(x.pg)?x.pg:"";
+   li.dataset.pm="";
+   li.dataset.est=x.cur==="USD"&&Number.isFinite(Number(x.est))&&Number(x.est)>0?String(Number(x.est)):"";
+   var name=(x.n&&(x.n[cfg.L]||x.n.en))||x.iso;
+   var c=el(x.slug?"a":"span","",name);
+   if(x.slug)c.href="/"+cfg.L+"/"+x.slug+"/#tenders";
+   tt.append(c,el("b","",x.title));
+   var small=el("small","",String(x.buyer||"")+" · ");small.append(el("span","grl",GRDL.label(i,cfg.L)));
+   if(x.source)small.append(document.createTextNode(" · "+String(x.source)));tt.append(small);
+   // Unknown clock does not receive a countdown or urgent styling.
+   if(i.timed&&GRDL.days(i)<=15){li.classList.add("hot");dd.classList.add("soon");}
+   var secondary=cfg.secondaryHosts.includes(new URL(row.url).hostname.toLowerCase())||/경유|TenderMetric/.test(String(x.source||""));
+   var link=el("a","src",(secondary?cfg.secondary:cfg.external)+" ↗");link.href=row.url;link.target="_blank";link.rel="noopener nofollow";
+   li.append(dd,tt,link);
+   if(cfg.full){var watch=el("button","sv","☆");watch.type="button";watch.dataset.act="watch";watch.dataset.iso=x.iso;watch.dataset.title=x.title;watch.dataset.deadline=i.date;watch.title=cfg.watch;watch.setAttribute("aria-label",cfg.watch);li.append(watch);}
+   ul.append(li);
  });
- msg.textContent=rows.length?"":cfg.status[2];GRDL.watch(cfg.L);
- // Do not leave a previously fetched snapshot visible beyond its freshness window.
+ filter(selected);msg.textContent=rows.length?"":cfg.status[2];GRDL.watch(cfg.L);
+ // Check freshness on tab resume too; background timer may be throttled.
  var expires=Date.parse(j.updated)+108000000;
- setTimeout(function(){ul.replaceChildren();msg.textContent=cfg.status[1];},Math.max(0,expires-Date.now()));
+ function expire(){if(Date.now()>=expires){ul.replaceChildren();msg.textContent=cfg.status[1];}}
+ setTimeout(expire,Math.max(0,expires-Date.now()));
+ document.addEventListener("visibilitychange",function(){if(!document.hidden)expire();});
 }).catch(function(){ul.replaceChildren();msg.textContent=cfg.status[1];});
-})();</script>"""
+})();</script>""" + (lic_note(L)+PREP_JS if full else "")
 
 
 def deadline_board(L, C, limit=None, home=False):
-    if home:
-        return home_deadline_board(L, limit or 6)
-    ko = L == "ko"; e = C["e"]; T = all_tenders(C["DATA"], C["BY"], C["TODAY"])
-    if limit: T = T[:limit]
-    free = set(range(12)); seen = {}
-    for i, x in enumerate(T):
-        for s in (x["sec"] or ["other"]):
-            if seen.get(s, 0) < 2: free.add(i); seen[s] = seen.get(s, 0) + 1
-    free = set(range(len(T)))
-    def lockrow(x):
-        tt = (x["te"].get("title") if not ko else None) or x["t"].get("title", "")
-        return f'''<li class="lk" data-s="{" ".join(x["sec"]) or "other"}" data-dl="{x["dl"]}"><span class="dd" data-dl="{x["dl"]}">{"회원" if ko else "Members"}</span>
-<a class="tt" href="{paylink(L, "tenders", x["iso"])}"><span class="cn">{C["flag"](x["iso"])} {e(C["nm"](x["iso"], L))}</span><b>{e(tt[:38])}…</b><small>{"발주처·마감일·원문 링크 — BUILD M1 월 49,000원부터" if ko else "Buyer, deadline and notice link — from BUILD M1 ₩49,000/mo"}</small></a>
-<a class="src" href="{paylink(L, "tenders", x["iso"])}">{"🔒 보기" if ko else "🔒 Unlock"}</a></li>'''
-    nlk = len(T) - len([i for i in range(len(T)) if i in free])
-    rows = "".join(lockrow(x) if i not in free else f'''<li class="{"new" if x.get("new") else ""}" data-s="{" ".join(x["sec"]) or "other"}" data-dl="{x["dl"]}" data-gr="1" data-at="{e(str(x["t"].get("deadline_at") or ""))}"><span class="dd" data-dl="{x["dl"]}" data-at="{e(str(x["t"].get("deadline_at") or ""))}">{x["dl"][5:].replace("-", "/")}{NB(L) if x.get("new") else ""}</span>
-<span class="tt"><a href="{C["url"](L, x["iso"])}#tenders">{C["flag"](x["iso"])} {e(C["nm"](x["iso"], L))}</a><b>{e((x["te"].get("title") if not ko else None) or x["t"].get("title", ""))}</b><small>{e((x["te"].get("buyer") if not ko else None) or x["t"].get("buyer", "") or ("발주처: 원문에서 확인" if ko else "Buyer: see notice"))} · <span class="grl"></span></small></span>
-{f'<a class="src" href="{e(x["t"]["url"])}" target="_blank" rel="noopener nofollow">{SECONDARY_LABEL.get(L, SECONDARY_LABEL["en"]) if is_secondary(x["t"]) else TENDER_DISCLOSURE.get(L, TENDER_DISCLOSURE["en"])["external"]} ↗</a>' if str(x["t"].get("url", "")).startswith("https://") else ""}<button class="sv" type="button" data-act="watch" data-iso="{x["iso"]}" data-title="{e((x["te"].get("title") if not ko else None) or x["t"].get("title", ""))}" data-deadline="{x["dl"]}" title="{SV.get(L, SV["en"])}" aria-label="{SV.get(L, SV["en"])}">☆</button></li>''' for i, x in enumerate(T))
-    chips = "" if home else (f'<div class="filters dlf"><button class="chip on" data-s="all">{"전체" if ko else "All"}</button>' + "".join(f'<button class="chip" data-s="{k}">{nk if ko else ne}</button>' for k, nk, ne, *_ in SECT) + "</div>")
-    js = "<script>" + DLJS + "</script>" + '''<script>(function(){var t=new Date();t.setHours(0,0,0,0);document.querySelectorAll(".dl .dd").forEach(function(s){var I=GRDL.info(s.dataset.at,s.dataset.dl),n=GRDL.days(I);if(I.state==="closed"){s.closest("li").remove();return}if(n==null)return;if(s.closest(".lk"))return;s.insertAdjacentHTML("beforeend","<i>D-"+(n||"day")+"</i>");if(n<=15){s.classList.add("soon");s.closest("li").classList.add("hot")}});
-var cs=document.querySelectorAll(".dlf .chip");function f(k){cs.forEach(function(c){c.classList.toggle("on",c.dataset.s===k)});document.querySelectorAll(".dl li").forEach(function(li){li.hidden=!(k==="all"||li.dataset.s.split(" ").indexOf(k)>=0)})}
-cs.forEach(function(c){c.addEventListener("click",function(){f(c.dataset.s)})});var q=new URLSearchParams(location.search).get("s");if(q&&cs.length)f(q);
-GRDL.watch(document.documentElement.lang||"en");var ul=document.querySelector(".dl[data-feed]");if(!ul)return;fetch("https://raw.githubusercontent.com/leedukyoung74-wq/govradar-site/data/feeds/tenders.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
-var L=ul.dataset.l,have={},es=function(x){return String(x||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};ul.querySelectorAll("a.src").forEach(function(a){have[a.href]=1});
-var lis=[].slice.call(ul.children),add=0,wk=new Date(t);wk.setDate(wk.getDate()-7);
-(j.items||[]).forEach(function(x){if(have[x.url])return;var I=GRDL.info(x.deadline_at,x.deadline),n=GRDL.days(I);if(!I.open||n==null)return;var nw=new Date(x.added+"T00:00:00")>=wk;
-var li=document.createElement("li");li.className=(nw?"new ":"")+(n<=15?"hot":"");li.dataset.s=(x.sec||[]).join(" ")||"other";li.dataset.dl=x.deadline;li.dataset.gr="1";li.dataset.at=x.deadline_at||"";if(x.stale){li.dataset.stale=x.last_verified_at||"-";li.classList.add("stale")}li.dataset.pg=x.pg||"";li.dataset.pm=x.pm||"";li.dataset.est=x.est&&x.cur==="USD"?x.est:"";
-li.innerHTML='<span class="dd'+(n<=15?" soon":"")+'">'+x.deadline.slice(5).replace("-","/")+(nw?'<em class="nb">'+ul.dataset.nw+'</em>':'')+"<i>D-"+(n||"day")+'</i></span><span class="tt"><a href="/'+L+'/'+x.slug+'/#tenders"><span class="fi fi-'+x.iso.toLowerCase()+'" aria-hidden="true"></span> '+es((x.n||{})[L]||(x.n||{}).en||x.iso)+'</a><b>'+es(x.title)+'</b><small>'+es(x.buyer)+' · <span class="grl">'+es(GRDL.label(I,L,x.stale?(x.last_verified_at||'-'):''))+'</span> · ⚙ '+es((L=="ko"?{"World Bank":"세계은행","EU TED":"EU 조달공보(TED)","UK Find a Tender":"영국 정부조달","DAPA (Korea)":"방위사업청 해외입찰","UK Contracts Finder":"영국 Contracts Finder","CanadaBuys":"캐나다 CanadaBuys","Prozorro (Ukraine)":"우크라이나 Prozorro","SAM.gov (US)":"미국 SAM.gov"}[x.source]:x.source)||ul.dataset.au)+'</small></span><a class="src" href="'+es(x.url)+'" target="_blank" rel="noopener nofollow">'+ul.dataset.sr+' ↗</a>';
-var at=lis.find(function(o){return o.dataset.dl&&o.dataset.dl>x.deadline});ul.insertBefore(li,at||null);add++});
-GRDL.watch(L);var on=document.querySelector(".dlf .chip.on");if(on)f(on.dataset.s);var c=document.querySelector(".dfc");if(c&&add)c.textContent=c.dataset.t.replace("{n}",add).replace("{d}",String(j.updated||"").slice(0,10))}).catch(function(){})})();</script>'''
-    leg = '<p class="dleg"><span class="lg-new">' + pt("lg_new", L) + '</span><span class="lg-hot">' + pt("lg_hot", L) + "</span></p>"
-    feed = "" if home else f' data-feed="1" data-l="{L}" data-nw="{pt("new", L)}" data-sr="{"원문" if ko else "Notice"}" data-au="{pt("auto", L)}"'
-    leg += "" if home else f'<p class="note dfc" data-t="{e(pt("autoc", L))}"></p>'
-    return f'{chips}{leg}<ul class="dl"{feed}>{rows or "<li>—</li>"}</ul>' + ("" if home else lic_note(L)) + (tier_cta(L, "tenders", "", nlk) if nlk else "") + js + ("" if home else PREP_JS)
+    # Both boards use the same current snapshot. The historical research board
+    # remains separate; never mix its static rows with this candidate list.
+    return home_deadline_board(L, limit or (6 if home else None), full=not home)
 
 
 PREP_JS = r"""<script>(function(){GRDL.watch(document.documentElement.lang||"en");var ul=document.querySelector(".dl[data-feed]");if(!ul)return;var L=ul.dataset.l,ko=L==="ko";
