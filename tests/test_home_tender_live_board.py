@@ -64,5 +64,23 @@ homeTenderCandidates(feed,now,null,"ET").length
         self.assertEqual(out[0],[["open",True],["dateonly",False]])
         self.assertEqual(out[1:4],[None,None,None])
         self.assertEqual(out[4:], [1,[],2,["BL"],None,2,0,0])
+    @unittest.skipUnless(shutil.which("node"),"Node.js required")
+    def test_country_snapshot_count_and_preview_expire_together(self):
+        script="global.window={};\n"+P.DLJS+"\n"+P.HOME_TENDER_JS+"""
+const now=Date.parse("2026-12-16T15:00:00Z");
+function row(id,iso,deadline_at,extra={}){return {title:id,iso,slug:"test",url:"https://example.org/"+id,deadline_at,...extra}}
+const items=[row("first","ET","2026-12-16T15:01:00Z"),row("second","ET","2026-12-16T15:02:00Z"),row("third","ET","2026-12-17"),row("fourth","ET","2026-12-18T10:00:00Z"),row("foreign","GB","2026-12-17T00:00:00Z"),row("stale","ET","2026-12-17",{stale:true})];
+const j={updated:"2026-12-16T14:00Z",count:items.length,items};
+function result(at,iso){const s=countryTenderSnapshot(j,at,iso,2);return s&&[s.total,s.breakdown,s.rows.map(r=>r.x.title)]}
+console.log(JSON.stringify([result(now,"ET"),result(now+60000,"ET"),result(now+120000,"ET"),result(now,"GB"),result(now,"GB-SCT"),result(now,"US"),result(now+31*3600000,"ET")]));
+"""
+        out=json.loads(subprocess.check_output(["node","-e",script],text=True))
+        self.assertEqual(out,[
+            [4,{"exact":3,"uncertain":1},["first","second"]],
+            [3,{"exact":2,"uncertain":1},["second","third"]],
+            [2,{"exact":1,"uncertain":1},["third","fourth"]],
+            [1,{"exact":1,"uncertain":0},["foreign"]],
+            None,[0,{"exact":0,"uncertain":0},[]],None])
+
 if __name__=="__main__":
     unittest.main()
