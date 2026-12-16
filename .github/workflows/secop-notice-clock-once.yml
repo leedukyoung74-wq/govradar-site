@@ -1,0 +1,19 @@
+name: SECOP original notice clock (ONE SHOT, NO PUBLISH)
+on:
+  pull_request:
+    types: [opened]
+    paths:
+      - 'tools/secop_notice_clock_once.py'
+permissions:
+  contents: read
+jobs:
+  clock-evidence:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'qa/secop-notice-clock-once-20261217'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Self tests and one public notice comparison (max two requests)
+        run: python3 tools/secop_notice_clock_once.py
