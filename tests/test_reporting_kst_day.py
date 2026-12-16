@@ -82,7 +82,10 @@ class KstReportingClockTests(unittest.TestCase):
 
     def test_country_dashboard_uses_the_same_reporting_day(self):
         s=(ROOT/"tools"/"feed_cty.py").read_text(encoding="utf-8")
-        self.assertIn("today = reporting_day().isoformat()",s)
+        self.assertIn("as_of = datetime.datetime.now(datetime.timezone.utc)",s)
+        self.assertIn("today = reporting_day(as_of).isoformat()",s)
+        self.assertIn("is_open(x, as_of)",s)
+        self.assertIn("deadline_breakdown(T, as_of)",s)
         t=(ROOT/"tools"/"feed_today.py").read_text(encoding="utf-8")
         self.assertIn("today = reporting_day(NOW).isoformat()",t)
         self.assertIn("alert_utc_today = NOW.date().isoformat()",t)

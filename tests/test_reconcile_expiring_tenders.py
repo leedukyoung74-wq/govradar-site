@@ -52,6 +52,38 @@ class ExpiringNoticeReconcileTests(unittest.TestCase):
             self.assertTrue(all(c.kwargs["check"] for c in rebuild.call_args_list))
             self.assertFalse(any(feed_dir.glob(".tenders-reconciled-*")))
 
+    def test_selection_count_arithmetic_preserves_unpublished_tail(self):
+        with tempfile.TemporaryDirectory() as d:
+            feed_dir = Path(d) / "feeds"
+            feed_dir.mkdir()
+            path = feed_dir / "tenders.json"
+            before = {"updated": "2026-11-20T09:30Z", "count": 2,
+                      "eligible_count": 7, "omitted_by_publish_cap": 5,
+                      "items": [self.notice("2026-11-20T10:00:00Z"),
+                                self.notice("2026-11-21T11:00:00Z")]}
+            path.write_text(json.dumps(before), encoding="utf-8")
+            self.assertEqual(1, R.reconcile(d, now=self.now, rebuild=False))
+            after = json.loads(path.read_text(encoding="utf-8"))
+            self.assertEqual(1, after["count"])
+            self.assertEqual(6, after["eligible_count"])
+            self.assertEqual(5, after["omitted_by_publish_cap"])
+            self.assertEqual(before["updated"], after["updated"])
+
+    def test_inconsistent_selection_counts_stop_before_write(self):
+        with tempfile.TemporaryDirectory() as d:
+            feed_dir = Path(d) / "feeds"
+            feed_dir.mkdir()
+            path = feed_dir / "tenders.json"
+            for metadata in ({"eligible_count": 5, "omitted_by_publish_cap": 0},
+                             {"eligible_count": 1},
+                             {"eligible_count": True, "omitted_by_publish_cap": 0},
+                             {"eligible_count": 0, "omitted_by_publish_cap": -1}):
+                before = json.dumps({"count": 1, "items": [self.notice("2026-11-20T10:00:00Z")], **metadata})
+                path.write_text(before, encoding="utf-8")
+                with self.assertRaises(ValueError):
+                    R.reconcile(d, now=self.now, rebuild=False)
+                self.assertEqual(before, path.read_text(encoding="utf-8"))
+
     def test_no_closures_leaves_feed_unmodified_and_skips_rebuild(self):
         with tempfile.TemporaryDirectory() as d:
             feed_dir = Path(d) / "feeds"

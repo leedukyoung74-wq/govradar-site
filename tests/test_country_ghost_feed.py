@@ -38,7 +38,9 @@ class CountryGhostFeedTests(unittest.TestCase):
             self.assertEqual(0, ca["a"]["n"])
             self.assertEqual(0, ca["v"]["n"])
             self.assertEqual(1, kr["t"]["n"])
-            self.assertEqual({"n": 1, "c": 1}, summary["t"])
+            self.assertEqual({"n": 1, "c": 1, "deadline_breakdown": {"exact": 1, "uncertain": 0}}, summary["t"])
+            self.assertEqual({"exact": 0, "uncertain": 0}, ca["t"]["deadline_breakdown"])
+            self.assertEqual({"exact": 1, "uncertain": 0}, kr["t"]["deadline_breakdown"])
             self.assertNotEqual("2026-11-18T00:00Z", ca["updated"])
 
     def test_non_iso_files_are_not_treated_as_countries(self):

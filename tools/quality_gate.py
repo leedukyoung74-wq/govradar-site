@@ -11,6 +11,18 @@ def load(p):
     try: return json.load(open(p, encoding="utf8"))
     except Exception: return None
 
+def check_deadline_breakdown(record, total, label):
+    """Optional additive fields must reconcile with the existing snapshot count."""
+    if "deadline_breakdown" not in record:
+        return []
+    b = record["deadline_breakdown"]
+    if (not isinstance(b, dict) or set(b) != {"exact", "uncertain"}
+            or any(type(v) is not int or v < 0 for v in b.values())
+            or type(total) is not int or sum(b.values()) != total):
+        return [label + ": deadline certainty counts inconsistent"]
+    return []
+
+
 def check(new, old, now=None, require_country_summary=False):
     """new/old: dicts of feed name -> parsed JSON (old may be empty). Returns list of failure strings (empty = pass)."""
     import feed_tenders as FT
@@ -23,6 +35,11 @@ def check(new, old, now=None, require_country_summary=False):
     oc = len({x.get("iso") for x in ot}); nc = len({x.get("iso") for x in items})
     if oc and nc < 0.7 * oc: bad.append(f"countries fell from {oc} to {nc} (more than 30% drop)")
     if t.get("count") != len(items): bad.append(f"count field {t.get('count')} != {len(items)} items")
+    if "eligible_count" in t or "omitted_by_publish_cap" in t:
+        eligible, omitted = t.get("eligible_count"), t.get("omitted_by_publish_cap")
+        if (type(eligible) is not int or type(omitted) is not int
+                or omitted < 0 or eligible != len(items) + omitted):
+            bad.append("tender selection counts inconsistent")
     inval = {}
     for x in items:
         why = FT.valid(x, now)
@@ -57,6 +74,7 @@ def check(new, old, now=None, require_country_summary=False):
     elif s is not None:
         expected = sum(DL.is_listed_open(x, now) and bool(x.get("iso")) for x in items)
         actual = s["t"].get("n")
+        bad.extend(check_deadline_breakdown(s["t"], actual, "country summary"))
         if actual != expected:
             bad.append(f"cty/_summary.json open-tender count {actual!r} != verified open tenders {expected}")
         expected_countries = len({x.get("iso") for x in items if x.get("iso") and DL.is_listed_open(x, now)})
@@ -90,7 +108,9 @@ def check(new, old, now=None, require_country_summary=False):
     if td is not None:
         n_ = (td.get("n") or {}) if isinstance(td, dict) else {}
         if not isinstance(td, dict) or "open" not in n_: bad.append("today.json unreadable")
-        elif tn := new.get("tenders.json"):
+        else:
+            bad.extend(check_deadline_breakdown(td, n_.get("open"), "home summary"))
+        if isinstance(td, dict) and (tn := new.get("tenders.json")):
             if n_.get("open", 0) > len(tn.get("items") or []): bad.append("today.json counts more open tenders than tenders.json")
     return bad
 
