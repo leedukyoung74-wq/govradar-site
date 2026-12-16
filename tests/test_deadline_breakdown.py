@@ -10,6 +10,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"tools"))
 import deadline as DL
 import feed_cty as FC
 import feed_today as FT
+import quality_gate as QG
 
 class DeadlineBreakdownTests(unittest.TestCase):
     def test_exact_uncertain_closed_stale_and_partial(self):
@@ -44,6 +45,13 @@ class DeadlineBreakdownTests(unittest.TestCase):
             self.assertEqual(today["deadline_breakdown"],summary["t"]["deadline_breakdown"])
             self.assertEqual(today["n"]["open"],summary["t"]["n"])
             self.assertEqual(bd["t"]["deadline_breakdown"],{"exact":0,"uncertain":1})
+
+    def test_gate_rejects_inconsistent_breakdown(self):
+        for bad in (None, {"exact":1}, {"exact":-1,"uncertain":2},
+                    {"exact":True,"uncertain":0}, {"exact":1,"uncertain":1}):
+            self.assertTrue(QG.check_deadline_breakdown({"deadline_breakdown":bad},1,"test"))
+        self.assertEqual(QG.check_deadline_breakdown({"deadline_breakdown":{"exact":1,"uncertain":0}},1,"test"),[])
+        self.assertEqual(QG.check_deadline_breakdown({},1,"test"),[])
 
 if __name__=="__main__":
     unittest.main()
