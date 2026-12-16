@@ -1,0 +1,62 @@
+{
+  "schema": "wmm.research_evidence.v1",
+  "iso": "PE",
+  "status": "HOLD_SOURCE_READBACK_REQUIRED",
+  "eligible_for_import": false,
+  "baseline": {
+    "commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+    "blob": "6a85ce85b7bd429bc7b79c588c2d26c197bace79",
+    "updated": "2026-10-30"
+  },
+  "research_date": "2026-12-16",
+  "direct_source_readback": false,
+  "independent_review": false,
+  "leader_rechecked": false,
+  "risk_rechecked": false,
+  "scope": "EVIDENCE_AND_MULTILINGUAL_SUMMARY_ONLY_NOT_COMPLETE_COUNTRY_UPDATE",
+  "sources": [
+    {
+      "published": "2026-12-12",
+      "url": "https://comunicaciones.congreso.gob.pe/noticias/senado-aprueba-ley-de-la-pequena-mineria-y-mineria-artesanal-que-pone-punto-final-al-reinfo/",
+      "title": "Senate approval of small-scale and artisanal mining bill",
+      "fact_ko": "소규모·영세 광업 법안 상원 승인; 2027년 제한적 전환기간 제시. 공포 및 시행은 미확인.",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    },
+    {
+      "published": "2026-12-01",
+      "url": "https://comunicaciones.congreso.gob.pe/noticias/acuerdan-realizar-sesion-tematica-con-proinversion-sobre-el-contrato-de-concesion-del-proyecto-bayovar/",
+      "title": "Bayovar concession thematic meeting decision",
+      "fact_ko": "의회 위원회가 Bayóvar 양허계약 관련 ProInversión 참여 회의 개최 결정. 양허 낙찰이나 신규 입찰 아님.",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    }
+  ],
+  "summary": {
+    "ko": "12월 12일 상원은 영세·소규모 광업 양성화 관련 법안을 승인했다. 12월 1일 의회는 Bayóvar 사업 양허계약 관련 회의 개최를 결정했다. 법률 공포와 신규 사업 공고는 미확인이다.",
+    "en": "The Senate approved a small-scale and artisanal mining formalisation bill on 12 December. On 1 December a congressional committee agreed to hold a meeting on the Bayovar concession. Promulgation and new procurement are unverified.",
+    "es": "El Senado aprobó el 12 de diciembre una propuesta de formalización de la pequeña minería y minería artesanal. El 1 de diciembre una comisión acordó tratar la concesión Bayóvar. No se verificaron promulgación ni nuevas licitaciones.",
+    "fr": "Le Sénat a approuvé le 12 décembre un projet de formalisation des petites mines et mines artisanales. Le 1er décembre une commission a décidé d’examiner la concession Bayóvar. Promulgation et nouveaux marchés non vérifiés.",
+    "ar": "وافق مجلس الشيوخ في 12 ديسمبر على مشروع قانون لتنظيم التعدين الصغير والحرفي. وفي 1 ديسمبر قررت لجنة برلمانية بحث امتياز بايوفار. لم يتحقق صدور القانون أو طرح مناقصات جديدة.",
+    "vi": "Thượng viện ngày 12 tháng 12 thông qua dự luật chính thức hóa khai khoáng quy mô nhỏ và thủ công. Ngày 1 tháng 12 một ủy ban quyết định họp về nhượng quyền Bayóvar. Chưa xác minh ban hành luật hoặc gói thầu mới.",
+    "id": "Senat pada 12 Desember menyetujui rancangan formalisasi pertambangan kecil dan rakyat. Pada 1 Desember komisi parlemen menyepakati pembahasan konsesi Bayóvar. Pengundangan dan pengadaan baru belum diverifikasi."
+  },
+  "opportunity_hypotheses": [
+    {
+      "title_ko": "광업 환경관리·규제 대응 서비스 검토",
+      "basis": "https://comunicaciones.congreso.gob.pe/noticias/senado-aprueba-ley-de-la-pequena-mineria-y-mineria-artesanal-que-pone-punto-final-al-reinfo/",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    },
+    {
+      "title_ko": "소규모 광업의 합법적 기술지원 수요 조사",
+      "basis": "https://comunicaciones.congreso.gob.pe/noticias/senado-aprueba-ley-de-la-pequena-mineria-y-mineria-artesanal-que-pone-punto-final-al-reinfo/",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    },
+    {
+      "title_ko": "Bayóvar 양허 절차 후속 공개자료 추적",
+      "basis": "https://comunicaciones.congreso.gob.pe/noticias/acuerdan-realizar-sesion-tematica-con-proinversion-sobre-el-contrato-de-concesion-del-proyecto-bayovar/",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    }
+  ],
+  "tenders": []
+}
