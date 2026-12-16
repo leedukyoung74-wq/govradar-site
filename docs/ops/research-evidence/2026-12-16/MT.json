@@ -1,0 +1,70 @@
+{
+  "schema": "wmm.research_evidence.v1",
+  "iso": "MT",
+  "status": "HOLD_SOURCE_READBACK_REQUIRED",
+  "eligible_for_import": false,
+  "baseline": {
+    "commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
+    "blob": "4b5c09b1e379566fd6c8ecfa8a042767895cf575",
+    "updated": "2026-10-30"
+  },
+  "research_date": "2026-12-16",
+  "direct_source_readback": false,
+  "independent_review": false,
+  "leader_rechecked": false,
+  "risk_rechecked": false,
+  "scope": "EVIDENCE_AND_MULTILINGUAL_SUMMARY_ONLY_NOT_COMPLETE_COUNTRY_UPDATE",
+  "sources": [
+    {
+      "published": "2026-11-26",
+      "url": "https://departmentofinformation.gov.mt/press-release/2026/pr262025en",
+      "title": "National AI Strategy 2.0",
+      "fact_ko": "2026~2030년 86개 AI 추진 과제 발표; 기업 AI 도입·보안·규제 대응 지원 방향 포함.",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    },
+    {
+      "published": "2026-11-18",
+      "url": "https://mdia.gov.mt/services/growthlab/",
+      "title": "MDIA GrowthLab call",
+      "fact_ko": "11월 18일 개시로 안내된 기술혁신기업 자문 지원; 마감 12월 18일 23:00 CET. 현시점 접수 및 외국법인 자격 미검증.",
+      "evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY",
+      "direct_readback": false
+    }
+  ],
+  "summary": {
+    "ko": "몰타는 11월 26일 AI 전략 2.0의 86개 과제를 발표했다. GrowthLab은 기술혁신기업 자문 지원을 12월 18일까지 모집한다고 안내한다. 실제 접수 및 참여 자격은 미확인이다.",
+    "en": "Malta announced 86 measures under AI Strategy 2.0 on 26 November. GrowthLab lists an advisory-support call for technology-driven enterprises ending on 18 December. Current intake and eligibility are unverified.",
+    "es": "Malta anunció 86 medidas de la Estrategia de IA 2.0 el 26 de noviembre. GrowthLab anuncia asesoramiento a empresas tecnológicas hasta el 18 de diciembre. La admisión y elegibilidad no se verificaron.",
+    "fr": "Malte a présenté 86 mesures de sa stratégie IA 2.0 le 26 novembre. GrowthLab annonce un appel pour un accompagnement des entreprises technologiques jusqu’au 18 décembre. L’admission et l’éligibilité restent à vérifier.",
+    "ar": "أعلنت مالطا في 26 نوفمبر عن 86 إجراء ضمن استراتيجية الذكاء الاصطناعي 2.0. ويعرض GrowthLab دعماً استشارياً للشركات التقنية حتى 18 ديسمبر. لم تتحقق الأهلية أو حالة التقديم.",
+    "vi": "Malta công bố 86 biện pháp trong Chiến lược AI 2.0 ngày 26 tháng 11. GrowthLab thông báo hỗ trợ tư vấn doanh nghiệp công nghệ đến ngày 18 tháng 12. Chưa xác minh điều kiện và tiếp nhận.",
+    "id": "Malta mengumumkan 86 langkah Strategi AI 2.0 pada 26 November. GrowthLab mencantumkan dukungan konsultasi perusahaan teknologi hingga 18 Desember. Kelayakan dan penerimaan belum diverifikasi."
+  },
+  "opportunity_hypotheses": [
+    {
+      "title_ko": "AI 솔루션 유럽 현지 도입 파트너 조사",
+      "basis": "https://departmentofinformation.gov.mt/press-release/2026/pr262025en",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    },
+    {
+      "title_ko": "기업 AI 규제·보안 대응 서비스 검토",
+      "basis": "https://departmentofinformation.gov.mt/press-release/2026/pr262025en",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    },
+    {
+      "title_ko": "GrowthLab 현지기업 참여 자격 확인",
+      "basis": "https://mdia.gov.mt/services/growthlab/",
+      "status": "HYPOTHESIS_NOT_TENDER_NOT_AWARD"
+    }
+  ],
+  "tenders": [],
+  "opportunity_watch_only": [
+    {
+      "title": "GrowthLab",
+      "status": "LISTED_OPEN_NOT_INDEPENDENTLY_VERIFIED",
+      "deadline": "2026-12-18T23:00:00+01:00",
+      "basis": "https://mdia.gov.mt/services/growthlab/"
+    }
+  ]
+}
