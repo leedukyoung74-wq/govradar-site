@@ -193,4 +193,53 @@ class T(unittest.TestCase):
                 self.assertIn("invalid review metadata", rep["error"])
                 self.assertFalse((out / "GPT_COUNTRY_20261123.ready.json").exists())
 
+    def test_explicit_source_hold_cannot_pass_even_http_200(self):
+        cases = [
+            {"direct_readback": False}, {"evidence": "OFFICIAL_SEARCH_EXTRACT_ONLY"},
+            {"evidence": "DIRECT_BODY_MARKERS_MATCHED_SEMANTIC_REVIEW_PENDING"},
+            {"date_type": "EVENT_DATE_PUBLICATION_UNVERIFIED"},
+            {"publication_date_unverified": True},
+            {"direct_probe": {"semantic_review_required": True}},
+            {"source_conflicts": [{"issue": "STALE_VERSION"}]},
+        ]
+        for flags in cases:
+            with self.subTest(flags=flags):
+                v, tr = good()
+                v["sources"][0].update(flags)
+                with patch.object(ic, "reach", return_value=True):
+                    self.assertIn("SOURCE_EVIDENCE_HOLD_NOT_ELIGIBLE_FOR_IMPORT",
+                                  ic.check_country("KE", v, tr, net=True))
+
+    def test_nested_country_review_hold_blocks_only_held_country(self):
+        valid, tr = good()
+        bad = json.loads(json.dumps(valid))
+        bad["review"] = {"status": "hold_source_version_conflict"}
+        tr = {lang: {**rows, "TZ": rows["KE"]} for lang, rows in tr.items()}
+        with tempfile.TemporaryDirectory() as folder:
+            root = pathlib.Path(folder); inbox = root / "inbox"; inbox.mkdir()
+            out = root / "out"
+            source = inbox / "GPT_COUNTRY_20261123.json"
+            source.write_text(json.dumps({"countries":{"KE":valid,"TZ":bad},"tr":tr}))
+            rep = ic.run(inbox,out,net=False)[0]
+            self.assertEqual((rep["pass"],rep["fail"]),(1,1))
+            self.assertIn("REVIEW_HOLD_NOT_ELIGIBLE_FOR_IMPORT",rep["countries"]["TZ"]["why"])
+            self.assertEqual(list(json.loads((out/"GPT_COUNTRY_20261123.ready.json").read_text())["d1"]),["KE"])
+
+    def test_nested_root_review_hold_invalidates_earlier_ready(self):
+        v,tr=good()
+        with tempfile.TemporaryDirectory() as folder:
+            root=pathlib.Path(folder); inbox=root/"inbox"; inbox.mkdir(); out=root/"out"
+            src=inbox/"GPT_COUNTRY_20261123.json"
+            d={"countries":{"KE":v},"tr":tr}
+            src.write_text(json.dumps(d))
+            self.assertEqual(ic.run(inbox,out,net=False)[0]["pass"],1)
+            for flags in ({"review":{"status":"HOLD_SOURCE_VERSION_CONFLICT"}},
+                          {"review":{"independent_review":False}},
+                          {"schema":"wmm.research_evidence.v1"},
+                          {"source_conflicts":[{"issue":"old page"}]}):
+                src.write_text(json.dumps({**d,**flags}))
+                rep=ic.run(inbox,out,net=False)[0]
+                self.assertIn("REVIEW_HOLD_NOT_ELIGIBLE_FOR_IMPORT",rep["error"])
+                self.assertFalse((out/"GPT_COUNTRY_20261123.ready.json").exists())
+
 if __name__ == "__main__": unittest.main()
