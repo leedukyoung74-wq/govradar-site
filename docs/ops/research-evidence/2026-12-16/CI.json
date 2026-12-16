@@ -1,7 +1,7 @@
 {
   "schema": "wmm.research_evidence.v1",
   "iso": "CI",
-  "status": "HOLD_SOURCE_READBACK_REQUIRED",
+  "status": "HOLD_PARTIAL_READBACK_AND_COUNTRY_QA_REQUIRED",
   "eligible_for_import": false,
   "baseline": {
     "commit": "1f9b60989f37fc0a38a3a0239c2f2f60711ce23d",
@@ -85,6 +85,24 @@
       "basis": "https://projects.worldbank.org/en/projects-operations/opportunities?project_ctry_name_exact=Cote+d%27Ivoire%5ECameroon",
       "status": "INDEXED_LISTING_NOT_VERIFIED_OPEN",
       "direct_readback": false
+    }
+  ],
+  "alternate_source_candidates": [
+    {
+      "url": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099120426122796092",
+      "title": "World Bank P171613 resettlement plan",
+      "fact_ko": "농식품 개발사업 재정착 계획 문서. 개별 연구실 가구 입찰과는 별개.",
+      "evidence": "DIRECT_BODY_MARKERS_MATCHED_SEMANTIC_REVIEW_PENDING",
+      "direct_readback": true,
+      "direct_probe": {
+        "run_id": 49749840090,
+        "sha256": "b143608b63d099d1a42c507dbba3ae4bde0f6e1a4fecf850beb83e5ddbae912d",
+        "markers": {
+          "p171613": true,
+          "resettlement": true
+        },
+        "semantic_review_required": true
+      }
     }
   ]
 }
