@@ -516,6 +516,17 @@ function homeTenderCandidates(j, now, limit, iso) {
   rows.sort(function(a,b){return a.i.ms-b.i.ms||a.url.localeCompare(b.url);});
   return limit==null?rows:rows.slice(0,limit);
 }
+function globalTenderSnapshot(j,now,limit){
+  var rows=homeTenderCandidates(j,now,null);
+  if(rows===null)return null;
+  var exact=rows.filter(function(r){return r.i.timed;}).length;
+  var day=new Date(now+9*3600000).toISOString().slice(0,10);
+  return {total:rows.length,breakdown:{exact:exact,uncertain:rows.length-exact},
+    countries:new Set(rows.map(function(r){return r.x.iso;})).size,
+    fresh:rows.filter(function(r){return r.x.added===day;}),
+    urgent:rows.filter(function(r){return r.i.timed&&r.i.left<=172800000;}),
+    rows:limit==null?rows:rows.slice(0,limit)};
+}
 function countryTenderSnapshot(j,now,iso,limit){
   // Region codes need explicitly attributed data; absence is not a zero count.
   if(!/^[A-Z]{2}$/.test(iso||""))return null;
@@ -549,15 +560,41 @@ def home_deadline_board(L, limit=6, full=False, iso=None):
                            "watch":SV.get(L,SV["en"]), "new":pt("new",L),
                            "external":TENDER_DISCLOSURE.get(L,TENDER_DISCLOSURE["en"])["external"],
                            "secondary":SECONDARY_LABEL.get(L,SECONDARY_LABEL["en"]),
-                           "secondaryHosts":sorted(SECONDARY_HOSTS), "counts":DEADLINE_COUNT_LABELS.get(L,DEADLINE_COUNT_LABELS["en"])}, ensure_ascii=False)
+                           "secondaryHosts":sorted(SECONDARY_HOSTS), "counts":DEADLINE_COUNT_LABELS.get(L,DEADLINE_COUNT_LABELS["en"]), "countries":TD.get(L,TD["en"])[15]}, ensure_ascii=False)
     chips = ('<div class="filters dlf"><button class="chip on" data-s="all">'+("전체" if ko else "All")+'</button>'+
              "".join(f'<button class="chip" data-s="{k}">{nk if ko else ne}</button>' for k,nk,ne,*_ in SECT)+"</div>") if full else ""
     attrs = f' data-feed="1" data-l="{L}"' if full else ""
     return chips + f'<p class="note" id="home-tender-state" role="status">{status[0]}</p><ul class="dl" id="home-tender-live"{attrs}></ul><noscript><p class="note">{status[1]}</p></noscript>' + "<script>" + DLJS + "</script><script>" + HOME_TENDER_JS + "</script><script>" + DEADLINE_COUNT_JS + "</script><script>(function(){" + "var cfg="+settings+";" + r"""
 var ul=document.getElementById("home-tender-live"),msg=document.getElementById("home-tender-state");
 if(!ul||!msg)return;
-function unavailable(){ul.replaceChildren();msg.textContent=cfg.status[1];if(cfg.iso){var count=document.getElementById("ci-t"), detail=document.getElementById("ci-deadline-count");if(count)count.textContent="–";if(detail)detail.textContent="";var stamp=document.getElementById("ci-t-source");if(stamp)stamp.textContent="";}}
+function unavailable(){ul.replaceChildren();msg.textContent=cfg.status[1];if(!cfg.iso&&!cfg.full)homeTotals(null,null);if(cfg.iso){var count=document.getElementById("ci-t"), detail=document.getElementById("ci-deadline-count");if(count)count.textContent="–";if(detail)detail.textContent="";var stamp=document.getElementById("ci-t-source");if(stamp)stamp.textContent="";}}
 function el(tag,cls,value){var n=document.createElement(tag);if(cls)n.className=cls;if(value!=null)n.textContent=value;return n;}
+function homeTotals(s,j){
+ var loc=cfg.L==="ar"?"ar-u-nu-latn":cfg.L, fmt=new Intl.NumberFormat(loc);
+ function put(id,value){var a=document.getElementById(id);if(a)a.textContent=value;}
+ put("kp-t",s?fmt.format(s.total):"–");put("td-open",s?fmt.format(s.total):"–");
+ put("td-new",s?fmt.format(s.fresh.length):"–");put("td-urg",s?fmt.format(s.urgent.length):"–");
+ put("td-c",s?fmt.format(s.countries)+" "+cfg.countries:"");
+ put("td-deadline-count",s?deadlineCountText(s.breakdown,s.total,cfg.counts,loc):"");
+ put("td-t-source",s?j.updated:"");
+ put("kp-u",s?j.updated:"–");
+ function list(id,rows){
+   var ul=document.getElementById(id);if(!ul)return;ul.replaceChildren();
+   if(!s){ul.append(el("li","",cfg.status[1]));return;}
+   if(!rows.length){ul.append(el("li","",cfg.status[2]));return;}
+   rows.slice(0,6).forEach(function(r){
+     var x=r.x,li=el("li","tdf"),a=el("a","",x.title),wrap=el("div");
+     a.href=r.url;a.target="_blank";a.rel="noopener nofollow";
+     var tr=(window.WMMTenderTitles||{})[x.title]||(window.WMMTenderTitles||{})[x.title.slice(0,140)];
+     var translated=tr&&(tr[cfg.L]||tr.en);
+     if(typeof translated==="string"&&translated!==x.title){a.textContent=translated;wrap.append(a,el("small","tdo",x.title));}
+     else wrap.append(a);
+     wrap.append(el("small","",String(x.source||"")+" · "+GRDL.label(r.i,cfg.L)));
+     li.append(wrap);ul.append(li);
+   });
+ }
+ list("td-nl",s?s.fresh:[]);list("td-ul",s?s.urgent:[]);
+}
 var cs=document.querySelectorAll(".dlf .chip"), selected="all";
 function filter(k){selected=k;cs.forEach(function(c){c.classList.toggle("on",c.dataset.s===k)});Array.from(ul.children).forEach(function(li){li.hidden=k!=="all"&&!String(li.dataset.s||"").split(" ").includes(k);});}
 cs.forEach(function(c){c.addEventListener("click",function(){filter(c.dataset.s);});});
@@ -568,14 +605,15 @@ fetch("https://raw.githubusercontent.com/leedukyoung74-wq/govradar-site/data/fee
 .then(function(j){
  var lastKey=null, timer=null;
  function update(){
- var now=Date.now(), snap=cfg.iso?countryTenderSnapshot(j,now,cfg.iso,cfg.limit):null;
- var rows=cfg.iso?(snap?snap.rows:null):homeTenderCandidates(j,now,cfg.limit,cfg.iso);
+ var now=Date.now(), snap=cfg.iso?countryTenderSnapshot(j,now,cfg.iso,cfg.limit):globalTenderSnapshot(j,now,cfg.limit);
+ var rows=snap?snap.rows:null;
  if(rows===null){unavailable();if(timer!==null)clearInterval(timer);return;}
  if(cfg.iso){var count=document.getElementById("ci-t"), detail=document.getElementById("ci-deadline-count");
    if(count)count.textContent=String(snap.total);
    var stamp=document.getElementById("ci-t-source");if(stamp)stamp.textContent=j.updated;
    if(detail)detail.textContent=deadlineCountText(snap.breakdown,snap.total,cfg.counts,cfg.L==="ar"?"ar-u-nu-latn":cfg.L);
  }
+ if(!cfg.iso&&!cfg.full)homeTotals(snap,j);
  var key=JSON.stringify(rows.map(function(r){return [r.url,r.i.ms];}));
  if(key===lastKey)return;lastKey=key;
  ul.replaceChildren();
@@ -608,9 +646,9 @@ fetch("https://raw.githubusercontent.com/leedukyoung74-wq/govradar-site/data/fee
  filter(selected);msg.textContent=rows.length?"":cfg.status[2];GRDL.watch(cfg.L);
  }
  update();
- if(cfg.iso&&lastKey!==null)timer=setInterval(update,30000);
+ if(lastKey!==null)timer=setInterval(update,30000);
  var expires=Date.parse(j.updated)+108000000;
- function expire(){if(Date.now()>=expires){unavailable();if(timer!==null)clearInterval(timer);}else if(cfg.iso)update();}
+ function expire(){if(Date.now()>=expires){unavailable();if(timer!==null)clearInterval(timer);}else update();}
  setTimeout(expire,Math.max(0,expires-Date.now()));
  document.addEventListener("visibilitychange",function(){if(!document.hidden)expire();});
 }).catch(unavailable);
@@ -1402,7 +1440,7 @@ def today_band(L):
     initial_update = (s[13] + " " + _html.escape(str(up).replace("T"," ").replace("Z"," UTC"), quote=True)) if up else ""
     hz = f'/hazards/{"" if L == "ko" else "?l=en"}'
     return f'''<section class="band td" id="today"><div class="in"><h2>{s[0]}</h2><p class="note">{s[1]}</p>
-<div class="tdk"><a href="/{L}/win/"><b id="td-new">{fm("new")}</b><span>{s[2]}</span></a><a href="/{L}/win/"><b id="td-urg">{fm("urgent")}</b><span>{s[3]}</span></a><a href="/{L}/win/"><b id="td-open">{fm("open")}</b><span>{s[4]}</span><small id="td-c"></small><small id="td-deadline-count" aria-live="polite"></small></a><a href="{hz}"><b id="td-al">{fm("alerts")}</b><span>{s[5]}</span></a></div>
+<div class="tdk"><a href="/{L}/win/"><b id="td-new">–</b><span>{s[2]}</span></a><a href="/{L}/win/"><b id="td-urg">–</b><span>{s[3]}</span></a><a href="/{L}/win/"><b id="td-open">–</b><span>{s[4]}</span><small id="td-c"></small><small id="td-deadline-count" aria-live="polite"></small><small id="td-t-source"></small></a><a href="{hz}"><b id="td-al">{fm("alerts")}</b><span>{s[5]}</span></a></div>
 <div class="tdc"><div><h3>{s[6]}</h3><ol class="cil" id="td-nl"></ol></div><div><h3>{s[7]}</h3><ol class="cil" id="td-ul"></ol></div><div><h3>{s[8]}</h3><ol class="cil" id="td-al2"></ol></div></div>
 <h3 class="tds-h">{s[9]}</h3><ul class="tds" id="td-src"></ul>{lic_note(L)}<p class="cta"><a class="btn pri" href="/{L}/win/">{s[17]} →</a></p><p class="fine" id="td-up">{initial_update}</p></div></section>
 <style>.tdk{{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 28px}}.tdk a{{display:block;background:var(--bg2,#f3f5f8);padding:18px;border-radius:12px;color:inherit;text-decoration:none;transition:transform .2s}}.tdk a:hover{{transform:translateY(-2px)}}.tdk b{{display:block;font-size:36px;line-height:1.1}}.tdk span{{display:block;font-size:14px;margin-top:4px}}.tdk small{{display:block;font-size:13px;opacity:.7}}
@@ -1422,12 +1460,12 @@ var TT={{}},OT={{ko:"원문",en:"Original",es:"Original",fr:"Original",ar:"ال�
 var HS={{ko:"과거 자료만",en:"Archive only",es:"Solo histórico",fr:"Archives uniquement",ar:"أرشيف فقط",vi:"Chỉ dữ liệu cũ",id:"Hanya arsip"}}[L]||"Archive only";
 function li(x){{var I=GRDL.info(x.dla,x.dl);if(!I.open)return"";var c=(x.n&&(x.n[L]||x.n.en))||x.iso||"";return'<li dir="auto" class="tdf" data-gr="1" data-at="'+E(x.dla)+'" data-dl="'+E(x.dl)+'">'+F_(x.iso)+'<div>'+((x.sec||[]).length&&window.ATR?'<span class="tdsec">'+x.sec.map(function(k){{return E(ATR.sec(k,L))}}).join(" · ")+'</span>':'')+(function(){{var tr=TT[x.t],tl=tr&&(tr[L]||tr.en);if(tl&&tl!==x.t)return'<a href="'+E(x.url)+'" target="_blank" rel="noopener">'+E(tl)+'</a><small class="tdo" lang="'+E(tr.src||"")+'"><i>'+OT+'</i> '+E(x.t)+'</small>';return'<a href="'+E(x.url)+'" target="_blank" rel="noopener">'+E(x.t)+'</a>'}})()+'<small>'+E(c)+" · "+E(x.src)+' · <span class="grl">'+E(GRDL.label(I,L))+'</span></small></div></li>'}}
 fetch("https://raw.githubusercontent.com/leedukyoung74-wq/govradar-site/data/feeds/today.json",{{cache:"no-store"}}).then(function(r){{if(!r.ok)throw 0;return r.json()}}).then(function(d){{if(!d||!d.n)throw 0;var stamp=Date.parse(String(d.updated||"").replace(/Z$/,":00Z"));var age=Date.now()-stamp;if(!Number.isFinite(stamp)||age< -300000||age>108000000)throw 0;return fetch("https://raw.githubusercontent.com/leedukyoung74-wq/govradar-site/data/tr/titles.json",{{cache:"no-store"}}).then(function(r){{return r.ok?r.json():{{}}}}).then(function(j){{TT=(j&&j.items)||{{}};return d}},function(){{return d}})}}).then(function(d){{return new Promise(function(ok){{window.ATR?ATR.load(function(){{ok(d)}}):ok(d)}})}}).then(function(d){{
-var n=d.n||{{}};$("td-new").textContent=F(n.new);$("td-urg").textContent=F(n.urgent);$("td-open").textContent=F(n.open);$("td-deadline-count").textContent=deadlineCountText(d.deadline_breakdown,n.open,DC,loc);$("td-c").textContent=F(n.countries)+" "+S[15];$("td-al").textContent=F(n.alerts);
-var no='<li>'+S[18]+'</li>';$("td-nl").innerHTML=(d.new||[]).map(li).join("")||no;$("td-ul").innerHTML=(d.urgent||[]).map(li).join("")||no;if(Object.keys(TT).length&&!$("td-trn")){{var q=document.createElement("p");q.id="td-trn";q.className="fine";q.textContent=TM;sec.querySelector(".tdc").after(q)}}
+var n=d.n||{{}};$("td-al").textContent=F(n.alerts);window.WMMTenderTitles=TT;
+var no='<li>'+S[18]+'</li>';if(Object.keys(TT).length&&!$("td-trn")){{var q=document.createElement("p");q.id="td-trn";q.className="fine";q.textContent=TM;sec.querySelector(".tdc").after(q)}}
 $("td-al2").innerHTML=(d.alerts||[]).map(function(a){{return'<li dir="auto" class="tdf">'+F_(SF[a.src]||SF[String(a.src).toUpperCase()]||"un")+'<div><a href="'+E(a.url)+'" target="_blank" rel="noopener" title="'+E(a.t)+'">'+E(window.ATR?ATR.t(a,L):a.t)+'</a><small>'+E(a.src)+" · "+E(a.date)+'</small></div></li>'}}).join("")||no;
 $("td-src").innerHTML=(d.src||[]).map(function(x){{var st=x.state,c=st==="SUCCESS"||st==="EMPTY_SUCCESS"?"":st==="PARTIAL"?"p":"f",w=st==="HISTORICAL_ONLY"?HS:c===""?S[10]:c==="p"?S[11]:S[12];return'<li class="'+c+'">'+F_(SF[x.name]||"un")+'<span>'+E(x.name)+'</span><b>'+w+(x.kept?" · "+F(x.kept):"")+'</b><i></i></li>'}}).join("");
 $("td-up").textContent=S[13]+" "+String(d.updated).replace("T"," ").replace("Z"," UTC");GRDL.watch(L);
-}}).catch(function(){{sec.querySelector(".tdk").remove();sec.querySelector(".tdc").remove();sec.querySelector(".note").textContent=S[14]}});}})();</script>'''
+}}).catch(function(){{$("td-al").textContent="–";$("td-al2").replaceChildren();$("td-src").replaceChildren();$("td-up").textContent="";sec.querySelector(".note").textContent=S[14]}});}})();</script>'''
 
 
 # Source credits and reuse terms shown under every tender list (registry: tools/sources/registry.json reuse_*)
