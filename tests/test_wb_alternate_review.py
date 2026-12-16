@@ -61,6 +61,25 @@ class ReviewTest(unittest.TestCase):
         self.assertEqual(t.call_args_list[1].args[1]["publication_date"],"15-Dec-2026")
         self.assertEqual(t.call_args_list[1].args[1]["top"],20)
 
+    def test_filter_violation_is_explicitly_held(self):
+        wrong={**A,"project_id":"P654321"}
+        t=Mock(side_effect=[({"procnotices":[P]},META),({"data":[wrong]},META)])
+        r=wb.pilot(report(),registry(),NOW,t)
+        self.assertEqual(r["outside_requested_filter"],1)
+        self.assertEqual(r["verdict"],"HOLD_ALTERNATE_FILTER_MISMATCH")
+
+    def test_tail_uses_bounded_documented_pagination(self):
+        t=Mock(side_effect=[({"procnotices":[P]},META),({"data":[A],"count":400000},META),({"data":[A]},META)])
+        r=wb.pilot(report(),registry(),NOW,t,tail=True)
+        self.assertEqual(r["requests"],3)
+        self.assertEqual(t.call_args_list[-1].args[1]["skip"],399980)
+        self.assertEqual(t.call_args_list[-1].args[1]["top"],20)
+        self.assertFalse(r["publication_approved"])
+        t=Mock(side_effect=[({"procnotices":[P]},META),({"data":[A],"count":True},META)])
+        r=wb.pilot(report(),registry(),NOW,t,tail=True)
+        self.assertEqual(r["requests"],2)
+        self.assertEqual(r["verdict"],"HOLD_ALTERNATE_COUNT_INVALID")
+
     def test_cooldown_and_policy_hold_before_network(self):
         def limited(url): raise urllib.error.HTTPError(url,429,"",{"Retry-After":"172800"},None)
         t=Mock(side_effect=AssertionError("network prohibited"))
