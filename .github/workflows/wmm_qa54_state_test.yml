@@ -1,0 +1,31 @@
+name: QA54 persistent source health integration test
+on:
+  push:
+    branches: ['qa54-state-test-20261216']
+    paths: ['.github/workflows/wmm_qa54_state_test.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 35d536f6b7d0af2f65e1fe4111a6f5acc9d90a66
+          persist-credentials: false
+      - name: Real git state transition tests and existing regression tests
+        run: |
+          set -e
+          python3 -m unittest discover -s tests -p 'test_source_health_state.py' -v
+          python3 -m unittest discover -s tests -p 'test_source_health.py' -v
+          python3 -m unittest discover -s tests -p 'test_inbox_check.py' -v
+          python3 - <<'PY'
+          from pathlib import Path
+          w=Path('.github/workflows/feeds.yml').read_text()
+          assert w.count('id: source_health_prepare')==1
+          assert 'inputs.task == \'sources\' && !inputs.dry_run && steps.source_health_prepare.outcome == \'success\'' in w
+          assert 'python tools/source_health_state.py prepare data_branch' in w
+          assert 'python tools/source_health_state.py persist data_branch' in w
+          print('QA54_WORKFLOW_GUARD_PASS')
+          PY
