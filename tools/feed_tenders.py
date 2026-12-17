@@ -109,6 +109,8 @@ MAX_DL = (TODAY + datetime.timedelta(days=730)).isoformat()
 def valid(x, now=None):
     """Return "" for a usable notice, else the reason it is rejected."""
     import feed_more as FM
+    import deadline as DL
+    if DL.terminal_status(x): return "terminal-official-status"
     d, _ = FM.parse_deadline(x.get("deadline_at") or x.get("deadline"))
     if d is None: return "bad-deadline"
     if d.isoformat() > MAX_DL: return "far-deadline"
