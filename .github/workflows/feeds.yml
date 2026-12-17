@@ -181,7 +181,7 @@ jobs:
       # concurrently updated USGS/NWS/data snapshots.
       - name: Persist current site probe PASS or FAIL to data branch
         if: ${{ always() && inputs.task == 'daily' && !inputs.dry_run && steps.publish_feeds.outcome == 'success' }}
-        run: python3 tools/publish_site_check.py data_branch
+        run: python3 tools/publish_site_check.py data_branch --samples
       - name: Summarize any optional collector failure without suppressing the publish evidence
         if: ${{ always() && inputs.task == 'daily' }}
         run: |
@@ -205,6 +205,7 @@ jobs:
             data_branch/hz/official.json
             data_branch/feeds/sources_status.json
             data_branch/feeds/verify_samples.json
+            data_branch/feeds/verify_samples_meta.json
             data_branch/feeds/site_check.json
             data_branch/feeds/sources_registry.json
             review-evidence/world-source-coverage.json
