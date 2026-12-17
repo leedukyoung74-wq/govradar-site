@@ -11,6 +11,12 @@ from inbox_check import check_country, LANGS
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KEY = os.path.join(ROOT, "private", "master.key")
 DIR = os.path.join(ROOT, "data_branch", "m", "country_ready")
+PARTIAL_SAFE = 3
+
+
+class RollbackFailed(RuntimeError):
+    """A row could not be fully restored; abort the entire staging build."""
+
 
 
 def aes():
@@ -68,11 +74,21 @@ def apply_row(iso, value, tr, day):
             if json.loads(current.read_text(encoding="utf-8")).get("updated") != day:
                 raise ValueError("LOCAL_READBACK_MISMATCH")
     except Exception:
+        failed = False
         for target, data in backups.items():
-            if data is None:
-                target.unlink(missing_ok=True)
-            else:
-                target.write_bytes(data)
+            try:
+                if data is None:
+                    target.unlink(missing_ok=True)
+                    if target.exists():
+                        raise OSError("rollback readback failed")
+                else:
+                    target.write_bytes(data)
+                    if target.read_bytes() != data:
+                        raise OSError("rollback readback failed")
+            except (OSError, ValueError):
+                failed = True
+        if failed:
+            raise RollbackFailed("ROW_ROLLBACK_NOT_VERIFIED") from None
         raise
     return "APPLIED_LOCAL"
 
@@ -134,11 +150,16 @@ def apply():
                 status = apply_row(iso, value, tr, day)
                 n += status == "APPLIED_LOCAL"
                 print("country_overlay:", iso, status)
+            except RollbackFailed:
+                print("country_overlay: FATAL_ROW_ROLLBACK")
+                raise
             except Exception as e:
                 failures += 1
                 print("country_overlay: BLOCKED_ROW", type(e).__name__)
     print("country_overlay: APPLIED_LOCAL", n, "BLOCKED", failures, "LIVE_NOT_VERIFIED")
-    return 1 if failures else 0
+    # Distinguish safely isolated row/envelope rejections from a fatal exception.
+    # Caller may retain validated local rows only on this explicit status.
+    return PARTIAL_SAFE if failures else 0
 
 
 if __name__ == "__main__":
