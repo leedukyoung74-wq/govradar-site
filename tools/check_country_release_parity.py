@@ -81,6 +81,21 @@ def audit(candidate, repository, ref="origin/live", minimum=216):
             old_value, new_value = previous.get(field), proposed.get(field)
             if old_value and not new_value:
                 issues.append("COUNTRY_CONTENT_REMOVED:" + iso + ":" + field)
+        # A nonempty i18n object can still lose a language or a whole section.
+        # Do not accept English fallback as preservation of a published translation.
+        old_i18n, new_i18n = previous.get("i18n"), proposed.get("i18n")
+        if isinstance(old_i18n, dict):
+            for lang in ("es", "fr", "ar", "vi", "id"):
+                old_tr = old_i18n.get(lang)
+                if not isinstance(old_tr, dict) or not old_tr:
+                    continue
+                new_tr = new_i18n.get(lang) if isinstance(new_i18n, dict) else None
+                if not isinstance(new_tr, dict) or not new_tr:
+                    issues.append("COUNTRY_TRANSLATION_REMOVED:" + iso + ":" + lang)
+                    continue
+                for key in ("summary", "leader", "agenda", "needs", "biz"):
+                    if old_tr.get(key) and not new_tr.get(key):
+                        issues.append("COUNTRY_TRANSLATION_FIELD_REMOVED:" + iso + ":" + lang + ":" + key)
     result["status"] = "PASS" if not issues else "BLOCKED"
     result["candidateHasNoCountryLoss"] = not missing and not issues
     return result

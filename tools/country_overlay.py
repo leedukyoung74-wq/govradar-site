@@ -11,6 +11,12 @@ from inbox_check import check_country, LANGS
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KEY = os.path.join(ROOT, "private", "master.key")
 DIR = os.path.join(ROOT, "data_branch", "m", "country_ready")
+PARTIAL_SAFE = 3
+
+
+class RollbackFailed(RuntimeError):
+    """A row could not be fully restored; abort the entire staging build."""
+
 
 
 def aes():
@@ -68,11 +74,21 @@ def apply_row(iso, value, tr, day):
             if json.loads(current.read_text(encoding="utf-8")).get("updated") != day:
                 raise ValueError("LOCAL_READBACK_MISMATCH")
     except Exception:
+        failed = False
         for target, data in backups.items():
-            if data is None:
-                target.unlink(missing_ok=True)
-            else:
-                target.write_bytes(data)
+            try:
+                if data is None:
+                    target.unlink(missing_ok=True)
+                    if target.exists():
+                        raise OSError("rollback readback failed")
+                else:
+                    target.write_bytes(data)
+                    if target.read_bytes() != data:
+                        raise OSError("rollback readback failed")
+            except (OSError, ValueError):
+                failed = True
+        if failed:
+            raise RollbackFailed("ROW_ROLLBACK_NOT_VERIFIED") from None
         raise
     return "APPLIED_LOCAL"
 
@@ -104,6 +120,29 @@ def save(d1p, trp):
     print("country_overlay: push 실패"); return 1
 
 
+# Only fixed internal categories may be logged. Never log raw exception text,
+# decrypted envelope names, country content, keys or subprocess arguments.
+SAFE_REASONS = {"INVALID_ROW","INVALID_RESEARCH_DATE","FUTURE_RESEARCH_DATE",
+    "TRANSLATION_DATE_MISMATCH","INVALID_ISO","STRUCTURAL_QA_FAIL",
+    "TRANSLATION_TEXT_MISSING","MISSING_BASE_RECORD","LOCAL_READBACK_MISMATCH",
+    "FUTURE_ENVELOPE","INVALID_PAYLOAD"}
+
+def failure_reason(exc):
+    if type(exc) is ValueError and len(exc.args)==1 and isinstance(exc.args[0],str) and exc.args[0] in SAFE_REASONS:
+        return exc.args[0]
+    if isinstance(exc, subprocess.CalledProcessError):
+        return "IMPORT_COMMAND_FAILED"
+    if isinstance(exc, json.JSONDecodeError):
+        return "INVALID_JSON"
+    if isinstance(exc, OSError):
+        return "IO_FAILED"
+    if isinstance(exc, (KeyError, TypeError)):
+        return "REQUIRED_FIELD_INVALID"
+    return "UNCLASSIFIED_FAILURE"
+
+def safe_iso(iso):
+    return iso if isinstance(iso,str) and re.fullmatch(r"[A-Z]{2}(?:-[A-Z0-9]{2,6})?",iso) else "INVALID_ISO"
+
 def apply():
     if not os.path.isdir(DIR):
         print("country_overlay: no queue"); return 0
@@ -126,7 +165,7 @@ def apply():
                 raise ValueError("INVALID_PAYLOAD")
         except Exception as e:
             failures += 1
-            print("country_overlay: BLOCKED_ENVELOPE", type(e).__name__)
+            print("country_overlay: BLOCKED_ENVELOPE", failure_reason(e))
             continue
         for iso, value in rows.items():
             try:
@@ -134,11 +173,16 @@ def apply():
                 status = apply_row(iso, value, tr, day)
                 n += status == "APPLIED_LOCAL"
                 print("country_overlay:", iso, status)
+            except RollbackFailed:
+                print("country_overlay: FATAL_ROW_ROLLBACK")
+                raise
             except Exception as e:
                 failures += 1
-                print("country_overlay: BLOCKED_ROW", type(e).__name__)
+                print("country_overlay: BLOCKED_ROW", safe_iso(iso), failure_reason(e))
     print("country_overlay: APPLIED_LOCAL", n, "BLOCKED", failures, "LIVE_NOT_VERIFIED")
-    return 1 if failures else 0
+    # Distinguish safely isolated row/envelope rejections from a fatal exception.
+    # Caller may retain validated local rows only on this explicit status.
+    return PARTIAL_SAFE if failures else 0
 
 
 if __name__ == "__main__":

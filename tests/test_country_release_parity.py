@@ -89,5 +89,29 @@ class CountryReleaseParityTests(unittest.TestCase):
         (self.cand/"data/c/BE.json").write_text(json.dumps(country("BE",updated="garbage")))
         self.assertIn("COUNTRY_DATE_ROLLBACK:BE",self.audit()["issues"])
 
+
+    def test_nonempty_translation_map_cannot_hide_missing_language(self):
+        d=country("BE")
+        d["i18n"]={"es":{"summary":"Spanish","agenda":["one"]},"fr":{"summary":"French"}}
+        self.put("BE",d)
+        sh(self.git,"add",".")
+        sh(self.git,"commit","-qm","translations")
+        sh(self.git,"branch","-f","readback")
+        d["i18n"].pop("fr")
+        (self.cand/"data/c/BE.json").write_text(json.dumps(d))
+        self.assertIn("COUNTRY_TRANSLATION_REMOVED:BE:fr",self.audit()["issues"])
+
+    def test_nonempty_language_cannot_hide_missing_existing_section(self):
+        d=country("BE")
+        d["i18n"]={"es":{"summary":"Spanish","agenda":["one"]}}
+        self.put("BE",d)
+        sh(self.git,"add",".")
+        sh(self.git,"commit","-qm","translations")
+        sh(self.git,"branch","-f","readback")
+        self.assertEqual(self.audit()["status"],"PASS")
+        d["i18n"]["es"]["agenda"]=[]
+        (self.cand/"data/c/BE.json").write_text(json.dumps(d))
+        self.assertIn("COUNTRY_TRANSLATION_FIELD_REMOVED:BE:es:agenda",self.audit()["issues"])
+
 if __name__=="__main__":
     unittest.main()

@@ -49,4 +49,34 @@ class OverlayRecoveryTests(unittest.TestCase):
             with patch.object(co,"DIR",str(p)), patch.object(co,"KEY",str(p/"missing.key")):
                 self.assertEqual(co.apply(),1)
 
+
+    def test_failed_row_restore_is_fatal_not_partial(self):
+        c=sample()["country"]
+        with tempfile.TemporaryDirectory() as tmp:
+            root=pathlib.Path(tmp); target=root/"export/countries/KE.json"
+            target.parent.mkdir(parents=True)
+            old=b'{"updated":"2026-10-30"}'
+            target.write_bytes(old)
+            real_write=pathlib.Path.write_bytes
+            def fail_restore(p,data):
+                if p==target and data==old:
+                    raise OSError("fixture restore failure")
+                return real_write(p,data)
+            def fail_translation(args, **kwargs):
+                if "country_import.py" in args[1]:
+                    target.write_text('{"updated":"2026-11-22"}')
+                else:
+                    raise subprocess.CalledProcessError(1,args)
+            with patch.object(co,"ROOT",str(root)), patch.object(co.subprocess,"run",side_effect=fail_translation), patch.object(pathlib.Path,"write_bytes",fail_restore):
+                with self.assertRaises(co.RollbackFailed):
+                    co.apply_row("KE",c["countries"]["KE"],c["tr"],"2026-11-22")
+
+
+    def test_failure_diagnostics_are_allowlisted(self):
+        self.assertEqual(co.failure_reason(ValueError("STRUCTURAL_QA_FAIL")),"STRUCTURAL_QA_FAIL")
+        self.assertEqual(co.failure_reason(ValueError("secret raw text")),"UNCLASSIFIED_FAILURE")
+        self.assertEqual(co.failure_reason(subprocess.CalledProcessError(1,["secret"])),"IMPORT_COMMAND_FAILED")
+        self.assertEqual(co.safe_iso("CN-HK"),"CN-HK")
+        self.assertEqual(co.safe_iso("untrusted decrypted text"),"INVALID_ISO")
+
 if __name__ == "__main__": unittest.main()
