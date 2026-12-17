@@ -154,7 +154,12 @@ def judge(r):
 if __name__ == "__main__":
     k = int(sys.argv[1]) if len(sys.argv) > 1 else 4
     sys.path.insert(0, os.path.join(ROOT, "tools"))
-    items = json.load(open(os.path.join(FEEDS, "tenders.json"), encoding="utf8"))["items"]
+    from pathlib import Path
+    import datetime as dt
+    import hashlib
+    feed_bytes = Path(FEEDS, "tenders.json").read_bytes()
+    feed = json.loads(feed_bytes)
+    items = feed["items"]
     by = {}
     for x in items: by.setdefault(x["source"], []).append(x)
     quota = {"World Bank": k + 2, "EU TED": k + 2, "UK Find a Tender": k, "UK Contracts Finder": 4, "Prozorro (Ukraine)": 2}
@@ -186,7 +191,20 @@ if __name__ == "__main__":
     ok = [r for r in rows if r["verdict"] == "PASS"]; unk = [r for r in rows if r["verdict"] == "UNKNOWN"]; bad = [r for r in rows if r["verdict"] == "FAIL"]
     for r in rows: print(r["verdict"], "|", r["source"], "|", r["sid"], "| link", r["link"], r["url_status"], "| record", r["record"],
                          "|", "; ".join(f'{z["status"]} {z["type"] or "-"}' for z in r.get("official_lookups", [])))
-    json.dump(rows, open(os.path.join(FEEDS, "verify_samples.json"), "w", encoding="utf8"), ensure_ascii=False, indent=1)
+    # Preserve the legacy list format; bind the fresh result to the exact input
+    # snapshot and current run before the strict exit below.
+    sample_bytes = (json.dumps(rows, ensure_ascii=False, indent=1) + "\n").encode("utf-8")
+    Path(FEEDS, "verify_samples.json").write_bytes(sample_bytes)
+    meta = {"schema":"wmm.sample_check.v1",
+            "checked":dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
+            "run_id":os.environ.get("GITHUB_RUN_ID",""),
+            "feed_updated":feed.get("updated"),
+            "feed_sha256":hashlib.sha256(feed_bytes).hexdigest(),
+            "samples_sha256":hashlib.sha256(sample_bytes).hexdigest(),
+            "checked_count":len(rows), "pass":len(ok), "fail":len(bad), "unknown":len(unk),
+            "result":"PASS" if rows and not bad and len(ok)*2>=len(rows) else "FAIL",
+            "scope":"SAMPLE_ONLY_NOT_ALL_NOTICES_OR_OPEN_STATUS"}
+    Path(FEEDS, "verify_samples_meta.json").write_text(json.dumps(meta,indent=1)+"\n",encoding="utf-8")
     print(f"checked {len(rows)}, PASS {len(ok)}, FAIL {len(bad)}, UNKNOWN {len(unk)}")
     # strict: any real mismatch or broken link fails the run; so does a check where fewer than half could be confirmed
     if not rows or bad or len(ok) * 2 < len(rows):
