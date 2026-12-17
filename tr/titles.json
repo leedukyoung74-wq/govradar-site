@@ -1,118 +1,7 @@
 {
  "note": "Titles translated by Claude for GOV RADAR (not an official translation). Key = original title as in feeds/today.json.",
- "updated": "2026-12-12T22:24Z",
+ "updated": "2026-12-17T22:24Z",
  "items": {
-  "Computer-related services – Call for Tenders for the selection of Artificial Intelligence Gigafactory Consortia and the establishment of AI ": {
-   "ko": "컴퓨터 관련 서비스 – AI 기가팩토리 컨소시엄 선정 및 AI 설립을 위한 입찰 공고",
-   "es": "Servicios informáticos – Convocatoria de licitación para la selección de consorcios de Gigafactorías de Inteligencia Artificial y el establecimiento de IA",
-   "fr": "Services informatiques – Appel d'offres pour la sélection de consortiums de gigafactories d'intelligence artificielle et la création d'IA",
-   "ar": "خدمات متعلقة بالحاسوب – دعوة لتقديم عطاءات لاختيار اتحادات مصانع الذكاء الاصطناعي العملاقة وإنشاء الذكاء الاصطناعي",
-   "vi": "Dịch vụ liên quan đến máy tính – Mời thầu lựa chọn các liên danh Siêu nhà máy Trí tuệ nhân tạo và thành lập AI",
-   "id": "Layanan terkait komputer – Undangan tender untuk pemilihan konsorsium Gigafactory Kecerdasan Buatan dan pembentukan AI",
-   "en": "Computer-related services – Call for Tenders for the selection of Artificial Intelligence Gigafactory Consortia and the establishment of AI ",
-   "src": "en"
-  },
-  "«Реконструкція автомобільного та трамвайного шляхопроводів біля станції метрополітену «Берестейська» у Шевченківському районі» за ДК 021:201": {
-   "ko": "「셰우첸키우스키 구 지하철 베레스테이스카역 인근 도로 및 트램 고가교 재건」 DK 021:201 기준",
-   "en": "«Reconstruction of the road and tram overpasses near Beresteiska metro station in Shevchenkivskyi district» under DK 021:201",
-   "es": "«Reconstrucción de los pasos elevados vial y de tranvía junto a la estación de metro Beresteiska en el distrito de Shevchenkivskyi» según DK 021:201",
-   "fr": "«Reconstruction des viaducs routier et de tramway près de la station de métro Beresteiska dans le district de Shevchenkivskyi» selon DK 021:201",
-   "ar": "«إعادة إنشاء الجسرين العلويين للطريق والترام قرب محطة مترو بيريستيسكا في منطقة شيفتشينكيفسكي» وفق DK 021:201",
-   "vi": "«Cải tạo cầu vượt đường bộ và đường xe điện gần ga tàu điện ngầm Beresteiska tại quận Shevchenkivskyi» theo DK 021:201",
-   "id": "«Rekonstruksi jalan layang kendaraan dan trem dekat stasiun metro Beresteiska di distrik Shevchenkivskyi» menurut DK 021:201",
-   "uk": "«Реконструкція автомобільного та трамвайного шляхопроводів біля станції метрополітену «Берестейська» у Шевченківському районі» за ДК 021:201",
-   "src": "uk"
-  },
-  "Commercial Mechanical and Electrical Services - Northern Ireland": {
-   "ko": "상업용 기계·전기 설비 서비스 - 북아일랜드",
-   "es": "Servicios mecánicos y eléctricos comerciales - Irlanda del Norte",
-   "fr": "Services mécaniques et électriques commerciaux - Irlande du Nord",
-   "ar": "خدمات ميكانيكية وكهربائية تجارية - أيرلندا الشمالية",
-   "vi": "Dịch vụ cơ điện thương mại - Bắc Ireland",
-   "id": "Layanan mekanikal dan elektrikal komersial - Irlandia Utara",
-   "en": "Commercial Mechanical and Electrical Services - Northern Ireland",
-   "src": "en"
-  },
-  "Healthy Homes Dorset 2027": {
-   "ko": "Healthy Homes 도싯 2027 (건강한 주택 사업)",
-   "es": "Healthy Homes Dorset 2027 (Viviendas Saludables)",
-   "fr": "Healthy Homes Dorset 2027 (Logements sains)",
-   "ar": "Healthy Homes دورست 2027 (منازل صحية)",
-   "vi": "Healthy Homes Dorset 2027 (Nhà ở lành mạnh)",
-   "id": "Healthy Homes Dorset 2027 (Rumah Sehat)",
-   "en": "Healthy Homes Dorset 2027",
-   "src": "en"
-  },
-  "Supply and delivery of IT hardware for the HOME PIT": {
-   "ko": "HOME PIT용 IT 하드웨어 공급 및 납품",
-   "es": "Suministro y entrega de hardware informático para HOME PIT",
-   "fr": "Fourniture et livraison de matériel informatique pour HOME PIT",
-   "ar": "توريد وتسليم أجهزة تقنية المعلومات لـ HOME PIT",
-   "vi": "Cung cấp và giao phần cứng CNTT cho HOME PIT",
-   "id": "Pengadaan dan pengiriman perangkat keras TI untuk HOME PIT",
-   "en": "Supply and delivery of IT hardware for the HOME PIT",
-   "src": "en"
-  },
-  "49--ADAPTER,TEST": {
-   "ko": "49--어댑터, 시험용",
-   "es": "49--ADAPTADOR, DE PRUEBA",
-   "fr": "49--ADAPTATEUR, D'ESSAI",
-   "ar": "49--محوّل، للاختبار",
-   "vi": "49--BỘ CHUYỂN ĐỔI, THỬ NGHIỆM",
-   "id": "49--ADAPTOR, UJI",
-   "en": "49--ADAPTER,TEST",
-   "src": "en"
-  },
-  "59--LOUDSPEAKER,ELECTROMAG": {
-   "ko": "59--확성기, 전자기식",
-   "es": "59--ALTAVOZ, ELECTROMAG",
-   "fr": "59--HAUT-PARLEUR, ÉLECTROMAG",
-   "ar": "59--مكبر صوت، كهرومغناطيسي",
-   "vi": "59--LOA, ĐIỆN TỪ",
-   "id": "59--PENGERAS SUARA, ELEKTROMAG",
-   "en": "59--LOUDSPEAKER,ELECTROMAG",
-   "src": "en"
-  },
-  "STRAINER, SEDIMENT": {
-   "ko": "스트레이너, 침전물용",
-   "es": "FILTRO, DE SEDIMENTOS",
-   "fr": "CRÉPINE, À SÉDIMENTS",
-   "ar": "مصفاة، للرواسب",
-   "vi": "LỌC, CẶN LẮNG",
-   "id": "SARINGAN, SEDIMEN",
-   "en": "STRAINER, SEDIMENT",
-   "src": "en"
-  },
-  "COMPONENT REBUILD SHOP (PHASE 1) LETTERKENNY ARMY DEPOT, PENNSYLVANIA": {
-   "ko": "부품 재생 작업장 (1단계) 레터케니 육군 보급창, 펜실베이니아",
-   "es": "TALLER DE RECONSTRUCCIÓN DE COMPONENTES (FASE 1) LETTERKENNY ARMY DEPOT, PENSILVANIA",
-   "fr": "ATELIER DE RECONSTRUCTION DE COMPOSANTS (PHASE 1) LETTERKENNY ARMY DEPOT, PENNSYLVANIE",
-   "ar": "ورشة إعادة بناء المكونات (المرحلة 1) مستودع ليتركيني التابع للجيش، بنسلفانيا",
-   "vi": "XƯỞNG ĐẠI TU LINH KIỆN (GIAI ĐOẠN 1) KHO QUÂN ĐỘI LETTERKENNY, PENNSYLVANIA",
-   "id": "BENGKEL REKONDISI KOMPONEN (TAHAP 1) DEPO ANGKATAN DARAT LETTERKENNY, PENNSYLVANIA",
-   "en": "COMPONENT REBUILD SHOP (PHASE 1) LETTERKENNY ARMY DEPOT, PENNSYLVANIA",
-   "src": "en"
-  },
-  "Prefabricated steel sheds": {
-   "ko": "조립식 철골 창고",
-   "es": "Naves prefabricadas de acero",
-   "fr": "Hangars préfabriqués en acier",
-   "ar": "مستودعات فولاذية مسبقة الصنع",
-   "vi": "Nhà kho thép tiền chế",
-   "id": "Gudang baja prafabrikasi",
-   "en": "Prefabricated steel sheds",
-   "src": "en"
-  },
-  "Laboratory reagents – REAG. SERVICO IMUNO-HEMOTERAPIA VIROLOGIA - QUIMIOLUMINISCENCIA 3 ANOS": {
-   "ko": "실험실 시약 – 면역혈액치료과 바이러스학 시약 - 화학발광 3년",
-   "es": "Reactivos de laboratorio – REAC. SERVICIO INMUNOHEMOTERAPIA VIROLOGÍA - QUIMIOLUMINISCENCIA 3 AÑOS",
-   "fr": "Réactifs de laboratoire – RÉACT. SERVICE IMMUNO-HÉMOTHÉRAPIE VIROLOGIE - CHIMILUMINESCENCE 3 ANS",
-   "ar": "كواشف مختبرية – كواشف قسم العلاج المناعي الدموي، علم الفيروسات - التلألؤ الكيميائي لمدة 3 سنوات",
-   "vi": "Thuốc thử phòng thí nghiệm – THUỐC THỬ KHOA MIỄN DỊCH-HUYẾT HỌC TRỊ LIỆU, VIRUS HỌC - HÓA PHÁT QUANG 3 NĂM",
-   "id": "Reagen laboratorium – REAGEN LAYANAN IMUNO-HEMOTERAPI VIROLOGI - KEMILUMINESENS 3 TAHUN",
-   "en": "Laboratory reagents – REAG. SERVICO IMUNO-HEMOTERAPIA VIROLOGIA - QUIMIOLUMINISCENCIA 3 ANOS",
-   "src": "en"
-  },
   "Hiring of Media Communications Firm": {
    "src": "en",
    "ko": "미디어 커뮤니케이션 업체 선정",
@@ -712,6 +601,126 @@
    "vi": "42--Kính bảo hộ, REVISIO",
    "id": "42--Kacamata keselamatan, REVISIO",
    "src": "en"
+  },
+  "653F_27 Managed Services for Temporary Agency Resources (MSTAR5)": {
+   "src": "en",
+   "ko": "653F_27 임시 인력 파견 관리 서비스 (MSTAR5)",
+   "en": "653F_27 Managed Services for Temporary Agency Resources (MSTAR5)",
+   "es": "653F_27 Servicios gestionados de personal temporal de agencia (MSTAR5)",
+   "fr": "653F_27 Services gérés de personnel intérimaire (MSTAR5)",
+   "ar": "653F_27 خدمات مُدارة لموارد الوكالات المؤقتة (MSTAR5)",
+   "vi": "653F_27 Dịch vụ quản lý nhân sự tạm thời qua đại lý (MSTAR5)",
+   "id": "653F_27 Layanan terkelola sumber daya tenaga kerja sementara agensi (MSTAR5)"
+  },
+  "«Будівництво споруди подвійного призначення із захисними властивостями протирадіаційного укриття спеціалізованої школи І-ІІІ ступенів з погл": {
+   "src": "uk",
+   "ko": "«특수학교(I-III단계) 방사선 대피소 방호 기능을 갖춘 이중 용도 시설 건설 ...",
+   "en": "«Construction of a dual-purpose facility with radiation shelter protective properties for a specialized school of levels I-III with ...",
+   "es": "«Construcción de una instalación de doble uso con propiedades de protección de refugio antirradiación para una escuela especializada de niveles I-III con ...",
+   "fr": "«Construction d'un ouvrage à double usage doté de propriétés de protection d'abri antiradiation pour une école spécialisée de niveaux I-III avec ...",
+   "ar": "«بناء منشأة مزدوجة الاستخدام ذات خصائص حماية ملجأ مضاد للإشعاع لمدرسة متخصصة من المستويات I-III مع ...",
+   "vi": "«Xây dựng công trình lưỡng dụng có tính năng bảo vệ của hầm trú ẩn chống phóng xạ cho trường chuyên biệt cấp I-III với ...",
+   "id": "«Pembangunan fasilitas serbaguna dengan sifat pelindung tempat perlindungan antiradiasi untuk sekolah khusus tingkat I-III dengan ..."
+  },
+  "FY27 Nursing Practice Oversight Course (NPOC)": {
+   "src": "en",
+   "ko": "FY27 간호 실무 감독 과정 (NPOC)",
+   "en": "FY27 Nursing Practice Oversight Course (NPOC)",
+   "es": "FY27 Curso de supervisión de la práctica de enfermería (NPOC)",
+   "fr": "FY27 Cours de supervision de la pratique infirmière (NPOC)",
+   "ar": "FY27 دورة الإشراف على الممارسة التمريضية (NPOC)",
+   "vi": "FY27 Khóa học giám sát thực hành điều dưỡng (NPOC)",
+   "id": "FY27 Kursus pengawasan praktik keperawatan (NPOC)"
+  },
+  "Tender for Residential and Nursing Care Home Partnership Framework in Herefordshire": {
+   "src": "en",
+   "ko": "헤리퍼드셔 주거·요양원 파트너십 프레임워크 입찰",
+   "en": "Tender for Residential and Nursing Care Home Partnership Framework in Herefordshire",
+   "es": "Licitación del acuerdo marco de colaboración para residencias y centros de cuidados de enfermería en Herefordshire",
+   "fr": "Appel d'offres pour l'accord-cadre de partenariat des maisons de retraite et de soins infirmiers dans le Herefordshire",
+   "ar": "مناقصة الإطار التعاوني لدور الرعاية السكنية والتمريضية في هيريفوردشير",
+   "vi": "Gói thầu khung hợp tác nhà chăm sóc nội trú và điều dưỡng tại Herefordshire",
+   "id": "Tender kerangka kemitraan panti perawatan residensial dan keperawatan di Herefordshire"
+  },
+  "Послуги з організації харчування учнів у закладах загальної середньої освіти (одноразове харчування - сніданки)": {
+   "src": "uk",
+   "ko": "일반 중등교육기관 학생 급식 서비스 (1회 급식 - 아침식사)",
+   "en": "Catering services for pupils in general secondary education institutions (single meal - breakfasts)",
+   "es": "Servicios de alimentación para alumnos de centros de educación secundaria general (comida única - desayunos)",
+   "fr": "Services de restauration des élèves des établissements d'enseignement secondaire général (repas unique - petits-déjeuners)",
+   "ar": "خدمات تنظيم تغذية التلاميذ في مؤسسات التعليم الثانوي العام (وجبة واحدة - فطور)",
+   "vi": "Dịch vụ tổ chức suất ăn cho học sinh tại các cơ sở giáo dục phổ thông (một bữa - bữa sáng)",
+   "id": "Layanan penyediaan makanan bagi siswa di lembaga pendidikan menengah umum (makan sekali - sarapan)"
+  },
+  "Procurement of Rivet, Blind": {
+   "src": "en",
+   "ko": "블라인드 리벳 조달",
+   "en": "Procurement of Rivet, Blind",
+   "es": "Adquisición de remaches ciegos",
+   "fr": "Achat de rivets aveugles",
+   "ar": "شراء مسامير برشام عمياء",
+   "vi": "Mua sắm đinh tán mù",
+   "id": "Pengadaan paku keling buta (rivet blind)"
+  },
+  "Consulting Services for the Preparation of NUSAF-IV Vulnerable and Marginalized Groups Plan (VMGP)": {
+   "src": "en",
+   "ko": "NUSAF-IV 취약·소외계층 계획(VMGP) 수립 컨설팅 서비스",
+   "en": "Consulting Services for the Preparation of NUSAF-IV Vulnerable and Marginalized Groups Plan (VMGP)",
+   "es": "Servicios de consultoría para la elaboración del Plan de Grupos Vulnerables y Marginados (VMGP) de NUSAF-IV",
+   "fr": "Services de conseil pour l'élaboration du Plan des groupes vulnérables et marginalisés (VMGP) du NUSAF-IV",
+   "ar": "خدمات استشارية لإعداد خطة الفئات الضعيفة والمهمشة (VMGP) لمشروع NUSAF-IV",
+   "vi": "Dịch vụ tư vấn lập Kế hoạch nhóm dễ bị tổn thương và yếu thế (VMGP) của NUSAF-IV",
+   "id": "Jasa konsultansi penyusunan Rencana Kelompok Rentan dan Terpinggirkan (VMGP) NUSAF-IV"
+  },
+  "Procurement of a PBX machine and installation": {
+   "src": "en",
+   "ko": "PBX 교환기 조달 및 설치",
+   "en": "Procurement of a PBX machine and installation",
+   "es": "Adquisición e instalación de una central telefónica PBX",
+   "fr": "Achat et installation d'un autocommutateur PBX",
+   "ar": "شراء وتركيب مقسم هاتفي PBX",
+   "vi": "Mua sắm và lắp đặt tổng đài PBX",
+   "id": "Pengadaan dan pemasangan mesin PBX"
+  },
+  "Consultancy Services for Environmental and Social Compliance Audit of the Lowlands Livelihood Resilience Project Phase II": {
+   "src": "en",
+   "ko": "저지대 생계 회복력 사업 2단계 환경·사회 준수 감사 컨설팅 서비스",
+   "en": "Consultancy Services for Environmental and Social Compliance Audit of the Lowlands Livelihood Resilience Project Phase II",
+   "es": "Servicios de consultoría para la auditoría de cumplimiento ambiental y social del Proyecto de Resiliencia de Medios de Vida en Tierras Bajas, Fase II",
+   "fr": "Services de conseil pour l'audit de conformité environnementale et sociale du Projet de résilience des moyens de subsistance des basses terres, phase II",
+   "ar": "خدمات استشارية لتدقيق الامتثال البيئي والاجتماعي لمشروع صمود سبل العيش في الأراضي المنخفضة، المرحلة الثانية",
+   "vi": "Dịch vụ tư vấn kiểm toán tuân thủ môi trường và xã hội Dự án Tăng cường khả năng chống chịu sinh kế vùng đất thấp, Giai đoạn II",
+   "id": "Jasa konsultansi audit kepatuhan lingkungan dan sosial Proyek Ketahanan Mata Pencaharian Dataran Rendah Tahap II"
+  },
+  "Road construction works – I/45 Krnov - západní obchvat": {
+   "src": "cs",
+   "ko": "도로 건설 공사 – I/45 크르노프 서부 우회도로",
+   "en": "Road construction works – I/45 Krnov western bypass",
+   "es": "Obras de construcción de carreteras – I/45 Krnov, circunvalación oeste",
+   "fr": "Travaux de construction routière – I/45 Krnov, contournement ouest",
+   "ar": "أعمال إنشاء الطرق – I/45 Krnov، الطريق الالتفافي الغربي",
+   "vi": "Thi công xây dựng đường – I/45 Krnov, tuyến tránh phía tây",
+   "id": "Pekerjaan konstruksi jalan – I/45 Krnov, jalan lingkar barat"
+  },
+  "Forestry services – Wykonywanie usług z zakresu gospodarki leśnej na terenie Nadleśnictwa Wejherowo w roku 2027 - 2 postępowanie": {
+   "src": "pl",
+   "ko": "임업 서비스 – 2027년 Wejherowo 산림관리소 관할 산림경영 서비스 수행 - 2차 절차",
+   "en": "Forestry services – Forest management services in the Wejherowo Forest District in 2027 - 2nd procedure",
+   "es": "Servicios forestales – Servicios de gestión forestal en el distrito forestal de Wejherowo en 2027 - 2.º procedimiento",
+   "fr": "Services forestiers – Services de gestion forestière dans le district forestier de Wejherowo en 2027 - 2e procédure",
+   "ar": "خدمات الغابات – تنفيذ خدمات إدارة الغابات في منطقة غابات Wejherowo عام 2027 - الإجراء الثاني",
+   "vi": "Dịch vụ lâm nghiệp – Thực hiện dịch vụ quản lý rừng tại Lâm khu Wejherowo năm 2027 - thủ tục lần 2",
+   "id": "Jasa kehutanan – Pelaksanaan jasa pengelolaan hutan di Distrik Kehutanan Wejherowo tahun 2027 - prosedur ke-2"
+  },
+  "Property insurance services – Poistenie majetku právnických a podnikajúcich fyzických osôb": {
+   "src": "sk",
+   "ko": "재산보험 서비스 – 법인 및 개인사업자 재산보험",
+   "en": "Property insurance services – Property insurance for legal entities and self-employed natural persons",
+   "es": "Servicios de seguros de bienes – Seguro de bienes de personas jurídicas y personas físicas empresarias",
+   "fr": "Services d'assurance de biens – Assurance des biens des personnes morales et des personnes physiques exerçant une activité",
+   "ar": "خدمات التأمين على الممتلكات – التأمين على ممتلكات الأشخاص الاعتباريين والأشخاص الطبيعيين الممارسين للأعمال",
+   "vi": "Dịch vụ bảo hiểm tài sản – Bảo hiểm tài sản của pháp nhân và cá nhân kinh doanh",
+   "id": "Jasa asuransi properti – Asuransi properti badan hukum dan perorangan pelaku usaha"
   }
  }
 }
