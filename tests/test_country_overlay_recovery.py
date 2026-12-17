@@ -71,4 +71,12 @@ class OverlayRecoveryTests(unittest.TestCase):
                 with self.assertRaises(co.RollbackFailed):
                     co.apply_row("KE",c["countries"]["KE"],c["tr"],"2026-11-22")
 
+
+    def test_failure_diagnostics_are_allowlisted(self):
+        self.assertEqual(co.failure_reason(ValueError("STRUCTURAL_QA_FAIL")),"STRUCTURAL_QA_FAIL")
+        self.assertEqual(co.failure_reason(ValueError("secret raw text")),"UNCLASSIFIED_FAILURE")
+        self.assertEqual(co.failure_reason(subprocess.CalledProcessError(1,["secret"])),"IMPORT_COMMAND_FAILED")
+        self.assertEqual(co.safe_iso("CN-HK"),"CN-HK")
+        self.assertEqual(co.safe_iso("untrusted decrypted text"),"INVALID_ISO")
+
 if __name__ == "__main__": unittest.main()
