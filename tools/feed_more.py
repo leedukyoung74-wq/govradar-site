@@ -289,7 +289,7 @@ def _ocds_item(S, r, url, minv_eur=1.2e6):
             "deadline": raw[:10], "deadline_at": raw, "url": url, "sid": str(r.get("ocid") or r.get("id") or ""), "source": S,
             "type": "Tender notice", "project": "", "pm": "", "pmn": str(t.get("procurementMethodDetails") or "")[:60],
             "pg": PG.get(t.get("mainProcurementCategory"), ""), "ma": "", "est": str(round(amt)) if amt else "", "cur": v.get("currency", ""),
-            "est_gross": gross_only}
+            "est_gross": gross_only, "release_date": str(r.get("date") or "")}
 
 def uk_backfill_shard(cutoff, *, pieces=4):
     """Choose one rotating slice of the 19-day historical UK update window.
@@ -309,6 +309,50 @@ def uk_backfill_shard(cutoff, *, pieces=4):
     return slot, start, end
 
 
+def uk_latest_eligible(rows, source="UK Find a Tender"):
+    """Select newest of observed eligible releases by aware publication time.
+
+    Conflicting duplicates without an unambiguous ordering are not eligible.
+    This does not establish current status of unobserved or filtered releases.
+    """
+    def published(row):
+        try:
+            v = datetime.datetime.fromisoformat(str(row.get("release_date") or "").replace("Z", "+00:00"))
+            return v.astimezone(datetime.timezone.utc) if v.tzinfo is not None else None
+        except (ValueError, TypeError, OverflowError):
+            return None
+    groups = {}
+    for row in rows:
+        if not row.get("sid"):
+            drop(source, "missing-ocid")
+            continue
+        groups.setdefault(row["sid"], []).append(row)
+    result = []
+    for group in groups.values():
+        unique = []
+        for row in group:
+            if row not in unique:
+                unique.append(row)
+        if len(unique) == 1:
+            result.append(unique[0])
+            for _ in group[1:]:
+                drop(source, "same-notice-update")
+            continue
+        dates = [published(row) for row in unique]
+        if any(d is None for d in dates):
+            drop(source, "release-order-unverified")
+            continue
+        latest = max(dates)
+        winners = [row for row, d in zip(unique, dates) if d == latest]
+        if len(winners) != 1:
+            drop(source, "release-order-conflict")
+            continue
+        result.append(winners[0])
+        for _ in group[1:]:
+            drop(source, "same-notice-update")
+    return result
+
+
 def uk():
     """Latest 48h first; rotate four historical 19-day shards without extra calls.
 
@@ -323,7 +367,24 @@ def uk():
     fmt = lambda d: d.strftime("%Y-%m-%dT%H:%M:%SZ")
     recent_url = endpoint + urllib.parse.urlencode({
         "limit": 100, "updatedFrom": fmt(recent_start), "updatedTo": fmt(cutoff)})
-    mk = lambda r: _ocds_item(S, r, f"https://www.find-tender.service.gov.uk/Notice/{r.get('id')}")
+    terminal = set()
+    def mk(r):
+        # Observe terminal events BEFORE eligibility filters discard them.
+        if not isinstance(r, dict):
+            drop(S, "malformed-release")
+            return None
+        sid = r.get("ocid")
+        tender = r.get("tender")
+        state = tender.get("status") if isinstance(tender, dict) else None
+        tags = r.get("tag")
+        if (isinstance(sid, str) and sid.strip() and
+                (state in ("cancelled", "unsuccessful", "complete", "withdrawn")
+                 or isinstance(tags, list) and "tenderCancellation" in tags)):
+            terminal.add(sid)
+            return None
+        if not isinstance(tender, dict):
+            return None
+        return _ocds_item(S, r, f"https://www.find-tender.service.gov.uk/Notice/{r.get('id')}")
 
     out = _ocds(S, recent_url, mk, max_pages=8, timeout=20, tries=2,
                 time_budget=70, min_interval=2)
@@ -355,13 +416,18 @@ def uk():
         if spare_pages > 0:
             out.extend(_ocds(S, older_url, mk, max_pages=spare_pages, timeout=20,
                              tries=1, time_budget=40, min_interval=2))
-    # The UK source releases can contain several updates for the same OCDS ID.
-    # Keep only the latest encountered release, without inventing a complete scan.
-    seen = {}
+    # The historical shard runs AFTER the recent window; arrival order is not
+    # publication order. Never let an older eligible release overwrite a newer one.
+    # Conservative hold: even a historical terminal event needs individual
+    # official review before reopening. Do not infer closure date or delete evidence.
+    st["observed_terminal_ids"] = sorted(terminal)
+    eligible = []
     for x in out:
-        if x["sid"] in seen: drop(S, "same-notice-update")
-        seen[x["sid"]] = x
-    res = sorted(seen.values(), key=lambda x: -float(x["est"] or 0))
+        if x.get("sid") in terminal:
+            drop(S, "terminal-event-hold")
+        else:
+            eligible.append(x)
+    res = sorted(uk_latest_eligible(eligible, S), key=lambda x: -float(x["est"] or 0))
     for _ in res[40:]: drop(S, "source-cap")
     return res[:40]
 
