@@ -120,6 +120,29 @@ def save(d1p, trp):
     print("country_overlay: push 실패"); return 1
 
 
+# Only fixed internal categories may be logged. Never log raw exception text,
+# decrypted envelope names, country content, keys or subprocess arguments.
+SAFE_REASONS = {"INVALID_ROW","INVALID_RESEARCH_DATE","FUTURE_RESEARCH_DATE",
+    "TRANSLATION_DATE_MISMATCH","INVALID_ISO","STRUCTURAL_QA_FAIL",
+    "TRANSLATION_TEXT_MISSING","MISSING_BASE_RECORD","LOCAL_READBACK_MISMATCH",
+    "FUTURE_ENVELOPE","INVALID_PAYLOAD"}
+
+def failure_reason(exc):
+    if type(exc) is ValueError and len(exc.args)==1 and isinstance(exc.args[0],str) and exc.args[0] in SAFE_REASONS:
+        return exc.args[0]
+    if isinstance(exc, subprocess.CalledProcessError):
+        return "IMPORT_COMMAND_FAILED"
+    if isinstance(exc, json.JSONDecodeError):
+        return "INVALID_JSON"
+    if isinstance(exc, OSError):
+        return "IO_FAILED"
+    if isinstance(exc, (KeyError, TypeError)):
+        return "REQUIRED_FIELD_INVALID"
+    return "UNCLASSIFIED_FAILURE"
+
+def safe_iso(iso):
+    return iso if isinstance(iso,str) and re.fullmatch(r"[A-Z]{2}(?:-[A-Z0-9]{2,6})?",iso) else "INVALID_ISO"
+
 def apply():
     if not os.path.isdir(DIR):
         print("country_overlay: no queue"); return 0
@@ -142,7 +165,7 @@ def apply():
                 raise ValueError("INVALID_PAYLOAD")
         except Exception as e:
             failures += 1
-            print("country_overlay: BLOCKED_ENVELOPE", type(e).__name__)
+            print("country_overlay: BLOCKED_ENVELOPE", failure_reason(e))
             continue
         for iso, value in rows.items():
             try:
@@ -155,7 +178,7 @@ def apply():
                 raise
             except Exception as e:
                 failures += 1
-                print("country_overlay: BLOCKED_ROW", type(e).__name__)
+                print("country_overlay: BLOCKED_ROW", safe_iso(iso), failure_reason(e))
     print("country_overlay: APPLIED_LOCAL", n, "BLOCKED", failures, "LIVE_NOT_VERIFIED")
     # Distinguish safely isolated row/envelope rejections from a fatal exception.
     # Caller may retain validated local rows only on this explicit status.
