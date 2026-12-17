@@ -8,6 +8,8 @@ HTML, and never accesses customer data.
 import argparse
 import datetime as dt
 import json
+import hashlib
+import os
 from pathlib import Path
 import subprocess
 import tempfile
@@ -71,7 +73,34 @@ def git(path, *args, allow_fail=False):
     return result
 
 
-def publish(branch_dir, report_file):
+def sample_bundle(folder, run_id, now=None):
+    """A legacy array alone is never fresh evidence. Validate both exact digests."""
+    now = now or dt.datetime.now(dt.timezone.utc)
+    folder = Path(folder)
+    raw = (folder / "verify_samples.json").read_bytes()
+    meta_raw = (folder / "verify_samples_meta.json").read_bytes()
+    meta = json.loads(meta_raw)
+    rows = json.loads(raw)
+    if not isinstance(meta, dict) or meta.get("schema") != "wmm.sample_check.v1":
+        raise ValueError("missing sample schema")
+    if not run_id or meta.get("run_id") != run_id:
+        raise ValueError("sample run mismatch")
+    if not -120 <= (now-clock(meta.get("checked"))).total_seconds() <= 5400:
+        raise ValueError("stale sample evidence")
+    if not isinstance(rows,list) or len(rows)>100 or any(not isinstance(r,dict) or r.get("verdict") not in ("PASS","FAIL","UNKNOWN") for r in rows):
+        raise ValueError("invalid sample rows")
+    counts = {v.lower():sum(r["verdict"]==v for r in rows) for v in ("PASS","FAIL","UNKNOWN")}
+    expected = "PASS" if rows and not counts["fail"] and counts["pass"]*2>=len(rows) else "FAIL"
+    if (meta.get("checked_count")!=len(rows) or any(meta.get(k)!=v for k,v in counts.items())
+        or meta.get("result")!=expected or meta.get("samples_sha256")!=hashlib.sha256(raw).hexdigest()):
+        raise ValueError("sample summary contradicts evidence")
+    feed = (folder / "tenders.json").read_bytes()
+    if meta.get("feed_sha256")!=hashlib.sha256(feed).hexdigest() or meta.get("feed_updated")!=json.loads(feed).get("updated"):
+        raise ValueError("sample input feed mismatch")
+    return meta,raw,meta_raw
+
+
+def publish(branch_dir, report_file, include_samples=False):
     branch_dir = Path(branch_dir).resolve()
     report_file = Path(report_file).resolve()
     if report_file != branch_dir / "feeds" / "site_check.json":
@@ -82,6 +111,12 @@ def publish(branch_dir, report_file):
     if name != "data":
         raise ValueError("requires checked-out data branch")
     payload = json.dumps(current, ensure_ascii=False, indent=1) + "\n"
+    samples = None
+    if include_samples:
+        try:
+            samples = sample_bundle(branch_dir / "feeds", os.environ.get("GITHUB_RUN_ID",""))
+        except (OSError, ValueError, TypeError):
+            print("SAMPLE_EVIDENCE_UNAVAILABLE_OR_STALE=YES")
 
     # A detached, temporary worktree isolates the report push from uncommitted
     # sample-verification artifacts in the primary data_branch checkout.
@@ -101,10 +136,29 @@ def publish(branch_dir, report_file):
                     existing = None
                 if decision(existing, current) == "skip":
                     print("SITE_CHECK_ALREADY_CURRENT_OR_NEWER=YES")
-                    return
-                destination.parent.mkdir(parents=True, exist_ok=True)
-                destination.write_text(payload, encoding="utf-8")
-                git(worktree, "add", "--", "feeds/site_check.json")
+                else:
+                    destination.parent.mkdir(parents=True, exist_ok=True)
+                    destination.write_text(payload, encoding="utf-8")
+                    git(worktree, "add", "--", "feeds/site_check.json")
+                if samples:
+                    meta,raw,meta_raw = samples
+                    # Verify against the actual target on EVERY retry; concurrent
+                    # publication of newer tenders invalidates these samples.
+                    feed = worktree / "feeds" / "tenders.json"
+                    old_meta = worktree / "feeds" / "verify_samples_meta.json"
+                    try:
+                        prior = json.loads(old_meta.read_text(encoding="utf-8"))
+                        newer = (prior.get("feed_sha256")==meta["feed_sha256"]
+                                 and clock(prior.get("checked"))>=clock(meta["checked"]))
+                    except (OSError,ValueError,TypeError,AttributeError):
+                        newer = False
+                    if feed.is_file() and hashlib.sha256(feed.read_bytes()).hexdigest()==meta["feed_sha256"] and not newer:
+                        (worktree/"feeds"/"verify_samples.json").write_bytes(raw)
+                        old_meta.write_bytes(meta_raw)
+                        git(worktree,"add","--","feeds/verify_samples.json","feeds/verify_samples_meta.json")
+                        print("CURRENT_SAMPLE_EVIDENCE_STAGED=YES")
+                    else:
+                        print("SAMPLE_EVIDENCE_NOT_CURRENT_OR_ALREADY_NEWER=YES")
                 if not git(worktree, "diff", "--cached", "--quiet",
                            allow_fail=True).returncode:
                     print("SITE_CHECK_NO_CHANGE=YES")
@@ -130,9 +184,10 @@ def publish(branch_dir, report_file):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("data_branch")
+    parser.add_argument("--samples", action="store_true")
     args = parser.parse_args()
     branch = Path(args.data_branch)
-    publish(branch, branch / "feeds" / "site_check.json")
+    publish(branch, branch / "feeds" / "site_check.json", args.samples)
 
 
 if __name__ == "__main__":
