@@ -170,16 +170,16 @@
  {
   "record_unavailable": false,
   "source": "EU TED",
-  "sid": "822336-2026",
-  "url": "https://ted.europa.eu/en/notice/-/detail/822336-2026",
+  "sid": "831281-2026",
+  "url": "https://ted.europa.eu/en/notice/-/detail/831281-2026",
   "url_status": 202,
   "title_ok": true,
   "deadline_ok": true,
   "buyer_ok": true,
-  "site_title": "Water meters – Fornecimento de Equipamentos Inteligentes e Sistemas de Gestão e",
-  "official_title": "Water meters – Fornecimento de Equipamentos Inteligentes e Sistemas de Gestão e",
-  "site_deadline": "2026-12-17",
-  "official_deadline": "2026-12-17",
+  "site_title": "Laboratory, optical and precision equipments (excl. glasses) – EQUIPEMENTS D'OPH",
+  "official_title": "Laboratory, optical and precision equipments (excl. glasses) – EQUIPEMENTS D'OPH",
+  "site_deadline": "2026-12-18",
+  "official_deadline": "2026-12-18",
   "official_lookups": [
    {
     "url": "https://api.ted.europa.eu/v3/notices/search",
@@ -189,8 +189,8 @@
   ],
   "official_status": "UNKNOWN",
   "official_status_raw": null,
-  "official_deadline_at": "2026-12-17T17:00:59Z",
-  "site_deadline_at": "2026-12-17T17:00:59Z",
+  "official_deadline_at": "2026-12-18T12:00:00+02:00",
+  "site_deadline_at": "2026-12-18T12:00:00+02:00",
   "link": "ok",
   "record": "match",
   "verdict": "PASS"
@@ -198,14 +198,14 @@
  {
   "record_unavailable": false,
   "source": "EU TED",
-  "sid": "805563-2026",
-  "url": "https://ted.europa.eu/en/notice/-/detail/805563-2026",
+  "sid": "813875-2026",
+  "url": "https://ted.europa.eu/en/notice/-/detail/813875-2026",
   "url_status": 202,
   "title_ok": true,
   "deadline_ok": true,
   "buyer_ok": true,
-  "site_title": "Special-purpose road passenger-transport services – Skolskjuts och turbundna res",
-  "official_title": "Special-purpose road passenger-transport services – Skolskjuts och turbundna res",
+  "site_title": "Sewage, refuse, cleaning and environmental services – »ČIŠČENJE IN VZDRŽEVANJE J",
+  "official_title": "Sewage, refuse, cleaning and environmental services – »ČIŠČENJE IN VZDRŽEVANJE J",
   "site_deadline": "2026-12-21",
   "official_deadline": "2026-12-21",
   "official_lookups": [
@@ -217,8 +217,8 @@
   ],
   "official_status": "UNKNOWN",
   "official_status_raw": null,
-  "official_deadline_at": "2026-12-21T23:59:59+02:00",
-  "site_deadline_at": "2026-12-21T23:59:59+02:00",
+  "official_deadline_at": "2026-12-21T12:00:00+01:00",
+  "site_deadline_at": "2026-12-21T12:00:00+01:00",
   "link": "ok",
   "record": "match",
   "verdict": "PASS"
@@ -226,16 +226,16 @@
  {
   "record_unavailable": false,
   "source": "EU TED",
-  "sid": "831358-2026",
-  "url": "https://ted.europa.eu/en/notice/-/detail/831358-2026",
+  "sid": "834897-2026",
+  "url": "https://ted.europa.eu/en/notice/-/detail/834897-2026",
   "url_status": 202,
   "title_ok": true,
   "deadline_ok": true,
   "buyer_ok": true,
-  "site_title": "Forestry services – Large-Scale Afforestations Through Precision Planting With D",
-  "official_title": "Forestry services – Large-Scale Afforestations Through Precision Planting With D",
-  "site_deadline": "2026-12-24",
-  "official_deadline": "2026-12-24",
+  "site_title": "Scheduled air transport services – Framework agreement for domestic flights",
+  "official_title": "Scheduled air transport services – Framework agreement for domestic flights",
+  "site_deadline": "2026-12-28",
+  "official_deadline": "2026-12-28",
   "official_lookups": [
    {
     "url": "https://api.ted.europa.eu/v3/notices/search",
@@ -245,8 +245,8 @@
   ],
   "official_status": "UNKNOWN",
   "official_status_raw": null,
-  "official_deadline_at": "2026-12-24T11:00:00+01:00",
-  "site_deadline_at": "2026-12-24T11:00:00+01:00",
+  "official_deadline_at": "2026-12-28T11:00:00Z",
+  "site_deadline_at": "2026-12-28T11:00:00Z",
   "link": "ok",
   "record": "match",
   "verdict": "PASS"
@@ -254,16 +254,16 @@
  {
   "record_unavailable": false,
   "source": "EU TED",
-  "sid": "832377-2026",
-  "url": "https://ted.europa.eu/en/notice/-/detail/832377-2026",
+  "sid": "814751-2026",
+  "url": "https://ted.europa.eu/en/notice/-/detail/814751-2026",
   "url_status": 202,
   "title_ok": true,
   "deadline_ok": true,
   "buyer_ok": true,
-  "site_title": "IT services: consulting, software development, Internet and support – ICT-asiant",
-  "official_title": "IT services: consulting, software development, Internet and support – ICT-asiant",
-  "site_deadline": "2027-01-05",
-  "official_deadline": "2027-01-05",
+  "site_title": "Transport services (excl. Waste transport) – Provision of four (4) Ryder Cup Pas",
+  "official_title": "Transport services (excl. Waste transport) – Provision of four (4) Ryder Cup Pas",
+  "site_deadline": "2027-01-06",
+  "official_deadline": "2027-01-06",
   "official_lookups": [
    {
     "url": "https://api.ted.europa.eu/v3/notices/search",
@@ -273,8 +273,8 @@
   ],
   "official_status": "UNKNOWN",
   "official_status_raw": null,
-  "official_deadline_at": "2027-01-05T07:00:00Z",
-  "site_deadline_at": "2027-01-05T07:00:00Z",
+  "official_deadline_at": "2027-01-06T12:00:00Z",
+  "site_deadline_at": "2027-01-06T12:00:00Z",
   "link": "ok",
   "record": "match",
   "verdict": "PASS"
@@ -282,115 +282,113 @@
  {
   "record_unavailable": false,
   "source": "EU TED",
-  "sid": "851643-2026",
-  "url": "https://ted.europa.eu/en/notice/-/detail/851643-2026",
+  "sid": "835207-2026",
+  "url": "https://ted.europa.eu/en/notice/-/detail/835207-2026",
   "url_status": 202,
   "title_ok": true,
   "deadline_ok": true,
   "buyer_ok": true,
-  "site_title": "Software programming and consultancy services – Servicii de mentenanță a SI ,,Râ",
-  "official_title": "Software programming and consultancy services – Servicii de mentenanță a SI ,,Râ",
-  "site_deadline": "2027-01-11",
-  "official_deadline": "2027-01-11",
-  "official_lookups": [
-   {
-    "url": "https://api.ted.europa.eu/v3/notices/search",
-    "status": 200,
-    "type": "application/json"
-   }
-  ],
-  "official_status": "UNKNOWN",
-  "official_status_raw": null,
-  "official_deadline_at": "2027-01-11T10:00:00+02:00",
-  "site_deadline_at": "2027-01-11T10:00:00+02:00",
-  "link": "ok",
-  "record": "match",
-  "verdict": "PASS"
- },
- {
-  "record_unavailable": false,
-  "source": "EU TED",
-  "sid": "822225-2026",
-  "url": "https://ted.europa.eu/en/notice/-/detail/822225-2026",
-  "url_status": 202,
-  "title_ok": true,
-  "deadline_ok": true,
-  "buyer_ok": true,
-  "site_title": "Computer equipment and supplies – IT-hårdvara, IT-infrastruktur samt produktnära",
-  "official_title": "Computer equipment and supplies – IT-hårdvara, IT-infrastruktur samt produktnära",
-  "site_deadline": "2027-01-19",
-  "official_deadline": "2027-01-19",
-  "official_lookups": [
-   {
-    "url": "https://api.ted.europa.eu/v3/notices/search",
-    "status": 200,
-    "type": "application/json"
-   }
-  ],
-  "official_status": "UNKNOWN",
-  "official_status_raw": null,
-  "official_deadline_at": "2027-01-19T22:59:58Z",
-  "site_deadline_at": "2027-01-19T22:59:58Z",
-  "link": "ok",
-  "record": "match",
-  "verdict": "PASS"
- },
- {
-  "record_unavailable": false,
-  "source": "UK Find a Tender",
-  "sid": "ocds-h6vhtk-07895b",
-  "url": "https://www.find-tender.service.gov.uk/Notice/114777-2026",
-  "url_status": 403,
-  "title_ok": true,
-  "deadline_ok": true,
-  "buyer_ok": true,
-  "site_title": "GH2011 Kitchen and Bathrooms Refurbishment",
-  "official_title": "GH2011 Kitchen and Bathrooms Refurbishment",
-  "site_deadline": "2026-12-17",
-  "official_deadline": "2026-12-17",
-  "official_lookups": [
-   {
-    "url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsRecordPackages/ocds-h6vhtk-07895b",
-    "status": 200,
-    "type": "application/json",
-    "ocid": "ocds-h6vhtk-07895b",
-    "release_id": "ocds-h6vhtk-07895b-2026-12-08T14:24:30Z"
-   }
-  ],
-  "official_status": "ACTIVE",
-  "official_status_raw": "active",
-  "official_deadline_at": "2026-12-17T17:00:00+00:00",
-  "site_deadline_at": "2026-12-17T17:00:00+00:00",
-  "link": "unconfirmed",
-  "record": "match",
-  "verdict": "UNKNOWN"
- },
- {
-  "record_unavailable": false,
-  "source": "UK Find a Tender",
-  "sid": "ocds-h6vhtk-07c8b0",
-  "url": "https://www.find-tender.service.gov.uk/Notice/118327-2026",
-  "url_status": 403,
-  "title_ok": true,
-  "deadline_ok": true,
-  "buyer_ok": true,
-  "site_title": "Blackpool Housing Company - Building Refurbishment Framework",
-  "official_title": "Blackpool Housing Company - Building Refurbishment Framework",
+  "site_title": "Vascular prostheses – Aortan stenttigraftit ja lisäosat",
+  "official_title": "Vascular prostheses – Aortan stenttigraftit ja lisäosat",
   "site_deadline": "2027-01-12",
   "official_deadline": "2027-01-12",
   "official_lookups": [
    {
-    "url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsRecordPackages/ocds-h6vhtk-07c8b0",
+    "url": "https://api.ted.europa.eu/v3/notices/search",
+    "status": 200,
+    "type": "application/json"
+   }
+  ],
+  "official_status": "UNKNOWN",
+  "official_status_raw": null,
+  "official_deadline_at": "2027-01-12T10:00:00Z",
+  "site_deadline_at": "2027-01-12T10:00:00Z",
+  "link": "ok",
+  "record": "match",
+  "verdict": "PASS"
+ },
+ {
+  "record_unavailable": false,
+  "source": "EU TED",
+  "sid": "815786-2026",
+  "url": "https://ted.europa.eu/en/notice/-/detail/815786-2026",
+  "url_status": 202,
+  "title_ok": true,
+  "deadline_ok": true,
+  "buyer_ok": true,
+  "site_title": "Sludge disposal services – Abholung, Transport und Verwertung von Klärschlamm ei",
+  "official_title": "Sludge disposal services – Abholung, Transport und Verwertung von Klärschlamm ei",
+  "site_deadline": "2027-01-20",
+  "official_deadline": "2027-01-20",
+  "official_lookups": [
+   {
+    "url": "https://api.ted.europa.eu/v3/notices/search",
+    "status": 200,
+    "type": "application/json"
+   }
+  ],
+  "official_status": "UNKNOWN",
+  "official_status_raw": null,
+  "official_deadline_at": "2027-01-20T12:00:00+01:00",
+  "site_deadline_at": "2027-01-20T12:00:00+01:00",
+  "link": "ok",
+  "record": "match",
+  "verdict": "PASS"
+ },
+ {
+  "record_unavailable": true,
+  "source": "UK Find a Tender",
+  "sid": "ocds-h6vhtk-051537",
+  "url": "https://www.find-tender.service.gov.uk/Notice/113465-2026",
+  "url_status": 403,
+  "title_ok": null,
+  "deadline_ok": null,
+  "buyer_ok": null,
+  "site_title": "PfH Heating Solutions Framework",
+  "official_title": "",
+  "site_deadline": "2026-12-18",
+  "official_deadline": null,
+  "official_lookups": [
+   {
+    "url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsRecordPackages/ocds-h6vhtk-051537",
+    "status": 200,
+    "type": "application/json"
+   }
+  ],
+  "official_status": "UNKNOWN",
+  "official_status_raw": null,
+  "official_deadline_at": "",
+  "site_deadline_at": "2026-12-18T12:00:00Z",
+  "link": "unconfirmed",
+  "record": "unavailable",
+  "verdict": "UNKNOWN"
+ },
+ {
+  "record_unavailable": false,
+  "source": "UK Find a Tender",
+  "sid": "ocds-h6vhtk-07ca02",
+  "url": "https://www.find-tender.service.gov.uk/Notice/114574-2026",
+  "url_status": 403,
+  "title_ok": true,
+  "deadline_ok": true,
+  "buyer_ok": true,
+  "site_title": "Dorset Community Ophthalmology Service",
+  "official_title": "Dorset Community Ophthalmology Service",
+  "site_deadline": "2027-01-12",
+  "official_deadline": "2027-01-12",
+  "official_lookups": [
+   {
+    "url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsRecordPackages/ocds-h6vhtk-07ca02",
     "status": 200,
     "type": "application/json",
-    "ocid": "ocds-h6vhtk-07c8b0",
-    "release_id": "ocds-h6vhtk-07c8b0-2026-12-14T16:42:21Z"
+    "ocid": "ocds-h6vhtk-07ca02",
+    "release_id": "ocds-h6vhtk-07ca02-2026-12-03T11:56:08Z"
    }
   ],
   "official_status": "ACTIVE",
   "official_status_raw": "active",
-  "official_deadline_at": "2027-01-12T12:00:00Z",
-  "site_deadline_at": "2027-01-12T12:00:00Z",
+  "official_deadline_at": "2027-01-12T17:00:00Z",
+  "site_deadline_at": "2027-01-12T17:00:00Z",
   "link": "unconfirmed",
   "record": "match",
   "verdict": "UNKNOWN"
@@ -398,29 +396,29 @@
  {
   "record_unavailable": false,
   "source": "UK Find a Tender",
-  "sid": "ocds-h6vhtk-07d545",
-  "url": "https://www.find-tender.service.gov.uk/Notice/119711-2026",
+  "sid": "ocds-h6vhtk-07d106",
+  "url": "https://www.find-tender.service.gov.uk/Notice/118230-2026",
   "url_status": 403,
   "title_ok": true,
   "deadline_ok": true,
   "buyer_ok": true,
-  "site_title": "Triangle Housing Association Limavady Land, Design and Build Competition Decembe",
-  "official_title": "Triangle Housing Association Limavady Land, Design and Build Competition Decembe",
+  "site_title": "P-3478 Fort William and York Road Train Wash Replacements",
+  "official_title": "P-3478 Fort William and York Road Train Wash Replacements",
   "site_deadline": "2027-01-21",
   "official_deadline": "2027-01-21",
   "official_lookups": [
    {
-    "url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsRecordPackages/ocds-h6vhtk-07d545",
+    "url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsRecordPackages/ocds-h6vhtk-07d106",
     "status": 200,
     "type": "application/json",
-    "ocid": "ocds-h6vhtk-07d545",
-    "release_id": "ocds-h6vhtk-07d545-2026-12-17T12:16:57Z"
+    "ocid": "ocds-h6vhtk-07d106",
+    "release_id": "ocds-h6vhtk-07d106-2026-12-14T15:19:22Z"
    }
   ],
   "official_status": "ACTIVE",
   "official_status_raw": "active",
-  "official_deadline_at": "2027-01-21T12:00:00+00:00",
-  "site_deadline_at": "2027-01-21T12:00:00+00:00",
+  "official_deadline_at": "2027-01-21T23:59:00Z",
+  "site_deadline_at": "2027-01-21T23:59:00Z",
   "link": "unconfirmed",
   "record": "match",
   "verdict": "UNKNOWN"
@@ -428,29 +426,29 @@
  {
   "record_unavailable": false,
   "source": "UK Find a Tender",
-  "sid": "ocds-h6vhtk-06a297",
-  "url": "https://www.find-tender.service.gov.uk/Notice/117884-2026",
+  "sid": "ocds-h6vhtk-052317",
+  "url": "https://www.find-tender.service.gov.uk/Notice/118329-2026",
   "url_status": 403,
   "title_ok": true,
   "deadline_ok": true,
   "buyer_ok": true,
-  "site_title": "Active Oldham Strategic Partnership Agreement (AOSPA)",
-  "official_title": "Active Oldham Strategic Partnership Agreement (AOSPA)",
+  "site_title": "A469 Troedrhiwfuwch Landslip Remediation Scheme",
+  "official_title": "A469 Troedrhiwfuwch Landslip Remediation Scheme",
   "site_deadline": "2027-01-29",
   "official_deadline": "2027-01-29",
   "official_lookups": [
    {
-    "url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsRecordPackages/ocds-h6vhtk-06a297",
+    "url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsRecordPackages/ocds-h6vhtk-052317",
     "status": 200,
     "type": "application/json",
-    "ocid": "ocds-h6vhtk-06a297",
-    "release_id": "ocds-h6vhtk-06a297-2026-12-13T20:47:58Z"
+    "ocid": "ocds-h6vhtk-052317",
+    "release_id": "ocds-h6vhtk-052317-2026-12-14T16:45:37Z"
    }
   ],
   "official_status": "ACTIVE",
   "official_status_raw": "active",
-  "official_deadline_at": "2027-01-29T12:00:00Z",
-  "site_deadline_at": "2027-01-29T12:00:00Z",
+  "official_deadline_at": "2027-01-29T12:00:00+00:00",
+  "site_deadline_at": "2027-01-29T12:00:00+00:00",
   "link": "unconfirmed",
   "record": "match",
   "verdict": "UNKNOWN"
@@ -518,23 +516,23 @@
  {
   "record_unavailable": false,
   "source": "UK Contracts Finder",
-  "sid": "ocds-b5fd17-7f43d66c-1231-4fe9-8574-5b3f06fc5aca",
-  "url": "https://www.contractsfinder.service.gov.uk/Notice/d311c7b6-087f-4e73-86ba-2416fb4cbf86",
+  "sid": "ocds-b5fd17-6004c23c-7e91-4a77-b15c-265af65dbe81",
+  "url": "https://www.contractsfinder.service.gov.uk/Notice/a88e2d07-2c23-4b0a-b3c5-e020347451dc",
   "url_status": 403,
   "title_ok": true,
   "deadline_ok": true,
   "buyer_ok": true,
-  "site_title": "TD2431 - For the Provision of a Domestic Abuse Service",
-  "official_title": "TD2431 - For the Provision of a Domestic Abuse Service",
+  "site_title": "TD2449 - Concessions Contract for the Operation of Derby City Council Alvaston P",
+  "official_title": "TD2449 - Concessions Contract for the Operation of Derby City Council Alvaston P",
   "site_deadline": "2027-01-11",
   "official_deadline": "2027-01-11",
   "official_lookups": [
    {
-    "url": "https://www.contractsfinder.service.gov.uk/Published/Notice/releases/d311c7b6-087f-4e73-86ba-2416fb4cbf86.json",
+    "url": "https://www.contractsfinder.service.gov.uk/Published/Notice/releases/a88e2d07-2c23-4b0a-b3c5-e020347451dc.json",
     "status": 200,
     "type": "application/json",
-    "ocid": "ocds-b5fd17-7f43d66c-1231-4fe9-8574-5b3f06fc5aca",
-    "release_id": "d311c7b6-087f-4e73-86ba-2416fb4cbf86-922632"
+    "ocid": "ocds-b5fd17-6004c23c-7e91-4a77-b15c-265af65dbe81",
+    "release_id": "a88e2d07-2c23-4b0a-b3c5-e020347451dc-922765"
    }
   ],
   "official_status": "ACTIVE",
@@ -548,29 +546,29 @@
  {
   "record_unavailable": false,
   "source": "UK Contracts Finder",
-  "sid": "ocds-b5fd17-e13a32f3-687d-4fcb-9468-898c376d246a",
-  "url": "https://www.contractsfinder.service.gov.uk/Notice/3f7f5212-e503-4c2c-997f-f97b6ec9dce2",
+  "sid": "ocds-b5fd17-8465ff32-8d1e-46a3-80fd-f868e56548b0",
+  "url": "https://www.contractsfinder.service.gov.uk/Notice/40600295-f065-456b-bbec-9414a8dbc0a7",
   "url_status": 403,
   "title_ok": true,
   "deadline_ok": true,
   "buyer_ok": true,
-  "site_title": "GB-Middlesbrough: International Enquiry and Conversion Management",
-  "official_title": "GB-Middlesbrough: International Enquiry and Conversion Management",
-  "site_deadline": "2027-01-22",
-  "official_deadline": "2027-01-22",
+  "site_title": "CA18790 - The Challenge Academy Trust - Building Cleaning Services",
+  "official_title": "CA18790 - The Challenge Academy Trust - Building Cleaning Services",
+  "site_deadline": "2027-01-15",
+  "official_deadline": "2027-01-15",
   "official_lookups": [
    {
-    "url": "https://www.contractsfinder.service.gov.uk/Published/Notice/releases/3f7f5212-e503-4c2c-997f-f97b6ec9dce2.json",
+    "url": "https://www.contractsfinder.service.gov.uk/Published/Notice/releases/40600295-f065-456b-bbec-9414a8dbc0a7.json",
     "status": 200,
     "type": "application/json",
-    "ocid": "ocds-b5fd17-e13a32f3-687d-4fcb-9468-898c376d246a",
-    "release_id": "3f7f5212-e503-4c2c-997f-f97b6ec9dce2-924861"
+    "ocid": "ocds-b5fd17-8465ff32-8d1e-46a3-80fd-f868e56548b0",
+    "release_id": "40600295-f065-456b-bbec-9414a8dbc0a7-923749"
    }
   ],
   "official_status": "ACTIVE",
   "official_status_raw": "active",
-  "official_deadline_at": "2027-01-22T17:00:00Z",
-  "site_deadline_at": "2027-01-22T17:00:00Z",
+  "official_deadline_at": "2027-01-15T10:00:00Z",
+  "site_deadline_at": "2027-01-15T10:00:00Z",
   "link": "unconfirmed",
   "record": "match",
   "verdict": "UNKNOWN"
@@ -606,27 +604,27 @@
  {
   "record_unavailable": false,
   "source": "Prozorro (Ukraine)",
-  "sid": "UA-2026-12-11-019773-a",
-  "url": "https://prozorro.gov.ua/tender/UA-2026-12-11-019773-a",
+  "sid": "UA-2026-12-09-020051-a",
+  "url": "https://prozorro.gov.ua/tender/UA-2026-12-09-020051-a",
   "url_status": 200,
   "title_ok": true,
   "deadline_ok": true,
   "buyer_ok": true,
-  "site_title": "«Реконструкція автомобільного та трамвайного шляхопроводів біля станції метропол",
-  "official_title": "«Реконструкція автомобільного та трамвайного шляхопроводів біля станції метропол",
-  "site_deadline": "2026-12-28",
-  "official_deadline": "2026-12-28",
+  "site_title": "Міжнародне перевезення автомобільним транспортом сірчаної кислоти",
+  "official_title": "Міжнародне перевезення автомобільним транспортом сірчаної кислоти",
+  "site_deadline": "2026-12-25",
+  "official_deadline": "2026-12-25",
   "official_lookups": [
    {
-    "url": "https://public-api.prozorro.gov.ua/api/2.5/tenders/316b9d73664c4d9bb9e5df80b049a92b",
+    "url": "https://public-api.prozorro.gov.ua/api/2.5/tenders/4ac61a9f11484cf5bb3784e61f372fb0",
     "status": 200,
     "type": "application/json"
    }
   ],
   "official_status": "ACTIVE",
   "official_status_raw": "active.tendering",
-  "official_deadline_at": "2026-12-28T16:00:00+02:00",
-  "site_deadline_at": "2026-12-28T16:00:00+02:00",
+  "official_deadline_at": "2026-12-25T09:00:00+02:00",
+  "site_deadline_at": "2026-12-25T09:00:00+02:00",
   "link": "ok",
   "record": "match",
   "verdict": "PASS"
