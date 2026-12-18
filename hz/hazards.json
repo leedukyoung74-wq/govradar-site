@@ -1,18 +1,44 @@
 {
  "v": 1,
- "updated": "2026-12-13T09:58+09:00",
+ "updated": "2026-12-18T10:00+09:00",
  "checked": "2026-12-18T00:05",
- "summary_ko": "지금 실제로 진행 중인 큰 무력충돌은 미국·이스라엘–이란 전쟁(2026년 2월 28일 시작)과 러시아–우크라이나 전쟁입니다. 12월 11일(한국시간) 트럼프 미국 대통령은 푸틴 러시아 대통령이 성탄절·새해 휴전에 동의했다고 밝혔고 젤렌스키 우크라이나 대통령도 동의했지만, 12월 12일 보도에 따르면 양측이 서로 다른 성탄일을 기준으로 휴전을 주장하고 공습도 이어져 휴전 이행은 아직 확인되지 않았습니다. 같은 날 키이우에서 차량 폭발이 일어나 우크라이나 장성을 포함해 4명이 숨졌다고 CNN이 보도했습니다. 이란 전쟁과 관련해서는 미국 하원이 전쟁 종식 촉구 결의안을 통과시켰고, 이스라엘에서는 아이젠코트 정부가 출범했습니다. 자연재해·감염병은 공식 기관 원문(USGS·GDACS·NASA·WHO)을 매일 자동 반영하며, 특정 전쟁이 임박했다는 공식 경고는 확인되지 않았습니다.",
- "summary_en": "The major armed conflicts currently under way are the US–Israel–Iran war (which began on 28 February 2026) and the Russia–Ukraine war. On 11 Dec (Korea time) US President Trump said Russian President Putin had agreed to Christmas and New Year ceasefires, and Ukrainian President Zelenskyy also agreed, but reports on 12 Dec said the two sides are citing different Christmas dates and strikes have continued, so implementation of the ceasefire has not yet been confirmed. CNN reported that a car explosion in Kyiv the same day killed four people, including a Ukrainian general. On the Iran war, the US House passed a resolution calling for an end to the war, and in Israel a government led by Gadi Eisenkot has taken office. Natural hazards and epidemics are updated daily from official sources (USGS, GDACS, NASA, WHO), and no official warning that a specific war is imminent has been identified.",
+ "summary_ko": "지금 진행 중인 큰 무력충돌은 미국·이스라엘–이란 전쟁(2026년 2월 28일 시작)과 러시아–우크라이나 전쟁입니다. 12월 17일 알자지라·로이터 보도에 따르면 24시간 동안 걸프 일대에서 유조선 최소 8척이 공격을 받아 전쟁 시작 뒤 하루 최다를 기록했습니다. 같은 날 러시아 크렘린궁은 12월 24일부터 세 차례로 나뉜 연말연시 휴전이 흑해에도 적용된다고 밝혔는데, 우크라이나가 흑해에서 공격하지 않는 것이 조건입니다. 한반도에서는 12월 16일 북한이 서해상으로 근거리탄도미사일을 포함한 발사체 여러 발을 쐈다고 합참이 발표했습니다. 자연재해·감염병은 공식 기관 원문(USGS·GDACS·NASA·WHO)을 매일 자동 반영합니다.",
+ "summary_en": "The major armed conflicts currently under way are the US–Israel–Iran war (which began on 28 February 2026) and the Russia–Ukraine war. On 17 Dec Al Jazeera and Reuters reported that at least eight oil tankers were hit across the Gulf in 24 hours, the most in a single day since the war began. The same day the Kremlin said the holiday ceasefire, split into three periods from 24 Dec, also applies to the Black Sea, provided Ukraine carries out no strikes there. On the Korean Peninsula, South Korea's JCS said North Korea fired several projectiles, including a close-range ballistic missile, towards the Yellow Sea on 16 Dec. Natural hazards and epidemics are updated daily from official sources (USGS, GDACS, NASA, WHO).",
  "hotspots": [
   {
    "iso": "IR",
    "level": "war",
    "ko": "미국·이스라엘–이란 / 호르무즈 해협",
    "en": "US–Israel vs Iran / Strait of Hormuz",
-   "status_ko": "전쟁 진행 중 · 12-11 미 하원, 이란 전쟁 종식 촉구 결의안 통과(공화 4명 찬성) · 이스라엘 네타냐후 퇴임, 아이젠코트 정부 출범 · 12-05 미 F-16 호르무즈 해협 인근 추락, 조종사 구조(언론 보도)",
-   "status_en": "War ongoing · 11 Dec US House passes resolution calling for an end to the Iran war (four Republicans in favour) · Israel: Netanyahu leaves office, Eisenkot government takes office · 5 Dec US F-16 crashes near the Strait of Hormuz, pilot rescued (media reports)",
+   "status_ko": "전쟁 진행 중 · 12-17 보도: 24시간 동안 걸프 일대 유조선 최소 8척 피격, 전쟁 뒤 하루 최다 · 12-16 지부티 인근 유조선 침몰, 7명 실종 · 12-12 후티 '예멘 교도소 공습 50명 넘게 사망' 주장",
+   "status_en": "War ongoing · 17 Dec reports: at least eight oil tankers hit in the Gulf in 24 hours, a single-day record for the war · 16 Dec tanker sinks off Djibouti, seven missing · 12 Dec Houthis claim more than 50 killed in strike on Yemen prison",
    "facts": [
+    {
+     "ko": "유조선 피격: 12월 17일 알자지라·로이터는 해상보안 소식통을 인용해 24시간 동안 걸프 일대에서 유조선 최소 8척이 이란의 공격을 받았고, 이는 전쟁 시작 뒤 하루 최다라고 보도했다. 8척 중 6척은 원유를 싣고 있었다. 이란은 논평 요청에 바로 답하지 않았다.",
+     "en": "Tankers hit: on 17 Dec Al Jazeera and Reuters, citing maritime security sources, reported that Iran hit at least eight oil tankers across the Gulf in 24 hours, the most in a single day since the war began. Six of the eight were carrying crude oil. Iran did not immediately respond to a request for comment.",
+     "v": "ok",
+     "src": [
+      "https://www.aljazeera.com/news/2026/12/17/iran-attacks-most-tankers-in-single-day-since-start-of-war",
+      "https://www.usnews.com/news/world/articles/2026-12-17/iran-hits-at-least-eight-oil-tankers-in-a-day-sources-say"
+     ]
+    },
+    {
+     "ko": "지부티 정부: 12월 17일 지부티는 전날 공격으로 침몰한 유조선 릴락호에 선원 23명과 보안요원 3명이 타고 있었고, 19명을 구조했으며 7명이 실종 상태라고 밝혔다. 공격 주체는 확인되지 않았다(알자지라 보도).",
+     "en": "Djibouti government: on 17 Dec Djibouti said 19 people had been rescued and seven were missing from the tanker Lilac, which was carrying 23 sailors and three security personnel when it was attacked and sank the previous day. Who carried out the attack has not been confirmed (reported by Al Jazeera).",
+     "v": "official",
+     "src": [
+      "https://www.aljazeera.com/news/2026/12/17/iran-attacks-most-tankers-in-single-day-since-start-of-war"
+     ]
+    },
+    {
+     "ko": "예멘 교도소 공습: 12월 12일 후티는 사다의 교도소가 공습을 받아 50명 넘게 숨졌다고 주장하며 사우디를 지목했다(AFP). AP는 사망자가 57명으로 늘었다고 전했다. 사망자 수는 후티 측 발표이며 독립 확인되지 않았다.",
+     "en": "Yemen prison strike: on 12 Dec the Houthis claimed that an air strike on a prison in Saada killed more than 50 people and blamed Saudi Arabia (AFP). AP later put the reported toll at 57. The figures come from the Houthi side and have not been independently verified.",
+     "v": "ok",
+     "src": [
+      "https://www.dhakatribune.com/world/middle-east/427347/yemen%E2%80%99s-houthis-say-more-than-50-killed-in-prison",
+      "https://www.reviewjournal.com/news/politics-and-government/death-toll-from-strike-on-houthi-run-prison-climbs-to-57-3926149/"
+     ]
+    },
     {
      "ko": "미국 하원: 12월 11일(한국시간) 보도에 따르면 미국 하원이 이란 전쟁 종식을 촉구하는 결의안을 통과시켰고 공화당 의원 4명이 찬성했다(파이낸셜뉴스·로이터 보도).",
      "en": "US House: according to reports on 11 Dec (Korea time), the US House of Representatives passed a resolution calling for an end to the Iran war, with four Republicans voting in favour (reported by Financial News and Reuters).",
@@ -33,39 +59,12 @@
      ]
     },
     {
-     "ko": "사우디 정부: 12월 3일 사우디 민방위청은 방공망이 요격한 후티 순항미사일 잔해가 리야드 올라야 지구 타아와니야 타워에 떨어져 사우디인 2명·이집트인 2명이 경상~중등상을 입었다고 밝혔다(알자지라·AFP 보도).",
-     "en": "Saudi government: on 3 Dec Saudi Arabia's civil defence said debris from a Houthi cruise missile intercepted by air defences fell on Taawanyah Tower in Riyadh's Al-Olaya district, injuring two Saudis and two Egyptians (minor to moderate), as reported by Al Jazeera and AFP.",
-     "v": "official",
-     "src": [
-      "https://www.aljazeera.com/news/2026/12/3/four-hurt-in-saudi-arabia-as-debris-from-houthi-missile-hits-riyadh-tower"
-     ]
-    },
-    {
-     "ko": "미 F-16 추락: 12월 5일 미 공군 F-16 전투기 1대가 호르무즈 해협 인근에서 추락했고 조종사는 무인수상정에 구조됐다고 보도됐다(뉴스위크·아시아투데이·천지일보 보도). 추락 원인은 공식 발표로 확인되지 않았다.",
-     "en": "US F-16 crash: on 5 Dec a US Air Force F-16 was reported to have crashed near the Strait of Hormuz, with the pilot rescued by an uncrewed surface vessel (reported by Newsweek, Asia Today and Cheonji Ilbo). The cause has not been confirmed in an official statement.",
-     "v": "ok",
-     "src": [
-      "https://www.msn.com/en-us/news/other/us-f-16-crashes-near-iran-every-american-aircraft-lost-in-war-so-far/ar-AA2iV6DG",
-      "https://www.asiatoday.co.kr/kn/view.php?key=20261205010001993",
-      "https://www.newscj.com/news/articleView.html?idxno=3454930"
-     ]
-    },
-    {
      "ko": "사우디–후티: 12월 5일 AP는 사우디가 후티의 항구 공격을 비난했다고 보도했고, 파이낸셜뉴스는 후티가 사우디 홍해 항구와 리야드를 공격했으며 아람코·랜드마크 타격을 경고했다고 전했다. 후티 측 공격 주장은 독립 확인되지 않았다.",
      "en": "Saudi Arabia–Houthis: on 5 Dec AP reported that Saudi Arabia accused the Houthis of attacking a port, and Korea's Financial News reported Houthi attacks on Saudi Red Sea ports and Riyadh along with Houthi warnings of strikes on Aramco and landmarks. The Houthi attack claims have not been independently verified.",
      "v": "ok",
      "src": [
       "https://kfor.com/news/international/ap-saudi-arabia-accuses-houthis-of-port-attack-and-other-mideast-news/",
       "https://www.msn.com/ko-kr/news/other/%ED%9B%84%ED%8B%B0-%EC%82%AC%EC%9A%B0%EB%94%94-%ED%99%8D%ED%95%B4-%ED%95%AD%EA%B5%AC-%EB%A6%AC%EC%95%BC%EB%93%9C-%EA%B3%B5%EA%B2%A9-%EC%95%84%EB%9E%8C%EC%BD%94-%EB%9E%9C%EB%93%9C%EB%A7%88%ED%81%AC-%ED%83%80%EA%B2%A9-%EA%B2%BD%EA%B3%A0%EC%97%90-%EC%B6%A9%EB%8F%8C-%EA%B2%A9%ED%99%94/ar-AA2iUTDv"
-     ]
-    },
-    {
-     "ko": "후티: 11월 30일 마흐디 알마샤트 최고정치위원회 위원장은 지상·해상·공중 전면 휴전, 공항·항만 재개방 등을 담은 7개 항 휴전안을 오만을 통해 사우디에 전달했다고 밝혔다. 11월 30일 기준 사우디·오만의 공식 답변은 보도되지 않았다(연합뉴스·Latin Times 보도).",
-     "en": "Houthis: on 30 Nov Mahdi al-Mashat, head of their Supreme Political Council, said a seven-point ceasefire plan, including a full truce on land, sea and air and the reopening of airports and seaports, had been passed to Saudi Arabia through Oman. As of 30 Nov no public reply from Riyadh or Muscat had been reported (reported by Yonhap and Latin Times).",
-     "v": "ok",
-     "src": [
-      "https://www.fnnews.com/news/202612010127373683",
-      "https://www.latintimes.com/houthis-saudi-arabia-seven-point-ceasefire-plan-602006"
      ]
     }
    ]
@@ -75,9 +74,18 @@
    "level": "war",
    "ko": "러시아–우크라이나",
    "en": "Russia–Ukraine",
-   "status_ko": "전쟁 진행 중 · 12-12 키이우 차량 폭발(CNN: 우크라이나 장성 포함 4명 사망) · 12-11 트럼프 '푸틴, 성탄·새해 휴전 동의', 젤렌스키도 동의 — 양측 휴전 기준일 주장 엇갈림 · 12-11 최대 규모 포로 교환 발표",
-   "status_en": "War ongoing · 12 Dec Kyiv car explosion (CNN: four killed, including a Ukrainian general) · 11 Dec Trump says Putin agreed to Christmas and New Year ceasefires, Zelenskyy also agrees; the two sides cite different dates · 11 Dec largest prisoner exchange of the war announced",
+   "status_ko": "전쟁 진행 중 · 12-17 크렘린궁 '연말연시 휴전, 흑해에도 적용'(우크라이나가 흑해에서 공격하지 않는 조건) · 러시아가 밝힌 휴전 기간: 12-24~26, 12-31~1-2, 1-6~8 · 12-12 키이우 차량 폭발 4명 사망",
+   "status_en": "War ongoing · 17 Dec Kremlin says the holiday ceasefire also covers the Black Sea, provided Ukraine does not strike there · Periods given by Russia: 24–26 Dec, 31 Dec–2 Jan, 6–8 Jan · 12 Dec Kyiv car explosion kills four",
    "facts": [
+    {
+     "ko": "휴전 기간과 흑해: 12월 17일 러시아 크렘린궁 페스코프 대변인은 연말연시 휴전이 흑해에도 적용된다고 밝혔다. 우크라이나가 흑해에서 공격하지 않는 것이 조건이며, 앞서 흑해는 빠진다고 했던 말을 바로잡은 것이다. 러시아 국방부가 밝힌 휴전 기간은 12월 24~26일, 12월 31일~1월 2일, 1월 6~8일이다(모스크바타임스·뉴스핌 보도).",
+     "en": "Ceasefire dates and the Black Sea: on 17 Dec Kremlin spokesman Dmitry Peskov said the holiday ceasefire also applies to the Black Sea, provided Ukraine carries out no strikes there, correcting his earlier statement that it did not. Russia's defence ministry has given the periods as 24–26 Dec, 31 Dec–2 Jan and 6–8 Jan (reported by The Moscow Times and Newspim).",
+     "v": "ok",
+     "src": [
+      "https://www.themoscowtimes.com/2026/12/17/reversing-course-kremlin-says-holiday-ceasefire-includes-black-sea-a812550",
+      "https://www.newspim.com/news/view/20261218000200"
+     ]
+    },
     {
      "ko": "키이우 차량 폭발: 12월 12일(한국시간) CNN은 키이우에서 일어난 차량 폭발로 우크라이나 장성 1명을 포함해 4명이 숨졌다고 보도했다. 이코노미스트와 파이낸셜뉴스도 이 폭발을 보도했다. 폭발 원인은 공식적으로 확인되지 않았다.",
      "en": "Kyiv car explosion: on 12 Dec (Korea time) CNN reported that a Ukrainian general was among four people killed in a car explosion in Kyiv. The Economist and Financial News also reported the blast. The cause has not been officially confirmed.",
@@ -86,16 +94,6 @@
       "https://www.msn.com/en-us/news/other/ukrainian-general-among-four-killed-in-kyiv-car-explosion/ar-AA2jml5t",
       "https://www.economist.com/the-world-in-brief/2026/12/12/22c1b5b2-ec13-41e2-9177-2fca691c1f15",
       "https://www.fnnews.com/news/202612121500374259"
-     ]
-    },
-    {
-     "ko": "휴전 날짜 엇갈림: 12월 12일 연합뉴스는 러시아와 우크라이나가 서로 다른 성탄일을 기준으로 휴전을 주장하고 있다고 보도했다. YTN과 블룸버그도 휴전 발표 뒤에도 공습 공방이 이어지고 우크라이나가 휴전에 회의적이라고 보도했다. 휴전 시작과 이행은 아직 확인되지 않았다.",
-     "en": "Ceasefire dates differ: on 12 Dec Yonhap reported that Russia and Ukraine are each basing the truce on a different Christmas date. YTN and Bloomberg also reported that strikes have continued since the ceasefire announcement and that Ukraine is sceptical of the ceasefire. The start and implementation of the ceasefire have not yet been confirmed.",
-     "v": "ok",
-     "src": [
-      "https://www.yna.co.kr/view/AKR20261212043000109",
-      "https://www.msn.com/ko-kr/news/other/%EC%84%B1%ED%83%84-%ED%9C%B4%EC%A0%84-%ED%8F%AC%EB%A1%9C-%EA%B5%90%ED%99%98-%EB%B0%9C%ED%91%9C%ED%96%88%EC%A7%80%EB%A7%8C-%EA%B3%B5%EC%8A%B5-%EA%B3%B5%EB%B0%A9-%EC%86%8D-%EB%B6%88%EC%94%A8-%EC%97%AC%EC%A0%84/ar-AA2jqMX5",
-      "https://www.bloomberg.com/news/audio/2026-12-12/senate-prevents-shutdown-ukraine-skeptical-of-ceasefire-more"
      ]
     },
     {
@@ -142,9 +140,18 @@
    "level": "tension",
    "ko": "한반도",
    "en": "Korean Peninsula",
-   "status_ko": "긴장 · 11-04 북한 동해상 다수 미사일 발사(한 달 새 네 번째)",
-   "status_en": "Tension · 4 Nov DPRK fired multiple missiles into the East Sea (fourth launch in a month)",
+   "status_ko": "긴장 · 12-16 북한, 서해상으로 근거리탄도미사일 포함 발사체 여러 발 발사(합참)",
+   "status_en": "Tension · 16 Dec DPRK fired several projectiles, including a close-range ballistic missile, towards the Yellow Sea (JCS)",
    "facts": [
+    {
+     "ko": "합참: 12월 16일 오후 4시 20분께 북한이 평안북도 정주 일대에서 서해상으로 근거리탄도미사일(CRBM) 1발 이상을 포함한 발사체 여러 발을 쐈다. 합참은 제원과 비행거리를 분석 중이라고 밝혔다(아주경제·디펜스포스트 보도).",
+     "en": "JCS: at around 4:20 pm on 16 Dec North Korea fired several projectiles, including at least one close-range ballistic missile (CRBM), towards the Yellow Sea from the Jongju area of North Pyongan Province. The JCS said it was analysing their specifications and flight range (reported by Aju Press and The Defense Post).",
+     "v": "ok",
+     "src": [
+      "https://www.ajupress.com/view/20261216174848289",
+      "https://thedefensepost.com/2026/12/17/north-korea-yellow-sea-salvo/"
+     ]
+    },
     {
      "ko": "한국 국방부: 북한은 11월 4일 동해안 선덕 일대에서 동해상으로 미사일 여러 발을 쐈다. 한 달 새 네 번째 발사다.",
      "en": "South Korea's defence ministry: on 4 Nov North Korea fired multiple missiles into the sea from the Sondok area on its east coast, its fourth launch in a month.",
@@ -1386,7 +1393,7 @@
    }
   }
  ],
- "editorial_updated": "2026-12-13T09:58+09:00",
+ "editorial_updated": "2026-12-18T10:00+09:00",
  "disasters_checked": "2026-12-18T00:05",
  "disasters_source_health": {
   "usgs": {
