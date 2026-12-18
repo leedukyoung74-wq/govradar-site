@@ -1,57 +1,7 @@
 {
  "note": "Titles translated by Claude for GOV RADAR (not an official translation). Key = original title as in feeds/today.json.",
- "updated": "2026-12-17T22:24Z",
+ "updated": "2026-12-18T22:25Z",
  "items": {
-  "Hiring of Media Communications Firm": {
-   "src": "en",
-   "ko": "미디어 커뮤니케이션 업체 선정",
-   "en": "Hiring of Media Communications Firm",
-   "es": "Contratación de una empresa de comunicación de medios",
-   "fr": "Recrutement d'un cabinet de communication médias",
-   "ar": "التعاقد مع شركة للاتصال الإعلامي",
-   "vi": "Thuê công ty truyền thông",
-   "id": "Perekrutan perusahaan komunikasi media"
-  },
-  "Contractor Services Framework Agreement": {
-   "src": "en",
-   "ko": "시공업체 용역 기본협약",
-   "en": "Contractor Services Framework Agreement",
-   "es": "Acuerdo marco de servicios de contratistas",
-   "fr": "Accord-cadre de services d'entrepreneurs",
-   "ar": "اتفاقية إطارية لخدمات المقاولين",
-   "vi": "Thỏa thuận khung dịch vụ nhà thầu",
-   "id": "Perjanjian kerangka layanan kontraktor"
-  },
-  "47--HOSE ASSEMBLY,METALLIC": {
-   "src": "en",
-   "ko": "47--금속 호스 어셈블리",
-   "en": "47--HOSE ASSEMBLY,METALLIC",
-   "es": "47--Conjunto de manguera metálica",
-   "fr": "47--Ensemble de tuyau flexible métallique",
-   "ar": "47--مجموعة خرطوم معدني",
-   "vi": "47--Cụm ống mềm kim loại",
-   "id": "47--Rakitan selang logam"
-  },
-  "59--SOLENOID,ELECTRICAL": {
-   "src": "en",
-   "ko": "59--전기 솔레노이드",
-   "en": "59--SOLENOID,ELECTRICAL",
-   "es": "59--Solenoide eléctrico",
-   "fr": "59--Solénoïde électrique",
-   "ar": "59--ملف لولبي كهربائي",
-   "vi": "59--Cuộn solenoid điện",
-   "id": "59--Solenoida listrik"
-  },
-  "61--ADAPTER,POWER SUPPLY": {
-   "src": "en",
-   "ko": "61--전원 공급 어댑터",
-   "en": "61--ADAPTER,POWER SUPPLY",
-   "es": "61--Adaptador de fuente de alimentación",
-   "fr": "61--Adaptateur d'alimentation",
-   "ar": "61--محول مصدر الطاقة",
-   "vi": "61--Bộ chuyển đổi nguồn điện",
-   "id": "61--Adaptor catu daya"
-  },
   "Refuse and waste related services – Contractului de delegare a gestiunii unor activități componente ale serviciului de salubrizare (colectar": {
    "ko": "폐기물 관련 서비스 – 청소 서비스 구성 활동 일부의 관리 위탁 계약 (수거",
    "en": "Refuse and waste related services – Contractului de delegare a gestiunii unor activități componente ale serviciului de salubrizare (colectar",
@@ -721,6 +671,56 @@
    "ar": "خدمات التأمين على الممتلكات – التأمين على ممتلكات الأشخاص الاعتباريين والأشخاص الطبيعيين الممارسين للأعمال",
    "vi": "Dịch vụ bảo hiểm tài sản – Bảo hiểm tài sản của pháp nhân và cá nhân kinh doanh",
    "id": "Jasa asuransi properti – Asuransi properti badan hukum dan perorangan pelaku usaha"
+  },
+  "Repair, maintenance and associated services related to roads and other equipment – BĚŽNÁ A ZIMNÍ ÚDRŽBA SILNIC STŘEDOČESKÉHO KRAJE – OBLAST ": {
+   "src": "cs",
+   "ko": "도로 및 기타 설비의 수리·유지보수 및 관련 서비스 – 중앙보헤미아주 도로 일상 및 동절기 유지관리 – 구역",
+   "en": "Repair, maintenance and associated services related to roads and other equipment – Routine and winter maintenance of roads in the Central Bohemian Region – Area",
+   "es": "Servicios de reparación, mantenimiento y afines relacionados con carreteras y otros equipos – Mantenimiento ordinario e invernal de carreteras de la Región de Bohemia Central – Zona",
+   "fr": "Services de réparation, d'entretien et services connexes relatifs aux routes et à d'autres équipements – Entretien courant et hivernal des routes de la région de Bohême centrale – Zone",
+   "ar": "خدمات الإصلاح والصيانة والخدمات المرتبطة بها للطرق والمعدات الأخرى – الصيانة الاعتيادية والشتوية لطرق إقليم بوهيميا الوسطى – المنطقة",
+   "vi": "Dịch vụ sửa chữa, bảo trì và dịch vụ liên quan đến đường bộ và thiết bị khác – Bảo trì thường xuyên và mùa đông đường bộ vùng Trung Bohemia – Khu vực",
+   "id": "Jasa perbaikan, pemeliharaan, dan jasa terkait untuk jalan dan peralatan lainnya – Pemeliharaan rutin dan musim dingin jalan di Wilayah Bohemia Tengah – Area"
+  },
+  "Reinforcement Fabricator - Heads": {
+   "src": "en",
+   "ko": "철근 가공업체 - Heads",
+   "en": "Reinforcement Fabricator - Heads",
+   "es": "Fabricante de armaduras de refuerzo - Heads",
+   "fr": "Fabricant d'armatures - Heads",
+   "ar": "مُصنِّع حديد التسليح - Heads",
+   "vi": "Đơn vị gia công cốt thép - Heads",
+   "id": "Fabrikator tulangan baja - Heads"
+  },
+  "25--ELECTRONIC BRAKING SYS": {
+   "src": "en",
+   "ko": "25--전자식 제동 시스템",
+   "en": "25--ELECTRONIC BRAKING SYS",
+   "es": "25--SISTEMA DE FRENADO ELECTRÓNICO",
+   "fr": "25--SYSTÈME DE FREINAGE ÉLECTRONIQUE",
+   "ar": "25--نظام كبح إلكتروني",
+   "vi": "25--HỆ THỐNG PHANH ĐIỆN TỬ",
+   "id": "25--SISTEM PENGEREMAN ELEKTRONIK"
+  },
+  "BK radio chargers": {
+   "src": "en",
+   "ko": "BK 무전기 충전기",
+   "en": "BK radio chargers",
+   "es": "Cargadores para radios BK",
+   "fr": "Chargeurs pour radios BK",
+   "ar": "شواحن أجهزة لاسلكي BK",
+   "vi": "Bộ sạc bộ đàm BK",
+   "id": "Pengisi daya radio BK"
+  },
+  "GLOVES, WELDING": {
+   "src": "en",
+   "ko": "용접용 장갑",
+   "en": "GLOVES, WELDING",
+   "es": "GUANTES DE SOLDADURA",
+   "fr": "GANTS DE SOUDAGE",
+   "ar": "قفازات لحام",
+   "vi": "GĂNG TAY HÀN",
+   "id": "SARUNG TANGAN LAS"
   }
  }
 }
