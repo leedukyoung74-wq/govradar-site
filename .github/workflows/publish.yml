@@ -54,6 +54,7 @@ jobs:
           bash /home/claude/site/tools/daily_setup.sh "$KEY" > /tmp/setup.log 2>&1 || { echo "::error::복원 실패"; exit 1; }
           # Only fixed diagnostic records; never emit raw decrypted payload or exception text.
           grep -E '^country_overlay: BLOCKED_ROW ([A-Z]{2}(-[A-Z0-9]{2,6})?|INVALID_ISO) (INVALID_ROW|INVALID_RESEARCH_DATE|FUTURE_RESEARCH_DATE|TRANSLATION_DATE_MISMATCH|INVALID_ISO|STRUCTURAL_QA_FAIL|TRANSLATION_TEXT_MISSING|MISSING_BASE_RECORD|LOCAL_READBACK_MISMATCH|IMPORT_COMMAND_FAILED|INVALID_JSON|IO_FAILED|REQUIRED_FIELD_INVALID|UNCLASSIFIED_FAILURE)$' /tmp/setup.log | tail -50 || true
+          grep -E '^country_overlay: KEEP_CHECK ([A-Z]{2}(-[A-Z0-9]{2,6})?|INVALID_ISO) (NO_ASOF|BAD_ARGS|LIVE_TOO_LARGE|LIVE_UNAVAILABLE|LIVE_ISO_OR_DATE|REQUIRED_MISSING|FIELD_DIFF|BIZ_DIFF|RISK_DIFF|I18N_SHAPE|I18N_DIFF|STRUCTURE)$' /tmp/setup.log | tail -50 || true
       - name: Build
         run: |
           set -Eeuo pipefail

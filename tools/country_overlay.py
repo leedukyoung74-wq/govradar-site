@@ -55,7 +55,7 @@ def _expected_translation(row):
                     for i, title in enumerate(row["b"])]}
 
 
-def already_published_row(iso, value, tr, envelope_day):
+def keep_check(iso, value, tr, envelope_day):
     """Narrow recovery for queue rows that were published BEFORE the research-date rule existed.
 
     True only when the fetched origin/live country file is this very row in full: same country,
@@ -66,44 +66,48 @@ def already_published_row(iso, value, tr, envelope_day):
     This does NOT verify the research date and must not be used to publish new or changed content.
     """
     if not isinstance(value, dict) or not isinstance(value.get("asof"), str) or not value["asof"].strip():
-        return False
+        return "NO_ASOF"
     if not re.fullmatch(r"[A-Z]{2}(?:-[A-Z0-9]{2,6})?", iso or "") or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", envelope_day or ""):
-        return False
+        return "BAD_ARGS"
     try:
         raw = subprocess.run(["git", "-C", LIVE_REPO, "show", "origin/live:public/data/c/" + iso + ".json"],
                              check=True, capture_output=True, timeout=60).stdout
         if len(raw) > 2_000_000:
-            return False
+            return "LIVE_TOO_LARGE"
         live = json.loads(raw.decode("utf-8"))
     except (OSError, ValueError, UnicodeError, subprocess.SubprocessError):
-        return False
+        return "LIVE_UNAVAILABLE"
     if not isinstance(live, dict) or live.get("iso") != iso or live.get("updated") != envelope_day:
-        return False
+        return "LIVE_ISO_OR_DATE"
     try:
         for required in ("asof", "summary", "leader", "agenda", "needs", "sources"):
             if not value.get(required):
-                return False
+                return "REQUIRED_MISSING"
         for key, want in value.items():
             if key.startswith("_") or key in ROW_TRANSFORMED:
                 continue
             if key not in live or live[key] != want:           # includes the whole "en" block and full source objects (title and url)
-                return False
+                return "FIELD_DIFF"
         strip = lambda items: [{k: v for k, v in b.items() if k != "isNew"} for b in items]
         if "biz" in value and strip(value["biz"]) != strip(live.get("biz") or [{"": None}]):
-            return False
+            return "BIZ_DIFF"
         for block in ("risk", "risk_en"):
             for k, v in (value.get(block) or {}).items():
                 if (live.get(block) or {}).get(k) != v:
-                    return False
+                    return "RISK_DIFF"
         i18n = live.get("i18n")
         if not isinstance(i18n, dict) or not isinstance(tr, dict):
-            return False
+            return "I18N_SHAPE"
         for lang in LANGS:
             if i18n.get(lang) != _expected_translation(tr[lang][iso]):
-                return False
+                return "I18N_DIFF"
     except (KeyError, TypeError, AttributeError, IndexError):
-        return False
-    return True
+        return "STRUCTURE"
+    return "SAME"
+
+
+def already_published_row(iso, value, tr, envelope_day):
+    return keep_check(iso, value, tr, envelope_day) == "SAME"
 
 
 def apply_row(iso, value, tr, day):
@@ -237,7 +241,11 @@ def apply():
                     day = research_day(value, envelope)
                 except ValueError as e:
                     # Only the free-text research date case, and only for a row that is already public as-is.
-                    if e.args != ("INVALID_RESEARCH_DATE",) or not already_published_row(iso, value, tr, envelope):
+                    if e.args != ("INVALID_RESEARCH_DATE",):
+                        raise
+                    why = keep_check(iso, value, tr, envelope)
+                    if why != "SAME":
+                        print("country_overlay: KEEP_CHECK", safe_iso(iso), why)   # fixed code only; never field values
                         raise
                     day, kept = envelope, True
                 status = apply_row(iso, value, tr, day)
