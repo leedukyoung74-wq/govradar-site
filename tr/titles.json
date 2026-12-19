@@ -1,117 +1,7 @@
 {
  "note": "Titles translated by Claude for GOV RADAR (not an official translation). Key = original title as in feeds/today.json.",
- "updated": "2026-12-18T22:25Z",
+ "updated": "2026-12-19T22:24Z",
  "items": {
-  "Refuse and waste related services – Contractului de delegare a gestiunii unor activități componente ale serviciului de salubrizare (colectar": {
-   "ko": "폐기물 관련 서비스 – 청소 서비스 구성 활동 일부의 관리 위탁 계약 (수거",
-   "en": "Refuse and waste related services – Contractului de delegare a gestiunii unor activități componente ale serviciului de salubrizare (colectar",
-   "es": "Servicios relacionados con residuos – Contrato de delegación de la gestión de algunas actividades del servicio de saneamiento (recogi",
-   "fr": "Services liés aux déchets – Contrat de délégation de la gestion de certaines activités du service de salubrité (collec",
-   "ar": "خدمات متعلقة بالنفايات – عقد تفويض إدارة بعض أنشطة خدمة النظافة (جمع",
-   "vi": "Dịch vụ liên quan đến rác thải – Hợp đồng ủy thác quản lý một số hoạt động của dịch vụ vệ sinh (thu gom",
-   "id": "Layanan terkait sampah dan limbah – Kontrak pendelegasian pengelolaan beberapa kegiatan layanan kebersihan (pengumpul",
-   "src": "en"
-  },
-  "PfH Heating Solutions Framework": {
-   "ko": "PfH 난방 솔루션 프레임워크 계약",
-   "en": "PfH Heating Solutions Framework",
-   "es": "Acuerdo marco de soluciones de calefacción PfH",
-   "fr": "Accord-cadre PfH pour solutions de chauffage",
-   "ar": "اتفاقية إطارية PfH لحلول التدفئة",
-   "vi": "Thỏa thuận khung giải pháp sưởi ấm PfH",
-   "id": "Kerangka kerja solusi pemanas PfH",
-   "src": "en"
-  },
-  "Euston Sprayed Concrete": {
-   "ko": "유스턴 숏크리트(뿜칠 콘크리트)",
-   "en": "Euston Sprayed Concrete",
-   "es": "Hormigón proyectado Euston",
-   "fr": "Béton projeté Euston",
-   "ar": "الخرسانة المرشوشة – يوستن",
-   "vi": "Bê tông phun Euston",
-   "id": "Beton semprot Euston",
-   "src": "en"
-  },
-  "Consultancy Service for Valuation of Ministry Assets in Line with the Public Assets Management.": {
-   "ko": "공공자산 관리 기준에 따른 부처 자산 평가 컨설팅 용역",
-   "en": "Consultancy Service for Valuation of Ministry Assets in Line with the Public Assets Management.",
-   "es": "Servicio de consultoría para la valoración de los activos del Ministerio conforme a la gestión de activos públicos.",
-   "fr": "Service de conseil pour l'évaluation des actifs du ministère conformément à la gestion des actifs publics.",
-   "ar": "خدمة استشارية لتقييم أصول الوزارة وفقًا لإدارة الأصول العامة.",
-   "vi": "Dịch vụ tư vấn định giá tài sản của Bộ theo quy định quản lý tài sản công.",
-   "id": "Jasa konsultansi penilaian aset kementerian sesuai pengelolaan aset publik.",
-   "src": "en"
-  },
-  "52000QR270001238- CGC Tampa Vane Axial Fan Rebuild & Reconditioning": {
-   "ko": "52000QR270001238- CGC 탬파 베인 축류팬 재조립 및 정비",
-   "en": "52000QR270001238- CGC Tampa Vane Axial Fan Rebuild & Reconditioning",
-   "es": "52000QR270001238- Reconstrucción y reacondicionamiento del ventilador axial de álabes del CGC Tampa",
-   "fr": "52000QR270001238- Reconstruction et remise en état du ventilateur axial à aubes du CGC Tampa",
-   "ar": "52000QR270001238- إعادة بناء وتجديد مروحة محورية ذات ريش للسفينة CGC Tampa",
-   "vi": "52000QR270001238- Đại tu và phục hồi quạt hướng trục cánh dẫn CGC Tampa",
-   "id": "52000QR270001238- Pembangunan ulang dan rekondisi kipas aksial baling CGC Tampa",
-   "src": "en"
-  },
-  "SPMYM227Q0231 FOLDING PARTITION": {
-   "ko": "SPMYM227Q0231 접이식 칸막이",
-   "en": "SPMYM227Q0231 FOLDING PARTITION",
-   "es": "SPMYM227Q0231 TABIQUE PLEGABLE",
-   "fr": "SPMYM227Q0231 CLOISON PLIANTE",
-   "ar": "SPMYM227Q0231 حاجز قابل للطي",
-   "vi": "SPMYM227Q0231 VÁCH NGĂN GẤP",
-   "id": "SPMYM227Q0231 PARTISI LIPAT",
-   "src": "en"
-  },
-  "Procurement for the Consultancy services of FS & DD of Rural Access Road Lot I Key kokab -Kelt 30Km & Duku Tulgit- Haro 20Km Lot II Nada-Sha": {
-   "ko": "농촌 진입도로 타당성조사(FS) 및 상세설계(DD) 컨설팅 용역 조달 분할 I Key kokab-Kelt 30Km 및 Duku Tulgit-Haro 20Km 분할 II Nada-Sha",
-   "en": "Procurement for the Consultancy services of FS & DD of Rural Access Road Lot I Key kokab -Kelt 30Km & Duku Tulgit- Haro 20Km Lot II Nada-Sha",
-   "es": "Adquisición de servicios de consultoría para FS y DD de caminos rurales de acceso Lote I Key kokab-Kelt 30Km y Duku Tulgit-Haro 20Km Lote II Nada-Sha",
-   "fr": "Acquisition de services de conseil pour FS et DD de routes d'accès rurales Lot I Key kokab-Kelt 30Km et Duku Tulgit-Haro 20Km Lot II Nada-Sha",
-   "ar": "شراء خدمات استشارية لدراسة الجدوى والتصميم التفصيلي لطرق الوصول الريفية الحصة I Key kokab-Kelt 30 كم و Duku Tulgit-Haro 20 كم الحصة II Nada-Sha",
-   "vi": "Mua sắm dịch vụ tư vấn FS & DD đường tiếp cận nông thôn Gói I Key kokab-Kelt 30Km & Duku Tulgit-Haro 20Km Gói II Nada-Sha",
-   "id": "Pengadaan jasa konsultansi FS & DD jalan akses perdesaan Lot I Key kokab-Kelt 30Km & Duku Tulgit-Haro 20Km Lot II Nada-Sha",
-   "src": "en"
-  },
-  "Procurement of Equipment for Garbage Classification Publicity and Promotion Activities in Chengguan Town, Liulin Town and Chencun Town (Pilo": {
-   "ko": "청관진·류린진·천춘진 쓰레기 분리배출 홍보·확산 활동용 장비 조달 (시범",
-   "en": "Procurement of Equipment for Garbage Classification Publicity and Promotion Activities in Chengguan Town, Liulin Town and Chencun Town (Pilo",
-   "es": "Adquisición de equipos para actividades de difusión y promoción de la clasificación de basura en los municipios de Chengguan, Liulin y Chencun (Pilo",
-   "fr": "Acquisition d'équipements pour les activités de sensibilisation et de promotion du tri des déchets dans les bourgs de Chengguan, Liulin et Chencun (Pilo",
-   "ar": "شراء معدات لأنشطة التوعية والترويج لفرز النفايات في بلدات Chengguan وLiulin وChencun (تجري",
-   "vi": "Mua sắm thiết bị cho hoạt động tuyên truyền và quảng bá phân loại rác tại thị trấn Chengguan, Liulin và Chencun (Thí",
-   "id": "Pengadaan peralatan untuk kegiatan sosialisasi dan promosi pemilahan sampah di Kota Chengguan, Liulin, dan Chencun (Pilo",
-   "src": "en"
-  },
-  "Sélection d'un Consultant pour le suivi et contrôle des travaux de construction des voiries urbaines et des ouvrages de drainage des eaux pl": {
-   "ko": "도시 도로 및 우수 배수시설 건설공사 감독·관리 컨설턴트 선정 (빗물",
-   "en": "Selection of a Consultant for supervision and control of construction works for urban roads and rain water drainage structures (ra",
-   "es": "Selección de un Consultor para la supervisión y control de las obras de construcción de vías urbanas y obras de drenaje de aguas pl",
-   "fr": "Sélection d'un Consultant pour le suivi et contrôle des travaux de construction des voiries urbaines et des ouvrages de drainage des eaux pl",
-   "ar": "اختيار استشاري للإشراف والرقابة على أعمال إنشاء الطرق الحضرية ومنشآت تصريف مياه الأمطار",
-   "vi": "Lựa chọn Tư vấn giám sát và kiểm soát công trình xây dựng đường đô thị và công trình thoát nước mưa",
-   "id": "Pemilihan Konsultan untuk pengawasan dan kontrol pekerjaan pembangunan jalan perkotaan dan saluran drainase air hujan",
-   "src": "fr"
-  },
-  "CASE HYD AMP 7.250 (SOLE SOURCE)": {
-   "ko": "CASE 유압 AMP 7.250 (수의계약)",
-   "en": "CASE HYD AMP 7.250 (SOLE SOURCE)",
-   "es": "CASE HYD AMP 7.250 (FUENTE ÚNICA)",
-   "fr": "CASE HYD AMP 7.250 (SOURCE UNIQUE)",
-   "ar": "CASE HYD AMP 7.250 (مصدر وحيد)",
-   "vi": "CASE HYD AMP 7.250 (NGUỒN DUY NHẤT)",
-   "id": "CASE HYD AMP 7.250 (SUMBER TUNGGAL)",
-   "src": "en"
-  },
-  "Motorway construction works – D55, 5506 Napajedla - Babice": {
-   "ko": "고속도로 건설공사 – D55, 5506 나파예들라 - 바비체",
-   "en": "Motorway construction works – D55, 5506 Napajedla - Babice",
-   "es": "Obras de construcción de autopista – D55, 5506 Napajedla - Babice",
-   "fr": "Travaux de construction d'autoroute – D55, 5506 Napajedla - Babice",
-   "ar": "أعمال إنشاء طريق سريع – D55، 5506 Napajedla - Babice",
-   "vi": "Công trình xây dựng đường cao tốc – D55, 5506 Napajedla - Babice",
-   "id": "Pekerjaan konstruksi jalan tol – D55, 5506 Napajedla - Babice",
-   "src": "en"
-  },
   "27Т-136_09310000-5 Електрична енергія (Електрична енергія)\n": {
    "ko": "27Т-136_09310000-5 전력 (전력)",
    "en": "27Т-136_09310000-5 Electricity (Electricity)",
@@ -721,6 +611,96 @@
    "ar": "قفازات لحام",
    "vi": "GĂNG TAY HÀN",
    "id": "SARUNG TANGAN LAS"
+  },
+  "CDP Integrated Capital Delivery Investment Works": {
+   "src": "en",
+   "ko": "CDP 통합 자본사업 수행 투자 공사",
+   "en": "CDP Integrated Capital Delivery Investment Works",
+   "es": "Obras de inversión de ejecución integrada de proyectos de capital CDP",
+   "fr": "Travaux d'investissement pour la réalisation intégrée de projets d'équipement CDP",
+   "ar": "أشغال استثمارية للتنفيذ المتكامل للمشاريع الرأسمالية CDP",
+   "vi": "Công trình đầu tư thực hiện tích hợp các dự án vốn CDP",
+   "id": "Pekerjaan Investasi Pelaksanaan Proyek Modal Terintegrasi CDP"
+  },
+  "Реконструкція шляхопроводу Харківського через залізничні колії на Харківському шосе за ДК 021:2015 – 45230000 – 8 Будівництво трубопроводів,": {
+   "src": "uk",
+   "ko": "하르키우 대로 철도 횡단 하르키우 고가교 재건 – ДК 021:2015 – 45230000-8 관로 건설,",
+   "en": "Reconstruction of the Kharkivskyi overpass across the railway tracks on Kharkivske Highway, under ДК 021:2015 – 45230000-8 Construction of pipelines,",
+   "es": "Reconstrucción del paso elevado Kharkivskyi sobre las vías férreas en la carretera Kharkivske, según ДК 021:2015 – 45230000-8 Construcción de tuberías,",
+   "fr": "Reconstruction du pont routier Kharkivskyi au-dessus des voies ferrées sur la route Kharkivske, selon ДК 021:2015 – 45230000-8 Construction de conduites,",
+   "ar": "إعادة بناء جسر خاركيفسكي العلوي فوق خطوط السكك الحديدية على طريق خاركيفسكي السريع، وفق ДК 021:2015 – 45230000-8 إنشاء خطوط الأنابيب،",
+   "vi": "Cải tạo xây dựng lại cầu vượt Kharkivskyi qua đường sắt trên đại lộ Kharkivske, theo ДК 021:2015 – 45230000-8 Xây dựng đường ống,",
+   "id": "Rekonstruksi jalan layang Kharkivskyi di atas rel kereta api di Jalan Raya Kharkivske, menurut ДК 021:2015 – 45230000-8 Pembangunan jaringan pipa,"
+  },
+  "Decontamination Managed Services for BTHFT & LTHT": {
+   "src": "en",
+   "ko": "BTHFT 및 LTHT 멸균·오염제거 위탁관리 서비스",
+   "en": "Decontamination Managed Services for BTHFT & LTHT",
+   "es": "Servicios gestionados de descontaminación para BTHFT y LTHT",
+   "fr": "Services gérés de décontamination pour BTHFT et LTHT",
+   "ar": "خدمات مُدارة لإزالة التلوث لصالح BTHFT وLTHT",
+   "vi": "Dịch vụ quản lý khử nhiễm cho BTHFT và LTHT",
+   "id": "Layanan Terkelola Dekontaminasi untuk BTHFT & LTHT"
+  },
+  "USS BLUE RIDGE (LCC-19) TGI 3819P24302-A01, Yokosuka Japan": {
+   "src": "en",
+   "ko": "USS BLUE RIDGE (LCC-19) TGI 3819P24302-A01, 일본 요코스카",
+   "en": "USS BLUE RIDGE (LCC-19) TGI 3819P24302-A01, Yokosuka Japan",
+   "es": "USS BLUE RIDGE (LCC-19) TGI 3819P24302-A01, Yokosuka, Japón",
+   "fr": "USS BLUE RIDGE (LCC-19) TGI 3819P24302-A01, Yokosuka, Japon",
+   "ar": "USS BLUE RIDGE (LCC-19) TGI 3819P24302-A01، يوكوسوكا، اليابان",
+   "vi": "USS BLUE RIDGE (LCC-19) TGI 3819P24302-A01, Yokosuka, Nhật Bản",
+   "id": "USS BLUE RIDGE (LCC-19) TGI 3819P24302-A01, Yokosuka, Jepang"
+  },
+  "FIRST AID KITS -  REPLENISHMENT SERVICES - 3 LOCATIONS": {
+   "src": "en",
+   "ko": "구급상자 – 보충 서비스 – 3개소",
+   "en": "FIRST AID KITS -  REPLENISHMENT SERVICES - 3 LOCATIONS",
+   "es": "BOTIQUINES DE PRIMEROS AUXILIOS - SERVICIOS DE REPOSICIÓN - 3 UBICACIONES",
+   "fr": "TROUSSES DE PREMIERS SECOURS - SERVICES DE RÉAPPROVISIONNEMENT - 3 SITES",
+   "ar": "حقائب الإسعافات الأولية - خدمات إعادة التزويد - 3 مواقع",
+   "vi": "BỘ SƠ CỨU - DỊCH VỤ BỔ SUNG VẬT TƯ - 3 ĐỊA ĐIỂM",
+   "id": "KOTAK P3K - LAYANAN PENGISIAN ULANG - 3 LOKASI"
+  },
+  "16--PISTON,HYDRAULIC BRAKE": {
+   "src": "en",
+   "ko": "16--유압 브레이크 피스톤",
+   "en": "16--PISTON,HYDRAULIC BRAKE",
+   "es": "16--PISTÓN, FRENO HIDRÁULICO",
+   "fr": "16--PISTON, FREIN HYDRAULIQUE",
+   "ar": "16--مكبس، فرامل هيدروليكية",
+   "vi": "16--PISTON, PHANH THỦY LỰC",
+   "id": "16--PISTON, REM HIDRAULIK"
+  },
+  "Комплекс робіт (виготовлення проєктної документації, проходження експертизи та виконання будівельних робіт) по об’єкту: «Нове будівництво сп": {
+   "src": "uk",
+   "ko": "일괄 공사(설계도서 작성, 전문 심사 통과 및 건설공사 수행) – 사업명: «신축 …",
+   "en": "Package of works (preparation of design documentation, expert review and execution of construction works) for the project: “New construction of …",
+   "es": "Conjunto de trabajos (elaboración de la documentación de diseño, revisión pericial y ejecución de las obras) del proyecto: «Nueva construcción de …",
+   "fr": "Ensemble de travaux (élaboration du dossier de conception, passage de l'expertise et exécution des travaux de construction) pour le projet : « Construction neuve de …",
+   "ar": "مجموعة أعمال (إعداد وثائق التصميم واجتياز المراجعة الفنية وتنفيذ أعمال البناء) لمشروع: «إنشاء جديد …",
+   "vi": "Gói công việc (lập hồ sơ thiết kế, thẩm định và thi công xây dựng) cho công trình: «Xây dựng mới …",
+   "id": "Paket pekerjaan (penyusunan dokumen desain, penilaian ahli, dan pelaksanaan konstruksi) untuk proyek: «Pembangunan baru …"
+  },
+  "ДК 021:2015 – 33150000-6 – Апаратура для радіотерапії, механотерапії, електротерапії та фізичної терапії (Система для брахітерапії)": {
+   "src": "uk",
+   "ko": "ДК 021:2015 – 33150000-6 – 방사선치료·기계치료·전기치료·물리치료 기기 (근접방사선치료 시스템)",
+   "en": "ДК 021:2015 – 33150000-6 – Radiotherapy, mechanotherapy, electrotherapy and physical therapy devices (Brachytherapy system)",
+   "es": "ДК 021:2015 – 33150000-6 – Aparatos de radioterapia, mecanoterapia, electroterapia y fisioterapia (Sistema de braquiterapia)",
+   "fr": "ДК 021:2015 – 33150000-6 – Appareils de radiothérapie, mécanothérapie, électrothérapie et physiothérapie (Système de curiethérapie)",
+   "ar": "ДК 021:2015 – 33150000-6 – أجهزة العلاج الإشعاعي والميكانيكي والكهربائي والطبيعي (نظام المعالجة الإشعاعية الموضعية)",
+   "vi": "ДК 021:2015 – 33150000-6 – Thiết bị xạ trị, cơ học trị liệu, điện trị liệu và vật lý trị liệu (Hệ thống xạ trị áp sát)",
+   "id": "ДК 021:2015 – 33150000-6 – Peralatan radioterapi, mekanoterapi, elektroterapi, dan terapi fisik (Sistem brakiterapi)"
+  },
+  "NETBACKUP MAINTENANCE RENEWAL": {
+   "src": "en",
+   "ko": "NETBACKUP 유지보수 갱신",
+   "en": "NETBACKUP MAINTENANCE RENEWAL",
+   "es": "RENOVACIÓN DEL MANTENIMIENTO DE NETBACKUP",
+   "fr": "RENOUVELLEMENT DE LA MAINTENANCE NETBACKUP",
+   "ar": "تجديد صيانة NETBACKUP",
+   "vi": "GIA HẠN BẢO TRÌ NETBACKUP",
+   "id": "PEMBARUAN PEMELIHARAAN NETBACKUP"
   }
  }
 }
