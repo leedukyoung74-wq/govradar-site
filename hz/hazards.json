@@ -1,7 +1,7 @@
 {
  "v": 1,
  "updated": "2026-12-18T10:00+09:00",
- "checked": "2026-12-18T18:48",
+ "checked": "2026-12-19T09:23",
  "summary_ko": "지금 진행 중인 큰 무력충돌은 미국·이스라엘–이란 전쟁(2026년 2월 28일 시작)과 러시아–우크라이나 전쟁입니다. 12월 17일 알자지라·로이터 보도에 따르면 24시간 동안 걸프 일대에서 유조선 최소 8척이 공격을 받아 전쟁 시작 뒤 하루 최다를 기록했습니다. 같은 날 러시아 크렘린궁은 12월 24일부터 세 차례로 나뉜 연말연시 휴전이 흑해에도 적용된다고 밝혔는데, 우크라이나가 흑해에서 공격하지 않는 것이 조건입니다. 한반도에서는 12월 16일 북한이 서해상으로 근거리탄도미사일을 포함한 발사체 여러 발을 쐈다고 합참이 발표했습니다. 자연재해·감염병은 공식 기관 원문(USGS·GDACS·NASA·WHO)을 매일 자동 반영합니다.",
  "summary_en": "The major armed conflicts currently under way are the US–Israel–Iran war (which began on 28 February 2026) and the Russia–Ukraine war. On 17 Dec Al Jazeera and Reuters reported that at least eight oil tankers were hit across the Gulf in 24 hours, the most in a single day since the war began. The same day the Kremlin said the holiday ceasefire, split into three periods from 24 Dec, also applies to the Black Sea, provided Ukraine carries out no strikes there. On the Korean Peninsula, South Korea's JCS said North Korea fired several projectiles, including a close-range ballistic missile, towards the Yellow Sea on 16 Dec. Natural hazards and epidemics are updated daily from official sources (USGS, GDACS, NASA, WHO).",
  "hotspots": [
@@ -197,6 +197,19 @@
  "disasters": [
   {
    "kind": "quake",
+   "iso": "JP",
+   "date": "12-18",
+   "ko": "USGS: 지진 — M7.1 East of Hokkaido, Japan [USGS 쓰나미 검토 플래그는 경보가 아님 · 현재 경보 상태는 공식 기관에서 별도 확인]",
+   "en": "USGS: M7.1 East of Hokkaido, Japan [USGS oceanic-event flag, not an active tsunami warning; check official alerts]",
+   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u727",
+   "src": "USGS",
+   "source_delayed": false,
+   "source_last_ok": "2026-12-19T09:23",
+   "tsu_flag_review": true,
+   "tsunami_warning_source": "https://www.tsunami.gov/"
+  },
+  {
+   "kind": "quake",
    "iso": "ID",
    "date": "12-18",
    "ko": "USGS: 지진 — M5.9 76 km SSW of Ende, Indonesia",
@@ -204,7 +217,33 @@
    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6yx",
    "src": "USGS",
    "source_delayed": false,
-   "source_last_ok": "2026-12-18T18:48",
+   "source_last_ok": "2026-12-19T09:23",
+   "tsu_flag_review": false,
+   "tsunami_warning_source": ""
+  },
+  {
+   "kind": "quake",
+   "iso": "MP",
+   "date": "12-18",
+   "ko": "USGS: 지진 — M5.6 244 km N of Saipan, Northern Mariana Islands",
+   "en": "USGS: M5.6 244 km N of Saipan, Northern Mariana Islands",
+   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u76p",
+   "src": "USGS",
+   "source_delayed": false,
+   "source_last_ok": "2026-12-19T09:23",
+   "tsu_flag_review": false,
+   "tsunami_warning_source": ""
+  },
+  {
+   "kind": "quake",
+   "iso": "",
+   "date": "12-18",
+   "ko": "USGS: 지진 — M5.5 central Mid-Atlantic Ridge",
+   "en": "USGS: M5.5 central Mid-Atlantic Ridge",
+   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u75e",
+   "src": "USGS",
+   "source_delayed": false,
+   "source_last_ok": "2026-12-19T09:23",
    "tsu_flag_review": false,
    "tsunami_warning_source": ""
   },
@@ -217,7 +256,7 @@
    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6me",
    "src": "USGS",
    "source_delayed": false,
-   "source_last_ok": "2026-12-18T18:48",
+   "source_last_ok": "2026-12-19T09:23",
    "tsu_flag_review": true,
    "tsunami_warning_source": "https://www.tsunami.gov/"
   },
@@ -230,7 +269,7 @@
    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6fx",
    "src": "USGS",
    "source_delayed": false,
-   "source_last_ok": "2026-12-18T18:48",
+   "source_last_ok": "2026-12-19T09:23",
    "tsu_flag_review": false,
    "tsunami_warning_source": ""
   },
@@ -243,7 +282,7 @@
    "url": "http://www.gdacs.org/report.aspx?eventtype=DR&eventid=1027450",
    "src": "GDACS",
    "source_delayed": false,
-   "source_last_ok": "2026-12-18T18:48",
+   "source_last_ok": "2026-12-19T09:23",
    "tsu_flag_review": false,
    "tsunami_warning_source": ""
   },
@@ -256,7 +295,7 @@
    "url": "http://www.gdacs.org/report.aspx?eventtype=DR&eventid=1027449",
    "src": "GDACS",
    "source_delayed": false,
-   "source_last_ok": "2026-12-18T18:48",
+   "source_last_ok": "2026-12-19T09:23",
    "tsu_flag_review": false,
    "tsunami_warning_source": ""
   },
@@ -269,7 +308,7 @@
    "url": "http://www.gdacs.org/report.aspx?eventtype=DR&eventid=1018545",
    "src": "GDACS",
    "source_delayed": false,
-   "source_last_ok": "2026-12-18T18:48",
+   "source_last_ok": "2026-12-19T09:23",
    "tsu_flag_review": false,
    "tsunami_warning_source": ""
   },
@@ -282,7 +321,7 @@
    "url": "http://www.gdacs.org/report.aspx?eventtype=DR&eventid=1018332",
    "src": "GDACS",
    "source_delayed": false,
-   "source_last_ok": "2026-12-18T18:48",
+   "source_last_ok": "2026-12-19T09:23",
    "tsu_flag_review": false,
    "tsunami_warning_source": ""
   },
@@ -295,7 +334,7 @@
    "url": "http://www.gdacs.org/report.aspx?eventtype=DR&eventid=1023877",
    "src": "GDACS",
    "source_delayed": false,
-   "source_last_ok": "2026-12-18T18:48",
+   "source_last_ok": "2026-12-19T09:23",
    "tsu_flag_review": false,
    "tsunami_warning_source": ""
   },
@@ -308,7 +347,7 @@
    "url": "https://www.metoc.navy.mil/jtwc/products/sh0727.tcw",
    "src": "NASA EONET",
    "source_delayed": false,
-   "source_last_ok": "2026-12-18T18:48",
+   "source_last_ok": "2026-12-19T09:23",
    "tsu_flag_review": false,
    "tsunami_warning_source": ""
   },
@@ -321,7 +360,7 @@
    "url": "https://www.metoc.navy.mil/jtwc/products/sh0527.tcw",
    "src": "NASA EONET",
    "source_delayed": false,
-   "source_last_ok": "2026-12-18T18:48",
+   "source_last_ok": "2026-12-19T09:23",
    "tsu_flag_review": false,
    "tsunami_warning_source": ""
   },
@@ -334,7 +373,7 @@
    "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON635",
    "src": "WHO",
    "source_delayed": false,
-   "source_last_ok": "2026-12-18T18:48",
+   "source_last_ok": "2026-12-19T09:23",
    "tsu_flag_review": false,
    "tsunami_warning_source": ""
   },
@@ -347,22 +386,9 @@
    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u63y",
    "src": "USGS",
    "source_delayed": false,
-   "source_last_ok": "2026-12-18T18:48",
+   "source_last_ok": "2026-12-19T09:23",
    "tsu_flag_review": false,
    "tsunami_warning_source": ""
-  },
-  {
-   "kind": "quake",
-   "iso": "US",
-   "date": "12-11",
-   "ko": "USGS: 지진 — M5.1 238 km W of Adak, Alaska [USGS 쓰나미 검토 플래그는 경보가 아님 · 현재 경보 상태는 공식 기관에서 별도 확인]",
-   "en": "USGS: M5.1 238 km W of Adak, Alaska [USGS oceanic-event flag, not an active tsunami warning; check official alerts]",
-   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5lg",
-   "src": "USGS",
-   "source_delayed": false,
-   "source_last_ok": "2026-12-18T18:48",
-   "tsu_flag_review": true,
-   "tsunami_warning_source": "https://www.tsunami.gov/"
   },
   {
    "kind": "fire",
@@ -373,7 +399,7 @@
    "url": "https://irwin.doi.gov/observer/incidents/2026-AZCRD-001093",
    "src": "NASA EONET",
    "source_delayed": false,
-   "source_last_ok": "2026-12-18T18:48",
+   "source_last_ok": "2026-12-19T09:23",
    "tsu_flag_review": false,
    "tsunami_warning_source": ""
   },
@@ -386,7 +412,7 @@
    "url": "https://cneos.jpl.nasa.gov/ca/",
    "src": "NASA JPL",
    "source_delayed": false,
-   "source_last_ok": "2026-12-18T18:48",
+   "source_last_ok": "2026-12-19T09:23",
    "tsu_flag_review": false,
    "tsunami_warning_source": ""
   },
@@ -399,7 +425,7 @@
    "url": "https://cneos.jpl.nasa.gov/ca/",
    "src": "NASA JPL",
    "source_delayed": false,
-   "source_last_ok": "2026-12-18T18:48",
+   "source_last_ok": "2026-12-19T09:23",
    "tsu_flag_review": false,
    "tsunami_warning_source": ""
   },
@@ -412,7 +438,7 @@
    "url": "https://cneos.jpl.nasa.gov/ca/",
    "src": "NASA JPL",
    "source_delayed": false,
-   "source_last_ok": "2026-12-18T18:48",
+   "source_last_ok": "2026-12-19T09:23",
    "tsu_flag_review": false,
    "tsunami_warning_source": ""
   },
@@ -425,7 +451,7 @@
    "url": "https://cneos.jpl.nasa.gov/ca/",
    "src": "NASA JPL",
    "source_delayed": false,
-   "source_last_ok": "2026-12-18T18:48",
+   "source_last_ok": "2026-12-19T09:23",
    "tsu_flag_review": false,
    "tsunami_warning_source": ""
   },
@@ -438,7 +464,7 @@
    "url": "https://cneos.jpl.nasa.gov/ca/",
    "src": "NASA JPL",
    "source_delayed": false,
-   "source_last_ok": "2026-12-18T18:48",
+   "source_last_ok": "2026-12-19T09:23",
    "tsu_flag_review": false,
    "tsunami_warning_source": ""
   },
@@ -451,7 +477,7 @@
    "url": "https://cneos.jpl.nasa.gov/ca/",
    "src": "NASA JPL",
    "source_delayed": false,
-   "source_last_ok": "2026-12-18T18:48",
+   "source_last_ok": "2026-12-19T09:23",
    "tsu_flag_review": false,
    "tsunami_warning_source": ""
   }
@@ -1420,31 +1446,31 @@
   }
  ],
  "editorial_updated": "2026-12-18T10:00+09:00",
- "disasters_checked": "2026-12-18T18:48",
+ "disasters_checked": "2026-12-19T09:23",
  "disasters_source_health": {
   "usgs": {
    "status": "PASS",
-   "last_ok": "2026-12-18T18:48"
+   "last_ok": "2026-12-19T09:23"
   },
   "gdacs": {
    "status": "PASS",
-   "last_ok": "2026-12-18T18:48"
+   "last_ok": "2026-12-19T09:23"
   },
   "eonet": {
    "status": "PASS",
-   "last_ok": "2026-12-18T18:48"
+   "last_ok": "2026-12-19T09:23"
   },
   "who": {
    "status": "PASS",
-   "last_ok": "2026-12-18T18:48"
+   "last_ok": "2026-12-19T09:23"
   },
   "cneos": {
    "status": "PASS",
-   "last_ok": "2026-12-18T18:48"
+   "last_ok": "2026-12-19T09:23"
   },
   "swpc": {
    "status": "PASS",
-   "last_ok": "2026-12-18T18:48"
+   "last_ok": "2026-12-19T09:23"
   }
  },
  "disasters_degraded_sources": [],
