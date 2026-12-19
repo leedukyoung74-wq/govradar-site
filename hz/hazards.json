@@ -1,18 +1,26 @@
 {
  "v": 1,
- "updated": "2026-12-18T10:00+09:00",
+ "updated": "2026-12-19T10:00+09:00",
  "checked": "2026-12-19T09:23",
- "summary_ko": "지금 진행 중인 큰 무력충돌은 미국·이스라엘–이란 전쟁(2026년 2월 28일 시작)과 러시아–우크라이나 전쟁입니다. 12월 17일 알자지라·로이터 보도에 따르면 24시간 동안 걸프 일대에서 유조선 최소 8척이 공격을 받아 전쟁 시작 뒤 하루 최다를 기록했습니다. 같은 날 러시아 크렘린궁은 12월 24일부터 세 차례로 나뉜 연말연시 휴전이 흑해에도 적용된다고 밝혔는데, 우크라이나가 흑해에서 공격하지 않는 것이 조건입니다. 한반도에서는 12월 16일 북한이 서해상으로 근거리탄도미사일을 포함한 발사체 여러 발을 쐈다고 합참이 발표했습니다. 자연재해·감염병은 공식 기관 원문(USGS·GDACS·NASA·WHO)을 매일 자동 반영합니다.",
- "summary_en": "The major armed conflicts currently under way are the US–Israel–Iran war (which began on 28 February 2026) and the Russia–Ukraine war. On 17 Dec Al Jazeera and Reuters reported that at least eight oil tankers were hit across the Gulf in 24 hours, the most in a single day since the war began. The same day the Kremlin said the holiday ceasefire, split into three periods from 24 Dec, also applies to the Black Sea, provided Ukraine carries out no strikes there. On the Korean Peninsula, South Korea's JCS said North Korea fired several projectiles, including a close-range ballistic missile, towards the Yellow Sea on 16 Dec. Natural hazards and epidemics are updated daily from official sources (USGS, GDACS, NASA, WHO).",
+ "summary_ko": "지금 진행 중인 큰 무력충돌은 미국·이스라엘–이란 전쟁(2026년 2월 28일 시작)과 러시아–우크라이나 전쟁입니다. 12월 18일 러시아가 임명한 크림 당국은 우크라이나가 크림대교를 다시 공격했다고 밝혔고, 철도 운행은 몇 시간 멈췄다가 재개됐습니다. 세 차례로 나뉜 연말연시 휴전은 12월 24일 시작될 예정입니다. 걸프 일대에서는 12월 17일 보도 기준으로 24시간 동안 유조선 최소 8척이 공격을 받아 전쟁 시작 뒤 하루 최다를 기록했습니다. 한반도와 관련해 트럼프 미국 대통령은 12월 18일 김정은 북한 국무위원장과의 만남이 내년 중 잡힐 것 같다고 말했습니다. 자연재해·감염병은 공식 기관 원문(USGS·GDACS·NASA·WHO)을 매일 자동 반영합니다.",
+ "summary_en": "The major armed conflicts currently under way are the US–Israel–Iran war (which began on 28 February 2026) and the Russia–Ukraine war. On 18 Dec Russian-installed officials said Ukraine had attacked the Crimean bridge again; rail traffic was halted for hours and later resumed. The first of three holiday ceasefire periods is due to start on 24 Dec. In the Gulf, reports on 17 Dec said at least eight oil tankers were hit in 24 hours, the most in a single day since the war began. On the Korean Peninsula, US President Trump said on 18 Dec that a meeting with North Korean leader Kim Jong Un would probably be scheduled next year. Natural hazards and epidemics are updated daily from official sources (USGS, GDACS, NASA, WHO).",
  "hotspots": [
   {
    "iso": "IR",
    "level": "war",
    "ko": "미국·이스라엘–이란 / 호르무즈 해협",
    "en": "US–Israel vs Iran / Strait of Hormuz",
-   "status_ko": "전쟁 진행 중 · 12-17 보도: 24시간 동안 걸프 일대 유조선 최소 8척 피격, 전쟁 뒤 하루 최다 · 12-16 지부티 인근 유조선 침몰, 7명 실종 · 12-12 후티 '예멘 교도소 공습 50명 넘게 사망' 주장",
-   "status_en": "War ongoing · 17 Dec reports: at least eight oil tankers hit in the Gulf in 24 hours, a single-day record for the war · 16 Dec tanker sinks off Djibouti, seven missing · 12 Dec Houthis claim more than 50 killed in strike on Yemen prison",
+   "status_ko": "전쟁 진행 중 · 12-18 보도: WHO 집계 예멘 8월 이후 2,780명 넘게 사망 · 12-17 보도: 24시간 동안 걸프 일대 유조선 최소 8척 피격, 전쟁 뒤 하루 최다 · 12-16 지부티 인근 유조선 침몰, 7명 실종",
+   "status_en": "War ongoing · 18 Dec report: WHO says more than 2,780 killed in Yemen since fighting resumed in August · 17 Dec reports: at least eight oil tankers hit in the Gulf in 24 hours, a single-day record for the war · 16 Dec tanker sinks off Djibouti, seven missing",
    "facts": [
+    {
+     "ko": "세계보건기구(WHO) 예멘 집계: 12월 18일 AP 보도에 따르면 WHO는 8월 예멘에서 전투가 다시 시작된 뒤 2,780명 넘게 숨지고 13,040명 넘게 다쳤다고 밝혔다. 유엔은 10월 초부터 후티가 봉쇄한 타이즈의 상황이 빠르게 나빠지고 있다고 밝혔다.",
+     "en": "WHO on Yemen: according to an 18 Dec AP report, the World Health Organization says more than 2,780 people have been killed and more than 13,040 injured in Yemen since fighting resumed in August. The UN said conditions in Taiz, besieged by the Houthis since early October, are deteriorating rapidly.",
+     "v": "official",
+     "src": [
+      "https://www.clickondetroit.com/business/2026/12/18/iran-backed-houthi-rebels-say-airstrike-in-yemen-kills-2-children-and-other-mideast-news/"
+     ]
+    },
     {
      "ko": "유조선 피격: 12월 17일 알자지라·로이터는 해상보안 소식통을 인용해 24시간 동안 걸프 일대에서 유조선 최소 8척이 이란의 공격을 받았고, 이는 전쟁 시작 뒤 하루 최다라고 보도했다. 8척 중 6척은 원유를 싣고 있었다. 이란은 논평 요청에 바로 답하지 않았다.",
      "en": "Tankers hit: on 17 Dec Al Jazeera and Reuters, citing maritime security sources, reported that Iran hit at least eight oil tankers across the Gulf in 24 hours, the most in a single day since the war began. Six of the eight were carrying crude oil. Iran did not immediately respond to a request for comment.",
@@ -57,15 +65,6 @@
       "https://www.hankookilbo.com/news/article/A2026121110010005239",
       "https://news.google.com/rss/articles/CBMitAFBVV95cUxPYzdESk9pZUNLZ0JCMVBVLTNXQ2VyOTBCdFFyUEdZRkZseV95S2U2UFhtTjhKelp5aDF1ejVjeXFEXzlhMTB2VEVnbkZweGQ5bDcxbWZYdm53UWQ1eGZPT1F4YjJQSmJiNHlnOWYtUm5yZDBaejRRSWlsT3ZqSWNiMDhPTGlQMTRKSGxwTHBTZDUzNXJpX2ZiUFRDY3M1UWI1eGYtdDRKS3l2S0Vsc1hiZ0xvaHA?oc=5"
      ]
-    },
-    {
-     "ko": "사우디–후티: 12월 5일 AP는 사우디가 후티의 항구 공격을 비난했다고 보도했고, 파이낸셜뉴스는 후티가 사우디 홍해 항구와 리야드를 공격했으며 아람코·랜드마크 타격을 경고했다고 전했다. 후티 측 공격 주장은 독립 확인되지 않았다.",
-     "en": "Saudi Arabia–Houthis: on 5 Dec AP reported that Saudi Arabia accused the Houthis of attacking a port, and Korea's Financial News reported Houthi attacks on Saudi Red Sea ports and Riyadh along with Houthi warnings of strikes on Aramco and landmarks. The Houthi attack claims have not been independently verified.",
-     "v": "ok",
-     "src": [
-      "https://kfor.com/news/international/ap-saudi-arabia-accuses-houthis-of-port-attack-and-other-mideast-news/",
-      "https://www.msn.com/ko-kr/news/other/%ED%9B%84%ED%8B%B0-%EC%82%AC%EC%9A%B0%EB%94%94-%ED%99%8D%ED%95%B4-%ED%95%AD%EA%B5%AC-%EB%A6%AC%EC%95%BC%EB%93%9C-%EA%B3%B5%EA%B2%A9-%EC%95%84%EB%9E%8C%EC%BD%94-%EB%9E%9C%EB%93%9C%EB%A7%88%ED%81%AC-%ED%83%80%EA%B2%A9-%EA%B2%BD%EA%B3%A0%EC%97%90-%EC%B6%A9%EB%8F%8C-%EA%B2%A9%ED%99%94/ar-AA2iUTDv"
-     ]
     }
    ]
   },
@@ -74,9 +73,18 @@
    "level": "war",
    "ko": "러시아–우크라이나",
    "en": "Russia–Ukraine",
-   "status_ko": "전쟁 진행 중 · 12-17 크렘린궁 '연말연시 휴전, 흑해에도 적용'(우크라이나가 흑해에서 공격하지 않는 조건) · 러시아가 밝힌 휴전 기간: 12-24~26, 12-31~1-2, 1-6~8 · 12-12 키이우 차량 폭발 4명 사망",
-   "status_en": "War ongoing · 17 Dec Kremlin says the holiday ceasefire also covers the Black Sea, provided Ukraine does not strike there · Periods given by Russia: 24–26 Dec, 31 Dec–2 Jan, 6–8 Jan · 12 Dec Kyiv car explosion kills four",
+   "status_ko": "전쟁 진행 중 · 12-18 러시아 측 '크림대교 또 공격받아', 철도 몇 시간 중단 뒤 재개 · 젤렌스키, 휴전을 1월 8일 뒤로 연장 요청 · 러시아가 밝힌 휴전 기간: 12-24~26, 12-31~1-2, 1-6~8",
+   "status_en": "War ongoing · 18 Dec Russian side says Crimean bridge attacked again, rail traffic halted for hours then resumed · Zelenskyy asks for ceasefire to be extended beyond 8 Jan · Holiday ceasefire periods given by Russia: 24–26 Dec, 31 Dec–2 Jan, 6–8 Jan",
    "facts": [
+    {
+     "ko": "크림대교: 12월 18일 러시아가 임명한 크림 당국은 우크라이나가 크림대교(케르치 다리)를 다시 공격했다고 주장했다. 철도 운행이 몇 시간 멈췄다가 다시 시작됐다고 열차 운영사가 밝혔다. 러시아 후스눌린 부총리는 치명적 손상은 없다고 말했다. 우크라이나는 바로 논평하지 않았다. 젤렌스키 대통령은 휴전을 1월 8일 뒤로 연장하도록 노력해 달라고 트럼프 대통령에게 요청했다고 밝혔다(알자지라·AP 보도).",
+     "en": "Crimean bridge: on 18 Dec Russian-installed officials in Crimea said Ukraine had attacked the Crimean (Kerch) bridge again. Rail traffic was suspended for hours and, according to the train operator, later resumed. Russian Deputy Prime Minister Khusnullin said there was no critical damage. Ukraine made no immediate comment. President Zelenskyy said he had asked President Trump to try to extend the ceasefire beyond 8 Jan (reported by Al Jazeera and AP).",
+     "v": "ok",
+     "src": [
+      "https://www.aljazeera.com/news/2026/12/18/ukraine-strikes-key-bridge-that-connects-russia-with-crimea",
+      "https://ca.finance.yahoo.com/news/ukraine-strikes-kerch-bridge-crimea-114634547.html"
+     ]
+    },
     {
      "ko": "휴전 기간과 흑해: 12월 17일 러시아 크렘린궁 페스코프 대변인은 연말연시 휴전이 흑해에도 적용된다고 밝혔다. 우크라이나가 흑해에서 공격하지 않는 것이 조건이며, 앞서 흑해는 빠진다고 했던 말을 바로잡은 것이다. 러시아 국방부가 밝힌 휴전 기간은 12월 24~26일, 12월 31일~1월 2일, 1월 6~8일이다(모스크바타임스·뉴스핌 보도).",
      "en": "Ceasefire dates and the Black Sea: on 17 Dec Kremlin spokesman Dmitry Peskov said the holiday ceasefire also applies to the Black Sea, provided Ukraine carries out no strikes there, correcting his earlier statement that it did not. Russia's defence ministry has given the periods as 24–26 Dec, 31 Dec–2 Jan and 6–8 Jan (reported by The Moscow Times and Newspim).",
@@ -124,14 +132,6 @@
       "https://news.google.com/rss/articles/CBMiW0FVX3lxTE0zT2dXT3BVQURENzN1V3J6ZW5aTVFpZE83QmVhdGZHOW85NkhxZHR3akNjTFpsMEVQQlV4WXl6UDRiQnF2QWFzYmZtWGRWdnBfaTJxWUI3LVE4b0E?oc=5",
       "https://www.kbmaeil.com/article/20261212500014"
      ]
-    },
-    {
-     "ko": "젤렌스키 우크라이나 대통령: 12월 5일 러시아가 4일 밤~5일 새벽 탄도미사일·드론으로 키이우·지토미르·체르카시 등을 공격해 최소 4명이 숨졌다고 밝혔다. 우크라이나 당국은 키이우에서 17명이 다쳤다고 발표했고, 러시아 국방부는 군수산업·교통 시설을 공격했다고 주장했다(AP·뉴시스·파이낸셜뉴스 보도).",
-     "en": "President Zelenskyy: on 5 Dec he said Russian ballistic missiles and drones struck Kyiv, Zhytomyr, Cherkasy and other areas overnight on 4–5 Dec, killing at least four people. Ukrainian authorities reported 17 injured in Kyiv, and Russia's defence ministry claimed it had hit military-industrial and transport facilities (AP via Newsis, Financial News).",
-     "v": "official",
-     "src": [
-      "https://www.fnnews.com/news/202612052344332600"
-     ]
     }
    ]
   },
@@ -140,9 +140,18 @@
    "level": "tension",
    "ko": "한반도",
    "en": "Korean Peninsula",
-   "status_ko": "긴장 · 12-16 북한, 서해상으로 근거리탄도미사일 포함 발사체 여러 발 발사(합참)",
-   "status_en": "Tension · 16 Dec DPRK fired several projectiles, including a close-range ballistic missile, towards the Yellow Sea (JCS)",
+   "status_ko": "긴장 · 12-18 트럼프 대통령 '김정은과의 만남, 내년 중 잡힐 것 같다'(날짜·장소 미정) · 12-16 북한, 서해상으로 근거리탄도미사일 포함 발사체 여러 발 발사(합참)",
+   "status_en": "Tension · 18 Dec President Trump says a meeting with Kim Jong Un is likely to be scheduled next year, no date or place given · 16 Dec DPRK fired several projectiles, including a close-range ballistic missile, towards the Yellow Sea (JCS)",
    "facts": [
+    {
+     "ko": "북미 회담 발언: 12월 18일 트럼프 미국 대통령은 이재명 대통령과 회담을 시작하며 김정은 북한 국무위원장과의 만남이 내년 중 잡힐 것 같다고 말했다. 날짜와 장소는 밝히지 않았다. 북한 유엔대표부는 논평 요청에 바로 답하지 않았다(로이터·AP 보도).",
+     "en": "US–DPRK meeting: on 18 Dec US President Trump said, as he began a meeting with South Korean President Lee Jae Myung, that a meeting with North Korean leader Kim Jong Un would probably be scheduled sometime next year. He gave no date or place. North Korea's UN mission did not immediately respond to a request for comment (reported by Reuters and AP).",
+     "v": "ok",
+     "src": [
+      "https://wtvbam.com/2026/12/18/trump-says-a-meeting-with-north-korean-leader-will-be-scheduled-next-year",
+      "https://www.usnews.com/news/politics/articles/2026-12-18/trump-says-a-meeting-will-be-scheduled-sometime-next-year-with-north-koreas-kim-jong-un"
+     ]
+    },
     {
      "ko": "합참: 12월 16일 오후 4시 20분께 북한이 평안북도 정주 일대에서 서해상으로 근거리탄도미사일(CRBM) 1발 이상을 포함한 발사체 여러 발을 쐈다. 합참은 제원과 비행거리를 분석 중이라고 밝혔다(아주경제·디펜스포스트 보도).",
      "en": "JCS: at around 4:20 pm on 16 Dec North Korea fired several projectiles, including at least one close-range ballistic missile (CRBM), towards the Yellow Sea from the Jongju area of North Pyongan Province. The JCS said it was analysing their specifications and flight range (reported by Aju Press and The Defense Post).",
@@ -1445,7 +1454,7 @@
    }
   }
  ],
- "editorial_updated": "2026-12-18T10:00+09:00",
+ "editorial_updated": "2026-12-19T10:00+09:00",
  "disasters_checked": "2026-12-19T09:23",
  "disasters_source_health": {
   "usgs": {
