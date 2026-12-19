@@ -43,6 +43,69 @@ def research_day(value, envelope_day):
     return day
 
 
+LIVE_REPO = os.path.join(os.path.dirname(ROOT), "govradar-live")   # daily_setup.sh clones the live branch here before the overlay runs
+ROW_TRANSFORMED = ("risk", "risk_en", "tenders", "biz")              # fields country_import.py merges or decorates; compared by their own rules below
+
+
+def _expected_translation(row):
+    """Exactly what tools/tr_import.py writes for one language."""
+    w, t = row.get("w") or [], row.get("t") or []
+    return {"summary": row["s"], "leader": row["l"], "agenda": row["a"], "needs": row["n"],
+            "biz": [dict({"title": title}, **({"why": w[i]} if i < len(w) and w[i] else {}), **({"target": t[i]} if i < len(t) and t[i] else {}))
+                    for i, title in enumerate(row["b"])]}
+
+
+def already_published_row(iso, value, tr, envelope_day):
+    """Narrow recovery for queue rows that were published BEFORE the research-date rule existed.
+
+    True only when the fetched origin/live country file is this very row in full: same country,
+    `updated` equal to the envelope day, and EVERY public field of the row (all top-level fields,
+    the English block, business items, risk values and all five translations, field by field)
+    identical to what is live. Re-staging such a row reproduces the public last-good state; it
+    adds no new content and no new date. Any difference, however small, keeps the row blocked.
+    This does NOT verify the research date and must not be used to publish new or changed content.
+    """
+    if not isinstance(value, dict) or not isinstance(value.get("asof"), str) or not value["asof"].strip():
+        return False
+    if not re.fullmatch(r"[A-Z]{2}(?:-[A-Z0-9]{2,6})?", iso or "") or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", envelope_day or ""):
+        return False
+    try:
+        raw = subprocess.run(["git", "-C", LIVE_REPO, "show", "origin/live:public/data/c/" + iso + ".json"],
+                             check=True, capture_output=True, timeout=60).stdout
+        if len(raw) > 2_000_000:
+            return False
+        live = json.loads(raw.decode("utf-8"))
+    except (OSError, ValueError, UnicodeError, subprocess.SubprocessError):
+        return False
+    if not isinstance(live, dict) or live.get("iso") != iso or live.get("updated") != envelope_day:
+        return False
+    try:
+        for required in ("asof", "summary", "leader", "agenda", "needs", "sources"):
+            if not value.get(required):
+                return False
+        for key, want in value.items():
+            if key.startswith("_") or key in ROW_TRANSFORMED:
+                continue
+            if key not in live or live[key] != want:           # includes the whole "en" block and full source objects (title and url)
+                return False
+        strip = lambda items: [{k: v for k, v in b.items() if k != "isNew"} for b in items]
+        if "biz" in value and strip(value["biz"]) != strip(live.get("biz") or [{"": None}]):
+            return False
+        for block in ("risk", "risk_en"):
+            for k, v in (value.get(block) or {}).items():
+                if (live.get(block) or {}).get(k) != v:
+                    return False
+        i18n = live.get("i18n")
+        if not isinstance(i18n, dict) or not isinstance(tr, dict):
+            return False
+        for lang in LANGS:
+            if i18n.get(lang) != _expected_translation(tr[lang][iso]):
+                return False
+    except (KeyError, TypeError, AttributeError, IndexError):
+        return False
+    return True
+
+
 def apply_row(iso, value, tr, day):
     if not re.fullmatch(r"[A-Z]{2}(?:-[A-Z0-9]{2,6})?", iso):
         raise ValueError("INVALID_ISO")
@@ -151,7 +214,7 @@ def apply():
         print("country_overlay: no queue"); return 0
     if not os.path.exists(KEY):
         print("country_overlay: BLOCKED_KEY"); return 1
-    n, failures = 0, 0
+    n, failures, kept_rows = 0, 0, 0
     for f in files:
         try:
             j = json.load(open(os.path.join(DIR, f)))
@@ -169,17 +232,25 @@ def apply():
             continue
         for iso, value in rows.items():
             try:
-                day = research_day(value, envelope)
+                kept = False
+                try:
+                    day = research_day(value, envelope)
+                except ValueError as e:
+                    # Only the free-text research date case, and only for a row that is already public as-is.
+                    if e.args != ("INVALID_RESEARCH_DATE",) or not already_published_row(iso, value, tr, envelope):
+                        raise
+                    day, kept = envelope, True
                 status = apply_row(iso, value, tr, day)
                 n += status == "APPLIED_LOCAL"
-                print("country_overlay:", iso, status)
+                kept_rows += kept and status == "APPLIED_LOCAL"
+                print("country_overlay:", iso, status + ("_PUBLISHED_ROW_KEPT_DATE_UNVERIFIED" if kept else ""))
             except RollbackFailed:
                 print("country_overlay: FATAL_ROW_ROLLBACK")
                 raise
             except Exception as e:
                 failures += 1
                 print("country_overlay: BLOCKED_ROW", safe_iso(iso), failure_reason(e))
-    print("country_overlay: APPLIED_LOCAL", n, "BLOCKED", failures, "LIVE_NOT_VERIFIED")
+    print("country_overlay: APPLIED_LOCAL", n, "BLOCKED", failures, "PUBLISHED_ROWS_KEPT_DATE_UNVERIFIED", kept_rows, "LIVE_NOT_VERIFIED")
     # Distinguish safely isolated row/envelope rejections from a fatal exception.
     # Caller may retain validated local rows only on this explicit status.
     return PARTIAL_SAFE if failures else 0
