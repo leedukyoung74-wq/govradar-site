@@ -12,7 +12,7 @@ jobs:
   publish:
     uses: leedukyoung74-wq/govradar-site/.github/workflows/publish.yml@486dbd4c0143419ca2a9f8a3c9d6adf50a38cfc7
     with:
-      src_ref: 486dbd4c0143419ca2a9f8a3c9d6adf50a38cfc7
+      src_ref: bd2919aaed47672c7824989e110ef2e8997fb4f6
       # CEO approved dry-run integration only; cannot enable publish via repo variable.
       dry_run: true
       note: ${{ github.event_name }}
