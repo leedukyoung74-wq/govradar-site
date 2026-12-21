@@ -1,87 +1,7 @@
 {
  "note": "Titles translated by Claude for GOV RADAR (not an official translation). Key = original title as in feeds/today.json.",
- "updated": "2026-12-19T22:24Z",
+ "updated": "2026-12-21T22:24Z",
  "items": {
-  "27Т-136_09310000-5 Електрична енергія (Електрична енергія)\n": {
-   "ko": "27Т-136_09310000-5 전력 (전력)",
-   "en": "27Т-136_09310000-5 Electricity (Electricity)",
-   "es": "27Т-136_09310000-5 Energía eléctrica (Energía eléctrica)",
-   "fr": "27Т-136_09310000-5 Électricité (Électricité)",
-   "ar": "27Т-136_09310000-5 الطاقة الكهربائية (الطاقة الكهربائية)",
-   "vi": "27Т-136_09310000-5 Điện năng (Điện năng)",
-   "id": "27Т-136_09310000-5 Energi listrik (Energi listrik)",
-   "src": "uk"
-  },
-  "15--STAY ASSEMBLY,ENGINE W": {
-   "ko": "15--지지대 조립체, 엔진 W",
-   "en": "15--STAY ASSEMBLY,ENGINE W",
-   "es": "15--Conjunto de tirante, motor W",
-   "fr": "15--Ensemble de hauban, moteur W",
-   "ar": "15--مجموعة دعامة، محرك W",
-   "vi": "15--Cụm thanh giằng, động cơ W",
-   "id": "15--Rakitan penyangga, mesin W",
-   "src": "en"
-  },
-  "Occupational clothing, special workwear and accessories – Pólók beszerzése": {
-   "ko": "작업복, 특수 작업복 및 부속품 – 티셔츠 구매",
-   "en": "Occupational clothing, special workwear and accessories – Pólók beszerzése",
-   "es": "Ropa de trabajo, ropa de trabajo especial y accesorios – Adquisición de camisetas",
-   "fr": "Vêtements professionnels, vêtements de travail spéciaux et accessoires – Achat de t-shirts",
-   "ar": "ملابس العمل وملابس العمل الخاصة والإكسسوارات – شراء قمصان تي شيرت",
-   "vi": "Quần áo bảo hộ lao động, đồ bảo hộ chuyên dụng và phụ kiện – Mua sắm áo phông",
-   "id": "Pakaian kerja, pakaian kerja khusus dan aksesori – Pengadaan kaus",
-   "src": "en"
-  },
-  "Electronic Payment Services 2027-2031": {
-   "ko": "전자결제 서비스 2027-2031",
-   "en": "Electronic Payment Services 2027-2031",
-   "es": "Servicios de pago electrónico 2027-2031",
-   "fr": "Services de paiement électronique 2027-2031",
-   "ar": "خدمات الدفع الإلكتروني 2027-2031",
-   "vi": "Dịch vụ thanh toán điện tử 2027-2031",
-   "id": "Layanan pembayaran elektronik 2027-2031",
-   "src": "en"
-  },
-  "16--MOUNTING BASE,AIRCR": {
-   "ko": "16--장착 베이스, 항공기",
-   "en": "16--MOUNTING BASE,AIRCR",
-   "es": "16--Base de montaje, aeronave",
-   "fr": "16--Base de montage, aéronef",
-   "ar": "16--قاعدة تثبيت، طائرة",
-   "vi": "16--Đế lắp, máy bay",
-   "id": "16--Dudukan pemasangan, pesawat",
-   "src": "en"
-  },
-  "61--WINDING,MOTOR FIELD": {
-   "ko": "61--권선, 모터 계자",
-   "en": "61--WINDING,MOTOR FIELD",
-   "es": "61--Devanado, campo de motor",
-   "fr": "61--Enroulement, inducteur de moteur",
-   "ar": "61--ملف، مجال المحرك",
-   "vi": "61--Cuộn dây, trường động cơ",
-   "id": "61--Lilitan, medan motor",
-   "src": "en"
-  },
-  "61--WEIGHT": {
-   "ko": "61--추(웨이트)",
-   "en": "61--WEIGHT",
-   "es": "61--Contrapeso",
-   "fr": "61--Masse",
-   "ar": "61--ثقل",
-   "vi": "61--Quả nặng",
-   "id": "61--Pemberat",
-   "src": "en"
-  },
-  "17--GUIDE,LAUNCHING SHU": {
-   "ko": "17--가이드, 발진 셔",
-   "en": "17--GUIDE,LAUNCHING SHU",
-   "es": "17--Guía, lanzamiento",
-   "fr": "17--Guide, lancement",
-   "ar": "17--دليل، إطلاق",
-   "vi": "17--Thanh dẫn hướng, phóng",
-   "id": "17--Pemandu, peluncuran",
-   "src": "en"
-  },
   "16--FILTER ASSY,ECU RAM": {
    "ko": "16--필터 조립체, ECU 램",
    "en": "16--FILTER ASSY,ECU RAM",
@@ -701,6 +621,106 @@
    "ar": "تجديد صيانة NETBACKUP",
    "vi": "GIA HẠN BẢO TRÌ NETBACKUP",
    "id": "PEMBARUAN PEMELIHARAAN NETBACKUP"
+  },
+  "Diagnostic and Capital Equipment and Related Accessories and Services": {
+   "ko": "진단 및 자본 장비, 관련 부속품·서비스",
+   "en": "Diagnostic and Capital Equipment and Related Accessories and Services",
+   "es": "Equipos de diagnóstico y de capital, accesorios y servicios relacionados",
+   "fr": "Équipements de diagnostic et d'investissement, accessoires et services connexes",
+   "ar": "معدات التشخيص والمعدات الرأسمالية والملحقات والخدمات ذات الصلة",
+   "vi": "Thiết bị chẩn đoán và thiết bị vốn, phụ kiện và dịch vụ liên quan",
+   "id": "Peralatan diagnostik dan peralatan modal serta aksesori dan layanan terkait",
+   "src": "en"
+  },
+  "Gas supply mains construction work – Servicii de proiectare (PT + DE + Asistență Tehnică din partea proiectantului) și Execuție lucrări pent": {
+   "ko": "가스 공급 본관 건설 공사 – 설계 용역(PT + DE + 설계자 기술 지원) 및 공사 시행(원문 잘림)",
+   "en": "Gas supply mains construction work – Design services (PT + DE + Technical assistance from the designer) and execution of works for",
+   "es": "Obras de construcción de redes de suministro de gas – Servicios de diseño (PT + DE + asistencia técnica del proyectista) y ejecución de obras para",
+   "fr": "Travaux de construction de conduites principales de gaz – Services de conception (PT + DE + assistance technique du concepteur) et exécution de travaux pour",
+   "ar": "أعمال إنشاء خطوط إمداد الغاز الرئيسية – خدمات التصميم (PT + DE + المساعدة الفنية من المصمم) وتنفيذ الأعمال لـ",
+   "vi": "Thi công đường ống cấp khí chính – Dịch vụ thiết kế (PT + DE + hỗ trợ kỹ thuật của đơn vị thiết kế) và thi công công trình cho",
+   "id": "Pekerjaan konstruksi pipa utama pasokan gas – Jasa perancangan (PT + DE + bantuan teknis dari perancang) dan pelaksanaan pekerjaan untuk",
+   "src": "ro"
+  },
+  "M2728-02 - Decent Homes Programme  - Electrical Rewires": {
+   "ko": "M2728-02 - 적정 주거 프로그램(Decent Homes) - 전기 배선 교체",
+   "en": "M2728-02 - Decent Homes Programme  - Electrical Rewires",
+   "es": "M2728-02 - Programa Decent Homes - Recableado eléctrico",
+   "fr": "M2728-02 - Programme Decent Homes - Recâblage électrique",
+   "ar": "M2728-02 - برنامج المساكن اللائقة (Decent Homes) - إعادة التمديدات الكهربائية",
+   "vi": "M2728-02 - Chương trình Nhà ở đạt chuẩn (Decent Homes) - Thay mới hệ thống dây điện",
+   "id": "M2728-02 - Program Decent Homes - Penggantian instalasi kabel listrik",
+   "src": "en"
+  },
+  "MTS Fatigue System Service Agreement": {
+   "ko": "MTS 피로 시험 시스템 서비스 계약",
+   "en": "MTS Fatigue System Service Agreement",
+   "es": "Contrato de servicio del sistema de fatiga MTS",
+   "fr": "Contrat de service du système d'essai de fatigue MTS",
+   "ar": "اتفاقية خدمة نظام اختبار الإجهاد MTS",
+   "vi": "Hợp đồng dịch vụ hệ thống thử mỏi MTS",
+   "id": "Perjanjian layanan sistem uji kelelahan MTS",
+   "src": "en"
+  },
+  "NHS LPP Patient Transport Services Framework (LPP/2025/001)": {
+   "ko": "NHS LPP 환자 이송 서비스 기본협약 (LPP/2025/001)",
+   "en": "NHS LPP Patient Transport Services Framework (LPP/2025/001)",
+   "es": "Acuerdo marco de servicios de transporte de pacientes NHS LPP (LPP/2025/001)",
+   "fr": "Accord-cadre de services de transport de patients NHS LPP (LPP/2025/001)",
+   "ar": "اتفاقية إطارية لخدمات نقل المرضى NHS LPP (LPP/2025/001)",
+   "vi": "Thỏa thuận khung dịch vụ vận chuyển bệnh nhân NHS LPP (LPP/2025/001)",
+   "id": "Perjanjian kerangka layanan transportasi pasien NHS LPP (LPP/2025/001)",
+   "src": "en"
+  },
+  "6505--Ramipril Capsules RFP": {
+   "ko": "6505--라미프릴 캡슐 제안요청(RFP)",
+   "en": "6505--Ramipril Capsules RFP",
+   "es": "6505--Cápsulas de ramipril, solicitud de propuestas (RFP)",
+   "fr": "6505--Gélules de ramipril, demande de propositions (RFP)",
+   "ar": "6505--كبسولات راميبريل، طلب تقديم عروض (RFP)",
+   "vi": "6505--Viên nang Ramipril, hồ sơ mời đề xuất (RFP)",
+   "id": "6505--Kapsul Ramipril, permintaan proposal (RFP)",
+   "src": "en"
+  },
+  "Cleaning and sanitation services in urban or rural areas, and related services – Servicii de curățenie și igienizare în mediu urban, rural ș": {
+   "ko": "도시·농촌 지역 청소 및 위생 서비스와 관련 서비스 – 도시·농촌 환경 청소 및 위생 서비스(원문 잘림)",
+   "en": "Cleaning and sanitation services in urban or rural areas, and related services – Cleaning and sanitation services in urban, rural environments and",
+   "es": "Servicios de limpieza y saneamiento en zonas urbanas o rurales y servicios conexos – Servicios de limpieza e higienización en entorno urbano, rural y",
+   "fr": "Services de nettoyage et d'assainissement en zones urbaines ou rurales et services connexes – Services de nettoyage et d'hygiénisation en milieu urbain, rural et",
+   "ar": "خدمات التنظيف والتعقيم في المناطق الحضرية أو الريفية والخدمات ذات الصلة – خدمات التنظيف والتعقيم في البيئة الحضرية والريفية و",
+   "vi": "Dịch vụ vệ sinh và làm sạch tại khu vực đô thị hoặc nông thôn và các dịch vụ liên quan – Dịch vụ vệ sinh và khử khuẩn trong môi trường đô thị, nông thôn và",
+   "id": "Jasa kebersihan dan sanitasi di wilayah perkotaan atau perdesaan serta jasa terkait – Jasa kebersihan dan sanitasi di lingkungan perkotaan, perdesaan dan",
+   "src": "ro"
+  },
+  "Updating of Post Secondary Curriculum": {
+   "ko": "중등 후 교육과정 개정",
+   "en": "Updating of Post Secondary Curriculum",
+   "es": "Actualización del plan de estudios postsecundario",
+   "fr": "Mise à jour du programme d'études postsecondaires",
+   "ar": "تحديث مناهج التعليم ما بعد الثانوي",
+   "vi": "Cập nhật chương trình đào tạo sau trung học",
+   "id": "Pembaruan kurikulum pendidikan pascasekolah menengah",
+   "src": "en"
+  },
+  "66--MoticEasyScan Pro 24 Scanner Brand Name or Equal": {
+   "ko": "66--MoticEasyScan Pro 24 스캐너 (지정 브랜드 또는 동등품)",
+   "en": "66--MoticEasyScan Pro 24 Scanner Brand Name or Equal",
+   "es": "66--Escáner MoticEasyScan Pro 24, marca especificada o equivalente",
+   "fr": "66--Scanner MoticEasyScan Pro 24, marque spécifiée ou équivalent",
+   "ar": "66--ماسح MoticEasyScan Pro 24، العلامة التجارية المحددة أو ما يعادلها",
+   "vi": "66--Máy quét MoticEasyScan Pro 24, đúng nhãn hiệu hoặc tương đương",
+   "id": "66--Pemindai MoticEasyScan Pro 24, merek tertentu atau setara",
+   "src": "en"
+  },
+  "PSNS IMF Bremerton WA Forklift Lease IDIQ": {
+   "ko": "PSNS IMF 브레머턴(WA) 지게차 임차 IDIQ 계약",
+   "en": "PSNS IMF Bremerton WA Forklift Lease IDIQ",
+   "es": "PSNS IMF Bremerton WA, arrendamiento de carretillas elevadoras IDIQ",
+   "fr": "PSNS IMF Bremerton WA, location de chariots élévateurs IDIQ",
+   "ar": "PSNS IMF بريميرتون WA، استئجار رافعات شوكية بعقد IDIQ",
+   "vi": "PSNS IMF Bremerton WA, thuê xe nâng hàng theo hợp đồng IDIQ",
+   "id": "PSNS IMF Bremerton WA, sewa forklift kontrak IDIQ",
+   "src": "en"
   }
  }
 }
