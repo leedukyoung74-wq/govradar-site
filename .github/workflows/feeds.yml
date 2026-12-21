@@ -33,6 +33,10 @@ jobs:
         run: |
           python3 build.py --base https://radar.wmm-hoa.com
           python3 tools/cf_variant.py dist cf/public
+      # tests/test_country_overlay_published_row.py (#544) encrypts a synthetic sample with AES-GCM, so the offline gate needs the
+      # same free, test-only package tests.yml already installs. Without it the gate failed on import and the daily job never ran.
+      - name: Install the test dependency already declared in tests.yml (cryptography)
+        run: python3 -m pip install cryptography
       - name: Offline tests first (stop before touching data if the code is broken)
         run: python -m unittest discover -s tests
       - name: Initialize per-run optional collector evidence (no customer data)
