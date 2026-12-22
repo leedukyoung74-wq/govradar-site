@@ -30,18 +30,24 @@ jobs:
         shell: bash
         run: |
           python3 - <<'PY'
-          import pathlib,re,collections
-          legacy=re.compile(r'(?<!\d)(?:19[, .]?800|198[, .]?000)(?!\d)')
+          import pathlib,re,collections,html,unicodedata
+          def normalize(t):
+              # inline tags are removed so split prices join; block/cell tags are kept so separate numbers do not
+              t=re.sub(r'</?(?:a|b|i|u|em|strong|span|small|sup|sub|mark|font)\b[^<>]*>','',t)
+              t=unicodedata.normalize('NFKC',html.unescape(t))
+              return re.sub('[\u200b-\u200d\u2060\ufeff]','',t)
+          legacy=re.compile(r'(?<!\d)(?:19[, .]?800|198[, .]?000)(?!\d)|(?<![\d.])(?:1\.98|19\.8)\s*만\s*원')
           old=re.compile(r'(?<!\d)(?:20[, .]?000|200[, .]?000)(?!\d)')
-          for root,extensions in (('live/public',{'.html','.js','.json'}),('src',{'.py','.html','.js','.json','.yml'})):
+          for root,extensions in (('live/public',{'.html','.js','.json','.txt','.svg','.xml','.md','.csv','.webmanifest'}),('src',{'.py','.html','.js','.json','.yml'})):
               rows=[]
               for p in pathlib.Path(root).rglob('*'):
                   if not p.is_file() or p.suffix not in extensions or '/.git/' in str(p):continue
-                  if root=='src' and ('/public/' in str(p) or '/cf/' in str(p) or '/data_branch/' in str(p)):continue
+                  if root=='src' and ('/public/' in str(p) or '/data_branch/' in str(p)):continue
                   try:s=p.read_text('utf8')
                   except (UnicodeError,OverflowError):continue
                   # publish.yml quotes the old prices only to forbid them; drop that exact guard, keep scanning the rest.
                   if str(p)=='src/.github/workflows/publish.yml':s=s.replace("! grep -qE '19,800|198,000'",'')
+                  s=normalize(s)
                   a=list(legacy.finditer(s))
                   if not a:continue
                   groups=collections.Counter(m.group(0) for m in a)
