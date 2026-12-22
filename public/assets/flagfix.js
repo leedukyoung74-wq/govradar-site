@@ -11,3 +11,5 @@ function fix(root){if(!root||!document.body)return;var w=document.createTreeWalk
 function go(){css();fix(document.body);var q=[],tm=0;new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(x){q.push(x.nodeType===3?x.parentNode:x)})});clearTimeout(tm);tm=setTimeout(function(){var a=q;q=[];a.forEach(function(x){if(x&&x.isConnected)fix(x)})},60)}).observe(document.body,{childList:true,subtree:true})}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();
 })();
+
+;if(/^\/start\//.test(location.pathname)){var gs=document.createElement("script");gs.src="/assets/start-globe.js";(document.head||document.documentElement).appendChild(gs)}
