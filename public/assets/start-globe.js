@@ -1,7 +1,15 @@
 /* GOV RADAR radar globe for the /start/ hero. Decoration only: the page text, figures and form are not changed. */
 (function(){
 if(!/^\/start\/(en\/)?(index\.html)?$/.test(location.pathname))return;
+// WMM official logo: large, at the left of the company name in the footer
+function mark(){
+ var w=document.querySelector('footer.sf .w');if(!w||w.querySelector('.st-wmm'))return;
+ var css=document.createElement('style');css.textContent='footer.sf .w{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:32px;align-content:center;align-items:center}footer.sf .w>*{grid-column:2}footer.sf .w>.st-wmm{grid-column:1;grid-row:1/span 2;width:148px;height:148px}footer.sf .w>nav{align-self:end}footer.sf .w>p{align-self:start;margin-bottom:0}@media(max-width:700px){footer.sf .w{grid-template-columns:minmax(0,1fr)}footer.sf .w>*,footer.sf .w>.st-wmm{grid-column:1;grid-row:auto;align-self:start}footer.sf .w>.st-wmm{width:112px;height:112px;margin-bottom:16px}}';
+ document.head.appendChild(css);
+ var i=document.createElement('img');i.className='st-wmm';i.src='/assets/wmm-logo-white.png';i.alt='World Making Members';w.insertBefore(i,w.firstChild);
+}
 function run(){
+ mark();
  var hero=document.querySelector('.hero');if(!hero||hero.querySelector('.st-globe'))return;
  function lib(src){return new Promise(function(ok,no){var s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
  function get(u){return fetch(u,{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()})}
@@ -9,9 +17,9 @@ function run(){
  .then(function(){return Promise.all([get('/map/countries.json'),get('/map/world.json'),document.fonts.ready])}).then(function(a){build(a[0],a[1])}).catch(function(){});
  function build(C,TOPO){
   const DATA={};for(const k in C)DATA[k]=[C[k].n.ko,C[k].to||0];
-  const css=document.createElement('style');css.textContent='.hero{position:relative;overflow:hidden;padding-top:0!important}.hero h1,.hero p{word-break:keep-all}.st-globe{position:relative;height:clamp(560px,calc(100vh - 112px),980px);display:flex;flex-direction:column;align-items:center;margin-bottom:24px}.st-globe .gl-logo{width:min(500px,74%,44vh);height:auto;margin-top:14px;flex:none;position:relative;z-index:1}.st-globe canvas{flex:1 1 0;height:0;min-height:0;width:100%;display:block;cursor:grab;touch-action:pan-y}.st-globe .gl-wmm{position:absolute;right:32px;bottom:12px;width:92px;height:92px;pointer-events:none}@media(max-width:700px){.st-globe{height:calc(100vw + 120px)}.st-globe .gl-logo{margin-top:16px}.st-globe .gl-wmm{width:52px;height:52px;right:12px;bottom:4px}}';
+  const css=document.createElement('style');css.textContent='.hero{position:relative;overflow:hidden;padding-top:0!important}.hero h1,.hero p{word-break:keep-all}.st-globe{position:relative;height:clamp(560px,calc(100vh - 112px),980px);display:flex;flex-direction:column;align-items:center;margin-bottom:24px}.st-globe .gl-logo{width:min(500px,74%,44vh);height:auto;margin-top:14px;flex:none;position:relative;z-index:1}.st-globe canvas{flex:1 1 0;height:0;min-height:0;width:100%;display:block;cursor:grab;touch-action:pan-y}@media(max-width:700px){.st-globe{height:calc(100vw + 120px)}.st-globe .gl-logo{margin-top:16px}}';
   document.head.appendChild(css);
-  const box=document.createElement('div');box.className='st-globe';box.innerHTML='<img class="gl-logo" src="/assets/logo-h-lg.webp" alt="GOV RADAR" width="900" height="301"><canvas role="img" aria-label="열린 입찰이 있는 나라를 금색으로 표시한 회전 지구본"></canvas><img class="gl-wmm" src="/assets/wmm-logo-white.png" alt="World Making Members">';hero.insertBefore(box,hero.firstChild);
+  const box=document.createElement('div');box.className='st-globe';box.innerHTML='<img class="gl-logo" src="/assets/logo-h-lg.webp" alt="GOV RADAR" width="900" height="301"><canvas role="img" aria-label="열린 입찰이 있는 나라를 금색으로 표시한 회전 지구본"></canvas>';hero.insertBefore(box,hero.firstChild);
   const cv=box.querySelector('canvas'),g=cv.getContext('2d');
   const F=topojson.feature(TOPO,TOPO.objects.countries).features;
 F.forEach(f=>{const d=DATA[f.id];f.n=d?d[1]:0;f.ko=d?d[0]:'';f.c=d3.geoCentroid(f)});
