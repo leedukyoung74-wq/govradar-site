@@ -2,27 +2,27 @@
  {
   "record_unavailable": false,
   "source": "World Bank",
-  "sid": "OP00487357",
-  "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00487357",
+  "sid": "OP00486920",
+  "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00486920",
   "url_status": 200,
   "title_ok": true,
   "deadline_ok": true,
   "buyer_ok": true,
-  "site_title": "Construction of 6 (Six) Storied Municipal Building with 10 (Ten) Storied Foundat",
-  "official_title": "Construction of 6 (Six) Storied Municipal Building with 10 (Ten) Storied Foundat",
-  "site_deadline": "2026-12-21",
-  "official_deadline": "2026-12-21",
+  "site_title": "Scanning and Data Entry of Records of Remaining Housing Societies under the Coop",
+  "official_title": "Scanning and Data Entry of Records of Remaining Housing Societies under the Coop",
+  "site_deadline": "2026-12-22",
+  "official_deadline": "2026-12-22",
   "official_lookups": [
    {
-    "url": "https://search.worldbank.org/api/v2/procnotices?format=json&qterm=OP00487357&rows=20&os=0",
+    "url": "https://search.worldbank.org/api/v2/procnotices?format=json&qterm=OP00486920&rows=20&os=0",
     "status": 200,
     "type": "text/plain"
    }
   ],
   "official_status": "ACTIVE",
   "official_status_raw": "Published",
-  "official_deadline_at": "2026-12-21",
-  "site_deadline_at": "2026-12-21T12:00",
+  "official_deadline_at": "2026-12-22",
+  "site_deadline_at": "2026-12-22T11:00",
   "link": "ok",
   "record": "match",
   "verdict": "PASS"
@@ -30,19 +30,19 @@
  {
   "record_unavailable": false,
   "source": "World Bank",
-  "sid": "OP00485313",
-  "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00485313",
+  "sid": "OP00483425",
+  "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00483425",
   "url_status": 200,
   "title_ok": true,
   "deadline_ok": true,
   "buyer_ok": true,
-  "site_title": "CONSULTANCY SERVICES FOR THE REVIEW AND UPDATE OF THE FEASIBILITY STUDY, PHASE 1",
-  "official_title": "CONSULTANCY SERVICES FOR THE REVIEW AND UPDATE OF THE FEASIBILITY STUDY, PHASE 1",
+  "site_title": "Supply and Installation of 10KVA Solar Powered in 50 Selected Secondary Schools ",
+  "official_title": "Supply and Installation of 10KVA Solar Powered in 50 Selected Secondary Schools ",
   "site_deadline": "2026-12-23",
   "official_deadline": "2026-12-23",
   "official_lookups": [
    {
-    "url": "https://search.worldbank.org/api/v2/procnotices?format=json&qterm=OP00485313&rows=20&os=0",
+    "url": "https://search.worldbank.org/api/v2/procnotices?format=json&qterm=OP00483425&rows=20&os=0",
     "status": 200,
     "type": "text/plain"
    }
@@ -50,7 +50,7 @@
   "official_status": "ACTIVE",
   "official_status_raw": "Published",
   "official_deadline_at": "2026-12-23",
-  "site_deadline_at": "2026-12-23T04:00",
+  "site_deadline_at": "2026-12-23T12:00",
   "link": "ok",
   "record": "match",
   "verdict": "PASS"
@@ -58,27 +58,27 @@
  {
   "record_unavailable": false,
   "source": "World Bank",
-  "sid": "OP00483392",
-  "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00483392",
+  "sid": "OP00487000",
+  "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00487000",
   "url_status": 200,
   "title_ok": true,
   "deadline_ok": true,
   "buyer_ok": true,
-  "site_title": "Construction centre d'accueils des sinistrés à Diffa et Maradi",
-  "official_title": "Construction centre d'accueils des sinistrés à Diffa et Maradi",
-  "site_deadline": "2026-12-28",
-  "official_deadline": "2026-12-28",
+  "site_title": "Consultancy Services for Conducting Customer Satisfaction Surveys for KW&SC",
+  "official_title": "Consultancy Services for Conducting Customer Satisfaction Surveys for KW&SC",
+  "site_deadline": "2026-12-30",
+  "official_deadline": "2026-12-30",
   "official_lookups": [
    {
-    "url": "https://search.worldbank.org/api/v2/procnotices?format=json&qterm=OP00483392&rows=20&os=0",
+    "url": "https://search.worldbank.org/api/v2/procnotices?format=json&qterm=OP00487000&rows=20&os=0",
     "status": 200,
     "type": "text/plain"
    }
   ],
   "official_status": "ACTIVE",
   "official_status_raw": "Published",
-  "official_deadline_at": "2026-12-28",
-  "site_deadline_at": "2026-12-28T10:00",
+  "official_deadline_at": "2026-12-30",
+  "site_deadline_at": "2026-12-30T16:30",
   "link": "ok",
   "record": "match",
   "verdict": "PASS"
@@ -86,27 +86,27 @@
  {
   "record_unavailable": false,
   "source": "World Bank",
-  "sid": "OP00486482",
-  "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00486482",
+  "sid": "OP00487980",
+  "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00487980",
   "url_status": 200,
   "title_ok": true,
   "deadline_ok": true,
   "buyer_ok": true,
-  "site_title": "Procurement of Medical Insurance services for 166 staff under the USEEP Project ",
-  "official_title": "Procurement of Medical Insurance services for 166 staff under the USEEP Project ",
-  "site_deadline": "2027-01-07",
-  "official_deadline": "2027-01-07",
+  "site_title": "Assistance technique pour la structuration des maillons des OPA.",
+  "official_title": "Assistance technique pour la structuration des maillons des OPA.",
+  "site_deadline": "2027-01-08",
+  "official_deadline": "2027-01-08",
   "official_lookups": [
    {
-    "url": "https://search.worldbank.org/api/v2/procnotices?format=json&qterm=OP00486482&rows=20&os=0",
+    "url": "https://search.worldbank.org/api/v2/procnotices?format=json&qterm=OP00487980&rows=20&os=0",
     "status": 200,
     "type": "text/plain"
    }
   ],
   "official_status": "ACTIVE",
   "official_status_raw": "Published",
-  "official_deadline_at": "2027-01-07",
-  "site_deadline_at": "2027-01-07T11:00",
+  "official_deadline_at": "2027-01-08",
+  "site_deadline_at": "2027-01-08T15:00",
   "link": "ok",
   "record": "match",
   "verdict": "PASS"
@@ -114,19 +114,19 @@
  {
   "record_unavailable": false,
   "source": "World Bank",
-  "sid": "OP00485499",
-  "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00485499",
+  "sid": "OP00484188",
+  "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00484188",
   "url_status": 200,
   "title_ok": true,
   "deadline_ok": true,
   "buyer_ok": true,
-  "site_title": "Procurement of 610,000 pieces of off-the shelf Core Mathematics Textbooks for Se",
-  "official_title": "Procurement of 610,000 pieces of off-the shelf Core Mathematics Textbooks for Se",
+  "site_title": "Construction of South Weather Radar infrastructures",
+  "official_title": "Construction of South Weather Radar infrastructures",
   "site_deadline": "2027-01-12",
   "official_deadline": "2027-01-12",
   "official_lookups": [
    {
-    "url": "https://search.worldbank.org/api/v2/procnotices?format=json&qterm=OP00485499&rows=20&os=0",
+    "url": "https://search.worldbank.org/api/v2/procnotices?format=json&qterm=OP00484188&rows=20&os=0",
     "status": 200,
     "type": "text/plain"
    }
@@ -134,7 +134,7 @@
   "official_status": "ACTIVE",
   "official_status_raw": "Published",
   "official_deadline_at": "2027-01-12",
-  "site_deadline_at": "2027-01-12T10:00",
+  "site_deadline_at": "2027-01-12T14:00",
   "link": "ok",
   "record": "match",
   "verdict": "PASS"
@@ -170,16 +170,16 @@
  {
   "record_unavailable": false,
   "source": "EU TED",
-  "sid": "811022-2026",
-  "url": "https://ted.europa.eu/en/notice/-/detail/811022-2026",
+  "sid": "837249-2026",
+  "url": "https://ted.europa.eu/en/notice/-/detail/837249-2026",
   "url_status": 202,
   "title_ok": true,
   "deadline_ok": true,
   "buyer_ok": true,
-  "site_title": "Urban solid-refuse collection services – Servicios públicos de recogida y transp",
-  "official_title": "Urban solid-refuse collection services – Servicios públicos de recogida y transp",
-  "site_deadline": "2026-12-21",
-  "official_deadline": "2026-12-21",
+  "site_title": "Construction work for school buildings – Nova Escola Homem Cristo",
+  "official_title": "Construction work for school buildings – Nova Escola Homem Cristo",
+  "site_deadline": "2026-12-22",
+  "official_deadline": "2026-12-22",
   "official_lookups": [
    {
     "url": "https://api.ted.europa.eu/v3/notices/search",
@@ -189,8 +189,8 @@
   ],
   "official_status": "UNKNOWN",
   "official_status_raw": null,
-  "official_deadline_at": "2026-12-21T23:59:00+01:00",
-  "site_deadline_at": "2026-12-21T23:59:00+01:00",
+  "official_deadline_at": "2026-12-22T17:00:59Z",
+  "site_deadline_at": "2026-12-22T17:00:59Z",
   "link": "ok",
   "record": "match",
   "verdict": "PASS"
@@ -198,16 +198,16 @@
  {
   "record_unavailable": false,
   "source": "EU TED",
-  "sid": "824907-2026",
-  "url": "https://ted.europa.eu/en/notice/-/detail/824907-2026",
+  "sid": "810958-2026",
+  "url": "https://ted.europa.eu/en/notice/-/detail/810958-2026",
   "url_status": 202,
   "title_ok": true,
   "deadline_ok": true,
   "buyer_ok": true,
-  "site_title": "Medical equipments – Achiziționarea dispozitivelor medicale conform necesitățilo",
-  "official_title": "Medical equipments – Achiziționarea dispozitivelor medicale conform necesitățilo",
-  "site_deadline": "2026-12-28",
-  "official_deadline": "2026-12-28",
+  "site_title": "Fuel oils – Nabava naftnih derivata - loživo ulje za potrebe Zadarske županije i",
+  "official_title": "Fuel oils – Nabava naftnih derivata - loživo ulje za potrebe Zadarske županije i",
+  "site_deadline": "2026-12-29",
+  "official_deadline": "2026-12-29",
   "official_lookups": [
    {
     "url": "https://api.ted.europa.eu/v3/notices/search",
@@ -217,8 +217,8 @@
   ],
   "official_status": "UNKNOWN",
   "official_status_raw": null,
-  "official_deadline_at": "2026-12-28T10:30:00+02:00",
-  "site_deadline_at": "2026-12-28T10:30:00+02:00",
+  "official_deadline_at": "2026-12-29T13:30:00+01:00",
+  "site_deadline_at": "2026-12-29T13:30:00+01:00",
   "link": "ok",
   "record": "match",
   "verdict": "PASS"
@@ -226,16 +226,16 @@
  {
   "record_unavailable": false,
   "source": "EU TED",
-  "sid": "836005-2026",
-  "url": "https://ted.europa.eu/en/notice/-/detail/836005-2026",
+  "sid": "827452-2026",
+  "url": "https://ted.europa.eu/en/notice/-/detail/827452-2026",
   "url_status": 202,
   "title_ok": true,
   "deadline_ok": true,
   "buyer_ok": true,
-  "site_title": "Refurbishment work – „Възстановяване на пътни настилки след отстраняване на авар",
-  "official_title": "Refurbishment work – „Възстановяване на пътни настилки след отстраняване на авар",
-  "site_deadline": "2027-01-05",
-  "official_deadline": "2027-01-05",
+  "site_title": "Museum construction work – CT3060/2026 - WORKS TENDER FOR THE SUPPLY AND INSTALL",
+  "official_title": "Museum construction work – CT3060/2026 - WORKS TENDER FOR THE SUPPLY AND INSTALL",
+  "site_deadline": "2027-01-07",
+  "official_deadline": "2027-01-07",
   "official_lookups": [
    {
     "url": "https://api.ted.europa.eu/v3/notices/search",
@@ -245,8 +245,8 @@
   ],
   "official_status": "UNKNOWN",
   "official_status_raw": null,
-  "official_deadline_at": "2027-01-05T23:59:59+02:00",
-  "site_deadline_at": "2027-01-05T23:59:59+02:00",
+  "official_deadline_at": "2027-01-07T09:30:00+01:00",
+  "site_deadline_at": "2027-01-07T09:30:00+01:00",
   "link": "ok",
   "record": "match",
   "verdict": "PASS"
@@ -254,14 +254,14 @@
  {
   "record_unavailable": false,
   "source": "EU TED",
-  "sid": "835059-2026",
-  "url": "https://ted.europa.eu/en/notice/-/detail/835059-2026",
+  "sid": "831914-2026",
+  "url": "https://ted.europa.eu/en/notice/-/detail/831914-2026",
   "url_status": 202,
   "title_ok": true,
   "deadline_ok": true,
   "buyer_ok": true,
-  "site_title": "Personal computers – ITDZ Berlin: RV APC 2027",
-  "official_title": "Personal computers – ITDZ Berlin: RV APC 2027",
+  "site_title": "Construction work for water and sewage pipelines – ČOV a kanalizácia v obci Nová",
+  "official_title": "Construction work for water and sewage pipelines – ČOV a kanalizácia v obci Nová",
   "site_deadline": "2027-01-11",
   "official_deadline": "2027-01-11",
   "official_lookups": [
@@ -273,8 +273,8 @@
   ],
   "official_status": "UNKNOWN",
   "official_status_raw": null,
-  "official_deadline_at": "2027-01-11T13:00:00+01:00",
-  "site_deadline_at": "2027-01-11T13:00:00+01:00",
+  "official_deadline_at": "2027-01-11T16:30:00+01:00",
+  "site_deadline_at": "2027-01-11T16:30:00+01:00",
   "link": "ok",
   "record": "match",
   "verdict": "PASS"
@@ -282,16 +282,16 @@
  {
   "record_unavailable": false,
   "source": "EU TED",
-  "sid": "829043-2026",
-  "url": "https://ted.europa.eu/en/notice/-/detail/829043-2026",
+  "sid": "846803-2026",
+  "url": "https://ted.europa.eu/en/notice/-/detail/846803-2026",
   "url_status": 202,
   "title_ok": true,
   "deadline_ok": true,
   "buyer_ok": true,
-  "site_title": "Refuse collection services – INDSAMLING AF AFFALD",
-  "official_title": "Refuse collection services – INDSAMLING AF AFFALD",
-  "site_deadline": "2027-01-15",
-  "official_deadline": "2027-01-15",
+  "site_title": "Computer testing services – IT/Cyber Security Services",
+  "official_title": "Computer testing services – IT/Cyber Security Services",
+  "site_deadline": "2027-01-18",
+  "official_deadline": "2027-01-18",
   "official_lookups": [
    {
     "url": "https://api.ted.europa.eu/v3/notices/search",
@@ -301,8 +301,8 @@
   ],
   "official_status": "UNKNOWN",
   "official_status_raw": null,
-  "official_deadline_at": "2027-01-15T11:00:00Z",
-  "site_deadline_at": "2027-01-15T11:00:00Z",
+  "official_deadline_at": "2027-01-18T10:00:00+01:00",
+  "site_deadline_at": "2027-01-18T10:00:00+01:00",
   "link": "ok",
   "record": "match",
   "verdict": "PASS"
@@ -310,16 +310,16 @@
  {
   "record_unavailable": false,
   "source": "EU TED",
-  "sid": "830922-2026",
-  "url": "https://ted.europa.eu/en/notice/-/detail/830922-2026",
+  "sid": "843629-2026",
+  "url": "https://ted.europa.eu/en/notice/-/detail/843629-2026",
   "url_status": 202,
   "title_ok": true,
   "deadline_ok": true,
   "buyer_ok": true,
-  "site_title": "Distilling, filtering or rectifying apparatus – Electrolysis Plants for Sodium H",
-  "official_title": "Distilling, filtering or rectifying apparatus – Electrolysis Plants for Sodium H",
-  "site_deadline": "2027-01-25",
-  "official_deadline": "2027-01-25",
+  "site_title": "Miscellaneous medical devices and products – PROCEDURA APERTA FINALIZZATA ALLA C",
+  "official_title": "Miscellaneous medical devices and products – PROCEDURA APERTA FINALIZZATA ALLA C",
+  "site_deadline": "2027-01-26",
+  "official_deadline": "2027-01-26",
   "official_lookups": [
    {
     "url": "https://api.ted.europa.eu/v3/notices/search",
@@ -329,8 +329,8 @@
   ],
   "official_status": "UNKNOWN",
   "official_status_raw": null,
-  "official_deadline_at": "2027-01-25T00:00:00+02:00",
-  "site_deadline_at": "2027-01-25T00:00:00+02:00",
+  "official_deadline_at": "2027-01-26T12:00:00+01:00",
+  "site_deadline_at": "2027-01-26T12:00:00+01:00",
   "link": "ok",
   "record": "match",
   "verdict": "PASS"
@@ -366,23 +366,23 @@
  {
   "record_unavailable": false,
   "source": "UK Find a Tender",
-  "sid": "ocds-h6vhtk-07cb87",
-  "url": "https://www.find-tender.service.gov.uk/Notice/115275-2026",
+  "sid": "ocds-h6vhtk-07c0cd",
+  "url": "https://www.find-tender.service.gov.uk/Notice/120288-2026",
   "url_status": 403,
   "title_ok": true,
   "deadline_ok": true,
   "buyer_ok": true,
-  "site_title": "Tender for Statutory Compliance and Planned Preventative Maintenance Services on",
-  "official_title": "Tender for Statutory Compliance and Planned Preventative Maintenance Services on",
+  "site_title": "Framework Agreement for the Supply of Hand Tools, Power Tools, Small Plant, Grou",
+  "official_title": "Framework Agreement for the Supply of Hand Tools, Power Tools, Small Plant, Grou",
   "site_deadline": "2027-01-15",
   "official_deadline": "2027-01-15",
   "official_lookups": [
    {
-    "url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsRecordPackages/ocds-h6vhtk-07cb87",
+    "url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsRecordPackages/ocds-h6vhtk-07c0cd",
     "status": 200,
     "type": "application/json",
-    "ocid": "ocds-h6vhtk-07cb87",
-    "release_id": "ocds-h6vhtk-07cb87-2026-12-04T15:27:26Z"
+    "ocid": "ocds-h6vhtk-07c0cd",
+    "release_id": "ocds-h6vhtk-07c0cd-2026-12-18T12:27:05Z"
    }
   ],
   "official_status": "ACTIVE",
@@ -396,29 +396,29 @@
  {
   "record_unavailable": false,
   "source": "UK Find a Tender",
-  "sid": "ocds-h6vhtk-07ce36",
-  "url": "https://www.find-tender.service.gov.uk/Notice/120831-2026",
+  "sid": "ocds-h6vhtk-07b38b",
+  "url": "https://www.find-tender.service.gov.uk/Notice/120741-2026",
   "url_status": 403,
   "title_ok": true,
   "deadline_ok": true,
   "buyer_ok": true,
-  "site_title": "Sale of Kerbside Collected Recyclates - Mixed Paper and Card",
-  "official_title": "Sale of Kerbside Collected Recyclates - Mixed Paper and Card",
+  "site_title": "Repairs, Voids and Planned Works Contract for Basildon Borough Council",
+  "official_title": "Repairs, Voids and Planned Works Contract for Basildon Borough Council",
   "site_deadline": "2027-01-22",
   "official_deadline": "2027-01-22",
   "official_lookups": [
    {
-    "url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsRecordPackages/ocds-h6vhtk-07ce36",
+    "url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsRecordPackages/ocds-h6vhtk-07b38b",
     "status": 200,
     "type": "application/json",
-    "ocid": "ocds-h6vhtk-07ce36",
-    "release_id": "ocds-h6vhtk-07ce36-2026-12-21T11:51:58Z"
+    "ocid": "ocds-h6vhtk-07b38b",
+    "release_id": "ocds-h6vhtk-07b38b-2026-12-21T10:22:25Z"
    }
   ],
   "official_status": "ACTIVE",
   "official_status_raw": "active",
-  "official_deadline_at": "2027-01-22T13:00:00+00:00",
-  "site_deadline_at": "2027-01-22T13:00:00+00:00",
+  "official_deadline_at": "2027-01-22T12:00:00+00:00",
+  "site_deadline_at": "2027-01-22T12:00:00+00:00",
   "link": "unconfirmed",
   "record": "match",
   "verdict": "UNKNOWN"
@@ -426,23 +426,23 @@
  {
   "record_unavailable": false,
   "source": "UK Find a Tender",
-  "sid": "ocds-h6vhtk-06be67",
-  "url": "https://www.find-tender.service.gov.uk/Notice/120809-2026",
+  "sid": "ocds-h6vhtk-07d863",
+  "url": "https://www.find-tender.service.gov.uk/Notice/121161-2026",
   "url_status": 403,
   "title_ok": true,
   "deadline_ok": true,
   "buyer_ok": true,
-  "site_title": "Children and Young People's Care and Support Services Open Framework",
-  "official_title": "Children and Young People's Care and Support Services Open Framework",
+  "site_title": "Perry Hall Multi Academy Trust - Catering Services Procurement",
+  "official_title": "Perry Hall Multi Academy Trust - Catering Services Procurement",
   "site_deadline": "2027-01-29",
   "official_deadline": "2027-01-29",
   "official_lookups": [
    {
-    "url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsRecordPackages/ocds-h6vhtk-06be67",
+    "url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsRecordPackages/ocds-h6vhtk-07d863",
     "status": 200,
     "type": "application/json",
-    "ocid": "ocds-h6vhtk-06be67",
-    "release_id": "ocds-h6vhtk-06be67-2026-12-21T11:24:30Z"
+    "ocid": "ocds-h6vhtk-07d863",
+    "release_id": "ocds-h6vhtk-07d863-2026-12-22T09:29:55Z"
    }
   ],
   "official_status": "ACTIVE",
@@ -486,29 +486,29 @@
  {
   "record_unavailable": false,
   "source": "UK Contracts Finder",
-  "sid": "ocds-b5fd17-9220c687-e7b0-4907-8f60-0fd75001fd47",
-  "url": "https://www.contractsfinder.service.gov.uk/Notice/438a378b-71b0-4dc7-869f-8306aa085229",
+  "sid": "ocds-b5fd17-6004c23c-7e91-4a77-b15c-265af65dbe81",
+  "url": "https://www.contractsfinder.service.gov.uk/Notice/a88e2d07-2c23-4b0a-b3c5-e020347451dc",
   "url_status": 403,
   "title_ok": true,
   "deadline_ok": true,
   "buyer_ok": true,
-  "site_title": "Specialised Military Containers",
-  "official_title": "Specialised Military Containers",
+  "site_title": "TD2449 - Concessions Contract for the Operation of Derby City Council Alvaston P",
+  "official_title": "TD2449 - Concessions Contract for the Operation of Derby City Council Alvaston P",
   "site_deadline": "2027-01-11",
   "official_deadline": "2027-01-11",
   "official_lookups": [
    {
-    "url": "https://www.contractsfinder.service.gov.uk/Published/Notice/releases/438a378b-71b0-4dc7-869f-8306aa085229.json",
+    "url": "https://www.contractsfinder.service.gov.uk/Published/Notice/releases/a88e2d07-2c23-4b0a-b3c5-e020347451dc.json",
     "status": 200,
     "type": "application/json",
-    "ocid": "ocds-b5fd17-9220c687-e7b0-4907-8f60-0fd75001fd47",
-    "release_id": "438a378b-71b0-4dc7-869f-8306aa085229-924124"
+    "ocid": "ocds-b5fd17-6004c23c-7e91-4a77-b15c-265af65dbe81",
+    "release_id": "a88e2d07-2c23-4b0a-b3c5-e020347451dc-922765"
    }
   ],
   "official_status": "ACTIVE",
   "official_status_raw": "active",
-  "official_deadline_at": "2027-01-11T16:00:00Z",
-  "site_deadline_at": "2027-01-11T16:00:00Z",
+  "official_deadline_at": "2027-01-11T12:00:00Z",
+  "site_deadline_at": "2027-01-11T12:00:00Z",
   "link": "unconfirmed",
   "record": "match",
   "verdict": "UNKNOWN"
@@ -516,29 +516,29 @@
  {
   "record_unavailable": false,
   "source": "UK Contracts Finder",
-  "sid": "ocds-b5fd17-9bd7d17b-598a-4eea-8f4a-f525de736f9a",
-  "url": "https://www.contractsfinder.service.gov.uk/Notice/1aa7541c-2afa-4025-b06b-ed488d1d8d24",
+  "sid": "ocds-b5fd17-c68144fc-0c59-4606-a53c-096b8a27de32",
+  "url": "https://www.contractsfinder.service.gov.uk/Notice/a03bb812-f321-42c8-93a8-de0abfa42f3e",
   "url_status": 403,
   "title_ok": true,
   "deadline_ok": true,
   "buyer_ok": true,
-  "site_title": "Transport Vehicle lease",
-  "official_title": "Transport Vehicle lease",
-  "site_deadline": "2027-01-15",
-  "official_deadline": "2027-01-15",
+  "site_title": "Food to Go DPS",
+  "official_title": "Food to Go DPS",
+  "site_deadline": "2027-01-19",
+  "official_deadline": "2027-01-19",
   "official_lookups": [
    {
-    "url": "https://www.contractsfinder.service.gov.uk/Published/Notice/releases/1aa7541c-2afa-4025-b06b-ed488d1d8d24.json",
+    "url": "https://www.contractsfinder.service.gov.uk/Published/Notice/releases/a03bb812-f321-42c8-93a8-de0abfa42f3e.json",
     "status": 200,
     "type": "application/json",
-    "ocid": "ocds-b5fd17-9bd7d17b-598a-4eea-8f4a-f525de736f9a",
-    "release_id": "1aa7541c-2afa-4025-b06b-ed488d1d8d24-924653"
+    "ocid": "ocds-b5fd17-c68144fc-0c59-4606-a53c-096b8a27de32",
+    "release_id": "a03bb812-f321-42c8-93a8-de0abfa42f3e-925117"
    }
   ],
   "official_status": "ACTIVE",
   "official_status_raw": "active",
-  "official_deadline_at": "2027-01-15T12:00:00Z",
-  "site_deadline_at": "2027-01-15T12:00:00Z",
+  "official_deadline_at": "2027-01-19T15:00:00Z",
+  "site_deadline_at": "2027-01-19T15:00:00Z",
   "link": "unconfirmed",
   "record": "match",
   "verdict": "UNKNOWN"
@@ -546,49 +546,49 @@
  {
   "record_unavailable": false,
   "source": "UK Contracts Finder",
-  "sid": "ocds-b5fd17-11f54e4b-c865-4e68-840d-5046f8ff1add",
-  "url": "https://www.contractsfinder.service.gov.uk/Notice/78fedb0f-7757-46e6-87f5-72de66e6a32a",
+  "sid": "ocds-b5fd17-e3c02f86-87d3-4ff0-b737-bbf2e4e89526",
+  "url": "https://www.contractsfinder.service.gov.uk/Notice/8880eeeb-af31-40f8-9887-a06bc5166ef0",
   "url_status": 403,
-  "title_ok": true,
+  "title_ok": false,
   "deadline_ok": true,
   "buyer_ok": true,
-  "site_title": "CA18836 - The Northern Film and TV Studios - Construction of a New Soundstage Fa",
-  "official_title": "CA18836 - The Northern Film and TV Studios - Construction of a New Soundstage Fa",
-  "site_deadline": "2027-01-22",
-  "official_deadline": "2027-01-22",
+  "site_title": "Flexible Framework for the Provision of Community Short Breaks",
+  "official_title": "TD2370 - Flexible Framework for the Provision of Community Short Breaks",
+  "site_deadline": "2027-02-01",
+  "official_deadline": "2027-02-01",
   "official_lookups": [
    {
-    "url": "https://www.contractsfinder.service.gov.uk/Published/Notice/releases/78fedb0f-7757-46e6-87f5-72de66e6a32a.json",
+    "url": "https://www.contractsfinder.service.gov.uk/Published/Notice/releases/8880eeeb-af31-40f8-9887-a06bc5166ef0.json",
     "status": 200,
     "type": "application/json",
-    "ocid": "ocds-b5fd17-11f54e4b-c865-4e68-840d-5046f8ff1add",
-    "release_id": "78fedb0f-7757-46e6-87f5-72de66e6a32a-924704"
+    "ocid": "ocds-b5fd17-e3c02f86-87d3-4ff0-b737-bbf2e4e89526",
+    "release_id": "8880eeeb-af31-40f8-9887-a06bc5166ef0-924594"
    }
   ],
   "official_status": "ACTIVE",
   "official_status_raw": "active",
-  "official_deadline_at": "2027-01-22T12:00:00Z",
-  "site_deadline_at": "2027-01-22T12:00:00Z",
+  "official_deadline_at": "2027-02-01T10:00:00Z",
+  "site_deadline_at": "2027-02-01T10:00:00Z",
   "link": "unconfirmed",
-  "record": "match",
-  "verdict": "UNKNOWN"
+  "record": "mismatch",
+  "verdict": "FAIL"
  },
  {
   "record_unavailable": false,
   "source": "Prozorro (Ukraine)",
-  "sid": "UA-2026-12-08-018743-a",
-  "url": "https://prozorro.gov.ua/tender/UA-2026-12-08-018743-a",
+  "sid": "UA-2026-12-03-018110-a",
+  "url": "https://prozorro.gov.ua/tender/UA-2026-12-03-018110-a",
   "url_status": 200,
   "title_ok": true,
   "deadline_ok": true,
   "buyer_ok": true,
-  "site_title": "55510000-8 – ПОСЛУГИ ЇДАЛЕНЬ\n(Послуги з організації шкільного харчування та харч",
-  "official_title": "55510000-8 – ПОСЛУГИ ЇДАЛЕНЬ\n(Послуги з організації шкільного харчування та харч",
+  "site_title": "Будівництво каналізаційних очисних споруд закритого типу для глибокого очищення ",
+  "official_title": "Будівництво каналізаційних очисних споруд закритого типу для глибокого очищення ",
   "site_deadline": "2026-12-24",
   "official_deadline": "2026-12-24",
   "official_lookups": [
    {
-    "url": "https://public-api.prozorro.gov.ua/api/2.5/tenders/9b6744c7be1641c1ad0da56fd9a70928",
+    "url": "https://public-api.prozorro.gov.ua/api/2.5/tenders/5b0546151e504afa8e610ed61d3d5b2e",
     "status": 200,
     "type": "application/json"
    }
@@ -604,19 +604,19 @@
  {
   "record_unavailable": false,
   "source": "Prozorro (Ukraine)",
-  "sid": "UA-2026-12-09-004150-a",
-  "url": "https://prozorro.gov.ua/tender/UA-2026-12-09-004150-a",
+  "sid": "UA-2026-12-04-007227-a",
+  "url": "https://prozorro.gov.ua/tender/UA-2026-12-04-007227-a",
   "url_status": 200,
   "title_ok": true,
   "deadline_ok": true,
   "buyer_ok": true,
-  "site_title": "Ланцюг тяговий",
-  "official_title": "Ланцюг тяговий",
+  "site_title": "Олива моторна для газомотокомпресорів",
+  "official_title": "Олива моторна для газомотокомпресорів",
   "site_deadline": "2026-12-28",
   "official_deadline": "2026-12-28",
   "official_lookups": [
    {
-    "url": "https://public-api.prozorro.gov.ua/api/2.5/tenders/b2aa4a1978204db8b5747eba5dc3e69a",
+    "url": "https://public-api.prozorro.gov.ua/api/2.5/tenders/24a1a718d06d49db82277b04ed5b4838",
     "status": 200,
     "type": "application/json"
    }
