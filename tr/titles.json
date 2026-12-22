@@ -1,127 +1,7 @@
 {
  "note": "Titles translated by Claude for GOV RADAR (not an official translation). Key = original title as in feeds/today.json.",
- "updated": "2026-12-21T22:24Z",
+ "updated": "2026-12-22T22:24Z",
  "items": {
-  "16--FILTER ASSY,ECU RAM": {
-   "ko": "16--필터 조립체, ECU 램",
-   "en": "16--FILTER ASSY,ECU RAM",
-   "es": "16--Conjunto de filtro, ECU RAM",
-   "fr": "16--Ensemble filtre, ECU RAM",
-   "ar": "16--مجموعة مرشح، ECU RAM",
-   "vi": "16--Cụm bộ lọc, ECU RAM",
-   "id": "16--Rakitan filter, ECU RAM",
-   "src": "en"
-  },
-  "Електрична енергія (ДК 021:2015 «Єдиний закупівельний словник» - 09310000-5 Електрична енергія)": {
-   "ko": "전력 (DK 021:2015 「단일 조달 용어집」 - 09310000-5 전력)",
-   "en": "Electric energy (DK 021:2015 \"Single Procurement Vocabulary\" - 09310000-5 Electric energy)",
-   "es": "Energía eléctrica (DK 021:2015 «Vocabulario Único de Contratación» - 09310000-5 Energía eléctrica)",
-   "fr": "Énergie électrique (DK 021:2015 « Vocabulaire unique des marchés » - 09310000-5 Énergie électrique)",
-   "ar": "الطاقة الكهربائية (DK 021:2015 «المعجم الموحد للمشتريات» - 09310000-5 الطاقة الكهربائية)",
-   "vi": "Điện năng (DK 021:2015 «Bộ từ vựng mua sắm thống nhất» - 09310000-5 Điện năng)",
-   "id": "Energi listrik (DK 021:2015 «Kosakata Pengadaan Tunggal» - 09310000-5 Energi listrik)",
-   "src": "uk"
-  },
-  "Kinship Support Service for Kinship Carers in England": {
-   "ko": "잉글랜드 친족 양육자 대상 친족 돌봄 지원 서비스",
-   "en": "Kinship Support Service for Kinship Carers in England",
-   "es": "Servicio de apoyo para cuidadores familiares (kinship carers) en Inglaterra",
-   "fr": "Service de soutien aux proches accueillants (kinship carers) en Angleterre",
-   "ar": "خدمة دعم مقدّمي الرعاية من الأقارب في إنجلترا",
-   "vi": "Dịch vụ hỗ trợ người chăm sóc là họ hàng tại Anh",
-   "id": "Layanan dukungan bagi pengasuh kerabat di Inggris",
-   "src": "en"
-  },
-  "FY27 HARLINGEN PLACEMENT AREA (PA)13 AND 10 IMPROVEMENTS": {
-   "ko": "FY27 할린전 투기장(PA) 13 및 10 개선",
-   "en": "FY27 HARLINGEN PLACEMENT AREA (PA)13 AND 10 IMPROVEMENTS",
-   "es": "FY27 Mejoras de las áreas de depósito (PA) 13 y 10 de Harlingen",
-   "fr": "FY27 Amélioration des zones de dépôt (PA) 13 et 10 de Harlingen",
-   "ar": "السنة المالية 27: تحسينات منطقتي الإيداع (PA) 13 و10 في هارلينجن",
-   "vi": "FY27 Cải tạo khu đổ thải (PA) 13 và 10 tại Harlingen",
-   "id": "FY27 Peningkatan area penempatan (PA) 13 dan 10 Harlingen",
-   "src": "en"
-  },
-  "Електричну енергію згідно коду ДК 021:2015: 09310000-5 – Електрична енергія ": {
-   "ko": "전력 (DK 021:2015 코드: 09310000-5 – 전력)",
-   "en": "Electric energy under code DK 021:2015: 09310000-5 – Electric energy",
-   "es": "Energía eléctrica según el código DK 021:2015: 09310000-5 – Energía eléctrica",
-   "fr": "Énergie électrique selon le code DK 021:2015 : 09310000-5 – Énergie électrique",
-   "ar": "الطاقة الكهربائية وفق الرمز DK 021:2015: 09310000-5 – الطاقة الكهربائية",
-   "vi": "Điện năng theo mã DK 021:2015: 09310000-5 – Điện năng",
-   "id": "Energi listrik sesuai kode DK 021:2015: 09310000-5 – Energi listrik",
-   "src": "uk"
-  },
-  "T2807 - Collection, Treatment and Recycling of Mixed Waste": {
-   "ko": "T2807 - 혼합 폐기물 수집·처리 및 재활용",
-   "en": "T2807 - Collection, Treatment and Recycling of Mixed Waste",
-   "es": "T2807 - Recogida, tratamiento y reciclaje de residuos mezclados",
-   "fr": "T2807 - Collecte, traitement et recyclage des déchets mélangés",
-   "ar": "T2807 - جمع النفايات المختلطة ومعالجتها وإعادة تدويرها",
-   "vi": "T2807 - Thu gom, xử lý và tái chế chất thải hỗn hợp",
-   "id": "T2807 - Pengumpulan, pengolahan, dan daur ulang sampah campuran",
-   "src": "en"
-  },
-  "Електрична енергія": {
-   "ko": "전력",
-   "en": "Electric energy",
-   "es": "Energía eléctrica",
-   "fr": "Énergie électrique",
-   "ar": "الطاقة الكهربائية",
-   "vi": "Điện năng",
-   "id": "Energi listrik",
-   "src": "uk"
-  },
-  "PUMP UNIT, CENTRIFUGAL": {
-   "ko": "원심 펌프 유닛",
-   "en": "PUMP UNIT, CENTRIFUGAL",
-   "es": "Unidad de bomba centrífuga",
-   "fr": "Groupe de pompage centrifuge",
-   "ar": "وحدة مضخة طاردة مركزية",
-   "vi": "Cụm bơm ly tâm",
-   "id": "Unit pompa sentrifugal",
-   "src": "en"
-  },
-  "Accident insurance services – Aquisição de Seguros de Ramos Diversos para o Agrupamento de Entidades Adjudicantes constituído pelo Metropoli": {
-   "ko": "상해보험 서비스 – Metropoli(…)로 구성된 공동 발주기관 그룹을 위한 각종 보험 조달",
-   "en": "Accident insurance services – Procurement of Miscellaneous Insurance Lines for the Group of Contracting Entities formed by Metropoli",
-   "es": "Servicios de seguros de accidentes – Adquisición de seguros de ramos diversos para la agrupación de entidades adjudicadoras constituida por Metropoli",
-   "fr": "Services d'assurance accidents – Acquisition d'assurances de branches diverses pour le groupement d'entités adjudicatrices constitué par Metropoli",
-   "ar": "خدمات التأمين ضد الحوادث – شراء تأمينات فروع متنوعة لتجمّع الجهات المتعاقدة المكوَّن من Metropoli",
-   "vi": "Dịch vụ bảo hiểm tai nạn – Mua bảo hiểm nhiều nghiệp vụ cho liên danh các đơn vị mời thầu gồm Metropoli",
-   "id": "Layanan asuransi kecelakaan – Pengadaan asuransi aneka lini untuk gabungan entitas pengadaan yang terdiri dari Metropoli",
-   "src": "pt"
-  },
-  "65--ANESTHESIA DELIVERY MO": {
-   "ko": "65--마취 투여 MO",
-   "en": "65--ANESTHESIA DELIVERY MO",
-   "es": "65--Administración de anestesia MO",
-   "fr": "65--Administration d'anesthésie MO",
-   "ar": "65--إيصال التخدير MO",
-   "vi": "65--Cung cấp gây mê MO",
-   "id": "65--Pemberian anestesi MO",
-   "src": "en"
-  },
-  "73--WELL,MODULE,HOT AND CO": {
-   "ko": "73--웰, 모듈, 온열 및 CO",
-   "en": "73--WELL,MODULE,HOT AND CO",
-   "es": "73--Cubeta, módulo, caliente y CO",
-   "fr": "73--Bac, module, chaud et CO",
-   "ar": "73--حوض، وحدة، ساخن و CO",
-   "vi": "73--Khay giữ, mô-đun, nóng và CO",
-   "id": "73--Wadah, modul, panas dan CO",
-   "src": "en"
-  },
-  "59--CABLE ASSEMBLY,SPECIAL": {
-   "ko": "59--특수 케이블 어셈블리",
-   "en": "59--CABLE ASSEMBLY,SPECIAL",
-   "es": "59--Conjunto de cables, especial",
-   "fr": "59--Assemblage de câbles, spécial",
-   "ar": "59--مجموعة كابلات، خاصة",
-   "vi": "59--Cụm cáp, đặc biệt",
-   "id": "59--Rakitan kabel, khusus",
-   "src": "en"
-  },
   "16--MOBILE,EQUIPMENT": {
    "ko": "16--이동식 장비",
    "en": "16--MOBILE,EQUIPMENT",
@@ -720,6 +600,129 @@
    "ar": "PSNS IMF بريميرتون WA، استئجار رافعات شوكية بعقد IDIQ",
    "vi": "PSNS IMF Bremerton WA, thuê xe nâng hàng theo hợp đồng IDIQ",
    "id": "PSNS IMF Bremerton WA, sewa forklift kontrak IDIQ",
+   "src": "en"
+  },
+  "Carriageway resurfacing works – D5 Oprava AB km 61,15 až 67,33 / vpravo /km 61,00 až 58.51 / vlevo, MÚK 50, MÚK 62, MÚK 67, Oprava mostů D5-": {
+   "ko": "차도 재포장 공사 – D5 아스팔트 보수 km 61,15~67,33(우측) / km 61,00~58.51(좌측), MÚK 50, MÚK 62, MÚK 67, D5 교량 보수-",
+   "en": "Carriageway resurfacing works – D5 asphalt repair km 61.15 to 67.33 / right / km 61.00 to 58.51 / left, MÚK 50, MÚK 62, MÚK 67, D5 bridge repair-",
+   "es": "Obras de repavimentación de calzada – D5 reparación de asfalto km 61,15 a 67,33 / derecha / km 61,00 a 58,51 / izquierda, MÚK 50, MÚK 62, MÚK 67, reparación de puentes D5-",
+   "fr": "Travaux de réfection de chaussée – D5 réparation d'enrobé km 61,15 à 67,33 / droite / km 61,00 à 58,51 / gauche, MÚK 50, MÚK 62, MÚK 67, réparation des ponts D5-",
+   "ar": "أعمال إعادة رصف الطريق – D5 إصلاح الأسفلت كم 61.15 إلى 67.33 / يمين / كم 61.00 إلى 58.51 / يسار، MÚK 50، MÚK 62، MÚK 67، إصلاح جسور D5-",
+   "vi": "Thi công thảm lại mặt đường – D5 sửa chữa bê tông nhựa km 61,15 đến 67,33 / bên phải / km 61,00 đến 58,51 / bên trái, MÚK 50, MÚK 62, MÚK 67, sửa chữa cầu D5-",
+   "id": "Pekerjaan pelapisan ulang jalur jalan – D5 perbaikan aspal km 61,15 s.d. 67,33 / kanan / km 61,00 s.d. 58,51 / kiri, MÚK 50, MÚK 62, MÚK 67, perbaikan jembatan D5-",
+   "src": "cs",
+   "cs": "Carriageway resurfacing works – D5 Oprava AB km 61,15 až 67,33 / vpravo /km 61,00 až 58.51 / vlevo, MÚK 50, MÚK 62, MÚK 67, Oprava mostů D5-"
+  },
+  "Експлуатаційне утримання автомобільних доріг загального користування місцевого значення та штучних споруд на них у частині Чернігівського ра": {
+   "ko": "지방 공공도로 및 부속 구조물의 운영 유지관리 – 체르니히우 지역 일부(원문 일부 잘림)",
+   "en": "Operational maintenance of local public roads and engineering structures on them in part of the Chernihiv ra",
+   "es": "Mantenimiento operativo de carreteras públicas locales y sus estructuras en parte del ra de Chernígov",
+   "fr": "Entretien courant des routes publiques locales et de leurs ouvrages d'art dans une partie du ra de Tchernihiv",
+   "ar": "الصيانة التشغيلية للطرق العامة المحلية والمنشآت الهندسية عليها في جزء من ra تشيرنيهيف",
+   "vi": "Duy tu vận hành đường bộ công cộng địa phương và công trình nhân tạo trên đó tại một phần ra Chernihiv",
+   "id": "Pemeliharaan operasional jalan umum lokal dan bangunan pelengkapnya di sebagian ra Chernihiv",
+   "src": "uk",
+   "uk": "Експлуатаційне утримання автомобільних доріг загального користування місцевого значення та штучних споруд на них у частині Чернігівського ра"
+  },
+  "Framework Arrangement for the supply of Utilities, gas, electricity, renewable attributes and eligible water retail/wastewater to the Educat": {
+   "ko": "교육 부문 대상 유틸리티·가스·전력·재생에너지 속성 및 적격 수도 소매/하수 공급 기본협약(원문 잘림)",
+   "en": "Framework Arrangement for the supply of Utilities, gas, electricity, renewable attributes and eligible water retail/wastewater to the Educat",
+   "es": "Acuerdo marco para el suministro de servicios públicos, gas, electricidad, atributos renovables y agua minorista/aguas residuales elegibles al sector educat",
+   "fr": "Accord-cadre pour la fourniture de services publics, gaz, électricité, attributs renouvelables et eau au détail/eaux usées éligibles au secteur de l'éducat",
+   "ar": "ترتيب إطاري لتوريد المرافق والغاز والكهرباء والسمات المتجددة وتجزئة المياه/الصرف الصحي المؤهلة إلى قطاع التعلي",
+   "vi": "Thỏa thuận khung cung cấp tiện ích, khí đốt, điện, thuộc tính năng lượng tái tạo và nước bán lẻ/nước thải đủ điều kiện cho ngành giáo",
+   "id": "Perjanjian kerangka untuk pasokan utilitas, gas, listrik, atribut terbarukan, serta air ritel/air limbah yang memenuhi syarat bagi sektor pendidi",
+   "src": "en"
+  },
+  "CA18870 - WHC - Hemel Hempstead - Plot A including landscaping works": {
+   "ko": "CA18870 - WHC - 헤멜헴스테드 - 플롯 A(조경 공사 포함)",
+   "en": "CA18870 - WHC - Hemel Hempstead - Plot A including landscaping works",
+   "es": "CA18870 - WHC - Hemel Hempstead - Parcela A, incluidas obras de paisajismo",
+   "fr": "CA18870 - WHC - Hemel Hempstead - Parcelle A, y compris travaux paysagers",
+   "ar": "CA18870 - WHC - Hemel Hempstead - القطعة A شاملة أعمال تنسيق الحدائق",
+   "vi": "CA18870 - WHC - Hemel Hempstead - Lô đất A bao gồm công tác cảnh quan",
+   "id": "CA18870 - WHC - Hemel Hempstead - Kavling A termasuk pekerjaan lanskap",
+   "src": "en"
+  },
+  "TEST SET,ELECTRONIC": {
+   "ko": "전자식 시험 세트",
+   "en": "TEST SET,ELECTRONIC",
+   "es": "Equipo de prueba electrónico",
+   "fr": "Ensemble de test électronique",
+   "ar": "جهاز اختبار إلكتروني",
+   "vi": "Bộ thiết bị thử nghiệm điện tử",
+   "id": "Perangkat uji elektronik",
+   "src": "en"
+  },
+  "Construction work – Byggnation av avloppsreningsverk i Lindesberg kommun i partnering": {
+   "ko": "건설 공사 – 린데스베리 코뮌 하수처리장 건설(파트너링 방식)",
+   "en": "Construction work – Construction of a wastewater treatment plant in Lindesberg Municipality under partnering",
+   "es": "Obras de construcción – Construcción de una depuradora de aguas residuales en el municipio de Lindesberg en régimen de partnering",
+   "fr": "Travaux de construction – Construction d'une station d'épuration dans la commune de Lindesberg en partenariat",
+   "ar": "أعمال إنشاء – بناء محطة معالجة مياه الصرف الصحي في بلدية ليندسبيري بنظام الشراكة",
+   "vi": "Công trình xây dựng – Xây dựng nhà máy xử lý nước thải tại đô thị Lindesberg theo hình thức hợp tác (partnering)",
+   "id": "Pekerjaan konstruksi – Pembangunan instalasi pengolahan air limbah di Kotamadya Lindesberg dengan skema kemitraan",
+   "src": "sv",
+   "sv": "Construction work – Byggnation av avloppsreningsverk i Lindesberg kommun i partnering"
+  },
+  "RECRUTEMENT D'UN CABINET DE SURVEILLANCE DES TRAVAUX DE PROTECTION DE LA STEP BUTERERE ET TRAVAUX DE RESTAURATION DE LA RIVIERE GASENYI ( 2 ": {
+   "ko": "부테레레 하수처리장 보호 공사 및 가세니 강 복원 공사 감리업체 선정 ( 2 ",
+   "en": "Recruitment of a firm to supervise the protection works for the Buterere WWTP and the restoration works on the Gasenyi River ( 2 ",
+   "es": "Contratación de una empresa de supervisión de las obras de protección de la EDAR de Buterere y de restauración del río Gasenyi ( 2 ",
+   "fr": "RECRUTEMENT D'UN CABINET DE SURVEILLANCE DES TRAVAUX DE PROTECTION DE LA STEP BUTERERE ET TRAVAUX DE RESTAURATION DE LA RIVIERE GASENYI ( 2 ",
+   "ar": "توظيف مكتب للإشراف على أعمال حماية محطة معالجة مياه الصرف في بوتيريري وأعمال إعادة تأهيل نهر غاسيني ( 2 ",
+   "vi": "Tuyển chọn đơn vị giám sát thi công bảo vệ trạm xử lý nước thải Buterere và phục hồi sông Gasenyi ( 2 ",
+   "id": "Rekrutmen konsultan pengawas pekerjaan perlindungan IPAL Buterere dan pekerjaan restorasi Sungai Gasenyi ( 2 ",
+   "src": "fr"
+  },
+  "RECRUTEMENT D'UN CABINET DE SURVEILLANCE DES TRAVAUX DE RESTAURATION DES BASSINS VERSANTS AMONT NTAHANGWA ET GASENYI ( 2 lots)": {
+   "ko": "은타항와·가세니 상류 유역 복원 공사 감리업체 선정 (2개 분할)",
+   "en": "Recruitment of a firm to supervise the restoration works of the upstream Ntahangwa and Gasenyi watersheds (2 lots)",
+   "es": "Contratación de una empresa de supervisión de las obras de restauración de las cuencas altas de Ntahangwa y Gasenyi (2 lotes)",
+   "fr": "RECRUTEMENT D'UN CABINET DE SURVEILLANCE DES TRAVAUX DE RESTAURATION DES BASSINS VERSANTS AMONT NTAHANGWA ET GASENYI ( 2 lots)",
+   "ar": "توظيف مكتب للإشراف على أعمال إعادة تأهيل أحواض التصريف العليا لنتاهانغوا وغاسيني (حصتان)",
+   "vi": "Tuyển chọn đơn vị giám sát thi công phục hồi lưu vực thượng nguồn Ntahangwa và Gasenyi (2 gói)",
+   "id": "Rekrutmen konsultan pengawas pekerjaan restorasi daerah aliran sungai hulu Ntahangwa dan Gasenyi (2 lot)",
+   "src": "fr"
+  },
+  "47--HOSE ASSEMBLY,NONMETAL": {
+   "ko": "47--비금속 호스 어셈블리",
+   "en": "47--HOSE ASSEMBLY,NONMETAL",
+   "es": "47--Conjunto de manguera no metálica",
+   "fr": "47--Flexible assemblé non métallique",
+   "ar": "47--مجموعة خرطوم غير معدني",
+   "vi": "47--Cụm ống mềm phi kim loại",
+   "id": "47--Rakitan selang non-logam",
+   "src": "en"
+  },
+  "65--ELECTROSURGICAL APPARA": {
+   "ko": "65--전기수술 장비(원문 잘림)",
+   "en": "65--ELECTROSURGICAL APPARA",
+   "es": "65--Apara electroquirúrgico",
+   "fr": "65--Appare électrochirurgical",
+   "ar": "65--جهاز جراحة كهربائية (مقتطع)",
+   "vi": "65--Thiết bị phẫu thuật điện (bị cắt)",
+   "id": "65--Apara elektrobedah",
+   "src": "en"
+  },
+  "Acoustic Testing for the IM-272A/WDQ Air Particle Detector and isolation valves": {
+   "ko": "IM-272A/WDQ 공기 입자 검출기 및 차단 밸브 음향 시험",
+   "en": "Acoustic Testing for the IM-272A/WDQ Air Particle Detector and isolation valves",
+   "es": "Pruebas acústicas del detector de partículas en aire IM-272A/WDQ y válvulas de aislamiento",
+   "fr": "Essais acoustiques du détecteur de particules dans l'air IM-272A/WDQ et des vannes d'isolement",
+   "ar": "اختبار صوتي لكاشف جسيمات الهواء IM-272A/WDQ وصمامات العزل",
+   "vi": "Thử nghiệm âm học cho máy dò hạt không khí IM-272A/WDQ và van cách ly",
+   "id": "Pengujian akustik untuk detektor partikel udara IM-272A/WDQ dan katup isolasi",
+   "src": "en"
+  },
+  "65--SANITIZER,HAND": {
+   "ko": "65--손 소독제",
+   "en": "65--SANITIZER,HAND",
+   "es": "65--Desinfectante de manos",
+   "fr": "65--Désinfectant pour les mains",
+   "ar": "65--معقم اليدين",
+   "vi": "65--Dung dịch sát khuẩn tay",
+   "id": "65--Pembersih tangan (hand sanitizer)",
    "src": "en"
   }
  }
