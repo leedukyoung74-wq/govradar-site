@@ -40,6 +40,8 @@ jobs:
                   if root=='src' and ('/public/' in str(p) or '/cf/' in str(p) or '/data_branch/' in str(p)):continue
                   try:s=p.read_text('utf8')
                   except (UnicodeError,OverflowError):continue
+                  # publish.yml quotes the old prices only to forbid them; drop that exact guard, keep scanning the rest.
+                  if str(p)=='src/.github/workflows/publish.yml':s=s.replace("! grep -qE '19,800|198,000'",'')
                   a=list(legacy.finditer(s))
                   if not a:continue
                   groups=collections.Counter(m.group(0) for m in a)
