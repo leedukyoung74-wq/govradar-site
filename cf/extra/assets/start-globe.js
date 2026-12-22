@@ -9,10 +9,10 @@ function run(){
  .then(function(){return Promise.all([get('/map/countries.json'),get('/map/world.json'),document.fonts.ready])}).then(function(a){build(a[0],a[1])}).catch(function(){});
  function build(C,TOPO){
   const DATA={};for(const k in C)DATA[k]=[C[k].n.ko,C[k].to||0];
-  const css=document.createElement('style');css.textContent='.hero{position:relative;overflow:hidden}.hero h1,.hero p{word-break:keep-all}.hero>.w{position:relative;z-index:1;pointer-events:none}.hero>.w>*{pointer-events:auto}.st-globe{position:absolute;top:0;bottom:0;right:0}.st-globe.below{position:relative;display:block;width:100%;height:340px;margin-top:-20px}.st-globe canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}.st-globe img{position:absolute;right:28px;bottom:20px;width:64px;height:64px;pointer-events:none}.st-globe.below img{width:44px;height:44px;right:16px;bottom:10px}';
+  const css=document.createElement('style');css.textContent='.hero{position:relative;overflow:hidden;padding-top:0!important}.hero h1,.hero p{word-break:keep-all}.st-globe{position:relative;height:clamp(560px,calc(100vh - 112px),980px);display:flex;flex-direction:column;align-items:center;margin-bottom:24px}.st-globe .gl-logo{width:min(500px,74%,44vh);height:auto;margin-top:14px;flex:none;position:relative;z-index:1}.st-globe canvas{flex:1 1 0;height:0;min-height:0;width:100%;display:block;cursor:grab;touch-action:pan-y}.st-globe .gl-wmm{position:absolute;right:32px;bottom:12px;width:92px;height:92px;pointer-events:none}@media(max-width:700px){.st-globe{height:calc(100vw + 120px)}.st-globe .gl-logo{margin-top:16px}.st-globe .gl-wmm{width:52px;height:52px;right:12px;bottom:4px}}';
   document.head.appendChild(css);
-  const box=document.createElement('div');box.className='st-globe';box.innerHTML='<canvas role="img" aria-label="열린 입찰이 있는 나라를 금색으로 표시한 회전 지구본"></canvas><img src="/assets/wmm-logo-white.png" alt="World Making Members">';hero.appendChild(box);
-  const cv=box.firstChild,g=cv.getContext('2d');
+  const box=document.createElement('div');box.className='st-globe';box.innerHTML='<img class="gl-logo" src="/assets/logo-h-lg.webp" alt="GOV RADAR" width="900" height="301"><canvas role="img" aria-label="열린 입찰이 있는 나라를 금색으로 표시한 회전 지구본"></canvas><img class="gl-wmm" src="/assets/wmm-logo-white.png" alt="World Making Members">';hero.insertBefore(box,hero.firstChild);
+  const cv=box.querySelector('canvas'),g=cv.getContext('2d');
   const F=topojson.feature(TOPO,TOPO.objects.countries).features;
 F.forEach(f=>{const d=DATA[f.id];f.n=d?d[1]:0;f.ko=d?d[0]:'';f.c=d3.geoCentroid(f)});
 // a country made of far-apart pieces (US, FR) is pinned on its largest piece
@@ -21,22 +21,19 @@ const proj=d3.geoOrthographic().clipAngle(90),path=d3.geoPath(proj,g),grat=d3.ge
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let W,H,R,cx,cy,rot=[-28,-28],target=null,drag=null,idle=0,t0=0,sweep=-1.2;
   function size(){
-   // sit beside the headline when there is room, otherwise below the figures
-   let edge=0;hero.querySelectorAll('h1,p,.stats').forEach(function(e){const r=document.createRange();r.selectNodeContents(e);edge=Math.max(edge,r.getBoundingClientRect().right)});
-   const room=hero.getBoundingClientRect().right-edge-32;box.className='st-globe'+(room<360?' below':'');box.style.width=room<360?'':Math.min(room,780)+'px';
    const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;if(!W||!H)return;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);
    R=Math.min(W,H)*.40;cx=W/2;cy=H/2;proj.scale(R).translate([cx,cy]);draw()}
-  const fill=n=>!n?'#1c3360':n<5?'#6d5a33':n<12?'#a27f30':n<25?'#d6a22f':'#ffcb52';
+  const fill=n=>!n?'#2a4a78':n<5?'#776a52':n<12?'#a28a5a':n<25?'#c8a96a':'#efd595';
 function draw(){g.clearRect(0,0,W,H);proj.rotate(rot);
- g.strokeStyle='#7fa6ff22';g.lineWidth=1;[1.14,1.32,1.52].forEach(k=>{g.beginPath();g.arc(cx,cy,R*k,0,7);g.stroke()});
- for(let i=0;i<72;i++){const a=i*Math.PI/36,l=i%6?5:12;g.beginPath();g.moveTo(cx+Math.cos(a)*R*1.14,cy+Math.sin(a)*R*1.14);g.lineTo(cx+Math.cos(a)*(R*1.14+l),cy+Math.sin(a)*(R*1.14+l));g.stroke()}
- let gr=g.createRadialGradient(cx,cy,R*.95,cx,cy,R*1.22);gr.addColorStop(0,'#4d86ff55');gr.addColorStop(1,'#4d86ff00');g.fillStyle=gr;g.beginPath();g.arc(cx,cy,R*1.22,0,7);g.fill();
- gr=g.createRadialGradient(cx-R*.35,cy-R*.4,R*.1,cx,cy,R);gr.addColorStop(0,'#173061');gr.addColorStop(1,'#081228');g.fillStyle=gr;g.beginPath();path({type:'Sphere'});g.fill();
+ g.strokeStyle='#7fa6ff22';g.lineWidth=1;[1.08,1.16,1.23].forEach(k=>{g.beginPath();g.arc(cx,cy,R*k,0,7);g.stroke()});
+ for(let i=0;i<72;i++){const a=i*Math.PI/36,l=i%6?5:12;g.beginPath();g.moveTo(cx+Math.cos(a)*R*1.08,cy+Math.sin(a)*R*1.08);g.lineTo(cx+Math.cos(a)*(R*1.08+l),cy+Math.sin(a)*(R*1.08+l));g.stroke()}
+ let gr=g.createRadialGradient(cx,cy,R*.95,cx,cy,R*1.18);gr.addColorStop(0,'#4d86ff55');gr.addColorStop(1,'#4d86ff00');g.fillStyle=gr;g.beginPath();g.arc(cx,cy,R*1.18,0,7);g.fill();
+ gr=g.createRadialGradient(cx-R*.35,cy-R*.4,R*.1,cx,cy,R);gr.addColorStop(0,'#21477a');gr.addColorStop(1,'#0d2444');g.fillStyle=gr;g.beginPath();path({type:'Sphere'});g.fill();
  g.strokeStyle='#8fb0ff1c';g.beginPath();path(grat);g.stroke();
  g.lineWidth=.7;g.strokeStyle='#050d22';F.forEach(f=>{g.beginPath();path(f);g.fillStyle=fill(f.n);g.fill();g.stroke()});
  // radar beam and the countries it has just passed
- if(!still){const beam=g.createConicGradient(sweep-1.1,cx,cy);beam.addColorStop(0,'#ffcb5200');beam.addColorStop(.175,'#ffcb5238');beam.addColorStop(.176,'#ffcb5200');g.fillStyle=beam;g.beginPath();g.arc(cx,cy,R*1.52,0,7);g.fill();
-  g.strokeStyle='#ffe2a0';g.lineWidth=1.6;g.beginPath();g.moveTo(cx,cy);g.lineTo(cx+Math.cos(sweep)*R*1.52,cy+Math.sin(sweep)*R*1.52);g.stroke()}
+ if(!still){const beam=g.createConicGradient(sweep-1.1,cx,cy);beam.addColorStop(0,'#c8a96a00');beam.addColorStop(.175,'#c8a96a45');beam.addColorStop(.176,'#c8a96a00');g.fillStyle=beam;g.beginPath();g.arc(cx,cy,R*1.23,0,7);g.fill();
+  g.strokeStyle='#e9d3a0';g.lineWidth=1.6;g.beginPath();g.moveTo(cx,cy);g.lineTo(cx+Math.cos(sweep)*R*1.23,cy+Math.sin(sweep)*R*1.23);g.stroke()}
  const centre=[-rot[0],-rot[1]];
  F.forEach(f=>{if(!f.n||d3.geoDistance(f.c,centre)>1.5)return;const p=proj(f.c);let age=((sweep-Math.atan2(p[1]-cy,p[0]-cx))%6.2832+6.2832)%6.2832;if(still)age=9;
   const k=Math.max(0,1-age/2.2),r=1.6+Math.sqrt(f.n)*.45;
@@ -50,7 +47,7 @@ function draw(){g.clearRect(0,0,W,H);proj.rotate(rot);
 cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY,rot[0],rot[1]];target=null;cv.setPointerCapture(e.pointerId)});
 cv.addEventListener('pointermove',e=>{if(!drag)return;rot=[drag[2]+(e.clientX-drag[0])*.3,Math.max(-70,Math.min(70,drag[3]-(e.clientY-drag[1])*.3))];if(still)draw()});
 const up=()=>{drag=null;idle=performance.now()+2500};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
-  addEventListener('resize',size);size();
+  new ResizeObserver(size).observe(cv);size();
   if(!still)requestAnimationFrame(tick);
  }
 }
