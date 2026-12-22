@@ -12,4 +12,4 @@ function go(){css();fix(document.body);var q=[],tm=0;new MutationObserver(functi
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();
 })();
 
-;if(/^\/start\//.test(location.pathname)){var gs=document.createElement("script");gs.src="/assets/start-globe.js";(document.head||document.documentElement).appendChild(gs)}
+;if(/^\/start\//.test(location.pathname)){var gs=document.createElement("script");gs.src="/assets/start-globe.js?v=2";(document.head||document.documentElement).appendChild(gs)}
