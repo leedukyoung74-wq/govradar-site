@@ -69,7 +69,8 @@ jobs:
               if root=='live/public' and rows:
                   print('ERROR: superseded M1 KRW 19,800/198,000 still present in public HTML',flush=True); raise SystemExit(FOUND)
               if root=='src' and any(not row[0].startswith('src/tests/') for row in rows):
-                  print('ERROR: old M1 values are still embedded in production source, risking rebuild regression',flush=True); raise SystemExit(FOUND)          PY
+                  print('ERROR: old M1 values are still embedded in production source, risking rebuild regression',flush=True); raise SystemExit(FOUND)
+          PY
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
