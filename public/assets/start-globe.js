@@ -54,18 +54,23 @@ function draw(){if(!fit())return;g.clearRect(0,0,W,H);proj.rotate(rot);
   if(k){g.strokeStyle='rgba(255,236,180,'+k+')';g.lineWidth=1.4;g.beginPath();g.arc(p[0],p[1],r+(1-k)*22,0,7);g.stroke()}
   g.fillStyle=k>.2?'#fff':'#fff3d0';g.beginPath();g.arc(p[0],p[1],r*.6,0,7);g.fill()});
 }
-  function tick(t){if(!seen||t-t0<32){requestAnimationFrame(tick);return}const dt=Math.min(64,t-t0||32);t0=t;sweep=(sweep+dt*.0011)%6.2832;
+  // 화면 밖이거나 숨겨진 탭이면 다음 프레임을 예약하지 않는다. 다시 보이면 go()가 이어서 돌린다
+  let raf=0,seen=true;
+  function go(){if(!raf&&!still&&seen&&!document.hidden)raf=requestAnimationFrame(tick)}
+  function stop(){cancelAnimationFrame(raf);raf=0}
+  function tick(t){raf=0;if(t-t0<32){go();return}const dt=Math.min(64,t-t0||32);t0=t;sweep=(sweep+dt*.0011)%6.2832;
  if(target){const dx=((target[0]-rot[0]+540)%360)-180,dy=target[1]-rot[1];rot=[rot[0]+dx*.07,rot[1]+dy*.07];if(Math.abs(dx)+Math.abs(dy)<.3){target=null;idle=t+4000}}
  else if(!drag&&t>idle)rot[0]+=dt*.0035;
- draw();requestAnimationFrame(tick)}
+ draw();go()}
 cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY,rot[0],rot[1]];target=null;cv.setPointerCapture(e.pointerId)});
 cv.addEventListener('pointermove',e=>{if(!drag)return;rot=[drag[2]+(e.clientX-drag[0])*.3,Math.max(-70,Math.min(70,drag[3]-(e.clientY-drag[1])*.3))];if(still)draw()});
 const up=()=>{drag=null;idle=performance.now()+2500};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
-  let seen=true;new IntersectionObserver(e=>{seen=e[0].isIntersecting}).observe(cv);
+  new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;seen?go():stop()}).observe(cv);
   new ResizeObserver(size).observe(cv);size();
-  ['resize','pageshow','orientationchange'].forEach(e=>addEventListener(e,size));document.addEventListener('visibilitychange',size);
+  ['resize','pageshow','orientationchange'].forEach(e=>addEventListener(e,()=>{size();go()}));
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else{size();go()}});
   const poster=box.querySelector('.gl-poster');if(poster)poster.remove();
-  if(!still)requestAnimationFrame(tick);
+  go();
  }
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
