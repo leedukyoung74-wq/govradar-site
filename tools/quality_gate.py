@@ -11,6 +11,40 @@ def load(p):
     try: return json.load(open(p, encoding="utf8"))
     except Exception: return None
 
+def check_uk_terminal_history(new, old, items):
+    """Refuse publish or concurrent retry that loses an existing FTS hold."""
+    import feed_tenders as FT
+    if new is None and old is None:
+        return []
+    try:
+        if new is not None and not isinstance(new, dict):
+            raise ValueError("invalid new source status")
+        if old is not None and not isinstance(old, dict):
+            raise ValueError("invalid prior source status")
+        before = set(FT.uk_terminal_history((old or {}).get("UK Find a Tender", {}), []))
+        after = set(FT.uk_terminal_history((new or {}).get("UK Find a Tender", {}), []))
+    except ValueError:
+        return ["UK terminal hold history is malformed"]
+    problems = []
+    if not before.issubset(after):
+        problems.append("UK terminal hold history lost prior IDs; recollect from latest data base")
+    if any(x.get("source") == "UK Find a Tender" and x.get("sid") in after for x in items):
+        problems.append("UK terminal held notice reappeared in published tenders")
+    return problems
+
+
+def check_deadline_breakdown(record, total, label):
+    """Optional additive fields must reconcile with the existing snapshot count."""
+    if "deadline_breakdown" not in record:
+        return []
+    b = record["deadline_breakdown"]
+    if (not isinstance(b, dict) or set(b) != {"exact", "uncertain"}
+            or any(type(v) is not int or v < 0 for v in b.values())
+            or type(total) is not int or sum(b.values()) != total):
+        return [label + ": deadline certainty counts inconsistent"]
+    return []
+
+
 def check(new, old, now=None, require_country_summary=False):
     """new/old: dicts of feed name -> parsed JSON (old may be empty). Returns list of failure strings (empty = pass)."""
     import feed_tenders as FT
@@ -18,11 +52,17 @@ def check(new, old, now=None, require_country_summary=False):
     t = new.get("tenders.json")
     if not t or not isinstance(t.get("items"), list): return ["tenders.json missing or unreadable"]
     items = t["items"]; ot = (old.get("tenders.json") or {}).get("items") or []
+    bad.extend(check_uk_terminal_history(new.get("sources_status.json"), old.get("sources_status.json"), items))
     if len(items) < 100: bad.append(f"only {len(items)} notices (minimum 100)")
     if ot and len(items) < 0.6 * len(ot): bad.append(f"notices fell from {len(ot)} to {len(items)} (more than 40% drop)")
     oc = len({x.get("iso") for x in ot}); nc = len({x.get("iso") for x in items})
     if oc and nc < 0.7 * oc: bad.append(f"countries fell from {oc} to {nc} (more than 30% drop)")
     if t.get("count") != len(items): bad.append(f"count field {t.get('count')} != {len(items)} items")
+    if "eligible_count" in t or "omitted_by_publish_cap" in t:
+        eligible, omitted = t.get("eligible_count"), t.get("omitted_by_publish_cap")
+        if (type(eligible) is not int or type(omitted) is not int
+                or omitted < 0 or eligible != len(items) + omitted):
+            bad.append("tender selection counts inconsistent")
     inval = {}
     for x in items:
         why = FT.valid(x, now)
@@ -57,6 +97,7 @@ def check(new, old, now=None, require_country_summary=False):
     elif s is not None:
         expected = sum(DL.is_listed_open(x, now) and bool(x.get("iso")) for x in items)
         actual = s["t"].get("n")
+        bad.extend(check_deadline_breakdown(s["t"], actual, "country summary"))
         if actual != expected:
             bad.append(f"cty/_summary.json open-tender count {actual!r} != verified open tenders {expected}")
         expected_countries = len({x.get("iso") for x in items if x.get("iso") and DL.is_listed_open(x, now)})
@@ -90,7 +131,9 @@ def check(new, old, now=None, require_country_summary=False):
     if td is not None:
         n_ = (td.get("n") or {}) if isinstance(td, dict) else {}
         if not isinstance(td, dict) or "open" not in n_: bad.append("today.json unreadable")
-        elif tn := new.get("tenders.json"):
+        else:
+            bad.extend(check_deadline_breakdown(td, n_.get("open"), "home summary"))
+        if isinstance(td, dict) and (tn := new.get("tenders.json")):
             if n_.get("open", 0) > len(tn.get("items") or []): bad.append("today.json counts more open tenders than tenders.json")
     return bad
 
@@ -101,7 +144,7 @@ def published(path, d):
 
 if __name__ == "__main__":
     d = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "data_branch")
-    names = ["tenders.json", "awards.json", "pipeline.json", "cty/_summary.json"]
+    names = ["tenders.json", "awards.json", "pipeline.json", "cty/_summary.json", "sources_status.json"]
     new = {k: load(os.path.join(d, "feeds", k)) for k in names}
     old = {k: published(k, d) for k in names}
     if os.path.exists(os.path.join(d, "feeds", "today.json")): new["today.json"] = load(os.path.join(d, "feeds", "today.json"))

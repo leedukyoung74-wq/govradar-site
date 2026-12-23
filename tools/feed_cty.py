@@ -2,7 +2,7 @@
 Small files so each country page fetches only its own numbers."""
 import json, os, sys, datetime, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from deadline import is_listed_open as is_open
+from deadline import is_listed_open as is_open, deadline_breakdown
 from reporting_clock import reporting_day
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FEEDS = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "data_branch", "feeds")
@@ -17,9 +17,10 @@ def main():
     out = {}
     def slot(iso):
         return out.setdefault(iso, {"t": [], "p": [], "a": [], "v": []})
-    today = reporting_day().isoformat()
+    as_of = datetime.datetime.now(datetime.timezone.utc)
+    today = reporting_day(as_of).isoformat()
     for x in t.get("items", []):
-        if x.get("iso") and is_open(x): slot(x["iso"])["t"].append(x)   # real closing time (deadline_at), not just the date
+        if x.get("iso") and is_open(x, as_of): slot(x["iso"])["t"].append(x)   # real closing time (deadline_at), not just the date
     for x in p.get("items", []):
         if x.get("iso") and 0 < (x.get("usd") or 0) < CAP: slot(x["iso"])["p"].append(x)
     for x in a.get("items", []):
@@ -33,7 +34,7 @@ def main():
     for fname in os.listdir(d):
         if re.fullmatch(r"[A-Z]{2}\.json", fname) and os.path.isfile(os.path.join(d, fname)):
             slot(fname[:2])
-    now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
+    now = as_of.strftime("%Y-%m-%dT%H:%MZ")
     for iso, s in out.items():
         T = sorted(s["t"], key=lambda x: x.get("deadline_at") or x.get("deadline") or "9")
         P = sorted(s["p"], key=lambda x: -x["usd"])
@@ -45,7 +46,7 @@ def main():
         for x in A: by[x.get("wctry") or "?"] = by.get(x.get("wctry") or "?", 0) + 1
         kr = sum(1 for x in A if "korea" in (x.get("wctry") or "").lower())
         rec = {"updated": now,
-               "t": {"n": len(T), "items": [{k: x.get(k, "") for k in ("title", "buyer", "deadline", "deadline_at", "url", "pg", "source")} for x in T[:5]]},
+               "t": {"n": len(T), "deadline_breakdown": deadline_breakdown(T, as_of), "items": [{k: x.get(k, "") for k in ("title", "buyer", "deadline", "deadline_at", "url", "pg", "source")} for x in T[:5]]},
                "p": {"n": len(P), "usd": round(sum(x["usd"] for x in P)),
                      "items": [{"title": x["title"], "usd": x["usd"], "url": x["url"], "sec": x.get("wbsec", [])[:2]} for x in P[:6]]},
                "v": {"n": len(V), "usd": round(sum(x["usd"] for x in V)),
@@ -62,13 +63,13 @@ def main():
         except Exception: pass
     gaps.sort()
     A = a.get("items", []); P = [x for x in p.get("items", []) if 0 < (x.get("usd") or 0) < CAP]
-    T = [x for x in t.get("items", []) if is_open(x)]
+    T = [x for x in t.get("items", []) if x.get("iso") and is_open(x, as_of)]
     blips = {}
     for x in T:
         if x.get("iso"): blips[x["iso"]] = blips.get(x["iso"], 0) + 1
     dates = sorted(x.get("date") for x in A if x.get("date"))
     Vs = [x for x in v.get("items", []) if 0 < (x.get("usd") or 0) < CAP]
-    summ = {"updated": now, "t": {"n": len(T), "c": len(blips)}, "p": {"n": len(p.get("items", [])), "usd": round(sum(x["usd"] for x in P))},
+    summ = {"updated": now, "t": {"n": len(T), "c": len(blips), "deadline_breakdown": deadline_breakdown(T, as_of)}, "p": {"n": len(p.get("items", [])), "usd": round(sum(x["usd"] for x in P))},
             "v": {"n": len(v.get("items", [])), "usd": round(sum(x["usd"] for x in Vs))},
             "a": {"n": len(A), "kr": sum(1 for x in A if "korea" in (x.get("wctry") or "").lower()), "from": dates[0] if dates else "", "to": dates[-1] if dates else ""},
             "gap": gaps[len(gaps) // 2] if gaps else None, "blips": blips}

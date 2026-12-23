@@ -49,6 +49,7 @@ jobs:
         env:
           DAPA_KEY: "${{ secrets.DAPA_KEY }}"
           SAM_KEY: "${{ secrets.SAM_KEY }}"
+          WMM_SAM_REVIEW_SNAPSHOT: "${{ runner.temp }}/wmm-sam-review-snapshot.json"
           WMM_SOURCE_STATE_REPO: "${{ github.workspace }}/data_branch"
           WMM_SOURCE_RUN_COOLDOWN: "${{ runner.temp }}/wmm-wb-cooldown.json"
       - if: inputs.task == 'daily'
@@ -219,6 +220,7 @@ jobs:
             review-evidence/source-fallback-plan.json
             ${{ runner.temp }}/wmm-wb-cooldown.json
             ${{ runner.temp }}/wmm_optional_collectors.json
+            ${{ runner.temp }}/wmm-sam-review-snapshot.json
           if-no-files-found: ignore
           retention-days: 30
       - name: Fail closed if optional collectors failed or did not run

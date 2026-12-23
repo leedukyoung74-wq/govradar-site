@@ -289,7 +289,7 @@ def _ocds_item(S, r, url, minv_eur=1.2e6):
             "deadline": raw[:10], "deadline_at": raw, "url": url, "sid": str(r.get("ocid") or r.get("id") or ""), "source": S,
             "type": "Tender notice", "project": "", "pm": "", "pmn": str(t.get("procurementMethodDetails") or "")[:60],
             "pg": PG.get(t.get("mainProcurementCategory"), ""), "ma": "", "est": str(round(amt)) if amt else "", "cur": v.get("currency", ""),
-            "est_gross": gross_only}
+            "est_gross": gross_only, "release_date": str(r.get("date") or "")}
 
 def uk_backfill_shard(cutoff, *, pieces=4):
     """Choose one rotating slice of the 19-day historical UK update window.
@@ -309,6 +309,50 @@ def uk_backfill_shard(cutoff, *, pieces=4):
     return slot, start, end
 
 
+def uk_latest_eligible(rows, source="UK Find a Tender"):
+    """Select newest of observed eligible releases by aware publication time.
+
+    Conflicting duplicates without an unambiguous ordering are not eligible.
+    This does not establish current status of unobserved or filtered releases.
+    """
+    def published(row):
+        try:
+            v = datetime.datetime.fromisoformat(str(row.get("release_date") or "").replace("Z", "+00:00"))
+            return v.astimezone(datetime.timezone.utc) if v.tzinfo is not None else None
+        except (ValueError, TypeError, OverflowError):
+            return None
+    groups = {}
+    for row in rows:
+        if not row.get("sid"):
+            drop(source, "missing-ocid")
+            continue
+        groups.setdefault(row["sid"], []).append(row)
+    result = []
+    for group in groups.values():
+        unique = []
+        for row in group:
+            if row not in unique:
+                unique.append(row)
+        if len(unique) == 1:
+            result.append(unique[0])
+            for _ in group[1:]:
+                drop(source, "same-notice-update")
+            continue
+        dates = [published(row) for row in unique]
+        if any(d is None for d in dates):
+            drop(source, "release-order-unverified")
+            continue
+        latest = max(dates)
+        winners = [row for row, d in zip(unique, dates) if d == latest]
+        if len(winners) != 1:
+            drop(source, "release-order-conflict")
+            continue
+        result.append(winners[0])
+        for _ in group[1:]:
+            drop(source, "same-notice-update")
+    return result
+
+
 def uk():
     """Latest 48h first; rotate four historical 19-day shards without extra calls.
 
@@ -323,7 +367,24 @@ def uk():
     fmt = lambda d: d.strftime("%Y-%m-%dT%H:%M:%SZ")
     recent_url = endpoint + urllib.parse.urlencode({
         "limit": 100, "updatedFrom": fmt(recent_start), "updatedTo": fmt(cutoff)})
-    mk = lambda r: _ocds_item(S, r, f"https://www.find-tender.service.gov.uk/Notice/{r.get('id')}")
+    terminal = set()
+    def mk(r):
+        # Observe terminal events BEFORE eligibility filters discard them.
+        if not isinstance(r, dict):
+            drop(S, "malformed-release")
+            return None
+        sid = r.get("ocid")
+        tender = r.get("tender")
+        state = tender.get("status") if isinstance(tender, dict) else None
+        tags = r.get("tag")
+        if (isinstance(sid, str) and sid.strip() and
+                (state in ("cancelled", "unsuccessful", "complete", "withdrawn")
+                 or isinstance(tags, list) and "tenderCancellation" in tags)):
+            terminal.add(sid)
+            return None
+        if not isinstance(tender, dict):
+            return None
+        return _ocds_item(S, r, f"https://www.find-tender.service.gov.uk/Notice/{r.get('id')}")
 
     out = _ocds(S, recent_url, mk, max_pages=8, timeout=20, tries=2,
                 time_budget=70, min_interval=2)
@@ -355,13 +416,18 @@ def uk():
         if spare_pages > 0:
             out.extend(_ocds(S, older_url, mk, max_pages=spare_pages, timeout=20,
                              tries=1, time_budget=40, min_interval=2))
-    # The UK source releases can contain several updates for the same OCDS ID.
-    # Keep only the latest encountered release, without inventing a complete scan.
-    seen = {}
+    # The historical shard runs AFTER the recent window; arrival order is not
+    # publication order. Never let an older eligible release overwrite a newer one.
+    # Conservative hold: even a historical terminal event needs individual
+    # official review before reopening. Do not infer closure date or delete evidence.
+    st["observed_terminal_ids"] = sorted(terminal)
+    eligible = []
     for x in out:
-        if x["sid"] in seen: drop(S, "same-notice-update")
-        seen[x["sid"]] = x
-    res = sorted(seen.values(), key=lambda x: -float(x["est"] or 0))
+        if x.get("sid") in terminal:
+            drop(S, "terminal-event-hold")
+        else:
+            eligible.append(x)
+    res = sorted(uk_latest_eligible(eligible, S), key=lambda x: -float(x["est"] or 0))
     for _ in res[40:]: drop(S, "source-cap")
     return res[:40]
 
@@ -569,6 +635,58 @@ def dapa():
     if not out: stat(S)["notes"].append("no_verified_open_notice_in_bounded_pages")
     return out
 
+def sam_page_plan(total, day, per_page=1000):
+    """Anchor page zero plus at most two rotating pages; no extra requests.
+
+    This is sampling, not a cursor over a stable dataset. A changing result
+    set may shift rows between pages; never infer exhaustive US coverage.
+    """
+    if type(total) is not int or total < 0 or per_page < 1:
+        return [0]
+    page_count = (total + per_page - 1) // per_page
+    if page_count <= 3:
+        return list(range(max(1, page_count)))
+    tail = page_count - 1
+    start = (day.toordinal() * 2) % tail
+    return [0, 1 + start, 1 + (start + 1) % tail]
+
+
+def write_sam_review_snapshot(path, rows, *, checked_at, offsets, reported_total):
+    """Keep a bounded, redacted run artifact separate from public feeds.
+
+    Input rows are already normalized eligible search candidates. This is
+    observation evidence only, never an active catalogue or carry source.
+    """
+    import tempfile
+    evidence = []
+    for row in rows[:3000]:
+        url = urllib.parse.urlsplit(row.get("url", ""))
+        if (url.scheme != "https" or url.hostname not in ("sam.gov", "www.sam.gov")
+                or url.username or url.password):
+            continue
+        evidence.append({"sid": row["sid"], "title": row["title"],
+                         "buyer": row.get("buyer", ""), "deadline_at": row["deadline_at"],
+                         "url": urllib.parse.urlunsplit(("https", url.hostname, url.path, "", "")),
+                         "source": "SAM.gov (US)"})
+    payload = {"schema": "sam_review_snapshot_v1", "checked_at": checked_at,
+               "source": "SAM.gov (US)", "review_only": True,
+               "production_import": False, "open_verified": False,
+               "page_offsets": list(offsets), "reported_total": reported_total,
+               "count": len(evidence), "items": evidence}
+    parent = os.path.dirname(os.path.abspath(path))
+    tmp = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf8", dir=parent,
+                                         delete=False) as fp:
+            tmp = fp.name
+            json.dump(payload, fp, ensure_ascii=False)
+        os.replace(tmp, path)
+    finally:
+        if tmp is not None and os.path.exists(tmp):
+            os.unlink(tmp)
+    return len(evidence)
+
+
 def sam():
     """SAM.gov public solicitations: preserve official active state, posted/deadline filters,
     bounded pagination and explicitly report incomplete provider coverage.
@@ -591,8 +709,11 @@ def sam():
     collected = {}
     total = None
     scanned_pages = 0
-    for page in range(max_pages):
-        if total is not None and page * per_page >= total: break
+    page_plan = [0]
+    scanned_offsets = []
+    total_consistent = True
+    for page in page_plan:
+        if len(scanned_offsets) >= max_pages: break
         # SAM.gov offset is the zero-based PAGE INDEX, not an absolute row offset.
         q = dict(base, offset=page)
         try:
@@ -607,9 +728,24 @@ def sam():
         rows = result["opportunitiesData"]
         scanned_pages += 1
         stat(S)["raw"] += len(rows)
-        if total is None:
-            try: total = max(0, int(result.get("totalRecords", len(rows))))
-            except (TypeError, ValueError): total = len(rows)
+        scanned_offsets.append(page)
+        reported = result.get("totalRecords")
+        if isinstance(reported, str) and reported.isascii() and reported.isdigit():
+            reported = int(reported)
+        if type(reported) is not int or reported < 0:
+            total_consistent = False
+            stat(S)["notes"].append("sam_total_records_unverified")
+        elif page == 0:
+            total = reported
+            page_plan.extend(sam_page_plan(total, TODAY, per_page)[1:])
+        elif total != reported:
+            total_consistent = False
+            stat(S)["notes"].append("sam_total_records_changed_during_scan")
+        if type(reported) is int and reported >= 0:
+            expected = max(0, min(per_page, reported - page * per_page))
+            if len(rows) != expected:
+                total_consistent = False
+                stat(S)["notes"].append("sam_page_length_mismatch")
         for r in rows:
             # The response's 'active' field denotes official current state.
             # Unknown state must NOT be quietly advertised as active.
@@ -637,7 +773,6 @@ def sam():
                               "type": str(r.get("type") or "")[:40],
                               "project": "", "pm": "", "pmn": "",
                               "pg": "", "ma": "", "est": "", "cur": ""}
-        if len(rows) < per_page: break
     out = sorted(collected.values(), key=lambda r: (r["deadline"], r["sid"]))
     st = stat(S)
     st["upstream_total"] = total if total is not None else 0
@@ -647,7 +782,12 @@ def sam():
     st["search_window_days"] = 30
     st["closing_window_days"] = 180
     st["coverage"] = "BOUNDED_PAGES_NOT_ALL_US_NOTICES"
-    pagination_partial = total is None or total > st["raw"]
+    st["page_offsets_scanned"] = scanned_offsets
+    st["page_offsets_planned"] = page_plan
+    st["total_records_consistent"] = total_consistent
+    st["sampling_policy"] = "ANCHOR_ZERO_ROTATING_TWO"
+    pagination_partial = (not total_consistent or total is None
+                          or total > st["raw"] or len(scanned_offsets) < len(page_plan))
     st["coverage_partial"] = bool(pagination_partial or len(out) > cap)
     if pagination_partial:
         st["notes"].append("upstream_pagination_not_exhaustive; not an all-US count")
@@ -655,6 +795,19 @@ def sam():
         st["notes"].append("selection_cap_reached; eligible notices omitted")
     if len(out) > cap:
         for unused in out[cap:]: drop(S, "source-cap")
+    # Opt-in runner artifact, never a file under data_branch/feeds.
+    # Do not create an alternative collector or change the public 80-row cap.
+    review_path = os.environ.get("WMM_SAM_REVIEW_SNAPSHOT")
+    if review_path:
+        try:
+            st["review_snapshot_count"] = write_sam_review_snapshot(
+                review_path, out, checked_at=datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                offsets=scanned_offsets, reported_total=total)
+            st["review_snapshot_state"] = "WRITTEN_REVIEW_ONLY"
+        except (OSError, ValueError, TypeError, KeyError):
+            st["review_snapshot_state"] = "ERROR"
+            st["notes"].append("sam_review_snapshot_write_failed")
+            st["coverage_partial"] = True
     # Some official uiLink pages require SAM.gov login/role; this is not
     # evidence that an unauthenticated visitor can open the record.
     return out[:cap]

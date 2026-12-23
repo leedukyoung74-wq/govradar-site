@@ -48,6 +48,16 @@ def reconcile(data_root, now=None, rebuild=True):
         print("Deadline reconciliation: 0 newly closed notices; existing files unchanged")
         return 0
 
+    # The unpublished tail is unavailable here. Preserve the original
+    # selection-cap omission count as historical evidence, not a fresh count.
+    # Reduce the known eligible count by the number of published rows pruned.
+    if "eligible_count" in feed or "omitted_by_publish_cap" in feed:
+        eligible = feed.get("eligible_count")
+        omitted = feed.get("omitted_by_publish_cap")
+        if (type(eligible) is not int or type(omitted) is not int
+                or omitted < 0 or eligible != len(feed["items"]) + omitted):
+            raise ValueError("inconsistent tender selection counts")
+        feed["eligible_count"] = eligible - closed
     feed["items"] = kept
     feed["count"] = len(kept)
     # Deliberately keep feed['updated'] unchanged: pruning is not a source refresh.
