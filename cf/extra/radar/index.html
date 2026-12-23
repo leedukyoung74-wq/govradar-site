@@ -1,0 +1,87 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GOV RADAR · 지금 열린 정부 입찰</title><meta name="description" content="지구본에서 지금 열린 각국 정부 입찰을 한눈에 보고 나라별 정보로 이동합니다."><link rel="canonical" href="https://radar.wmm-hoa.com/radar/"><link rel="icon" type="image/png" href="/assets/gr-icon-32.png"><style>@font-face{font-family:Nx;font-weight:300;font-display:swap;src:url(/assets/fonts/NEXONLv1GothicOTFLight.woff) format('woff')}@font-face{font-family:Nx;font-weight:400;font-display:swap;src:url(/assets/fonts/NEXONLv1GothicOTF.woff) format('woff')}@font-face{font-family:Nx;font-weight:700;font-display:swap;src:url(/assets/fonts/NEXONLv1GothicOTFBold.woff) format('woff')}:root{color-scheme:dark;--bg:#050b18;--ink:#f4f7ff;--sub:#9fb0d0;--gold:#ffcb52}
+*{margin:0;padding:0;box-sizing:border-box}html,body{background:var(--bg);color:var(--ink);font-family:Nx,sans-serif;word-break:keep-all;overflow-x:hidden}
+.stage{position:relative;min-height:100vh;min-height:max(720px,100svh);overflow:hidden;background:radial-gradient(1100px 900px at 68% 52%,#122a55 0,#0a1530 42%,#050b18 78%)}
+#sky{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}#sky:active{cursor:grabbing}
+header{position:relative;z-index:2;display:flex;align-items:center;gap:34px;padding:28px 56px;font-size:16px;color:var(--sub);pointer-events:none}
+header strong{font-size:22px;color:var(--ink);margin-right:auto;letter-spacing:.04em;display:flex;align-items:center;gap:12px}
+header strong i{width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 6px #ffcb5226}
+.copy{position:relative;z-index:2;padding:4vh 56px 40px;max-width:560px;pointer-events:none}
+h1{font-size:clamp(34px,3.4vw,50px);font-weight:300;line-height:1.3}
+.num{display:block;font-size:clamp(92px,10.5vw,164px);font-weight:700;line-height:1.02;color:var(--gold);letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin:6px 0 2px}
+.num small{font-size:.28em;margin-left:8px;color:var(--ink)}
+.copy p{font-size:18px;font-weight:300;color:var(--sub);line-height:1.7;margin:18px 0 26px;max-width:430px}
+button{font:inherit;cursor:pointer;pointer-events:auto}
+.go{background:var(--gold);color:#140d00;border:0;border-radius:999px;font-weight:700;font-size:18px;padding:18px 34px}
+ol{list-style:none;margin-top:36px;max-width:360px;pointer-events:auto}
+ol .row{display:grid;grid-template-columns:1fr auto;gap:2px 16px;width:100%;background:none;border:0;color:var(--ink);text-align:left;padding:7px 0;font-size:16px}
+ol b{font-size:20px}ol span:last-child{grid-column:1/-1;height:3px;background:#ffffff14}ol span:last-child i{display:block;height:100%;background:var(--gold);width:var(--w)}
+ol .row:hover,ol .row:focus-visible{color:var(--gold);outline:none}
+button.go:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.hint{position:absolute;right:56px;bottom:26px;z-index:2;color:var(--sub);font-size:14px;pointer-events:none}
+@media(max-width:900px){header{padding:18px 16px}.copy{padding:4px 16px 24px}.num{font-size:88px}h1{font-size:30px}
+#sky{position:relative;display:block;height:112vw;max-height:540px;width:100%}.stage{min-height:0;display:flex;flex-direction:column}header{order:0}#sky{order:1;flex:none}.copy{order:2}.hint{display:none}ol{max-width:none}}
+header{padding-top:18px}header strong{gap:0}.radar{height:84px;width:auto;display:block}.org{height:56px;width:auto}.crest{margin-left:-14px}
+.copy{padding-top:2vh}
+@media(max-width:900px){header{gap:12px}.radar{height:60px}.org{height:44px}.crest{margin-left:0;height:40px}}
+
+.home{margin-right:auto;pointer-events:auto;text-decoration:none}a.nav{color:var(--sub);text-decoration:none;pointer-events:auto}a.nav:hover,a.nav:focus-visible{color:var(--gold)}a.go{display:inline-block;pointer-events:auto;text-decoration:none}
+ol a{display:grid;grid-template-columns:1fr auto;gap:2px 16px;color:var(--ink);text-decoration:none;padding:7px 0;font-size:16px}ol a:hover,ol a:focus-visible{color:var(--gold)}
+@media(max-width:900px){a.nav{display:none}}
+</style></head><body><main class="stage">
+<header><a class="home" href="/map/"><strong><img class="radar" src="/assets/logo-h.webp" alt="GOV RADAR"></strong></a><a class="nav" href="/map/">사업 기회</a><a class="nav" href="/hazards/">위험</a><a class="nav" href="/live/">상황판</a><a class="nav" href="/ko/pricing/">요금</a><a class="nav" href="/ko/">한국어</a><img class="org" src="/assets/wmm-logo-white.png" alt="World Making Members"></header>
+<div class="copy"><h1>지금 세계가<br>찾고 있는 일</h1><strong class="num"><span id="n" data-v="0">…</span><small>건</small></strong>
+<p><span id="nc">…</span>개 나라의 열린 정부 입찰을 레이더 하나로 봅니다. 나라를 고르고 우리 회사가 할 일을 담아 상담을 요청하세요.</p>
+<a class="go" href="/map/">입찰 찾아보기</a><ol id="rank"></ol></div>
+<canvas id="sky" role="img" aria-label="열린 입찰이 있는 나라를 금색으로 표시한 회전 지구본"></canvas>
+<div class="hint">지구본을 끌어서 돌려 보세요</div>
+</main>
+<script src="/map/d3.min.js"></script><script src="/map/topojson.min.js"></script><script>const get=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()});
+Promise.all([get('/map/countries.json'),get('/map/world.json'),get('/data/countries.json').catch(()=>[])]).then(([C,TOPO,S])=>{
+const DATA={};for(const k in C)DATA[k]=[C[k].n.ko,C[k].to||0];const SLUG={};S.forEach(x=>SLUG[x.iso]=x.slug);
+const cv=document.getElementById('sky'),g=cv.getContext('2d');
+const F=topojson.feature(TOPO,TOPO.objects.countries).features;
+F.forEach(f=>{const d=DATA[f.id];f.n=d?d[1]:0;f.ko=d?d[0]:'';f.c=d3.geoCentroid(f)});
+// a country made of far-apart pieces (US, FR) is pinned on its largest piece
+F.forEach(f=>{if(f.geometry.type==='MultiPolygon'){let best=null,a=0;f.geometry.coordinates.forEach(c=>{const p={type:'Polygon',coordinates:c},s=d3.geoArea(p);if(s>a){a=s;best=p}});f.c=d3.geoCentroid(best)}});
+const top5=F.filter(f=>f.n).sort((a,b)=>b.n-a.n).slice(0,5),max=top5[0].n;
+const proj=d3.geoOrthographic().clipAngle(90),path=d3.geoPath(proj,g),grat=d3.geoGraticule().step([20,20])();
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W,H,R,cx,cy,rot=[-28,-28],target=null,drag=null,idle=0,t0=0,sweep=-1.2;
+function size(){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);
+ const wide=innerWidth>900;R=wide?Math.min(H*.40,W*.27):Math.min(W*.42,H*.42);cx=wide?W*.67:W/2;cy=wide?H*.53:H/2;proj.scale(R).translate([cx,cy]);draw()}
+const fill=n=>!n?'#1c3360':n<5?'#6d5a33':n<12?'#a27f30':n<25?'#d6a22f':'#ffcb52';
+function draw(){g.clearRect(0,0,W,H);proj.rotate(rot);
+ g.strokeStyle='#7fa6ff22';g.lineWidth=1;[1.14,1.32,1.52].forEach(k=>{g.beginPath();g.arc(cx,cy,R*k,0,7);g.stroke()});
+ for(let i=0;i<72;i++){const a=i*Math.PI/36,l=i%6?5:12;g.beginPath();g.moveTo(cx+Math.cos(a)*R*1.14,cy+Math.sin(a)*R*1.14);g.lineTo(cx+Math.cos(a)*(R*1.14+l),cy+Math.sin(a)*(R*1.14+l));g.stroke()}
+ let gr=g.createRadialGradient(cx,cy,R*.95,cx,cy,R*1.22);gr.addColorStop(0,'#4d86ff55');gr.addColorStop(1,'#4d86ff00');g.fillStyle=gr;g.beginPath();g.arc(cx,cy,R*1.22,0,7);g.fill();
+ gr=g.createRadialGradient(cx-R*.35,cy-R*.4,R*.1,cx,cy,R);gr.addColorStop(0,'#173061');gr.addColorStop(1,'#081228');g.fillStyle=gr;g.beginPath();path({type:'Sphere'});g.fill();
+ g.strokeStyle='#8fb0ff1c';g.beginPath();path(grat);g.stroke();
+ g.lineWidth=.7;g.strokeStyle='#050d22';F.forEach(f=>{g.beginPath();path(f);g.fillStyle=fill(f.n);g.fill();g.stroke()});
+ // radar beam and the countries it has just passed
+ if(!still){const beam=g.createConicGradient(sweep-1.1,cx,cy);beam.addColorStop(0,'#ffcb5200');beam.addColorStop(.175,'#ffcb5238');beam.addColorStop(.176,'#ffcb5200');g.fillStyle=beam;g.beginPath();g.arc(cx,cy,R*1.52,0,7);g.fill();
+  g.strokeStyle='#ffe2a0';g.lineWidth=1.6;g.beginPath();g.moveTo(cx,cy);g.lineTo(cx+Math.cos(sweep)*R*1.52,cy+Math.sin(sweep)*R*1.52);g.stroke()}
+ const centre=[-rot[0],-rot[1]];
+ F.forEach(f=>{if(!f.n||d3.geoDistance(f.c,centre)>1.5)return;const p=proj(f.c);let age=((sweep-Math.atan2(p[1]-cy,p[0]-cx))%6.2832+6.2832)%6.2832;if(still)age=9;
+  const k=Math.max(0,1-age/2.2),r=1.6+Math.sqrt(f.n)*.45;
+  if(k){g.strokeStyle='rgba(255,236,180,'+k+')';g.lineWidth=1.4;g.beginPath();g.arc(p[0],p[1],r+(1-k)*22,0,7);g.stroke()}
+  g.fillStyle=k>.2?'#fff':'#fff3d0';g.beginPath();g.arc(p[0],p[1],r*.6,0,7);g.fill()});
+ // name tags for the leading countries that face the viewer, kept from overlapping
+ const used=[];top5.forEach(f=>{if(d3.geoDistance(f.c,centre)>1.25)return;const p=proj(f.c),right=p[0]>=cx,tx=p[0]+(right?34:-34);let ty=p[1]-30;
+  while(used.some(u=>Math.abs(u[0]-tx)<150&&Math.abs(u[1]-ty)<34))ty-=34;ty=Math.max(18,ty);used.push([tx,ty]);
+  g.font='700 16px Nx';const s=f.ko+'  '+f.n,w=g.measureText(s).width+24,x=Math.max(8,Math.min(W-w-8,right?tx:tx-w));
+  g.strokeStyle='#ffcb52';g.lineWidth=1;g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(right?x:x+w,ty);g.stroke();
+  g.fillStyle='#050b18e6';g.beginPath();g.roundRect(x,ty-15,w,30,15);g.fill();g.stroke();g.fillStyle='#fff';g.textBaseline='middle';g.fillText(s,x+12,ty+1)})}
+function tick(t){const dt=Math.min(50,t-t0||16);t0=t;sweep=(sweep+dt*.0011)%6.2832;
+ if(target){const dx=((target[0]-rot[0]+540)%360)-180,dy=target[1]-rot[1];rot=[rot[0]+dx*.07,rot[1]+dy*.07];if(Math.abs(dx)+Math.abs(dy)<.3){target=null;idle=t+4000}}
+ else if(!drag&&t>idle)rot[0]+=dt*.0045;
+ draw();requestAnimationFrame(tick)}
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY,rot[0],rot[1]];target=null;cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;rot=[drag[2]+(e.clientX-drag[0])*.3,Math.max(-70,Math.min(70,drag[3]-(e.clientY-drag[1])*.3))];if(still)draw()});
+const up=()=>{drag=null;idle=performance.now()+2500};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+const ol=document.getElementById('rank');top5.forEach(f=>{const li=document.createElement('li'),l=document.createElement('a');l.href=SLUG[f.id]?'/ko/'+SLUG[f.id]+'/':'/map/';
+ l.innerHTML='<span></span><b></b><span><i></i></span>';l.children[0].textContent=f.ko;l.children[1].textContent=f.n;l.querySelector('i').style.setProperty('--w',Math.round(f.n/max*100)+'%');
+ const turn=()=>{target=[-f.c[0],-Math.max(-40,Math.min(50,f.c[1]))];if(still){rot=target;target=null;draw()}};l.onpointerenter=turn;l.onfocus=turn;li.appendChild(l);ol.appendChild(li)});
+const num=document.getElementById('n'),goal=Object.values(DATA).reduce((s,v)=>s+v[1],0);document.getElementById('nc').textContent=Object.values(DATA).filter(v=>v[1]).length;num.textContent=goal.toLocaleString();
+if(!still){const s=performance.now();(function up(t){const k=Math.min(1,((t||s)-s)/1600);num.textContent=Math.round(goal*(1-Math.pow(1-k,3))).toLocaleString();if(k<1)requestAnimationFrame(up)})(s)}
+addEventListener('resize',size);document.fonts.ready.then(()=>{size();if(!still)requestAnimationFrame(tick)});
+}).catch(()=>{document.getElementById('n').textContent='—';document.getElementById('nc').textContent='—'});</script></body></html>
