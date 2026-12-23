@@ -30,9 +30,19 @@ def closes_at(deadline_at="", deadline=""):
     except (ValueError, OverflowError):
         return None, False
 
+# An explicit terminal official status vetoes a future date. Missing or
+# unfamiliar status remains unresolved, not an inferred cancellation.
+TERMINAL = frozenset({"cancelled","canceled","cancellation","withdrawn","closed",
+    "complete","completed","unsuccessful","awarded","active.awarded",
+    "active.qualification","active.auction","active.pre-qualification"})
+
+def terminal_status(x):
+    return isinstance(x.get("official_status"),str) and x["official_status"].strip().lower() in TERMINAL
+
 def state(x, now=None):
     """"open" (exact time ahead) | "date_only" (date without time, kept until the day ends at UTC-12) | "closed" | "unknown"."""
     now = now or dt.datetime.now(dt.timezone.utc)
+    if terminal_status(x): return "closed"
     c, timed = closes_at(x.get("deadline_at"), x.get("deadline"))
     if c is None: return "unknown"
     if now >= c: return "closed"
