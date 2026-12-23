@@ -1,0 +1,699 @@
+{
+  "schema": 1,
+  "status": "REFERENCE_CANDIDATES_NOT_ACTIVE_VERIFIERS",
+  "minimum_eligible_organizations": 50,
+  "network_review_interval_days": 3,
+  "existing_collectors_preserved": true,
+  "sources": [
+    {
+      "id": "world-bank",
+      "name": "World Bank",
+      "url": "https://data.worldbank.org/",
+      "domain": "economy",
+      "status": "CANDIDATE_PENDING_ENDPOINT_AND_REUSE_QA",
+      "independence": "CHECK_ORIGINAL_PUBLISHER_PER_CLAIM",
+      "automated_access": "NOT_APPROVED",
+      "reuse": "UNKNOWN",
+      "documentation_review": {
+        "url": "https://data.worldbank.org/products/tools",
+        "date": "2026-12-02",
+        "scope": "PUBLIC_DOCUMENTATION_ONLY_NOT_LIVE_COLLECTOR"
+      }
+    },
+    {
+      "id": "imf",
+      "name": "IMF",
+      "url": "https://data.imf.org/",
+      "domain": "economy",
+      "status": "CANDIDATE_PENDING_ENDPOINT_AND_REUSE_QA",
+      "independence": "CHECK_ORIGINAL_PUBLISHER_PER_CLAIM",
+      "automated_access": "NOT_APPROVED",
+      "reuse": "UNKNOWN",
+      "documentation_review": {
+        "url": "https://www.imf.org/en/Data",
+        "date": "2026-12-02",
+        "scope": "PUBLIC_DOCUMENTATION_ONLY_NOT_LIVE_COLLECTOR"
+      }
+    },
+    {
+      "id": "oecd",
+      "name": "OECD",
+      "url": "https://data-explorer.oecd.org/",
+      "domain": "economy",
+      "status": "CANDIDATE_PENDING_ENDPOINT_AND_REUSE_QA",
+      "independence": "CHECK_ORIGINAL_PUBLISHER_PER_CLAIM",
+      "automated_access": "NOT_APPROVED",
+      "reuse": "UNKNOWN"
+    },
+    {
+      "id": "bis",
+      "name": "BIS",
+      "url": "https://data.bis.org/",
+      "domain": "economy",
+      "status": "CANDIDATE_PENDING_ENDPOINT_AND_REUSE_QA",
+      "independence": "CHECK_ORIGINAL_PUBLISHER_PER_CLAIM",
+      "automated_access": "NOT_APPROVED",
+      "reuse": "UNKNOWN"
+    },
+    {
+      "id": "ecb",
+      "name": "ECB",
+      "url": "https://data.ecb.europa.eu/",
+      "domain": "economy",
+      "status": "CANDIDATE_PENDING_ENDPOINT_AND_REUSE_QA",
+      "independence": "CHECK_ORIGINAL_PUBLISHER_PER_CLAIM",
+      "automated_access": "NOT_APPROVED",
+      "reuse": "UNKNOWN"
+    },
+    {
+      "id": "eurostat",
+      "name": "Eurostat",
+      "url": "https://ec.europa.eu/eurostat/",
+      "domain": "economy",
+      "status": "CANDIDATE_PENDING_ENDPOINT_AND_REUSE_QA",
+      "independence": "CHECK_ORIGINAL_PUBLISHER_PER_CLAIM",
+      "automated_access": "NOT_APPROVED",
+      "reuse": "UNKNOWN"
+    },
+    {
+      "id": "ilo",
+      "name": "ILOSTAT",
+      "url": "https://ilostat.ilo.org/",
+      "domain": "economy",
+      "status": "CANDIDATE_PENDING_ENDPOINT_AND_REUSE_QA",
+      "independence": "CHECK_ORIGINAL_PUBLISHER_PER_CLAIM",
+      "automated_access": "NOT_APPROVED",
+      "reuse": "UNKNOWN"
+    },
+    {
+      "id": "fao",
+      "name": "FAOSTAT",
+      "url": "https://www.fao.org/faostat/",
+      "domain": "economy",
+      "status": "CANDIDATE_PENDING_ENDPOINT_AND_REUSE_QA",
+      "independence": "CHECK_ORIGINAL_PUBLISHER_PER_CLAIM",
+      "automated_access": "NOT_APPROVED",
+      "reuse": "UNKNOWN"
+    },
+    {
+      "id": "ted",
+      "name": "EU TED",
+      "url": "https://ted.europa.eu/",
+      "domain": "procurement",
+      "status": "CANDIDATE_PENDING_ENDPOINT_AND_REUSE_QA",
+      "independence": "CHECK_ORIGINAL_PUBLISHER_PER_CLAIM",
+      "automated_access": "NOT_APPROVED",
+      "reuse": "UNKNOWN",
+      "documentation_review": {
+        "url": "https://docs.ted.europa.eu/api/latest/search.html",
+        "date": "2026-12-02",
+        "scope": "PUBLIC_DOCUMENTATION_ONLY_NOT_LIVE_COLLECTOR"
+      }
+    },
+    {
+      "id": "sam",
+      "name": "SAM.gov",
+      "url": "https://sam.gov/",
+      "domain": "procurement",
+      "status": "CANDIDATE_PENDING_ENDPOINT_AND_REUSE_QA",
+      "independence": "CHECK_ORIGINAL_PUBLISHER_PER_CLAIM",
+      "automated_access": "NOT_APPROVED",
+      "reuse": "UNKNOWN"
+    },
+    {
+      "id": "uk-cabinet-office",
+      "name": "UK Find a Tender",
+      "url": "https://www.find-tender.service.gov.uk/",
+      "domain": "procurement",
+      "status": "CANDIDATE_PENDING_ENDPOINT_AND_REUSE_QA",
+      "independence": "CHECK_ORIGINAL_PUBLISHER_PER_CLAIM",
+      "automated_access": "NOT_APPROVED",
+      "reuse": "UNKNOWN"
+    },
+    {
+      "id": "koneps",
+      "name": "Korea PPS",
+      "url": "https://www.g2b.go.kr/",
+      "domain": "procurement",
+      "status": "CANDIDATE_PENDING_ENDPOINT_AND_REUSE_QA",
+      "independence": "CHECK_ORIGINAL_PUBLISHER_PER_CLAIM",
+      "automated_access": "NOT_APPROVED",
+      "reuse": "UNKNOWN"
+    },
+    {
+      "id": "adb",
+      "name": "ADB",
+      "url": "https://data.adb.org/",
+      "domain": "procurement",
+      "status": "CANDIDATE_PENDING_ENDPOINT_AND_REUSE_QA",
+      "independence": "CHECK_ORIGINAL_PUBLISHER_PER_CLAIM",
+      "automated_access": "NOT_APPROVED",
+      "reuse": "UNKNOWN",
+      "documentation_review": {
+        "url": "https://data.adb.org/dataset/operational-procurement-database",
+        "date": "2026-12-02",
+        "scope": "PUBLIC_DOCUMENTATION_ONLY_NOT_LIVE_COLLECTOR"
+      }
+    },
+    {
+      "id": "ebrd",
+      "name": "EBRD",
+      "url": "https://ecepp.ebrd.com/",
+      "domain": "procurement",
+      "status": "CANDIDATE_PENDING_ENDPOINT_AND_REUSE_QA",
+      "independence": "CHECK_ORIGINAL_PUBLISHER_PER_CLAIM",
+      "automated_access": "NOT_APPROVED",
+      "reuse": "UNKNOWN"
+    },
+    {
+      "id": "ungm",
+      "name": "UNGM",
+      "url": "https://www.ungm.org/",
+      "domain": "procurement",
+      "status": "CANDIDATE_PENDING_ENDPOINT_AND_REUSE_QA",
+      "independence": "CHECK_ORIGINAL_PUBLISHER_PER_CLAIM",
+      "automated_access": "NOT_APPROVED",
+      "reuse": "UNKNOWN",
+      "documentation_review": {
+        "url": "https://www.ungm.org/Shared/KnowledgeCenter/Pages/asr_data",
+        "date": "2026-12-02",
+        "scope": "PUBLIC_DOCUMENTATION_ONLY_NOT_LIVE_COLLECTOR"
+      }
+    },
+    {
+      "id": "ocp",
+      "name": "Open Contracting Partnership",
+      "url": "https://data.open-contracting.org/",
+      "domain": "procurement",
+      "status": "CANDIDATE_PENDING_ENDPOINT_AND_REUSE_QA",
+      "independence": "CHECK_ORIGINAL_PUBLISHER_PER_CLAIM",
+      "automated_access": "NOT_APPROVED",
+      "reuse": "UNKNOWN",
+      "documentation_review": {
+        "url": "https://data.open-contracting.org/",
+        "date": "2026-12-02",
+        "scope": "PUBLIC_DOCUMENTATION_ONLY_NOT_LIVE_COLLECTOR"
+      }
+    },
+    {
+      "id": "wto",
+      "name": "WTO",
+      "url": "https://data.wto.org/",
+      "domain": "trade",
+      "status": "CANDIDATE_PENDING_ENDPOINT_AND_REUSE_QA",
+      "independence": "CHECK_ORIGINAL_PUBLISHER_PER_CLAIM",
+      "automated_access": "NOT_APPROVED",
+      "reuse": "UNKNOWN"
+    },
+    {
+      "id": "unctad",
+      "name": "UN Trade and Development",
+      "url": "https://unctadstat.unctad.org/",
+      "domain": "trade",
+      "status": "CANDIDATE_PENDING_ENDPOINT_AND_REUSE_QA",
+      "independence": "CHECK_ORIGINAL_PUBLISHER_PER_CLAIM",
+      "automated_access": "NOT_APPROVED",
+      "reuse": "UNKNOWN"
+    },
+    {
+      "id": "un-comtrade",
+      "name": "UN Statistics Comtrade",
+      "url": "https://comtradeplus.un.org/",
+      "domain": "trade",
+      "status": "CANDIDATE_PENDING_ENDPOINT_AND_REUSE_QA",
+      "independence": "CHECK_ORIGINAL_PUBLISHER_PER_CLAIM",
+      "automated_access": "NOT_APPROVED",
+      "reuse": "UNKNOWN"
+    },
+    {
+      "id": "itc",
+      "name": "International Trade Centre",
+      "url": "https://www.intracen.org/",
+      "domain": "trade",
+      "status": "CANDIDATE_PENDING_ENDPOINT_AND_REUSE_QA",
+      "independence": "CHECK_ORIGINAL_PUBLISHER_PER_CLAIM",
+      "automated_access": "NOT_APPROVED",
+      "reuse": "UNKNOWN"
+    },
+    {
+      "id": "wco",
+      "name": "World Customs Organization",
+      "url": "https://www.wcoomd.org/",
+      "domain": "trade",
+      "status": "CANDIDATE_PENDING_ENDPOINT_AND_REUSE_QA",
+      "independence": "CHECK_ORIGINAL_PUBLISHER_PER_CLAIM",
+      "automated_access": "NOT_APPROVED",
+      "reuse": "UNKNOWN"
+    },
+    {
+      "id": "kotra",
+      "name": "KOTRA",
+      "url": "https://www.kotra.or.kr/",
+      "domain": "trade",
+      "status": "CANDIDATE_PENDING_ENDPOINT_AND_REUSE_QA",
+      "independence": "CHECK_ORIGINAL_PUBLISHER_PER_CLAIM",
+      "automated_access": "NOT_APPROVED",
+      "reuse": "UNKNOWN"
+    },
+    {
+      "id": "us-ita",
+      "name": "US International Trade Administration",
+      "url": "https://www.trade.gov/",
+      "domain": "trade",
+      "status": "CANDIDATE_PENDING_ENDPOINT_AND_REUSE_QA",
+      "independence": "CHECK_ORIGINAL_PUBLISHER_PER_CLAIM",
+      "automated_access": "NOT_APPROVED",
+      "reuse": "UNKNOWN"
+    },
+    {
+      "id": "japan-jetro",
+      "name": "JETRO",
+      "url": "https://www.jetro.go.jp/",
+      "domain": "trade",
+      "status": "CANDIDATE_PENDING_ENDPOINT_AND_REUSE_QA",
+      "independence": "CHECK_ORIGINAL_PUBLISHER_PER_CLAIM",
+      "automated_access": "NOT_APPROVED",
+      "reuse": "UNKNOWN"
+    },
+    {
+      "id": "usgs",
+      "name": "USGS",
+      "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/",
+      "domain": "hazards",
+      "status": "CANDIDATE_PENDING_ENDPOINT_AND_REUSE_QA",
+      "independence": "CHECK_ORIGINAL_PUBLISHER_PER_CLAIM",
+      "automated_access": "NOT_APPROVED",
+      "reuse": "UNKNOWN",
+      "documentation_review": {
+        "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/",
+        "date": "2026-12-02",
+        "scope": "PUBLIC_DOCUMENTATION_ONLY_NOT_LIVE_COLLECTOR"
+      }
+    },
+    {
+      "id": "gdacs",
+      "name": "GDACS",
+      "url": "https://www.gdacs.org/alerts/",
+      "domain": "hazards",
+      "status": "CANDIDATE_PENDING_ENDPOINT_AND_REUSE_QA",
+      "independence": "CHECK_ORIGINAL_PUBLISHER_PER_CLAIM",
+      "automated_access": "NOT_APPROVED",
+      "reuse": "UNKNOWN",
+      "documentation_review": {
+        "url": "https://www.gdacs.org/alerts/",
+        "date": "2026-12-02",
+        "scope": "PUBLIC_DOCUMENTATION_ONLY_NOT_LIVE_COLLECTOR"
+      }
+    },
+    {
+      "id": "nasa",
+      "name": "NASA EONET",
+      "url": "https://eonet.gsfc.nasa.gov/",
+      "domain": "hazards",
+      "status": "CANDIDATE_PENDING_ENDPOINT_AND_REUSE_QA",
+      "independence": "CHECK_ORIGINAL_PUBLISHER_PER_CLAIM",
+      "automated_access": "NOT_APPROVED",
+      "reuse": "UNKNOWN"
+    },
+    {
+      "id": "noaa",
+      "name": "NOAA NWS",
+      "url": "https://www.weather.gov/",
+      "domain": "hazards",
+      "status": "CANDIDATE_PENDING_ENDPOINT_AND_REUSE_QA",
+      "independence": "CHECK_ORIGINAL_PUBLISHER_PER_CLAIM",
+      "automated_access": "NOT_APPROVED",
+      "reuse": "UNKNOWN"
+    },
+    {
+      "id": "wmo",
+      "name": "WMO",
+      "url": "https://wmo.int/",
+      "domain": "hazards",
+      "status": "CANDIDATE_PENDING_ENDPOINT_AND_REUSE_QA",
+      "independence": "CHECK_ORIGINAL_PUBLISHER_PER_CLAIM",
+      "automated_access": "NOT_APPROVED",
+      "reuse": "UNKNOWN"
+    },
+    {
+      "id": "emsc",
+      "name": "EMSC",
+      "url": "https://www.emsc-csem.org/",
+      "domain": "hazards",
+      "status": "CANDIDATE_PENDING_ENDPOINT_AND_REUSE_QA",
+      "independence": "CHECK_ORIGINAL_PUBLISHER_PER_CLAIM",
+      "automated_access": "NOT_APPROVED",
+      "reuse": "UNKNOWN"
+    },
+    {
+      "id": "ocha",
+      "name": "ReliefWeb",
+      "url": "https://reliefweb.int/",
+      "domain": "hazards",
+      "status": "CANDIDATE_PENDING_ENDPOINT_AND_REUSE_QA",
+      "independence": "CHECK_ORIGINAL_PUBLISHER_PER_CLAIM",
+      "automated_access": "NOT_APPROVED",
+      "reuse": "UNKNOWN"
+    },
+    {
+      "id": "cred",
+      "name": "EM-DAT",
+      "url": "https://www.emdat.be/",
+      "domain": "hazards",
+      "status": "CANDIDATE_PENDING_ENDPOINT_AND_REUSE_QA",
+      "independence": "CHECK_ORIGINAL_PUBLISHER_PER_CLAIM",
+      "automated_access": "NOT_APPROVED",
+      "reuse": "UNKNOWN"
+    },
+    {
+      "id": "who",
+      "name": "WHO",
+      "url": "https://www.who.int/emergencies/disease-outbreak-news/",
+      "domain": "health_environment",
+      "status": "CANDIDATE_PENDING_ENDPOINT_AND_REUSE_QA",
+      "independence": "CHECK_ORIGINAL_PUBLISHER_PER_CLAIM",
+      "automated_access": "NOT_APPROVED",
+      "reuse": "UNKNOWN",
+      "documentation_review": {
+        "url": "https://www.who.int/emergencies/disease-outbreak-news/",
+        "date": "2026-12-02",
+        "scope": "PUBLIC_DOCUMENTATION_ONLY_NOT_LIVE_COLLECTOR"
+      }
+    },
+    {
+      "id": "ecdc",
+      "name": "ECDC",
+      "url": "https://www.ecdc.europa.eu/",
+      "domain": "health_environment",
+      "status": "CANDIDATE_PENDING_ENDPOINT_AND_REUSE_QA",
+      "independence": "CHECK_ORIGINAL_PUBLISHER_PER_CLAIM",
+      "automated_access": "NOT_APPROVED",
+      "reuse": "UNKNOWN"
+    },
+    {
+      "id": "cdc",
+      "name": "US CDC",
+      "url": "https://www.cdc.gov/",
+      "domain": "health_environment",
+      "status": "CANDIDATE_PENDING_ENDPOINT_AND_REUSE_QA",
+      "independence": "CHECK_ORIGINAL_PUBLISHER_PER_CLAIM",
+      "automated_access": "NOT_APPROVED",
+      "reuse": "UNKNOWN"
+    },
+    {
+      "id": "woah",
+      "name": "WOAH",
+      "url": "https://www.woah.org/",
+      "domain": "health_environment",
+      "status": "CANDIDATE_PENDING_ENDPOINT_AND_REUSE_QA",
+      "independence": "CHECK_ORIGINAL_PUBLISHER_PER_CLAIM",
+      "automated_access": "NOT_APPROVED",
+      "reuse": "UNKNOWN"
+    },
+    {
+      "id": "unep",
+      "name": "UNEP",
+      "url": "https://www.unep.org/",
+      "domain": "health_environment",
+      "status": "CANDIDATE_PENDING_ENDPOINT_AND_REUSE_QA",
+      "independence": "CHECK_ORIGINAL_PUBLISHER_PER_CLAIM",
+      "automated_access": "NOT_APPROVED",
+      "reuse": "UNKNOWN"
+    },
+    {
+      "id": "iea",
+      "name": "IEA",
+      "url": "https://www.iea.org/data-and-statistics",
+      "domain": "health_environment",
+      "status": "CANDIDATE_PENDING_ENDPOINT_AND_REUSE_QA",
+      "independence": "CHECK_ORIGINAL_PUBLISHER_PER_CLAIM",
+      "automated_access": "NOT_APPROVED",
+      "reuse": "UNKNOWN"
+    },
+    {
+      "id": "irena",
+      "name": "IRENA",
+      "url": "https://www.irena.org/",
+      "domain": "health_environment",
+      "status": "CANDIDATE_PENDING_ENDPOINT_AND_REUSE_QA",
+      "independence": "CHECK_ORIGINAL_PUBLISHER_PER_CLAIM",
+      "automated_access": "NOT_APPROVED",
+      "reuse": "UNKNOWN"
+    },
+    {
+      "id": "ecmwf",
+      "name": "ECMWF",
+      "url": "https://www.ecmwf.int/",
+      "domain": "health_environment",
+      "status": "CANDIDATE_PENDING_ENDPOINT_AND_REUSE_QA",
+      "independence": "CHECK_ORIGINAL_PUBLISHER_PER_CLAIM",
+      "automated_access": "NOT_APPROVED",
+      "reuse": "UNKNOWN"
+    },
+    {
+      "id": "cisa",
+      "name": "CISA",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "domain": "cyber",
+      "status": "CANDIDATE_PENDING_ENDPOINT_AND_REUSE_QA",
+      "independence": "CHECK_ORIGINAL_PUBLISHER_PER_CLAIM",
+      "automated_access": "NOT_APPROVED",
+      "reuse": "UNKNOWN"
+    },
+    {
+      "id": "nist",
+      "name": "NIST NVD",
+      "url": "https://nvd.nist.gov/",
+      "domain": "cyber",
+      "status": "CANDIDATE_PENDING_ENDPOINT_AND_REUSE_QA",
+      "independence": "CHECK_ORIGINAL_PUBLISHER_PER_CLAIM",
+      "automated_access": "NOT_APPROVED",
+      "reuse": "UNKNOWN",
+      "documentation_review": {
+        "url": "https://nvd.nist.gov/",
+        "date": "2026-12-02",
+        "scope": "PUBLIC_DOCUMENTATION_ONLY_NOT_LIVE_COLLECTOR"
+      }
+    },
+    {
+      "id": "enisa",
+      "name": "ENISA",
+      "url": "https://www.enisa.europa.eu/",
+      "domain": "cyber",
+      "status": "CANDIDATE_PENDING_ENDPOINT_AND_REUSE_QA",
+      "independence": "CHECK_ORIGINAL_PUBLISHER_PER_CLAIM",
+      "automated_access": "NOT_APPROVED",
+      "reuse": "UNKNOWN"
+    },
+    {
+      "id": "uk-ncsc",
+      "name": "UK NCSC",
+      "url": "https://www.ncsc.gov.uk/",
+      "domain": "cyber",
+      "status": "CANDIDATE_PENDING_ENDPOINT_AND_REUSE_QA",
+      "independence": "CHECK_ORIGINAL_PUBLISHER_PER_CLAIM",
+      "automated_access": "NOT_APPROVED",
+      "reuse": "UNKNOWN"
+    },
+    {
+      "id": "kisa",
+      "name": "KISA KrCERT",
+      "url": "https://www.boho.or.kr/",
+      "domain": "cyber",
+      "status": "CANDIDATE_PENDING_ENDPOINT_AND_REUSE_QA",
+      "independence": "CHECK_ORIGINAL_PUBLISHER_PER_CLAIM",
+      "automated_access": "NOT_APPROVED",
+      "reuse": "UNKNOWN"
+    },
+    {
+      "id": "jpcert",
+      "name": "JPCERT/CC",
+      "url": "https://www.jpcert.or.jp/",
+      "domain": "cyber",
+      "status": "CANDIDATE_PENDING_ENDPOINT_AND_REUSE_QA",
+      "independence": "CHECK_ORIGINAL_PUBLISHER_PER_CLAIM",
+      "automated_access": "NOT_APPROVED",
+      "reuse": "UNKNOWN"
+    },
+    {
+      "id": "asd",
+      "name": "Australian Cyber Security Centre",
+      "url": "https://www.cyber.gov.au/",
+      "domain": "cyber",
+      "status": "CANDIDATE_PENDING_ENDPOINT_AND_REUSE_QA",
+      "independence": "CHECK_ORIGINAL_PUBLISHER_PER_CLAIM",
+      "automated_access": "NOT_APPROVED",
+      "reuse": "UNKNOWN"
+    },
+    {
+      "id": "first",
+      "name": "FIRST",
+      "url": "https://www.first.org/",
+      "domain": "cyber",
+      "status": "CANDIDATE_PENDING_ENDPOINT_AND_REUSE_QA",
+      "independence": "CHECK_ORIGINAL_PUBLISHER_PER_CLAIM",
+      "automated_access": "NOT_APPROVED",
+      "reuse": "UNKNOWN"
+    },
+    {
+      "id": "un",
+      "name": "United Nations",
+      "url": "https://www.un.org/",
+      "domain": "government_law",
+      "status": "CANDIDATE_PENDING_ENDPOINT_AND_REUSE_QA",
+      "independence": "CHECK_ORIGINAL_PUBLISHER_PER_CLAIM",
+      "automated_access": "NOT_APPROVED",
+      "reuse": "UNKNOWN"
+    },
+    {
+      "id": "un-desa",
+      "name": "UN DESA Statistics",
+      "url": "https://unstats.un.org/",
+      "domain": "government_law",
+      "status": "CANDIDATE_PENDING_ENDPOINT_AND_REUSE_QA",
+      "independence": "CHECK_ORIGINAL_PUBLISHER_PER_CLAIM",
+      "automated_access": "NOT_APPROVED",
+      "reuse": "UNKNOWN"
+    },
+    {
+      "id": "ipu",
+      "name": "Inter-Parliamentary Union",
+      "url": "https://data.ipu.org/",
+      "domain": "government_law",
+      "status": "CANDIDATE_PENDING_ENDPOINT_AND_REUSE_QA",
+      "independence": "CHECK_ORIGINAL_PUBLISHER_PER_CLAIM",
+      "automated_access": "NOT_APPROVED",
+      "reuse": "UNKNOWN"
+    },
+    {
+      "id": "wipo",
+      "name": "WIPO Lex",
+      "url": "https://www.wipo.int/wipolex/",
+      "domain": "government_law",
+      "status": "CANDIDATE_PENDING_ENDPOINT_AND_REUSE_QA",
+      "independence": "CHECK_ORIGINAL_PUBLISHER_PER_CLAIM",
+      "automated_access": "NOT_APPROVED",
+      "reuse": "UNKNOWN"
+    },
+    {
+      "id": "eur-lex",
+      "name": "EUR-Lex",
+      "url": "https://eur-lex.europa.eu/",
+      "domain": "government_law",
+      "status": "CANDIDATE_PENDING_ENDPOINT_AND_REUSE_QA",
+      "independence": "CHECK_ORIGINAL_PUBLISHER_PER_CLAIM",
+      "automated_access": "NOT_APPROVED",
+      "reuse": "UNKNOWN"
+    },
+    {
+      "id": "korea-law",
+      "name": "Korean legislation",
+      "url": "https://www.law.go.kr/",
+      "domain": "government_law",
+      "status": "CANDIDATE_PENDING_ENDPOINT_AND_REUSE_QA",
+      "independence": "CHECK_ORIGINAL_PUBLISHER_PER_CLAIM",
+      "automated_access": "NOT_APPROVED",
+      "reuse": "UNKNOWN"
+    },
+    {
+      "id": "uk-legislation",
+      "name": "UK legislation",
+      "url": "https://www.legislation.gov.uk/",
+      "domain": "government_law",
+      "status": "CANDIDATE_PENDING_ENDPOINT_AND_REUSE_QA",
+      "independence": "CHECK_ORIGINAL_PUBLISHER_PER_CLAIM",
+      "automated_access": "NOT_APPROVED",
+      "reuse": "UNKNOWN"
+    },
+    {
+      "id": "us-federal-register",
+      "name": "US Federal Register",
+      "url": "https://www.federalregister.gov/",
+      "domain": "government_law",
+      "status": "CANDIDATE_PENDING_ENDPOINT_AND_REUSE_QA",
+      "independence": "CHECK_ORIGINAL_PUBLISHER_PER_CLAIM",
+      "automated_access": "NOT_APPROVED",
+      "reuse": "UNKNOWN"
+    },
+    {
+      "id": "undp",
+      "name": "UNDP",
+      "url": "https://www.undp.org/",
+      "domain": "development_sanctions",
+      "status": "CANDIDATE_PENDING_ENDPOINT_AND_REUSE_QA",
+      "independence": "CHECK_ORIGINAL_PUBLISHER_PER_CLAIM",
+      "automated_access": "NOT_APPROVED",
+      "reuse": "UNKNOWN"
+    },
+    {
+      "id": "unido",
+      "name": "UNIDO",
+      "url": "https://www.unido.org/",
+      "domain": "development_sanctions",
+      "status": "CANDIDATE_PENDING_ENDPOINT_AND_REUSE_QA",
+      "independence": "CHECK_ORIGINAL_PUBLISHER_PER_CLAIM",
+      "automated_access": "NOT_APPROVED",
+      "reuse": "UNKNOWN"
+    },
+    {
+      "id": "afdb",
+      "name": "African Development Bank",
+      "url": "https://www.afdb.org/",
+      "domain": "development_sanctions",
+      "status": "CANDIDATE_PENDING_ENDPOINT_AND_REUSE_QA",
+      "independence": "CHECK_ORIGINAL_PUBLISHER_PER_CLAIM",
+      "automated_access": "NOT_APPROVED",
+      "reuse": "UNKNOWN"
+    },
+    {
+      "id": "idb",
+      "name": "Inter-American Development Bank",
+      "url": "https://www.iadb.org/",
+      "domain": "development_sanctions",
+      "status": "CANDIDATE_PENDING_ENDPOINT_AND_REUSE_QA",
+      "independence": "CHECK_ORIGINAL_PUBLISHER_PER_CLAIM",
+      "automated_access": "NOT_APPROVED",
+      "reuse": "UNKNOWN"
+    },
+    {
+      "id": "aiib",
+      "name": "AIIB",
+      "url": "https://www.aiib.org/",
+      "domain": "development_sanctions",
+      "status": "CANDIDATE_PENDING_ENDPOINT_AND_REUSE_QA",
+      "independence": "CHECK_ORIGINAL_PUBLISHER_PER_CLAIM",
+      "automated_access": "NOT_APPROVED",
+      "reuse": "UNKNOWN"
+    },
+    {
+      "id": "ofac",
+      "name": "US Treasury OFAC",
+      "url": "https://ofac.treasury.gov/",
+      "domain": "development_sanctions",
+      "status": "CANDIDATE_PENDING_ENDPOINT_AND_REUSE_QA",
+      "independence": "CHECK_ORIGINAL_PUBLISHER_PER_CLAIM",
+      "automated_access": "NOT_APPROVED",
+      "reuse": "UNKNOWN"
+    },
+    {
+      "id": "fatf",
+      "name": "FATF",
+      "url": "https://www.fatf-gafi.org/",
+      "domain": "development_sanctions",
+      "status": "CANDIDATE_PENDING_ENDPOINT_AND_REUSE_QA",
+      "independence": "CHECK_ORIGINAL_PUBLISHER_PER_CLAIM",
+      "automated_access": "NOT_APPROVED",
+      "reuse": "UNKNOWN"
+    },
+    {
+      "id": "unhcr",
+      "name": "UNHCR",
+      "url": "https://www.unhcr.org/",
+      "domain": "development_sanctions",
+      "status": "CANDIDATE_PENDING_ENDPOINT_AND_REUSE_QA",
+      "independence": "CHECK_ORIGINAL_PUBLISHER_PER_CLAIM",
+      "automated_access": "NOT_APPROVED",
+      "reuse": "UNKNOWN"
+    }
+  ]
+}
