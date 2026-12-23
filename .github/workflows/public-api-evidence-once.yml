@@ -1,0 +1,19 @@
+name: Public procurement API evidence (ONE SHOT, NO PUBLISH)
+on:
+  pull_request:
+    types: [opened]
+    paths:
+      - 'tools/public_api_evidence_once.py'
+permissions:
+  contents: read
+jobs:
+  public-evidence:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'qa/public-api-evidence-once-20261217'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Structural evidence only (max three requests, no credentials)
+        run: python3 tools/public_api_evidence_once.py
