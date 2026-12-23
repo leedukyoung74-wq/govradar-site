@@ -1,18 +1,45 @@
 {
  "v": 1,
- "updated": "2026-12-20T10:00+09:00",
+ "updated": "2026-12-23T10:30+09:00",
  "checked": "2026-12-23T00:52",
- "summary_ko": "지금 진행 중인 큰 무력충돌은 미국·이스라엘–이란 전쟁(2026년 2월 28일 시작)과 러시아–우크라이나 전쟁입니다. 12월 19일 예멘의 후티는 사우디 주도 연합군의 라스이사항 작전에 대응해 홍해 연안의 모든 사우디 항구를 공격하겠다고 위협하며 선박과 작업자에게 대피를 요구했습니다. 러시아와 우크라이나의 연말연시 휴전은 12월 24일부터 세 차례로 나뉘어 시작될 예정이며, 젤렌스키 대통령은 흑해도 포함된다고 말했습니다. 한반도와 관련해 트럼프 미국 대통령은 12월 18일 무역·방위비 협의가 안 되면 주한미군을 철수할 수 있다고 말했으나, 결정된 것은 없고 양국은 협의를 이어 가기로 했습니다. 자연재해·감염병은 공식 기관 원문(USGS·GDACS·NASA·WHO)을 매일 자동 반영합니다.",
- "summary_en": "The major armed conflicts currently under way are the US–Israel–Iran war (which began on 28 February 2026) and the Russia–Ukraine war. On 19 Dec Yemen's Houthis threatened to strike all Saudi ports on the Red Sea after a Saudi-led coalition operation at Ras Isa port, and told ships and workers to leave. The Russia–Ukraine holiday ceasefire is due to start on 24 Dec in three separate periods, and President Zelenskyy said it also covers the Black Sea. On the Korean Peninsula, US President Trump said on 18 Dec that US troops could leave South Korea without a deal on trade and military costs; no decision was made and the two sides agreed to keep talking. Natural hazards and epidemics are updated daily from official sources (USGS, GDACS, NASA, WHO).",
+ "summary_ko": "지금 진행 중인 큰 무력충돌은 미국·이스라엘–이란 전쟁(2026년 2월 28일 시작)과 러시아–우크라이나 전쟁입니다. 12월 22일 이란 혁명수비대는 호르무즈 해협에서 유조선 4척이 폭발했다고 주장했고, 예멘의 후티는 사우디 아람코 시설 등 3곳을 공격했다고 주장했으며(모두 독립 확인 전), 같은 날 브렌트유는 3.6% 올라 배럴당 93.90달러로 마감했습니다. 러시아와 우크라이나의 첫 연말연시 휴전은 12월 24일 시작될 예정이며, 크렘린은 12월 22일 크림대교 공격에도 휴전 방침이 그대로라고 밝혔습니다. 한반도와 관련해 트럼프 미국 대통령은 12월 18일 무역·방위비 협의가 안 되면 주한미군을 철수할 수 있다고 말했으나, 결정된 것은 없고 양국은 협의를 이어 가기로 했습니다. 자연재해·감염병은 공식 기관 원문(USGS·GDACS·NASA·WHO)을 매일 자동 반영합니다.",
+ "summary_en": "The major armed conflicts currently under way are the US–Israel–Iran war (which began on 28 February 2026) and the Russia–Ukraine war. On 22 Dec Iran's Revolutionary Guards claimed that four oil tankers had exploded in the Strait of Hormuz and Yemen's Houthis claimed attacks on three Saudi sites including an Aramco facility (neither independently verified); Brent crude closed 3.6% higher at $93.90 a barrel that day. The first Russia–Ukraine holiday ceasefire is due to start on 24 Dec, and on 22 Dec the Kremlin said the truce stands despite attacks on the Crimean bridge. On the Korean Peninsula, US President Trump said on 18 Dec that US troops could leave South Korea without a deal on trade and military costs; no decision was made and the two sides agreed to keep talking. Natural hazards and epidemics are updated daily from official sources (USGS, GDACS, NASA, WHO).",
  "hotspots": [
   {
    "iso": "IR",
    "level": "war",
    "ko": "미국·이스라엘–이란 / 호르무즈 해협",
    "en": "US–Israel vs Iran / Strait of Hormuz",
-   "status_ko": "전쟁 진행 중 · 12-19 후티, 홍해 연안 모든 사우디 항구 공격 위협·대피 요구 · 12-19 후티 측 '사나 공습으로 7명 사망' 주장 · 12-17 보도: 24시간 동안 걸프 일대 유조선 최소 8척 피격",
-   "status_en": "War ongoing · 19 Dec Houthis threaten all Saudi Red Sea ports and urge evacuation · 19 Dec Houthi media claim seven killed in strikes on Sanaa · 17 Dec reports: at least eight oil tankers hit in the Gulf in 24 hours",
+   "status_ko": "전쟁 진행 중 · 12-22 이란 혁명수비대 '호르무즈 해협서 유조선 4척 폭발' 주장 · 12-22 후티 '사우디 아람코·가스 시설·지잔항 공격' 주장 · 12-21 이라크서 미국 드론 공습, 이란인 사망",
+   "status_en": "War ongoing · 22 Dec IRGC claims four tankers exploded in the Strait of Hormuz · 22 Dec Houthis claim attacks on Saudi Aramco and gas facilities and Jazan port · 21 Dec US drone strike in Iraq kills Iranians",
    "facts": [
+    {
+     "ko": "호르무즈·사우디: 12월 22일 이란 혁명수비대(IRGC) 해군은 호르무즈 해협 동쪽과 서쪽에서 유조선 4척이 폭발해 불이 났다고 주장했다. 같은 날 후티는 사우디 동부 우스마니야 가스 시설, 리야드의 아람코 시설, 지잔항 등 3곳을 공격했다고 주장했으며, 사우디 정부는 즉각 입장을 내지 않았다. 양측 주장은 독립 확인되지 않았다(연합인포맥스·로이터 인용 보도).",
+     "en": "Hormuz and Saudi Arabia: on 22 Dec the navy of Iran's Revolutionary Guards (IRGC) claimed that four oil tankers had exploded and caught fire on the eastern and western sides of the Strait of Hormuz. The same day the Houthis claimed attacks on three sites: a gas facility at Uthmaniyah in eastern Saudi Arabia, an Aramco facility in Riyadh and Jazan port; the Saudi government gave no immediate response. Neither claim has been independently verified (reported by Yonhap Infomax and others citing Reuters).",
+     "v": "ok",
+     "src": [
+      "https://news.einfomax.co.kr/news/articleView.html?idxno=4450912",
+      "https://www.m-economynews.com/news/article.html?no=74730"
+     ]
+    },
+    {
+     "ko": "유가: 12월 22일 브렌트유 2월물은 3.6% 오른 배럴당 93.90달러, WTI 2월물은 3.3% 오른 84.34달러로 마감했다. 브렌트유는 5거래일 연속 올랐다(연합인포맥스·M이코노미뉴스 보도).",
+     "en": "Oil prices: on 22 Dec February Brent crude settled 3.6% higher at $93.90 a barrel and February WTI 3.3% higher at $84.34. Brent rose for a fifth straight session (reported by Yonhap Infomax and M Economy News).",
+     "v": "ok",
+     "src": [
+      "https://news.einfomax.co.kr/news/articleView.html?idxno=4450912",
+      "https://www.m-economynews.com/news/article.html?no=74730"
+     ]
+    },
+    {
+     "ko": "이라크: 12월 21일 이라크에서 미국의 드론 공습으로 이란인들이 숨졌다. 미국 관리는 미국이 차량을 공격했다고 밝혔고(NBC 보도), 이란은 이란인 3명과 이라크인 1명이 숨진 공격의 책임이 미국에 있다고 비난했다(AP 보도).",
+     "en": "Iraq: on 21 Dec a US drone strike in Iraq killed Iranian nationals. A US official said US forces struck a vehicle (reported by NBC News), and Iran blamed the US for the strike, which it said killed three Iranians and an Iraqi (reported by AP).",
+     "v": "ok",
+     "src": [
+      "https://apnews.com/article/iran-iraq-us-drone-strike-hezbollah-militia-058cf9a85800b18c3d2d453c118da459",
+      "https://www.msn.com/en-us/news/other/us-strikes-vehicle-in-iraq-killing-multiple-iranians-us-official-says/ar-AA2k4XTw"
+     ]
+    },
     {
      "ko": "홍해 항만: 12월 19일 사우디 주도 연합군은 라스이사항으로 물자를 밀반입하려 했다는 선박 3척에 조치를 취했다고 밝혔다. 후티는 이에 대응해 홍해 연안의 모든 사우디 항구를 공격하겠다고 위협하고, 항만 작업자와 선사에 즉시 대피하라고 요구했다(로이터·알자지라 보도). 양측 주장은 독립 확인되지 않았다.",
      "en": "Red Sea ports: on 19 Dec the Saudi-led coalition said it had taken action against three vessels it accused of smuggling supplies into Ras Isa port. In response the Houthis threatened to strike all Saudi ports on the Red Sea and told port workers and shipping companies to evacuate immediately (reported by Reuters and Al Jazeera). Neither side's claims have been independently verified.",
@@ -38,32 +65,6 @@
      "src": [
       "https://www.clickondetroit.com/business/2026/12/18/iran-backed-houthi-rebels-say-airstrike-in-yemen-kills-2-children-and-other-mideast-news/"
      ]
-    },
-    {
-     "ko": "유조선 피격: 12월 17일 알자지라·로이터는 해상보안 소식통을 인용해 24시간 동안 걸프 일대에서 유조선 최소 8척이 이란의 공격을 받았고, 이는 전쟁 시작 뒤 하루 최다라고 보도했다. 8척 중 6척은 원유를 싣고 있었다. 이란은 논평 요청에 바로 답하지 않았다.",
-     "en": "Tankers hit: on 17 Dec Al Jazeera and Reuters, citing maritime security sources, reported that Iran hit at least eight oil tankers across the Gulf in 24 hours, the most in a single day since the war began. Six of the eight were carrying crude oil. Iran did not immediately respond to a request for comment.",
-     "v": "ok",
-     "src": [
-      "https://www.aljazeera.com/news/2026/12/17/iran-attacks-most-tankers-in-single-day-since-start-of-war",
-      "https://www.usnews.com/news/world/articles/2026-12-17/iran-hits-at-least-eight-oil-tankers-in-a-day-sources-say"
-     ]
-    },
-    {
-     "ko": "지부티 정부: 12월 17일 지부티는 전날 공격으로 침몰한 유조선 릴락호에 선원 23명과 보안요원 3명이 타고 있었고, 19명을 구조했으며 7명이 실종 상태라고 밝혔다. 공격 주체는 확인되지 않았다(알자지라 보도).",
-     "en": "Djibouti government: on 17 Dec Djibouti said 19 people had been rescued and seven were missing from the tanker Lilac, which was carrying 23 sailors and three security personnel when it was attacked and sank the previous day. Who carried out the attack has not been confirmed (reported by Al Jazeera).",
-     "v": "official",
-     "src": [
-      "https://www.aljazeera.com/news/2026/12/17/iran-attacks-most-tankers-in-single-day-since-start-of-war"
-     ]
-    },
-    {
-     "ko": "예멘 교도소 공습: 12월 12일 후티는 사다의 교도소가 공습을 받아 50명 넘게 숨졌다고 주장하며 사우디를 지목했다(AFP). AP는 사망자가 57명으로 늘었다고 전했다. 사망자 수는 후티 측 발표이며 독립 확인되지 않았다.",
-     "en": "Yemen prison strike: on 12 Dec the Houthis claimed that an air strike on a prison in Saada killed more than 50 people and blamed Saudi Arabia (AFP). AP later put the reported toll at 57. The figures come from the Houthi side and have not been independently verified.",
-     "v": "ok",
-     "src": [
-      "https://www.dhakatribune.com/world/middle-east/427347/yemen%E2%80%99s-houthis-say-more-than-50-killed-in-prison",
-      "https://www.reviewjournal.com/news/politics-and-government/death-toll-from-strike-on-houthi-run-prison-climbs-to-57-3926149/"
-     ]
     }
    ]
   },
@@ -72,9 +73,27 @@
    "level": "war",
    "ko": "러시아–우크라이나",
    "en": "Russia–Ukraine",
-   "status_ko": "전쟁 진행 중 · 연말연시 휴전 12-24~26, 12-31~1-2, 1-6~8 예정 · 12-18 젤렌스키 '흑해도 포함'·12-24~1-8 연속 휴전 제안, 러시아의 동의는 아직 없음 · 12-18 크림대교 피격(러시아 측 발표)",
-   "status_en": "War ongoing · Holiday ceasefires due 24–26 Dec, 31 Dec–2 Jan and 6–8 Jan · 18 Dec Zelenskyy says they cover the Black Sea; Kyiv proposes a continuous truce from 24 Dec to 8 Jan, with no Russian agreement so far · 18 Dec Crimean bridge attacked (Russian-installed officials)",
+   "status_ko": "전쟁 진행 중 · 첫 연말연시 휴전 12-24~26(모스크바 시간) · 12-22 크렘린 '크림대교 공격에도 휴전 유지' · 12-21 자포리자 일대 러시아 공격으로 6명 사망(현지 당국)",
+   "status_en": "War ongoing · First holiday ceasefire 24–26 Dec (Moscow time) · 22 Dec Kremlin says the truce stands despite attacks on the Crimean bridge · 21 Dec Russian attacks kill six around Zaporizhzhia (local authorities)",
    "facts": [
+    {
+     "ko": "휴전 유지: 12월 22일 페스코프 크렘린궁 대변인은 우크라이나의 잇따른 크림대교 공격에도 연말연시 휴전 방침에 변함이 없다고 말했다. 첫 휴전은 모스크바 시간 12월 24일 0시 1분부터 26일 0시 1분까지다(연합뉴스·머니투데이, 로이터 인용 보도).",
+     "en": "Ceasefire stands: on 22 Dec Kremlin spokesman Dmitry Peskov said the holiday ceasefire remains in place despite Ukraine's repeated attacks on the Crimean bridge. The first truce runs from 00:01 on 24 Dec to 00:01 on 26 Dec, Moscow time (reported by Yonhap and Money Today, citing Reuters).",
+     "v": "ok",
+     "src": [
+      "https://www.yna.co.kr/view/AKR20261222180700108",
+      "https://www.mt.co.kr/world/2026/12/22/2026122221100533233"
+     ]
+    },
+    {
+     "ko": "휴전 전 공격: 12월 22일 러시아 국방부는 자포리자의 교량과 흑해 항구의 화물선 등을 타격했다고 주장했다. AP는 12월 21일 러시아의 공격으로 자포리자 일대에서 6명이 숨지고 17명이 다쳤다고 현지 당국을 인용해 보도했다(연합뉴스, BBC 보도).",
+     "en": "Strikes before the truce: on 22 Dec Russia's defence ministry claimed strikes on bridges in Zaporizhzhia and on a cargo ship at a Black Sea port. AP, citing local authorities, reported that Russian attacks killed six people and injured 17 in and around Zaporizhzhia on 21 Dec (reported by Yonhap and the BBC).",
+     "v": "ok",
+     "src": [
+      "https://www.yna.co.kr/view/AKR20261222180700108",
+      "https://www.bbc.co.uk/news/articles/cre33wvjq8qno"
+     ]
+    },
     {
      "ko": "휴전 범위: 12월 18일 젤렌스키 우크라이나 대통령은 세 차례 휴전(12월 24~26일, 12월 31일~1월 2일, 1월 6~8일)이 흑해를 포함한 완전한 휴전으로 논의됐다고 말했다. 크렘린은 우크라이나가 흑해에서 공격을 멈춰야 흑해에도 적용된다는 입장이라고 보도됐다. 우크라이나는 12월 24일부터 1월 8일까지 끊김 없는 휴전을 제안했지만 러시아의 긍정적 답은 아직 없다고 했다(인테르팍스 우크라이나·디펜스포스트 보도).",
      "en": "Ceasefire scope: on 18 Dec Ukrainian President Zelenskyy said the three ceasefires (24–26 Dec, 31 Dec–2 Jan and 6–8 Jan) had been discussed as a complete ceasefire that includes the Black Sea. The Kremlin was reported as saying the truce would cover the Black Sea only if Ukraine refrains from strikes there. Ukraine proposed an unbroken ceasefire from 24 Dec to 8 Jan but said it had heard no positive signals from Russia so far (reported by Interfax-Ukraine and The Defense Post).",
@@ -110,26 +129,6 @@
       "https://www.msn.com/en-us/news/other/ukrainian-general-among-four-killed-in-kyiv-car-explosion/ar-AA2jml5t",
       "https://www.economist.com/the-world-in-brief/2026/12/12/22c1b5b2-ec13-41e2-9177-2fca691c1f15",
       "https://www.fnnews.com/news/202612121500374259"
-     ]
-    },
-    {
-     "ko": "연말연시 휴전: 12월 11일(한국시간) 트럼프 미국 대통령은 푸틴 러시아 대통령이 성탄절·새해 두 차례 휴전에 동의했다고 밝혔고, 크렘린은 푸틴 대통령의 제안이라고 주장했다. 젤렌스키 우크라이나 대통령도 최대 9일간의 휴전안에 동의했다(로이터·연합뉴스·뉴스1·UNITED24 보도). 휴전이 실제로 지켜지는지는 아직 확인되지 않았다.",
-     "en": "Holiday ceasefire: on 11 Dec (Korea time) US President Trump said Russian President Putin had agreed to two holiday ceasefires over Christmas and New Year, and the Kremlin claimed the idea was Putin's proposal. Ukrainian President Zelenskyy also backed the plan for a ceasefire of up to nine days (reported by Reuters, Yonhap, News1 and UNITED24). Whether the ceasefire will hold has not yet been confirmed.",
-     "v": "ok",
-     "src": [
-      "https://www.yna.co.kr/view/MYH20261212000500038",
-      "https://news.google.com/rss/articles/CBMipAFBVV95cUxQTlhTQXZtbFdmcWV3R3EzbzV6ZjBxWFNxbVpzd29aUTRBSU9wcGJ5ZmFjSzkwSEgxOGR0QWFlX2xXR01sektvVjEtVmJaVWl4SWtYcEpPXzNtdTRURS16Nng4akNHWEM1UXJ5YjV3bWJtRkZzRXR0dmhhRjZKcDNMdWdDMWotVGlkN2ZWQ25ES3lrWnNGemhqZVM0UURDOVNTQjZtSw?oc=5",
-      "https://www.news1.kr/world/northeast-asia/6384643",
-      "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNa0IwYkJiaHhSS2JUSVE4NVgyY0p5MkU4b1dodm1DTDdOM1lhdEdHZDh5RGd2cTFGR19SWjdYa0Q2SWxrY3lfdjRHeEp3UHFHcUsyTFBXV0ZQM0lscWtjREZYbmRzX3Z4eTRfV1Z3d255N1c0RmJGTklJNWhLdTctM0pHQjN3M0xfZFhsT3RPUm5ZcDFDWjh4cmdaUFIxenJvS3MweVlCOUY1NW4zT2tkT0JWcTd3U3lIRWpZcWtKZmpjX1k?oc=5"
-     ]
-    },
-    {
-     "ko": "포로 교환: 트럼프 대통령과 젤렌스키 대통령은 이번 전쟁 들어 최대 규모의 포로 교환을 발표했다(키이우 인디펜던트 보도). 뉴스1은 트럼프 대통령이 교환 규모를 3,404명이라고 밝혔다고 보도했다.",
-     "en": "Prisoner exchange: Presidents Trump and Zelenskyy announced the largest prisoner exchange of the war (reported by The Kyiv Independent). News1 reported that Trump put the exchange at 3,404 people.",
-     "v": "ok",
-     "src": [
-      "https://news.google.com/rss/articles/CBMimAFBVV95cUxOYl9hal9uSFNYNmdjRlN4Y2IwWm9hZXFSeTFWSkxkMEZIWTgwSnBsUHh5d3FTbHFNaTVVeWRyMzVWU2RwMS1YaENJTWhBZENJcHAwVXlPY3hqbWxCOHpPNmNOMC03ZTlpWjlxUDZWNG1aNnMzSjYzdUhqVVppbGpWbk9mUE5wXzdUUTEwdGdSQzBRSTZGcVgwOQ?oc=5",
-      "https://www.news1.kr/world/usa-canada/6384604"
      ]
     }
    ]
@@ -1548,7 +1547,7 @@
    }
   }
  ],
- "editorial_updated": "2026-12-20T10:00+09:00",
+ "editorial_updated": "2026-12-23T10:30+09:00",
  "disasters_checked": "2026-12-23T00:52",
  "disasters_source_health": {
   "usgs": {
