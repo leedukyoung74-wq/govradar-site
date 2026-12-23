@@ -11,7 +11,7 @@ import feed_today as F
 
 class PublicSourceTruthTests(unittest.TestCase):
     def test_dapa_archival_sample_not_current_success(self):
-        x = {"state":"SUCCESS", "kept":0, "data_freshness":"HISTORICAL_SAMPLE",
+        x = {"state":"SUCCESS", "kept":0, "last_success":F.NOW.isoformat(), "data_freshness":"HISTORICAL_SAMPLE",
              "coverage":"FIRST_AND_LAST_PAGES_ONLY", "date_filter_verified":False}
         self.assertEqual("HISTORICAL_ONLY", F.public_source_state("DAPA (Korea)", x))
         self.assertEqual("SUCCESS", F.public_source_state("World Bank", x))
@@ -20,6 +20,7 @@ class PublicSourceTruthTests(unittest.TestCase):
 
     def test_us_partial_pagination_not_full_coverage(self):
         x = {"state":"SUCCESS", "coverage_partial":True, "kept":80,
+             "last_success":F.NOW.isoformat(),
              "coverage":"BOUNDED_PAGES_NOT_ALL_US_NOTICES"}
         self.assertEqual("PARTIAL", F.public_source_state("SAM.gov (US)", x))
         self.assertEqual("SUCCESS", F.public_source_state(
@@ -28,16 +29,20 @@ class PublicSourceTruthTests(unittest.TestCase):
 
     def test_other_provider_states_retained(self):
         for label in ("SUCCESS", "PARTIAL", "ERROR", "EMPTY_SUCCESS", "UNKNOWN"):
-            self.assertEqual(label, F.public_source_state("UK Find a Tender", {"state":label}))
+            self.assertEqual(label, F.public_source_state("UK Find a Tender", {"state":label,
+                 "last_success":F.NOW.isoformat()}))
 
     def test_today_summary_preserves_ingestion_state_provenance(self):
         records = {
             "DAPA (Korea)":{"state":"SUCCESS", "kept":0, "new_today":0,
+                "last_success":F.NOW.isoformat(),
                 "data_freshness":"HISTORICAL_SAMPLE", "date_filter_verified":False,
                 "coverage":"FIRST_AND_LAST_PAGES_ONLY"},
             "SAM.gov (US)":{"state":"SUCCESS", "kept":80, "new_today":4,
+                "last_success":F.NOW.isoformat(),
                 "coverage_partial":True, "coverage":"BOUNDED_PAGES_NOT_ALL_US_NOTICES"},
-            "World Bank":{"state":"SUCCESS", "kept":317, "new_today":20},
+            "World Bank":{"state":"SUCCESS", "kept":317, "new_today":20,
+                          "last_success":F.NOW.isoformat()},
         }
         def fake_load(filename):
             return {"feeds/sources_status.json":records}.get(filename,{})
