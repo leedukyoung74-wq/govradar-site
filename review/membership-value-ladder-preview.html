@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WMM | Discovery to Decision — Membership Concept Preview</title>
+<meta name="robots" content="noindex,nofollow"><meta name="description" content="WMM GOV RADAR membership value design review only. Payments and membership activation disabled.">
+<style>
+:root{color-scheme:dark;--bg:#090b10;--ink:#f6f3ed;--muted:#acafb8;--gold:#dac28f;--line:rgba(218,194,143,.22);--panel:#13161d;--accent:#e8d1a5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 "Nexon Lv1 Gothic","Noto Sans KR",Arial,sans-serif}a{color:inherit}button{font:inherit;cursor:pointer}
+.skip{position:absolute;left:-1000px}.skip:focus{left:10px;top:10px;background:#fff;color:#000;padding:12px;z-index:10}
+header{position:sticky;top:0;z-index:5;background:rgba(9,11,16,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+nav{max-width:1180px;margin:auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.logo{font:700 16px Georgia,serif;letter-spacing:.18em;color:var(--gold)}.navlinks{display:flex;gap:20px;font-size:12px;color:var(--muted)}.navlinks a{text-decoration:none}.eyebrow{font:600 11px/1.4 Arial,sans-serif;text-transform:uppercase;letter-spacing:.23em;color:var(--gold)}
+main{max-width:1180px;margin:0 auto;padding:0 24px 100px}.hero{padding:100px 0 84px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:50px}
+h1{font:400 clamp(39px,6vw,77px)/1.16 Georgia,serif;letter-spacing:-.04em;margin:19px 0 22px}h1 em{font-style:normal;color:var(--gold)}.hero p{max-width:650px;color:#c2c1c0;font-size:17px}
+.hero-art{border:1px solid var(--line);aspect-ratio:1;background:radial-gradient(circle at 50% 50%,#4f4333 0,#211f20 31%,#101218 60%,#090b10 68%);display:grid;place-items:center;position:relative;overflow:hidden}
+.orbit{position:absolute;border:1px solid rgba(218,194,143,.32);border-radius:50%;width:76%;aspect-ratio:1}.orbit:nth-child(2){width:54%;transform:rotate(24deg)}.orbit:nth-child(3){width:33%;transform:rotate(55deg)}.hero-art strong{font:500 46px Georgia,serif;letter-spacing:.08em;z-index:1}.hero-art small{position:absolute;bottom:18px;color:var(--gold);font:10px Arial,sans-serif;letter-spacing:.18em}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}.btn{border:1px solid var(--gold);padding:13px 20px;text-decoration:none;font-size:13px;font-weight:600;border-radius:3px;display:inline-flex;align-items:center;justify-content:center;background:transparent;color:var(--ink)}.btn.gold{background:var(--gold);color:#151617}.btn[disabled]{opacity:.48;cursor:not-allowed}.btn:focus-visible,.level:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+section{margin-top:86px}h2{font:400 clamp(29px,3.6vw,46px)/1.2 Georgia,serif;margin:13px 0 12px;letter-spacing:-.03em}.lead{color:var(--muted);margin:0 0 28px;max-width:820px}
+.levels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.level{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:26px 20px;min-height:300px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;border-radius:5px}.level[aria-pressed=true]{border-color:var(--gold);background:linear-gradient(135deg,#25231e,#13161d)}.level .number{color:var(--gold);font:13px Georgia,serif}.level h3{font:400 24px Georgia,serif;margin:20px 0 5px}.level .price{font-weight:700;color:var(--gold);margin-top:6px;font-size:15px}.level p{color:var(--muted);font-size:13px}.level .more{margin-top:auto;color:var(--gold);text-decoration:underline;font-size:12px}
+.detail{padding:30px;border:1px solid var(--line);margin-top:14px;background:#0d1016;display:grid;grid-template-columns:1fr 1.6fr;gap:30px}.detail h3{font:400 28px Georgia,serif;margin:0 0 12px}.detail ul{margin:0;padding-left:18px;color:#dad5ca}.detail p{color:var(--muted);font-size:13px}
+.report-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.report{border:1px solid var(--line);padding:25px;background:var(--panel);border-radius:4px}.report .meta{font-size:10px;text-transform:uppercase;letter-spacing:.13em;color:var(--gold)}.report h3{font:400 25px Georgia,serif;margin:14px 0}.report p{color:var(--muted);font-size:13px}.report .link{font-size:12px;color:var(--gold)}
+.proof{border:1px solid var(--line);padding:24px;background:linear-gradient(90deg,#191b1d,#101217);margin-top:35px}.proof strong{color:var(--gold)}.proof p{font-size:13px;color:#c8c8c8;margin-bottom:0}
+.disclaimer{font-size:12px;color:var(--muted);padding-top:35px;border-top:1px solid var(--line)}footer{max-width:1180px;margin:0 auto;padding:20px 24px 35px;color:var(--muted);font-size:12px}
+@media(max-width:900px){.hero{grid-template-columns:1fr;padding:60px 0}.hero-art{max-width:420px}.levels{grid-template-columns:repeat(2,1fr)}.report-grid{grid-template-columns:1fr}.detail{grid-template-columns:1fr}}
+@media(max-width:500px){main{padding:0 16px 60px}nav{padding:14px 16px}.navlinks{gap:8px;flex-wrap:wrap}.hero{gap:20px}.hero-art{aspect-ratio:1.5}.levels{grid-template-columns:1fr}.level{min-height:215px}.detail{padding:20px}.logo{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style></head>
+<body><a class="skip" href="#content">본문 바로가기</a>
+<header><nav aria-label="WMM concept navigation"><div class="logo">WORLD MAKING MEMBERS</div><div class="navlinks"><a href="#membership">멤버십</a><a href="#deliverables">결과물</a><a href="#trust">검증 원칙</a></div></nav></header>
+<main id="content"><div class="hero"><div><div class="eyebrow">WMM Gov Radar / Premium Experience · Design Preview</div>
+<h1>Information is everywhere.<br><em>Decision is the value.</em></h1>
+<p>세계의 공식 정보와 7인 예언·전망·풍자 해설을 구분해 살펴보고, 나에게 필요한 판단과 실행 문서까지 이어지는 새로운 분석 경험.</p>
+<div class="actions"><a class="btn gold" href="#membership">이용 단계 비교</a><a class="btn" href="#deliverables">샘플 결과물 보기</a></div></div>
+<div class="hero-art" role="img" aria-label="WMM 브랜드를 표현한 추상적인 원형 그래픽"><div class="orbit"></div><div class="orbit"></div><div class="orbit"></div><strong>WMM</strong><small>DISCOVER · VERIFY · ACT</small></div></div>
+<section id="membership"><div class="eyebrow">Membership / Choose your depth</div><h2>Free to discover. Valuable to decide.</h2>
+<p class="lead">원문과 공식 경보는 공개합니다. 추가 가치는 관심 정보 저장, 독립적인 분석, 그리고 실제 기업에 맞춘 검증된 실행 결과물에 있습니다.</p>
+<div class="levels" role="group" aria-label="이용 단계 선택">
+<button class="level" type="button" data-level="0" aria-pressed="true"><span class="number">01 / DISCOVER</span><h3>비회원</h3><span class="price">무료 · 로그인 불필요</span><p>공식 자료와 원문, 예언 7인 프로필, 풍자 비평, 공개 안전정보</p><span class="more">포함되는 내용 보기</span></button>
+<button class="level" type="button" data-level="1" aria-pressed="false"><span class="number">02 / PERSONALIZE</span><h3>무료 회원</h3><span class="price">M0 · 무료 가입</span><p>관심 국가·주제, 비교표 저장, 개인 체크리스트·읽기 목록</p><span class="more">포함되는 내용 보기</span></button>
+<button class="level" type="button" data-level="2" aria-pressed="false"><span class="number">03 / ANALYZE</span><h3>분석 회원</h3><span class="price">국내 월 20,000원 + VAT</span><p>해외 US$20/월 · 검증 브리프와 기존 월 2건 빠른 분석 의뢰</p><span class="more">포함되는 내용 보기</span></button>
+<button class="level" type="button" data-level="3" aria-pressed="false"><span class="number">04 / EXECUTE</span><h3>맞춤형 납품</h3><span class="price">범위 확인 후 별도 견적</span><p>기업·기관별 실행 전략, 심층 PDF·근거 부록·검수 기록</p><span class="more">포함되는 내용 보기</span></button>
+</div>
+<div class="detail" id="tier-detail" aria-live="polite"><div><div class="eyebrow">Selected level</div><h3 id="tier-name">비회원 — 열린 탐색</h3><p id="tier-subtitle">공식 경보와 원문 정보는 누구나 확인할 수 있습니다.</p></div><div><ul id="tier-features"><li>공식 입찰 및 정책 원문 링크</li><li>재난·사이버 공식 경보와 안내</li><li>예언 7인 소개·출처·검증 상태</li><li>The Economist 표지의 공식 출처 및 독립 풍자 비평</li></ul><div class="actions"><button type="button" class="btn" disabled>실제 회원·결제 기능은 현재 비활성화</button></div></div></div>
+</section>
+<section id="deliverables"><div class="eyebrow">What members receive / Deliverables</div><h2>Reports built for action.</h2>
+<p class="lead">결과물은 출처·판정 근거·불확실성·다음 행동을 포함합니다. 아래는 판매 약속이 아닌 <strong>디자인 검토용 예시</strong>입니다.</p>
+<div class="report-grid"><article class="report"><span class="meta">Free / 01 page</span><h3>Discovery Snapshot</h3><p>핵심 문제, 공식 출처, 현재 확인 가능한 사실과 3가지 추가 확인 항목.</p><span class="link">예시 구성만 표시</span></article>
+<article class="report"><span class="meta">M1 / Decision Brief</span><h3>Evidence & Decision</h3><p>원문-해석 구분, 검증 타임라인, 국가·산업별 영향도와 우선 실행과제.</p><span class="link">회원 권한 검증 전 다운로드 불가</span></article>
+<article class="report"><span class="meta">Contract / Executive dossier</span><h3>Action Dossier</h3><p>기업별 문제 정의, 실행가능성, 비용·담당자·90일 일정, 근거 부록과 QA.</p><span class="link">범위·견적·계약 후 진행</span></article></div>
+</section>
+<section id="trust"><div class="eyebrow">Trust / Editorial independence</div><h2>Evidence, interpretation, and action.</h2>
+<div class="proof"><strong>사실 · 주장 · 전망 · 비평을 구분합니다.</strong><p>공식 위험 경보는 누구에게나 공개합니다. 예언 발언의 출처 확인은 예언의 진실성이나 미래 실현을 증명하지 않으며, 표지의 상징 해석을 실제 재난 경보로 사용하지 않습니다. 유료 상품은 검증된 정보의 정리·분석·실행 지원을 제공합니다. 입찰·투자·예측 성공을 보장하지 않습니다.</p></div></section>
+<p class="disclaimer">DESIGN REVIEW ONLY · 실제 서비스, 인증, 고객 정보 수집, 회원 등급 변경 및 결제는 구현·운영되지 않습니다. 최신 가격 정책: 한국 월 20,000원/연 200,000원 VAT 별도(결제 예정 22,000원/220,000원), 해외 월 US$20/연 US$200. 현재 결제 OFF. 이 파일은 개발 검토를 위한 정적 시안이며 운영 사이트가 아닙니다.</p>
+</main><footer>WORLD MAKING MEMBERS · GOV RADAR · Internal premium membership UX preview</footer>
+<script>
+(function(){
+"use strict";
+var tiers=[
+{n:"비회원 — 열린 탐색",s:"공식 경보와 원문 정보는 누구나 확인할 수 있습니다.",f:["공식 입찰·지원제도 원문 링크와 검증 상태","재난·사이버 공식 경보 원문","예언 7인 소개, 최초 출처와 최근 게시물 제목","풍자·The Economist 표지 공식 출처 및 자체 비평"]},
+{n:"M0 — 나만의 정보판",s:"무료 계정으로 관심 자료를 다시 찾고 준비 항목을 정리합니다. 서버 저장 기능은 검증 전 미공개.",f:["비회원 공개 기능 전체","관심 국가·주제·사역자 북마크 설계","주제별 비교와 변경 기록","브라우저 로컬 개인 체크리스트와 미니진단"]},
+{n:"M1 — 판단을 돕는 분석",s:"한국 월 20,000원(VAT 별도) · 해외 US$20/월. 결제 OFF 상태에서 실제 권한은 열지 않습니다.",f:["관심 국가·산업별 검증 브리프","원문·기사 전망·신앙적 주장·검증 자료 대조","사업 영향도와 우선 조치 3가지","기존 월 2건 고정 범위 빠른 검토 의뢰(운영 검수 필요)"]},
+{n:"맞춤 납품 — 실행 문서",s:"고객별 범위·비용·담당자 검토 후 계약하는 별도 서비스입니다.",f:["기업/기관별 공식 근거 교차검증","심층 실행 보고서와 출처 부록","공급망·연속성 대안, 비용/역할/일정","최종 검수·수정 이력과 고객 전달 확인"]}
+];
+var buttons=document.querySelectorAll(".level"),name=document.getElementById("tier-name"),sub=document.getElementById("tier-subtitle"),list=document.getElementById("tier-features");
+buttons.forEach(function(b){b.addEventListener("click",function(){var i=Number(b.getAttribute("data-level"));buttons.forEach(function(el){el.setAttribute("aria-pressed",el===b?"true":"false")});name.textContent=tiers[i].n;sub.textContent=tiers[i].s;list.replaceChildren();tiers[i].f.forEach(function(v){var li=document.createElement("li");li.textContent=v;list.appendChild(li)})})});
+})();
+</script></body></html>
