@@ -1,0 +1,12 @@
+# REVIEW ONLY: must not be deployed without operator quota, token and security approval.
+name = "wmm-govradar-free-watchdog-review"
+main = "worker.mjs"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+[triggers]
+# UTC; one trigger. Intentionally offset from the hour, GitHub cron is best effort.
+crons = ["11,26,41,56 * * * *"]
+
+[vars]
+ENABLE_DISPATCH = "false"
