@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "status": "RESEARCH_TARGET_NOT_ACTUAL_COVERAGE",
+  "minimum_candidates_per_stage": 20,
+  "stages": {
+    "facts": {
+      "label": "사실 정확성·팩트체크",
+      "minimum": 20
+    },
+    "evidence": {
+      "label": "출처·근거·전문 리서치",
+      "minimum": 20
+    },
+    "requirements": {
+      "label": "업무 요구사항 충족",
+      "minimum": 20
+    },
+    "completeness": {
+      "label": "내용 완성도·전문 편집",
+      "minimum": 20
+    },
+    "feasibility": {
+      "label": "전문성·사업 실현 가능성",
+      "minimum": 20
+    },
+    "translation": {
+      "label": "번역·다국어",
+      "minimum": 20
+    },
+    "design": {
+      "label": "디자인·가독성",
+      "minimum": 20
+    },
+    "security": {
+      "label": "보안·데이터 보호",
+      "minimum": 20
+    },
+    "coding": {
+      "label": "프로그래밍·자동화",
+      "minimum": 20
+    },
+    "finance": {
+      "label": "경제·금융 분석",
+      "minimum": 20
+    },
+    "law": {
+      "label": "법률·규제 분석",
+      "minimum": 20
+    },
+    "image": {
+      "label": "이미지·사진 제작",
+      "minimum": 20
+    },
+    "video": {
+      "label": "동영상 제작",
+      "minimum": 20
+    },
+    "audio": {
+      "label": "음성·음악 제작",
+      "minimum": 20
+    },
+    "documents": {
+      "label": "문서·보고서 제작",
+      "minimum": 20
+    },
+    "slides": {
+      "label": "PPT 제작",
+      "minimum": 20
+    },
+    "marketing": {
+      "label": "마케팅·영업",
+      "minimum": 20
+    },
+    "analytics": {
+      "label": "데이터 분석·통계",
+      "minimum": 20
+    },
+    "customer": {
+      "label": "고객 상담·관리",
+      "minimum": 20
+    },
+    "webapp": {
+      "label": "웹사이트·앱 구축",
+      "minimum": 20
+    }
+  },
+  "counting": {
+    "unit": "distinct documented product or model family per stage",
+    "aliases_versions_quantizations": "do_not_count_separately",
+    "cross_stage_reuse": "allowed_with_stage_specific_evidence",
+    "non_ai_validation_tools": "separate_catalogue_not_counted",
+    "target_total": "400 stage-candidate associations; not necessarily 400 unique models"
+  },
+  "qualification": {
+    "catalogue": [
+      "canonical_family_id",
+      "official_url",
+      "documented_stage_evidence_url",
+      "checked_date",
+      "version",
+      "cost_class",
+      "license_status"
+    ],
+    "activation": [
+      "actual_hardware_fit",
+      "commercial_license_verified",
+      "privacy_security_verified",
+      "wmm_stage_benchmark",
+      "version_digest",
+      "trusted_approval"
+    ],
+    "default": "HOLD_UNVERIFIED",
+    "budget": "ZERO_INCREMENTAL_COST",
+    "preferred": "eligible_user_selected_first",
+    "fallback": "qualified_substitute_then_recheck_preference_next_safe_boundary",
+    "auto_install": false,
+    "auto_paid_call": false,
+    "auto_publish": false
+  },
+  "sources_file": "docs/wmm_ai_discovery_sources.json"
+}

@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "status": "CANDIDATE_DISCOVERY_ONLY",
+  "sources": [
+    {
+      "id": "huggingface",
+      "url": "https://huggingface.co/models",
+      "type": "model_catalog",
+      "evidence": [
+        "model_card",
+        "revision",
+        "license",
+        "downloads",
+        "likes"
+      ],
+      "automation": "public_metadata_api_only"
+    },
+    {
+      "id": "ollama",
+      "url": "https://ollama.com/library",
+      "type": "local_runtime_catalog",
+      "evidence": [
+        "model_tags",
+        "size",
+        "documentation"
+      ],
+      "automation": "official_public_metadata_when_supported"
+    },
+    {
+      "id": "arena",
+      "url": "https://arena.ai/leaderboard",
+      "type": "human_preference",
+      "evidence": [
+        "category",
+        "votes",
+        "methodology",
+        "date"
+      ],
+      "automation": "published_results_only"
+    },
+    {
+      "id": "artificial_analysis",
+      "url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+      "type": "independent_benchmark",
+      "evidence": [
+        "task",
+        "methodology",
+        "model_version",
+        "cost",
+        "latency"
+      ],
+      "automation": "public_results_only_no_paid_api"
+    },
+    {
+      "id": "swe_bench",
+      "url": "https://www.swebench.com/",
+      "type": "coding_benchmark",
+      "evidence": [
+        "agent_configuration",
+        "benchmark_version",
+        "resolved_tasks"
+      ],
+      "automation": "public_results_only"
+    },
+    {
+      "id": "wmt",
+      "url": "https://www.statmt.org/",
+      "type": "translation_benchmark",
+      "evidence": [
+        "language_pair",
+        "evaluation_method",
+        "test_set"
+      ],
+      "automation": "public_results_only"
+    },
+    {
+      "id": "github",
+      "url": "https://github.com/",
+      "type": "software_releases",
+      "evidence": [
+        "release",
+        "license",
+        "security_advisories",
+        "maintenance"
+      ],
+      "automation": "official_public_api_with_limits"
+    },
+    {
+      "id": "customer_feedback",
+      "type": "private_wmm_evidence",
+      "evidence": [
+        "consented_feedback",
+        "acceptance",
+        "revision_reason",
+        "sample_count"
+      ],
+      "automation": "authorized_internal_aggregate_only"
+    }
+  ],
+  "default_state": "HOLD_UNVERIFIED",
+  "prohibited": [
+    "automatic_install",
+    "automatic_model_promotion",
+    "paid_api",
+    "customer_data_to_public_sources",
+    "fabricated_human_authorship"
+  ]
+}
