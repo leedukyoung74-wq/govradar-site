@@ -1,6 +1,10 @@
 name: WMM GOV RADAR real-browser KO EN mobile smoke
 on:
   workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - .github/workflows/wmm_live_browser_qa.yml
   push:
     branches: [main]
     paths:
@@ -10,7 +14,7 @@ permissions:
 jobs:
   browser_qa:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 18
     steps:
       - name: Set up Python and Chromium browser
         run: |
@@ -53,8 +57,13 @@ jobs:
                   dims=await page.evaluate("""() => ({width: innerWidth, doc: document.documentElement.scrollWidth, path: location.pathname})""")
                   if dims['doc']>dims['width']+16:
                     failed.append('horizontal_overflow_'+str(dims['doc']-dims['width']))
-                  if any('연결에 실패' in x or 'Source unavailable' in x or '정보원 확인 불가' in x for x in statuses):
-                    failed.append('source_status_unavailable')
+                  # A green browser job must not hide a source that the live UI
+                  # itself labels as stale. Read-only source health is a release gate.
+                  if any(any(flag in x for flag in (
+                      '연결에 실패', 'Source unavailable', '정보원 확인 불가',
+                      '갱신 지연', 'Source delayed', 'Source stale',
+                      '검증 지연')) for x in statuses):
+                    failed.append('source_unavailable_or_stale')
                   if rows<1:
                     failed.append('official_panels_have_no_rows')
                   await panel.scroll_into_view_if_needed(timeout=10000)
@@ -70,11 +79,110 @@ jobs:
             if failures: raise SystemExit(1)
           asyncio.run(main())
           PY
-      - name: Attach public page screenshots for owner review
+      - name: Seven locales and two desktop home KPI browser readback (GET only)
+        shell: bash
+        run: |
+          mkdir -p qa-artifacts
+          python - <<'PY'
+          import asyncio, datetime as dt, json, re
+          from pathlib import Path
+          from playwright.async_api import async_playwright
+          
+          ROOT = "https://radar.wmm-hoa.com"
+          FEED = "https://raw.githubusercontent.com/leedukyoung74-wq/govradar-site/data/feeds/today.json"
+          LOCALES = ("ko", "en", "es", "fr", "ar", "vi", "id")
+          KEYS = {"td-new": "new", "td-urg": "urgent", "td-open": "open", "td-al": "alerts"}
+          report = []
+          
+          def numerical(text):
+              s = "".join(str(int(c)) for c in text if c.isdecimal())
+              return int(s) if s else None
+          
+          async def check(browser, locale, width):
+              height = 844 if width < 600 else 800
+              context = await browser.new_context(viewport={"width": width, "height": height},
+                                                  device_scale_factor=1, service_workers="block")
+              page = await context.new_page()
+              errors = []
+              page.on("pageerror", lambda err: errors.append(type(err).__name__))
+              entry = {"locale": locale, "width": width, "url": ROOT + "/" + locale + "/?stay=1",
+                       "status": "FAIL", "errors": [], "browser_errors": errors}
+              try:
+                  async with page.expect_response(
+                      lambda r: r.request.method == "GET" and r.url.split("?")[0] == FEED,
+                      timeout=40000
+                  ) as upcoming:
+                      navigation = await page.goto(entry["url"], wait_until="domcontentloaded", timeout=50000)
+                  feed_response = await upcoming.value
+                  if navigation is None or navigation.status != 200:
+                      raise ValueError("homepage_html_not_200")
+                  if feed_response.status != 200:
+                      raise ValueError("today_feed_http_not_200")
+                  source = await feed_response.json()
+                  if not isinstance(source, dict) or not isinstance(source.get("n"), dict):
+                      raise ValueError("invalid_today_feed_schema")
+                  entry["feed_updated"] = source.get("updated")
+                  await page.wait_for_function("""() => ['td-new','td-urg','td-open','td-al'].every(id => {
+                    const x = document.getElementById(id);
+                    return x && /\\d/.test(x.textContent) && !x.textContent.includes('—');
+                  })""", timeout=25000)
+                  displayed = {name: numerical(await page.locator("#" + dom).inner_text())
+                               for dom, name in KEYS.items()}
+                  expected = {name: source["n"].get(name) for name in KEYS.values()}
+                  entry["displayed"] = displayed
+                  entry["source_counts"] = expected
+                  if any(type(expected[k]) is not int or displayed[k] != expected[k] for k in expected):
+                      raise ValueError("browser_kpi_vs_loaded_feed_mismatch")
+                  last = dt.datetime.strptime(source["updated"], "%Y-%m-%dT%H:%MZ").replace(tzinfo=dt.timezone.utc)
+                  age = (dt.datetime.now(dt.timezone.utc) - last).total_seconds()/3600
+                  entry["age_hours"] = round(age, 2)
+                  if not (-0.1 <= age <= 30):
+                      raise ValueError("today_feed_clock_skew_or_stale")
+                  dim = await page.evaluate("({width:innerWidth,doc:document.documentElement.scrollWidth})")
+                  entry["dimensions"] = dim
+                  if dim["doc"] > dim["width"] + 16:
+                      raise ValueError("homepage_mobile_horizontal_overflow")
+                  entry["status"] = "PASS"
+              except Exception as e:
+                  entry["errors"].append(type(e).__name__ + ":" + str(e)[:180])
+                  try:
+                      await page.screenshot(path=f"qa-artifacts/home_kpi_{locale}_{width}.png", full_page=False, timeout=15000)
+                  except Exception:
+                      pass
+              finally:
+                  report.append(entry)
+                  print(json.dumps(entry, ensure_ascii=False, sort_keys=True), flush=True)
+                  await context.close()
+          
+          async def main():
+              async with async_playwright() as p:
+                  browser = await p.chromium.launch(headless=True, args=["--no-sandbox"])
+                  try:
+                      for loc in LOCALES:
+                          await check(browser, loc, 390)
+                      for loc in ("ko", "en"):
+                          await check(browser, loc, 1366)
+                  finally:
+                      await browser.close()
+              Path("qa-artifacts/home_kpi_results.json").write_text(
+                  json.dumps({"mode":"PUBLIC_BROWSER_GET_ONLY", "all_pages":len(report),
+                              "passed":sum(r["status"]=="PASS" for r in report),
+                              "results":report, "customer_posts":0,"payments":0,
+                              "production_writes":0,"source_provenance_checked":False},
+                             ensure_ascii=False, indent=2), encoding="utf-8")
+              if any(r["status"]!="PASS" for r in report):
+                  raise SystemExit("FAIL: live homepage numbers were not rendered from the public feed")
+              print("PASS: nine real-browser homepage KPI checks; no application mutations")
+          
+          asyncio.run(main())
+          PY
+      - name: Attach public page screenshots and KPI evidence for owner review
         uses: actions/upload-artifact@v4
         if: always()
         with:
           name: wmm-public-browser-qa-${{ github.run_id }}
-          path: qa-artifacts/*.png
+          path: |
+            qa-artifacts/*.png
+            qa-artifacts/home_kpi_results.json
           retention-days: 3
           if-no-files-found: ignore
