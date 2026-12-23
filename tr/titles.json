@@ -1,107 +1,7 @@
 {
  "note": "Titles translated by Claude for GOV RADAR (not an official translation). Key = original title as in feeds/today.json.",
- "updated": "2026-12-22T22:24Z",
+ "updated": "2026-12-23T22:24Z",
  "items": {
-  "16--MOBILE,EQUIPMENT": {
-   "ko": "16--이동식 장비",
-   "en": "16--MOBILE,EQUIPMENT",
-   "es": "16--Equipo móvil",
-   "fr": "16--Équipement mobile",
-   "ar": "16--معدات متنقلة",
-   "vi": "16--Thiết bị di động",
-   "id": "16--Peralatan bergerak",
-   "src": "en"
-  },
-  "«Будівництво автомобільної дороги державного значення Н-31 Дніпро – Царичанка – Кобеляки – Решетилівка від с. Лобойківка до межі Дніпропетро": {
-   "ko": "«국도 N-31 드니프로 – 차리찬카 – 코벨랴키 – 레셰틸리우카 도로 건설, 로보이키우카 마을부터 드니프로페트로… 경계까지",
-   "en": "«Construction of state highway N-31 Dnipro – Tsarychanka – Kobeliaky – Reshetylivka from the village of Loboikivka to the border of Dnipropetro…",
-   "es": "«Construcción de la carretera estatal N-31 Dnipró – Tsarychanka – Kobeliaky – Reshetylivka desde la aldea de Loboikivka hasta el límite de Dnipropetro…",
-   "fr": "«Construction de la route nationale N-31 Dnipro – Tsarytchanka – Kobeliaky – Rechetylivka du village de Loboïkivka jusqu’à la limite de Dnipropetro…",
-   "ar": "«إنشاء الطريق الوطني N-31 دنيبرو – تساريتشانكا – كوبيلياكي – ريشيتيليفكا من قرية لوبويكيفكا حتى حدود دنيبروبيترو…",
-   "vi": "«Xây dựng quốc lộ N-31 Dnipro – Tsarychanka – Kobeliaky – Reshetylivka từ làng Loboikivka đến ranh giới Dnipropetro…",
-   "id": "«Pembangunan jalan nasional N-31 Dnipro – Tsarychanka – Kobeliaky – Reshetylivka dari desa Loboikivka hingga batas Dnipropetro…",
-   "src": "uk"
-  },
-  "Procedure Consumables 2027": {
-   "ko": "시술용 소모품 2027",
-   "en": "Procedure Consumables 2027",
-   "es": "Consumibles para procedimientos 2027",
-   "fr": "Consommables pour actes 2027",
-   "ar": "مستهلكات الإجراءات 2027",
-   "vi": "Vật tư tiêu hao cho thủ thuật 2027",
-   "id": "Bahan habis pakai prosedur 2027",
-   "src": "en"
-  },
-  "CA18790 - The Challenge Academy Trust - Building Cleaning Services": {
-   "ko": "CA18790 - The Challenge Academy Trust - 건물 청소 용역",
-   "en": "CA18790 - The Challenge Academy Trust - Building Cleaning Services",
-   "es": "CA18790 - The Challenge Academy Trust - Servicios de limpieza de edificios",
-   "fr": "CA18790 - The Challenge Academy Trust - Services de nettoyage de bâtiments",
-   "ar": "CA18790 - The Challenge Academy Trust - خدمات تنظيف المباني",
-   "vi": "CA18790 - The Challenge Academy Trust - Dịch vụ vệ sinh tòa nhà",
-   "id": "CA18790 - The Challenge Academy Trust - Jasa kebersihan gedung",
-   "src": "en"
-  },
-  "Propellant Skid AN Fitting": {
-   "ko": "추진제 스키드 AN 피팅",
-   "en": "Propellant Skid AN Fitting",
-   "es": "Racor AN para skid de propelente",
-   "fr": "Raccord AN pour skid d’ergols",
-   "ar": "وصلة AN لمنصة الوقود الدافع",
-   "vi": "Đầu nối AN cho cụm skid nhiên liệu đẩy",
-   "id": "Fitting AN untuk skid propelan",
-   "src": "en"
-  },
-  "Windows and External Door Replacement Programme ": {
-   "ko": "창호 및 외부 출입문 교체 사업",
-   "en": "Windows and External Door Replacement Programme ",
-   "es": "Programa de sustitución de ventanas y puertas exteriores",
-   "fr": "Programme de remplacement des fenêtres et portes extérieures",
-   "ar": "برنامج استبدال النوافذ والأبواب الخارجية",
-   "vi": "Chương trình thay thế cửa sổ và cửa ra vào bên ngoài",
-   "id": "Program penggantian jendela dan pintu luar",
-   "src": "en"
-  },
-  "Recruter une agence pour la communication PRPRSS": {
-   "ko": "PRPRSS 홍보 대행사 선정",
-   "en": "Recruitment of an agency for PRPRSS communication",
-   "es": "Contratación de una agencia para la comunicación del PRPRSS",
-   "fr": "Recruter une agence pour la communication PRPRSS",
-   "ar": "التعاقد مع وكالة للتواصل الخاص بـ PRPRSS",
-   "vi": "Tuyển chọn đơn vị truyền thông cho PRPRSS",
-   "id": "Pengadaan agensi komunikasi PRPRSS",
-   "src": "fr"
-  },
-  "Recruter un cabinet pour développer une application mobile d'exploitation du SIGRAMU": {
-   "ko": "SIGRAMU 운영용 모바일 앱 개발 업체 선정",
-   "en": "Recruitment of a firm to develop a mobile application for operating SIGRAMU",
-   "es": "Contratación de una firma para desarrollar una aplicación móvil de explotación del SIGRAMU",
-   "fr": "Recruter un cabinet pour développer une application mobile d'exploitation du SIGRAMU",
-   "ar": "التعاقد مع مكتب لتطوير تطبيق جوال لتشغيل SIGRAMU",
-   "vi": "Tuyển chọn công ty phát triển ứng dụng di động vận hành SIGRAMU",
-   "id": "Pengadaan konsultan untuk mengembangkan aplikasi seluler operasional SIGRAMU",
-   "src": "fr"
-  },
-  "Supply and Delivery of Wheelchairs and other assistive devices for 8 Districts and MO-RATE": {
-   "ko": "8개 지구 및 MO-RATE용 휠체어 및 기타 보조기기 공급·납품",
-   "en": "Supply and Delivery of Wheelchairs and other assistive devices for 8 Districts and MO-RATE",
-   "es": "Suministro y entrega de sillas de ruedas y otros dispositivos de asistencia para 8 distritos y MO-RATE",
-   "fr": "Fourniture et livraison de fauteuils roulants et autres aides techniques pour 8 districts et MO-RATE",
-   "ar": "توريد وتسليم كراسٍ متحركة وأجهزة مساعدة أخرى لـ 8 مقاطعات وMO-RATE",
-   "vi": "Cung cấp và giao xe lăn cùng các thiết bị hỗ trợ khác cho 8 huyện và MO-RATE",
-   "id": "Pengadaan dan pengiriman kursi roda serta alat bantu lainnya untuk 8 distrik dan MO-RATE",
-   "src": "en"
-  },
-  "43--PUMP UNIT,ROTARY": {
-   "ko": "43--회전식 펌프 유닛",
-   "en": "43--PUMP UNIT,ROTARY",
-   "es": "43--Unidad de bomba rotativa",
-   "fr": "43--Groupe de pompage rotatif",
-   "ar": "43--وحدة مضخة دوارة",
-   "vi": "43--Cụm bơm quay",
-   "id": "43--Unit pompa putar",
-   "src": "en"
-  },
   "59--CASE,ANTENNA": {
    "ko": "59--안테나 케이스",
    "en": "59--CASE,ANTENNA",
@@ -723,6 +623,106 @@
    "ar": "65--معقم اليدين",
    "vi": "65--Dung dịch sát khuẩn tay",
    "id": "65--Pembersih tangan (hand sanitizer)",
+   "src": "en"
+  },
+  "Infusion Pumps, Syringe Pumps, Ambulatory Pumps, Administration Sets, Subcutaneous Infusion Sets, Gravity Administration Sets and Associated": {
+   "ko": "수액 펌프, 시린지 펌프, 휴대용 펌프, 투여 세트, 피하 주입 세트, 중력식 투여 세트 및 관련",
+   "en": "Infusion Pumps, Syringe Pumps, Ambulatory Pumps, Administration Sets, Subcutaneous Infusion Sets, Gravity Administration Sets and Associated",
+   "es": "Bombas de infusión, bombas de jeringa, bombas ambulatorias, sets de administración, sets de infusión subcutánea, sets de administración por gravedad y asociados",
+   "fr": "Pompes à perfusion, pousse-seringues, pompes ambulatoires, sets d’administration, sets de perfusion sous-cutanée, sets d’administration par gravité et associés",
+   "ar": "مضخات تسريب، مضخات محاقن، مضخات متنقلة، مجموعات إعطاء، مجموعات تسريب تحت الجلد، مجموعات إعطاء بالجاذبية وما يرتبط بها",
+   "vi": "Bơm truyền dịch, bơm tiêm điện, bơm di động, bộ dây truyền, bộ truyền dưới da, bộ truyền trọng lực và các vật tư liên quan",
+   "id": "Pompa infus, pompa suntik, pompa ambulatori, set pemberian, set infus subkutan, set pemberian gravitasi dan terkait",
+   "src": "en"
+  },
+  "Goldeye Camera": {
+   "ko": "Goldeye 카메라",
+   "en": "Goldeye Camera",
+   "es": "Cámara Goldeye",
+   "fr": "Caméra Goldeye",
+   "ar": "كاميرا Goldeye",
+   "vi": "Camera Goldeye",
+   "id": "Kamera Goldeye",
+   "src": "en"
+  },
+  "Дизельне паливо (дизельне паливо ЄВРО-5)": {
+   "ko": "경유 (유로-5 경유)",
+   "en": "Diesel fuel (EURO-5 diesel fuel)",
+   "es": "Gasóleo (gasóleo EURO-5)",
+   "fr": "Gazole (gazole EURO-5)",
+   "ar": "وقود الديزل (ديزل يورو-5)",
+   "vi": "Nhiên liệu diesel (diesel EURO-5)",
+   "id": "Bahan bakar solar (solar EURO-5)",
+   "src": "uk"
+  },
+  "Public road transport services – Delegarea gestiunii serviciului public de transport judeţean de persoane prin curse regulate, în aria terit": {
+   "ko": "공공 도로 운송 서비스 – 정기 노선 방식의 주(州) 여객 공공운송 서비스 운영 위탁, 관할 구역 내",
+   "en": "Public road transport services – Delegation of management of the county public passenger transport service by regular routes, in the terri…",
+   "es": "Servicios de transporte público por carretera – Delegación de la gestión del servicio público de transporte provincial de personas mediante líneas regulares, en el área terri…",
+   "fr": "Services de transport public routier – Délégation de la gestion du service public de transport départemental de personnes par lignes régulières, dans l’aire terri…",
+   "ar": "خدمات النقل العام على الطرق – تفويض إدارة خدمة النقل العام للركاب على مستوى المقاطعة عبر خطوط منتظمة، في النطاق الإقلي…",
+   "vi": "Dịch vụ vận tải công cộng đường bộ – Ủy quyền quản lý dịch vụ vận tải hành khách công cộng cấp hạt bằng tuyến cố định, trong khu vực lãnh…",
+   "id": "Layanan angkutan umum jalan – Pendelegasian pengelolaan layanan angkutan penumpang umum tingkat county melalui trayek reguler, di wilayah terri…",
+   "src": "ro"
+  },
+  "Electricity – Elenergi": {
+   "ko": "전력 – 전력",
+   "en": "Electricity – Electrical energy",
+   "es": "Electricidad – Energía eléctrica",
+   "fr": "Électricité – Énergie électrique",
+   "ar": "الكهرباء – الطاقة الكهربائية",
+   "vi": "Điện – Năng lượng điện",
+   "id": "Listrik – Energi listrik",
+   "src": "sv"
+  },
+  "Cleaning and sanitation services – Städtjänster till skola och förskola, område 1:1, 1:2, 1:3, 1:7 och 1:8": {
+   "ko": "청소 및 위생 서비스 – 학교 및 유치원 청소 서비스, 구역 1:1, 1:2, 1:3, 1:7 및 1:8",
+   "en": "Cleaning and sanitation services – Cleaning services for school and preschool, area 1:1, 1:2, 1:3, 1:7 and 1:8",
+   "es": "Servicios de limpieza e higiene – Servicios de limpieza para escuela y preescolar, área 1:1, 1:2, 1:3, 1:7 y 1:8",
+   "fr": "Services de nettoyage et d’hygiène – Services de nettoyage pour école et école maternelle, zone 1:1, 1:2, 1:3, 1:7 et 1:8",
+   "ar": "خدمات التنظيف والتعقيم – خدمات تنظيف للمدارس ورياض الأطفال، المنطقة 1:1، 1:2، 1:3، 1:7 و1:8",
+   "vi": "Dịch vụ vệ sinh và khử khuẩn – Dịch vụ vệ sinh cho trường học và mầm non, khu vực 1:1, 1:2, 1:3, 1:7 và 1:8",
+   "id": "Layanan kebersihan dan sanitasi – Layanan kebersihan untuk sekolah dan prasekolah, area 1:1, 1:2, 1:3, 1:7 dan 1:8",
+   "src": "sv"
+  },
+  "Нове будівництво ветеранського простору у місті Нетішин Нетішинської територіальної громади Шепетівського району Хмельницької області (проєк": {
+   "ko": "흐멜니츠키주 셰페티우카 지구 네티신 지역공동체 네티신시 참전용사 공간 신축 (프로젝…",
+   "en": "New construction of a veterans' space in the city of Netishyn, Netishyn territorial community, Shepetivka district, Khmelnytskyi region (proje…",
+   "es": "Nueva construcción de un espacio para veteranos en la ciudad de Netishyn, comunidad territorial de Netishyn, distrito de Shepetivka, región de Jmelnitski (proye…",
+   "fr": "Construction neuve d’un espace pour vétérans dans la ville de Netichyn, communauté territoriale de Netichyn, district de Chepetivka, oblast de Khmelnytskyï (proje…",
+   "ar": "إنشاء جديد لفضاء للمحاربين القدامى في مدينة نيتيشين، المجتمع الإقليمي لنيتيشين، مقاطعة شيبيتيفكا، منطقة خميلنيتسكي (مشرو…",
+   "vi": "Xây mới không gian cựu chiến binh tại thành phố Netishyn, cộng đồng lãnh thổ Netishyn, huyện Shepetivka, tỉnh Khmelnytskyi (dự á…",
+   "id": "Pembangunan baru ruang veteran di kota Netishyn, komunitas teritorial Netishyn, distrik Shepetivka, oblast Khmelnytskyi (proye…",
+   "src": "uk"
+  },
+  "53--COVER,ACCESS": {
+   "ko": "53--덮개, 점검구용",
+   "en": "53--COVER,ACCESS",
+   "es": "53--TAPA, DE ACCESO",
+   "fr": "53--COUVERCLE, D’ACCÈS",
+   "ar": "53--غطاء، فتحة وصول",
+   "vi": "53--NẮP, CỬA KIỂM TRA",
+   "id": "53--PENUTUP, AKSES",
+   "src": "en"
+  },
+  "20--SCUTTLE,MARINE": {
+   "ko": "20--소형 해치(스커틀), 선박용",
+   "en": "20--SCUTTLE,MARINE",
+   "es": "20--ESCOTILLÓN, NAVAL",
+   "fr": "20--ÉCOUTILLON, MARINE",
+   "ar": "20--كوة، بحرية",
+   "vi": "20--CỬA SẬP NHỎ, HÀNG HẢI",
+   "id": "20--PALKA KECIL, KELAUTAN",
+   "src": "en"
+  },
+  "73--DISHWASHING MACHINE,CO": {
+   "ko": "73--식기세척기, CO",
+   "en": "73--DISHWASHING MACHINE,CO",
+   "es": "73--LAVAVAJILLAS, CO",
+   "fr": "73--LAVE-VAISSELLE, CO",
+   "ar": "73--غسالة صحون، CO",
+   "vi": "73--MÁY RỬA BÁT, CO",
+   "id": "73--MESIN PENCUCI PIRING, CO",
    "src": "en"
   }
  }
