@@ -1,7 +1,7 @@
 {
  "v": 1,
  "updated": "2026-12-23T10:30+09:00",
- "checked": "2026-12-23T00:52",
+ "checked": "2026-12-23T19:19",
  "summary_ko": "지금 진행 중인 큰 무력충돌은 미국·이스라엘–이란 전쟁(2026년 2월 28일 시작)과 러시아–우크라이나 전쟁입니다. 12월 22일 이란 혁명수비대는 호르무즈 해협에서 유조선 4척이 폭발했다고 주장했고, 예멘의 후티는 사우디 아람코 시설 등 3곳을 공격했다고 주장했으며(모두 독립 확인 전), 같은 날 브렌트유는 3.6% 올라 배럴당 93.90달러로 마감했습니다. 러시아와 우크라이나의 첫 연말연시 휴전은 12월 24일 시작될 예정이며, 크렘린은 12월 22일 크림대교 공격에도 휴전 방침이 그대로라고 밝혔습니다. 한반도와 관련해 트럼프 미국 대통령은 12월 18일 무역·방위비 협의가 안 되면 주한미군을 철수할 수 있다고 말했으나, 결정된 것은 없고 양국은 협의를 이어 가기로 했습니다. 자연재해·감염병은 공식 기관 원문(USGS·GDACS·NASA·WHO)을 매일 자동 반영합니다.",
  "summary_en": "The major armed conflicts currently under way are the US–Israel–Iran war (which began on 28 February 2026) and the Russia–Ukraine war. On 22 Dec Iran's Revolutionary Guards claimed that four oil tankers had exploded in the Strait of Hormuz and Yemen's Houthis claimed attacks on three Saudi sites including an Aramco facility (neither independently verified); Brent crude closed 3.6% higher at $93.90 a barrel that day. The first Russia–Ukraine holiday ceasefire is due to start on 24 Dec, and on 22 Dec the Kremlin said the truce stands despite attacks on the Crimean bridge. On the Korean Peninsula, US President Trump said on 18 Dec that US troops could leave South Korea without a deal on trade and military costs; no decision was made and the two sides agreed to keep talking. Natural hazards and epidemics are updated daily from official sources (USGS, GDACS, NASA, WHO).",
  "hotspots": [
@@ -207,58 +207,6 @@
  ],
  "disasters": [
   {
-   "kind": "drought",
-   "iso": "BI",
-   "date": "12-22",
-   "ko": "GDACS: 가뭄 — Drought is on going in Burundi, Democratic Republic of Congo, Central African Republic, Cameroon, Ethiopia, Kenya, Nigeria, Sudan, South Sudan, Chad, Uganda",
-   "en": "GDACS: Drought is on going in Burundi, Democratic Republic of Congo, Central African Republic, Cameroon, Ethiopia, Kenya, Nigeria, Sudan, South Sudan, Chad, Uganda",
-   "url": "http://www.gdacs.org/report.aspx?eventtype=DR&eventid=1027450",
-   "src": "GDACS",
-   "source_delayed": false,
-   "source_last_ok": "2026-12-23T00:52",
-   "tsu_flag_review": false,
-   "tsunami_warning_source": ""
-  },
-  {
-   "kind": "drought",
-   "iso": "BZ",
-   "date": "12-22",
-   "ko": "GDACS: 가뭄 — Drought is on going in Belize, Costa Rica, Dominican Republic, Guatemala, Honduras, Mexico, Nicaragua, El Salvador",
-   "en": "GDACS: Drought is on going in Belize, Costa Rica, Dominican Republic, Guatemala, Honduras, Mexico, Nicaragua, El Salvador",
-   "url": "http://www.gdacs.org/report.aspx?eventtype=DR&eventid=1027449",
-   "src": "GDACS",
-   "source_delayed": false,
-   "source_last_ok": "2026-12-23T00:52",
-   "tsu_flag_review": false,
-   "tsunami_warning_source": ""
-  },
-  {
-   "kind": "drought",
-   "iso": "BN",
-   "date": "12-22",
-   "ko": "GDACS: 가뭄 — Drought is on going in Brunei, Indonesia, Cambodia, Laos, Malaysia, Papua New Guinea, Philippines, Vietnam",
-   "en": "GDACS: Drought is on going in Brunei, Indonesia, Cambodia, Laos, Malaysia, Papua New Guinea, Philippines, Vietnam",
-   "url": "http://www.gdacs.org/report.aspx?eventtype=DR&eventid=1018545",
-   "src": "GDACS",
-   "source_delayed": false,
-   "source_last_ok": "2026-12-23T00:52",
-   "tsu_flag_review": false,
-   "tsunami_warning_source": ""
-  },
-  {
-   "kind": "drought",
-   "iso": "VE",
-   "date": "12-22",
-   "ko": "GDACS: 가뭄 — Drought is on going in Aruba, Bolivia, Brazil, Colombia, , Guyana, Panama, Peru, Suriname, Venezuela",
-   "en": "GDACS: Drought is on going in Aruba, Bolivia, Brazil, Colombia, , Guyana, Panama, Peru, Suriname, Venezuela",
-   "url": "http://www.gdacs.org/report.aspx?eventtype=DR&eventid=1023877",
-   "src": "GDACS",
-   "source_delayed": false,
-   "source_last_ok": "2026-12-23T00:52",
-   "tsu_flag_review": false,
-   "tsunami_warning_source": ""
-  },
-  {
    "kind": "storm",
    "iso": "",
    "date": "12-22",
@@ -267,7 +215,7 @@
    "url": "https://www.metoc.navy.mil/jtwc/products/sh0827.tcw",
    "src": "NASA EONET",
    "source_delayed": false,
-   "source_last_ok": "2026-12-23T00:52",
+   "source_last_ok": "2026-12-23T19:19",
    "tsu_flag_review": false,
    "tsunami_warning_source": ""
   },
@@ -280,9 +228,61 @@
    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7qu",
    "src": "USGS",
    "source_delayed": false,
-   "source_last_ok": "2026-12-23T00:52",
+   "source_last_ok": "2026-12-23T19:19",
    "tsu_flag_review": true,
    "tsunami_warning_source": "https://www.tsunami.gov/"
+  },
+  {
+   "kind": "drought",
+   "iso": "BI",
+   "date": "12-21",
+   "ko": "GDACS: 가뭄 — Drought is on going in Burundi, Democratic Republic of Congo, Central African Republic, Cameroon, Ethiopia, Kenya, Nigeria, Sudan, South Sudan, Chad, Uganda",
+   "en": "GDACS: Drought is on going in Burundi, Democratic Republic of Congo, Central African Republic, Cameroon, Ethiopia, Kenya, Nigeria, Sudan, South Sudan, Chad, Uganda",
+   "url": "http://www.gdacs.org/report.aspx?eventtype=DR&eventid=1027450",
+   "src": "GDACS",
+   "source_delayed": false,
+   "source_last_ok": "2026-12-23T19:19",
+   "tsu_flag_review": false,
+   "tsunami_warning_source": ""
+  },
+  {
+   "kind": "drought",
+   "iso": "BZ",
+   "date": "12-21",
+   "ko": "GDACS: 가뭄 — Drought is on going in Belize, Costa Rica, Dominican Republic, Guatemala, Honduras, Mexico, Nicaragua, El Salvador",
+   "en": "GDACS: Drought is on going in Belize, Costa Rica, Dominican Republic, Guatemala, Honduras, Mexico, Nicaragua, El Salvador",
+   "url": "http://www.gdacs.org/report.aspx?eventtype=DR&eventid=1027449",
+   "src": "GDACS",
+   "source_delayed": false,
+   "source_last_ok": "2026-12-23T19:19",
+   "tsu_flag_review": false,
+   "tsunami_warning_source": ""
+  },
+  {
+   "kind": "drought",
+   "iso": "BN",
+   "date": "12-21",
+   "ko": "GDACS: 가뭄 — Drought is on going in Brunei, Indonesia, Cambodia, Laos, Malaysia, Papua New Guinea, Philippines, Vietnam",
+   "en": "GDACS: Drought is on going in Brunei, Indonesia, Cambodia, Laos, Malaysia, Papua New Guinea, Philippines, Vietnam",
+   "url": "http://www.gdacs.org/report.aspx?eventtype=DR&eventid=1018545",
+   "src": "GDACS",
+   "source_delayed": false,
+   "source_last_ok": "2026-12-23T19:19",
+   "tsu_flag_review": false,
+   "tsunami_warning_source": ""
+  },
+  {
+   "kind": "drought",
+   "iso": "VE",
+   "date": "12-21",
+   "ko": "GDACS: 가뭄 — Drought is on going in Aruba, Bolivia, Brazil, Colombia, , Guyana, Panama, Peru, Suriname, Venezuela",
+   "en": "GDACS: Drought is on going in Aruba, Bolivia, Brazil, Colombia, , Guyana, Panama, Peru, Suriname, Venezuela",
+   "url": "http://www.gdacs.org/report.aspx?eventtype=DR&eventid=1023877",
+   "src": "GDACS",
+   "source_delayed": false,
+   "source_last_ok": "2026-12-23T19:19",
+   "tsu_flag_review": false,
+   "tsunami_warning_source": ""
   },
   {
    "kind": "quake",
@@ -293,7 +293,7 @@
    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7ci",
    "src": "USGS",
    "source_delayed": false,
-   "source_last_ok": "2026-12-23T00:52",
+   "source_last_ok": "2026-12-23T19:19",
    "tsu_flag_review": false,
    "tsunami_warning_source": ""
   },
@@ -306,7 +306,7 @@
    "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON638",
    "src": "WHO",
    "source_delayed": false,
-   "source_last_ok": "2026-12-23T00:52",
+   "source_last_ok": "2026-12-23T19:19",
    "tsu_flag_review": false,
    "tsunami_warning_source": ""
   },
@@ -319,7 +319,7 @@
    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7bn",
    "src": "USGS",
    "source_delayed": false,
-   "source_last_ok": "2026-12-23T00:52",
+   "source_last_ok": "2026-12-23T19:19",
    "tsu_flag_review": false,
    "tsunami_warning_source": ""
   },
@@ -332,7 +332,7 @@
    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u78j",
    "src": "USGS",
    "source_delayed": false,
-   "source_last_ok": "2026-12-23T00:52",
+   "source_last_ok": "2026-12-23T19:19",
    "tsu_flag_review": false,
    "tsunami_warning_source": ""
   },
@@ -345,7 +345,7 @@
    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u78e",
    "src": "USGS",
    "source_delayed": false,
-   "source_last_ok": "2026-12-23T00:52",
+   "source_last_ok": "2026-12-23T19:19",
    "tsu_flag_review": false,
    "tsunami_warning_source": ""
   },
@@ -358,7 +358,7 @@
    "url": "http://www.gdacs.org/report.aspx?eventtype=EQ&eventid=1583419",
    "src": "GDACS",
    "source_delayed": false,
-   "source_last_ok": "2026-12-23T00:52",
+   "source_last_ok": "2026-12-23T19:19",
    "tsu_flag_review": false,
    "tsunami_warning_source": ""
   },
@@ -371,7 +371,7 @@
    "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON634",
    "src": "WHO",
    "source_delayed": false,
-   "source_last_ok": "2026-12-23T00:52",
+   "source_last_ok": "2026-12-23T19:19",
    "tsu_flag_review": false,
    "tsunami_warning_source": ""
   },
@@ -384,7 +384,7 @@
    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u727",
    "src": "USGS",
    "source_delayed": false,
-   "source_last_ok": "2026-12-23T00:52",
+   "source_last_ok": "2026-12-23T19:19",
    "tsu_flag_review": true,
    "tsunami_warning_source": "https://www.tsunami.gov/"
   },
@@ -397,7 +397,7 @@
    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6yx",
    "src": "USGS",
    "source_delayed": false,
-   "source_last_ok": "2026-12-23T00:52",
+   "source_last_ok": "2026-12-23T19:19",
    "tsu_flag_review": false,
    "tsunami_warning_source": ""
   },
@@ -410,7 +410,7 @@
    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u76p",
    "src": "USGS",
    "source_delayed": false,
-   "source_last_ok": "2026-12-23T00:52",
+   "source_last_ok": "2026-12-23T19:19",
    "tsu_flag_review": false,
    "tsunami_warning_source": ""
   },
@@ -423,7 +423,7 @@
    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u75e",
    "src": "USGS",
    "source_delayed": false,
-   "source_last_ok": "2026-12-23T00:52",
+   "source_last_ok": "2026-12-23T19:19",
    "tsu_flag_review": false,
    "tsunami_warning_source": ""
   },
@@ -436,7 +436,7 @@
    "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON633",
    "src": "WHO",
    "source_delayed": false,
-   "source_last_ok": "2026-12-23T00:52",
+   "source_last_ok": "2026-12-23T19:19",
    "tsu_flag_review": false,
    "tsunami_warning_source": ""
   },
@@ -449,7 +449,7 @@
    "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON637",
    "src": "WHO",
    "source_delayed": false,
-   "source_last_ok": "2026-12-23T00:52",
+   "source_last_ok": "2026-12-23T19:19",
    "tsu_flag_review": false,
    "tsunami_warning_source": ""
   },
@@ -462,7 +462,7 @@
    "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON636",
    "src": "WHO",
    "source_delayed": false,
-   "source_last_ok": "2026-12-23T00:52",
+   "source_last_ok": "2026-12-23T19:19",
    "tsu_flag_review": false,
    "tsunami_warning_source": ""
   },
@@ -475,22 +475,9 @@
    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6me",
    "src": "USGS",
    "source_delayed": false,
-   "source_last_ok": "2026-12-23T00:52",
+   "source_last_ok": "2026-12-23T19:19",
    "tsu_flag_review": true,
    "tsunami_warning_source": "https://www.tsunami.gov/"
-  },
-  {
-   "kind": "quake",
-   "iso": "JP",
-   "date": "12-16",
-   "ko": "USGS: 지진 — M5.7 Bonin Islands, Japan region",
-   "en": "USGS: M5.7 Bonin Islands, Japan region",
-   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6fx",
-   "src": "USGS",
-   "source_delayed": false,
-   "source_last_ok": "2026-12-23T00:52",
-   "tsu_flag_review": false,
-   "tsunami_warning_source": ""
   },
   {
    "kind": "epidemic",
@@ -501,7 +488,7 @@
    "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON635",
    "src": "WHO",
    "source_delayed": false,
-   "source_last_ok": "2026-12-23T00:52",
+   "source_last_ok": "2026-12-23T19:19",
    "tsu_flag_review": false,
    "tsunami_warning_source": ""
   },
@@ -514,7 +501,7 @@
    "url": "https://cneos.jpl.nasa.gov/ca/",
    "src": "NASA JPL",
    "source_delayed": false,
-   "source_last_ok": "2026-12-23T00:52",
+   "source_last_ok": "2026-12-23T19:19",
    "tsu_flag_review": false,
    "tsunami_warning_source": ""
   },
@@ -527,7 +514,7 @@
    "url": "https://cneos.jpl.nasa.gov/ca/",
    "src": "NASA JPL",
    "source_delayed": false,
-   "source_last_ok": "2026-12-23T00:52",
+   "source_last_ok": "2026-12-23T19:19",
    "tsu_flag_review": false,
    "tsunami_warning_source": ""
   },
@@ -540,7 +527,7 @@
    "url": "https://cneos.jpl.nasa.gov/ca/",
    "src": "NASA JPL",
    "source_delayed": false,
-   "source_last_ok": "2026-12-23T00:52",
+   "source_last_ok": "2026-12-23T19:19",
    "tsu_flag_review": false,
    "tsunami_warning_source": ""
   },
@@ -553,7 +540,7 @@
    "url": "https://cneos.jpl.nasa.gov/ca/",
    "src": "NASA JPL",
    "source_delayed": false,
-   "source_last_ok": "2026-12-23T00:52",
+   "source_last_ok": "2026-12-23T19:19",
    "tsu_flag_review": false,
    "tsunami_warning_source": ""
   },
@@ -566,7 +553,7 @@
    "url": "https://cneos.jpl.nasa.gov/ca/",
    "src": "NASA JPL",
    "source_delayed": false,
-   "source_last_ok": "2026-12-23T00:52",
+   "source_last_ok": "2026-12-23T19:19",
    "tsu_flag_review": false,
    "tsunami_warning_source": ""
   },
@@ -579,7 +566,7 @@
    "url": "https://cneos.jpl.nasa.gov/ca/",
    "src": "NASA JPL",
    "source_delayed": false,
-   "source_last_ok": "2026-12-23T00:52",
+   "source_last_ok": "2026-12-23T19:19",
    "tsu_flag_review": false,
    "tsunami_warning_source": ""
   }
@@ -1548,31 +1535,31 @@
   }
  ],
  "editorial_updated": "2026-12-23T10:30+09:00",
- "disasters_checked": "2026-12-23T00:52",
+ "disasters_checked": "2026-12-23T19:19",
  "disasters_source_health": {
   "usgs": {
    "status": "PASS",
-   "last_ok": "2026-12-23T00:52"
+   "last_ok": "2026-12-23T19:19"
   },
   "gdacs": {
    "status": "PASS",
-   "last_ok": "2026-12-23T00:52"
+   "last_ok": "2026-12-23T19:19"
   },
   "eonet": {
    "status": "PASS",
-   "last_ok": "2026-12-23T00:52"
+   "last_ok": "2026-12-23T19:19"
   },
   "who": {
    "status": "PASS",
-   "last_ok": "2026-12-23T00:52"
+   "last_ok": "2026-12-23T19:19"
   },
   "cneos": {
    "status": "PASS",
-   "last_ok": "2026-12-23T00:52"
+   "last_ok": "2026-12-23T19:19"
   },
   "swpc": {
    "status": "PASS",
-   "last_ok": "2026-12-23T00:52"
+   "last_ok": "2026-12-23T19:19"
   }
  },
  "disasters_degraded_sources": [],
