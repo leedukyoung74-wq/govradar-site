@@ -1,18 +1,28 @@
 {
  "v": 1,
- "updated": "2026-12-23T10:30+09:00",
+ "updated": "2026-12-24T09:58+09:00",
  "checked": "2026-12-24T00:53",
- "summary_ko": "지금 진행 중인 큰 무력충돌은 미국·이스라엘–이란 전쟁(2026년 2월 28일 시작)과 러시아–우크라이나 전쟁입니다. 12월 22일 이란 혁명수비대는 호르무즈 해협에서 유조선 4척이 폭발했다고 주장했고, 예멘의 후티는 사우디 아람코 시설 등 3곳을 공격했다고 주장했으며(모두 독립 확인 전), 같은 날 브렌트유는 3.6% 올라 배럴당 93.90달러로 마감했습니다. 러시아와 우크라이나의 첫 연말연시 휴전은 12월 24일 시작될 예정이며, 크렘린은 12월 22일 크림대교 공격에도 휴전 방침이 그대로라고 밝혔습니다. 한반도와 관련해 트럼프 미국 대통령은 12월 18일 무역·방위비 협의가 안 되면 주한미군을 철수할 수 있다고 말했으나, 결정된 것은 없고 양국은 협의를 이어 가기로 했습니다. 자연재해·감염병은 공식 기관 원문(USGS·GDACS·NASA·WHO)을 매일 자동 반영합니다.",
- "summary_en": "The major armed conflicts currently under way are the US–Israel–Iran war (which began on 28 February 2026) and the Russia–Ukraine war. On 22 Dec Iran's Revolutionary Guards claimed that four oil tankers had exploded in the Strait of Hormuz and Yemen's Houthis claimed attacks on three Saudi sites including an Aramco facility (neither independently verified); Brent crude closed 3.6% higher at $93.90 a barrel that day. The first Russia–Ukraine holiday ceasefire is due to start on 24 Dec, and on 22 Dec the Kremlin said the truce stands despite attacks on the Crimean bridge. On the Korean Peninsula, US President Trump said on 18 Dec that US troops could leave South Korea without a deal on trade and military costs; no decision was made and the two sides agreed to keep talking. Natural hazards and epidemics are updated daily from official sources (USGS, GDACS, NASA, WHO).",
+ "summary_ko": "지금 진행 중인 큰 무력충돌은 미국·이스라엘–이란 전쟁(2026년 2월 28일 시작)과 러시아–우크라이나 전쟁입니다. 러시아 국방부는 12월 24일 우크라이나 전선 전체에서 48시간 성탄절 휴전이 시작됐다고 발표했으며, 휴전 직전인 12월 23일 러시아 공습으로 우크라이나에서 최소 14~20명이 숨졌습니다(보도별 차이). 12월 23일 트럼프 미국 대통령이 당장 이란을 공격할 계획은 없다고 말한 뒤 국제유가는 3%대 떨어졌습니다. 한반도와 관련해 트럼프 대통령은 12월 18일 무역·방위비 협의가 안 되면 주한미군을 철수할 수 있다고 말했으나, 결정된 것은 없고 양국은 협의를 이어 가기로 했습니다. 자연재해·감염병은 공식 기관 원문(USGS·GDACS·NASA·WHO)을 매일 자동 반영합니다.",
+ "summary_en": "The major armed conflicts currently under way are the US–Israel–Iran war (which began on 28 February 2026) and the Russia–Ukraine war. Russia's defence ministry announced that a 48-hour Christmas ceasefire began along the whole front in Ukraine on 24 Dec; Russian strikes on 23 Dec, just before the truce, killed at least 14 to 20 people in Ukraine (tolls vary by report). Oil prices fell by more than 3% on 23 Dec after US President Trump said there were no immediate plans to attack Iran. On the Korean Peninsula, Trump said on 18 Dec that US troops could leave South Korea without a deal on trade and military costs; no decision was made and the two sides agreed to keep talking. Natural hazards and epidemics are updated daily from official sources (USGS, GDACS, NASA, WHO).",
  "hotspots": [
   {
    "iso": "IR",
    "level": "war",
    "ko": "미국·이스라엘–이란 / 호르무즈 해협",
    "en": "US–Israel vs Iran / Strait of Hormuz",
-   "status_ko": "전쟁 진행 중 · 12-22 이란 혁명수비대 '호르무즈 해협서 유조선 4척 폭발' 주장 · 12-22 후티 '사우디 아람코·가스 시설·지잔항 공격' 주장 · 12-21 이라크서 미국 드론 공습, 이란인 사망",
-   "status_en": "War ongoing · 22 Dec IRGC claims four tankers exploded in the Strait of Hormuz · 22 Dec Houthis claim attacks on Saudi Aramco and gas facilities and Jazan port · 21 Dec US drone strike in Iraq kills Iranians",
+   "status_ko": "전쟁 진행 중 · 12-23 트럼프 '당장 이란 공격 계획 없다', 국제유가 3%대 하락 · 12-22 이란 혁명수비대 '호르무즈 해협서 유조선 4척 폭발' 주장 · 12-22 후티 '사우디 아람코 등 공격' 주장",
+   "status_en": "War ongoing · 23 Dec Trump says no immediate plans to attack Iran; oil falls more than 3% · 22 Dec IRGC claims four tankers exploded in the Strait of Hormuz · 22 Dec Houthis claim attacks on Saudi Aramco and other sites",
    "facts": [
+    {
+     "ko": "트럼프 발언·유가: 12월 23일(현지시간) 트럼프 미국 대통령이 당장 이란을 공격할 계획은 없다고 말한 뒤 국제유가가 3%대 떨어졌다(SBS·연합인포맥스·YTN 보도). 앞서 ABC는 트럼프가 이란 전쟁 재개를 생각하고 있다는 보도를 전했다.",
+     "en": "Trump remark and oil: on 23 Dec (US time) oil prices fell by more than 3% after US President Trump said there were no immediate plans to attack Iran (reported by SBS, Yonhap Infomax and YTN). Earlier, ABC relayed a report that Trump was thinking about resuming the Iran war.",
+     "v": "ok",
+     "src": [
+      "https://news.sbs.co.kr/news/endPage.do?news_id=N1008907705",
+      "https://news.einfomax.co.kr/news/articleView.html?idxno=4451120",
+      "https://www.ytn.co.kr/_ln/0104_202612240623356223"
+     ]
+    },
     {
      "ko": "호르무즈·사우디: 12월 22일 이란 혁명수비대(IRGC) 해군은 호르무즈 해협 동쪽과 서쪽에서 유조선 4척이 폭발해 불이 났다고 주장했다. 같은 날 후티는 사우디 동부 우스마니야 가스 시설, 리야드의 아람코 시설, 지잔항 등 3곳을 공격했다고 주장했으며, 사우디 정부는 즉각 입장을 내지 않았다. 양측 주장은 독립 확인되지 않았다(연합인포맥스·로이터 인용 보도).",
      "en": "Hormuz and Saudi Arabia: on 22 Dec the navy of Iran's Revolutionary Guards (IRGC) claimed that four oil tankers had exploded and caught fire on the eastern and western sides of the Strait of Hormuz. The same day the Houthis claimed attacks on three sites: a gas facility at Uthmaniyah in eastern Saudi Arabia, an Aramco facility in Riyadh and Jazan port; the Saudi government gave no immediate response. Neither claim has been independently verified (reported by Yonhap Infomax and others citing Reuters).",
@@ -57,14 +67,6 @@
       "https://english.ahram.org.eg/UI/Front/Inner.aspx?NewsContentID=586237",
       "https://www.aljazeera.com/news/2026/12/19/houthis-claim-strikes-on-saudi-power-stations-urge-port-evacuations"
      ]
-    },
-    {
-     "ko": "세계보건기구(WHO) 예멘 집계: 12월 18일 AP 보도에 따르면 WHO는 8월 예멘에서 전투가 다시 시작된 뒤 2,780명 넘게 숨지고 13,040명 넘게 다쳤다고 밝혔다. 유엔은 10월 초부터 후티가 봉쇄한 타이즈의 상황이 빠르게 나빠지고 있다고 밝혔다.",
-     "en": "WHO on Yemen: according to an 18 Dec AP report, the World Health Organization says more than 2,780 people have been killed and more than 13,040 injured in Yemen since fighting resumed in August. The UN said conditions in Taiz, besieged by the Houthis since early October, are deteriorating rapidly.",
-     "v": "official",
-     "src": [
-      "https://www.clickondetroit.com/business/2026/12/18/iran-backed-houthi-rebels-say-airstrike-in-yemen-kills-2-children-and-other-mideast-news/"
-     ]
     }
    ]
   },
@@ -73,9 +75,28 @@
    "level": "war",
    "ko": "러시아–우크라이나",
    "en": "Russia–Ukraine",
-   "status_ko": "전쟁 진행 중 · 첫 연말연시 휴전 12-24~26(모스크바 시간) · 12-22 크렘린 '크림대교 공격에도 휴전 유지' · 12-21 자포리자 일대 러시아 공격으로 6명 사망(현지 당국)",
-   "status_en": "War ongoing · First holiday ceasefire 24–26 Dec (Moscow time) · 22 Dec Kremlin says the truce stands despite attacks on the Crimean bridge · 21 Dec Russian attacks kill six around Zaporizhzhia (local authorities)",
+   "status_ko": "전쟁 진행 중 · 12-24 48시간 성탄 휴전 시작(러시아 국방부 발표) · 12-23 휴전 직전 러시아 공습으로 최소 14~20명 사망(보도별 차이) · 새해·1월 초 추가 휴전 예정",
+   "status_en": "War ongoing · 24 Dec 48-hour Christmas ceasefire begins (Russian defence ministry) · 23 Dec Russian strikes kill at least 14–20 just before the truce (tolls vary by report) · Further truces planned for New Year and early January",
    "facts": [
+    {
+     "ko": "성탄 휴전 시작: 러시아 국방부는 12월 24일(모스크바 시간) 우크라이나 전선 전체에서 48시간 성탄절 휴전이 시작됐다고 발표했다. 우크라이나와 러시아는 새해와 1월 초에도 휴전을 이어 갈 예정이다(BBC·연합뉴스·뉴시스 보도).",
+     "en": "Christmas truce begins: Russia's defence ministry announced that a 48-hour Christmas ceasefire began along the whole front in Ukraine on 24 Dec (Moscow time). Further truces are planned over the New Year and in early January (reported by the BBC, Yonhap and Newsis).",
+     "v": "ok",
+     "src": [
+      "https://www.msn.com/en-us/news/other/ukraine-and-russia-two-day-christmas-ceasefire-period-begins/ar-AA2kdU8z",
+      "https://www.yna.co.kr/view/AKR20261224019300009"
+     ]
+    },
+    {
+     "ko": "휴전 직전 공습: 12월 23일 러시아의 미사일·드론 공격으로 우크라이나에서 많은 사람이 숨졌다. 사망자는 보도마다 달라 BBC는 최소 14명, LA타임스는 17명, 로이터는 최소 20명이라고 전했다. 유엔도 우크라이나의 인명 피해 공격을 보도했다.",
+     "en": "Strikes just before the truce: Russian missile and drone attacks on 23 Dec killed many people in Ukraine. Reported death tolls differ: at least 14 (BBC), 17 (Los Angeles Times) and at least 20 (Reuters). UN News also reported the deadly attacks.",
+     "v": "ok",
+     "src": [
+      "https://www.bbc.co.uk/news/articles/cqgkk722013zo",
+      "https://www.msn.com/en-gb/news/world/russian-missile-attacks-on-ukraine-kill-at-least-20-people-hours-before-christmas-ceasefire/ar-AA2keeA3",
+      "https://news.un.org/en/story/2026/12/1169066"
+     ]
+    },
     {
      "ko": "휴전 유지: 12월 22일 페스코프 크렘린궁 대변인은 우크라이나의 잇따른 크림대교 공격에도 연말연시 휴전 방침에 변함이 없다고 말했다. 첫 휴전은 모스크바 시간 12월 24일 0시 1분부터 26일 0시 1분까지다(연합뉴스·머니투데이, 로이터 인용 보도).",
      "en": "Ceasefire stands: on 22 Dec Kremlin spokesman Dmitry Peskov said the holiday ceasefire remains in place despite Ukraine's repeated attacks on the Crimean bridge. The first truce runs from 00:01 on 24 Dec to 00:01 on 26 Dec, Moscow time (reported by Yonhap and Money Today, citing Reuters).",
@@ -110,25 +131,6 @@
      "src": [
       "https://www.aljazeera.com/news/2026/12/18/ukraine-strikes-key-bridge-that-connects-russia-with-crimea",
       "https://ca.finance.yahoo.com/news/ukraine-strikes-kerch-bridge-crimea-114634547.html"
-     ]
-    },
-    {
-     "ko": "휴전 기간과 흑해: 12월 17일 러시아 크렘린궁 페스코프 대변인은 연말연시 휴전이 흑해에도 적용된다고 밝혔다. 우크라이나가 흑해에서 공격하지 않는 것이 조건이며, 앞서 흑해는 빠진다고 했던 말을 바로잡은 것이다. 러시아 국방부가 밝힌 휴전 기간은 12월 24~26일, 12월 31일~1월 2일, 1월 6~8일이다(모스크바타임스·뉴스핌 보도).",
-     "en": "Ceasefire dates and the Black Sea: on 17 Dec Kremlin spokesman Dmitry Peskov said the holiday ceasefire also applies to the Black Sea, provided Ukraine carries out no strikes there, correcting his earlier statement that it did not. Russia's defence ministry has given the periods as 24–26 Dec, 31 Dec–2 Jan and 6–8 Jan (reported by The Moscow Times and Newspim).",
-     "v": "ok",
-     "src": [
-      "https://www.themoscowtimes.com/2026/12/17/reversing-course-kremlin-says-holiday-ceasefire-includes-black-sea-a812550",
-      "https://www.newspim.com/news/view/20261218000200"
-     ]
-    },
-    {
-     "ko": "키이우 차량 폭발: 12월 12일(한국시간) CNN은 키이우에서 일어난 차량 폭발로 우크라이나 장성 1명을 포함해 4명이 숨졌다고 보도했다. 이코노미스트와 파이낸셜뉴스도 이 폭발을 보도했다. 폭발 원인은 공식적으로 확인되지 않았다.",
-     "en": "Kyiv car explosion: on 12 Dec (Korea time) CNN reported that a Ukrainian general was among four people killed in a car explosion in Kyiv. The Economist and Financial News also reported the blast. The cause has not been officially confirmed.",
-     "v": "ok",
-     "src": [
-      "https://www.msn.com/en-us/news/other/ukrainian-general-among-four-killed-in-kyiv-car-explosion/ar-AA2jml5t",
-      "https://www.economist.com/the-world-in-brief/2026/12/12/22c1b5b2-ec13-41e2-9177-2fca691c1f15",
-      "https://www.fnnews.com/news/202612121500374259"
      ]
     }
    ]
@@ -1521,7 +1523,7 @@
    }
   }
  ],
- "editorial_updated": "2026-12-23T10:30+09:00",
+ "editorial_updated": "2026-12-24T09:58+09:00",
  "disasters_checked": "2026-12-24T00:53",
  "disasters_source_health": {
   "usgs": {
