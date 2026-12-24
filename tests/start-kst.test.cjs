@@ -7,9 +7,9 @@ function at(file, now, updated, td) {
   vm.runInContext(s.slice(a, b) + ";TD=" + JSON.stringify(td || null) + ";stamp()", c); return [el["st-upd"].textContent, String(el.new.textContent)];
 }
 const KO = "public/start/index.html", EN = "public/start/en/index.html", T25 = { date: "2026-12-25", n: { new: 24 } };
-test("대표가 본 화면: 15:39 UTC 는 한국 12월 25일 00:39", () => { assert.deepEqual(at(KO, "2026-12-24T23:19:00Z", "2026-12-24T15:39Z", T25), ["오늘 12월 25일 · 자료 갱신 12월 25일 00:39 (한국 시간)", "24"]); assert.deepEqual(at(EN, "2026-12-24T23:19:00Z", "2026-12-24T15:39Z", T25), ["Today 25 Dec · Data updated 25 Dec 00:39 (Korea time)", "24"]); });
-test("자정 1분 전과 정각", () => { assert.equal(at(KO, "2026-12-25T14:59:00Z", "2026-12-24T15:39Z", T25)[0], "오늘 12월 25일 · 자료 갱신 12월 25일 00:39 (한국 시간)"); assert.deepEqual(at(KO, "2026-12-25T15:00:00Z", "2026-12-24T15:39Z", T25), ["오늘 12월 26일 · 오늘 자료는 아직 없습니다. 마지막 갱신 12월 25일 00:39 (한국 시간)", "–"]); });
-test("새 자료가 오면 다시 오늘 갱신", () => assert.deepEqual(at(KO, "2026-12-25T15:40:00Z", "2026-12-25T15:31Z", { date: "2026-12-26", n: { new: 0 } }), ["오늘 12월 26일 · 자료 갱신 12월 26일 00:31 (한국 시간)", "0"]));
-test("해가 바뀌는 자정", () => assert.equal(at(KO, "2026-12-31T15:00:00Z", "2026-12-31T10:00Z")[0], "오늘 1월 1일 · 오늘 자료는 아직 없습니다. 마지막 갱신 12월 31일 19:00 (한국 시간)"));
+test("대표가 본 화면: 15:39 UTC 는 한국 12월 25일 00:39", () => { assert.deepEqual(at(KO, "2026-12-24T23:19:00Z", "2026-12-24T15:39Z", T25), ["오늘 12월 25일\n자료 갱신 12월 25일 00:39 (한국 시간)", "24"]); assert.deepEqual(at(EN, "2026-12-24T23:19:00Z", "2026-12-24T15:39Z", T25), ["Today 25 Dec\nData updated 25 Dec 00:39 (Korea time)", "24"]); });
+test("자정 1분 전과 정각", () => { assert.equal(at(KO, "2026-12-25T14:59:00Z", "2026-12-24T15:39Z", T25)[0], "오늘 12월 25일\n자료 갱신 12월 25일 00:39 (한국 시간)"); assert.deepEqual(at(KO, "2026-12-25T15:00:00Z", "2026-12-24T15:39Z", T25), ["오늘 12월 26일\n오늘 자료는 아직 없습니다. 마지막 갱신 12월 25일 00:39 (한국 시간)", "–"]); });
+test("새 자료가 오면 다시 오늘 갱신", () => assert.deepEqual(at(KO, "2026-12-25T15:40:00Z", "2026-12-25T15:31Z", { date: "2026-12-26", n: { new: 0 } }), ["오늘 12월 26일\n자료 갱신 12월 26일 00:31 (한국 시간)", "0"]));
+test("해가 바뀌는 자정", () => assert.equal(at(KO, "2026-12-31T15:00:00Z", "2026-12-31T10:00Z")[0], "오늘 1월 1일\n오늘 자료는 아직 없습니다. 마지막 갱신 12월 31일 19:00 (한국 시간)"));
 test("시각을 읽을 수 없으면 지어내지 않는다", () => assert.deepEqual(at(KO, "2026-12-25T00:00:00Z", "어제"), [undefined, "–"]));
 test("UTC 로 적은 자리가 남지 않는다", () => { for (const f of [KO, EN]) assert.ok(!/st-upd[^\n]*UTC/.test(fs.readFileSync(path.join(__dirname, "..", f), "utf8"))); });

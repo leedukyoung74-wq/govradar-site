@@ -42,7 +42,7 @@
 <script>window.GVH_LANG_URL=function(l){return l==="ko"?"/start/":"/start/en/"};</script><script src="/assets/gvhdr.js?v=9911f83c" data-l="ko" data-g="home" data-a="start"></script>
 <main>
 <section class="hero"><div class="st-globe"><img class="gl-logo" src="/assets/logo-h-lg.webp" alt="GOV RADAR" width="900" height="301" fetchpriority="high"><div class="gl-stage"><img class="gl-poster" src="/assets/start-globe-poster.webp" alt="" fetchpriority="high"><canvas role="img" aria-label="열린 입찰이 있는 나라를 금색으로 표시한 회전 지구본"></canvas><img class="gl-mark" src="/assets/start-globe-wmm.webp?v=1" alt="" width="192" height="192"></div></div><div class="w"><p class="k">GOV RADAR · 맞춤 입찰 찾기</p><h1>우리 회사에 맞는 해외 정부 입찰,<br>지금 3건을 바로 보여 드립니다</h1><p class="l">업종과 관심 나라만 고르세요. 가입 없이, 오늘 열려 있는 공식 공고 중에서 골라 드립니다.</p>
-<a class="go2" href="#pick">내 업종 입찰 찾기</a><div class="stats"><div><b data-k="open">1125</b><span>열린 공고</span></div><div><b data-k="new">165</b><span>오늘 새로</span></div><div><b data-k="urg">209</b><span>마감 임박(3일 내)</span></div><div><b data-k="ctr">107</b><span>나라</span></div></div><p class="upd"><span id="st-upd">자료 갱신 12월 1일 12:21 (한국 시간)</span></p></div></section>
+<a class="go2" href="#pick">내 업종 입찰 찾기</a><div class="stats"><div><b data-k="open">1125</b><span>열린 공고</span></div><div><b data-k="new">165</b><span>오늘 새로</span></div><div><b data-k="urg">209</b><span>마감 임박(3일 내)</span></div><div><b data-k="ctr">107</b><span>나라</span></div></div><p class="upd"><span id="st-upd" style="white-space:pre-line">자료 갱신 12월 1일 12:21 (한국 시간)</span></p></div></section>
 <div class="w"><section class="pick" id="pick" aria-label="맞춤 기회 보기"><h2>1. 업종</h2><div class="chips" id="secs"></div>
 <h2>2. 관심 나라 (최대 3곳, 비우면 전체)</h2><div class="ctr"><input id="cin" list="cl" placeholder="나라 검색·선택" autocomplete="off"><datalist id="cl"></datalist><span id="tags"></span></div>
 <button class="go" id="go" type="button">맞춤 기회 보기</button></section>
@@ -67,7 +67,7 @@ function kst(ms){return new Date(ms+9*3600e3).toISOString()}
 var today=kst(Date.now()).slice(0,10),TD=null;
 function md(d){return +d.slice(5,7)+"월 "+ +d.slice(8,10)+"일"}
 function stamp(){var u=document.getElementById("st-upd"),ms=Date.parse(String(D&&D.updated||"")),b=document.querySelector('.stats [data-k="new"]');
- if(u&&isFinite(ms)){var k=kst(ms),w=md(k)+" "+k.slice(11,16);u.textContent=k.slice(0,10)===today?"오늘 "+md(today)+" · 자료 갱신 "+w+" (한국 시간)":"오늘 "+md(today)+" · 오늘 자료는 아직 없습니다. 마지막 갱신 "+w+" (한국 시간)"}
+ if(u&&isFinite(ms)){var k=kst(ms),w=md(k)+" "+k.slice(11,16);u.textContent=k.slice(0,10)===today?"오늘 "+md(today)+"\n자료 갱신 "+w+" (한국 시간)":"오늘 "+md(today)+"\n오늘 자료는 아직 없습니다. 마지막 갱신 "+w+" (한국 시간)"}
  if(b)b.textContent=TD&&TD.date===today&&TD.n&&TD.n.new!=null?TD.n.new:"–"}
 setInterval(function(){var n=kst(Date.now()).slice(0,10);if(n!==today){today=n;stamp();if(D&&!document.getElementById("out").hidden)show()}if(D&&!document.hidden&&kst(Date.parse(String(D.updated||""))||0).slice(0,10)!==today&&Date.now()-(fresh.at||0)>3e5)fresh()},3e4);
 function days(d){return Math.round((Date.parse(d)-Date.parse(today))/864e5)}
