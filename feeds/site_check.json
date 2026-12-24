@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-24T11:42Z",
+ "checked": "2026-12-24T15:43Z",
  "pages": [
   {
    "page": "/ko/mdb/?stay=1",
@@ -25,23 +25,23 @@
  "feeds": {
   "tenders.json": {
    "status": 200,
-   "updated": "2026-12-24T11:37Z",
+   "updated": "2026-12-24T15:39Z",
    "age_hours": 0.1,
-   "count": 1077,
+   "count": 1073,
    "fresh": true,
    "issue": "ok"
   },
   "cty/_summary.json": {
    "status": 200,
-   "updated": "2026-12-24T11:41Z",
+   "updated": "2026-12-24T15:42Z",
    "age_hours": 0.0,
-   "count": 985,
+   "count": 972,
    "fresh": true,
    "issue": "ok"
   },
   "awards.json": {
    "status": 200,
-   "updated": "2026-12-24T11:40Z",
+   "updated": "2026-12-24T15:42Z",
    "age_hours": 0.0,
    "count": 1494,
    "fresh": true,
@@ -49,7 +49,7 @@
   }
  },
  "local": {
-  "items": 1077,
+  "items": 1073,
   "missing_fields": {},
   "sources": [
    "EU TED",
