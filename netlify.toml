@@ -1,0 +1,4 @@
+# 공개 파일만 골라 dist 로 옮겨 게시한다. 내부 파일(ops, scripts, docs, review, quality 등)은 게시물에 들어가지 않는다.
+[build]
+  command = "node netlify/public-only.mjs"
+  publish = "dist"

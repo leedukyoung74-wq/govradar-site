@@ -1,0 +1,14 @@
+name: 옛 주소 이동 규칙 시험 (읽기만, 게시 없음)
+on:
+  pull_request:
+    branches: [main]
+    paths: ['netlify/**', 'netlify.toml', 'tests/old-address.test.mjs', '.github/workflows/wmm_old_address_check.yml']
+permissions: { contents: read }
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - run: node --test tests/old-address.test.mjs
