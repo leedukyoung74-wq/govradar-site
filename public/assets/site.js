@@ -452,7 +452,8 @@ window.gvLang = function (sel) {
   try { if (!localStorage.getItem("gv_owner") || location.pathname.indexOf("/owner/") === 0) return; } catch (e) { return; }
   var a = document.createElement("a"); a.href = "/owner/"; a.textContent = "운영자 화면";
   a.setAttribute("style", "position:fixed;right:14px;bottom:14px;z-index:9999;background:#1d2b4f;color:#fff;font-weight:700;font-size:13px;padding:9px 14px;border-radius:20px;box-shadow:0 2px 8px rgba(0,0,0,.25);text-decoration:none");
-  document.body.appendChild(a);
+  var menu = document.getElementById("navlinks") || document.getElementById("gvhl");
+  if (menu && innerWidth <= 1020) { a.removeAttribute("style"); menu.appendChild(a); } else document.body.appendChild(a);   // 휴대폰에서는 글을 가리지 않게 메뉴 안으로
 })();
 
 /* home: hero search + collapsible country list */
