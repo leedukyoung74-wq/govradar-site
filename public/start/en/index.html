@@ -42,7 +42,7 @@
 <script>window.GVH_LANG_URL=function(l){return l==="ko"?"/start/":"/start/en/"};</script><script src="/assets/gvhdr.js?v=9911f83c" data-l="en" data-g="home" data-a="start"></script>
 <main>
 <section class="hero"><div class="st-globe"><img class="gl-logo" src="/assets/logo-h-lg.webp" alt="GOV RADAR" width="900" height="301" fetchpriority="high"><div class="gl-stage"><img class="gl-poster" src="/assets/start-globe-poster.webp" alt="" fetchpriority="high"><canvas role="img" aria-label="Rotating globe with countries that have open tenders marked in gold"></canvas><img class="gl-mark" src="/assets/start-globe-wmm.webp?v=1" alt="" width="192" height="192"></div></div><div class="w"><p class="k">GOV RADAR · find matching tenders</p><h1>Government tenders that fit your business —<br>three of them, right now</h1><p class="l">Choose your sector and countries. No sign-up: we pick from official notices that are open today.</p>
-<a class="go2" href="#pick">Find tenders for my sector</a><div class="stats"><div><b data-k="open">1125</b><span>Open notices</span></div><div><b data-k="new">165</b><span>New today</span></div><div><b data-k="urg">209</b><span>Closing within 3 days</span></div><div><b data-k="ctr">107</b><span>Countries</span></div></div><p class="upd"><span id="st-upd" style="white-space:pre-line">Data updated 1 Dec 12:21 (Korea time)</span></p></div></section>
+<a class="go2" href="#pick">Find tenders for my sector</a><div class="stats"><div><b data-k="open">1125</b><span>Open notices</span></div><div><b data-k="new">165</b><span>New today</span></div><div><b data-k="urg">209</b><span>Closing within 3 days</span></div><div><b data-k="ctr">107</b><span>Countries</span></div></div><p class="upd"><span id="st-upd" style="white-space:pre-line">Data updated 1 Dec 2026</span></p></div></section>
 <div class="w"><section class="pick" id="pick" aria-label="Show my matches"><h2>1. Sector</h2><div class="chips" id="secs"></div>
 <h2>2. Countries (up to 3, leave empty for all)</h2><div class="ctr"><input id="cin" list="cl" placeholder="Search and add a country" autocomplete="off"><datalist id="cl"></datalist><span id="tags"></span></div>
 <button class="go" id="go" type="button">Show my matches</button></section>
@@ -62,14 +62,20 @@ function hit(ev){try{var b=JSON.stringify({e:ev,l:L});if(navigator.sendBeacon)na
 try{var s=JSON.parse(localStorage.getItem(KEY)||"null");if(s){st.sec=s.sec||"";st.ctr=s.ctr||[];st.seen=s.seen||[]}}catch(x){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(x){}}
 function tier(){try{var t=window.WMMAuth&&WMMAuth.tier();if(!t)return"anon";return /^(m[1-5]|admin|uni|edu|youth)$/.test(t)?"paid":"free"}catch(x){return"anon"}}
-// 날짜는 한국 시간 기준. 자정이 지나면 화면의 '오늘'도 바뀐다. 갱신 시각은 자료에 적힌 값을 한국 시간으로 옮길 뿐 고치지 않는다.
+// 화면의 '오늘'과 갱신 시각은 보는 사람이 있는 곳의 시간으로 보인다. 자료에 적힌 시각은 옮겨 보여 줄 뿐 고치지 않는다.
+// 마감이 지난 공고를 거르는 기준(today)은 전과 같이 한국 날짜다.
 function kst(ms){return new Date(ms+9*3600e3).toISOString()}
-var today=kst(Date.now()).slice(0,10),TD=null;
-function md(d){var M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];return +d.slice(8,10)+" "+M[+d.slice(5,7)-1]}
-function stamp(){var u=document.getElementById("st-upd"),ms=Date.parse(String(D&&D.updated||"")),b=document.querySelector('.stats [data-k="new"]');
- if(u&&isFinite(ms)){var k=kst(ms),w=md(k)+" "+k.slice(11,16);u.textContent=k.slice(0,10)===today?"Today "+md(today)+"\nData updated "+w+" (Korea time)":"Today "+md(today)+"\nNo update yet today. Last updated "+w+" (Korea time)"}
- if(b)b.textContent=TD&&TD.date===today&&TD.n&&TD.n.new!=null?TD.n.new:"–"}
-setInterval(function(){var n=kst(Date.now()).slice(0,10);if(n!==today){today=n;stamp();if(D&&!document.getElementById("out").hidden)show()}if(D&&!document.hidden&&kst(Date.parse(String(D.updated||""))||0).slice(0,10)!==today&&Date.now()-(fresh.at||0)>3e5)fresh()},3e4);
+var today=kst(Date.now()).slice(0,10),TD=null,ZONE;try{ZONE=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(x){ZONE=""}
+function p2(n){return(n<10?"0":"")+n}
+function day(t){return t.getFullYear()+"-"+p2(t.getMonth()+1)+"-"+p2(t.getDate())}
+function md(t){return t.getDate()+" "+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][t.getMonth()]}
+function zone(t){var m=-t.getTimezoneOffset(),a=Math.abs(m),g="GMT"+(m<0?"-":"+")+Math.floor(a/60)+(a%60?":"+p2(a%60):"");return ZONE==="Asia/Seoul"?"Korea time":"your local time, "+g}
+var mine=day(new Date(Date.now()));
+function isToday(v){var ms=Date.parse(String(v||""));return isFinite(ms)&&day(new Date(ms))===mine}
+function stamp(){var u=document.getElementById("st-upd"),ms=Date.parse(String(D&&D.updated||"")),b=document.querySelector('.stats [data-k="new"]'),now=new Date(Date.now());mine=day(now);
+ if(u&&isFinite(ms)){var t=new Date(ms),w=md(t)+" "+p2(t.getHours())+":"+p2(t.getMinutes())+" ("+zone(t)+")";u.textContent=isToday(D.updated)?"Today "+md(now)+"\nData updated "+w:"Today "+md(now)+"\nNo update yet today. Last updated "+w}
+ if(b)b.textContent=TD&&isToday(TD.updated)&&TD.n&&TD.n.new!=null?TD.n.new:"–"}
+setInterval(function(){var n=kst(Date.now()).slice(0,10),c=n!==today;today=n;if(c||day(new Date(Date.now()))!==mine){stamp();if(c&&D&&!document.getElementById("out").hidden)show()}if(D&&!document.hidden&&!isToday(D.updated)&&Date.now()-(fresh.at||0)>3e5)fresh()},3e4);
 function days(d){return Math.round((Date.parse(d)-Date.parse(today))/864e5)}
 function chips(){var h='<button type="button" data-s="" aria-pressed="'+(!st.sec)+'">'+e(T.all)+'</button>';D.sec.forEach(function(s){h+='<button type="button" data-s="'+s[0]+'" aria-pressed="'+(st.sec===s[0])+'">'+e(s[1])+'</button>'});
  var c=document.getElementById("secs");c.innerHTML=h;c.querySelectorAll("button").forEach(function(b){b.onclick=function(){st.sec=b.dataset.s;chips();hit("pick")}})}
