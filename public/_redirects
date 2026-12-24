@@ -1,3 +1,9 @@
+/review  /ko/  302
+/review/  /ko/  302
+/review/*  /ko/  302
+/quality  /ko/  302
+/quality/  /ko/  302
+/quality/*  /ko/  302
 /about  /ko/about/  301
 /about/  /ko/about/  301
 /conflict  /ko/conflict/  301
