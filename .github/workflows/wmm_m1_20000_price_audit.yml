@@ -15,7 +15,7 @@ permissions:
 jobs:
   inventory:
     runs-on: ubuntu-24.04
-    timeout-minutes: 6
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
@@ -30,16 +30,34 @@ jobs:
         shell: bash
         run: |
           python3 - <<'PY'
-          import pathlib,re,collections
-          legacy=re.compile(r'(?<!\d)(?:19[, .]?800|198[, .]?000)(?!\d)')
+          import pathlib,re,collections,html,unicodedata,sys,traceback
+          FOUND=3  # 0 정상, 3 옛 가격 발견, 그 밖(2 포함)은 검사 자체의 오류
+          def hook(t,v,tb):
+              traceback.print_exception(t,v,tb); print('AUDIT_ERROR: the check itself failed; this is not a price finding',flush=True); sys.stdout.flush(); import os; os._exit(2)
+          sys.excepthook=hook
+          def normalize(t):
+              t=re.sub(r'<!--.*?-->','',t,flags=re.S)
+              t=re.sub(r'<br\b[^<>]*>','\n',t)
+              # inline tags are removed so split prices join; block/cell tags are kept so separate numbers do not
+              t=re.sub(r'</?(?:a|abbr|b|bdi|bdo|cite|code|data|del|i|ins|u|em|strong|span|small|sup|sub|mark|font|time|wbr|label|q|s)\b[^<>]*>','',t)
+              t=unicodedata.normalize('NFKC',html.unescape(t))
+              return re.sub('[\u00ad\u200b-\u200f\u2060\ufeff]','',t)
+          # a line break joins two parts only when a comma shows they are one number
+          NUM=r'(?<!\d)(?:19(?:[,.]?[ ]?800|[ ]?,\s+800)|198(?:[,.]?[ ]?000|[ ]?,\s+000))(?!\d)'
+          KO=(r'(?<![\d.])(?:(?:1\.98|19\.8)\s*만\s*원|1\s*만\s*9\s*천\s*8\s*백\s*원|1\s*만\s*9,?800\s*원|19\s*만\s*8\s*(?:천|,?000)\s*원)'
+              r'|(?<![일이삼사오육칠팔구십백천])(?:(?:일)?만\s*구천\s*팔백|십구만\s*팔천)\s*원')
+          legacy=re.compile(NUM+'|'+KO)
           old=re.compile(r'(?<!\d)(?:20[, .]?000|200[, .]?000)(?!\d)')
-          for root,extensions in (('live/public',{'.html','.js','.json'}),('src',{'.py','.html','.js','.json','.yml'})):
+          for root,extensions in (('live/public',{'.html','.js','.json','.txt','.svg','.xml','.md','.csv','.webmanifest'}),('src',{'.py','.html','.js','.json','.yml'})):
               rows=[]
               for p in pathlib.Path(root).rglob('*'):
                   if not p.is_file() or p.suffix not in extensions or '/.git/' in str(p):continue
-                  if root=='src' and ('/public/' in str(p) or '/cf/' in str(p) or '/data_branch/' in str(p)):continue
+                  if root=='src' and ('/public/' in str(p) or '/data_branch/' in str(p)):continue
                   try:s=p.read_text('utf8')
                   except (UnicodeError,OverflowError):continue
+                  # publish.yml quotes the old prices only to forbid them; drop that exact guard, keep scanning the rest.
+                  if str(p)=='src/.github/workflows/publish.yml':s=s.replace("! grep -qE '19,800|198,000'",'')
+                  s=normalize(s)
                   a=list(legacy.finditer(s))
                   if not a:continue
                   groups=collections.Counter(m.group(0) for m in a)
@@ -49,9 +67,84 @@ jobs:
                   print('MATCH',path,'COUNT',num,'TOKENS',repr(groups),'CONTEXT',repr(samples),flush=True)
               print('PRICE_INVENTORY_END',root,flush=True)
               if root=='live/public' and rows:
-                  raise SystemExit('ERROR: superseded M1 KRW 19,800/198,000 still present in public HTML')
+                  print('ERROR: superseded M1 KRW 19,800/198,000 still present in public HTML',flush=True); raise SystemExit(FOUND)
               if root=='src' and any(not row[0].startswith('src/tests/') for row in rows):
-                  raise SystemExit('ERROR: old M1 values are still embedded in production source, risking rebuild regression')
+                  print('ERROR: old M1 values are still embedded in production source, risking rebuild regression',flush=True); raise SystemExit(FOUND)
+          PY
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check prices as a visitor sees them (rendered pages, external requests blocked)
+        shell: bash
+        run: |
+          pip install --quiet playwright==1.56.0
+          python -m playwright install --with-deps chromium
+          python - <<'PY'
+          import pathlib,re,sys,traceback,unicodedata,asyncio,functools,threading,http.server,urllib.parse,collections
+          # 확인 범위: 화면 글자와 ::before/::after, 열린 직후 + 통신이 잠잠해진 뒤 2초. 밖: 그림 속 글자, 클릭·입력 뒤 표시, 외부·서버 API 데이터, 로그인 화면
+          FOUND=3  # 0 정상, 3 옛 가격 발견, 그 밖(2 포함)은 검사 자체의 오류
+          def hook(t,v,tb):
+              traceback.print_exception(t,v,tb); print('AUDIT_ERROR: the check itself failed; this is not a price finding',flush=True); sys.stdout.flush(); import os; os._exit(2)
+          sys.excepthook=hook
+          # a line break joins two parts only when a comma shows they are one number
+          NUM=r'(?<!\d)(?:19(?:[,.]?[ ]?800|[ ]?,\s+800)|198(?:[,.]?[ ]?000|[ ]?,\s+000))(?!\d)'
+          KO=(r'(?<![\d.])(?:(?:1\.98|19\.8)\s*만\s*원|1\s*만\s*9\s*천\s*8\s*백\s*원|1\s*만\s*9,?800\s*원|19\s*만\s*8\s*(?:천|,?000)\s*원)'
+              r'|(?<![일이삼사오육칠팔구십백천])(?:(?:일)?만\s*구천\s*팔백|십구만\s*팔천)\s*원')
+          legacy=re.compile(NUM+'|'+KO)
+          from playwright.async_api import async_playwright, TimeoutError as PWTimeout
+          ROOT=pathlib.Path('live/public')
+          class Quiet(http.server.SimpleHTTPRequestHandler):
+              def log_message(self,*a): pass
+          srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,directory=str(ROOT))); threading.Thread(target=srv.serve_forever,daemon=True).start()
+          BASE='http://127.0.0.1:%d/'%srv.server_address[1]
+          TEXT="""()=>(document.body?document.body.innerText:'')+'\\n'+[...document.querySelectorAll('*')].flatMap(e=>['::before','::after'].map(x=>getComputedStyle(e,x).content)).filter(c=>c!=='none'&&c!=='normal').join('\\n')"""
+          async def main():
+              pages=sorted(ROOT.rglob('*.html'))
+              if not pages: raise RuntimeError('no public HTML to render')
+              async with async_playwright() as p:
+                  b=await p.chromium.launch(); c=await b.new_context(service_workers='block')
+                  async def only_local(route):
+                      if route.request.url.startswith(BASE): await route.continue_()
+                      else: await route.abort()
+                  await c.route('**/*',only_local)
+                  gate=asyncio.Semaphore(8); hits=[]; bad=[]; ok=[]; missing=collections.Counter(); external=[0]
+                  c.on('request',lambda r: external.__setitem__(0,external[0]+(r.url.startswith('http') and not r.url.startswith(BASE))))
+                  async def one(f):
+                      rel=f.relative_to(ROOT).as_posix()
+                      async with gate:
+                          pg=await c.new_page(); errors=[]
+                          def seen(r):
+                              if r.status<400 or not r.url.startswith(BASE): return
+                              if r.request.is_navigation_request() and r.frame==pg.main_frame: errors.append(r.status)
+                              else: missing[r.url[len(BASE)-1:].split('?')[0]]+=1
+                          pg.on('response',seen)
+                          async def look():
+                              t=unicodedata.normalize('NFKC',await pg.evaluate(TEXT)); t=re.sub('[\u00ad\u200b-\u200f\u2060\ufeff]','',t)
+                              m=legacy.search(t)
+                              if m: hits.append((rel,m.group(0))); return True
+                          try:
+                              r=await pg.goto(BASE+urllib.parse.quote(rel),timeout=30000)
+                              if r is None or r.status!=200: bad.append((rel,'HTTP %s'%(r and r.status))); return
+                              found=await look()
+                              try: await pg.wait_for_load_state('networkidle',timeout=5000)
+                              except PWTimeout: pass
+                              await pg.wait_for_timeout(2000)
+                              if not found: await look()
+                              if errors: bad.append((rel,'HTTP %s after redirect'%errors[0]))
+                              elif not pg.url.startswith(BASE): bad.append((rel,'left the site'))
+                              else: ok.append(rel)
+                          except Exception as e: bad.append((rel,type(e).__name__))
+                          finally: await pg.close()
+                  await asyncio.gather(*map(one,pages))
+                  await b.close()
+              print('TARGET_PAGES',len(pages),'CHECKED_OK',len(ok),'FAILED',len(bad),'OLD_PRICE_PAGES',len(hits))
+              print('UNSUPPORTED external_requests_blocked',external[0],'local_urls_missing',len(missing))
+              for u,n in missing.most_common(20): print('MISSING',u,n)
+              for x in sorted(bad)[:50]: print('FAILED_PAGE',x[0],x[1])
+              for h in sorted(hits)[:50]: print('MATCH',h[0],repr(h[1]))
+              if hits: print('ERROR: superseded M1 price is shown on a public page',flush=True); raise SystemExit(FOUND)
+              if bad: raise RuntimeError('pages could not be rendered: %s'%bad[:10])
+          asyncio.run(main())
           PY
       - name: Confirm no publish or client operations
         if: always()
