@@ -1,127 +1,7 @@
 {
  "note": "Titles translated by Claude for GOV RADAR (not an official translation). Key = original title as in feeds/today.json.",
- "updated": "2026-12-23T22:24Z",
+ "updated": "2026-12-24T22:24Z",
  "items": {
-  "59--CASE,ANTENNA": {
-   "ko": "59--안테나 케이스",
-   "en": "59--CASE,ANTENNA",
-   "es": "59--Carcasa de antena",
-   "fr": "59--Boîtier d’antenne",
-   "ar": "59--غلاف هوائي",
-   "vi": "59--Vỏ ăng-ten",
-   "id": "59--Casing antena",
-   "src": "en"
-  },
-  "48--BODY,VALVE": {
-   "ko": "48--밸브 바디",
-   "en": "48--BODY,VALVE",
-   "es": "48--Cuerpo de válvula",
-   "fr": "48--Corps de vanne",
-   "ar": "48--جسم صمام",
-   "vi": "48--Thân van",
-   "id": "48--Badan katup",
-   "src": "en"
-  },
-  "Installation of cable infrastructure – Alliander SOLO (programma Marktaanpak)": {
-   "ko": "케이블 인프라 설치 – Alliander SOLO (Marktaanpak 프로그램)",
-   "en": "Installation of cable infrastructure – Alliander SOLO (programma Marktaanpak)",
-   "es": "Instalación de infraestructura de cableado – Alliander SOLO (programa Marktaanpak)",
-   "fr": "Installation d'infrastructures de câblage – Alliander SOLO (programme Marktaanpak)",
-   "ar": "تركيب البنية التحتية للكابلات – Alliander SOLO (برنامج Marktaanpak)",
-   "vi": "Lắp đặt hạ tầng cáp – Alliander SOLO (chương trình Marktaanpak)",
-   "id": "Pemasangan infrastruktur kabel – Alliander SOLO (program Marktaanpak)",
-   "src": "en"
-  },
-  "Major Projects Delivery Framework": {
-   "ko": "대형 프로젝트 수행 기본계약",
-   "en": "Major Projects Delivery Framework",
-   "es": "Acuerdo marco de ejecución de grandes proyectos",
-   "fr": "Accord-cadre de réalisation de grands projets",
-   "ar": "اتفاقية إطارية لتنفيذ المشاريع الكبرى",
-   "vi": "Thỏa thuận khung thực hiện các dự án lớn",
-   "id": "Kerangka kerja pelaksanaan proyek besar",
-   "src": "en"
-  },
-  "Реконструкція автомобільної дороги М-06 Київ-Чоп (на Будапешт через Львів, Мукачеве, Ужгород) на ділянці км 129,6 – км 151,73, Житомирська о": {
-   "ko": "M-06 키이우–초프 도로 개량 (리비우·무카체보·우즈호로드 경유 부다페스트 방면) km 129.6 – km 151.73 구간, 지토미르 주",
-   "en": "Reconstruction of the M-06 Kyiv–Chop highway (towards Budapest via Lviv, Mukachevo, Uzhhorod), section km 129.6 – km 151.73, Zhytomyr o",
-   "es": "Reconstrucción de la carretera M-06 Kyiv–Chop (hacia Budapest por Lviv, Mukachevo, Uzhhorod), tramo km 129,6 – km 151,73, Zhytomyr o",
-   "fr": "Reconstruction de la route M-06 Kyiv–Tchop (vers Budapest via Lviv, Moukatchevo, Oujhorod), tronçon km 129,6 – km 151,73, Jytomyr o",
-   "ar": "إعادة تأهيل الطريق M-06 كييف–تشوب (باتجاه بودابست عبر لفيف وموكاتشيفو وأوجهورود)، المقطع كم 129.6 – كم 151.73، جيتومير",
-   "vi": "Cải tạo đường ô tô M-06 Kyiv–Chop (hướng Budapest qua Lviv, Mukachevo, Uzhhorod), đoạn km 129,6 – km 151,73, Zhytomyr",
-   "id": "Rekonstruksi jalan raya M-06 Kyiv–Chop (menuju Budapest melalui Lviv, Mukachevo, Uzhhorod), ruas km 129,6 – km 151,73, Zhytomyr",
-   "src": "uk"
-  },
-  "Features Enhancement in State Land Management System": {
-   "ko": "국유지 관리 시스템 기능 고도화",
-   "en": "Features Enhancement in State Land Management System",
-   "es": "Mejora de funcionalidades del Sistema de Gestión de Tierras Estatales",
-   "fr": "Amélioration des fonctionnalités du système de gestion des terres de l'État",
-   "ar": "تحسين وظائف نظام إدارة أراضي الدولة",
-   "vi": "Nâng cấp tính năng Hệ thống quản lý đất công",
-   "id": "Peningkatan fitur Sistem Manajemen Tanah Negara",
-   "src": "en"
-  },
-  "USNS COMFORT Personnel Elevator Repairs": {
-   "ko": "USNS COMFORT 인원용 엘리베이터 수리",
-   "en": "USNS COMFORT Personnel Elevator Repairs",
-   "es": "Reparación de ascensores de personal del USNS COMFORT",
-   "fr": "Réparation des ascenseurs du personnel de l’USNS COMFORT",
-   "ar": "إصلاح مصاعد الأفراد على متن USNS COMFORT",
-   "vi": "Sửa chữa thang máy nhân viên tàu USNS COMFORT",
-   "id": "Perbaikan lift personel USNS COMFORT",
-   "src": "en"
-  },
-  "Underground railway station – I.D pražského metra – stanice Libuš včetně dokončení tunelu (ND) – LI – stavební část": {
-   "ko": "지하철역 – 프라하 지하철 D선 1구간 – 리부시역 및 터널 완공 (ND) – LI – 건축 부문",
-   "en": "Underground railway station – Prague Metro line D section I – Libuš station including tunnel completion (ND) – LI – construction part",
-   "es": "Estación de metro – Metro de Praga línea D tramo I – estación Libuš con finalización del túnel (ND) – LI – parte de obra",
-   "fr": "Station de métro – métro de Prague ligne D section I – station Libuš avec achèvement du tunnel (ND) – LI – partie construction",
-   "ar": "محطة مترو – مترو براغ الخط D القسم الأول – محطة Libuš مع استكمال النفق (ND) – LI – الجزء الإنشائي",
-   "vi": "Ga tàu điện ngầm – Metro Praha tuyến D đoạn I – ga Libuš kèm hoàn thiện đường hầm (ND) – LI – phần xây dựng",
-   "id": "Stasiun kereta bawah tanah – Metro Praha jalur D seksi I – stasiun Libuš termasuk penyelesaian terowongan (ND) – LI – bagian konstruksi",
-   "src": "cs"
-  },
-  "MISE EN PLACE DU BAROMETRE DE L'INDUSTRIALISATION DE MADAGASCAR": {
-   "ko": "마다가스카르 산업화 지표(바로미터) 구축",
-   "en": "Establishment of the Madagascar Industrialisation Barometer",
-   "es": "Implementación del Barómetro de la Industrialización de Madagascar",
-   "fr": "MISE EN PLACE DU BAROMETRE DE L'INDUSTRIALISATION DE MADAGASCAR",
-   "ar": "إنشاء مقياس التصنيع في مدغشقر",
-   "vi": "Xây dựng Phong vũ biểu công nghiệp hóa Madagascar",
-   "id": "Penyusunan Barometer Industrialisasi Madagaskar",
-   "src": "fr"
-  },
-  "73--OVEN,COMBI": {
-   "ko": "73--콤비 오븐",
-   "en": "73--OVEN,COMBI",
-   "es": "73--Horno combinado",
-   "fr": "73--Four mixte",
-   "ar": "73--فرن مركّب (كومبي)",
-   "vi": "73--Lò nướng kết hợp (combi)",
-   "id": "73--Oven kombi",
-   "src": "en"
-  },
-  "43--SPINDLE ASSEMBLY": {
-   "ko": "43--스핀들 어셈블리",
-   "en": "43--SPINDLE ASSEMBLY",
-   "es": "43--Conjunto de husillo",
-   "fr": "43--Ensemble de broche",
-   "ar": "43--مجموعة عمود الدوران",
-   "vi": "43--Cụm trục chính",
-   "id": "43--Rakitan spindel",
-   "src": "en"
-  },
-  "43--FILTER ELEMENT,FLUID": {
-   "ko": "43--유체 필터 엘리먼트",
-   "en": "43--FILTER ELEMENT,FLUID",
-   "es": "43--Elemento filtrante de fluido",
-   "fr": "43--Élément filtrant, fluide",
-   "ar": "43--عنصر ترشيح للسوائل",
-   "vi": "43--Lõi lọc chất lỏng",
-   "id": "43--Elemen filter fluida",
-   "src": "en"
-  },
   "43--AIR END ASSEMBLY": {
    "ko": "43--에어 엔드 어셈블리",
    "en": "43--AIR END ASSEMBLY",
@@ -723,6 +603,126 @@
    "ar": "73--غسالة صحون، CO",
    "vi": "73--MÁY RỬA BÁT, CO",
    "id": "73--MESIN PENCUCI PIRING, CO",
+   "src": "en"
+  },
+  "Електрична енергія": {
+   "ko": "전력(전기 에너지)",
+   "en": "Electricity",
+   "es": "Energía eléctrica",
+   "fr": "Énergie électrique",
+   "ar": "الطاقة الكهربائية",
+   "vi": "Điện năng",
+   "id": "Energi listrik",
+   "src": "uk"
+  },
+  "Social services – Contratación, sujeta a regulación armonizada de la reserva y ocupación de 222 plazas en el servicio de atención residencia": {
+   "ko": "사회 서비스 – 거주 돌봄 서비스 222개 정원 확보·이용 계약(EU 조화 규정 적용)",
+   "en": "Social services – Contract, subject to harmonised regulation, for the reservation and occupancy of 222 places in the residential care service",
+   "es": "Social services – Contratación, sujeta a regulación armonizada de la reserva y ocupación de 222 plazas en el servicio de atención residencia",
+   "fr": "Services sociaux – Marché, soumis à la réglementation harmonisée, pour la réservation et l'occupation de 222 places dans le service d'accueil résidentiel",
+   "ar": "الخدمات الاجتماعية – تعاقد خاضع للتنظيم المنسق لحجز وشغل 222 مكانًا في خدمة الرعاية السكنية",
+   "vi": "Dịch vụ xã hội – Hợp đồng (theo quy định hài hòa) đặt chỗ và sử dụng 222 chỗ trong dịch vụ chăm sóc nội trú",
+   "id": "Layanan sosial – Kontrak (tunduk pada regulasi terharmonisasi) untuk pemesanan dan penempatan 222 tempat di layanan perawatan residensial",
+   "src": "es"
+  },
+  "The Latymer School - Cleaning Services": {
+   "ko": "The Latymer School - 청소 용역",
+   "en": "The Latymer School - Cleaning Services",
+   "es": "The Latymer School - Servicios de limpieza",
+   "fr": "The Latymer School - Services de nettoyage",
+   "ar": "The Latymer School - خدمات التنظيف",
+   "vi": "The Latymer School - Dịch vụ vệ sinh",
+   "id": "The Latymer School - Layanan kebersihan",
+   "src": "en"
+  },
+  "59--CABLE ASSEMBLY,SPECIAL": {
+   "ko": "59--특수 케이블 어셈블리",
+   "en": "59--CABLE ASSEMBLY,SPECIAL",
+   "es": "59--Conjunto de cable, especial",
+   "fr": "59--Assemblage de câble, spécial",
+   "ar": "59--مجموعة كابلات، خاصة",
+   "vi": "59--Cụm cáp, loại đặc biệt",
+   "id": "59--Rakitan kabel, khusus",
+   "src": "en"
+  },
+  "Нафта і дистиляти ": {
+   "ko": "석유 및 증류유",
+   "en": "Petroleum and distillates",
+   "es": "Petróleo y destilados",
+   "fr": "Pétrole et distillats",
+   "ar": "النفط والمقطرات",
+   "vi": "Dầu mỏ và sản phẩm chưng cất",
+   "id": "Minyak bumi dan distilat",
+   "src": "uk"
+  },
+  "Thanet District Council Decarbonisation Retrofit Scheme Build": {
+   "ko": "Thanet District Council 탈탄소 개보수(리트로핏) 사업 시공",
+   "en": "Thanet District Council Decarbonisation Retrofit Scheme Build",
+   "es": "Thanet District Council – Obras del programa de rehabilitación para descarbonización",
+   "fr": "Thanet District Council – Travaux du programme de rénovation pour la décarbonation",
+   "ar": "Thanet District Council – تنفيذ مشروع التعديل لإزالة الكربون",
+   "vi": "Thanet District Council – Thi công chương trình cải tạo giảm phát thải carbon",
+   "id": "Thanet District Council – Pembangunan skema retrofit dekarbonisasi",
+   "src": "en"
+  },
+  "Project Vehicle": {
+   "ko": "사업용 차량",
+   "en": "Project Vehicle",
+   "es": "Vehículo para proyecto",
+   "fr": "Véhicule de projet",
+   "ar": "مركبة المشروع",
+   "vi": "Phương tiện cho dự án",
+   "id": "Kendaraan proyek",
+   "src": "en"
+  },
+  "30--GEAR,SPUR": {
+   "ko": "30--평기어(스퍼 기어)",
+   "en": "30--GEAR,SPUR",
+   "es": "30--Engranaje recto",
+   "fr": "30--Engrenage droit",
+   "ar": "30--ترس مستقيم",
+   "vi": "30--Bánh răng thẳng",
+   "id": "30--Roda gigi lurus",
+   "src": "en"
+  },
+  "61--MOTOR,DIRECT CURRENT": {
+   "ko": "61--직류 모터",
+   "en": "61--MOTOR,DIRECT CURRENT",
+   "es": "61--Motor de corriente continua",
+   "fr": "61--Moteur à courant continu",
+   "ar": "61--محرك تيار مستمر",
+   "vi": "61--Động cơ điện một chiều",
+   "id": "61--Motor arus searah",
+   "src": "en"
+  },
+  "USS MILIUS (DDG 69) 6J1 SIA Bundle# 1, Yokosuka Japan": {
+   "ko": "USS MILIUS (DDG 69) 6J1 SIA 묶음 #1, 일본 요코스카",
+   "en": "USS MILIUS (DDG 69) 6J1 SIA Bundle# 1, Yokosuka Japan",
+   "es": "USS MILIUS (DDG 69) 6J1 SIA Paquete n.º 1, Yokosuka (Japón)",
+   "fr": "USS MILIUS (DDG 69) 6J1 SIA Lot groupé n° 1, Yokosuka (Japon)",
+   "ar": "USS MILIUS (DDG 69) 6J1 SIA الحزمة رقم 1، يوكوسوكا، اليابان",
+   "vi": "USS MILIUS (DDG 69) 6J1 SIA Gói số 1, Yokosuka, Nhật Bản",
+   "id": "USS MILIUS (DDG 69) 6J1 SIA Paket #1, Yokosuka, Jepang",
+   "src": "en"
+  },
+  "Building materials – Building materials": {
+   "ko": "건축 자재 – 건축 자재",
+   "en": "Building materials – Building materials",
+   "es": "Materiales de construcción – Materiales de construcción",
+   "fr": "Matériaux de construction – Matériaux de construction",
+   "ar": "مواد البناء – مواد البناء",
+   "vi": "Vật liệu xây dựng – Vật liệu xây dựng",
+   "id": "Bahan bangunan – Bahan bangunan",
+   "src": "en"
+  },
+  "Stone for construction – FRACTIONAL AGGREGATES-second time": {
+   "ko": "건설용 석재 – 입도별 골재(재공고)",
+   "en": "Stone for construction – FRACTIONAL AGGREGATES-second time",
+   "es": "Piedra para construcción – Áridos fraccionados (segunda convocatoria)",
+   "fr": "Pierre de construction – Granulats fractionnés (deuxième appel)",
+   "ar": "حجر للبناء – ركام مُجزّأ (المرة الثانية)",
+   "vi": "Đá xây dựng – Cốt liệu phân cấp (lần thứ hai)",
+   "id": "Batu untuk konstruksi – Agregat fraksional (kedua kali)",
    "src": "en"
   }
  }
