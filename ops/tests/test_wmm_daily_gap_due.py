@@ -35,9 +35,36 @@ class DailyMissedOnlyTests(unittest.TestCase):
                          ("SCHEDULED_DAILY_MISSING_FOR_TODAY",True))
         self.assertEqual(P.decision(prev,NOW,"fallback",[],[],101),
                          ("MISSING_TODAY_AND_SAFE_TO_COLLECT",True))
-        early=dt.datetime(2026,11,28,8,29,tzinfo=P.KST)
+        early=dt.datetime(2026,11,28,0,4,tzinfo=P.KST)
         self.assertEqual(P.decision(prev,early,"fallback",[],[],101),
-                         ("DEFER_UNTIL_0830_KST",False))
+                         ("DEFER_UNTIL_0005_KST",False))
+
+    def test_new_kst_day_starts_right_after_midnight_once(self):
+        last=stamps("2026-12-25T11:41:00Z")  # 25 Dec 20:41 KST
+        now=dt.datetime(2026,12,26,0,29,tzinfo=P.KST)
+        self.assertEqual(P.decision(last,now,"fallback",[],[],1),
+                         ("MISSING_TODAY_AND_SAFE_TO_COLLECT",True))
+        done=stamps("2026-12-25T15:34:00Z")  # 26 Dec 00:34 KST
+        for later in ((0,40),(8,47),(10,20),(16,59)):
+            t=dt.datetime(2026,12,26,*later,tzinfo=P.KST)
+            self.assertEqual(P.decision(done,t,"fallback",[],[],1),("TODAY_ALREADY_PUBLISHED",False))
+            self.assertEqual(P.decision(done,t,"scheduled",scheduled_slot="auto"),("TODAY_ALREADY_PUBLISHED",False))
+        midnight=run("2026-12-25T15:29:30Z",2)  # the midnight attempt still counts toward the two a day
+        evening=dt.datetime(2026,12,26,18,47,tzinfo=P.KST)
+        self.assertEqual(P.decision(done,evening,"fallback",[],[midnight],1),
+                         ("MISSING_PM_SLOT_AND_SAFE_TO_COLLECT",True))
+        second=run("2026-12-26T09:47:00Z",3)
+        self.assertEqual(P.decision(done,dt.datetime(2026,12,26,23,0,tzinfo=P.KST),"fallback",[],[midnight,second],1),
+                         ("DAILY_FALLBACK_ATTEMPT_CAP",False))
+
+    def test_only_the_midnight_hourly_run_may_start_a_collection(self):
+        wf=(ROOT/".github"/"workflows"/"wmm_daily_gap_recovery.yml").read_text(encoding="utf8")
+        fast=(ROOT/".github"/"workflows"/"wmm_fast_timer.yml").read_text(encoding="utf8")
+        name="WMM GOV RADAR fast official data publishing"
+        self.assertTrue(fast.startswith("name: "+name+"\n"))
+        self.assertIn("      - "+name+"\n",wf)
+        self.assertEqual(wf.count("contains(github.event.workflow_run.created_at, 'T15:')"),2)
+        self.assertIn("'not-midnight'",wf)
 
 
     def test_pm_slot_refreshes_after_morning_publication_only(self):
