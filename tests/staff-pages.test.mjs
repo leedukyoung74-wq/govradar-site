@@ -13,3 +13,4 @@ test("다른 방법과 아래 경로", async () => { assert.equal((await staff(r
 test("공개 폴더에 본문이 남아 있지 않고 모든 경로가 문을 지난다", () => {
   const root = path.resolve(import.meta.dirname, ".."); for (const k of ["review", "quality"]) { assert.ok(!fs.existsSync(path.join(root, "public", k))); const inc = JSON.parse(fs.readFileSync(path.join(root, "public/_routes.json"))).include; assert.ok(inc.includes("/" + k) && inc.includes("/" + k + "/*")); }
   for (const x of ["/.netlify/*", "/nfid/*", "/nfform", "/pay/*", "/mkey", "/api/req", "/api/news", "/api/cyberlive", "/api/hit", "/api/cfacts"]) assert.ok(JSON.parse(fs.readFileSync(path.join(root, "public/_routes.json"))).include.includes(x), x); });
+test("시험 도구가 남긴 파일이 저장소에 없음", () => { for (const f of execFileSync("git", ["ls-files"], { cwd: path.resolve(import.meta.dirname, ".."), encoding: "utf8", maxBuffer: 1e8 }).split("\n")) assert.ok(!/^(\.wrangler|\.netlify|node_modules)\//.test(f), f); });

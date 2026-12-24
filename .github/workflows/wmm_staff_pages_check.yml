@@ -1,0 +1,17 @@
+name: 담당자 화면 시험 (읽기만, 게시 없음)
+on:
+  pull_request:
+    branches: [live]
+  push:
+    branches: [live]
+permissions: { contents: read }
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node --test tests/staff-pages.test.mjs
