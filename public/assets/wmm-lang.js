@@ -75,7 +75,11 @@
     return m;
   }
   var ALIAS = { "Cabo Verde": "Cape Verde", "Turkey": "T\u00fcrkiye", "Turkiye": "T\u00fcrkiye", "Gambia, The": "Gambia", "Congo, Democratic Republic of": "Congo - Kinshasa", "Congo, Republic of": "Congo - Brazzaville", "Egypt, Arab Republic of": "Egypt", "Viet Nam": "Vietnam", "Cote d'Ivoire": "C\u00f4te d\u2019Ivoire", "C\u00f4te d'Ivoire": "C\u00f4te d\u2019Ivoire", "Kyrgyz Republic": "Kyrgyzstan", "Lao People's Democratic Republic": "Laos", "Yemen, Republic of": "Yemen", "Russian Federation": "Russia", "Korea, Republic of": "South Korea", "Slovak Republic": "Slovakia", "Czech Republic": "Czechia" };
-  function named(q, dict, names) { var a = ALIAS[q] || q; return dict[key(q)] || names[a] || names[a.replace(/ and /g, " & ")] || null; }
+  function frame(t, dict) { // 숫자·날짜만 다른 문구: 번역표에 # 로 적힌 틀에 숫자를 차례로 넣는다. 숫자 개수가 다르면 쓰지 않는다
+    if (t.indexOf("#") >= 0) return null; var n = [], k = t.replace(/\d[\d.,:-]*\d|\d/g, function (m) { n.push(m); return "#"; }), d = n.length ? dict[key(k)] : null;
+    return d && d.split("#").length - 1 === n.length ? d.replace(/#/g, function () { return n.shift(); }) : null;
+  }
+  function named(q, dict, names) { var a = ALIAS[q] || q; return dict[key(q)] || frame(q, dict) || names[a] || names[a.replace(/ and /g, " & ")] || null; }
   function commas(p, dict, names) { // 쉼표가 든 분야 이름이 있어 긴 것부터 맞춘다. 하나라도 모르면 null
     var w = p.split(", "), out = [], i = 0, j, d;
     while (i < w.length) { for (j = w.length; j > i; j--) { d = named(w.slice(i, j).join(", ").trim(), dict, names); if (d) break; } if (j === i) return null; out.push(d); i = j; }
@@ -92,7 +96,7 @@
     return ch ? out : null;
   }
   function render(t, L, dict, k) { var m; // 바꿀 글을 돌려준다. 바꾸지 않을 글이면 null
-    var d = dict[key(t)] || (/ \u00b7$/.test(t) && dict[key(t.slice(0, -2))] && dict[key(t.slice(0, -2))] + " \u00b7"); if (d) return { x: d, how: "tr" };
+    var d = dict[key(t)] || (/ \u00b7$/.test(t) && dict[key(t.slice(0, -2))] && dict[key(t.slice(0, -2))] + " \u00b7") || frame(t, dict); if (d) return { x: d, how: "tr" };
     if (k == null) { d = foreign(t, L) || / · |\(/.test(t) ? parts(t, L, dict) : null; return d ? { x: d, how: "part" } : null; }
     if (!foreign(t, L)) return null;
     if (k === "o" || k === "g") { m = /( ?\u00b7 ?)$/.exec(t); return { x: T[L][k] + (m ? m[1] : ""), how: "wait" }; }

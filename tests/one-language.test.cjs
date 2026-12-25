@@ -30,6 +30,20 @@ test("the language comes from the address first", () => {
   const doc = { documentElement: { lang: "ko" } };
   assert.equal(W.pick({ pathname: "/signals/es/" }, doc), "es"); assert.equal(W.pick({ pathname: "/hazards/", search: "?l=fr" }, doc), "fr"); assert.equal(W.pick({ pathname: "/hazards/" }, doc), "ko"); assert.equal(W.pack("/ko/kenya/guide/"), "kenya_guide");
 });
+test("text that differs only in its numbers uses one frame", () => {
+  const d = D({ "closes # · time not given": "마감 # · 시각 없음", "verification delayed": "확인 지연" });
+  assert.equal(W.render("closes 2027-01-08 · time not given", "ko", d, null).x, "마감 2027-01-08 · 시각 없음");
+  assert.equal(W.render("closes soon · time not given", "ko", d, null), null); assert.equal(W.render("closes # · time not given 3", "ko", d, null), null);
+});
+test("no page sends the visitor to another language", () => {
+  for (const l of LANGS) (function walk(d) {
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      const f = path.join(d, e.name); if (e.isDirectory()) { walk(f); continue; } if (e.name !== "index.html") continue;
+      const s = fs.readFileSync(f, "utf8"), to = /location\.replace\("\/(\w\w)\//.exec(s); assert.ok(!to || to[1] === l || !LANGS.includes(to[1]), f);
+      assert.equal((/<html[^>]*lang="(\w\w)/.exec(s) || [])[1], l, f);
+    }
+  })(path.join(PUB, l));
+});
 test("every public page is wired once and no link drops the chosen language", () => {
   let n = 0; const skip = /^(playground|owner|review|quality|data|pay|widget)\//;
   (function walk(d) {
