@@ -206,5 +206,6 @@ var o=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isInters
 
 <script>(function(){var T=[['국가 정보','193개국 정부의 핵심 아젠다, 지도자, 예산, 정부 사업 폴더를 나라별로 정리합니다. 매주 갱신하고 바뀐 내용은 이력으로 남깁니다.'],['입찰·사업','각국 전자조달과 세계은행·ADB·AfDB·UNGM 공고 중 마감 전 입찰만 모읍니다. 자격 요건과 컨소시엄 가능 여부까지 함께 봅니다.'],['세계 상황판','전쟁·분쟁, 자연재해, 감염병을 USGS·GDACS·WHO 공식 자료로 매일 확인해 나라별 위험 수준을 보여 줍니다.'],['재난 대비','가정·회사가 무엇을 얼마나 비축할지 계산하고, 대피 계획과 비상 연락 카드를 만듭니다.'],['CONNECT','정부 사업과 기업, 기업과 기업을 잇습니다. 양쪽이 동의한 소개만 진행하며 성과를 보장하지 않습니다.']];
 var box=document.getElementById('wtabs'),d=document.getElementById('wdesc');function sel(s){[].forEach.call(box.children,function(b,i){var on=i===s;b.setAttribute('aria-selected',on);b.style.background=on?'#0b1f3a':'#fff';b.style.color=on?'#fff':'#1a1d23';b.style.borderColor=on?'#0b1f3a':'#c9cdd3'});d.textContent=T[s][1]}
-T.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=t[0];b.style.cssText='min-width:160px;min-height:44px;padding:0 22px;font:inherit;font-size:15px;cursor:pointer;border:1px solid #c9cdd3';b.onclick=function(){sel(i)};box.appendChild(b)});sel(0)})();</script></body>
+T.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=t[0];b.style.cssText='min-width:160px;min-height:44px;padding:0 22px;font:inherit;font-size:15px;cursor:pointer;border:1px solid #c9cdd3';b.onclick=function(){sel(i)};box.appendChild(b)});sel(0)})();</script><script defer src="/assets/wmm-lang.js?v=97ae96e6"></script>
+</body>
 </html>
