@@ -130,6 +130,7 @@
       for (; n; n = top.nodeType === 3 ? null : w.nextNode()) {
         if (seen.has(n)) continue; e = n.parentElement; t = n.nodeValue.replace(/\s+/g, " ").trim(); if (!e || t.length < 2 || e.closest(SKIP)) continue;
         var k = e.closest(".tdo") ? null : kind(e); r = render(t, L, dict, k); if (!r || r.x === t) continue;
+        if (k === "o" && r.how === "wait") { var row = e.closest("li"); if (row && row.hasAttribute("data-wl-o")) r.x = ""; else if (row) row.setAttribute("data-wl-o", ""); } // 한 줄에 같은 안내를 두 번 쓰지 않는다
         seen.add(n); r = { n: n, t: t, x: r.x, how: r.how, k: k, a: /^\s/.test(n.nodeValue) ? " " : "", b: /\s$/.test(n.nodeValue) ? " " : "" }; done.push(r); put(r); if (k != null && r.how !== "part") addBar(e);
       }
     }
