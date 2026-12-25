@@ -104,6 +104,15 @@
     var w = T[L]; m = k === "w" && /^(.{2,48}?) (?:[-–—]) \S/.exec(t); var dt = /\((\d{4}(?:-\d\d){0,2})\)\s*$/.exec(t);
     return { x: (m && k === "w" ? m[1] + " " : "") + w[k || type(t)] + (dt ? " (" + dt[1] + ")" : "") + " · " + w.wait, how: "wait" };
   }
+  var PAGE = { // 탭 제목에 나라 이름이 든 두 틀: 나라 쪽, 정부에 파는 법 안내
+    ko: ["{}: 정부 사업·입찰·ODA", "{} 정부에 파는 법"], es: ["{}: proyectos de gobierno, licitaciones y ODA", "C\u00f3mo vender al gobierno: {}"], fr: ["{} : projets publics, appels d'offres et APD", "Vendre au gouvernement : {}"],
+    ar: ["{}: \u0627\u0644\u0645\u0634\u0627\u0631\u064a\u0639 \u0627\u0644\u062d\u0643\u0648\u0645\u064a\u0629 \u0648\u0627\u0644\u0645\u0646\u0627\u0642\u0635\u0627\u062a \u0648\u0627\u0644\u0645\u0633\u0627\u0639\u062f\u0627\u062a", "\u0643\u064a\u0641 \u062a\u0628\u064a\u0639 \u0644\u0644\u062d\u0643\u0648\u0645\u0629: {}"], vi: ["{}: d\u1ef1 \u00e1n ch\u00ednh ph\u1ee7, g\u00f3i th\u1ea7u v\u00e0 ODA", "C\u00e1ch b\u00e1n h\u00e0ng cho ch\u00ednh ph\u1ee7: {}"], id: ["{}: proyek pemerintah, tender, dan ODA", "Cara menjual kepada pemerintah: {}"]
+  };
+  function title(t, L, dict) { // 브라우저 탭 제목. 앞뒤의 GOV RADAR 는 그대로 둔다. 모르는 제목이면 null
+    var m = /^(GOV RADAR \u00b7 )?(.+?)( [|\u00b7] GOV RADAR)?$/.exec(t), q = m[2], d = dict[key(q)], n;
+    if (!d && PAGE[L]) { n = /^(.+) government projects, tenders and ODA$/.exec(q); d = n ? PAGE[L][0] : (n = /^How to sell to the Government of (.+)$/.exec(q)) ? PAGE[L][1] : null; if (d) d = named(n[1], dict, land(L)) ? d.replace("{}", named(n[1], dict, land(L))) : null; }
+    return d ? (m[1] || "") + d + (m[3] || "") : null;
+  }
   function pick(loc, doc) {
     var p = loc.pathname.split("/").filter(Boolean), q = /[?&](?:l|lang)=([a-z]{2})/.exec(loc.search || ""), i;
     for (i = 0; i < Math.min(2, p.length); i++) if (LANGS.indexOf(p[i]) >= 0) return p[i];
@@ -135,6 +144,7 @@
       }
     }
     function run() {
+      var h = title(doc.title, L, dict); if (h) doc.title = h;
       scan(doc.body);
       new MutationObserver(function (l) { l.forEach(function (m) { [].forEach.call(m.addedNodes, function (n) { if (n.nodeType === 1 || n.nodeType === 3) scan(n); }); }); }).observe(doc.body, { childList: true, subtree: true });
     }
@@ -146,5 +156,5 @@
     ready.then(function () { done.forEach(function (r) { var y = r.how === "wait" && render(r.t, L, dict, r.k); if (y && y.how === "tr") { r.x = y.x; r.how = "tr"; put(r); } }); });
     win.WMMLang = { lang: L, list: done };
   }
-  return { start: start, key: key, foreign: foreign, render: render, type: type, pick: pick, pack: pack, T: T };
+  return { start: start, key: key, foreign: foreign, render: render, title: title, type: type, pick: pick, pack: pack, T: T };
 });

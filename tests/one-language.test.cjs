@@ -35,6 +35,13 @@ test("text that differs only in its numbers uses one frame", () => {
   assert.equal(W.render("closes 2027-01-08 · time not given", "ko", d, null).x, "마감 2027-01-08 · 시각 없음");
   assert.equal(W.render("closes soon · time not given", "ko", d, null), null); assert.equal(W.render("closes # · time not given 3", "ko", d, null), null);
 });
+test("the browser tab title follows the chosen language", () => {
+  const d = D({ "World map": "Mapa del mundo" });
+  assert.equal(W.title("GOV RADAR \u00b7 World map", "es", d), "GOV RADAR \u00b7 Mapa del mundo"); assert.equal(W.title("Greece government projects, tenders and ODA | GOV RADAR", "id", {}), "Yunani: proyek pemerintah, tender, dan ODA | GOV RADAR");
+  assert.equal(W.title("How to sell to the Government of Kenya \u00b7 GOV RADAR", "ko", {}), "케냐 정부에 파는 법 \u00b7 GOV RADAR");
+  for (const t of ["GOV RADAR", "Nowhere land government projects, tenders and ODA | GOV RADAR", "Argelia: proyectos | GOV RADAR"]) assert.equal(W.title(t, "es", d), null, t);
+  assert.equal(W.title("Greece government projects, tenders and ODA | GOV RADAR", "en", {}), null);
+});
 test("no page sends the visitor to another language", () => {
   for (const l of LANGS) (function walk(d) {
     for (const e of fs.readdirSync(d, { withFileTypes: true })) {
