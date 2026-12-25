@@ -1,9 +1,9 @@
 {
  "v": 1,
- "updated": "2026-12-24T09:58+09:00",
+ "updated": "2026-12-25T10:20+09:00",
  "checked": "2026-12-25T00:42",
- "summary_ko": "지금 진행 중인 큰 무력충돌은 미국·이스라엘–이란 전쟁(2026년 2월 28일 시작)과 러시아–우크라이나 전쟁입니다. 러시아 국방부는 12월 24일 우크라이나 전선 전체에서 48시간 성탄절 휴전이 시작됐다고 발표했으며, 휴전 직전인 12월 23일 러시아 공습으로 우크라이나에서 최소 14~20명이 숨졌습니다(보도별 차이). 12월 23일 트럼프 미국 대통령이 당장 이란을 공격할 계획은 없다고 말한 뒤 국제유가는 3%대 떨어졌습니다. 한반도와 관련해 트럼프 대통령은 12월 18일 무역·방위비 협의가 안 되면 주한미군을 철수할 수 있다고 말했으나, 결정된 것은 없고 양국은 협의를 이어 가기로 했습니다. 자연재해·감염병은 공식 기관 원문(USGS·GDACS·NASA·WHO)을 매일 자동 반영합니다.",
- "summary_en": "The major armed conflicts currently under way are the US–Israel–Iran war (which began on 28 February 2026) and the Russia–Ukraine war. Russia's defence ministry announced that a 48-hour Christmas ceasefire began along the whole front in Ukraine on 24 Dec; Russian strikes on 23 Dec, just before the truce, killed at least 14 to 20 people in Ukraine (tolls vary by report). Oil prices fell by more than 3% on 23 Dec after US President Trump said there were no immediate plans to attack Iran. On the Korean Peninsula, Trump said on 18 Dec that US troops could leave South Korea without a deal on trade and military costs; no decision was made and the two sides agreed to keep talking. Natural hazards and epidemics are updated daily from official sources (USGS, GDACS, NASA, WHO).",
+ "summary_ko": "지금 진행 중인 큰 무력충돌은 미국·이스라엘–이란 전쟁(2026년 2월 28일 시작)과 러시아–우크라이나 전쟁입니다. 러시아 국방부는 12월 24일 우크라이나 전선 전체에서 48시간 성탄절 휴전이 시작됐다고 발표했고, 첫날 양측은 서로 휴전을 어겼다고 주장했으나 젤렌스키 대통령은 전선 대부분이 조용하다고 말했습니다. 12월 23일 트럼프 미국 대통령이 당장 이란을 공격할 계획은 없다고 말한 뒤 국제유가는 3%대 떨어졌습니다. 한반도와 관련해 트럼프 대통령은 12월 18일 무역·방위비 협의가 안 되면 주한미군을 철수할 수 있다고 말했으나, 결정된 것은 없고 양국은 협의를 이어 가기로 했습니다. 자연재해·감염병은 공식 기관 원문(USGS·GDACS·NASA·WHO)을 매일 자동 반영합니다.",
+ "summary_en": "The major armed conflicts currently under way are the US–Israel–Iran war (which began on 28 February 2026) and the Russia–Ukraine war. Russia's defence ministry announced that a 48-hour Christmas ceasefire began along the whole front in Ukraine on 24 Dec; on the first day both sides claimed the other had broken it, while President Zelensky said most of the front line was calm. Oil prices fell by more than 3% on 23 Dec after US President Trump said there were no immediate plans to attack Iran. On the Korean Peninsula, Trump said on 18 Dec that US troops could leave South Korea without a deal on trade and military costs; no decision was made and the two sides agreed to keep talking. Natural hazards and epidemics are updated daily from official sources (USGS, GDACS, NASA, WHO).",
  "hotspots": [
   {
    "iso": "IR",
@@ -75,9 +75,18 @@
    "level": "war",
    "ko": "러시아–우크라이나",
    "en": "Russia–Ukraine",
-   "status_ko": "전쟁 진행 중 · 12-24 48시간 성탄 휴전 시작(러시아 국방부 발표) · 12-23 휴전 직전 러시아 공습으로 최소 14~20명 사망(보도별 차이) · 새해·1월 초 추가 휴전 예정",
-   "status_en": "War ongoing · 24 Dec 48-hour Christmas ceasefire begins (Russian defence ministry) · 23 Dec Russian strikes kill at least 14–20 just before the truce (tolls vary by report) · Further truces planned for New Year and early January",
+   "status_ko": "전쟁 진행 중 · 12-24 48시간 성탄 휴전 시작(러시아 국방부 발표) · 12-24 양측 서로 휴전 위반 주장, 전선 대부분은 조용(젤렌스키 대통령) · 새해·1월 초 추가 휴전 예정",
+   "status_en": "War ongoing · 24 Dec 48-hour Christmas ceasefire begins (Russian defence ministry) · 24 Dec both sides claim violations; most of the front calm (President Zelensky) · Further truces planned for New Year and early January",
    "facts": [
+    {
+     "ko": "휴전 위반 공방: 12월 24일 성탄 휴전 첫날 러시아와 우크라이나는 서로 상대가 휴전을 어겼다고 주장했다. 젤렌스키 대통령은 전선 대부분이 조용하지만 러시아 측 위반도 기록되고 있다고 말했고, 러시아 국방부는 우크라이나 드론 337대를 격추했다고 주장했다(독립 확인 안 됨). 이날 대규모 미사일·드론 공격은 기록되지 않았다(키이우 인디펜던트·CBS 보도).",
+     "en": "Mutual violation claims: on 24 Dec, the first day of the Christmas truce, Russia and Ukraine each claimed the other side had broken the ceasefire. President Zelensky said most of the front line was calm but Russian violations were being recorded; Russia's defence ministry claimed it shot down 337 Ukrainian drones (not independently verified). No mass missile or large-scale drone attacks were recorded that day (reported by the Kyiv Independent and CBS News).",
+     "v": "ok",
+     "src": [
+      "https://kyivindependent.com/trumps-christmas-ceasefire-faces-1st-day-violations-as-ukraine-reports-russian-attacks/",
+      "https://www.cbsnews.com/news/us-brokered-holiday-truce-begins-ukraine-and-russia/"
+     ]
+    },
     {
      "ko": "성탄 휴전 시작: 러시아 국방부는 12월 24일(모스크바 시간) 우크라이나 전선 전체에서 48시간 성탄절 휴전이 시작됐다고 발표했다. 우크라이나와 러시아는 새해와 1월 초에도 휴전을 이어 갈 예정이다(BBC·연합뉴스·뉴시스 보도).",
      "en": "Christmas truce begins: Russia's defence ministry announced that a 48-hour Christmas ceasefire began along the whole front in Ukraine on 24 Dec (Moscow time). Further truces are planned over the New Year and in early January (reported by the BBC, Yonhap and Newsis).",
@@ -122,15 +131,6 @@
      "src": [
       "https://en.interfax.com.ua/news/general/1254787.html",
       "https://thedefensepost.com/2026/12/19/zelensky-wants-holiday-ceasefires-with-russia-extended-beyond-january-8/"
-     ]
-    },
-    {
-     "ko": "크림대교: 12월 18일 러시아가 임명한 크림 당국은 우크라이나가 크림대교(케르치 다리)를 다시 공격했다고 주장했다. 철도 운행이 몇 시간 멈췄다가 다시 시작됐다고 열차 운영사가 밝혔다. 러시아 후스눌린 부총리는 치명적 손상은 없다고 말했다. 우크라이나는 바로 논평하지 않았다. 젤렌스키 대통령은 휴전을 1월 8일 뒤로 연장하도록 노력해 달라고 트럼프 대통령에게 요청했다고 밝혔다(알자지라·AP 보도).",
-     "en": "Crimean bridge: on 18 Dec Russian-installed officials in Crimea said Ukraine had attacked the Crimean (Kerch) bridge again. Rail traffic was suspended for hours and, according to the train operator, later resumed. Russian Deputy Prime Minister Khusnullin said there was no critical damage. Ukraine made no immediate comment. President Zelenskyy said he had asked President Trump to try to extend the ceasefire beyond 8 Jan (reported by Al Jazeera and AP).",
-     "v": "ok",
-     "src": [
-      "https://www.aljazeera.com/news/2026/12/18/ukraine-strikes-key-bridge-that-connects-russia-with-crimea",
-      "https://ca.finance.yahoo.com/news/ukraine-strikes-kerch-bridge-crimea-114634547.html"
      ]
     }
    ]
@@ -1510,7 +1510,7 @@
    }
   }
  ],
- "editorial_updated": "2026-12-24T09:58+09:00",
+ "editorial_updated": "2026-12-25T10:20+09:00",
  "disasters_checked": "2026-12-25T00:42",
  "disasters_source_health": {
   "usgs": {
