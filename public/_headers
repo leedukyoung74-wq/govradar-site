@@ -11,3 +11,4 @@
   Content-Security-Policy: frame-ancestors *
 /*
   X-Content-Type-Options: nosniff
+  Strict-Transport-Security: max-age=2592000

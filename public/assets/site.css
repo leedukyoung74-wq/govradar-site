@@ -926,3 +926,11 @@ body::before{display:none!important}
 .chero:not(.img-cons):not(.img-proj):not(.img-cf) :is(.alt,.meta,.crumb,.crumb a,.lede){color:#4A5568!important}
 .chero:not(.img-cons):not(.img-proj):not(.img-cf) a{color:#0B1526}
 .chero:not(.img-cons):not(.img-proj):not(.img-cf) .badge,.chero:not(.img-cons):not(.img-proj):not(.img-cf) [class*=lvl]{border-color:#0B1526}
+/* 읽기 쉬운 글자(2026-12-24 실측 보정): 바닥글 제목, 작은 설명, 표식 */
+footer h4{opacity:1!important}
+.w .fine{color:#566072}
+.we h4{color:#566072}
+.rd-door.urgent{background:#c23f1b}
+.rd-door.urgent:hover{background:#a93414}
+.wmm-rs .rs-arrow{color:#8a6433}
+.chero:not(.img-cons):not(.img-proj):not(.img-cf) .in>p{color:#4A5568!important}
