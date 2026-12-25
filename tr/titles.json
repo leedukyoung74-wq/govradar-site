@@ -1,117 +1,7 @@
 {
  "note": "Titles translated by Claude for GOV RADAR (not an official translation). Key = original title as in feeds/today.json.",
- "updated": "2026-12-24T22:24Z",
+ "updated": "2026-12-25T22:24Z",
  "items": {
-  "43--AIR END ASSEMBLY": {
-   "ko": "43--에어 엔드 어셈블리",
-   "en": "43--AIR END ASSEMBLY",
-   "es": "43--Conjunto de unidad de compresión (air end)",
-   "fr": "43--Ensemble bloc compresseur (air end)",
-   "ar": "43--مجموعة الطرف الهوائي (air end)",
-   "vi": "43--Cụm đầu nén khí (air end)",
-   "id": "43--Rakitan air end",
-   "src": "en"
-  },
-  "42--SAFETY GLASSES,REVISIO": {
-   "ko": "42--보안경, REVISIO",
-   "en": "42--SAFETY GLASSES,REVISIO",
-   "es": "42--Gafas de seguridad, REVISIO",
-   "fr": "42--Lunettes de sécurité, REVISIO",
-   "ar": "42--نظارات السلامة، REVISIO",
-   "vi": "42--Kính bảo hộ, REVISIO",
-   "id": "42--Kacamata keselamatan, REVISIO",
-   "src": "en"
-  },
-  "653F_27 Managed Services for Temporary Agency Resources (MSTAR5)": {
-   "src": "en",
-   "ko": "653F_27 임시 인력 파견 관리 서비스 (MSTAR5)",
-   "en": "653F_27 Managed Services for Temporary Agency Resources (MSTAR5)",
-   "es": "653F_27 Servicios gestionados de personal temporal de agencia (MSTAR5)",
-   "fr": "653F_27 Services gérés de personnel intérimaire (MSTAR5)",
-   "ar": "653F_27 خدمات مُدارة لموارد الوكالات المؤقتة (MSTAR5)",
-   "vi": "653F_27 Dịch vụ quản lý nhân sự tạm thời qua đại lý (MSTAR5)",
-   "id": "653F_27 Layanan terkelola sumber daya tenaga kerja sementara agensi (MSTAR5)"
-  },
-  "«Будівництво споруди подвійного призначення із захисними властивостями протирадіаційного укриття спеціалізованої школи І-ІІІ ступенів з погл": {
-   "src": "uk",
-   "ko": "«특수학교(I-III단계) 방사선 대피소 방호 기능을 갖춘 이중 용도 시설 건설 ...",
-   "en": "«Construction of a dual-purpose facility with radiation shelter protective properties for a specialized school of levels I-III with ...",
-   "es": "«Construcción de una instalación de doble uso con propiedades de protección de refugio antirradiación para una escuela especializada de niveles I-III con ...",
-   "fr": "«Construction d'un ouvrage à double usage doté de propriétés de protection d'abri antiradiation pour une école spécialisée de niveaux I-III avec ...",
-   "ar": "«بناء منشأة مزدوجة الاستخدام ذات خصائص حماية ملجأ مضاد للإشعاع لمدرسة متخصصة من المستويات I-III مع ...",
-   "vi": "«Xây dựng công trình lưỡng dụng có tính năng bảo vệ của hầm trú ẩn chống phóng xạ cho trường chuyên biệt cấp I-III với ...",
-   "id": "«Pembangunan fasilitas serbaguna dengan sifat pelindung tempat perlindungan antiradiasi untuk sekolah khusus tingkat I-III dengan ..."
-  },
-  "FY27 Nursing Practice Oversight Course (NPOC)": {
-   "src": "en",
-   "ko": "FY27 간호 실무 감독 과정 (NPOC)",
-   "en": "FY27 Nursing Practice Oversight Course (NPOC)",
-   "es": "FY27 Curso de supervisión de la práctica de enfermería (NPOC)",
-   "fr": "FY27 Cours de supervision de la pratique infirmière (NPOC)",
-   "ar": "FY27 دورة الإشراف على الممارسة التمريضية (NPOC)",
-   "vi": "FY27 Khóa học giám sát thực hành điều dưỡng (NPOC)",
-   "id": "FY27 Kursus pengawasan praktik keperawatan (NPOC)"
-  },
-  "Tender for Residential and Nursing Care Home Partnership Framework in Herefordshire": {
-   "src": "en",
-   "ko": "헤리퍼드셔 주거·요양원 파트너십 프레임워크 입찰",
-   "en": "Tender for Residential and Nursing Care Home Partnership Framework in Herefordshire",
-   "es": "Licitación del acuerdo marco de colaboración para residencias y centros de cuidados de enfermería en Herefordshire",
-   "fr": "Appel d'offres pour l'accord-cadre de partenariat des maisons de retraite et de soins infirmiers dans le Herefordshire",
-   "ar": "مناقصة الإطار التعاوني لدور الرعاية السكنية والتمريضية في هيريفوردشير",
-   "vi": "Gói thầu khung hợp tác nhà chăm sóc nội trú và điều dưỡng tại Herefordshire",
-   "id": "Tender kerangka kemitraan panti perawatan residensial dan keperawatan di Herefordshire"
-  },
-  "Послуги з організації харчування учнів у закладах загальної середньої освіти (одноразове харчування - сніданки)": {
-   "src": "uk",
-   "ko": "일반 중등교육기관 학생 급식 서비스 (1회 급식 - 아침식사)",
-   "en": "Catering services for pupils in general secondary education institutions (single meal - breakfasts)",
-   "es": "Servicios de alimentación para alumnos de centros de educación secundaria general (comida única - desayunos)",
-   "fr": "Services de restauration des élèves des établissements d'enseignement secondaire général (repas unique - petits-déjeuners)",
-   "ar": "خدمات تنظيم تغذية التلاميذ في مؤسسات التعليم الثانوي العام (وجبة واحدة - فطور)",
-   "vi": "Dịch vụ tổ chức suất ăn cho học sinh tại các cơ sở giáo dục phổ thông (một bữa - bữa sáng)",
-   "id": "Layanan penyediaan makanan bagi siswa di lembaga pendidikan menengah umum (makan sekali - sarapan)"
-  },
-  "Procurement of Rivet, Blind": {
-   "src": "en",
-   "ko": "블라인드 리벳 조달",
-   "en": "Procurement of Rivet, Blind",
-   "es": "Adquisición de remaches ciegos",
-   "fr": "Achat de rivets aveugles",
-   "ar": "شراء مسامير برشام عمياء",
-   "vi": "Mua sắm đinh tán mù",
-   "id": "Pengadaan paku keling buta (rivet blind)"
-  },
-  "Consulting Services for the Preparation of NUSAF-IV Vulnerable and Marginalized Groups Plan (VMGP)": {
-   "src": "en",
-   "ko": "NUSAF-IV 취약·소외계층 계획(VMGP) 수립 컨설팅 서비스",
-   "en": "Consulting Services for the Preparation of NUSAF-IV Vulnerable and Marginalized Groups Plan (VMGP)",
-   "es": "Servicios de consultoría para la elaboración del Plan de Grupos Vulnerables y Marginados (VMGP) de NUSAF-IV",
-   "fr": "Services de conseil pour l'élaboration du Plan des groupes vulnérables et marginalisés (VMGP) du NUSAF-IV",
-   "ar": "خدمات استشارية لإعداد خطة الفئات الضعيفة والمهمشة (VMGP) لمشروع NUSAF-IV",
-   "vi": "Dịch vụ tư vấn lập Kế hoạch nhóm dễ bị tổn thương và yếu thế (VMGP) của NUSAF-IV",
-   "id": "Jasa konsultansi penyusunan Rencana Kelompok Rentan dan Terpinggirkan (VMGP) NUSAF-IV"
-  },
-  "Procurement of a PBX machine and installation": {
-   "src": "en",
-   "ko": "PBX 교환기 조달 및 설치",
-   "en": "Procurement of a PBX machine and installation",
-   "es": "Adquisición e instalación de una central telefónica PBX",
-   "fr": "Achat et installation d'un autocommutateur PBX",
-   "ar": "شراء وتركيب مقسم هاتفي PBX",
-   "vi": "Mua sắm và lắp đặt tổng đài PBX",
-   "id": "Pengadaan dan pemasangan mesin PBX"
-  },
-  "Consultancy Services for Environmental and Social Compliance Audit of the Lowlands Livelihood Resilience Project Phase II": {
-   "src": "en",
-   "ko": "저지대 생계 회복력 사업 2단계 환경·사회 준수 감사 컨설팅 서비스",
-   "en": "Consultancy Services for Environmental and Social Compliance Audit of the Lowlands Livelihood Resilience Project Phase II",
-   "es": "Servicios de consultoría para la auditoría de cumplimiento ambiental y social del Proyecto de Resiliencia de Medios de Vida en Tierras Bajas, Fase II",
-   "fr": "Services de conseil pour l'audit de conformité environnementale et sociale du Projet de résilience des moyens de subsistance des basses terres, phase II",
-   "ar": "خدمات استشارية لتدقيق الامتثال البيئي والاجتماعي لمشروع صمود سبل العيش في الأراضي المنخفضة، المرحلة الثانية",
-   "vi": "Dịch vụ tư vấn kiểm toán tuân thủ môi trường và xã hội Dự án Tăng cường khả năng chống chịu sinh kế vùng đất thấp, Giai đoạn II",
-   "id": "Jasa konsultansi audit kepatuhan lingkungan dan sosial Proyek Ketahanan Mata Pencaharian Dataran Rendah Tahap II"
-  },
   "Road construction works – I/45 Krnov - západní obchvat": {
    "src": "cs",
    "ko": "도로 건설 공사 – I/45 크르노프 서부 우회도로",
@@ -724,6 +614,116 @@
    "vi": "Đá xây dựng – Cốt liệu phân cấp (lần thứ hai)",
    "id": "Batu untuk konstruksi – Agregat fraksional (kedua kali)",
    "src": "en"
+  },
+  "Послуги з перевезення пошти автомобільним транспортом": {
+   "src": "uk",
+   "ko": "자동차 우편 운송 서비스",
+   "en": "Mail transport services by road vehicle",
+   "es": "Servicios de transporte de correo por carretera",
+   "fr": "Services de transport de courrier par route",
+   "ar": "خدمات نقل البريد بالمركبات البرية",
+   "vi": "Dịch vụ vận chuyển bưu phẩm bằng ô tô",
+   "id": "Jasa pengangkutan pos dengan kendaraan bermotor"
+  },
+  "Автомобільний тягач сідловий": {
+   "src": "uk",
+   "ko": "세미트레일러 견인차(트랙터)",
+   "en": "Semi-trailer tractor truck",
+   "es": "Tractocamión para semirremolque",
+   "fr": "Tracteur routier pour semi-remorque",
+   "ar": "شاحنة جرّ لنصف مقطورة",
+   "vi": "Xe đầu kéo sơ mi rơ moóc",
+   "id": "Truk traktor semi-trailer"
+  },
+  "Напівпричіп-цистерна для перевезення світлих нафтопродуктів": {
+   "src": "uk",
+   "ko": "경질유 제품 운송용 세미트레일러 탱크",
+   "en": "Semi-trailer tanker for transporting light petroleum products",
+   "es": "Semirremolque cisterna para transporte de productos petrolíferos ligeros",
+   "fr": "Semi-remorque citerne pour le transport de produits pétroliers légers",
+   "ar": "نصف مقطورة صهريج لنقل المنتجات النفطية الخفيفة",
+   "vi": "Sơ mi rơ moóc bồn chở sản phẩm dầu mỏ nhẹ",
+   "id": "Semi-trailer tangki untuk pengangkutan produk minyak ringan"
+  },
+  "Контейнери-рефрижератори ": {
+   "src": "uk",
+   "ko": "냉동 컨테이너",
+   "en": "Refrigerated containers",
+   "es": "Contenedores frigoríficos",
+   "fr": "Conteneurs frigorifiques",
+   "ar": "حاويات مبردة",
+   "vi": "Container lạnh",
+   "id": "Kontainer berpendingin"
+  },
+  "Лічильники електроенергії (Інвестиційна програма АТ «ВІННИЦЯОБЛЕНЕРГО» 2027 р. розділ 2 п. 2.1.4.1; п. 2.1.4.2; п. 2.1.4.3)\n": {
+   "src": "uk",
+   "ko": "전력량계 (JSC «VINNYTSIAOBLENERGO» 2027년 투자 프로그램 제2장 2.1.4.1항; 2.1.4.2항; 2.1.4.3항)",
+   "en": "Electricity meters (Investment programme of JSC «VINNYTSIAOBLENERGO» 2027, section 2, items 2.1.4.1; 2.1.4.2; 2.1.4.3)",
+   "es": "Contadores de electricidad (Programa de inversión de JSC «VINNYTSIAOBLENERGO» 2027, sección 2, puntos 2.1.4.1; 2.1.4.2; 2.1.4.3)",
+   "fr": "Compteurs d'électricité (Programme d'investissement de JSC «VINNYTSIAOBLENERGO» 2027, section 2, points 2.1.4.1 ; 2.1.4.2 ; 2.1.4.3)",
+   "ar": "عدادات الكهرباء (البرنامج الاستثماري لشركة «VINNYTSIAOBLENERGO» المساهمة لعام 2027، القسم 2، البنود 2.1.4.1؛ 2.1.4.2؛ 2.1.4.3)",
+   "vi": "Công tơ điện (Chương trình đầu tư năm 2027 của JSC «VINNYTSIAOBLENERGO», mục 2, điểm 2.1.4.1; 2.1.4.2; 2.1.4.3)",
+   "id": "Meteran listrik (Program investasi JSC «VINNYTSIAOBLENERGO» 2027, bagian 2, butir 2.1.4.1; 2.1.4.2; 2.1.4.3)"
+  },
+  "Mechanical shovels, excavators and shovel loaders, and mining machinery – Backhoe loader (CPV 43260000-3) within the framework of the Interr": {
+   "src": "en",
+   "ko": "기계식 셔블, 굴착기, 셔블 로더 및 광산 기계 – 백호 로더 (CPV 43260000-3) … 의 틀 내에서",
+   "en": "Mechanical shovels, excavators and shovel loaders, and mining machinery – Backhoe loader (CPV 43260000-3) within the framework of the Interr",
+   "es": "Palas mecánicas, excavadoras y palas cargadoras, y maquinaria minera – Retroexcavadora cargadora (CPV 43260000-3) en el marco del …",
+   "fr": "Pelles mécaniques, excavatrices et chargeuses, et machines minières – Chargeuse-pelleteuse (CPV 43260000-3) dans le cadre du …",
+   "ar": "مجارف آلية وحفارات ولوادر مجرفية وآلات تعدين – لودر حفار (CPV 43260000-3) في إطار …",
+   "vi": "Xẻng cơ khí, máy đào và máy xúc lật, và máy khai khoáng – Máy xúc đào liên hợp (CPV 43260000-3) trong khuôn khổ …",
+   "id": "Sekop mekanis, ekskavator dan pemuat sekop, serta mesin pertambangan – Backhoe loader (CPV 43260000-3) dalam kerangka …"
+  },
+  "TIE ROD": {
+   "src": "en",
+   "ko": "타이로드",
+   "en": "TIE ROD",
+   "es": "Barra de acoplamiento",
+   "fr": "Biellette de direction",
+   "ar": "ذراع التوجيه (Tie rod)",
+   "vi": "Thanh giằng lái (tie rod)",
+   "id": "Tie rod (batang kemudi)"
+  },
+  "FCI TALLAHASSEE - Q2 FY27 NATIONAL MENU - CEREAL": {
+   "src": "en",
+   "ko": "FCI 탤러해시 - FY27 2분기 국가 표준 메뉴 - 시리얼",
+   "en": "FCI TALLAHASSEE - Q2 FY27 NATIONAL MENU - CEREAL",
+   "es": "FCI TALLAHASSEE - Menú nacional T2 FY27 - Cereales",
+   "fr": "FCI TALLAHASSEE - Menu national T2 FY27 - Céréales",
+   "ar": "FCI TALLAHASSEE - القائمة الوطنية للربع الثاني من السنة المالية 2027 - حبوب الإفطار",
+   "vi": "FCI TALLAHASSEE - Thực đơn quốc gia Q2 FY27 - Ngũ cốc",
+   "id": "FCI TALLAHASSEE - Menu nasional K2 FY27 - Sereal"
+  },
+  "Multi-purpose sports facilities construction work – EMPREITADA CONSTRUÇÃO DO PAVILHÃO DESPORTIVO DE CAMPO DE OURIQUE E REQUALIFICAÇÃO DE ESP": {
+   "src": "pt",
+   "ko": "다목적 체육시설 건설 공사 – Campo de Ourique 체육관 건설 및 ESP… 재정비 공사",
+   "en": "Multi-purpose sports facilities construction work – Contract for construction of the Campo de Ourique sports pavilion and requalification of ESP…",
+   "es": "Obras de construcción de instalaciones deportivas polivalentes – Obra de construcción del pabellón deportivo de Campo de Ourique y recalificación de ESP…",
+   "fr": "Travaux de construction d'installations sportives polyvalentes – Marché de construction du pavillon sportif de Campo de Ourique et requalification d'ESP…",
+   "ar": "أعمال إنشاء مرافق رياضية متعددة الأغراض – مقاولة إنشاء الصالة الرياضية في Campo de Ourique وإعادة تأهيل ESP…",
+   "vi": "Công trình xây dựng cơ sở thể thao đa năng – Gói thầu xây dựng nhà thi đấu Campo de Ourique và cải tạo ESP…",
+   "id": "Pekerjaan konstruksi fasilitas olahraga serbaguna – Kontrak pembangunan gedung olahraga Campo de Ourique dan revitalisasi ESP…"
+  },
+  "Лісозаготівельні послуги Овруцьке надлісництво, в тому числі:  Лот №1 (Лісозаготівельні послуги); Лот №2 (Лісозаготівельні послуги);  Лот №3": {
+   "src": "uk",
+   "ko": "벌목 서비스 – 오브루치 산림관리소, 포함: 분할 1(벌목 서비스); 분할 2(벌목 서비스); 분할 3",
+   "en": "Logging services, Ovruch Forestry, including: Lot No. 1 (Logging services); Lot No. 2 (Logging services); Lot No. 3",
+   "es": "Servicios de explotación forestal, Silvicultura de Ovruch, incluidos: Lote n.º 1 (Servicios de explotación forestal); Lote n.º 2 (Servicios de explotación forestal); Lote n.º 3",
+   "fr": "Services d'exploitation forestière, Sylviculture d'Ovruch, dont : Lot n° 1 (Services d'exploitation forestière) ; Lot n° 2 (Services d'exploitation forestière) ; Lot n° 3",
+   "ar": "خدمات قطع الأشجار، مديرية غابات Ovruch، بما في ذلك: الحصة رقم 1 (خدمات قطع الأشجار)؛ الحصة رقم 2 (خدمات قطع الأشجار)؛ الحصة رقم 3",
+   "vi": "Dịch vụ khai thác gỗ, Lâm trường Ovruch, bao gồm: Lô số 1 (Dịch vụ khai thác gỗ); Lô số 2 (Dịch vụ khai thác gỗ); Lô số 3",
+   "id": "Jasa penebangan kayu, Kehutanan Ovruch, termasuk: Lot No. 1 (Jasa penebangan kayu); Lot No. 2 (Jasa penebangan kayu); Lot No. 3"
+  },
+  "Xenium Analyzer Service Plan - Basic - SN# XETG00503": {
+   "src": "en",
+   "ko": "Xenium Analyzer 서비스 플랜 - 베이직 - SN# XETG00503",
+   "en": "Xenium Analyzer Service Plan - Basic - SN# XETG00503",
+   "es": "Plan de servicio Xenium Analyzer - Básico - SN# XETG00503",
+   "fr": "Plan de service Xenium Analyzer - Basique - SN# XETG00503",
+   "ar": "خطة خدمة جهاز Xenium Analyzer - الأساسية - SN# XETG00503",
+   "vi": "Gói dịch vụ Xenium Analyzer - Cơ bản - SN# XETG00503",
+   "id": "Paket layanan Xenium Analyzer - Dasar - SN# XETG00503"
   }
  }
 }
