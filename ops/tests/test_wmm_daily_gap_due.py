@@ -57,15 +57,93 @@ class DailyMissedOnlyTests(unittest.TestCase):
         self.assertEqual(P.decision(done,dt.datetime(2026,12,26,23,0,tzinfo=P.KST),"fallback",[],[midnight,second],1),
                          ("DAILY_FALLBACK_ATTEMPT_CAP",False))
 
-    def test_only_the_midnight_hourly_run_may_start_a_collection(self):
-        wf=(ROOT/".github"/"workflows"/"wmm_daily_gap_recovery.yml").read_text(encoding="utf8")
-        fast=(ROOT/".github"/"workflows"/"wmm_fast_timer.yml").read_text(encoding="utf8")
-        name="WMM GOV RADAR fast official data publishing"
-        self.assertTrue(fast.startswith("name: "+name+"\n"))
-        self.assertIn("      - "+name+"\n",wf)
-        self.assertEqual(wf.count("contains(github.event.workflow_run.created_at, 'T15:')"),2)
-        self.assertIn("'not-midnight'",wf)
+    FAST="WMM GOV RADAR fast official data publishing"
 
+    def gate_expression(self):
+        """The real `if:` of the due job, evaluated by a tiny translator (no copy of the rule in this test)."""
+        wf=(ROOT/".github"/"workflows"/"wmm_daily_gap_recovery.yml").read_text(encoding="utf8")
+        body=wf[wf.index("  due:\n"):]
+        text=" ".join(body[body.index("if: >-")+6:body.index("    runs-on:")].split())
+        lane=wf[wf.index("  group: wmm-daily-gap-recovery-${{")+35:]
+        return text,lane[:lane.index("}}")]
+
+    @staticmethod
+    def evaluate(text,event_name,run_event="",created="",name="",comment=""):
+        import re
+        values={"github.event_name":event_name,"github.event.workflow_run.name":name,
+                "github.event.workflow_run.event":run_event,"github.event.workflow_run.created_at":created,
+                "github.event.issue.number":80 if comment else 1,"github.event.issue.pull_request":"",
+                "github.event.issue.state":"open","github.event.comment.user.login":"leedukyoung74-wq",
+                "github.event.comment.author_association":"OWNER","github.event.comment.body":comment}
+        py=re.sub(r"contains\(([\w.]+), ('[^']*')\)",r"(\2 in \1)",text)
+        py=py.replace("&&"," and ").replace("||"," or ")
+        py=re.sub(r"!(?!=)"," not ",py)
+        py=re.sub(r"github\.[\w.]+",lambda m:repr(values[m.group()]),py)
+        return eval(py,{"__builtins__":{}})  # only our own workflow text with the names above filled in
+
+    def test_only_the_dispatched_midnight_run_may_start_a_collection(self):
+        text,lane=self.gate_expression()
+        go=lambda ev,at:bool(self.evaluate(text,"workflow_run",ev,at,self.FAST))
+        for at in ("2026-12-23T15:28:39Z","2026-12-24T15:28:21Z","2026-12-25T15:28:16Z"):
+            self.assertTrue(go("workflow_dispatch",at),at)
+            self.assertEqual(self.evaluate(lane,"workflow_run","workflow_dispatch",at,self.FAST),"live")
+        # the real extra cron run of 25 December, and the worst case the cron line allows: 12 in the hour
+        for at in ["2026-12-25T15:40:11Z"]+["2026-12-26T15:%02d:05Z"%m for m in range(2,60,5)]:
+            for ev in ("schedule","push"):
+                self.assertFalse(go(ev,at),(ev,at))
+                self.assertEqual(self.evaluate(lane,"workflow_run",ev,at,self.FAST),"not-midnight")
+        for hour in [h for h in range(24) if h!=15]:
+            self.assertFalse(go("workflow_dispatch","2026-12-26T%02d:28:16Z"%hour),hour)
+        # the older triggers keep working as before
+        self.assertTrue(self.evaluate(text,"schedule"))
+        self.assertTrue(self.evaluate(text,"workflow_run","schedule","2026-12-26T03:00:00Z","WMM GOV RADAR hourly public operations watch"))
+        self.assertTrue(self.evaluate(text,"issue_comment",comment="/govradar-refresh-daily-if-missed"))
+        self.assertFalse(self.evaluate(text,"issue_comment",comment="hello"))
+
+    def replay(self,events,minutes=6,fail=()):
+        """One KST day through the real decision(). events: (minute of day, 'primary'|'fallback'). Collections share one lane."""
+        base=dt.datetime(2026,12,26,tzinfo=P.KST); at=lambda m:base+dt.timedelta(minutes=m); iso=lambda t:t.astimezone(P.UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+        written=[at(-200)]; done=[]; prim=[]; back=[]; free=0; out=[]
+        for n,(m,kind) in enumerate(sorted(events)):
+            now=at(m); seen=max(t for t in written if t<=now); st={k:seen for k in ("tenders.json","today.json")}
+            view=lambda L:[dict(r,status="completed" if r["end"]<=m else "in_progress",conclusion=r["conclusion"] if r["end"]<=m else None) for r in L]
+            why,due=P.decision(st,now,"scheduled",scheduled_slot="auto") if kind=="primary" else P.decision(st,now,"fallback",view(prim),view(back),-1)
+            out.append((m,kind,why))
+            if not due: continue
+            start=max(m,free); free=start+minutes; ok=n not in fail
+            if ok: written.append(at(free))
+            done.append((start,kind,ok)); (prim if kind=="primary" else back).append({"id":n,"created_at":iso(now),"event":"schedule" if kind=="primary" else "workflow_run","end":free,"conclusion":"success" if ok else "failure"})
+        return done,out
+
+    def test_replay_of_whole_days_has_no_gap_and_a_bounded_number_of_collections(self):
+        watch=[(m,"fallback") for m in (315,527,743,1127,1400)]
+        real=[(29,"fallback"),(39,"primary")]+watch+[(1086,"primary")]  # 26 December as it really fired, plus the new midnight start
+        done,_=self.replay(real)
+        self.assertEqual([d[1] for d in done],["fallback","primary"])
+        self.assertEqual(done[0][0],29)
+        for first in range(0,17*60,3):  # GitHub may start the morning cron at any minute
+            for late in (1030,1150,1380):
+                done,_=self.replay([(29,"fallback"),(first,"primary"),(late,"primary")]+watch)
+                morning=[d for d in done if d[0]<17*60]
+                overlap=29<=first<35
+                self.assertEqual(len(morning),2 if overlap else 1,(first,morning))
+                self.assertLessEqual(sum(d[1]=="fallback" for d in done),2)
+                self.assertTrue(any(d[0]>=17*60 for d in done),(first,late,done))
+        # cron never fires at all: the midnight start and one evening recovery still fill the day
+        done,_=self.replay([(29,"fallback")]+watch)
+        self.assertEqual([d[0] for d in done],[29,1127])
+        # the midnight collection fails: a later check repairs the morning, and the cap of two holds
+        done,_=self.replay([(29,"fallback")]+[(m,"fallback") for m in range(60,1440,15)],fail=(0,))
+        self.assertEqual(len(done),2); self.assertTrue(done[1][2]); self.assertGreaterEqual(done[1][0]-done[0][0],180)
+
+    def test_twelve_job_lookups_are_enough_for_the_new_midnight_run(self):
+        now=dt.datetime(2026,12,26,14,0,tzinfo=P.UTC)
+        shells=[run("2026-12-26T%02d:10:00Z"%h,100+h) for h in range(11)]+[run("2026-12-25T15:29:00Z",99)]
+        jobs=lambda ident,token:[{"name":"due","status":"completed","conclusion":"success"},{"name":"refresh","status":"completed","conclusion":"success" if ident==99 else "skipped"}]
+        found=P.classify_actual_fallback_attempts(shells,"t",now,None,jobs)
+        self.assertEqual([r["id"] for r in found],[99])
+        with self.assertRaisesRegex(ValueError,"budget"):  # beyond the limit it stops instead of guessing
+            P.classify_actual_fallback_attempts(shells+[run("2026-12-26T12:00:00Z",200)],"t",now,None,jobs)
 
     def test_pm_slot_refreshes_after_morning_publication_only(self):
         morning=stamps("2026-11-27T22:00:00Z")  # 28 Nov 07:00 KST
