@@ -957,6 +957,7 @@ def mlock(L, f, sid, parts, wrap=("<ul>", "</ul>"), n=FREE_N):
 
 # ---- cyber issues (tools/cyber_data.py; page built by tools/cyber_build.py at /cyber/) ----
 sys.path.insert(0, os.path.join(ROOT, "tools"))
+from public_country import public_view
 import cyber_data as CY
 import src_title_en as STE
 import win as WIN
@@ -1368,17 +1369,7 @@ def build():
     W("/data/opps.json", json.dumps({"updated": TODAY, "index_kind": "unverified_country_brief_candidates", "verified_official_notice_count": 0, "automated_customer_alerts_allowed": False, "source_evidence_policy": "Individual official notice URL + current publication deadline must be independently reviewed before publication as a tender", "items": oi}, ensure_ascii=False))
     for iso, d in DATA.items():
         if done(iso):
-            def _strip(o):
-                if isinstance(o, dict): return {k: _strip(v) for k, v in o.items() if k not in ("why", "target", "basis", "fit", "history", "guide")}
-                if isinstance(o, list): return [_strip(v) for v in o]
-                return o
-            c = _strip(d)
-            _subs = [c] + [v for v in ([c.get("en")] + list((c.get("i18n") or {}).values())) if isinstance(v, dict)]
-            for _x in _subs:
-                if isinstance(_x.get("tenders"), list): _x["tenders"] = sorted(_x["tenders"], key=_open_first)
-                for _k, _n in (("agenda", 3), ("projects", 2), ("tenders", 2), ("oda", 2), ("krwins", 2), ("krsupport", 2)):
-                    if isinstance(_x.get(_k), list): _x[_k] = _x[_k][:_n]
-                if isinstance(_x.get("gov"), dict) and isinstance(_x["gov"].get("notices"), list): _x["gov"]["notices"] = _x["gov"]["notices"][:2]
+            c = public_view(d, _open_first)
             W(f"/data/c/{iso}.json", json.dumps({"iso": iso, "name": BY[iso]["en"], **c}, ensure_ascii=False))
     # member-only analysis (why-now, target buyers, basis) -> private/m/<L>/<ISO>.json, encrypted later by tools/member.py
     _pm = os.path.join(ROOT, "private", "m")
