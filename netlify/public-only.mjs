@@ -6,7 +6,7 @@ export const FORMS = ["consortium", "contract-request", "expert-apply", "feedbac
 // 공개 폴더 안쪽까지 하나씩 본다. 종류·이름·내용 가운데 하나라도 걸리면 게시하지 않는다.
 const KIND = new Set([".html", ".json", ".xml", ".webp", ".js", ".jpg", ".png", ".woff", ".txt", ".css", ".ico"]), BARE = new Set(["_headers", "_redirects"]);
 const NAME = /(^|\/)\.|~$|(^|[\/._-])(backup|bak|old|orig|copy|draft|private|secret|internal|todo|test)([\/._-]|$)|\.(py|sh|bat|ps1|mjs|ts|sql|env|toml|yml|yaml|md|log|pem|key)\.[^\/]+$/i;
-const TEXT = [["비밀값 꼴", /-----BEGIN [A-Z ]*PRIVATE KEY|\bgh[pousr]_[A-Za-z0-9]{30,}|\bgithub_pat_\w{30,}|\bsk-[A-Za-z0-9_-]{24,}|\bAIza[\w-]{30,}|\bAKIA[0-9A-Z]{16}\b/], ["휴대폰 번호", /(?<!\d)(?:01|\+?82[ .-]{0,2}\(?0?\)?1)[016789][ .-]{0,2}\d{3,4}[ .-]{0,2}\d{4}(?!\d)/], ["내부 표시", /내부 검토용|내부용|대외비|internal use only|not for public/i], ["컴퓨터 경로", /[A-Z]:\\{1,2}Users\\|\/home\/\w+\/|\/Users\/\w+\//]];
+const TEXT = [["비밀값 꼴", /-----BEGIN [A-Z ]*PRIVATE KEY|\bgh[pousr]_[A-Za-z0-9]{30,}|\bgithub_pat_\w{30,}|\bsk-[A-Za-z0-9_-]{24,}|\bAIza[\w-]{30,}|\bAKIA[0-9A-Z]{16}\b/], ["휴대폰 번호", /(?<!\d)(?:01|\+?82[ .-]{0,3}\(?0?\)?1)[016789][ .-]{0,3}\d{3,4}[ .-]{0,3}\d{4}(?!\d)/], ["내부 표시", /내부 검토용|내부용|대외비|internal use only|not for public/i], ["컴퓨터 경로", /[A-Z]:\\{1,2}Users\\|\/home\/\w+\/|\/Users\/\w+\//]];
 // 같은 글을 다르게 적은 것도 찾도록 풀어서 본다: UTF-16, \u 표기, &#x 표기, % 표기, 전각·풀어 쓴 글자, 보이지 않는 글자.
 const MAGIC = { ".png": "89504e47", ".jpg": "ffd8ff", ".webp": "52494646", ".woff": "774f4646", ".ico": "00000100" };
 // 브라우저는 세미콜론이 없는 숫자 참조도 글자로 바꾼다. 전화번호 사이에 올 수 있는 이름 참조도 푼다.
