@@ -52,6 +52,12 @@ class OneLanguage(unittest.TestCase):
     def test_forwarding_to_a_missing_page_stops_the_publish(self):
         with self.assertRaises(SystemExit): self.run_on({"es/kenya/index.html": FORWARD})
 
+    def test_the_language_script_itself(self):
+        """tests/wmm-lang.test.cjs, run here so the required check really runs it."""
+        import re, subprocess
+        r = subprocess.run(["node", "--test", "--test-force-exit", os.path.join(ROOT, "tests", "wmm-lang.test.cjs")], capture_output=True, text=True, timeout=120); said = r.stdout + r.stderr
+        self.assertEqual(r.returncode, 0, said[-2000:]); self.assertRegex(said, r"pass 3\b"); self.assertRegex(said, r"fail 0\b")
+
     def test_publish_uses_it_after_the_pages_are_finished(self):
         s = open(os.path.join(ROOT, "tools", "publish_cf.sh"), encoding="utf-8").read(); at = [s.index(x) for x in ("tools/cf_beacon.py cf/public", "tools/one_language.py cf/public || exit 1", "tools/repair_sitemap.py")]; self.assertEqual(at, sorted(at))
 
