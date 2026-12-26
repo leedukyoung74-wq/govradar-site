@@ -1,0 +1,13 @@
+name: 옛 주소 이동 규칙 시험 (읽기만, 게시 없음)
+on:
+  pull_request:
+    branches: [main]      # 경로를 가리지 않는다: 공개 글·자료만 바꾼 요청도 게시 검사를 지나야 한다
+permissions: { contents: read }
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - run: node --test tests/old-address.test.mjs
