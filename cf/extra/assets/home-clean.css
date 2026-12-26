@@ -86,3 +86,8 @@ body{background:#fff}
 .cyn{font-size:13px;color:var(--hc-ink3);margin:14px 0 0}
 @media (max-width:900px){.cyk{grid-template-columns:1fr 1fr}.cyg{grid-template-columns:1fr}}
 @media (max-width:520px){.cyl li{grid-template-columns:78px minmax(0,1fr)}.cyl .cv{grid-column:2;justify-self:start}}
+/* 2026-12-24: 작은 배지용 .cyb 와 이름이 겹쳐 단추 두 개가 쪼개지던 문제. 휴대폰 머리글 단추는 오른쪽 끝으로 */
+div.cyb{display:flex;padding:0;background:none;border-radius:0;font-size:15px}
+div.cyb a{display:inline-flex;align-items:center;min-height:48px}
+@media(max-width:1020px){.nav .links~.navr{margin-inline-start:auto}}
+@media(max-width:560px){div.cyb a{flex:1 1 100%;justify-content:center;text-align:center}}

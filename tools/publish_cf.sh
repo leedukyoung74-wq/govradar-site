@@ -51,6 +51,11 @@ python3 tools/site_polish.py cf/public || exit 1   # 탭 아이콘·그림 국�
 python3 tools/asset_version.py cf/public
 python3 tools/contact_guard.py cf/public || exit 1   # 옛 공개 연락처가 다시 들어와도 Gmail 로 바꿈 (2026-11-29)
 python3 tools/cf_beacon.py cf/public || exit 1   # Cloudflare Web Analytics — 모든 HTML 에 정확히 한 번 (2026-12-01)
+python3 tools/one_language.py cf/public || exit 1   # 고른 언어로 모든 쪽이 나오게 (live #562·#563, 대표 승인 2026-12-25). 완성된 쪽에 마지막으로 적용
+# 게시본(live)에 직접 한 수정이 전체 게시로 지워지지 않게 (2026-12-26). 마지막 전체 게시본·지금 게시본·새로 만든 판을 비교해, 원본에 없는 수정은 게시본 것을 지킨다.
+LIVE_SEEN=$(bash tools/live_versions.sh /home/claude/live_versions) || { echo "STOP: 게시본 비교 준비 실패 — live 변경 없음"; exit 1; }
+[ -f /home/claude/live_versions/base/public/assets/wmm-lang.js ] || python3 tools/one_language.py /home/claude/live_versions/base/public || exit 1
+python3 tools/keep_live_edits.py --base /home/claude/live_versions/base --live /home/claude/live_versions/live --new cf || { echo "STOP: 게시본 수정 보호 실패 — live 변경 없음"; exit 1; }
 # P0 SEO gate (#72): 생성된 사이트맵에서 noindex·비정규 주소 제거 후 검증 (live 푸시 전)
 python3 tools/repair_sitemap.py cf/public --min-urls 1000 --max-removed 150 --write || { echo 'STOP: unsafe sitemap reconciliation. No live push.'; exit 1; }
 python3 tools/finalize_sitemap.py cf/public --min-urls 1000 || { echo 'STOP: generated sitemap verification failed. No live push.'; exit 1; }
@@ -76,8 +81,10 @@ python3 /home/claude/site/tools/check_country_release_parity.py \
     echo "STOP: country content loss / date rollback / unverifiable baseline; live worktree unchanged"
     exit 1
   }
+[ "$(git rev-parse origin/live)" = "$LIVE_SEEN" ] || { echo "STOP: 비교한 뒤 live 가 바뀜 — 다음 회차에 다시"; exit 1; }
 git reset -q --soft origin/live
 rm -rf public functions && cp -a /home/claude/site/cf/public /home/claude/site/cf/functions .
+mkdir -p ops && cp /home/claude/site/cf/ops/kept_live.json ops/kept_live.json
 git add -A
 # Guard (2026-11-21): live 브랜치에만 있는 파일(다른 작업이 live에 직접 올린 기능)이 지워지면 게시를 멈춘다.
 D=$(git diff --cached --diff-filter=D --name-only | head -5 || true)
@@ -87,6 +94,8 @@ bash /home/claude/site/tools/leak_check.sh public functions || { git reset -q; e
 git rev-parse origin/live > /home/claude/site/private/live_before.txt   # 되돌리기 기준점
 if [ "${PUBLISH_DRY_RUN:-0}" = "1" ]; then echo "DRY RUN — live 브랜치에 올리지 않음"; git diff --cached --stat | tail -3; git reset -q; exit 0; fi
 git commit -qm "${1:-사이트 업데이트}
+
+WMM-Publish: full
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01NTgYhkF5aJdTG9EAqpbL7Z"

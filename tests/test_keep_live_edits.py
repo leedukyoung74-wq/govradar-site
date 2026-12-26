@@ -1,0 +1,81 @@
+"""A full publish must not wipe out corrections made directly on the published site. Offline: real git, no network."""
+import contextlib, hashlib, io, json, os, shutil, subprocess, sys, tempfile, unittest
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(ROOT, "tools"))
+import keep_live_edits as K
+
+HTML = "<html><body><h1>%s</h1><p>%s</p><script src=\"/assets/site.js?v=%s\"></script></body></html>"
+
+
+class KeepLiveEdits(unittest.TestCase):
+    def setUp(self):
+        self.d = tempfile.mkdtemp(); self.addCleanup(shutil.rmtree, self.d, True)
+        for v in ("base", "live", "new"):
+            for i in range(120): self.put(v, "public/f/%d.txt" % i, "same")
+
+    def put(self, v, rel, s):
+        p = os.path.join(self.d, v, rel); os.makedirs(os.path.dirname(p), exist_ok=True); open(p, "w", encoding="utf-8").write(s)
+
+    def get(self, v, rel): return open(os.path.join(self.d, v, rel), encoding="utf-8").read()
+
+    def versions(self, rel, base, live, new): [self.put(v, rel, s) for v, s in (("base", base), ("live", live), ("new", new)) if s is not None]
+
+    def go(self):
+        a = [os.path.join(self.d, v) for v in ("base", "live", "new")]
+        with contextlib.redirect_stdout(io.StringIO()): K.main(["--base", a[0], "--live", a[1], "--new", a[2]])
+        return json.load(open(os.path.join(a[2], K.MEMORY), encoding="utf-8"))["files"]
+
+    def test_untouched_pages_take_the_new_version(self):
+        self.versions("public/a/index.html", HTML % ("Kenya", "old", "11111111"), HTML % ("Kenya", "old", "22222222"), HTML % ("Kenya", "new", "33333333")); self.assertEqual(self.go(), {}); self.assertIn("new", self.get("new", "public/a/index.html"))
+
+    def test_a_correction_src_does_not_have_is_kept_and_reported(self):
+        self.versions("public/a/index.html", HTML % ("Kenya", "100,000", "1"), HTML % ("Kenya", "on request", "1"), HTML % ("Kenya", "100,000", "1") + "<i>new data</i>")
+        self.assertIn("public/a/index.html", self.go()); self.assertIn("on request", self.get("new", "public/a/index.html"))
+
+    def test_a_correction_src_already_has_does_not_freeze_the_page(self):
+        self.versions("public/a/index.html", HTML % ("Kenya", "100,000", "1"), HTML % ("Kenya", "on request", "1"), HTML % ("Kenya 2027", "on request", "1")); self.assertEqual(self.go(), {}); self.assertIn("2027", self.get("new", "public/a/index.html"))
+
+    def test_text_removed_on_live_does_not_come_back(self):
+        self.versions("public/a.js", "one\nwrong\ntwo", "one\ntwo", "one\nwrong\ntwo\nthree"); self.assertIn("public/a.js", self.go()); self.assertNotIn("wrong", self.get("new", "public/a.js"))
+
+    def test_files_that_exist_only_on_live_and_pictures_are_kept(self):
+        self.put("live", "public/extra/index.html", "x")
+        for v, b in (("base", b"\x89\0a"), ("live", b"\x89\0b"), ("new", b"\x89\0a")): open(os.path.join(self.d, v, "public/p.webp"), "wb").write(b)
+        kept = self.go(); self.assertEqual(sorted(kept), ["public/extra/index.html", "public/p.webp"]); self.assertEqual(open(os.path.join(self.d, "new/public/p.webp"), "rb").read(), b"\x89\0b")
+
+    def test_a_kept_correction_is_still_protected_at_the_next_publish_until_src_has_it(self):
+        self.versions("public/a/index.html", HTML % ("Kenya", "wrong", "1"), HTML % ("Kenya", "right", "1"), HTML % ("Kenya", "wrong", "1")); self.go()
+        for v in ("base", "live"): shutil.rmtree(os.path.join(self.d, v)); shutil.copytree(os.path.join(self.d, "new"), os.path.join(self.d, v))      # that publish is now both the last one and what is live
+        self.put("new", "public/a/index.html", HTML % ("Kenya", "wrong", "1")); self.assertIn("public/a/index.html", self.go()); self.assertIn("right", self.get("new", "public/a/index.html"))
+        self.put("new", "public/a/index.html", HTML % ("Kenya 2028", "right", "1")); self.assertEqual(self.go(), {}); self.assertIn("2028", self.get("new", "public/a/index.html"))
+
+    def test_src_can_replace_one_exact_live_version_on_purpose(self):
+        self.versions("public/a/index.html", "<p>base</p>", "<p>mistake</p>", "<p>fixed</p>"); f = os.path.join(self.d, "s.json"); a = [os.path.join(self.d, v) for v in ("base", "live", "new")]
+        json.dump({"public/a/index.html": {"live": hashlib.sha256(b"<p>mistake</p>").hexdigest()}}, open(f, "w")); self.assertEqual(K.decide(*a, superseded=f)[0], {})
+        self.put("live", "public/a/index.html", "<p>edited again</p>"); self.assertIn("public/a/index.html", K.decide(*a, superseded=f)[0])
+
+    def test_a_missing_version_stops_the_publish(self):
+        shutil.rmtree(os.path.join(self.d, "base"))
+        with self.assertRaises(SystemExit): self.go()
+
+
+class Versions(unittest.TestCase):
+    def git(self, *a): return subprocess.run(["git", "-C", self.repo, "-c", "user.name=t", "-c", "user.email=t@t"] + list(a), check=True, capture_output=True, text=True).stdout.strip()
+
+    def commit(self, text, msg):
+        for top in K.ROOTS: os.makedirs(os.path.join(self.repo, top), exist_ok=True); open(os.path.join(self.repo, top, "a.txt"), "w").write(text)
+        self.git("add", "-A"); self.git("commit", "-qm", msg); return self.git("rev-parse", "HEAD")
+
+    def test_base_is_the_last_full_publish_and_live_is_the_newest_commit(self):
+        d = tempfile.mkdtemp(); self.addCleanup(shutil.rmtree, d, True); self.repo = os.path.join(d, "origin"); subprocess.run(["git", "init", "-q", "-b", "live", self.repo], check=True); self.git("config", "uploadpack.allowFilter", "true"); self.git("config", "uploadpack.allowAnySHA1InWant", "true")
+        self.commit("0", "start"); self.commit("published", "site\n\nWMM-Publish: full"); last = self.commit("by hand", "fix by hand")
+        clone = os.path.join(d, "clone"); subprocess.run(["git", "clone", "-q", "-b", "live", "file://" + self.repo, clone], check=True); out = os.path.join(d, "out")
+        r = subprocess.run(["bash", os.path.join(ROOT, "tools", "live_versions.sh"), out, clone], capture_output=True, text=True); self.assertEqual((r.returncode, r.stdout.strip()), (0, last), r.stderr)
+        self.assertEqual([open(os.path.join(out, v, "public/a.txt")).read() for v in ("base", "live")], ["published", "by hand"])
+
+    def test_publish_protects_live_before_replacing_it_and_stops_if_live_moved(self):
+        s = open(os.path.join(ROOT, "tools", "publish_cf.sh"), encoding="utf-8").read()
+        at = [s.index(x) for x in ("tools/one_language.py cf/public", "tools/live_versions.sh", "tools/keep_live_edits.py --base", "check_country_release_parity.py", '= "$LIVE_SEEN" ]', "rm -rf public functions", "cf/ops/kept_live.json ops/kept_live.json", "git commit -qm")]
+        self.assertEqual(at, sorted(at)); self.assertIn("\nWMM-Publish: full\n", s)
+
+
+if __name__ == "__main__": unittest.main()

@@ -1,0 +1,22 @@
+{
+ "public/signals/ar/index.html": {
+  "live": "64b909d371bf16a342f07b20c5b7efc1b1a902c5e22f6b06aa18f2f65d2f820a",
+  "why": "forwarding page: its fallback link pointed to itself; src points to the English page again"
+ },
+ "public/signals/es/index.html": {
+  "live": "fcfa6062855588d7e8d8e17143b7956d31fb1fa8dc32c2a681aa1af9aa40bb18",
+  "why": "forwarding page: its fallback link pointed to itself; src points to the English page again"
+ },
+ "public/signals/fr/index.html": {
+  "live": "1f6ec35da559529c81d0e95a83e2baf46c0ad336882e2a5efcab75c793f42e5d",
+  "why": "forwarding page: its fallback link pointed to itself; src points to the English page again"
+ },
+ "public/signals/id/index.html": {
+  "live": "d66c3e2c4c199ecf13f415f98017d47010419bb9cc0bd0235da6d3572824862e",
+  "why": "forwarding page: its fallback link pointed to itself; src points to the English page again"
+ },
+ "public/signals/vi/index.html": {
+  "live": "ec7ba29e1de98daa9bb4202712cf19dd7f7d7290793088ae2426bb0b53a56aee",
+  "why": "forwarding page: its fallback link pointed to itself; src points to the English page again"
+ }
+}
