@@ -57,6 +57,22 @@ class Judge(unittest.TestCase):
     def test_jump_since_last_publication_without_an_official_read(self):
         self.assertEqual(self.v(notice(est="9160000"), None, notice())[0], "HELD"); self.assertEqual(self.v(notice(est="1000000"), None, notice())[0], "UNREAD")
 
+    def test_an_official_extension_keeps_a_notice_whose_old_deadline_passed(self):
+        x = notice(deadline="2026-12-25", deadline_at="2026-12-25T12:00:00Z"); v, why, diff = self.v(x, off()); self.assertEqual((v, diff["deadline_at"]), ("FIXED", ["2026-12-25T12:00:00Z", END]))
+        for o in (None, off(status="UNKNOWN"), off(status="GONE"), off(deadline_at="2026-12-26T08:00:00Z"), off(deadline_at="")): self.assertEqual(self.v(x, o)[0], "REMOVED", o)
+
+    def test_a_negative_official_amount_is_never_written(self):
+        for o in (off(amount=-500.0), dict(off(amount=-500.0), now_as="900-2026", now_url="u")): self.assertEqual(self.v(notice(est="100"), o)[0], "HELD", o)
+        self.assertEqual(self.v(notice(est="", cur=""), off(amount=-1.0))[0], "HELD")
+
+    def test_a_jump_is_held_when_the_official_record_cannot_confirm_the_amount(self):
+        was = notice(est="100"); self.assertEqual(self.v(notice(est="1000"), off(status="UNKNOWN"), was)[0], "HELD"); self.assertEqual(self.v(notice(est="1000"), off(status="UNKNOWN"), notice(est="900"))[0], "UNREAD")
+        self.assertEqual(self.v(notice(est="1000"), off(status="GONE"), was)[0], "REMOVED"); self.assertEqual(self.v(notice(est="1000"), off(amount=1000), was)[0], "OK")
+
+    def test_titles_differ_anywhere_in_what_we_keep(self):
+        a = "A" * 150; self.assertFalse(G.same_text(a + " Lot 1", a + " Lot 2")); self.assertEqual(self.v(notice(title=a + " Lot 1"), off(title=a + " Lot 2"))[0], "FIXED")
+        long = "Supply of medical equipment " * 12; self.assertTrue(G.same_text(long[:220], long)); self.assertTrue(G.same_text(long[:217] + "...", long)); self.assertFalse(G.same_text(long[:100], long)); self.assertFalse(G.same_text("", long)); self.assertFalse(G.same_text(long[:219] + "X", long))
+
 
 class Readers(unittest.TestCase):
     def one(self, source, items, get, **k): return source(items, get, G.time.monotonic() + 60, NOW.date(), **k)
@@ -88,6 +104,20 @@ class Readers(unittest.TestCase):
         self.assertEqual(G.judge(x, self.ted([dict(n("900-2026", change_reason_code=["cancel"]), **CH)]), NOW)[0], "REMOVED")
         fix = dict(n("900-2026", estimated_value_proc="91666", deadline_receipt_tender_date_lot=["2027-02-12+01:00"], deadline_receipt_tender_time_lot=["09:30:00+01:00"]), **CH)
         v, why, diff = G.judge(x, self.ted([dict(n("850-2026"), **CH), fix]), NOW); self.assertEqual((v, why, sorted(diff)), ("FIXED", ["replaced by 900-2026"], ["deadline_at", "est", "sid", "url"])); self.assertEqual((diff["est"][1], diff["deadline_at"][1]), ("91666", "2027-02-12T09:30:00+01:00"))
+
+    def test_ted_two_results_for_one_lot_do_not_close_the_other_lot(self):
+        x = notice(source="EU TED", sid="800-2026"); n = lambda p, lot, st: {"publication-number": p, "notice-type": "can-standard", "identifier-lot": lot, "winner-selection-status": st}; two = ("LOT-1", "LOT-2")
+        self.assertEqual(G.judge(x, self.ted([n("900-2026", ["LOT-1"], ["selec-w"]), n("901-2026", ["LOT-1"], ["selec-w"])], lots=two), NOW)[0], "OK")
+        self.assertEqual(G.judge(x, self.ted([n("900-2026", ["LOT-1"], ["selec-w"]), n("901-2026", ["LOT-2"], ["open-nw"])], lots=two), NOW)[0], "OK")
+        self.assertEqual(G.judge(x, self.ted([n("900-2026", ["LOT-1"], ["selec-w"]), n("901-2026", ["LOT-2"], ["clos-nw"])], lots=two), NOW)[0], "REMOVED")
+        self.assertEqual(G.judge(x, self.ted([n("900-2026", ["LOT-1", "LOT-2"], ["selec-w", "clos-nw"])], lots=two), NOW)[0], "REMOVED")
+        self.assertEqual(G.judge(x, self.ted([n("900-2026", [], ["selec-w"])], lots=()), NOW)[0], "REMOVED"); self.assertEqual(G.judge(x, self.ted([n("900-2026", [], ["selec-w", "open-nw"])], lots=()), NOW)[0], "OK"); self.assertEqual(G.judge(x, self.ted([n("900-2026", [], [])], lots=()), NOW)[0], "OK")
+
+    def test_prozorro_without_a_known_status_is_not_removed(self):
+        x = notice(source="Prozorro (Ukraine)", sid="UA-1", pid="a" * 32); t = {"tenderID": "UA-1", "title": "Display Services", "tenderPeriod": {"endDate": END}, "value": {"amount": 916666, "currency": "GBP"}}
+        with mock.patch.object(G.time, "sleep"):
+            for st, want, verdict in ((None, "UNKNOWN", "UNREAD"), ("", "UNKNOWN", "UNREAD"), ("draft.future", "UNKNOWN", "UNREAD"), ("active.qualification", "GONE", "REMOVED"), ("complete", "GONE", "REMOVED"), ("active.tendering", "OPEN", "OK")):
+                o = self.one(G.prozorro, [x], lambda u: {"data": dict(t, **({} if st is None else {"status": st}))})["UA-1"]; self.assertEqual((o["status"], G.judge(x, o, NOW)[0]), (want, verdict), st)
 
     def test_a_replaced_notice_is_not_listed_twice(self):
         new = dict(off(), now_as="900-2026", now_url="u"); t = lambda *s: [notice(source="EU TED", sid=i, url="u" + i, eur=1) for i in s]
@@ -127,6 +157,10 @@ class Whole(unittest.TestCase):
     def test_the_daily_run_checks_before_it_counts_and_publishes(self):
         s = (ROOT / ".github/workflows/feeds.yml").read_text(encoding="utf-8"); at = [s.index(x) for x in ("run: python tools/feed_tenders.py", "python tools/notice_guard.py data_branch/feeds --apply", "python3 tools/feed_cty.py", "run: python tools/feed_today.py", "run: python tools/quality_gate.py data_branch", "- name: Publish to data branch")]
         self.assertEqual(at, sorted(at))
+
+    def test_checked_counts_only_notices_whose_official_record_was_read(self):
+        kept, r = G.check([notice(source="No Reader", sid="n1", est="abc"), notice(est="abc"), notice(sid="ocds-b5fd17-2")], now=NOW, sources={"UK Contracts Finder": lambda *a: {"ocds-b5fd17-2": off()}})
+        self.assertEqual((r["total"], r["checked"], r["decided_without_official_record"], len(kept)), ({"HELD": 2, "OK": 1}, 1, 2, 1))
 
     def test_one_time_budget_is_shared_and_the_slowest_publisher_goes_last(self):
         seen = []; read = lambda s: (lambda group, get, end, day: seen.append((s, end)) or {})

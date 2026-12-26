@@ -142,7 +142,7 @@ def ted(items, get, until, today):
     seen = lambda n: record(name(n), closing(n), n.get("estimated-value-proc"), n.get("estimated-value-cur-proc"), "OPEN", n.get("notice-type") or "")
     for i in range(0, len(ids), 150):
         for n in ask("publication-number IN (" + " ".join(ids[i:i + 150]) + ")"):
-            p = n["publication-number"]; out[p] = seen(n); lots[p] = len(set(n.get("identifier-lot") or [])) or 1
+            p = n["publication-number"]; out[p] = seen(n); lots[p] = set(n.get("identifier-lot") or [])
             if n.get("procedure-identifier"): proc.setdefault(n["procedure-identifier"], []).append(p)
     # TED never edits a notice. A correction, a cancellation or a result is a later notice of the same procedure.
     keys = list(proc); rank = lambda p: (int(p[-4:]), int(p[:-5]))
@@ -153,8 +153,12 @@ def ted(items, get, until, today):
             for p in proc[k]:
                 after = sorted((n for n in later[k] if rank(n["publication-number"]) > rank(p)), key=lambda n: rank(n["publication-number"])); out[p]["later_checked"] = True
                 change = [n for n in after if str(n.get("notice-type")).startswith("cn") and n.get("change-notice-version-identifier")]; done = [n for n in after if str(n.get("notice-type")).startswith("can")]
-                ended = sum(st in ("clos-nw", "selec-w") for n in done for st in n.get("winner-selection-status") or [])
-                if done and ended >= lots[p]: out[p].update(status="GONE", why="result of every lot published " + done[-1]["publication-number"])
+                # A result counts for a lot only when the notice names that lot. A second result or a correction for the same lot adds nothing.
+                ended, plain = set(), bool(done)
+                for n in done:
+                    L, S = n.get("identifier-lot") or [], n.get("winner-selection-status") or []; over = [st in ("clos-nw", "selec-w") for st in S]; plain = plain and bool(S) and all(over)
+                    if len(L) == len(S): ended.update(l for l, o in zip(L, over) if o)
+                if done and (lots[p] <= ended if lots[p] else plain): out[p].update(status="GONE", why="result of every lot published " + done[-1]["publication-number"])
                 elif change and "cancel" in str(change[-1].get("change-reason-code")): out[p].update(status="GONE", why="cancelled by " + change[-1]["publication-number"])
                 elif change: out[p] = dict(seen(change[-1]), later_checked=True, now_as=change[-1]["publication-number"], now_url="https://ted.europa.eu/en/notice/-/detail/" + change[-1]["publication-number"])
     return out
@@ -175,6 +179,10 @@ def world_bank(items, get, until, today):
     return out
 
 
+PROZORRO_CLOSED = {"cancelled", "unsuccessful", "complete", "active.auction", "active.qualification", "active.awarded", "active.pre-qualification", "active.pre-qualification.stand-still",
+                   "active.qualification.stand-still", "active.stage2.pending", "active.stage2.waiting"}      # bidding is over in each of these; anything else is not a reason to remove
+
+
 def prozorro(items, get, until, today):
     out = {}
     for x in items:
@@ -184,7 +192,7 @@ def prozorro(items, get, until, today):
         except (OSError, ValueError): continue
         if t.get("tenderID") != x["sid"]: continue
         v = t.get("value") or {}; st = t.get("status") or ""
-        out[x["sid"]] = record(t.get("title_en") or t.get("title"), (t.get("tenderPeriod") or {}).get("endDate"), v.get("amount"), v.get("currency"), "OPEN" if st == "active.tendering" else "GONE", st)
+        out[x["sid"]] = record(t.get("title_en") or t.get("title"), (t.get("tenderPeriod") or {}).get("endDate"), v.get("amount"), v.get("currency"), "OPEN" if st == "active.tendering" else "GONE" if st in PROZORRO_CLOSED else "UNKNOWN", st or "no status")
         time.sleep(.15)
     return out
 
@@ -193,23 +201,30 @@ SOURCES = {"UK Contracts Finder": contracts_finder, "EU TED": ted, "World Bank":
 
 
 # ---- judging -------------------------------------------------------------------------------------------------------------
-def same_text(a, b): f = lambda s: re.sub(r"\W+", " ", str(s or "").lower()).strip(); return f(a)[:150] == f(b)[:150]      # ours is cut at 220 characters
+def same_text(a, b):
+    """Ours is cut at 220 characters, so the whole of ours is compared; a difference anywhere in it counts."""
+    f = lambda s: re.sub(r"\W+", " ", str(s or "").lower()).strip(); a, b = str(a or ""), str(b or ""); x, y = f(a), f(b)
+    if x == y: return True
+    (short, raw), (long, _) = sorted(((x, a), (y, b)), key=lambda p: len(p[0]))
+    return bool(len(raw) >= 215 and short and long.startswith(short))      # only a title that was cut may be a beginning of the other
 
 
 def judge(x, off, now, before=None):
     """-> (verdict, reasons, {field: [ours, official]})"""
     ours, cur = number(x.get("est")), x.get("cur") or ""; close, timed = moment(x.get("deadline_at") or x.get("deadline"))
     if close is None: return "HELD", ["deadline unreadable"], {}
-    if close <= now: return "REMOVED", ["deadline passed"], {}
+    later = moment((off or {}).get("deadline_at"))[0] if (off or {}).get("status") == "OPEN" else None
+    if close <= now and not (later and later > now): return "REMOVED", ["deadline passed"], {}      # an official extension keeps the notice: the new deadline is written below
     if str(x.get("deadline") or "")[:10] != str(x.get("deadline_at") or x.get("deadline"))[:10]: return "HELD", ["two different deadlines in one notice"], {}
     if x.get("est") not in (None, "") and (ours is None or ours <= 0): return "HELD", ["amount unreadable"], {}
     if ours and cur not in CURRENCY and not (off or {}).get("now_as"): return "HELD", ["currency unknown: " + (cur or "none")], {}
     was = number((before or {}).get("est"))
-    if ours and was and (before or {}).get("cur") == cur and not off and (ours / was >= JUMP or was / ours >= JUMP): return "HELD", ["amount changed %gx since the last publication, official record not read" % round(ours / was, 3)], {}
+    if ours and was and (before or {}).get("cur") == cur and (not off or off["status"] not in ("OPEN", "GONE")) and (ours / was >= JUMP or was / ours >= JUMP): return "HELD", ["amount changed %gx since the last publication, official record not read" % round(ours / was, 3)], {}
     if not off: return "UNREAD", ["no official record read"], {}
     if off["status"] == "GONE": return "REMOVED", ["publisher: " + off["why"]], {}
     if off["status"] != "OPEN": return "UNREAD", ["publisher status unknown: " + off["why"]], {}
     end, exact = moment(off["deadline_at"]); diff = {}
+    if off["amount"] is not None and off["amount"] < 0: return "HELD", ["official amount is negative"], {"est": [x.get("est") or "", str(off["amount"])]}
     if end is None and not off.get("now_as"): return "UNREAD", ["the official record gives no deadline to compare"], {}
     if end is not None:
         if end <= now: return "REMOVED", ["official deadline passed"], {"deadline_at": [x.get("deadline_at"), off["deadline_at"]]}
@@ -238,7 +253,7 @@ def order(x, state):
 
 
 def check(items, get=http, now=None, previous=(), seconds=600, state=None, sources=SOURCES):
-    now = now or datetime.datetime.now(UTC); state = dict(state or {}); by = collections.defaultdict(list); old = {(p.get("source"), p.get("sid")): p for p in previous}; rows, kept, health = [], [], {}
+    now = now or datetime.datetime.now(UTC); state = dict(state or {}); by = collections.defaultdict(list); old = {(p.get("source"), p.get("sid")): p for p in previous}; rows, kept, health = [], [], {}; read_n = 0
     for x in items: by[x.get("source")].append(x)
     official = {}; end = time.monotonic() + seconds      # one budget for the whole check, so a slow day cannot run the daily job into its time limit
     for s, group in sorted(by.items(), key=lambda g: list(sources).index(g[0]) if g[0] in sources else -1):
@@ -249,12 +264,12 @@ def check(items, get=http, now=None, previous=(), seconds=600, state=None, sourc
     stamp = now.strftime("%Y-%m-%dT%H:%MZ"); listed = {(x.get("source"), x.get("sid")) for x in items}
     for x in items:
         off = official.get(x.get("source"), {}).get(x.get("sid")); v, why, diff = judge(x, off, now, old.get((x.get("source"), x.get("sid"))))
-        if off: state[x["source"] + "|" + x["sid"]] = stamp
+        if off: state[x["source"] + "|" + x["sid"]] = stamp; read_n += 1
         if v == "FIXED" and "sid" in diff:
             new = (x["source"], diff["sid"][1])
             if new in listed: v, why, diff = "REMOVED", [why[0] + ", already listed"], {"sid": diff["sid"]}
             listed.add(new)
-        rows.append({"source": x.get("source"), "sid": x.get("sid"), "iso": x.get("iso"), "verdict": v, "why": why, "diff": diff, "url": x.get("url")})
+        rows.append({"source": x.get("source"), "sid": x.get("sid"), "iso": x.get("iso"), "verdict": v, "why": why, "diff": diff, "url": x.get("url"), "official": bool(off)})
         if v in ("REMOVED", "HELD"): continue
         if v == "FIXED":
             x = dict(x, corrected=stamp, **{k: d[1] for k, d in diff.items()})
@@ -267,7 +282,7 @@ def check(items, get=http, now=None, previous=(), seconds=600, state=None, sourc
     total = collections.Counter(r["verdict"] for r in rows); per = collections.defaultdict(collections.Counter)
     for r in rows: per[r["source"]][r["verdict"]] += 1
     live = {x["source"] + "|" + x["sid"] for x in items if x.get("sid")}
-    return kept, {"schema": "WMM_NOTICE_GUARD_V1", "at": stamp, "notices": len(items), "total": dict(total), "checked": len(items) - total["UNREAD"], "sources": {s: dict(c) for s, c in per.items()}, "reading": health,
+    return kept, {"schema": "WMM_NOTICE_GUARD_V1", "at": stamp, "notices": len(items), "total": dict(total), "checked": read_n, "decided_without_official_record": sum(1 for r in rows if r["verdict"] in ("HELD", "REMOVED")) - sum(1 for r in rows if r["verdict"] in ("HELD", "REMOVED") and r.get("official")), "sources": {s: dict(c) for s, c in per.items()}, "reading": health,
                   "problems": [r for r in rows if r["verdict"] in ("FIXED", "REMOVED", "HELD")], "last_read": {k: v for k, v in state.items() if k in live}, "ai_calls": 0}
 
 
