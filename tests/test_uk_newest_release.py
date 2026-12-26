@@ -64,6 +64,19 @@ class NewestRelease(unittest.TestCase):
         a, b = dict(release(1, "2026-12-15T10:00:00Z", "open"), id="x"), dict(release(1, "2026-12-15T10:00:00Z", "gone", status="cancelled"), id="y")
         for order in itertools.permutations([a, b]): self.assertEqual(self.collect(FM.uk, list(order)), [])
 
+    def test_the_order_of_arrival_never_decides(self):
+        """Independent re-review of 3231705 (2026-12-26 20:10)."""
+        a, b, c = (dict(release(1, "2026-12-15T10:00:00Z", t), id=i) for t, i in (("A", "x"), ("B", "y"), ("C", "y")))
+        for group in ([a, b], [a, b, c], [b, c]):
+            got = {tuple(x["title"] for x in self.collect(FM.uk, list(order))) for order in itertools.permutations(group)}
+            self.assertEqual(len(got), 1, got); self.assertEqual(len(next(iter(got))), 1)
+
+    def test_releases_without_an_id_are_not_merged_with_each_other(self):
+        row = FM._ordered(lambda r: {"title": r["tender"]["title"]} if r["tender"]["status"] == "active" else None)
+        a, b = (dict(release(1, d, t, status=s), ocid=None, id=None) for d, t, s in (("2026-12-15T10:00:00Z", "A", "active"), ("2026-12-16T10:00:00Z", "B", "cancelled")))
+        FM.STATS.clear(); keep = dict(release(5, "2026-12-15T10:00:00Z", "K"))
+        self.assertEqual([x["title"] for x in FM._newest("UK Find a Tender", [row(a), row(keep), row(b)])], ["K"]); self.assertEqual(FM.stat("UK Find a Tender")["filtered"].get("no-identifier"), 2)
+
     def test_other_notices_are_kept_and_updates_are_counted(self):
         other = release(1, "2026-12-14T10:00:00Z", "other", ocid="ocds-b5fd17-other")
         got = self.collect(FM.ukcf, [NEW, other, OLD])

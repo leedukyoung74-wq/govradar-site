@@ -286,15 +286,17 @@ def _release_order(r):
     return (d, int(fts.group(2)), int(fts.group(1))) if fts else (d, 0, int(m.group(1)) if m else 0)
 
 def _ordered(mk):
-    # Last tie-break: when nothing tells two releases apart, the refused one (cancelled, closed) wins, whatever order they arrive in.
+    # Last tie-breaks, so the order of arrival never decides: the refused release (cancelled, closed) wins, then the larger id, then the text itself.
     def one(r):
-        x = mk(r); return dict(x or {"_refused": True}, sid=str(r.get("ocid") or r.get("id") or ""), _order=_release_order(r) + (0 if x else 1,))
+        x = mk(r); return dict(x or {"_refused": True}, sid=str(r.get("ocid") or r.get("id") or ""),
+                               _order=_release_order(r) + (0 if x else 1, str(r.get("id") or ""), json.dumps(r, sort_keys=True, ensure_ascii=False)))
     return one
 
 def _newest(S, rows):
     """Newest release of each notice; nothing at all when that newest release was refused."""
-    seen, none = {}, _release_order({}) + (0,)
+    seen, none = {}, _release_order({}) + (0, "", "")
     for x in rows:
+        if not x["sid"]: drop(S, "no-identifier"); continue      # two releases without any id are not the same notice, and neither can be checked later
         if x["sid"] in seen: drop(S, "same-notice-update")
         if x["sid"] not in seen or x.get("_order", none) >= seen[x["sid"]].get("_order", none): seen[x["sid"]] = x
     return [{k: v for k, v in x.items() if k != "_order"} for x in seen.values() if not x.get("_refused")]
