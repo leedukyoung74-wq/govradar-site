@@ -1,0 +1,24 @@
+# 첫 화면(/start/)의 날짜와 숫자 시험. 읽기만 하고 게시·예약·비밀값은 쓰지 않는다.
+name: Start page date and count test
+on:
+  pull_request:
+    branches: [live]
+    paths: ['public/start/**', 'tests/start-kst.test.cjs', '.github/workflows/start_page_test.yml']
+permissions: { contents: read }
+jobs:
+  start-page-test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Run the start page tests
+        run: node --test tests/start-kst.test.cjs
+      - name: Both pages still parse
+        run: |
+          node -e '
+          const fs=require("node:fs"),vm=require("node:vm");let n=0;
+          for(const f of ["public/start/index.html","public/start/en/index.html"]){for(const m of fs.readFileSync(f,"utf8").matchAll(/<script(?![^>]*\bsrc=)(?![^>]*json)[^>]*>([\s\S]*?)<\/script>/g)){new vm.Script(m[1],{filename:f});n++}}
+          if(n<4)throw new Error("only "+n+" scripts found");console.log(n,"scripts parsed")'
