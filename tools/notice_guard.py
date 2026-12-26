@@ -189,7 +189,7 @@ def prozorro(items, get, until, today):
     return out
 
 
-SOURCES = {"UK Contracts Finder": contracts_finder, "UK Find a Tender": find_a_tender, "EU TED": ted, "World Bank": world_bank, "Prozorro (Ukraine)": prozorro}
+SOURCES = {"UK Contracts Finder": contracts_finder, "EU TED": ted, "World Bank": world_bank, "Prozorro (Ukraine)": prozorro, "UK Find a Tender": find_a_tender}      # slowest last: it uses whatever time is left
 
 
 # ---- judging -------------------------------------------------------------------------------------------------------------
@@ -240,11 +240,11 @@ def order(x, state):
 def check(items, get=http, now=None, previous=(), seconds=600, state=None, sources=SOURCES):
     now = now or datetime.datetime.now(UTC); state = dict(state or {}); by = collections.defaultdict(list); old = {(p.get("source"), p.get("sid")): p for p in previous}; rows, kept, health = [], [], {}
     for x in items: by[x.get("source")].append(x)
-    official = {}
-    for s, group in by.items():
+    official = {}; end = time.monotonic() + seconds      # one budget for the whole check, so a slow day cannot run the daily job into its time limit
+    for s, group in sorted(by.items(), key=lambda g: list(sources).index(g[0]) if g[0] in sources else -1):
         read = sources.get(s)
         if not read: health[s] = "NO_PUBLIC_RECORD_READER"; continue
-        try: official[s] = read(sorted((x for x in group if x.get("sid")), key=lambda x: order(x, state)), get, time.monotonic() + seconds, now.date()); health[s] = "READ %d of %d" % (len(official[s]), len(group))
+        try: official[s] = read(sorted((x for x in group if x.get("sid")), key=lambda x: order(x, state)), get, end, now.date()); health[s] = "READ %d of %d" % (len(official[s]), len(group))
         except Exception as ex: official[s] = {}; health[s] = "FAILED " + type(ex).__name__       # one publisher in trouble never stops the others
     stamp = now.strftime("%Y-%m-%dT%H:%MZ"); listed = {(x.get("source"), x.get("sid")) for x in items}
     for x in items:

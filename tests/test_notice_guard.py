@@ -128,6 +128,11 @@ class Whole(unittest.TestCase):
         s = (ROOT / ".github/workflows/feeds.yml").read_text(encoding="utf-8"); at = [s.index(x) for x in ("run: python tools/feed_tenders.py", "python tools/notice_guard.py data_branch/feeds --apply", "python3 tools/feed_cty.py", "run: python tools/feed_today.py", "run: python tools/quality_gate.py data_branch", "- name: Publish to data branch")]
         self.assertEqual(at, sorted(at))
 
+    def test_one_time_budget_is_shared_and_the_slowest_publisher_goes_last(self):
+        seen = []; read = lambda s: (lambda group, get, end, day: seen.append((s, end)) or {})
+        G.check([notice(source=s, sid=s) for s in ("UK Find a Tender", "Nobody", "EU TED", "World Bank")], now=NOW, sources={s: read(s) for s in G.SOURCES})
+        self.assertEqual([s for s, _ in seen], ["EU TED", "World Bank", "UK Find a Tender"]); self.assertEqual(len({e for _, e in seen}), 1)
+
     def test_oldest_check_goes_first(self):
         a, b, c = notice(sid="a"), notice(sid="b"), notice(sid="c", deadline_at="2027-01-01T00:00:00Z"); s = {"UK Contracts Finder|a": "2026-12-20T00:00Z", "UK Contracts Finder|b": "2026-12-26T00:00Z"}
         self.assertEqual([x["sid"] for x in sorted([a, b, c], key=lambda x: G.order(x, s))], ["c", "a", "b"])

@@ -58,7 +58,7 @@ jobs:
         run: |
           set -euo pipefail
           git -C data_branch show HEAD:feeds/tenders.json > "$RUNNER_TEMP/published_tenders.json"
-          python tools/notice_guard.py data_branch/feeds --apply --seconds 150 --previous "$RUNNER_TEMP/published_tenders.json" --state data_branch/feeds/notice_guard.json --report data_branch/feeds/notice_guard.json
+          python tools/notice_guard.py data_branch/feeds --apply --seconds 600 --previous "$RUNNER_TEMP/published_tenders.json" --state data_branch/feeds/notice_guard.json --report data_branch/feeds/notice_guard.json
         env:
           WMM_SOURCE_STATE_REPO: "${{ github.workspace }}/data_branch"
           WMM_SOURCE_RUN_COOLDOWN: "${{ runner.temp }}/wmm-wb-cooldown.json"
