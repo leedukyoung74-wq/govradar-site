@@ -1,9 +1,9 @@
 {
  "v": 1,
- "updated": "2026-12-25T10:20+09:00",
+ "updated": "2026-12-26T10:05+09:00",
  "checked": "2026-12-26T00:42",
- "summary_ko": "지금 진행 중인 큰 무력충돌은 미국·이스라엘–이란 전쟁(2026년 2월 28일 시작)과 러시아–우크라이나 전쟁입니다. 러시아 국방부는 12월 24일 우크라이나 전선 전체에서 48시간 성탄절 휴전이 시작됐다고 발표했고, 첫날 양측은 서로 휴전을 어겼다고 주장했으나 젤렌스키 대통령은 전선 대부분이 조용하다고 말했습니다. 12월 23일 트럼프 미국 대통령이 당장 이란을 공격할 계획은 없다고 말한 뒤 국제유가는 3%대 떨어졌습니다. 한반도와 관련해 트럼프 대통령은 12월 18일 무역·방위비 협의가 안 되면 주한미군을 철수할 수 있다고 말했으나, 결정된 것은 없고 양국은 협의를 이어 가기로 했습니다. 자연재해·감염병은 공식 기관 원문(USGS·GDACS·NASA·WHO)을 매일 자동 반영합니다.",
- "summary_en": "The major armed conflicts currently under way are the US–Israel–Iran war (which began on 28 February 2026) and the Russia–Ukraine war. Russia's defence ministry announced that a 48-hour Christmas ceasefire began along the whole front in Ukraine on 24 Dec; on the first day both sides claimed the other had broken it, while President Zelensky said most of the front line was calm. Oil prices fell by more than 3% on 23 Dec after US President Trump said there were no immediate plans to attack Iran. On the Korean Peninsula, Trump said on 18 Dec that US troops could leave South Korea without a deal on trade and military costs; no decision was made and the two sides agreed to keep talking. Natural hazards and epidemics are updated daily from official sources (USGS, GDACS, NASA, WHO).",
+ "summary_ko": "지금 진행 중인 큰 무력충돌은 미국·이스라엘–이란 전쟁(2026년 2월 28일 시작)과 러시아–우크라이나 전쟁입니다. 12월 24일부터 이어진 48시간 성탄절 휴전은 모스크바 시간 12월 26일 0시 1분에 끝났고, 키이우 시장은 휴전이 끝난 직후 키이우가 미사일 공격을 받았다고 밝혔습니다. 휴전 기간에 양측은 서로 휴전을 어겼다고 주장했으나 대규모 공격 보도는 없었습니다. 12월 23일 트럼프 미국 대통령이 당장 이란을 공격할 계획은 없다고 말한 뒤 국제유가는 3%대 떨어졌습니다. 자연재해·감염병은 공식 기관 원문(USGS·GDACS·NASA·WHO)을 매일 자동 반영합니다.",
+ "summary_en": "The major armed conflicts currently under way are the US–Israel–Iran war (which began on 28 February 2026) and the Russia–Ukraine war. The 48-hour Christmas ceasefire that began on 24 Dec ended at 00:01 Moscow time on 26 Dec, and Kyiv's mayor said the city was hit by missiles shortly afterwards. During the truce both sides claimed the other had broken it, but no major strikes were reported. Oil prices fell by more than 3% on 23 Dec after US President Trump said there were no immediate plans to attack Iran. Natural hazards and epidemics are updated daily from official sources (USGS, GDACS, NASA, WHO).",
  "hotspots": [
   {
    "iso": "IR",
@@ -75,9 +75,19 @@
    "level": "war",
    "ko": "러시아–우크라이나",
    "en": "Russia–Ukraine",
-   "status_ko": "전쟁 진행 중 · 12-24 48시간 성탄 휴전 시작(러시아 국방부 발표) · 12-24 양측 서로 휴전 위반 주장, 전선 대부분은 조용(젤렌스키 대통령) · 새해·1월 초 추가 휴전 예정",
-   "status_en": "War ongoing · 24 Dec 48-hour Christmas ceasefire begins (Russian defence ministry) · 24 Dec both sides claim violations; most of the front calm (President Zelensky) · Further truces planned for New Year and early January",
+   "status_ko": "전쟁 진행 중 · 12-26 성탄 휴전 종료 직후 키이우 미사일 공격(키이우 시장) · 12-24~26 48시간 성탄 휴전, 양측 서로 위반 주장 · 새해·1월 초 추가 휴전 예정",
+   "status_en": "War ongoing · 26 Dec Kyiv hit by missiles right after the Christmas truce ended (Kyiv mayor) · 24–26 Dec 48-hour Christmas truce; both sides claimed violations · Further truces planned for New Year and early January",
    "facts": [
+    {
+     "ko": "휴전 종료 뒤 키이우 공격: 48시간 성탄 휴전이 모스크바 시간 12월 26일 0시 1분에 끝난 직후 키이우가 미사일 공격을 받았다고 키이우 시장이 밝혔다(로이터·파이낸셜뉴스 보도). BBC는 휴전 기간에는 대규모 공격 보도가 없었다고 전했다.",
+     "en": "Truce ends, Kyiv struck: Kyiv was hit by missiles shortly after the 48-hour Christmas ceasefire ended at 00:01 Moscow time on 26 Dec, the city's mayor said (reported by Reuters and Financial News). The BBC reported that the truce period ended without reports of major strikes.",
+     "v": "ok",
+     "src": [
+      "https://www.msn.com/en-us/news/news/mayor-says-missiles-struck-kyiv-after-christmas-ceasefire/ar-AA2klySK",
+      "https://www.msn.com/ko-kr/news/other/%EB%9F%AC-%EC%9A%B0%ED%81%AC%EB%9D%BC-%EC%84%B1%ED%83%84%EC%A0%88-%ED%9C%B4%EC%A0%84-%EC%A2%85%EB%A3%8C-1%EC%8B%9C%EA%B0%84-%ED%9B%84-%ED%82%A4%EC%9D%B4%EC%9A%B0-%EB%8B%A4%EC%8B%9C-%EA%B3%B5%EC%8A%B5-%EB%B0%9B%EC%95%84/ar-AA2kli9V",
+      "https://www.msn.com/en-us/news/other/christmas-truce-between-russia-and-ukraine-ends-with-no-reports-of-major-strikes/ar-AA2klhoL"
+     ]
+    },
     {
      "ko": "휴전 위반 공방: 12월 24일 성탄 휴전 첫날 러시아와 우크라이나는 서로 상대가 휴전을 어겼다고 주장했다. 젤렌스키 대통령은 전선 대부분이 조용하지만 러시아 측 위반도 기록되고 있다고 말했고, 러시아 국방부는 우크라이나 드론 337대를 격추했다고 주장했다(독립 확인 안 됨). 이날 대규모 미사일·드론 공격은 기록되지 않았다(키이우 인디펜던트·CBS 보도).",
      "en": "Mutual violation claims: on 24 Dec, the first day of the Christmas truce, Russia and Ukraine each claimed the other side had broken the ceasefire. President Zelensky said most of the front line was calm but Russian violations were being recorded; Russia's defence ministry claimed it shot down 337 Ukrainian drones (not independently verified). No mass missile or large-scale drone attacks were recorded that day (reported by the Kyiv Independent and CBS News).",
@@ -122,15 +132,6 @@
      "src": [
       "https://www.yna.co.kr/view/AKR20261222180700108",
       "https://www.bbc.co.uk/news/articles/cre33wvjq8qno"
-     ]
-    },
-    {
-     "ko": "휴전 범위: 12월 18일 젤렌스키 우크라이나 대통령은 세 차례 휴전(12월 24~26일, 12월 31일~1월 2일, 1월 6~8일)이 흑해를 포함한 완전한 휴전으로 논의됐다고 말했다. 크렘린은 우크라이나가 흑해에서 공격을 멈춰야 흑해에도 적용된다는 입장이라고 보도됐다. 우크라이나는 12월 24일부터 1월 8일까지 끊김 없는 휴전을 제안했지만 러시아의 긍정적 답은 아직 없다고 했다(인테르팍스 우크라이나·디펜스포스트 보도).",
-     "en": "Ceasefire scope: on 18 Dec Ukrainian President Zelenskyy said the three ceasefires (24–26 Dec, 31 Dec–2 Jan and 6–8 Jan) had been discussed as a complete ceasefire that includes the Black Sea. The Kremlin was reported as saying the truce would cover the Black Sea only if Ukraine refrains from strikes there. Ukraine proposed an unbroken ceasefire from 24 Dec to 8 Jan but said it had heard no positive signals from Russia so far (reported by Interfax-Ukraine and The Defense Post).",
-     "v": "ok",
-     "src": [
-      "https://en.interfax.com.ua/news/general/1254787.html",
-      "https://thedefensepost.com/2026/12/19/zelensky-wants-holiday-ceasefires-with-russia-extended-beyond-january-8/"
      ]
     }
    ]
@@ -1471,7 +1472,7 @@
    }
   }
  ],
- "editorial_updated": "2026-12-25T10:20+09:00",
+ "editorial_updated": "2026-12-26T10:05+09:00",
  "disasters_checked": "2026-12-26T00:42",
  "disasters_source_health": {
   "usgs": {
