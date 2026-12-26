@@ -4,7 +4,7 @@
 // _redirects 의 전체 이동 규칙은 POST 까지 옮겨 신청서 접수를 끊기 때문에 쓰지 않는다.
 const NEW = "https://radar.wmm-hoa.com";
 const STATUS = 302;                             // 임시 이동. 운영에서 문제없음을 확인한 뒤 301 로 바꾼다
-const INTERNAL = /^\/(?:review|quality|ops|scripts|docs|netlify|tests|\.github|README\.md|govradar_daily\.py)(?:\/|$)/i;
+const INTERNAL = /^\/(?:review|quality|ops|scripts|docs|netlify|netlify\.toml|node_modules|dist|tests|\.github|README\.md|govradar_daily\.py)(?:\/|$)/i;
 
 export default (request) => {
   if (request.method !== "GET") return;
