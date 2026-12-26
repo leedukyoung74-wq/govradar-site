@@ -71,6 +71,13 @@ class NewestRelease(unittest.TestCase):
             got = {tuple(x["title"] for x in self.collect(FM.uk, list(order))) for order in itertools.permutations(group)}
             self.assertEqual(len(got), 1, got); self.assertEqual(len(next(iter(got))), 1)
 
+    def test_equal_amounts_at_the_cap_do_not_depend_on_arrival_order(self):
+        ocids = [f"ocds-b5fd17-{n:02d}" for n in range(41)]
+        rels = [release(n, "2026-12-15T10:00:00Z", ocid, ocid=ocid) for n, ocid in enumerate(ocids)]
+        for order in (rels, rels[::-1], rels[20:] + rels[:20]):
+            self.assertEqual([x["sid"] for x in self.collect(FM.uk, order)], ocids[:40])
+            self.assertEqual(FM.stat("UK Find a Tender")["filtered"].get("source-cap"), 1)
+
     def test_releases_without_an_id_are_not_merged_with_each_other(self):
         row = FM._ordered(lambda r: {"title": r["tender"]["title"]} if r["tender"]["status"] == "active" else None)
         a, b = (dict(release(1, d, t, status=s), ocid=None, id=None) for d, t, s in (("2026-12-15T10:00:00Z", "A", "active"), ("2026-12-16T10:00:00Z", "B", "cancelled")))

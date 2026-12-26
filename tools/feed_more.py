@@ -386,7 +386,8 @@ def uk():
                              tries=1, time_budget=40, min_interval=2))
     # The UK source releases can contain several updates for the same OCDS ID.
     # Keep only the newest encountered release, without inventing a complete scan.
-    res = sorted(_newest(S, out), key=lambda x: -float(x["est"] or 0))
+    # Equal amounts are ordered by notice id, so the order of arrival never decides what the cap leaves out.
+    res = sorted(_newest(S, out), key=lambda x: (-float(x["est"] or 0), x["sid"]))
     for _ in res[40:]: drop(S, "source-cap")
     return res[:40]
 
