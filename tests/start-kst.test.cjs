@@ -5,7 +5,7 @@ const el={};for(const m of s.matchAll(/<b data-k="(\\w+)">([^<]*)<\\/b><span>([^
 const c=vm.createContext({Date:D2,Intl,D:D,document:{getElementById:i=>i==="st-upd"?u:null,querySelector:q=>el[/data-k="(\\w+)"/.exec(q)[1]]}});vm.runInContext(s.slice(a,b)+";TD="+JSON.stringify(TD)+(now==="처음"?"":";stamp()"),c);
 console.log(JSON.stringify({upd:u.textContent,new:String(el.new.textContent),label:el.new.nextElementSibling.textContent,open:String(el.open.textContent),urg:String(el.urg.textContent),ctr:String(el.ctr.textContent)}))`;
 const KO = "public/start/index.html", EN = "public/start/en/index.html";
-const at = (tz, f, now, updated, td) => { const D = updated === null ? null : { updated, items: [{ d: "2026-12-20" }, { d: "2099-01-01" }, { d: "2099-01-02" }], ctrs: [["KR", 2]] };
+const at = (tz, f, now, updated, td) => { const D = updated === null ? null : { updated, items: [{ d: "2026-12-20", i: "KR" }, { d: "2099-01-01", i: "KR" }, { d: "2099-01-02", i: "KR" }], ctrs: [["KR", 2]] };
   const r = spawnSync(process.execPath, ["-e", run, JSON.stringify([path.join(__dirname, "..", f), now, D, td || null])], { env: { ...process.env, TZ: tz }, encoding: "utf8" }); assert.equal(r.status, 0, r.stderr); return JSON.parse(r.stdout); };
 const U = "2026-12-25T15:43Z", T = { updated: "2026-12-25T15:43Z", date: "2026-12-26", n: { new: 11, urgent: 145 } }, NOW = "2026-12-25T23:00:00Z";
 const HIDDEN = { new: "–", open: "–", urg: "–", ctr: "–" }, nums = r => ({ new: r.new, open: r.open, urg: r.urg, ctr: r.ctr });
@@ -45,3 +45,63 @@ test("2차 검수 재현: 공고 목록과 하루 집계가 같은 수집이 아
 test("숫자가 보일 때는 항상 어느 날짜 기준인지 함께 적는다", () => {
   for (const tz of ["Asia/Seoul", "America/New_York", "Pacific/Kiritimati", "UTC"]) { assert.match(at(tz, KO, NOW, U, T).upd, /숫자는 한국 날짜 12월 26일 기준$/); assert.match(at(tz, EN, NOW, U, T).upd, /Counts use the date in Korea, 26 Dec$/); } });
 test("처음 자료를 받지 못하면 1분마다 다시 받는다", () => { for (const f of [KO, EN]) { const s = fs.readFileSync(path.join(__dirname, "..", f), "utf8"); assert.match(s, /if\(!D&&!document\.hidden&&Date\.now\(\)-\(load\.at\|\|0\)>55e3\)load\(\);/); assert.match(s, /if\(!d\|\|!d\.items\|\|!d\.ctrs\)throw 0;D=d;/); } });
+
+// 아래 시험은 페이지 스크립트 전체를 가짜 시계·가짜 fetch 로 실제 실행한다. flow 는 자식 프로세스에서 돈다.
+async function flow() {
+  const fs = require("node:fs"), vm = require("node:vm");
+  const [file, now, replies, steps] = JSON.parse(process.argv[1]);
+  const html = fs.readFileSync(file, "utf8");
+  let clock = Date.parse(now), seq = 0;
+  class Fake extends Date { constructor(...a) { if (a.length) super(...a); else super(clock); } static now() { return clock; } }
+  const node = () => ({ textContent: "", innerHTML: "", value: "", hidden: false, addEventListener() {}, querySelectorAll: () => [], scrollIntoView() {} });
+  const ids = {}, stats = {}, calls = { data: 0, tenders: 0, today: 0, titles: 0 }, timers = new Map();
+  const byId = i => ids[i] || (ids[i] = node());
+  byId("out").hidden = true;
+  for (const k of ["open", "new", "urg", "ctr"]) stats[k] = { textContent: "–", nextElementSibling: { textContent: "" } };
+  const c = vm.createContext({ Date: Fake, Intl, Blob: class {}, navigator: { sendBeacon: () => true }, localStorage: { getItem: () => null, setItem() {} },
+    document: { hidden: false, getElementById: byId, querySelector: q => stats[/data-k="(\w+)"/.exec(q)[1]], querySelectorAll: () => [] },
+    setInterval: (fn, ms) => { timers.set(++seq, { fn, ms, next: clock + ms }); return seq; }, clearInterval: id => { timers.delete(id); },
+    fetch: url => { const key = url === c.ST_DATA ? "data" : /(\w+)\.json$/.exec(url)[1]; calls[key]++;
+      const r = replies[key].length > 1 ? replies[key].shift() : replies[key][0];
+      return Promise.resolve({ ok: r !== 503, json: () => Promise.resolve(JSON.parse(JSON.stringify(r))) }); } });
+  c.window = c;
+  const flush = () => new Promise(done => setImmediate(done));
+  for (const m of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) vm.runInContext(m[1], c);
+  await flush();
+  const shot = () => ({ open: String(stats.open.textContent), new: String(stats.new.textContent), urg: String(stats.urg.textContent), ctr: String(stats.ctr.textContent), calls: { ...calls } });
+  const out = [shot()];
+  for (const ms of steps) {
+    const end = clock + ms;
+    for (;;) {
+      const t = [...timers.values()].filter(x => x.next <= end).sort((a, b) => a.next - b.next)[0];
+      if (!t) break;
+      clock = t.next; t.next += t.ms; t.fn(); await flush();
+    }
+    clock = end; out.push(shot());
+  }
+  console.log(JSON.stringify(out));
+}
+const play = (f, now, replies, steps) => { const r = spawnSync(process.execPath, ["-e", `(${flow})()`, JSON.stringify([path.join(__dirname, "..", f), now, replies, steps])], { env: { ...process.env, TZ: "Asia/Seoul" }, encoding: "utf8" }); assert.equal(r.status, 0, r.stderr); return JSON.parse(r.stdout); };
+const item = (i, d) => ({ i, d, x: [], t: i + d, u: "https://example.org/" + i + d });
+const list = (updated, items) => ({ updated, items, cn: { KR: "KR", US: "US" }, ctrs: [["KR", 1], ["US", 1]], sec: [] });
+const GOOD = list(U, [item("KR", "2026-12-26"), item("US", "2026-12-27")]);
+const feed = (updated, deadlines) => ({ updated, items: deadlines.map((d, n) => ({ iso: "KR", deadline: d, url: "https://example.org/" + n })) });
+const replies = over => ({ data: [GOOD], tenders: [feed(U, ["2026-12-27"])], today: [T], titles: [{ items: {} }], ...over });
+const view = s => [s.open, s.new, s.urg, s.ctr];
+
+test("실행: 한국 자정이 지나면 마감된 공고의 나라도 나라 수에서 빠진다", () => { for (const f of [KO, EN]) {
+  const [a, b] = play(f, "2026-12-26T14:59:00Z", replies(), [90e3]);
+  assert.deepEqual([a.open, a.ctr, b.open, b.ctr], ["2", "2", "1", "1"]); } });
+test("실행: 처음 받기가 실패하거나 자료 구조가 잘못되면 1분 뒤 다시 받아 복구한다", () => {
+  const bad = [503, { updated: U, items: {}, ctrs: [] }, { ...GOOD, items: [null] }, { ...GOOD, sec: undefined }, { ...GOOD, cn: undefined }, { ...GOOD, ctrs: {} }];
+  for (const f of [KO, EN]) for (const first of bad) {
+    const [a, b] = play(f, NOW, replies({ data: [first, GOOD] }), [61e3]);
+    assert.deepEqual(view(a), ["–", "–", "–", "–"], JSON.stringify(first));
+    assert.deepEqual([view(b), b.calls.data], [["2", "11", "145", "2"], 2], JSON.stringify(first)); } });
+test("실행: 목록이 오늘 자료여도 집계가 실패하면 5분 간격으로 다시 받고, 받은 뒤에는 멈춘다", () => {
+  for (const f of [KO, EN]) for (const first of [503, { ...T, n: { new: "11", urgent: null } }]) {
+    const [a, b, c, d] = play(f, NOW, replies({ today: [first, T] }), [240e3, 100e3, 900e3]);
+    assert.deepEqual([a.new, b.calls.today, c.calls.today, c.new, c.urg, d.calls.today], ["–", 1, 2, "11", "145", 2], JSON.stringify(first)); } });
+test("실행: 시각이 잘못되었거나 오래된 새 목록은 버리고, 더 새로운 목록은 반영한다", () => { for (const f of [KO, EN]) {
+  for (const updated of ["invalid", "2027-12-26T00:00Z", "2026-12-24T15:43Z"]) assert.equal(play(f, NOW, replies({ tenders: [feed(updated, ["2026-12-27"])] }), [])[0].open, "2", updated);
+  assert.equal(play(f, NOW, replies({ tenders: [feed("2026-12-25T15:50Z", ["2026-12-27", "2026-12-28", "2026-12-29"])] }), [])[0].open, "3"); } });
