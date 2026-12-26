@@ -5,6 +5,7 @@ import datetime as dt
 import json
 import pathlib
 import tempfile
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -22,9 +23,25 @@ SOURCES = (
 )
 KST = dt.timezone(dt.timedelta(hours=9))
 MAX_BYTES = 8_000_000
+ATTEMPTS = 3
+RETRY_SECONDS = 5
+
+
+def temporary(result):
+    """Network trouble, HTTP 429 or 5xx. A 4xx or an unreadable feed is a real fault and is not retried."""
+    return bool(result.get("network_error")) or (
+        result["status"] == "http_error" and (result["http_status"] == 429 or result["http_status"] >= 500))
 
 
 def collect(source):
+    for attempt in range(1, ATTEMPTS + 1):
+        result = dict(collect_once(source), attempts=attempt)
+        if not temporary(result) or attempt == ATTEMPTS:
+            return result
+        time.sleep(RETRY_SECONDS)
+
+
+def collect_once(source):
     category, publisher, owner, url, mode = source
     result = dict(category=category, publisher=publisher, owner=owner, url=url)
     try:
@@ -67,7 +84,8 @@ def collect(source):
         return dict(result, status="http_error", http_status=error.code,
                     retry_after=error.headers.get("Retry-After"), items=[])
     except (OSError, ValueError, ET.ParseError) as error:
-        return dict(result, status="failed", error=str(error), items=[])
+        return dict(result, status="failed", error=str(error), items=[],
+                    network_error=isinstance(error, OSError))
 
 
 def main():
@@ -91,6 +109,9 @@ def main():
     with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=directory, delete=False) as temp:
         json.dump(report, temp, ensure_ascii=False, indent=2)
     pathlib.Path(temp.name).replace(directory / (now.strftime("%Y-%m-%d_%H%M%S_%f") + ".json"))
+    for source in sources:
+        print(source["publisher"], "|", source["status"], "| HTTP", source.get("http_status", "-"), "| items",
+              len(source["items"]), "| attempts", source["attempts"], "|", source.get("error", ""))
     return int(any(source["status"] not in {"ok", "availability_only"} for source in sources))
 
 
