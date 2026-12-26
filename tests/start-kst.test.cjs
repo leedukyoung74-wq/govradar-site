@@ -1,17 +1,35 @@
-// 첫 화면의 날짜: 보는 사람이 있는 곳의 자정에 '오늘'이 바뀌고, 갱신 시각은 자료에 적힌 값을 그곳 시간으로만 옮긴다.
+// 첫 화면의 날짜와 숫자. 갱신 시각은 보는 사람이 있는 곳의 시간으로 옮기고, 한국 날짜로 센 '새 공고' 수는 어느 날의 수인지 밝힌다. 근거가 없으면 숫자를 숨긴다.
 const test = require("node:test"), assert = require("node:assert"), fs = require("node:fs"), path = require("node:path"), { spawnSync } = require("node:child_process");
-const run = `const fs=require("node:fs"),vm=require("node:vm");const [f,now,updated,td]=JSON.parse(process.argv[1]);const s=fs.readFileSync(f,"utf8"),a=s.indexOf("function kst("),b=s.indexOf("setInterval(function(){var n=kst(");if(a<0||b<a)throw 1;
-const el={"st-upd":{},n:{textContent:"165"}},R=Date;class D2 extends R{static now(){return R.parse(now)}}
-vm.runInContext(s.slice(a,b)+";TD="+JSON.stringify(td||null)+";stamp()",vm.createContext({Date:D2,Intl,D:updated?{updated}:null,document:{getElementById:i=>el[i],querySelector:()=>el.n}}));console.log(JSON.stringify([el["st-upd"].textContent??null,String(el.n.textContent)]))`;
-const at = (tz, f, ...a) => { const r = spawnSync(process.execPath, ["-e", run, JSON.stringify([path.join(__dirname, "..", f), ...a])], { env: { ...process.env, TZ: tz }, encoding: "utf8" }); assert.equal(r.status, 0, r.stderr); return JSON.parse(r.stdout); };
-const KO = "public/start/index.html", EN = "public/start/en/index.html", U = "2026-12-24T15:39Z", T = { updated: "2026-12-24T15:42Z", date: "2026-12-25", n: { new: 24 } }, NOW = "2026-12-24T23:19:00Z";
-test("같은 순간을 나라마다 그곳 날짜로", () => {
-  assert.deepEqual(at("Asia/Seoul", KO, NOW, U, T), ["오늘 12월 25일\n자료 갱신 12월 25일 00:39 (한국 시간)", "24"]);
-  assert.deepEqual(at("America/New_York", EN, NOW, U, T), ["Today 24 Dec\nData updated 24 Dec 10:39 (your local time, GMT-5)", "24"]);
-  assert.deepEqual(at("Europe/London", EN, NOW, U, T), ["Today 24 Dec\nData updated 24 Dec 15:39 (your local time, GMT+0)", "24"]);
-  assert.deepEqual(at("Asia/Kolkata", KO, NOW, U, T), ["오늘 12월 25일\n오늘 자료는 아직 없습니다. 마지막 갱신 12월 24일 21:09 (현지 시간, GMT+5:30)", "–"]); });
-test("서울의 자정 1분 전과 정각", () => { assert.match(at("Asia/Seoul", KO, "2026-12-25T14:59:00Z", U, T)[0], /^오늘 12월 25일\n자료 갱신/); assert.deepEqual(at("Asia/Seoul", KO, "2026-12-25T15:00:00Z", U, T), ["오늘 12월 26일\n오늘 자료는 아직 없습니다. 마지막 갱신 12월 25일 00:39 (한국 시간)", "–"]); });
-test("새 자료가 오면 다시 오늘 갱신, 0건은 0 으로", () => assert.deepEqual(at("Asia/Seoul", KO, "2026-12-25T15:40:00Z", "2026-12-25T15:31Z", { updated: "2026-12-25T15:33Z", n: { new: 0 } }), ["오늘 12월 26일\n자료 갱신 12월 26일 00:31 (한국 시간)", "0"]));
-test("해가 바뀌는 자정", () => assert.match(at("Asia/Seoul", KO, "2026-12-31T15:00:00Z", "2026-12-31T10:00Z")[0], /^오늘 1월 1일\n.*12월 31일 19:00/));
-test("서머타임이 있는 곳은 그때의 시차로", () => assert.equal(at("America/New_York", EN, "2027-07-01T12:00:00Z", "2027-07-01T04:30Z")[0], "Today 1 Jul\nData updated 1 Jul 00:30 (your local time, GMT-4)"));
-test("시각을 읽을 수 없으면 지어내지 않는다", () => assert.deepEqual(at("Asia/Seoul", KO, NOW, "어제"), [null, "–"]));
+const run = `const fs=require("node:fs"),vm=require("node:vm");const [f,now,D,TD]=JSON.parse(process.argv[1]);const s=fs.readFileSync(f,"utf8"),a=s.indexOf("function kst("),b=s.indexOf("setInterval(function(){var n=kst(");if(a<0||b<a)throw 1;
+const el={};for(const m of s.matchAll(/<b data-k="(\\w+)">([^<]*)<\\/b><span>([^<]*)<\\/span>/g))el[m[1]]={textContent:m[2],nextElementSibling:{textContent:m[3]}};const u={textContent:/id="st-upd"[^>]*>([^<]*)</.exec(s)[1]},R=Date;class D2 extends R{static now(){return R.parse(now)}}
+const c=vm.createContext({Date:D2,Intl,D:D,document:{getElementById:i=>i==="st-upd"?u:null,querySelector:q=>el[/data-k="(\\w+)"/.exec(q)[1]]}});vm.runInContext(s.slice(a,b)+";TD="+JSON.stringify(TD)+(now==="처음"?"":";stamp()"),c);
+console.log(JSON.stringify({upd:u.textContent,new:String(el.new.textContent),label:el.new.nextElementSibling.textContent,open:String(el.open.textContent),urg:String(el.urg.textContent),ctr:String(el.ctr.textContent)}))`;
+const KO = "public/start/index.html", EN = "public/start/en/index.html";
+const at = (tz, f, now, updated, td) => { const D = updated === null ? null : { updated, items: [{ d: "2026-12-20" }, { d: "2099-01-01" }, { d: "2099-01-02" }], ctrs: [["KR", 2]] };
+  const r = spawnSync(process.execPath, ["-e", run, JSON.stringify([path.join(__dirname, "..", f), now, D, td || null])], { env: { ...process.env, TZ: tz }, encoding: "utf8" }); assert.equal(r.status, 0, r.stderr); return JSON.parse(r.stdout); };
+const U = "2026-12-25T15:43Z", T = { updated: "2026-12-25T15:43Z", date: "2026-12-26", n: { new: 11, urgent: 145 } }, NOW = "2026-12-25T23:00:00Z";
+const HIDDEN = { new: "–", open: "–", urg: "–", ctr: "–" }, nums = r => ({ new: r.new, open: r.open, urg: r.urg, ctr: r.ctr });
+test("검수 재현 1: 뉴욕 25일 화면은 한국 26일에 센 11건을 '오늘'이라고 부르지 않는다", () => {
+  assert.deepEqual(at("America/New_York", EN, NOW, U, T), { upd: "Today 25 Dec\nData updated 25 Dec 10:43 (your local time, GMT-5)", new: "11", label: "New on 26 Dec (Korea)", open: "2", urg: "145", ctr: "1" });
+  assert.equal(at("America/New_York", KO, NOW, U, T).label, "한국 12월 26일 새 공고"); });
+test("보는 곳의 날짜가 한국 날짜와 같으면 '오늘 새로'", () => {
+  assert.deepEqual([at("Asia/Seoul", KO, NOW, U, T).label, at("Asia/Seoul", KO, NOW, U, T).new], ["오늘 새로", "11"]);
+  assert.equal(at("Asia/Kolkata", EN, NOW, U, T).label, "New today");
+  assert.equal(at("UTC", EN, NOW, U, T).label, "New on 26 Dec (Korea)"); assert.equal(at("UTC", EN, "2026-12-26T00:00:00Z", U, T).label, "New today"); });
+test("날짜변경선 양쪽: 키리바시(+14)와 호놀룰루(-10)", () => {
+  assert.equal(at("Pacific/Kiritimati", EN, NOW, U, T).upd, "Today 26 Dec\nData updated 26 Dec 05:43 (your local time, GMT+14)"); assert.equal(at("Pacific/Kiritimati", EN, NOW, U, T).label, "New today");
+  const late = at("Pacific/Kiritimati", EN, "2026-12-26T11:00:00Z", U, T); assert.deepEqual([late.label, late.new], ["New on 26 Dec (Korea)", "11"]); assert.match(late.upd, /^Today 27 Dec\nNo update yet today/);
+  assert.equal(at("Pacific/Honolulu", EN, NOW, U, T).label, "New on 26 Dec (Korea)"); });
+test("검수 재현 2: 시각이 잘못됐거나 없으면 옛 날짜 대신 확인할 수 없다고 적고 숫자를 숨긴다", () => {
+  for (const bad of ["invalid", "", undefined, 5, "2026-12-26", "2026-13-40T99:99Z", "2027-12-26T00:00Z"]) { const r = at("Asia/Seoul", KO, NOW, bad, null); assert.equal(r.upd, "오늘 12월 26일\n갱신 시각을 확인할 수 없습니다", String(bad)); assert.deepEqual(nums(r), HIDDEN); }
+  const none = at("America/New_York", EN, NOW, null, null); assert.equal(none.upd, "Today 25 Dec\nUpdate time could not be confirmed"); assert.deepEqual(nums(none), HIDDEN); });
+test("자료를 받기 전 화면에는 옛 날짜와 옛 숫자가 없다", () => { for (const f of [KO, EN]) { const s = fs.readFileSync(path.join(__dirname, "..", f), "utf8"); assert.doesNotMatch(s, /12월 1일<|1 Dec 2026/); assert.equal((s.match(/<b data-k="\w+">–<\/b>/g) || []).length, 4); } });
+test("두 자료의 날짜가 다르거나 '새 공고' 자료만 잘못되면 그 수만 숨긴다", () => {
+  for (const td of [null, { ...T, updated: "어제" }, { ...T, date: "2026-12-25" }, { ...T, date: "2026-12-27" }, { ...T, updated: "2026-12-24T15:43Z" }, { ...T, n: { new: "11", urgent: null } }]) { const r = at("Asia/Seoul", KO, NOW, U, td); assert.deepEqual([r.new, r.label, r.urg, r.open], ["–", "오늘 새로", "–", "2"], JSON.stringify(td)); } });
+test("서울 자정 1분 전과 정각, 0건은 0", () => {
+  assert.equal(at("Asia/Seoul", KO, "2026-12-26T14:59:00Z", U, T).new, "11"); const r = at("Asia/Seoul", KO, "2026-12-26T15:00:00Z", U, T); assert.equal(r.new, "–"); assert.equal(r.upd, "오늘 12월 27일\n오늘 자료는 아직 없습니다. 마지막 갱신 12월 26일 00:43 (한국 시간)");
+  assert.equal(at("Asia/Seoul", KO, NOW, U, { ...T, n: { new: 0, urgent: 0 } }).new, "0"); });
+test("해가 바뀌는 날과 서머타임 전후", () => {
+  const Y = { updated: "2026-12-31T15:30Z", date: "2027-01-01", n: { new: 3, urgent: 1 } }; assert.equal(at("America/New_York", EN, "2026-12-31T20:00:00Z", "2026-12-31T15:30Z", Y).label, "New on 1 Jan (Korea)");
+  assert.match(at("America/New_York", EN, "2027-03-14T06:59:00Z", "2027-03-14T06:30Z").upd, /14 Mar 01:30 \(your local time, GMT-5\)/); assert.match(at("America/New_York", EN, "2027-03-14T07:30:00Z", "2027-03-14T07:10Z").upd, /14 Mar 03:10 \(your local time, GMT-4\)/); });
+test("시각이 잘못된 새 자료는 확인된 자료를 덮지 않는다", () => { for (const f of [KO, EN]) assert.match(fs.readFileSync(path.join(__dirname, "..", f), "utf8"), /if\(!tn\|\|!tn\.items\|\|!isFinite\(when\(tn\.updated\)\)\|\|when\(tn\.updated\)<=when\(D\.updated\)\)return;/); });
