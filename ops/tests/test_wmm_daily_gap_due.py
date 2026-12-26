@@ -69,17 +69,67 @@ class DailyMissedOnlyTests(unittest.TestCase):
 
     @staticmethod
     def evaluate(text,event_name,run_event="",created="",name="",comment=""):
+        """Restricted parser, no eval: strings, integers, the names below, contains(), ! == != && || and parentheses."""
         import re
         values={"github.event_name":event_name,"github.event.workflow_run.name":name,
                 "github.event.workflow_run.event":run_event,"github.event.workflow_run.created_at":created,
                 "github.event.issue.number":80 if comment else 1,"github.event.issue.pull_request":"",
                 "github.event.issue.state":"open","github.event.comment.user.login":"leedukyoung74-wq",
                 "github.event.comment.author_association":"OWNER","github.event.comment.body":comment}
-        py=re.sub(r"contains\(([\w.]+), ('[^']*')\)",r"(\2 in \1)",text)
-        py=py.replace("&&"," and ").replace("||"," or ")
-        py=re.sub(r"!(?!=)"," not ",py)
-        py=re.sub(r"github\.[\w.]+",lambda m:repr(values[m.group()]),py)
-        return eval(py,{"__builtins__":{}})  # only our own workflow text with the names above filled in
+        pattern=re.compile(r"\s*(?:(&&|\|\||==|!=|!|\(|\)|,)|'([^']*)'|([0-9]+)|([A-Za-z_][\w.]*))")
+        tokens=[]; pos=0; source=text.strip()
+        while pos<len(source):
+            m=pattern.match(source,pos)
+            if m is None: raise ValueError("unsupported syntax")
+            op,string,number,word=m.groups(); pos=m.end()
+            if op is not None: tokens.append(("op",op))
+            elif string is not None: tokens.append(("value",string))
+            elif number is not None: tokens.append(("value",int(number)))
+            elif word=="contains": tokens.append(("op",word))
+            elif word in values: tokens.append(("value",values[word]))
+            else: raise ValueError("unsupported name: "+word)
+
+        def take(op):
+            if tokens and tokens[0]==("op",op):
+                tokens.pop(0); return True
+            return False
+        def need(op):
+            if not take(op): raise ValueError("expected "+op)
+        def either():
+            result=both()
+            while take("||"):
+                right=both(); result=result or right
+            return result
+        def both():
+            result=compare()
+            while take("&&"):
+                right=compare(); result=result and right
+            return result
+        def compare():
+            left=unary()
+            if take("=="): return left==unary()
+            if take("!="): return left!=unary()
+            return left
+        def unary():
+            if take("!"): return not unary()
+            if take("("):
+                result=either(); need(")"); return result
+            if take("contains"):
+                need("("); whole=either(); need(","); part=either(); need(")")
+                return part in whole
+            if not tokens or tokens[0][0]!="value": raise ValueError("expected a value")
+            return tokens.pop(0)[1]
+
+        result=either()
+        if tokens: raise ValueError("unsupported trailing syntax")
+        return result
+
+    def test_gate_expression_parser_rejects_unsupported_syntax(self):
+        for text in ("__import__('os')","len('a')","().__class__","github.event_name.upper()",
+                     "github.event.unknown","1 + 1","'a' 'b'","contains('a')","('a'",""):
+            with self.subTest(text=text):
+                with self.assertRaises(ValueError):
+                    self.evaluate(text,"schedule")
 
     def test_only_the_dispatched_midnight_run_may_start_a_collection(self):
         text,lane=self.gate_expression()
@@ -94,6 +144,11 @@ class DailyMissedOnlyTests(unittest.TestCase):
                 self.assertEqual(self.evaluate(lane,"workflow_run",ev,at,self.FAST),"not-midnight")
         for hour in [h for h in range(24) if h!=15]:
             self.assertFalse(go("workflow_dispatch","2026-12-26T%02d:28:16Z"%hour),hour)
+        # a manual dispatch in the same hour but outside 15:28-15:29 is rejected
+        for at in ("2026-12-25T15:05:00Z","2026-12-25T15:27:59Z","2026-12-25T15:30:00Z"):
+            self.assertFalse(go("workflow_dispatch",at),at)
+            self.assertEqual(self.evaluate(lane,"workflow_run","workflow_dispatch",at,self.FAST),"not-midnight")
+        self.assertTrue(go("workflow_dispatch","2026-12-25T15:29:59Z"))
         # the older triggers keep working as before
         self.assertTrue(self.evaluate(text,"schedule"))
         self.assertTrue(self.evaluate(text,"workflow_run","schedule","2026-12-26T03:00:00Z","WMM GOV RADAR hourly public operations watch"))

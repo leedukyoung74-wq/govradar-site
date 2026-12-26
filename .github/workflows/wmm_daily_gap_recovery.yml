@@ -12,7 +12,8 @@ on:
       - WMM GOV RADAR hourly public operations watch
       # Reused as the midnight starter. This job has TWO triggers: its own 5-minute cron (12 an hour on paper, but GitHub
       # started only 4 on 2026-12-25, at random minutes) and an existing hourly dispatch at :28 (24 of 24 that day).
-      # Only the DISPATCHED run created at 15:xx UTC (00:28 KST) goes on; every cron or push run is skipped below.
+      # Only a DISPATCHED run created at 15:28-15:29 UTC (00:28-00:29 KST) goes on; every cron or push run is skipped below.
+      # The time window does not prove who dispatched it: a manual dispatch inside these two minutes also passes.
       # Measured: 2026-12-23 15:28:39Z, 12-24 15:28:21Z, 12-25 15:28:16Z. No new schedule is added.
       - WMM GOV RADAR fast official data publishing
     types: [completed]
@@ -41,7 +42,7 @@ concurrency:
   # Unrelated issue comments produce hundreds of all-SKIPPED workflow runs.
   # Put those events in an isolated concurrency lane so they cannot queue
   # ahead of a genuine schedule, owner command or workflow_run recovery.
-  group: wmm-daily-gap-recovery-${{ github.event_name == 'pull_request' && 'review' || (github.event_name == 'workflow_run' && github.event.workflow_run.name == 'WMM GOV RADAR fast official data publishing' && !(github.event.workflow_run.event == 'workflow_dispatch' && contains(github.event.workflow_run.created_at, 'T15:'))) && 'not-midnight' || github.event_name == 'issue_comment' && (github.event.issue.number != 80 || github.event.comment.body != '/govradar-refresh-daily-if-missed' || github.event.comment.user.login != 'leedukyoung74-wq') && 'comment-noise' || 'live' }}
+  group: wmm-daily-gap-recovery-${{ github.event_name == 'pull_request' && 'review' || (github.event_name == 'workflow_run' && github.event.workflow_run.name == 'WMM GOV RADAR fast official data publishing' && !(github.event.workflow_run.event == 'workflow_dispatch' && (contains(github.event.workflow_run.created_at, 'T15:28:') || contains(github.event.workflow_run.created_at, 'T15:29:')))) && 'not-midnight' || github.event_name == 'issue_comment' && (github.event.issue.number != 80 || github.event.comment.body != '/govradar-refresh-daily-if-missed' || github.event.comment.user.login != 'leedukyoung74-wq') && 'comment-noise' || 'live' }}
   cancel-in-progress: false
 jobs:
   review_offline:
@@ -73,12 +74,13 @@ jobs:
       - name: Explicitly preserve public site, secrets, and payments
         run: echo 'PR REVIEW ONLY; NO PUBLISH; NO API KEYS; NO CUSTOMER POST'
   due:
-    # From the fast job only the :28 dispatch of 00:xx KST (15:xx UTC) continues; its 5-minute cron and every other hour are SKIPPED.
+    # From the fast job only a dispatch created at 00:28-00:29 KST (15:28-15:29 UTC) continues; its 5-minute cron and all other times are SKIPPED.
     if: >-
       (github.event_name == 'workflow_run' &&
        (github.event.workflow_run.name != 'WMM GOV RADAR fast official data publishing' ||
         (github.event.workflow_run.event == 'workflow_dispatch' &&
-         contains(github.event.workflow_run.created_at, 'T15:')))) ||
+         (contains(github.event.workflow_run.created_at, 'T15:28:') ||
+          contains(github.event.workflow_run.created_at, 'T15:29:'))))) ||
       github.event_name == 'schedule' ||
       github.event_name == 'workflow_dispatch' ||
       (github.event_name == 'issue_comment' &&
