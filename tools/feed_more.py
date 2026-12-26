@@ -281,15 +281,19 @@ def _release_order(r):
         d = datetime.datetime.fromisoformat(str(r.get("date") or "").replace("Z", "+00:00"))
         d = d if d.tzinfo else d.replace(tzinfo=datetime.timezone.utc)
     except ValueError: d = datetime.datetime.min.replace(tzinfo=datetime.timezone.utc)
-    m = re.search(r"-(\d+)$", str(r.get("id") or ""))
-    return d, int(m.group(1)) if m else 0
+    # Find a Tender numbers notices "000002-2026" (serial, then year); Contracts Finder ends in its own running number.
+    i = str(r.get("id") or ""); fts, m = re.fullmatch(r"(\d+)-(\d{4})", i), re.search(r"-(\d+)$", i)
+    return (d, int(fts.group(2)), int(fts.group(1))) if fts else (d, 0, int(m.group(1)) if m else 0)
 
 def _ordered(mk):
-    return lambda r: dict(mk(r) or {"_refused": True}, sid=str(r.get("ocid") or r.get("id") or ""), _order=_release_order(r))
+    # Last tie-break: when nothing tells two releases apart, the refused one (cancelled, closed) wins, whatever order they arrive in.
+    def one(r):
+        x = mk(r); return dict(x or {"_refused": True}, sid=str(r.get("ocid") or r.get("id") or ""), _order=_release_order(r) + (0 if x else 1,))
+    return one
 
 def _newest(S, rows):
     """Newest release of each notice; nothing at all when that newest release was refused."""
-    seen, none = {}, _release_order({})
+    seen, none = {}, _release_order({}) + (0,)
     for x in rows:
         if x["sid"] in seen: drop(S, "same-notice-update")
         if x["sid"] not in seen or x.get("_order", none) >= seen[x["sid"]].get("_order", none): seen[x["sid"]] = x

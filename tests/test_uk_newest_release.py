@@ -54,6 +54,18 @@ class NewestRelease(unittest.TestCase):
         for order in itertools.permutations([a, b, undated]):
             self.assertEqual([x["title"] for x in self.collect(FM.ukcf, list(order))], ["ten"])
 
+    def test_find_a_tender_numbers_are_serial_then_year(self):
+        """Independent review of c6dd142 (2026-12-26 20:06): 000002-2026 and 000001-2026 both sorted as 2026."""
+        def fts(i, **k): return dict(release(1, "2026-12-15T10:00:00Z", i, **k), id=i)
+        for source in (FM.uk, FM.ukcf):
+            for order in itertools.permutations([fts("000002-2026", status="cancelled"), fts("000001-2026")]): self.assertEqual(self.collect(source, list(order)), [], source.__name__)
+            for order in itertools.permutations([fts("000002-2026"), fts("000001-2026", status="cancelled")]): self.assertEqual([x["title"] for x in self.collect(source, list(order))], ["000002-2026"])
+            for order in itertools.permutations([fts("000003-2027"), fts("999999-2026")]): self.assertEqual([x["title"] for x in self.collect(source, list(order))], ["000003-2027"])
+
+    def test_two_releases_nothing_can_tell_apart_are_not_kept_open(self):
+        a, b = dict(release(1, "2026-12-15T10:00:00Z", "open"), id="x"), dict(release(1, "2026-12-15T10:00:00Z", "gone", status="cancelled"), id="y")
+        for order in itertools.permutations([a, b]): self.assertEqual(self.collect(FM.uk, list(order)), [])
+
     def test_other_notices_are_kept_and_updates_are_counted(self):
         other = release(1, "2026-12-14T10:00:00Z", "other", ocid="ocds-b5fd17-other")
         got = self.collect(FM.ukcf, [NEW, other, OLD])
