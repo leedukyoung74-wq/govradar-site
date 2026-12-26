@@ -272,6 +272,29 @@ def _ocds(S, url, mk, *, max_pages=40, timeout=30, tries=2, time_budget=140, min
         stat(S)["notes"].append("source_page_cap_reached: OCDS partial results")
     return out
 
+# One OCDS notice can appear as several releases, and the sources do not promise an order. Contracts Finder answers newest first,
+# so "the last one seen" was the oldest: an amended title or deadline was replaced by the superseded one, and a notice withdrawn by
+# its newest release stayed open on the strength of an older release. A release that our filters refuse therefore stays in the list
+# as a refused row until the newest release of each notice has been chosen.
+def _release_order(r):
+    try:
+        d = datetime.datetime.fromisoformat(str(r.get("date") or "").replace("Z", "+00:00"))
+        d = d if d.tzinfo else d.replace(tzinfo=datetime.timezone.utc)
+    except ValueError: d = datetime.datetime.min.replace(tzinfo=datetime.timezone.utc)
+    m = re.search(r"-(\d+)$", str(r.get("id") or ""))
+    return d, int(m.group(1)) if m else 0
+
+def _ordered(mk):
+    return lambda r: dict(mk(r) or {"_refused": True}, sid=str(r.get("ocid") or r.get("id") or ""), _order=_release_order(r))
+
+def _newest(S, rows):
+    """Newest release of each notice; nothing at all when that newest release was refused."""
+    seen, none = {}, _release_order({})
+    for x in rows:
+        if x["sid"] in seen: drop(S, "same-notice-update")
+        if x["sid"] not in seen or x.get("_order", none) >= seen[x["sid"]].get("_order", none): seen[x["sid"]] = x
+    return [{k: v for k, v in x.items() if k != "_order"} for x in seen.values() if not x.get("_refused")]
+
 def _ocds_item(S, r, url, minv_eur=1.2e6):
     t = r.get("tender") or {}
     if t.get("status") != "active": drop(S, "not-active"); return None
@@ -323,7 +346,7 @@ def uk():
     fmt = lambda d: d.strftime("%Y-%m-%dT%H:%M:%SZ")
     recent_url = endpoint + urllib.parse.urlencode({
         "limit": 100, "updatedFrom": fmt(recent_start), "updatedTo": fmt(cutoff)})
-    mk = lambda r: _ocds_item(S, r, f"https://www.find-tender.service.gov.uk/Notice/{r.get('id')}")
+    mk = _ordered(lambda r: _ocds_item(S, r, f"https://www.find-tender.service.gov.uk/Notice/{r.get('id')}"))
 
     out = _ocds(S, recent_url, mk, max_pages=8, timeout=20, tries=2,
                 time_budget=70, min_interval=2)
@@ -356,12 +379,8 @@ def uk():
             out.extend(_ocds(S, older_url, mk, max_pages=spare_pages, timeout=20,
                              tries=1, time_budget=40, min_interval=2))
     # The UK source releases can contain several updates for the same OCDS ID.
-    # Keep only the latest encountered release, without inventing a complete scan.
-    seen = {}
-    for x in out:
-        if x["sid"] in seen: drop(S, "same-notice-update")
-        seen[x["sid"]] = x
-    res = sorted(seen.values(), key=lambda x: -float(x["est"] or 0))
+    # Keep only the newest encountered release, without inventing a complete scan.
+    res = sorted(_newest(S, out), key=lambda x: -float(x["est"] or 0))
     for _ in res[40:]: drop(S, "source-cap")
     return res[:40]
 
@@ -378,11 +397,7 @@ def ukcf():
         u = cf_notice_url(r.get("id"))
         if not u: drop(S, "bad-id"); return None
         return _ocds_item(S, r, u)
-    out = _ocds(S, url, mk); seen = {}
-    for x in out:
-        if x["sid"] in seen: drop(S, "same-notice-update")
-        seen[x["sid"]] = x
-    return list(seen.values())
+    return _newest(S, _ocds(S, url, _ordered(mk)))
 
 def prozorro():
     """Open above-threshold tenders of about US$1M+. The list API has no value field, so each candidate needs a detail call.
