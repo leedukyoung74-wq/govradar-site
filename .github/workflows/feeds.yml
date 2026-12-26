@@ -51,6 +51,17 @@ jobs:
           SAM_KEY: "${{ secrets.SAM_KEY }}"
           WMM_SOURCE_STATE_REPO: "${{ github.workspace }}/data_branch"
           WMM_SOURCE_RUN_COOLDOWN: "${{ runner.temp }}/wmm-wb-cooldown.json"
+      # Every notice, not a sample: amount, currency, deadline, title, correction, cancellation. Runs before the country and home
+      # counters are built, so they count the corrected list. A publisher that cannot be read is reported as UNREAD, never as OK.
+      - name: Whole-list check against the publishers' own records (corrections applied, cancelled and replaced notices removed)
+        if: inputs.task == 'daily'
+        run: |
+          set -euo pipefail
+          git -C data_branch show HEAD:feeds/tenders.json > "$RUNNER_TEMP/published_tenders.json"
+          python tools/notice_guard.py data_branch/feeds --apply --seconds 600 --previous "$RUNNER_TEMP/published_tenders.json" --state data_branch/feeds/notice_guard.json --report data_branch/feeds/notice_guard.json
+        env:
+          WMM_SOURCE_STATE_REPO: "${{ github.workspace }}/data_branch"
+          WMM_SOURCE_RUN_COOLDOWN: "${{ runner.temp }}/wmm-wb-cooldown.json"
       - if: inputs.task == 'daily'
         env:
           WMM_SOURCE_STATE_REPO: "${{ github.workspace }}/data_branch"
