@@ -7,6 +7,7 @@
 import base64, datetime, json, os, re, secrets, subprocess, sys, tempfile
 from pathlib import Path
 from inbox_check import check_country, LANGS
+import public_country as pc
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KEY = os.path.join(ROOT, "private", "master.key")
@@ -61,8 +62,11 @@ def already_published_row(iso, value, tr, envelope_day):
     True only when the fetched origin/live country file is this very row in full: same country,
     `updated` equal to the envelope day, and EVERY public field of the row (all top-level fields,
     the English block, business items, risk values and all five translations, field by field)
-    identical to what is live. Re-staging such a row reproduces the public last-good state; it
-    adds no new content and no new date. Any difference, however small, keeps the row blocked.
+    identical to what is live. The row is first reduced with the build's own public_view(): the public
+    file never carries member-only fields (why, target, ...) or items beyond the free ones, so those
+    cannot be compared here. They come from the same encrypted envelope as the public part.
+    Re-staging such a row reproduces the public last-good state; it adds no new public content and
+    no new date. Any public difference, however small, keeps the row blocked.
     This does NOT verify the research date and must not be used to publish new or changed content.
     """
     if not isinstance(value, dict) or not isinstance(value.get("asof"), str) or not value["asof"].strip():
@@ -83,10 +87,19 @@ def already_published_row(iso, value, tr, envelope_day):
         for required in ("asof", "summary", "leader", "agenda", "needs", "sources"):
             if not value.get(required):
                 return False
+        full, value = value, pc.public_view(value)
         for key, want in value.items():
             if key.startswith("_") or key in ROW_TRANSFORMED:
                 continue
-            if key not in live or live[key] != want:           # includes the whole "en" block and full source objects (title and url)
+            if key == "en" and isinstance(want, dict) and isinstance(live.get("en"), dict):
+                # the two public tenders are chosen by today's date: they must be tenders of this row, every other field equal
+                mine, shown = pc.strip(full["en"]).get("tenders") or [], live["en"].get("tenders") or []
+                if any(t not in mine for t in shown) or len(shown) != min(2, len(mine)):
+                    return False
+                if {k: v for k, v in want.items() if k != "tenders"} != {k: v for k, v in live["en"].items() if k != "tenders"}:
+                    return False
+                continue
+            if key not in live or live[key] != want:           # full source objects (title and url) included
                 return False
         strip = lambda items: [{k: v for k, v in b.items() if k != "isNew"} for b in items]
         if "biz" in value and strip(value["biz"]) != strip(live.get("biz") or [{"": None}]):
@@ -99,7 +112,7 @@ def already_published_row(iso, value, tr, envelope_day):
         if not isinstance(i18n, dict) or not isinstance(tr, dict):
             return False
         for lang in LANGS:
-            if i18n.get(lang) != _expected_translation(tr[lang][iso]):
+            if i18n.get(lang) != pc.shorten(pc.strip(_expected_translation(tr[lang][iso]))):
                 return False
     except (KeyError, TypeError, AttributeError, IndexError):
         return False

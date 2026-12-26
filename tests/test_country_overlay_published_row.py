@@ -5,6 +5,7 @@ from unittest.mock import patch
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import country_overlay as co
+import public_country as pc
 import check_country_release_parity as parity
 from test_gpt_daily_split import sample
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
@@ -28,11 +29,13 @@ def live_repo(tmp, obj, iso="KE"):
 
 
 def live_obj(v, tr=None, **kw):
-    """The public file as the site would carry this exact row: every row field, business items marked isNew, and the five translations."""
+    """The public file as build.py really writes it: business items marked isNew, five translations, then the build's own public_view().
+    Until 2026-12-26 this helper skipped public_view() and kept member-only fields, so the tests passed while no real row could match."""
     tr = sample()["country"]["tr"] if tr is None else tr
     o = {k: x for k, x in v.items() if not k.startswith("_")}
     o["biz"] = [dict(b, isNew=True) for b in v["biz"]]
     o.update(iso="KE", updated=ENV, i18n={lang: co._expected_translation(tr[lang]["KE"]) for lang in co.LANGS})
+    o = pc.public_view(json.loads(json.dumps(o)))
     o.update(kw)
     return o
 
@@ -87,7 +90,7 @@ class PublishedRow(unittest.TestCase):
         import copy
         v, tr = row(); L = live_obj(v)
         self.assertFalse(self.check(L, value=dict(v, watch=["다른 일정"])))
-        self.assertFalse(self.check(L, value=dict(v, biz=[dict(v["biz"][0], why="다른 이유")])))
+        self.assertFalse(self.check(L, value=dict(v, biz=[dict(v["biz"][0], title="다른 사업")])))
         self.assertFalse(self.check(L, value=dict(v, biz=v["biz"] + v["biz"])))
         self.assertFalse(self.check(L, value=dict(v, risk={"level": "high"})))
         self.assertFalse(self.check(L, value=dict(v, extra_public_field="new")))                    # a field live does not have at all
@@ -101,6 +104,21 @@ class PublishedRow(unittest.TestCase):
         t2 = copy.deepcopy(tr); del t2["id"]; self.assertFalse(self.check(L, tr=t2))
         self.assertFalse(self.check(L, tr="not a dict"))
         self.assertTrue(self.check(dict(L, history=[{"date": ENV}], projects=[], krwins=[])))       # fields only the site adds do not matter
+
+    def test_public_file_never_carries_member_only_fields(self):
+        """실제 공개본(2026-12-26 DZ·TR·VN·ZA)의 biz 에는 title 과 isNew 만 있다. 회원 전용 항목은 공개본과 비교할 수 없으므로,
+        그 항목만 다른 줄은 같은 줄로 본다(암호화된 같은 봉투에서 온 값). 이 한계를 여기 적어 둔다."""
+        v, _ = row(); L = live_obj(v)
+        self.assertEqual([sorted(b) for b in L["biz"]], [["isNew", "title"]]); self.assertEqual([sorted(b) for b in L["i18n"]["es"]["biz"]], [["title"]])
+        self.assertTrue({"why", "target", "basis", "fit"} <= set(v["biz"][0])); self.assertTrue(self.check(L)); self.assertTrue(self.check(L, value=dict(v, biz=[dict(v["biz"][0], why="다른 이유")])))
+
+    def test_long_lists_and_public_tenders(self):
+        t = [{"title": "가", "deadline": "2026-12-01"}, {"title": "나", "deadline": "2027-02-01"}, {"title": "다", "deadline": "2027-01-01"}]
+        v, _ = row(agenda=["1", "2", "3", "4", "5"], projects=["a", "b", "c"], krsupport=["x", "y", "z"]); v["en"] = dict(v["en"], agenda=["1", "2", "3", "4"], tenders=t); L = live_obj(v)
+        self.assertEqual((len(L["agenda"]), len(L["projects"]), len(L["en"]["agenda"]), len(L["en"]["tenders"])), (3, 2, 3, 2)); self.assertTrue(self.check(L, value=v))
+        self.assertTrue(self.check(dict(L, en=dict(L["en"], tenders=[t[2], t[1]])), value=v))                        # which two are shown depends on the day
+        for bad in ([t[0]], [t[0], {"title": "모르는 입찰"}], []): self.assertFalse(self.check(dict(L, en=dict(L["en"], tenders=bad)), value=v), bad)
+        self.assertFalse(self.check(L, value=dict(v, agenda=["1", "2", "바뀜", "4", "5"]))); self.assertFalse(self.check(dict(L, agenda=["1", "2"]), value=v)); self.assertFalse(self.check(L, value=dict(v, krsupport=["x"])))
 
     def test_unreadable_live_repo_blocks(self):
         v, _ = row()
@@ -132,11 +150,11 @@ class PublishedRow(unittest.TestCase):
         return rc, out.getvalue()
 
     def candidate_issues(self, root, lr):
-        """Simplified stand-in for the rendered site: public data/c/KE.json taken from the staged export. Real rendering is not exercised here."""
+        """Stand-in for the rendered site: public data/c/KE.json from the staged export through the build's public_view()."""
         cand = root.parent / "cand/data/c"; cand.mkdir(parents=True, exist_ok=True)
         d = json.loads((root / "export/countries/KE.json").read_text(encoding="utf-8")); d["iso"] = "KE"
         d["i18n"] = {lang: json.loads(p.read_text(encoding="utf-8")) for lang in co.LANGS if (p := root / "src/i18n_data" / lang / "KE.json").is_file()}
-        (cand / "KE.json").write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+        (cand / "KE.json").write_text(json.dumps(pc.public_view(d), ensure_ascii=False), encoding="utf-8")
         return parity.audit(cand.parents[1], lr, "origin/live", minimum=1)["issues"]
 
     def test_published_row_is_restaged_with_its_public_date(self):
