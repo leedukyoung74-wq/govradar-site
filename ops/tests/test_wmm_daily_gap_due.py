@@ -35,10 +35,170 @@ class DailyMissedOnlyTests(unittest.TestCase):
                          ("SCHEDULED_DAILY_MISSING_FOR_TODAY",True))
         self.assertEqual(P.decision(prev,NOW,"fallback",[],[],101),
                          ("MISSING_TODAY_AND_SAFE_TO_COLLECT",True))
-        early=dt.datetime(2026,11,28,8,29,tzinfo=P.KST)
+        early=dt.datetime(2026,11,28,0,4,tzinfo=P.KST)
         self.assertEqual(P.decision(prev,early,"fallback",[],[],101),
-                         ("DEFER_UNTIL_0830_KST",False))
+                         ("DEFER_UNTIL_0005_KST",False))
 
+    def test_new_kst_day_starts_right_after_midnight_once(self):
+        last=stamps("2026-12-25T11:41:00Z")  # 25 Dec 20:41 KST
+        now=dt.datetime(2026,12,26,0,29,tzinfo=P.KST)
+        self.assertEqual(P.decision(last,now,"fallback",[],[],1),
+                         ("MISSING_TODAY_AND_SAFE_TO_COLLECT",True))
+        done=stamps("2026-12-25T15:34:00Z")  # 26 Dec 00:34 KST
+        for later in ((0,40),(8,47),(10,20),(16,59)):
+            t=dt.datetime(2026,12,26,*later,tzinfo=P.KST)
+            self.assertEqual(P.decision(done,t,"fallback",[],[],1),("TODAY_ALREADY_PUBLISHED",False))
+            self.assertEqual(P.decision(done,t,"scheduled",scheduled_slot="auto"),("TODAY_ALREADY_PUBLISHED",False))
+        midnight=run("2026-12-25T15:29:30Z",2)  # the midnight attempt still counts toward the two a day
+        evening=dt.datetime(2026,12,26,18,47,tzinfo=P.KST)
+        self.assertEqual(P.decision(done,evening,"fallback",[],[midnight],1),
+                         ("MISSING_PM_SLOT_AND_SAFE_TO_COLLECT",True))
+        second=run("2026-12-26T09:47:00Z",3)
+        self.assertEqual(P.decision(done,dt.datetime(2026,12,26,23,0,tzinfo=P.KST),"fallback",[],[midnight,second],1),
+                         ("DAILY_FALLBACK_ATTEMPT_CAP",False))
+
+    FAST="WMM GOV RADAR fast official data publishing"
+
+    def gate_expression(self):
+        """The real `if:` of the due job, evaluated by a tiny translator (no copy of the rule in this test)."""
+        wf=(ROOT/".github"/"workflows"/"wmm_daily_gap_recovery.yml").read_text(encoding="utf8")
+        body=wf[wf.index("  due:\n"):]
+        text=" ".join(body[body.index("if: >-")+6:body.index("    runs-on:")].split())
+        lane=wf[wf.index("  group: wmm-daily-gap-recovery-${{")+35:]
+        return text,lane[:lane.index("}}")]
+
+    @staticmethod
+    def evaluate(text,event_name,run_event="",created="",name="",comment=""):
+        """Restricted parser, no eval: strings, integers, the names below, contains(), ! == != && || and parentheses."""
+        import re
+        values={"github.event_name":event_name,"github.event.workflow_run.name":name,
+                "github.event.workflow_run.event":run_event,"github.event.workflow_run.created_at":created,
+                "github.event.issue.number":80 if comment else 1,"github.event.issue.pull_request":"",
+                "github.event.issue.state":"open","github.event.comment.user.login":"leedukyoung74-wq",
+                "github.event.comment.author_association":"OWNER","github.event.comment.body":comment}
+        pattern=re.compile(r"\s*(?:(&&|\|\||==|!=|!|\(|\)|,)|'([^']*)'|([0-9]+)|([A-Za-z_][\w.]*))")
+        tokens=[]; pos=0; source=text.strip()
+        while pos<len(source):
+            m=pattern.match(source,pos)
+            if m is None: raise ValueError("unsupported syntax")
+            op,string,number,word=m.groups(); pos=m.end()
+            if op is not None: tokens.append(("op",op))
+            elif string is not None: tokens.append(("value",string))
+            elif number is not None: tokens.append(("value",int(number)))
+            elif word=="contains": tokens.append(("op",word))
+            elif word in values: tokens.append(("value",values[word]))
+            else: raise ValueError("unsupported name: "+word)
+
+        def take(op):
+            if tokens and tokens[0]==("op",op):
+                tokens.pop(0); return True
+            return False
+        def need(op):
+            if not take(op): raise ValueError("expected "+op)
+        def either():
+            result=both()
+            while take("||"):
+                right=both(); result=result or right
+            return result
+        def both():
+            result=compare()
+            while take("&&"):
+                right=compare(); result=result and right
+            return result
+        def compare():
+            left=unary()
+            if take("=="): return left==unary()
+            if take("!="): return left!=unary()
+            return left
+        def unary():
+            if take("!"): return not unary()
+            if take("("):
+                result=either(); need(")"); return result
+            if take("contains"):
+                need("("); whole=either(); need(","); part=either(); need(")")
+                return part in whole
+            if not tokens or tokens[0][0]!="value": raise ValueError("expected a value")
+            return tokens.pop(0)[1]
+
+        result=either()
+        if tokens: raise ValueError("unsupported trailing syntax")
+        return result
+
+    def test_gate_expression_parser_rejects_unsupported_syntax(self):
+        for text in ("__import__('os')","len('a')","().__class__","github.event_name.upper()",
+                     "github.event.unknown","1 + 1","'a' 'b'","contains('a')","('a'",""):
+            with self.subTest(text=text):
+                with self.assertRaises(ValueError):
+                    self.evaluate(text,"schedule")
+
+    def test_only_the_dispatched_midnight_run_may_start_a_collection(self):
+        text,lane=self.gate_expression()
+        go=lambda ev,at:bool(self.evaluate(text,"workflow_run",ev,at,self.FAST))
+        for at in ("2026-12-23T15:28:39Z","2026-12-24T15:28:21Z","2026-12-25T15:28:16Z"):
+            self.assertTrue(go("workflow_dispatch",at),at)
+            self.assertEqual(self.evaluate(lane,"workflow_run","workflow_dispatch",at,self.FAST),"live")
+        # the real extra cron run of 25 December, and the worst case the cron line allows: 12 in the hour
+        for at in ["2026-12-25T15:40:11Z"]+["2026-12-26T15:%02d:05Z"%m for m in range(2,60,5)]:
+            for ev in ("schedule","push"):
+                self.assertFalse(go(ev,at),(ev,at))
+                self.assertEqual(self.evaluate(lane,"workflow_run",ev,at,self.FAST),"not-midnight")
+        for hour in [h for h in range(24) if h!=15]:
+            self.assertFalse(go("workflow_dispatch","2026-12-26T%02d:28:16Z"%hour),hour)
+        # a manual dispatch in the same hour but outside 15:28-15:29 is rejected
+        for at in ("2026-12-25T15:05:00Z","2026-12-25T15:27:59Z","2026-12-25T15:30:00Z"):
+            self.assertFalse(go("workflow_dispatch",at),at)
+            self.assertEqual(self.evaluate(lane,"workflow_run","workflow_dispatch",at,self.FAST),"not-midnight")
+        self.assertTrue(go("workflow_dispatch","2026-12-25T15:29:59Z"))
+        # the older triggers keep working as before
+        self.assertTrue(self.evaluate(text,"schedule"))
+        self.assertTrue(self.evaluate(text,"workflow_run","schedule","2026-12-26T03:00:00Z","WMM GOV RADAR hourly public operations watch"))
+        self.assertTrue(self.evaluate(text,"issue_comment",comment="/govradar-refresh-daily-if-missed"))
+        self.assertFalse(self.evaluate(text,"issue_comment",comment="hello"))
+
+    def replay(self,events,minutes=6,fail=()):
+        """One KST day through the real decision(). events: (minute of day, 'primary'|'fallback'). Collections share one lane."""
+        base=dt.datetime(2026,12,26,tzinfo=P.KST); at=lambda m:base+dt.timedelta(minutes=m); iso=lambda t:t.astimezone(P.UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+        written=[at(-200)]; done=[]; prim=[]; back=[]; free=0; out=[]
+        for n,(m,kind) in enumerate(sorted(events)):
+            now=at(m); seen=max(t for t in written if t<=now); st={k:seen for k in ("tenders.json","today.json")}
+            view=lambda L:[dict(r,status="completed" if r["end"]<=m else "in_progress",conclusion=r["conclusion"] if r["end"]<=m else None) for r in L]
+            why,due=P.decision(st,now,"scheduled",scheduled_slot="auto") if kind=="primary" else P.decision(st,now,"fallback",view(prim),view(back),-1)
+            out.append((m,kind,why))
+            if not due: continue
+            start=max(m,free); free=start+minutes; ok=n not in fail
+            if ok: written.append(at(free))
+            done.append((start,kind,ok)); (prim if kind=="primary" else back).append({"id":n,"created_at":iso(now),"event":"schedule" if kind=="primary" else "workflow_run","end":free,"conclusion":"success" if ok else "failure"})
+        return done,out
+
+    def test_replay_of_whole_days_has_no_gap_and_a_bounded_number_of_collections(self):
+        watch=[(m,"fallback") for m in (315,527,743,1127,1400)]
+        real=[(29,"fallback"),(39,"primary")]+watch+[(1086,"primary")]  # 26 December as it really fired, plus the new midnight start
+        done,_=self.replay(real)
+        self.assertEqual([d[1] for d in done],["fallback","primary"])
+        self.assertEqual(done[0][0],29)
+        for first in range(0,17*60,3):  # GitHub may start the morning cron at any minute
+            for late in (1030,1150,1380):
+                done,_=self.replay([(29,"fallback"),(first,"primary"),(late,"primary")]+watch)
+                morning=[d for d in done if d[0]<17*60]
+                overlap=29<=first<35
+                self.assertEqual(len(morning),2 if overlap else 1,(first,morning))
+                self.assertLessEqual(sum(d[1]=="fallback" for d in done),2)
+                self.assertTrue(any(d[0]>=17*60 for d in done),(first,late,done))
+        # cron never fires at all: the midnight start and one evening recovery still fill the day
+        done,_=self.replay([(29,"fallback")]+watch)
+        self.assertEqual([d[0] for d in done],[29,1127])
+        # the midnight collection fails: a later check repairs the morning, and the cap of two holds
+        done,_=self.replay([(29,"fallback")]+[(m,"fallback") for m in range(60,1440,15)],fail=(0,))
+        self.assertEqual(len(done),2); self.assertTrue(done[1][2]); self.assertGreaterEqual(done[1][0]-done[0][0],180)
+
+    def test_twelve_job_lookups_are_enough_for_the_new_midnight_run(self):
+        now=dt.datetime(2026,12,26,14,0,tzinfo=P.UTC)
+        shells=[run("2026-12-26T%02d:10:00Z"%h,100+h) for h in range(11)]+[run("2026-12-25T15:29:00Z",99)]
+        jobs=lambda ident,token:[{"name":"due","status":"completed","conclusion":"success"},{"name":"refresh","status":"completed","conclusion":"success" if ident==99 else "skipped"}]
+        found=P.classify_actual_fallback_attempts(shells,"t",now,None,jobs)
+        self.assertEqual([r["id"] for r in found],[99])
+        with self.assertRaisesRegex(ValueError,"budget"):  # beyond the limit it stops instead of guessing
+            P.classify_actual_fallback_attempts(shells+[run("2026-12-26T12:00:00Z",200)],"t",now,None,jobs)
 
     def test_pm_slot_refreshes_after_morning_publication_only(self):
         morning=stamps("2026-11-27T22:00:00Z")  # 28 Nov 07:00 KST

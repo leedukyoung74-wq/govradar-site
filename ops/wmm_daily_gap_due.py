@@ -5,7 +5,7 @@ Used by two existing, trusted workflows:
 - DEFAULT branch daily schedule: skip a delayed duplicate if today's KST feed
   was already published by a successful fallback.
 - EXISTING hourly watch's workflow_run: recover when that day's scheduled
-  feed has not published after 08:30 KST, with a conservative 3h cooldown
+  feed has not published after 00:05 KST, with a conservative 3h cooldown
   and at most two fallback attempts per KST day.
 
 Read only two public GitHub Actions metadata lists when mode=fallback.
@@ -24,7 +24,7 @@ KST = dt.timezone(dt.timedelta(hours=9))
 REPO = "leedukyoung74-wq/govradar-site"
 WORKFLOWS = ("schedule.yml", "wmm_daily_gap_recovery.yml")
 RETRY_COOLDOWN = dt.timedelta(hours=3)
-FALLBACK_START = dt.time(8, 30)
+FALLBACK_START = dt.time(0, 5)  # 2026-12-25 owner request: the new KST day starts collecting right after midnight
 PM_SLOT_START = dt.time(17, 0)  # 13:37 KST AM publish must not suppress 18:23 PM collection
 PM_FALLBACK_START = dt.time(18, 30)  # Let the 17:10 timer finish; never race it at 17:01.
 MAX_FALLBACKS_PER_KST_DAY = 2
@@ -323,7 +323,7 @@ def decision(stamps, now, mode="fallback", scheduled=None, fallback=None,
     if mode != "fallback":
         raise ValueError("unapproved mode")
     if now.time() < FALLBACK_START:
-        return "DEFER_UNTIL_0830_KST", False
+        return "DEFER_UNTIL_0005_KST", False
     if pm_missing and now.time() < PM_FALLBACK_START:
         return "DEFER_PM_FALLBACK_UNTIL_1830_KST", False
     if scheduled is None or fallback is None:
