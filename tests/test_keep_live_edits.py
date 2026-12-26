@@ -37,6 +37,36 @@ class KeepLiveEdits(unittest.TestCase):
     def test_text_removed_on_live_does_not_come_back(self):
         self.versions("public/a.js", "one\nwrong\ntwo", "one\ntwo", "one\nwrong\ntwo\nthree"); self.assertIn("public/a.js", self.go()); self.assertNotIn("wrong", self.get("new", "public/a.js"))
 
+    def next_round(self, rel, live, new):
+        """The publish happened: what was published becomes live (with its memory) and base; then src generates again."""
+        for v in ("base", "live"): shutil.rmtree(os.path.join(self.d, v)); shutil.copytree(os.path.join(self.d, "new"), os.path.join(self.d, v))
+        shutil.rmtree(os.path.join(self.d, "base", "ops")); [self.put(v, rel, t) if t is not None else os.path.exists(os.path.join(self.d, v, rel)) and os.remove(os.path.join(self.d, v, rel)) for v, t in (("live", live), ("new", new))]
+
+    def test_a_file_taken_down_on_live_stays_down_after_a_publish_that_did_not_generate_it(self):
+        rel = "public/withdrawn.html"; self.versions(rel, "old page", None, None); self.assertEqual(self.go()[rel]["why"], "taken down on live")       # src does not make it this time: remembered all the same
+        self.next_round(rel, None, "old page again"); self.assertEqual(self.go()[rel]["why"], "taken down on live"); self.assertFalse(os.path.exists(os.path.join(self.d, "new", rel)))
+        self.next_round(rel, None, None); self.assertIn(rel, self.go()); self.next_round(rel, None, "third time"); self.assertIn(rel, self.go()); self.assertFalse(os.path.exists(os.path.join(self.d, "new", rel)))
+
+    def test_the_same_value_somewhere_else_is_not_the_correction(self):
+        page = "<h2>A</h2><p>%s</p><h2>B</h2><p>%s</p>"; rel = "public/a/index.html"
+        self.versions(rel, page % (100, 300), page % (200, 300), page % (400, 200)); self.assertIn(rel, self.go()); self.assertEqual(self.get("new", rel), page % (200, 300))
+        self.versions(rel, page % (100, 300), page % (200, 300), page % (200, 500)); self.assertNotIn(rel, self.go()); self.assertEqual(self.get("new", rel), page % (200, 500))
+        self.versions(rel, page % (100, 300), page % (200, 300), "<h2>A2</h2><p>200</p><h2>B</h2><p>300</p>"); self.assertNotIn(rel, self.go())      # one neighbour rewritten in src, the correction is at its place
+
+    def test_a_remembered_correction_survives_a_change_next_to_it(self):
+        rel = "public/a.txt"; self.versions(rel, "A\nwrong\nB", "A\nright\nB", "A\nwrong\nB"); self.assertIn(rel, self.go())
+        self.next_round(rel, "A2\nright\nB", "A2\nwrong\nB"); self.assertIn(rel, self.go()); self.assertEqual(self.get("new", rel), "A2\nright\nB")
+        self.next_round(rel, "A2\nright\nB", "A3\nright\nB"); self.assertNotIn(rel, self.go()); self.assertEqual(self.get("new", rel), "A3\nright\nB")
+
+    def test_a_symbolic_link_stops_the_publish_and_nothing_outside_is_copied(self):
+        secret = os.path.join(self.d, "outside.txt"); open(secret, "w").write("not public")
+        for v in ("live", "new", "base"):
+            link = os.path.join(self.d, v, "public", "a.txt"); os.symlink(secret, link)
+            with self.assertRaises(SystemExit) as e: self.go()
+            self.assertIn("symbolic link", str(e.exception)); os.remove(link)
+        os.symlink(self.d, os.path.join(self.d, "live", "public", "dir")); self.assertRaises(SystemExit, self.go); os.remove(os.path.join(self.d, "live", "public", "dir"))
+        self.assertFalse(any("not public" in open(os.path.join(d, n), errors="ignore").read() for d, _, fs in os.walk(os.path.join(self.d, "new")) for n in fs))
+
     def test_files_that_exist_only_on_live_and_pictures_are_kept(self):
         self.put("live", "public/extra/index.html", "x")
         for v, b in (("base", b"\x89\0a"), ("live", b"\x89\0b"), ("new", b"\x89\0a")): open(os.path.join(self.d, v, "public/p.webp"), "wb").write(b)

@@ -44,13 +44,14 @@ def own_links(html, lang, site):
     def one(m):
         new = "/hazards/?l=" + lang if "?l=en" in m[1] else m[1].replace("/en/", "/%s/" % lang)
         return 'href="%s%s"' % (new, m[2] or "") if site.has(new, m[2] or "") else m[0]
-    return FELL_BACK.sub(one, html)
+    return re.sub(r"<[a-zA-Z][^<>]*>", lambda t: t[0] if re.search(r"\shreflang=", t[0]) else FELL_BACK.sub(one, t[0]), html)      # a language choice keeps its language
 
 
 def own_edition(english, page, lang, site):
     """The English edition of `page`, shown at the address of `lang`."""
     s = re.sub(r'<html lang="en" dir="ltr"', '<html lang="%s" dir="%s"' % (lang, "rtl" if lang == "ar" else "ltr"), english, count=1)
-    if '<meta name="robots"' not in s: s = s.replace("<head>", '<head><meta name="robots" content="noindex">', 1)
+    s, had = re.subn(r'<meta\s+name="robots"[^>]*>', '<meta name="robots" content="noindex">', s, count=1, flags=re.I)      # the English page may say index: this copy at another address never does
+    if not had: s = s.replace("<head>", '<head><meta name="robots" content="noindex">', 1)
     def one(m):
         url = m[2]
         if url.startswith("/feeds/") or re.search(r"\shreflang=", m[0]): return m[0]      # a language choice keeps its language

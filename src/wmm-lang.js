@@ -123,10 +123,10 @@
 
   var SKIP = "script,style,noscript,template,textarea,select,svg,code,pre,.flogo,.sites,figcaption,[hreflang],.langs,[data-wl-skip],.wl-bar";
   function start(win) {
-    var doc = win.document, L = pick(win.location, doc), dict = {}, seen = new WeakSet(), done = [], orig = false, ran = false, bar;
+    var doc = win.document, L = pick(win.location, doc), common = Object.create(null), dict = Object.create(common), title0 = null, seen = new WeakSet(), done = [], orig = false, ran = false, bar;
     if (!L) return; try { orig = localStorage.getItem("gv_orig") === "1"; } catch (e) { }
     function put(r) { r.n.nodeValue = r.a + (orig ? r.t : r.x) + r.b; }
-    function show() { doc.documentElement.classList.toggle("wl-orig", orig); done.forEach(put); if (bar) bar.lastChild.textContent = orig ? T[L].off : T[L].on; }
+    function show() { doc.documentElement.classList.toggle("wl-orig", orig); done.forEach(put); tab(); if (bar) bar.lastChild.textContent = orig ? T[L].off : T[L].on; }
     function addBar(e) {
       if (bar) return; bar = doc.createElement("p"); bar.className = "wl-bar"; bar.appendChild(doc.createTextNode(T[L].bar + " "));
       var b = doc.createElement("button"); b.type = "button"; b.addEventListener("click", function () { orig = !orig; try { localStorage.setItem("gv_orig", orig ? "1" : "0"); } catch (x) { } show(); }); bar.appendChild(b);
@@ -143,15 +143,15 @@
         seen.add(n); r = { n: n, t: t, x: r.x, how: r.how, k: k, a: /^\s/.test(n.nodeValue) ? " " : "", b: /\s$/.test(n.nodeValue) ? " " : "" }; done.push(r); put(r); if (k != null && r.how !== "part") addBar(e);
       }
     }
-    function tab() { var h = title(doc.title, L, dict); if (h) doc.title = h; }
+    function tab() { if (title0 === null) title0 = doc.title; var h = orig ? null : title(title0, L, dict); doc.title = h || title0; }      // 처음 탭 제목을 간직해 원문 보기와 번역 보기를 오갈 수 있게 한다
     function run() {
       ran = true; tab();
       scan(doc.body);
       new MutationObserver(function (l) { l.forEach(function (m) { [].forEach.call(m.addedNodes, function (n) { if (n.nodeType === 1 || n.nodeType === 3) scan(n); }); }); }).observe(doc.body, { childList: true, subtree: true });
     }
-    function get(u) { return fetch(u, { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { var m = j.m || {}; Object.keys(m).forEach(function (k) { dict[k] = m[k]; }); }).catch(function () { }); }
+    function get(u, into) { return fetch(u, { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { var m = j.m || {}; Object.keys(m).forEach(function (k) { if (typeof m[k] === "string") into[k] = m[k]; }); }).catch(function () { }); }      // 같은 글이 두 번역본에 있으면 이 쪽의 번역본이 이긴다. 도착 순서와 무관하다
     var late = new Promise(function (ok) { setTimeout(ok, 2500); });
-    var ready = Promise.all([get(BASE + L + "/_common.json"), get(BASE + L + "/" + encodeURIComponent(pack(win.location.pathname)) + ".json")]);
+    var ready = Promise.all([get(BASE + L + "/_common.json", common), get(BASE + L + "/" + encodeURIComponent(pack(win.location.pathname)) + ".json", dict)]);
     // 번역본이 늦게 오면 안내 제목을 먼저 보이고, 도착하면 번역본으로 바꾼다
     Promise.race([ready, late]).then(function () { if (doc.body) run(); else doc.addEventListener("DOMContentLoaded", run); });
     ready.then(function () { done.forEach(function (r) { var y = r.how === "wait" && render(r.t, L, dict, r.k); if (y && y.how === "tr") { r.x = y.x; r.how = "tr"; put(r); } }); if (ran) { tab(); scan(doc.body); } });      // 늦게 온 번역본은 아직 바꾸지 않은 일반 글과 탭 제목에도 쓴다

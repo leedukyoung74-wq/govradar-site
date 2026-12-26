@@ -49,6 +49,16 @@ class OneLanguage(unittest.TestCase):
         _, get = self.run_on({"es/kenya/index.html": FORWARD, "en/kenya/index.html": en, "en/about/index.html": PAGE % ("en", '<i id="fees"></i><i id="top"></i>'), "es/about/index.html": PAGE % ("es", '<i id="top"></i>')}); s = get("es/kenya/index.html")
         for want in ('"/en/kenya/" hreflang="en"', '"/en/about/#fees"', '"/es/about/#top"', '"/es/about/#made-by-script"'): self.assertIn("href=" + want, s)
 
+    def test_a_language_choice_among_the_fallback_links_keeps_english(self):
+        body = '<a href="/signals/en/" hreflang="en">English</a><a hreflang="en" href="/alerts/en/">English</a><link rel="alternate" hreflang="en" href="/signals/en/"><a href="/signals/en/">signals</a>'
+        _, get = self.run_on({"es/kenya/index.html": PAGE % ("es", body), "signals/es/index.html": PAGE % ("es", ""), "alerts/es/index.html": PAGE % ("es", "")}); s = get("es/kenya/index.html")
+        for want in ('<a href="/signals/en/" hreflang="en">', '<a hreflang="en" href="/alerts/en/">', '<link rel="alternate" hreflang="en" href="/signals/en/">', '<a href="/signals/es/">signals</a>'): self.assertIn(want, s)
+
+    def test_an_edition_made_from_the_english_page_is_never_indexed(self):
+        for robots in ('<meta name="robots" content="index,follow">', '<meta name="robots" content="index, follow, max-image-preview:large">', '<META NAME="robots" content="all">', ""):
+            en = '<!doctype html><html lang="en" dir="ltr"><head>%s<title>T</title></head><body></body></html>' % robots; _, get = self.run_on({"es/kenya/index.html": FORWARD, "en/kenya/index.html": en}); s = get("es/kenya/index.html")
+            self.assertEqual((s.lower().count('name="robots"'), s.count('<meta name="robots" content="noindex">')), (1, 1), robots); self.assertIn(robots or "<title>", get("en/kenya/index.html"))
+
     def test_forwarding_to_a_missing_page_stops_the_publish(self):
         with self.assertRaises(SystemExit): self.run_on({"es/kenya/index.html": FORWARD})
 
@@ -56,7 +66,7 @@ class OneLanguage(unittest.TestCase):
         """tests/wmm-lang.test.cjs, run here so the required check really runs it."""
         import re, subprocess
         r = subprocess.run(["node", "--test", "--test-force-exit", os.path.join(ROOT, "tests", "wmm-lang.test.cjs")], capture_output=True, text=True, timeout=120); said = r.stdout + r.stderr
-        self.assertEqual(r.returncode, 0, said[-2000:]); self.assertRegex(said, r"pass 3\b"); self.assertRegex(said, r"fail 0\b")
+        self.assertEqual(r.returncode, 0, said[-2000:]); self.assertRegex(said, r"pass 5\b"); self.assertRegex(said, r"fail 0\b")
 
     def test_publish_uses_it_after_the_pages_are_finished(self):
         s = open(os.path.join(ROOT, "tools", "publish_cf.sh"), encoding="utf-8").read(); at = [s.index(x) for x in ("tools/cf_beacon.py cf/public", "tools/one_language.py cf/public || exit 1", "tools/repair_sitemap.py")]; self.assertEqual(at, sorted(at))

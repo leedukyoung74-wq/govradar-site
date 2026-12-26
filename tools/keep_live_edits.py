@@ -9,14 +9,15 @@ directly (80 commits between 2026-12-01 and 2026-12-25). For every file this com
     live == base, still generated         nobody touched it by hand                  -> publish the new file
     live == base, no longer generated     src dropped it on purpose                  -> not copied back (publish_cf.sh stops on every deletion until a person allows it)
     live edited, new contains the edit    the correction is already in src           -> publish the new file
+    base has it, live and new do not      taken down on live, src does not make it   -> remembered, so a later publish cannot bring it back
     live edited, new lacks the edit       the correction would be lost               -> KEEP the live file and report it
     only on live                          a file added on live                       -> KEEP the live file and report it
     base and new have it, live does not   a file taken down on live                  -> LEAVE IT OUT and report it
     listed in ops/live_edits_superseded.json with this exact live content            -> src corrects it on purpose, publish the new file
 
-"Contains the edit" means one of two things. Either the new pieces stand in the new file exactly as often as on live and the old pieces are
-nowhere in either (the text next to them may have changed), or the change stands between the same neighbours as often as it was made and the old
-piece no longer stands there. When neither can be shown, the live file wins.
+"Contains the edit" is judged by place, never by counting: the change stands between the same neighbours as often as it was made and the old
+piece no longer stands there, or it stands next to one of its neighbours and the old pieces are gone from the new file. The same value somewhere
+else in the file does not count. When this cannot be shown, the live file wins.
 What is kept is remembered in ops/kept_live.json on the live branch, so the next publish still knows about it.
 Nothing is downloaded, pushed or deleted here, except files left out of the new folder.
 
@@ -30,14 +31,19 @@ START, END = "^", "$"
 
 
 def files(root):
+    """Every file under public/ and functions/. A symbolic link stops the publish: its target may lie outside the folder and must never be copied into what is published."""
     out = set()
     for top in ROOTS:
-        for d, _, fs in os.walk(os.path.join(root, top)): out |= {os.path.relpath(os.path.join(d, f), root).replace(os.sep, "/") for f in fs}
+        for d, ds, fs in os.walk(os.path.join(root, top)):
+            for n in ds + fs:
+                if os.path.islink(os.path.join(d, n)): raise SystemExit("keep_live_edits: symbolic link in %s: %s" % (root, os.path.relpath(os.path.join(d, n), root)))
+            out |= {os.path.relpath(os.path.join(d, f), root).replace(os.sep, "/") for f in fs}
     return out
 
 
 def raw(root, rel):
-    p = os.path.join(root, *rel.split("/"))
+    p = os.path.join(root, *rel.split("/")); top = os.path.realpath(root)
+    if os.path.islink(p) or os.path.commonpath([top, os.path.realpath(p)]) != top: raise SystemExit("keep_live_edits: %s leaves its folder" % rel)
     if not os.path.isfile(p): return None
     with open(p, "rb") as f: return f.read()
 
@@ -65,15 +71,25 @@ def places(seq, run):
 
 
 def contains(new, live, changes):
-    N = [START] + new + [END]; need = collections.Counter(json.dumps(c) for c in changes); a, b = collections.Counter(live), collections.Counter(new)
+    """True only when every change stands in the new file at its own place: between both neighbours, or next to one of them with the old pieces gone from the new file.
+    The same value standing somewhere else in the file is not the correction."""
+    N = [START] + new + [END]; need = collections.Counter(json.dumps(c) for c in changes); b = collections.Counter(new)
     for k, n in need.items():
-        before, old, now, after = json.loads(k)
-        if not any(a[x] or b[x] for x in old) and all(a[x] == b[x] for x in now): continue
-        if places(N, [before] + now + [after]) < n or (old and places(N, [before] + old + [after])): return False
+        before, old, now, after = json.loads(k); gone = not any(b[x] for x in old)
+        if places(N, [before] + now + [after]) >= n and not (old and places(N, [before] + old + [after])): continue
+        if now and gone and (places(N, [before] + now) >= n or places(N, now + [after]) >= n): continue      # one neighbour was rewritten in src as well
+        if not now and gone: continue                                                                      # a removed piece that is nowhere in the new file
+        return False
     return True
 
 
-def still_there(live, change): return places([START] + live + [END], [change[0]] + change[2] + [change[3]]) > 0
+def still_there(live, change):
+    """The remembered change as it stands on live now, or None when live no longer has it. Neighbours that changed are read again: the correction itself is what is protected."""
+    L = [START] + live + [END]; before, old, now, after = change
+    if places(L, [before] + now + [after]): return change
+    if not now: return change if not any(x in live for x in old) else None
+    at = [i for i in range(1, len(L) - len(now)) if L[i:i + len(now)] == now]
+    return [L[at[0] - 1], old, now, L[at[0] + len(now)]] if len(at) == 1 else None      # in several places it cannot be told apart: the live file is then compared from its base again
 
 
 def decide(bases, live_dir, new_dir, superseded=SUPERSEDED):
@@ -91,15 +107,17 @@ def decide(bases, live_dir, new_dir, superseded=SUPERSEDED):
             if n == l: count["new: src already has the edit"] += 1; continue
             kept[rel] = {"why": "added on live", "whole": hashlib.sha256(L).hexdigest()}; count["kept: added on live"] += 1; continue
         now = [] if L in B else min((edit(pieces(b, rel), l) for b in B), key=len) if B else []
-        changes = [c for c in (was or {}).get("edits", []) if still_there(l, c) and c not in now] + now
+        kept_before = [c for c in (still_there(l, c) for c in (was or {}).get("edits", [])) if c]; changes = [c for c in kept_before if c not in now] + now
         if not changes:
             count["dropped in src" if N is None else "new: not edited on live"] += 1; continue
         if N is not None and contains(n, l, changes): count["new: src already has the edit"] += 1; continue
+        if N is not None: changes = [c for c in changes if not contains(n, l, [c])]      # remember only what src still lacks: a change src took over is src's from now on
         kept[rel] = {"why": "edited on live, no longer generated" if N is None else "edited on live, src lacks the edit", "edits": changes}; count["kept: edit missing in src"] += 1
-    out = {}
-    for rel in sorted(new - live):
-        if (rel in base or old.get(rel, {}).get("why") == "taken down on live") and gone.get(rel, {}).get("live") != "absent": out[rel] = {"why": "taken down on live"}; count["left out: taken down on live"] += 1
-        else: count["new: first time"] += 1
+    out = {}; down = {r for r, x in old.items() if x.get("why") == "taken down on live"}
+    for rel in sorted((new | base | down) - live):
+        if (rel in base or rel in down) and gone.get(rel, {}).get("live") != "absent":      # stays remembered while src does not generate it, so a later publish cannot bring it back without a person's word
+            out[rel] = {"why": "taken down on live"}; count["left out: taken down on live" if rel in new else "remembered: taken down on live, not generated now"] += 1
+        elif rel in new: count["new: first time"] += 1
     return kept, out, dict(count)
 
 
@@ -109,7 +127,8 @@ def main(argv=None):
     if not a.check:
         for rel in kept:
             to = os.path.join(a.new, *rel.split("/")); os.makedirs(os.path.dirname(to), exist_ok=True); shutil.copyfile(os.path.join(a.live, *rel.split("/")), to)
-        for rel in out: os.remove(os.path.join(a.new, *rel.split("/")))
+        for rel in out:
+            if os.path.isfile(os.path.join(a.new, *rel.split("/"))): os.remove(os.path.join(a.new, *rel.split("/")))
         os.makedirs(os.path.join(a.new, "ops"), exist_ok=True)
         with open(os.path.join(a.new, MEMORY), "w", encoding="utf-8") as f: json.dump({"note": "Corrections made on live that src does not have yet. Written by tools/keep_live_edits.py.", "files": dict(kept, **out)}, f, ensure_ascii=False, indent=0, sort_keys=True)
     print("keep_live_edits", json.dumps(count, ensure_ascii=False, sort_keys=True)); rows = [("KEEP", r, kept[r]) for r in kept] + [("LEAVE OUT", r, out[r]) for r in out]; [print("  %s %s - %s" % (w, r, x["why"])) for w, r, x in rows[:60]]
