@@ -52,12 +52,13 @@ def own_edition(english, page, lang, site):
     s = re.sub(r'<html lang="en" dir="ltr"', '<html lang="%s" dir="%s"' % (lang, "rtl" if lang == "ar" else "ltr"), english, count=1)
     if '<meta name="robots"' not in s: s = s.replace("<head>", '<head><meta name="robots" content="noindex">', 1)
     def one(m):
-        url, tail = m[2], m[3]
-        if url.startswith("/feeds/"): return m[0]
+        url = m[2]
+        if url.startswith("/feeds/") or re.search(r"\shreflang=", m[0]): return m[0]      # a language choice keeps its language
         new = url.replace("/en/", "/%s/" % lang, 1) if "/en/" in url else url
-        new = re.sub(r"\?(l|lang)=en\b", r"?\1=" + lang, new)
-        return m[1] + new + tail if new != url and site.has(new.split("#")[0]) else m[0]
-    s = re.sub(r'(<a\b[^>]*?href=")([^"]*)(")', one, s)
+        new = re.sub(r"\?(l|lang)=en\b", r"?\1=" + lang, new); to, _, mark = new.partition("#")
+        if new == url or not site.has(to) or mark and not site.has(to, mark) and site.has(url.partition("#")[0], mark): return m[0]      # the place exists only on the English page. A place on neither page is made by script
+        return m[1] + new + m[3]
+    s = re.sub(r'(<a\b[^>]*?\bhref=")([^"]*)("[^>]*>)', one, s)
     s = s.replace('<span class="lcode">EN</span>', '<span class="lcode">%s</span>' % lang.upper())
     s = re.sub(r'(<option value="[^"]*" data-l="en") selected>', r"\1>", s)
     return re.sub(r'(<option value="[^"]*" data-l="%s") >' % lang, r"\1 selected>", s)
@@ -65,7 +66,7 @@ def own_edition(english, page, lang, site):
 
 def run(root, asset=ASSET):
     os.makedirs(os.path.join(root, "assets"), exist_ok=True); shutil.copyfile(asset, os.path.join(root, "assets", "wmm-lang.js"))
-    tag = '<script defer src="/assets/wmm-lang.js?v=%s"></script>\n' % hashlib.sha256(open(asset, "rb").read()).hexdigest()[:8]
+    tag = '<script defer src="/assets/wmm-lang.js?v=%s"></script>\n' % hashlib.sha256(read(asset).encode("utf-8")).hexdigest()[:8]
     site, done, english, count = Site(root), {}, {}, {"pages": 0, "links": 0, "editions": 0, "forwards": 0}
     pages = [os.path.relpath(os.path.join(d, f), root).replace(os.sep, "/") for d, _, fs in os.walk(root) for f in fs if f.endswith(".html")]
     for rel in sorted(p for p in pages if not SKIP.match(p)):

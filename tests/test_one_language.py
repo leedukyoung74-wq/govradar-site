@@ -44,6 +44,11 @@ class OneLanguage(unittest.TestCase):
         self.assertIn('data-l="es" selected>', s); self.assertNotIn('data-l="en" selected', s); self.assertIn('<span class="lcode">ES</span>', s)
         _, get = self.run_on({"ar/kenya/index.html": FORWARD, "en/kenya/index.html": en}); self.assertIn('<html lang="ar" dir="rtl">', get("ar/kenya/index.html"))
 
+    def test_a_language_choice_and_a_place_only_the_english_page_has_keep_their_link(self):
+        en = PAGE % ("en", '<a href="/en/kenya/" hreflang="en">English</a><a href="/en/about/#fees">F</a><a href="/en/about/#top">T</a><a href="/en/about/#made-by-script">S</a>')
+        _, get = self.run_on({"es/kenya/index.html": FORWARD, "en/kenya/index.html": en, "en/about/index.html": PAGE % ("en", '<i id="fees"></i><i id="top"></i>'), "es/about/index.html": PAGE % ("es", '<i id="top"></i>')}); s = get("es/kenya/index.html")
+        for want in ('"/en/kenya/" hreflang="en"', '"/en/about/#fees"', '"/es/about/#top"', '"/es/about/#made-by-script"'): self.assertIn("href=" + want, s)
+
     def test_forwarding_to_a_missing_page_stops_the_publish(self):
         with self.assertRaises(SystemExit): self.run_on({"es/kenya/index.html": FORWARD})
 

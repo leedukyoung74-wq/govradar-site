@@ -1,4 +1,8 @@
 {
+ "public/assets/wmm-lang.js": {
+  "live": "d7177de645c8aabcde23b5c0593284829b12231a7be709e370cac97353814b6b",
+  "why": "src fixes three script errors found by independent review on 2026-12-26 (empty tab title, heading outside a list, late translations)"
+ },
  "public/signals/ar/index.html": {
   "live": "64b909d371bf16a342f07b20c5b7efc1b1a902c5e22f6b06aa18f2f65d2f820a",
   "why": "forwarding page: its fallback link pointed to itself; src points to the English page again"

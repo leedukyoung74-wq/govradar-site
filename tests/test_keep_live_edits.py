@@ -50,8 +50,43 @@ class KeepLiveEdits(unittest.TestCase):
 
     def test_src_can_replace_one_exact_live_version_on_purpose(self):
         self.versions("public/a/index.html", "<p>base</p>", "<p>mistake</p>", "<p>fixed</p>"); f = os.path.join(self.d, "s.json"); a = [os.path.join(self.d, v) for v in ("base", "live", "new")]
-        json.dump({"public/a/index.html": {"live": hashlib.sha256(b"<p>mistake</p>").hexdigest()}}, open(f, "w")); self.assertEqual(K.decide(*a, superseded=f)[0], {})
+        json.dump({"public/a/index.html": {"live": hashlib.sha256(b"<p>mistake</p>").hexdigest()}}, open(f, "w")); self.assertEqual(K.decide(*a, superseded=f)[:2], ({}, {}))
         self.put("live", "public/a/index.html", "<p>edited again</p>"); self.assertIn("public/a/index.html", K.decide(*a, superseded=f)[0])
+
+    # --- independent review of e22d892 (2026-12-26 20:09): each of these lost or revived something ---
+    def publish(self):
+        """The new folder becomes both the last full publish and what is live."""
+        for v in ("base", "live"): shutil.rmtree(os.path.join(self.d, v)); shutil.copytree(os.path.join(self.d, "new"), os.path.join(self.d, v))
+
+    def test_a_page_taken_down_on_live_stays_down_until_src_is_allowed_to_bring_it_back(self):
+        for v in ("base", "new"): self.put(v, "public/withdrawn.html", "<p>x</p>")
+        self.assertEqual(self.go()["public/withdrawn.html"]["why"], "taken down on live"); self.assertFalse(os.path.exists(os.path.join(self.d, "new/public/withdrawn.html")))
+        self.publish(); self.put("new", "public/withdrawn.html", "<p>y</p>"); self.assertIn("public/withdrawn.html", self.go()); self.assertFalse(os.path.exists(os.path.join(self.d, "new/public/withdrawn.html")))
+        self.put("new", "public/withdrawn.html", "<p>y</p>"); f = os.path.join(self.d, "s.json"); json.dump({"public/withdrawn.html": {"live": "absent"}}, open(f, "w")); self.assertEqual(K.decide(*[os.path.join(self.d, v) for v in ("base", "live", "new")], superseded=f)[1], {})
+
+    def test_a_file_src_dropped_is_not_copied_back(self):
+        for v in ("base", "live"): self.put(v, "functions/obsolete.js", "old")
+        self.assertEqual(self.go(), {}); self.assertFalse(os.path.exists(os.path.join(self.d, "new/functions/obsolete.js")))
+
+    def test_two_values_swapped_on_live_are_an_edit(self):
+        s = "<h2>A</h2><p>%s</p><h2>B</h2><p>%s</p>"; self.versions("public/a.html", s % (100, 200), s % (200, 100), s % (100, 200)); self.assertIn("public/a.html", self.go()); self.assertEqual(self.get("new", "public/a.html"), s % (200, 100))
+        self.versions("public/a.html", s % (100, 200), s % (200, 100), "<p>new</p>" + s % (200, 100)); self.assertEqual(self.go(), {})
+
+    def test_the_same_edit_made_in_many_places_must_be_in_all_of_them(self):
+        s = "<li>x</li><b>%s</b><li>y</li>"; self.versions("public/a.html", s % 1 * 3, s % 2 * 3, s % 2 * 2 + s % 1); self.assertIn("public/a.html", self.go())
+
+    def test_a_file_added_on_live_is_not_replaced_later_by_a_different_one(self):
+        self.put("live", "public/extra.html", "by hand"); self.assertIn("public/extra.html", self.go()); self.publish()
+        self.put("new", "public/extra.html", "something else"); self.assertIn("public/extra.html", self.go()); self.assertEqual(self.get("new", "public/extra.html"), "by hand"); self.publish()
+        self.put("new", "public/extra.html", "by hand"); self.assertEqual(self.go(), {})
+
+    def test_an_older_correction_changed_again_on_live_follows_the_newest_one(self):
+        self.versions("public/a.js", "one\nwrong\ntwo", "one\nright\ntwo", "one\nwrong\ntwo"); self.go(); self.publish(); self.put("live", "public/a.js", "one\nbest\ntwo"); self.put("new", "public/a.js", "one\nwrong\ntwo"); self.go(); self.assertIn("best", self.get("new", "public/a.js"))
+        self.publish(); self.put("new", "public/a.js", "one\nbest\ntwo\nthree"); self.assertEqual(self.go(), {})
+
+    def test_the_second_base_only_helps_and_an_untouched_page_is_never_an_edit(self):
+        self.versions("public/a.html", "<p>forward</p>", "<p>forward</p>", "<p>own page</p>"); shutil.copytree(os.path.join(self.d, "base"), os.path.join(self.d, "lang")); open(os.path.join(self.d, "lang/public/a.html"), "w").write("<p>own page</p>")
+        b, l, n = [[os.path.join(self.d, v) for v in ("base", "lang")]] + [os.path.join(self.d, v) for v in ("live", "new")]; self.assertEqual(K.decide(b, l, n)[:2], ({}, {})); self.put("live", "public/a.html", "<p>own page</p>"); self.put("new", "public/a.html", "<p>own page 2</p>"); self.assertEqual(K.decide(b, l, n)[:2], ({}, {}))
 
     def test_a_missing_version_stops_the_publish(self):
         shutil.rmtree(os.path.join(self.d, "base"))
@@ -71,6 +106,10 @@ class Versions(unittest.TestCase):
         clone = os.path.join(d, "clone"); subprocess.run(["git", "clone", "-q", "-b", "live", "file://" + self.repo, clone], check=True); out = os.path.join(d, "out")
         r = subprocess.run(["bash", os.path.join(ROOT, "tools", "live_versions.sh"), out, clone], capture_output=True, text=True); self.assertEqual((r.returncode, r.stdout.strip()), (0, last), r.stderr)
         self.assertEqual([open(os.path.join(out, v, "public/a.txt")).read() for v in ("base", "live")], ["published", "by hand"])
+
+    def test_a_folder_with_other_files_is_never_emptied(self):
+        d = tempfile.mkdtemp(); self.addCleanup(shutil.rmtree, d, True); open(os.path.join(d, "mine.txt"), "w").write("x"); subprocess.run(["git", "init", "-q", d + "/r"], check=True); subprocess.run(["git", "-C", d + "/r", "remote", "add", "origin", "file:///none"], check=True)
+        r = subprocess.run(["bash", os.path.join(ROOT, "tools", "live_versions.sh"), d, d + "/r"], capture_output=True, text=True); self.assertNotEqual(r.returncode, 0); self.assertTrue(os.path.exists(os.path.join(d, "mine.txt"))); self.assertTrue(os.path.exists(d + "/r/.git"))
 
     def test_publish_protects_live_before_replacing_it_and_stops_if_live_moved(self):
         s = open(os.path.join(ROOT, "tools", "publish_cf.sh"), encoding="utf-8").read()

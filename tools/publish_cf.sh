@@ -54,8 +54,10 @@ python3 tools/cf_beacon.py cf/public || exit 1   # Cloudflare Web Analytics — 
 python3 tools/one_language.py cf/public || exit 1   # 고른 언어로 모든 쪽이 나오게 (live #562·#563, 대표 승인 2026-12-25). 완성된 쪽에 마지막으로 적용
 # 게시본(live)에 직접 한 수정이 전체 게시로 지워지지 않게 (2026-12-26). 마지막 전체 게시본·지금 게시본·새로 만든 판을 비교해, 원본에 없는 수정은 게시본 것을 지킨다.
 LIVE_SEEN=$(bash tools/live_versions.sh /home/claude/live_versions) || { echo "STOP: 게시본 비교 준비 실패 — live 변경 없음"; exit 1; }
-[ -f /home/claude/live_versions/base/public/assets/wmm-lang.js ] || python3 tools/one_language.py /home/claude/live_versions/base/public || exit 1
-python3 tools/keep_live_edits.py --base /home/claude/live_versions/base --live /home/claude/live_versions/live --new cf || { echo "STOP: 게시본 수정 보호 실패 — live 변경 없음"; exit 1; }
+# 언어 기능은 12-25 에 게시본에만 직접 넣었다. 그 전 게시본이면 "그대로"와 "언어 기능을 더한 것" 두 가지와 견준다
+cp -a /home/claude/live_versions/base /home/claude/live_versions/base_lang
+[ -f /home/claude/live_versions/base_lang/public/assets/wmm-lang.js ] || python3 tools/one_language.py /home/claude/live_versions/base_lang/public || exit 1
+python3 tools/keep_live_edits.py --base /home/claude/live_versions/base --base /home/claude/live_versions/base_lang --live /home/claude/live_versions/live --new cf || { echo "STOP: 게시본 수정 보호 실패 — live 변경 없음"; exit 1; }
 # P0 SEO gate (#72): 생성된 사이트맵에서 noindex·비정규 주소 제거 후 검증 (live 푸시 전)
 python3 tools/repair_sitemap.py cf/public --min-urls 1000 --max-removed 150 --write || { echo 'STOP: unsafe sitemap reconciliation. No live push.'; exit 1; }
 python3 tools/finalize_sitemap.py cf/public --min-urls 1000 || { echo 'STOP: generated sitemap verification failed. No live push.'; exit 1; }

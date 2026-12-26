@@ -55,7 +55,7 @@
     var li = e.closest("li,tr,.card"), a = e.closest("a[href]") || (li && li.querySelector("a.src[href]")), h = a ? a.getAttribute("href") : "";
     if (e.closest("#ci-al2,#at")) return e.matches("a,.hm,.hm *") ? "a" : null;
     if (e.closest("#ci-pl,#ci-vl")) return e.matches("a") ? "p" : null;
-    if (e.matches(".tt > b, .thot > b, .tpast > b, .thot a > b")) return (li.dataset && T.ko[li.dataset.pg]) ? li.dataset.pg : "";
+    if (e.matches(".tt > b, .thot > b, .tpast > b, .thot a > b")) return (li && li.dataset && T.ko[li.dataset.pg]) ? li.dataset.pg : "";
     if (e.closest("a.gl-nw")) return e.matches("b") ? "w" : null;
     if (e.matches(".tt > small")) return "o";
     if (e.closest("div.cards") && e.matches("a.card > p")) return "g";
@@ -109,7 +109,7 @@
     ar: ["{}: \u0627\u0644\u0645\u0634\u0627\u0631\u064a\u0639 \u0627\u0644\u062d\u0643\u0648\u0645\u064a\u0629 \u0648\u0627\u0644\u0645\u0646\u0627\u0642\u0635\u0627\u062a \u0648\u0627\u0644\u0645\u0633\u0627\u0639\u062f\u0627\u062a", "\u0643\u064a\u0641 \u062a\u0628\u064a\u0639 \u0644\u0644\u062d\u0643\u0648\u0645\u0629: {}"], vi: ["{}: d\u1ef1 \u00e1n ch\u00ednh ph\u1ee7, g\u00f3i th\u1ea7u v\u00e0 ODA", "C\u00e1ch b\u00e1n h\u00e0ng cho ch\u00ednh ph\u1ee7: {}"], id: ["{}: proyek pemerintah, tender, dan ODA", "Cara menjual kepada pemerintah: {}"]
   };
   function title(t, L, dict) { // 브라우저 탭 제목. 앞뒤의 GOV RADAR 는 그대로 둔다. 모르는 제목이면 null
-    var m = /^(GOV RADAR \u00b7 )?(.+?)( [|\u00b7] GOV RADAR)?$/.exec(t), q = m[2], d = dict[key(q)], n;
+    var m = /^(GOV RADAR \u00b7 )?(.+?)( [|\u00b7] GOV RADAR)?$/.exec(t || ""), q, d, n; if (!m) return null; q = m[2]; d = dict[key(q)];
     if (!d && PAGE[L]) { n = /^(.+) government projects, tenders and ODA$/.exec(q); d = n ? PAGE[L][0] : (n = /^How to sell to the Government of (.+)$/.exec(q)) ? PAGE[L][1] : null; if (d) d = named(n[1], dict, land(L)) ? d.replace("{}", named(n[1], dict, land(L))) : null; }
     return d ? (m[1] || "") + d + (m[3] || "") : null;
   }
@@ -123,7 +123,7 @@
 
   var SKIP = "script,style,noscript,template,textarea,select,svg,code,pre,.flogo,.sites,figcaption,[hreflang],.langs,[data-wl-skip],.wl-bar";
   function start(win) {
-    var doc = win.document, L = pick(win.location, doc), dict = {}, seen = new WeakSet(), done = [], orig = false, bar;
+    var doc = win.document, L = pick(win.location, doc), dict = {}, seen = new WeakSet(), done = [], orig = false, ran = false, bar;
     if (!L) return; try { orig = localStorage.getItem("gv_orig") === "1"; } catch (e) { }
     function put(r) { r.n.nodeValue = r.a + (orig ? r.t : r.x) + r.b; }
     function show() { doc.documentElement.classList.toggle("wl-orig", orig); done.forEach(put); if (bar) bar.lastChild.textContent = orig ? T[L].off : T[L].on; }
@@ -143,8 +143,9 @@
         seen.add(n); r = { n: n, t: t, x: r.x, how: r.how, k: k, a: /^\s/.test(n.nodeValue) ? " " : "", b: /\s$/.test(n.nodeValue) ? " " : "" }; done.push(r); put(r); if (k != null && r.how !== "part") addBar(e);
       }
     }
+    function tab() { var h = title(doc.title, L, dict); if (h) doc.title = h; }
     function run() {
-      var h = title(doc.title, L, dict); if (h) doc.title = h;
+      ran = true; tab();
       scan(doc.body);
       new MutationObserver(function (l) { l.forEach(function (m) { [].forEach.call(m.addedNodes, function (n) { if (n.nodeType === 1 || n.nodeType === 3) scan(n); }); }); }).observe(doc.body, { childList: true, subtree: true });
     }
@@ -153,7 +154,7 @@
     var ready = Promise.all([get(BASE + L + "/_common.json"), get(BASE + L + "/" + encodeURIComponent(pack(win.location.pathname)) + ".json")]);
     // 번역본이 늦게 오면 안내 제목을 먼저 보이고, 도착하면 번역본으로 바꾼다
     Promise.race([ready, late]).then(function () { if (doc.body) run(); else doc.addEventListener("DOMContentLoaded", run); });
-    ready.then(function () { done.forEach(function (r) { var y = r.how === "wait" && render(r.t, L, dict, r.k); if (y && y.how === "tr") { r.x = y.x; r.how = "tr"; put(r); } }); });
+    ready.then(function () { done.forEach(function (r) { var y = r.how === "wait" && render(r.t, L, dict, r.k); if (y && y.how === "tr") { r.x = y.x; r.how = "tr"; put(r); } }); if (ran) { tab(); scan(doc.body); } });      // 늦게 온 번역본은 아직 바꾸지 않은 일반 글과 탭 제목에도 쓴다
     win.WMMLang = { lang: L, list: done };
   }
   return { start: start, key: key, foreign: foreign, render: render, title: title, type: type, pick: pick, pack: pack, T: T };
