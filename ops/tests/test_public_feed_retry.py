@@ -1,4 +1,5 @@
 """Temporary trouble is retried; a real fault still fails. No network."""
+import http.client
 import io
 import pathlib
 import subprocess
@@ -38,6 +39,30 @@ class Retry(unittest.TestCase):
     def test_lasting_trouble_still_fails(self):
         result, calls, slept = self.run_with([http(503)] * 5)
         self.assertEqual((result["status"], calls, slept), ("http_error", 3, 2))
+
+    def test_cut_off_response_is_retried_then_recorded(self):
+        cut = http.client.IncompleteRead(b"partial", 100)
+        broken = Reply(GOOD)
+        broken.read = mock.Mock(side_effect=cut)
+        for trouble in (cut, broken):
+            result, calls, _ = self.run_with([trouble, Reply(GOOD)])
+            self.assertEqual((result["status"], calls), ("ok", 2))
+        result, calls, _ = self.run_with([cut] * 3)
+        self.assertEqual((result["status"], calls, result["attempts"]), ("failed", 3, 3))
+
+    def test_retry_after_is_respected(self):
+        def limited(value):
+            return urllib.error.HTTPError(SOURCE[3], 429, "x", {"Retry-After": value}, None)
+
+        for value in ("120", "Fri, 31 Dec 2100 00:00:00 GMT"):
+            result, calls, slept = self.run_with([limited(value), Reply(GOOD)])
+            self.assertEqual((result["status"], result["retry_after"], calls, slept), ("http_error", value, 1, 0))
+        for value, wait in (("30", 30), ("1", daily.RETRY_SECONDS), ("soon", daily.RETRY_SECONDS),
+                            ("Sat, 01 Jan 2000 00:00:00 GMT", daily.RETRY_SECONDS)):
+            with mock.patch.object(daily.urllib.request, "urlopen", side_effect=[limited(value), Reply(GOOD)]), \
+                    mock.patch.object(daily.time, "sleep") as slept:
+                self.assertEqual(daily.collect(SOURCE)["status"], "ok")
+            slept.assert_called_once_with(wait)
 
     def test_real_fault_is_not_retried(self):
         for reply in (http(404), http(403), Reply(b"<html></html>"), Reply(b"not xml"), Reply(b"<!DOCTYPE x><rss/>")):
