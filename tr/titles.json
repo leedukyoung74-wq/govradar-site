@@ -1,0 +1,729 @@
+{
+ "note": "Titles translated by Claude for GOV RADAR (not an official translation). Key = original title as in feeds/today.json.",
+ "updated": "2026-12-26T22:24Z",
+ "items": {
+  "CDP Integrated Capital Delivery Investment Works": {
+   "src": "en",
+   "ko": "CDP 통합 자본사업 수행 투자 공사",
+   "en": "CDP Integrated Capital Delivery Investment Works",
+   "es": "Obras de inversión de ejecución integrada de proyectos de capital CDP",
+   "fr": "Travaux d'investissement pour la réalisation intégrée de projets d'équipement CDP",
+   "ar": "أشغال استثمارية للتنفيذ المتكامل للمشاريع الرأسمالية CDP",
+   "vi": "Công trình đầu tư thực hiện tích hợp các dự án vốn CDP",
+   "id": "Pekerjaan Investasi Pelaksanaan Proyek Modal Terintegrasi CDP"
+  },
+  "Реконструкція шляхопроводу Харківського через залізничні колії на Харківському шосе за ДК 021:2015 – 45230000 – 8 Будівництво трубопроводів,": {
+   "src": "uk",
+   "ko": "하르키우 대로 철도 횡단 하르키우 고가교 재건 – ДК 021:2015 – 45230000-8 관로 건설,",
+   "en": "Reconstruction of the Kharkivskyi overpass across the railway tracks on Kharkivske Highway, under ДК 021:2015 – 45230000-8 Construction of pipelines,",
+   "es": "Reconstrucción del paso elevado Kharkivskyi sobre las vías férreas en la carretera Kharkivske, según ДК 021:2015 – 45230000-8 Construcción de tuberías,",
+   "fr": "Reconstruction du pont routier Kharkivskyi au-dessus des voies ferrées sur la route Kharkivske, selon ДК 021:2015 – 45230000-8 Construction de conduites,",
+   "ar": "إعادة بناء جسر خاركيفسكي العلوي فوق خطوط السكك الحديدية على طريق خاركيفسكي السريع، وفق ДК 021:2015 – 45230000-8 إنشاء خطوط الأنابيب،",
+   "vi": "Cải tạo xây dựng lại cầu vượt Kharkivskyi qua đường sắt trên đại lộ Kharkivske, theo ДК 021:2015 – 45230000-8 Xây dựng đường ống,",
+   "id": "Rekonstruksi jalan layang Kharkivskyi di atas rel kereta api di Jalan Raya Kharkivske, menurut ДК 021:2015 – 45230000-8 Pembangunan jaringan pipa,"
+  },
+  "Decontamination Managed Services for BTHFT & LTHT": {
+   "src": "en",
+   "ko": "BTHFT 및 LTHT 멸균·오염제거 위탁관리 서비스",
+   "en": "Decontamination Managed Services for BTHFT & LTHT",
+   "es": "Servicios gestionados de descontaminación para BTHFT y LTHT",
+   "fr": "Services gérés de décontamination pour BTHFT et LTHT",
+   "ar": "خدمات مُدارة لإزالة التلوث لصالح BTHFT وLTHT",
+   "vi": "Dịch vụ quản lý khử nhiễm cho BTHFT và LTHT",
+   "id": "Layanan Terkelola Dekontaminasi untuk BTHFT & LTHT"
+  },
+  "USS BLUE RIDGE (LCC-19) TGI 3819P24302-A01, Yokosuka Japan": {
+   "src": "en",
+   "ko": "USS BLUE RIDGE (LCC-19) TGI 3819P24302-A01, 일본 요코스카",
+   "en": "USS BLUE RIDGE (LCC-19) TGI 3819P24302-A01, Yokosuka Japan",
+   "es": "USS BLUE RIDGE (LCC-19) TGI 3819P24302-A01, Yokosuka, Japón",
+   "fr": "USS BLUE RIDGE (LCC-19) TGI 3819P24302-A01, Yokosuka, Japon",
+   "ar": "USS BLUE RIDGE (LCC-19) TGI 3819P24302-A01، يوكوسوكا، اليابان",
+   "vi": "USS BLUE RIDGE (LCC-19) TGI 3819P24302-A01, Yokosuka, Nhật Bản",
+   "id": "USS BLUE RIDGE (LCC-19) TGI 3819P24302-A01, Yokosuka, Jepang"
+  },
+  "FIRST AID KITS -  REPLENISHMENT SERVICES - 3 LOCATIONS": {
+   "src": "en",
+   "ko": "구급상자 – 보충 서비스 – 3개소",
+   "en": "FIRST AID KITS -  REPLENISHMENT SERVICES - 3 LOCATIONS",
+   "es": "BOTIQUINES DE PRIMEROS AUXILIOS - SERVICIOS DE REPOSICIÓN - 3 UBICACIONES",
+   "fr": "TROUSSES DE PREMIERS SECOURS - SERVICES DE RÉAPPROVISIONNEMENT - 3 SITES",
+   "ar": "حقائب الإسعافات الأولية - خدمات إعادة التزويد - 3 مواقع",
+   "vi": "BỘ SƠ CỨU - DỊCH VỤ BỔ SUNG VẬT TƯ - 3 ĐỊA ĐIỂM",
+   "id": "KOTAK P3K - LAYANAN PENGISIAN ULANG - 3 LOKASI"
+  },
+  "16--PISTON,HYDRAULIC BRAKE": {
+   "src": "en",
+   "ko": "16--유압 브레이크 피스톤",
+   "en": "16--PISTON,HYDRAULIC BRAKE",
+   "es": "16--PISTÓN, FRENO HIDRÁULICO",
+   "fr": "16--PISTON, FREIN HYDRAULIQUE",
+   "ar": "16--مكبس، فرامل هيدروليكية",
+   "vi": "16--PISTON, PHANH THỦY LỰC",
+   "id": "16--PISTON, REM HIDRAULIK"
+  },
+  "Комплекс робіт (виготовлення проєктної документації, проходження експертизи та виконання будівельних робіт) по об’єкту: «Нове будівництво сп": {
+   "src": "uk",
+   "ko": "일괄 공사(설계도서 작성, 전문 심사 통과 및 건설공사 수행) – 사업명: «신축 …",
+   "en": "Package of works (preparation of design documentation, expert review and execution of construction works) for the project: “New construction of …",
+   "es": "Conjunto de trabajos (elaboración de la documentación de diseño, revisión pericial y ejecución de las obras) del proyecto: «Nueva construcción de …",
+   "fr": "Ensemble de travaux (élaboration du dossier de conception, passage de l'expertise et exécution des travaux de construction) pour le projet : « Construction neuve de …",
+   "ar": "مجموعة أعمال (إعداد وثائق التصميم واجتياز المراجعة الفنية وتنفيذ أعمال البناء) لمشروع: «إنشاء جديد …",
+   "vi": "Gói công việc (lập hồ sơ thiết kế, thẩm định và thi công xây dựng) cho công trình: «Xây dựng mới …",
+   "id": "Paket pekerjaan (penyusunan dokumen desain, penilaian ahli, dan pelaksanaan konstruksi) untuk proyek: «Pembangunan baru …"
+  },
+  "ДК 021:2015 – 33150000-6 – Апаратура для радіотерапії, механотерапії, електротерапії та фізичної терапії (Система для брахітерапії)": {
+   "src": "uk",
+   "ko": "ДК 021:2015 – 33150000-6 – 방사선치료·기계치료·전기치료·물리치료 기기 (근접방사선치료 시스템)",
+   "en": "ДК 021:2015 – 33150000-6 – Radiotherapy, mechanotherapy, electrotherapy and physical therapy devices (Brachytherapy system)",
+   "es": "ДК 021:2015 – 33150000-6 – Aparatos de radioterapia, mecanoterapia, electroterapia y fisioterapia (Sistema de braquiterapia)",
+   "fr": "ДК 021:2015 – 33150000-6 – Appareils de radiothérapie, mécanothérapie, électrothérapie et physiothérapie (Système de curiethérapie)",
+   "ar": "ДК 021:2015 – 33150000-6 – أجهزة العلاج الإشعاعي والميكانيكي والكهربائي والطبيعي (نظام المعالجة الإشعاعية الموضعية)",
+   "vi": "ДК 021:2015 – 33150000-6 – Thiết bị xạ trị, cơ học trị liệu, điện trị liệu và vật lý trị liệu (Hệ thống xạ trị áp sát)",
+   "id": "ДК 021:2015 – 33150000-6 – Peralatan radioterapi, mekanoterapi, elektroterapi, dan terapi fisik (Sistem brakiterapi)"
+  },
+  "NETBACKUP MAINTENANCE RENEWAL": {
+   "src": "en",
+   "ko": "NETBACKUP 유지보수 갱신",
+   "en": "NETBACKUP MAINTENANCE RENEWAL",
+   "es": "RENOVACIÓN DEL MANTENIMIENTO DE NETBACKUP",
+   "fr": "RENOUVELLEMENT DE LA MAINTENANCE NETBACKUP",
+   "ar": "تجديد صيانة NETBACKUP",
+   "vi": "GIA HẠN BẢO TRÌ NETBACKUP",
+   "id": "PEMBARUAN PEMELIHARAAN NETBACKUP"
+  },
+  "Diagnostic and Capital Equipment and Related Accessories and Services": {
+   "ko": "진단 및 자본 장비, 관련 부속품·서비스",
+   "en": "Diagnostic and Capital Equipment and Related Accessories and Services",
+   "es": "Equipos de diagnóstico y de capital, accesorios y servicios relacionados",
+   "fr": "Équipements de diagnostic et d'investissement, accessoires et services connexes",
+   "ar": "معدات التشخيص والمعدات الرأسمالية والملحقات والخدمات ذات الصلة",
+   "vi": "Thiết bị chẩn đoán và thiết bị vốn, phụ kiện và dịch vụ liên quan",
+   "id": "Peralatan diagnostik dan peralatan modal serta aksesori dan layanan terkait",
+   "src": "en"
+  },
+  "Gas supply mains construction work – Servicii de proiectare (PT + DE + Asistență Tehnică din partea proiectantului) și Execuție lucrări pent": {
+   "ko": "가스 공급 본관 건설 공사 – 설계 용역(PT + DE + 설계자 기술 지원) 및 공사 시행(원문 잘림)",
+   "en": "Gas supply mains construction work – Design services (PT + DE + Technical assistance from the designer) and execution of works for",
+   "es": "Obras de construcción de redes de suministro de gas – Servicios de diseño (PT + DE + asistencia técnica del proyectista) y ejecución de obras para",
+   "fr": "Travaux de construction de conduites principales de gaz – Services de conception (PT + DE + assistance technique du concepteur) et exécution de travaux pour",
+   "ar": "أعمال إنشاء خطوط إمداد الغاز الرئيسية – خدمات التصميم (PT + DE + المساعدة الفنية من المصمم) وتنفيذ الأعمال لـ",
+   "vi": "Thi công đường ống cấp khí chính – Dịch vụ thiết kế (PT + DE + hỗ trợ kỹ thuật của đơn vị thiết kế) và thi công công trình cho",
+   "id": "Pekerjaan konstruksi pipa utama pasokan gas – Jasa perancangan (PT + DE + bantuan teknis dari perancang) dan pelaksanaan pekerjaan untuk",
+   "src": "ro"
+  },
+  "M2728-02 - Decent Homes Programme  - Electrical Rewires": {
+   "ko": "M2728-02 - 적정 주거 프로그램(Decent Homes) - 전기 배선 교체",
+   "en": "M2728-02 - Decent Homes Programme  - Electrical Rewires",
+   "es": "M2728-02 - Programa Decent Homes - Recableado eléctrico",
+   "fr": "M2728-02 - Programme Decent Homes - Recâblage électrique",
+   "ar": "M2728-02 - برنامج المساكن اللائقة (Decent Homes) - إعادة التمديدات الكهربائية",
+   "vi": "M2728-02 - Chương trình Nhà ở đạt chuẩn (Decent Homes) - Thay mới hệ thống dây điện",
+   "id": "M2728-02 - Program Decent Homes - Penggantian instalasi kabel listrik",
+   "src": "en"
+  },
+  "MTS Fatigue System Service Agreement": {
+   "ko": "MTS 피로 시험 시스템 서비스 계약",
+   "en": "MTS Fatigue System Service Agreement",
+   "es": "Contrato de servicio del sistema de fatiga MTS",
+   "fr": "Contrat de service du système d'essai de fatigue MTS",
+   "ar": "اتفاقية خدمة نظام اختبار الإجهاد MTS",
+   "vi": "Hợp đồng dịch vụ hệ thống thử mỏi MTS",
+   "id": "Perjanjian layanan sistem uji kelelahan MTS",
+   "src": "en"
+  },
+  "NHS LPP Patient Transport Services Framework (LPP/2025/001)": {
+   "ko": "NHS LPP 환자 이송 서비스 기본협약 (LPP/2025/001)",
+   "en": "NHS LPP Patient Transport Services Framework (LPP/2025/001)",
+   "es": "Acuerdo marco de servicios de transporte de pacientes NHS LPP (LPP/2025/001)",
+   "fr": "Accord-cadre de services de transport de patients NHS LPP (LPP/2025/001)",
+   "ar": "اتفاقية إطارية لخدمات نقل المرضى NHS LPP (LPP/2025/001)",
+   "vi": "Thỏa thuận khung dịch vụ vận chuyển bệnh nhân NHS LPP (LPP/2025/001)",
+   "id": "Perjanjian kerangka layanan transportasi pasien NHS LPP (LPP/2025/001)",
+   "src": "en"
+  },
+  "6505--Ramipril Capsules RFP": {
+   "ko": "6505--라미프릴 캡슐 제안요청(RFP)",
+   "en": "6505--Ramipril Capsules RFP",
+   "es": "6505--Cápsulas de ramipril, solicitud de propuestas (RFP)",
+   "fr": "6505--Gélules de ramipril, demande de propositions (RFP)",
+   "ar": "6505--كبسولات راميبريل، طلب تقديم عروض (RFP)",
+   "vi": "6505--Viên nang Ramipril, hồ sơ mời đề xuất (RFP)",
+   "id": "6505--Kapsul Ramipril, permintaan proposal (RFP)",
+   "src": "en"
+  },
+  "Cleaning and sanitation services in urban or rural areas, and related services – Servicii de curățenie și igienizare în mediu urban, rural ș": {
+   "ko": "도시·농촌 지역 청소 및 위생 서비스와 관련 서비스 – 도시·농촌 환경 청소 및 위생 서비스(원문 잘림)",
+   "en": "Cleaning and sanitation services in urban or rural areas, and related services – Cleaning and sanitation services in urban, rural environments and",
+   "es": "Servicios de limpieza y saneamiento en zonas urbanas o rurales y servicios conexos – Servicios de limpieza e higienización en entorno urbano, rural y",
+   "fr": "Services de nettoyage et d'assainissement en zones urbaines ou rurales et services connexes – Services de nettoyage et d'hygiénisation en milieu urbain, rural et",
+   "ar": "خدمات التنظيف والتعقيم في المناطق الحضرية أو الريفية والخدمات ذات الصلة – خدمات التنظيف والتعقيم في البيئة الحضرية والريفية و",
+   "vi": "Dịch vụ vệ sinh và làm sạch tại khu vực đô thị hoặc nông thôn và các dịch vụ liên quan – Dịch vụ vệ sinh và khử khuẩn trong môi trường đô thị, nông thôn và",
+   "id": "Jasa kebersihan dan sanitasi di wilayah perkotaan atau perdesaan serta jasa terkait – Jasa kebersihan dan sanitasi di lingkungan perkotaan, perdesaan dan",
+   "src": "ro"
+  },
+  "Updating of Post Secondary Curriculum": {
+   "ko": "중등 후 교육과정 개정",
+   "en": "Updating of Post Secondary Curriculum",
+   "es": "Actualización del plan de estudios postsecundario",
+   "fr": "Mise à jour du programme d'études postsecondaires",
+   "ar": "تحديث مناهج التعليم ما بعد الثانوي",
+   "vi": "Cập nhật chương trình đào tạo sau trung học",
+   "id": "Pembaruan kurikulum pendidikan pascasekolah menengah",
+   "src": "en"
+  },
+  "66--MoticEasyScan Pro 24 Scanner Brand Name or Equal": {
+   "ko": "66--MoticEasyScan Pro 24 스캐너 (지정 브랜드 또는 동등품)",
+   "en": "66--MoticEasyScan Pro 24 Scanner Brand Name or Equal",
+   "es": "66--Escáner MoticEasyScan Pro 24, marca especificada o equivalente",
+   "fr": "66--Scanner MoticEasyScan Pro 24, marque spécifiée ou équivalent",
+   "ar": "66--ماسح MoticEasyScan Pro 24، العلامة التجارية المحددة أو ما يعادلها",
+   "vi": "66--Máy quét MoticEasyScan Pro 24, đúng nhãn hiệu hoặc tương đương",
+   "id": "66--Pemindai MoticEasyScan Pro 24, merek tertentu atau setara",
+   "src": "en"
+  },
+  "PSNS IMF Bremerton WA Forklift Lease IDIQ": {
+   "ko": "PSNS IMF 브레머턴(WA) 지게차 임차 IDIQ 계약",
+   "en": "PSNS IMF Bremerton WA Forklift Lease IDIQ",
+   "es": "PSNS IMF Bremerton WA, arrendamiento de carretillas elevadoras IDIQ",
+   "fr": "PSNS IMF Bremerton WA, location de chariots élévateurs IDIQ",
+   "ar": "PSNS IMF بريميرتون WA، استئجار رافعات شوكية بعقد IDIQ",
+   "vi": "PSNS IMF Bremerton WA, thuê xe nâng hàng theo hợp đồng IDIQ",
+   "id": "PSNS IMF Bremerton WA, sewa forklift kontrak IDIQ",
+   "src": "en"
+  },
+  "Carriageway resurfacing works – D5 Oprava AB km 61,15 až 67,33 / vpravo /km 61,00 až 58.51 / vlevo, MÚK 50, MÚK 62, MÚK 67, Oprava mostů D5-": {
+   "ko": "차도 재포장 공사 – D5 아스팔트 보수 km 61,15~67,33(우측) / km 61,00~58.51(좌측), MÚK 50, MÚK 62, MÚK 67, D5 교량 보수-",
+   "en": "Carriageway resurfacing works – D5 asphalt repair km 61.15 to 67.33 / right / km 61.00 to 58.51 / left, MÚK 50, MÚK 62, MÚK 67, D5 bridge repair-",
+   "es": "Obras de repavimentación de calzada – D5 reparación de asfalto km 61,15 a 67,33 / derecha / km 61,00 a 58,51 / izquierda, MÚK 50, MÚK 62, MÚK 67, reparación de puentes D5-",
+   "fr": "Travaux de réfection de chaussée – D5 réparation d'enrobé km 61,15 à 67,33 / droite / km 61,00 à 58,51 / gauche, MÚK 50, MÚK 62, MÚK 67, réparation des ponts D5-",
+   "ar": "أعمال إعادة رصف الطريق – D5 إصلاح الأسفلت كم 61.15 إلى 67.33 / يمين / كم 61.00 إلى 58.51 / يسار، MÚK 50، MÚK 62، MÚK 67، إصلاح جسور D5-",
+   "vi": "Thi công thảm lại mặt đường – D5 sửa chữa bê tông nhựa km 61,15 đến 67,33 / bên phải / km 61,00 đến 58,51 / bên trái, MÚK 50, MÚK 62, MÚK 67, sửa chữa cầu D5-",
+   "id": "Pekerjaan pelapisan ulang jalur jalan – D5 perbaikan aspal km 61,15 s.d. 67,33 / kanan / km 61,00 s.d. 58,51 / kiri, MÚK 50, MÚK 62, MÚK 67, perbaikan jembatan D5-",
+   "src": "cs",
+   "cs": "Carriageway resurfacing works – D5 Oprava AB km 61,15 až 67,33 / vpravo /km 61,00 až 58.51 / vlevo, MÚK 50, MÚK 62, MÚK 67, Oprava mostů D5-"
+  },
+  "Експлуатаційне утримання автомобільних доріг загального користування місцевого значення та штучних споруд на них у частині Чернігівського ра": {
+   "ko": "지방 공공도로 및 부속 구조물의 운영 유지관리 – 체르니히우 지역 일부(원문 일부 잘림)",
+   "en": "Operational maintenance of local public roads and engineering structures on them in part of the Chernihiv ra",
+   "es": "Mantenimiento operativo de carreteras públicas locales y sus estructuras en parte del ra de Chernígov",
+   "fr": "Entretien courant des routes publiques locales et de leurs ouvrages d'art dans une partie du ra de Tchernihiv",
+   "ar": "الصيانة التشغيلية للطرق العامة المحلية والمنشآت الهندسية عليها في جزء من ra تشيرنيهيف",
+   "vi": "Duy tu vận hành đường bộ công cộng địa phương và công trình nhân tạo trên đó tại một phần ra Chernihiv",
+   "id": "Pemeliharaan operasional jalan umum lokal dan bangunan pelengkapnya di sebagian ra Chernihiv",
+   "src": "uk",
+   "uk": "Експлуатаційне утримання автомобільних доріг загального користування місцевого значення та штучних споруд на них у частині Чернігівського ра"
+  },
+  "Framework Arrangement for the supply of Utilities, gas, electricity, renewable attributes and eligible water retail/wastewater to the Educat": {
+   "ko": "교육 부문 대상 유틸리티·가스·전력·재생에너지 속성 및 적격 수도 소매/하수 공급 기본협약(원문 잘림)",
+   "en": "Framework Arrangement for the supply of Utilities, gas, electricity, renewable attributes and eligible water retail/wastewater to the Educat",
+   "es": "Acuerdo marco para el suministro de servicios públicos, gas, electricidad, atributos renovables y agua minorista/aguas residuales elegibles al sector educat",
+   "fr": "Accord-cadre pour la fourniture de services publics, gaz, électricité, attributs renouvelables et eau au détail/eaux usées éligibles au secteur de l'éducat",
+   "ar": "ترتيب إطاري لتوريد المرافق والغاز والكهرباء والسمات المتجددة وتجزئة المياه/الصرف الصحي المؤهلة إلى قطاع التعلي",
+   "vi": "Thỏa thuận khung cung cấp tiện ích, khí đốt, điện, thuộc tính năng lượng tái tạo và nước bán lẻ/nước thải đủ điều kiện cho ngành giáo",
+   "id": "Perjanjian kerangka untuk pasokan utilitas, gas, listrik, atribut terbarukan, serta air ritel/air limbah yang memenuhi syarat bagi sektor pendidi",
+   "src": "en"
+  },
+  "CA18870 - WHC - Hemel Hempstead - Plot A including landscaping works": {
+   "ko": "CA18870 - WHC - 헤멜헴스테드 - 플롯 A(조경 공사 포함)",
+   "en": "CA18870 - WHC - Hemel Hempstead - Plot A including landscaping works",
+   "es": "CA18870 - WHC - Hemel Hempstead - Parcela A, incluidas obras de paisajismo",
+   "fr": "CA18870 - WHC - Hemel Hempstead - Parcelle A, y compris travaux paysagers",
+   "ar": "CA18870 - WHC - Hemel Hempstead - القطعة A شاملة أعمال تنسيق الحدائق",
+   "vi": "CA18870 - WHC - Hemel Hempstead - Lô đất A bao gồm công tác cảnh quan",
+   "id": "CA18870 - WHC - Hemel Hempstead - Kavling A termasuk pekerjaan lanskap",
+   "src": "en"
+  },
+  "TEST SET,ELECTRONIC": {
+   "ko": "전자식 시험 세트",
+   "en": "TEST SET,ELECTRONIC",
+   "es": "Equipo de prueba electrónico",
+   "fr": "Ensemble de test électronique",
+   "ar": "جهاز اختبار إلكتروني",
+   "vi": "Bộ thiết bị thử nghiệm điện tử",
+   "id": "Perangkat uji elektronik",
+   "src": "en"
+  },
+  "Construction work – Byggnation av avloppsreningsverk i Lindesberg kommun i partnering": {
+   "ko": "건설 공사 – 린데스베리 코뮌 하수처리장 건설(파트너링 방식)",
+   "en": "Construction work – Construction of a wastewater treatment plant in Lindesberg Municipality under partnering",
+   "es": "Obras de construcción – Construcción de una depuradora de aguas residuales en el municipio de Lindesberg en régimen de partnering",
+   "fr": "Travaux de construction – Construction d'une station d'épuration dans la commune de Lindesberg en partenariat",
+   "ar": "أعمال إنشاء – بناء محطة معالجة مياه الصرف الصحي في بلدية ليندسبيري بنظام الشراكة",
+   "vi": "Công trình xây dựng – Xây dựng nhà máy xử lý nước thải tại đô thị Lindesberg theo hình thức hợp tác (partnering)",
+   "id": "Pekerjaan konstruksi – Pembangunan instalasi pengolahan air limbah di Kotamadya Lindesberg dengan skema kemitraan",
+   "src": "sv",
+   "sv": "Construction work – Byggnation av avloppsreningsverk i Lindesberg kommun i partnering"
+  },
+  "RECRUTEMENT D'UN CABINET DE SURVEILLANCE DES TRAVAUX DE PROTECTION DE LA STEP BUTERERE ET TRAVAUX DE RESTAURATION DE LA RIVIERE GASENYI ( 2 ": {
+   "ko": "부테레레 하수처리장 보호 공사 및 가세니 강 복원 공사 감리업체 선정 ( 2 ",
+   "en": "Recruitment of a firm to supervise the protection works for the Buterere WWTP and the restoration works on the Gasenyi River ( 2 ",
+   "es": "Contratación de una empresa de supervisión de las obras de protección de la EDAR de Buterere y de restauración del río Gasenyi ( 2 ",
+   "fr": "RECRUTEMENT D'UN CABINET DE SURVEILLANCE DES TRAVAUX DE PROTECTION DE LA STEP BUTERERE ET TRAVAUX DE RESTAURATION DE LA RIVIERE GASENYI ( 2 ",
+   "ar": "توظيف مكتب للإشراف على أعمال حماية محطة معالجة مياه الصرف في بوتيريري وأعمال إعادة تأهيل نهر غاسيني ( 2 ",
+   "vi": "Tuyển chọn đơn vị giám sát thi công bảo vệ trạm xử lý nước thải Buterere và phục hồi sông Gasenyi ( 2 ",
+   "id": "Rekrutmen konsultan pengawas pekerjaan perlindungan IPAL Buterere dan pekerjaan restorasi Sungai Gasenyi ( 2 ",
+   "src": "fr"
+  },
+  "RECRUTEMENT D'UN CABINET DE SURVEILLANCE DES TRAVAUX DE RESTAURATION DES BASSINS VERSANTS AMONT NTAHANGWA ET GASENYI ( 2 lots)": {
+   "ko": "은타항와·가세니 상류 유역 복원 공사 감리업체 선정 (2개 분할)",
+   "en": "Recruitment of a firm to supervise the restoration works of the upstream Ntahangwa and Gasenyi watersheds (2 lots)",
+   "es": "Contratación de una empresa de supervisión de las obras de restauración de las cuencas altas de Ntahangwa y Gasenyi (2 lotes)",
+   "fr": "RECRUTEMENT D'UN CABINET DE SURVEILLANCE DES TRAVAUX DE RESTAURATION DES BASSINS VERSANTS AMONT NTAHANGWA ET GASENYI ( 2 lots)",
+   "ar": "توظيف مكتب للإشراف على أعمال إعادة تأهيل أحواض التصريف العليا لنتاهانغوا وغاسيني (حصتان)",
+   "vi": "Tuyển chọn đơn vị giám sát thi công phục hồi lưu vực thượng nguồn Ntahangwa và Gasenyi (2 gói)",
+   "id": "Rekrutmen konsultan pengawas pekerjaan restorasi daerah aliran sungai hulu Ntahangwa dan Gasenyi (2 lot)",
+   "src": "fr"
+  },
+  "47--HOSE ASSEMBLY,NONMETAL": {
+   "ko": "47--비금속 호스 어셈블리",
+   "en": "47--HOSE ASSEMBLY,NONMETAL",
+   "es": "47--Conjunto de manguera no metálica",
+   "fr": "47--Flexible assemblé non métallique",
+   "ar": "47--مجموعة خرطوم غير معدني",
+   "vi": "47--Cụm ống mềm phi kim loại",
+   "id": "47--Rakitan selang non-logam",
+   "src": "en"
+  },
+  "65--ELECTROSURGICAL APPARA": {
+   "ko": "65--전기수술 장비(원문 잘림)",
+   "en": "65--ELECTROSURGICAL APPARA",
+   "es": "65--Apara electroquirúrgico",
+   "fr": "65--Appare électrochirurgical",
+   "ar": "65--جهاز جراحة كهربائية (مقتطع)",
+   "vi": "65--Thiết bị phẫu thuật điện (bị cắt)",
+   "id": "65--Apara elektrobedah",
+   "src": "en"
+  },
+  "Acoustic Testing for the IM-272A/WDQ Air Particle Detector and isolation valves": {
+   "ko": "IM-272A/WDQ 공기 입자 검출기 및 차단 밸브 음향 시험",
+   "en": "Acoustic Testing for the IM-272A/WDQ Air Particle Detector and isolation valves",
+   "es": "Pruebas acústicas del detector de partículas en aire IM-272A/WDQ y válvulas de aislamiento",
+   "fr": "Essais acoustiques du détecteur de particules dans l'air IM-272A/WDQ et des vannes d'isolement",
+   "ar": "اختبار صوتي لكاشف جسيمات الهواء IM-272A/WDQ وصمامات العزل",
+   "vi": "Thử nghiệm âm học cho máy dò hạt không khí IM-272A/WDQ và van cách ly",
+   "id": "Pengujian akustik untuk detektor partikel udara IM-272A/WDQ dan katup isolasi",
+   "src": "en"
+  },
+  "65--SANITIZER,HAND": {
+   "ko": "65--손 소독제",
+   "en": "65--SANITIZER,HAND",
+   "es": "65--Desinfectante de manos",
+   "fr": "65--Désinfectant pour les mains",
+   "ar": "65--معقم اليدين",
+   "vi": "65--Dung dịch sát khuẩn tay",
+   "id": "65--Pembersih tangan (hand sanitizer)",
+   "src": "en"
+  },
+  "Infusion Pumps, Syringe Pumps, Ambulatory Pumps, Administration Sets, Subcutaneous Infusion Sets, Gravity Administration Sets and Associated": {
+   "ko": "수액 펌프, 시린지 펌프, 휴대용 펌프, 투여 세트, 피하 주입 세트, 중력식 투여 세트 및 관련",
+   "en": "Infusion Pumps, Syringe Pumps, Ambulatory Pumps, Administration Sets, Subcutaneous Infusion Sets, Gravity Administration Sets and Associated",
+   "es": "Bombas de infusión, bombas de jeringa, bombas ambulatorias, sets de administración, sets de infusión subcutánea, sets de administración por gravedad y asociados",
+   "fr": "Pompes à perfusion, pousse-seringues, pompes ambulatoires, sets d’administration, sets de perfusion sous-cutanée, sets d’administration par gravité et associés",
+   "ar": "مضخات تسريب، مضخات محاقن، مضخات متنقلة، مجموعات إعطاء، مجموعات تسريب تحت الجلد، مجموعات إعطاء بالجاذبية وما يرتبط بها",
+   "vi": "Bơm truyền dịch, bơm tiêm điện, bơm di động, bộ dây truyền, bộ truyền dưới da, bộ truyền trọng lực và các vật tư liên quan",
+   "id": "Pompa infus, pompa suntik, pompa ambulatori, set pemberian, set infus subkutan, set pemberian gravitasi dan terkait",
+   "src": "en"
+  },
+  "Goldeye Camera": {
+   "ko": "Goldeye 카메라",
+   "en": "Goldeye Camera",
+   "es": "Cámara Goldeye",
+   "fr": "Caméra Goldeye",
+   "ar": "كاميرا Goldeye",
+   "vi": "Camera Goldeye",
+   "id": "Kamera Goldeye",
+   "src": "en"
+  },
+  "Дизельне паливо (дизельне паливо ЄВРО-5)": {
+   "ko": "경유 (유로-5 경유)",
+   "en": "Diesel fuel (EURO-5 diesel fuel)",
+   "es": "Gasóleo (gasóleo EURO-5)",
+   "fr": "Gazole (gazole EURO-5)",
+   "ar": "وقود الديزل (ديزل يورو-5)",
+   "vi": "Nhiên liệu diesel (diesel EURO-5)",
+   "id": "Bahan bakar solar (solar EURO-5)",
+   "src": "uk"
+  },
+  "Public road transport services – Delegarea gestiunii serviciului public de transport judeţean de persoane prin curse regulate, în aria terit": {
+   "ko": "공공 도로 운송 서비스 – 정기 노선 방식의 주(州) 여객 공공운송 서비스 운영 위탁, 관할 구역 내",
+   "en": "Public road transport services – Delegation of management of the county public passenger transport service by regular routes, in the terri…",
+   "es": "Servicios de transporte público por carretera – Delegación de la gestión del servicio público de transporte provincial de personas mediante líneas regulares, en el área terri…",
+   "fr": "Services de transport public routier – Délégation de la gestion du service public de transport départemental de personnes par lignes régulières, dans l’aire terri…",
+   "ar": "خدمات النقل العام على الطرق – تفويض إدارة خدمة النقل العام للركاب على مستوى المقاطعة عبر خطوط منتظمة، في النطاق الإقلي…",
+   "vi": "Dịch vụ vận tải công cộng đường bộ – Ủy quyền quản lý dịch vụ vận tải hành khách công cộng cấp hạt bằng tuyến cố định, trong khu vực lãnh…",
+   "id": "Layanan angkutan umum jalan – Pendelegasian pengelolaan layanan angkutan penumpang umum tingkat county melalui trayek reguler, di wilayah terri…",
+   "src": "ro"
+  },
+  "Electricity – Elenergi": {
+   "ko": "전력 – 전력",
+   "en": "Electricity – Electrical energy",
+   "es": "Electricidad – Energía eléctrica",
+   "fr": "Électricité – Énergie électrique",
+   "ar": "الكهرباء – الطاقة الكهربائية",
+   "vi": "Điện – Năng lượng điện",
+   "id": "Listrik – Energi listrik",
+   "src": "sv"
+  },
+  "Cleaning and sanitation services – Städtjänster till skola och förskola, område 1:1, 1:2, 1:3, 1:7 och 1:8": {
+   "ko": "청소 및 위생 서비스 – 학교 및 유치원 청소 서비스, 구역 1:1, 1:2, 1:3, 1:7 및 1:8",
+   "en": "Cleaning and sanitation services – Cleaning services for school and preschool, area 1:1, 1:2, 1:3, 1:7 and 1:8",
+   "es": "Servicios de limpieza e higiene – Servicios de limpieza para escuela y preescolar, área 1:1, 1:2, 1:3, 1:7 y 1:8",
+   "fr": "Services de nettoyage et d’hygiène – Services de nettoyage pour école et école maternelle, zone 1:1, 1:2, 1:3, 1:7 et 1:8",
+   "ar": "خدمات التنظيف والتعقيم – خدمات تنظيف للمدارس ورياض الأطفال، المنطقة 1:1، 1:2، 1:3، 1:7 و1:8",
+   "vi": "Dịch vụ vệ sinh và khử khuẩn – Dịch vụ vệ sinh cho trường học và mầm non, khu vực 1:1, 1:2, 1:3, 1:7 và 1:8",
+   "id": "Layanan kebersihan dan sanitasi – Layanan kebersihan untuk sekolah dan prasekolah, area 1:1, 1:2, 1:3, 1:7 dan 1:8",
+   "src": "sv"
+  },
+  "Нове будівництво ветеранського простору у місті Нетішин Нетішинської територіальної громади Шепетівського району Хмельницької області (проєк": {
+   "ko": "흐멜니츠키주 셰페티우카 지구 네티신 지역공동체 네티신시 참전용사 공간 신축 (프로젝…",
+   "en": "New construction of a veterans' space in the city of Netishyn, Netishyn territorial community, Shepetivka district, Khmelnytskyi region (proje…",
+   "es": "Nueva construcción de un espacio para veteranos en la ciudad de Netishyn, comunidad territorial de Netishyn, distrito de Shepetivka, región de Jmelnitski (proye…",
+   "fr": "Construction neuve d’un espace pour vétérans dans la ville de Netichyn, communauté territoriale de Netichyn, district de Chepetivka, oblast de Khmelnytskyï (proje…",
+   "ar": "إنشاء جديد لفضاء للمحاربين القدامى في مدينة نيتيشين، المجتمع الإقليمي لنيتيشين، مقاطعة شيبيتيفكا، منطقة خميلنيتسكي (مشرو…",
+   "vi": "Xây mới không gian cựu chiến binh tại thành phố Netishyn, cộng đồng lãnh thổ Netishyn, huyện Shepetivka, tỉnh Khmelnytskyi (dự á…",
+   "id": "Pembangunan baru ruang veteran di kota Netishyn, komunitas teritorial Netishyn, distrik Shepetivka, oblast Khmelnytskyi (proye…",
+   "src": "uk"
+  },
+  "53--COVER,ACCESS": {
+   "ko": "53--덮개, 점검구용",
+   "en": "53--COVER,ACCESS",
+   "es": "53--TAPA, DE ACCESO",
+   "fr": "53--COUVERCLE, D’ACCÈS",
+   "ar": "53--غطاء، فتحة وصول",
+   "vi": "53--NẮP, CỬA KIỂM TRA",
+   "id": "53--PENUTUP, AKSES",
+   "src": "en"
+  },
+  "20--SCUTTLE,MARINE": {
+   "ko": "20--소형 해치(스커틀), 선박용",
+   "en": "20--SCUTTLE,MARINE",
+   "es": "20--ESCOTILLÓN, NAVAL",
+   "fr": "20--ÉCOUTILLON, MARINE",
+   "ar": "20--كوة، بحرية",
+   "vi": "20--CỬA SẬP NHỎ, HÀNG HẢI",
+   "id": "20--PALKA KECIL, KELAUTAN",
+   "src": "en"
+  },
+  "73--DISHWASHING MACHINE,CO": {
+   "ko": "73--식기세척기, CO",
+   "en": "73--DISHWASHING MACHINE,CO",
+   "es": "73--LAVAVAJILLAS, CO",
+   "fr": "73--LAVE-VAISSELLE, CO",
+   "ar": "73--غسالة صحون، CO",
+   "vi": "73--MÁY RỬA BÁT, CO",
+   "id": "73--MESIN PENCUCI PIRING, CO",
+   "src": "en"
+  },
+  "Електрична енергія": {
+   "ko": "전력(전기 에너지)",
+   "en": "Electricity",
+   "es": "Energía eléctrica",
+   "fr": "Énergie électrique",
+   "ar": "الطاقة الكهربائية",
+   "vi": "Điện năng",
+   "id": "Energi listrik",
+   "src": "uk"
+  },
+  "Social services – Contratación, sujeta a regulación armonizada de la reserva y ocupación de 222 plazas en el servicio de atención residencia": {
+   "ko": "사회 서비스 – 거주 돌봄 서비스 222개 정원 확보·이용 계약(EU 조화 규정 적용)",
+   "en": "Social services – Contract, subject to harmonised regulation, for the reservation and occupancy of 222 places in the residential care service",
+   "es": "Social services – Contratación, sujeta a regulación armonizada de la reserva y ocupación de 222 plazas en el servicio de atención residencia",
+   "fr": "Services sociaux – Marché, soumis à la réglementation harmonisée, pour la réservation et l'occupation de 222 places dans le service d'accueil résidentiel",
+   "ar": "الخدمات الاجتماعية – تعاقد خاضع للتنظيم المنسق لحجز وشغل 222 مكانًا في خدمة الرعاية السكنية",
+   "vi": "Dịch vụ xã hội – Hợp đồng (theo quy định hài hòa) đặt chỗ và sử dụng 222 chỗ trong dịch vụ chăm sóc nội trú",
+   "id": "Layanan sosial – Kontrak (tunduk pada regulasi terharmonisasi) untuk pemesanan dan penempatan 222 tempat di layanan perawatan residensial",
+   "src": "es"
+  },
+  "The Latymer School - Cleaning Services": {
+   "ko": "The Latymer School - 청소 용역",
+   "en": "The Latymer School - Cleaning Services",
+   "es": "The Latymer School - Servicios de limpieza",
+   "fr": "The Latymer School - Services de nettoyage",
+   "ar": "The Latymer School - خدمات التنظيف",
+   "vi": "The Latymer School - Dịch vụ vệ sinh",
+   "id": "The Latymer School - Layanan kebersihan",
+   "src": "en"
+  },
+  "59--CABLE ASSEMBLY,SPECIAL": {
+   "ko": "59--특수 케이블 어셈블리",
+   "en": "59--CABLE ASSEMBLY,SPECIAL",
+   "es": "59--Conjunto de cable, especial",
+   "fr": "59--Assemblage de câble, spécial",
+   "ar": "59--مجموعة كابلات، خاصة",
+   "vi": "59--Cụm cáp, loại đặc biệt",
+   "id": "59--Rakitan kabel, khusus",
+   "src": "en"
+  },
+  "Нафта і дистиляти ": {
+   "ko": "석유 및 증류유",
+   "en": "Petroleum and distillates",
+   "es": "Petróleo y destilados",
+   "fr": "Pétrole et distillats",
+   "ar": "النفط والمقطرات",
+   "vi": "Dầu mỏ và sản phẩm chưng cất",
+   "id": "Minyak bumi dan distilat",
+   "src": "uk"
+  },
+  "Thanet District Council Decarbonisation Retrofit Scheme Build": {
+   "ko": "Thanet District Council 탈탄소 개보수(리트로핏) 사업 시공",
+   "en": "Thanet District Council Decarbonisation Retrofit Scheme Build",
+   "es": "Thanet District Council – Obras del programa de rehabilitación para descarbonización",
+   "fr": "Thanet District Council – Travaux du programme de rénovation pour la décarbonation",
+   "ar": "Thanet District Council – تنفيذ مشروع التعديل لإزالة الكربون",
+   "vi": "Thanet District Council – Thi công chương trình cải tạo giảm phát thải carbon",
+   "id": "Thanet District Council – Pembangunan skema retrofit dekarbonisasi",
+   "src": "en"
+  },
+  "Project Vehicle": {
+   "ko": "사업용 차량",
+   "en": "Project Vehicle",
+   "es": "Vehículo para proyecto",
+   "fr": "Véhicule de projet",
+   "ar": "مركبة المشروع",
+   "vi": "Phương tiện cho dự án",
+   "id": "Kendaraan proyek",
+   "src": "en"
+  },
+  "30--GEAR,SPUR": {
+   "ko": "30--평기어(스퍼 기어)",
+   "en": "30--GEAR,SPUR",
+   "es": "30--Engranaje recto",
+   "fr": "30--Engrenage droit",
+   "ar": "30--ترس مستقيم",
+   "vi": "30--Bánh răng thẳng",
+   "id": "30--Roda gigi lurus",
+   "src": "en"
+  },
+  "61--MOTOR,DIRECT CURRENT": {
+   "ko": "61--직류 모터",
+   "en": "61--MOTOR,DIRECT CURRENT",
+   "es": "61--Motor de corriente continua",
+   "fr": "61--Moteur à courant continu",
+   "ar": "61--محرك تيار مستمر",
+   "vi": "61--Động cơ điện một chiều",
+   "id": "61--Motor arus searah",
+   "src": "en"
+  },
+  "USS MILIUS (DDG 69) 6J1 SIA Bundle# 1, Yokosuka Japan": {
+   "ko": "USS MILIUS (DDG 69) 6J1 SIA 묶음 #1, 일본 요코스카",
+   "en": "USS MILIUS (DDG 69) 6J1 SIA Bundle# 1, Yokosuka Japan",
+   "es": "USS MILIUS (DDG 69) 6J1 SIA Paquete n.º 1, Yokosuka (Japón)",
+   "fr": "USS MILIUS (DDG 69) 6J1 SIA Lot groupé n° 1, Yokosuka (Japon)",
+   "ar": "USS MILIUS (DDG 69) 6J1 SIA الحزمة رقم 1، يوكوسوكا، اليابان",
+   "vi": "USS MILIUS (DDG 69) 6J1 SIA Gói số 1, Yokosuka, Nhật Bản",
+   "id": "USS MILIUS (DDG 69) 6J1 SIA Paket #1, Yokosuka, Jepang",
+   "src": "en"
+  },
+  "Building materials – Building materials": {
+   "ko": "건축 자재 – 건축 자재",
+   "en": "Building materials – Building materials",
+   "es": "Materiales de construcción – Materiales de construcción",
+   "fr": "Matériaux de construction – Matériaux de construction",
+   "ar": "مواد البناء – مواد البناء",
+   "vi": "Vật liệu xây dựng – Vật liệu xây dựng",
+   "id": "Bahan bangunan – Bahan bangunan",
+   "src": "en"
+  },
+  "Stone for construction – FRACTIONAL AGGREGATES-second time": {
+   "ko": "건설용 석재 – 입도별 골재(재공고)",
+   "en": "Stone for construction – FRACTIONAL AGGREGATES-second time",
+   "es": "Piedra para construcción – Áridos fraccionados (segunda convocatoria)",
+   "fr": "Pierre de construction – Granulats fractionnés (deuxième appel)",
+   "ar": "حجر للبناء – ركام مُجزّأ (المرة الثانية)",
+   "vi": "Đá xây dựng – Cốt liệu phân cấp (lần thứ hai)",
+   "id": "Batu untuk konstruksi – Agregat fraksional (kedua kali)",
+   "src": "en"
+  },
+  "Послуги з перевезення пошти автомобільним транспортом": {
+   "src": "uk",
+   "ko": "자동차 우편 운송 서비스",
+   "en": "Mail transport services by road vehicle",
+   "es": "Servicios de transporte de correo por carretera",
+   "fr": "Services de transport de courrier par route",
+   "ar": "خدمات نقل البريد بالمركبات البرية",
+   "vi": "Dịch vụ vận chuyển bưu phẩm bằng ô tô",
+   "id": "Jasa pengangkutan pos dengan kendaraan bermotor"
+  },
+  "Автомобільний тягач сідловий": {
+   "src": "uk",
+   "ko": "세미트레일러 견인차(트랙터)",
+   "en": "Semi-trailer tractor truck",
+   "es": "Tractocamión para semirremolque",
+   "fr": "Tracteur routier pour semi-remorque",
+   "ar": "شاحنة جرّ لنصف مقطورة",
+   "vi": "Xe đầu kéo sơ mi rơ moóc",
+   "id": "Truk traktor semi-trailer"
+  },
+  "Напівпричіп-цистерна для перевезення світлих нафтопродуктів": {
+   "src": "uk",
+   "ko": "경질유 제품 운송용 세미트레일러 탱크",
+   "en": "Semi-trailer tanker for transporting light petroleum products",
+   "es": "Semirremolque cisterna para transporte de productos petrolíferos ligeros",
+   "fr": "Semi-remorque citerne pour le transport de produits pétroliers légers",
+   "ar": "نصف مقطورة صهريج لنقل المنتجات النفطية الخفيفة",
+   "vi": "Sơ mi rơ moóc bồn chở sản phẩm dầu mỏ nhẹ",
+   "id": "Semi-trailer tangki untuk pengangkutan produk minyak ringan"
+  },
+  "Контейнери-рефрижератори ": {
+   "src": "uk",
+   "ko": "냉동 컨테이너",
+   "en": "Refrigerated containers",
+   "es": "Contenedores frigoríficos",
+   "fr": "Conteneurs frigorifiques",
+   "ar": "حاويات مبردة",
+   "vi": "Container lạnh",
+   "id": "Kontainer berpendingin"
+  },
+  "Лічильники електроенергії (Інвестиційна програма АТ «ВІННИЦЯОБЛЕНЕРГО» 2027 р. розділ 2 п. 2.1.4.1; п. 2.1.4.2; п. 2.1.4.3)\n": {
+   "src": "uk",
+   "ko": "전력량계 (JSC «VINNYTSIAOBLENERGO» 2027년 투자 프로그램 제2장 2.1.4.1항; 2.1.4.2항; 2.1.4.3항)",
+   "en": "Electricity meters (Investment programme of JSC «VINNYTSIAOBLENERGO» 2027, section 2, items 2.1.4.1; 2.1.4.2; 2.1.4.3)",
+   "es": "Contadores de electricidad (Programa de inversión de JSC «VINNYTSIAOBLENERGO» 2027, sección 2, puntos 2.1.4.1; 2.1.4.2; 2.1.4.3)",
+   "fr": "Compteurs d'électricité (Programme d'investissement de JSC «VINNYTSIAOBLENERGO» 2027, section 2, points 2.1.4.1 ; 2.1.4.2 ; 2.1.4.3)",
+   "ar": "عدادات الكهرباء (البرنامج الاستثماري لشركة «VINNYTSIAOBLENERGO» المساهمة لعام 2027، القسم 2، البنود 2.1.4.1؛ 2.1.4.2؛ 2.1.4.3)",
+   "vi": "Công tơ điện (Chương trình đầu tư năm 2027 của JSC «VINNYTSIAOBLENERGO», mục 2, điểm 2.1.4.1; 2.1.4.2; 2.1.4.3)",
+   "id": "Meteran listrik (Program investasi JSC «VINNYTSIAOBLENERGO» 2027, bagian 2, butir 2.1.4.1; 2.1.4.2; 2.1.4.3)"
+  },
+  "Mechanical shovels, excavators and shovel loaders, and mining machinery – Backhoe loader (CPV 43260000-3) within the framework of the Interr": {
+   "src": "en",
+   "ko": "기계식 셔블, 굴착기, 셔블 로더 및 광산 기계 – 백호 로더 (CPV 43260000-3) … 의 틀 내에서",
+   "en": "Mechanical shovels, excavators and shovel loaders, and mining machinery – Backhoe loader (CPV 43260000-3) within the framework of the Interr",
+   "es": "Palas mecánicas, excavadoras y palas cargadoras, y maquinaria minera – Retroexcavadora cargadora (CPV 43260000-3) en el marco del …",
+   "fr": "Pelles mécaniques, excavatrices et chargeuses, et machines minières – Chargeuse-pelleteuse (CPV 43260000-3) dans le cadre du …",
+   "ar": "مجارف آلية وحفارات ولوادر مجرفية وآلات تعدين – لودر حفار (CPV 43260000-3) في إطار …",
+   "vi": "Xẻng cơ khí, máy đào và máy xúc lật, và máy khai khoáng – Máy xúc đào liên hợp (CPV 43260000-3) trong khuôn khổ …",
+   "id": "Sekop mekanis, ekskavator dan pemuat sekop, serta mesin pertambangan – Backhoe loader (CPV 43260000-3) dalam kerangka …"
+  },
+  "TIE ROD": {
+   "src": "en",
+   "ko": "타이로드",
+   "en": "TIE ROD",
+   "es": "Barra de acoplamiento",
+   "fr": "Biellette de direction",
+   "ar": "ذراع التوجيه (Tie rod)",
+   "vi": "Thanh giằng lái (tie rod)",
+   "id": "Tie rod (batang kemudi)"
+  },
+  "FCI TALLAHASSEE - Q2 FY27 NATIONAL MENU - CEREAL": {
+   "src": "en",
+   "ko": "FCI 탤러해시 - FY27 2분기 국가 표준 메뉴 - 시리얼",
+   "en": "FCI TALLAHASSEE - Q2 FY27 NATIONAL MENU - CEREAL",
+   "es": "FCI TALLAHASSEE - Menú nacional T2 FY27 - Cereales",
+   "fr": "FCI TALLAHASSEE - Menu national T2 FY27 - Céréales",
+   "ar": "FCI TALLAHASSEE - القائمة الوطنية للربع الثاني من السنة المالية 2027 - حبوب الإفطار",
+   "vi": "FCI TALLAHASSEE - Thực đơn quốc gia Q2 FY27 - Ngũ cốc",
+   "id": "FCI TALLAHASSEE - Menu nasional K2 FY27 - Sereal"
+  },
+  "Multi-purpose sports facilities construction work – EMPREITADA CONSTRUÇÃO DO PAVILHÃO DESPORTIVO DE CAMPO DE OURIQUE E REQUALIFICAÇÃO DE ESP": {
+   "src": "pt",
+   "ko": "다목적 체육시설 건설 공사 – Campo de Ourique 체육관 건설 및 ESP… 재정비 공사",
+   "en": "Multi-purpose sports facilities construction work – Contract for construction of the Campo de Ourique sports pavilion and requalification of ESP…",
+   "es": "Obras de construcción de instalaciones deportivas polivalentes – Obra de construcción del pabellón deportivo de Campo de Ourique y recalificación de ESP…",
+   "fr": "Travaux de construction d'installations sportives polyvalentes – Marché de construction du pavillon sportif de Campo de Ourique et requalification d'ESP…",
+   "ar": "أعمال إنشاء مرافق رياضية متعددة الأغراض – مقاولة إنشاء الصالة الرياضية في Campo de Ourique وإعادة تأهيل ESP…",
+   "vi": "Công trình xây dựng cơ sở thể thao đa năng – Gói thầu xây dựng nhà thi đấu Campo de Ourique và cải tạo ESP…",
+   "id": "Pekerjaan konstruksi fasilitas olahraga serbaguna – Kontrak pembangunan gedung olahraga Campo de Ourique dan revitalisasi ESP…"
+  },
+  "Лісозаготівельні послуги Овруцьке надлісництво, в тому числі:  Лот №1 (Лісозаготівельні послуги); Лот №2 (Лісозаготівельні послуги);  Лот №3": {
+   "src": "uk",
+   "ko": "벌목 서비스 – 오브루치 산림관리소, 포함: 분할 1(벌목 서비스); 분할 2(벌목 서비스); 분할 3",
+   "en": "Logging services, Ovruch Forestry, including: Lot No. 1 (Logging services); Lot No. 2 (Logging services); Lot No. 3",
+   "es": "Servicios de explotación forestal, Silvicultura de Ovruch, incluidos: Lote n.º 1 (Servicios de explotación forestal); Lote n.º 2 (Servicios de explotación forestal); Lote n.º 3",
+   "fr": "Services d'exploitation forestière, Sylviculture d'Ovruch, dont : Lot n° 1 (Services d'exploitation forestière) ; Lot n° 2 (Services d'exploitation forestière) ; Lot n° 3",
+   "ar": "خدمات قطع الأشجار، مديرية غابات Ovruch، بما في ذلك: الحصة رقم 1 (خدمات قطع الأشجار)؛ الحصة رقم 2 (خدمات قطع الأشجار)؛ الحصة رقم 3",
+   "vi": "Dịch vụ khai thác gỗ, Lâm trường Ovruch, bao gồm: Lô số 1 (Dịch vụ khai thác gỗ); Lô số 2 (Dịch vụ khai thác gỗ); Lô số 3",
+   "id": "Jasa penebangan kayu, Kehutanan Ovruch, termasuk: Lot No. 1 (Jasa penebangan kayu); Lot No. 2 (Jasa penebangan kayu); Lot No. 3"
+  },
+  "Xenium Analyzer Service Plan - Basic - SN# XETG00503": {
+   "src": "en",
+   "ko": "Xenium Analyzer 서비스 플랜 - 베이직 - SN# XETG00503",
+   "en": "Xenium Analyzer Service Plan - Basic - SN# XETG00503",
+   "es": "Plan de servicio Xenium Analyzer - Básico - SN# XETG00503",
+   "fr": "Plan de service Xenium Analyzer - Basique - SN# XETG00503",
+   "ar": "خطة خدمة جهاز Xenium Analyzer - الأساسية - SN# XETG00503",
+   "vi": "Gói dịch vụ Xenium Analyzer - Cơ bản - SN# XETG00503",
+   "id": "Paket layanan Xenium Analyzer - Dasar - SN# XETG00503"
+  },
+  "Motorway construction works – D0 510 Satalice - Běchovice, zkapacitnění": {
+   "src": "cs",
+   "ko": "고속도로 건설 공사 – D0 510 Satalice - Běchovice 구간 용량 확장",
+   "en": "Motorway construction works – D0 510 Satalice - Běchovice, capacity expansion",
+   "es": "Obras de construcción de autopista – D0 510 Satalice - Běchovice, ampliación de capacidad",
+   "fr": "Travaux de construction d'autoroute – D0 510 Satalice - Běchovice, augmentation de capacité",
+   "ar": "أعمال إنشاء الطريق السريع – D0 510 Satalice - Běchovice، زيادة السعة",
+   "vi": "Thi công đường cao tốc – D0 510 Satalice - Běchovice, mở rộng năng lực thông hành",
+   "id": "Pekerjaan konstruksi jalan tol – D0 510 Satalice - Běchovice, peningkatan kapasitas"
+  },
+  "Primary Care Support Services: GP Patient Medical Records": {
+   "src": "en",
+   "ko": "1차 의료 지원 서비스: 일반의(GP) 환자 의료 기록",
+   "en": "Primary Care Support Services: GP Patient Medical Records",
+   "es": "Servicios de apoyo a la atención primaria: historias clínicas de pacientes de medicina general (GP)",
+   "fr": "Services de soutien aux soins primaires : dossiers médicaux des patients de médecine générale (GP)",
+   "ar": "خدمات دعم الرعاية الأولية: السجلات الطبية لمرضى الممارسين العامين (GP)",
+   "vi": "Dịch vụ hỗ trợ chăm sóc ban đầu: hồ sơ y tế bệnh nhân của bác sĩ đa khoa (GP)",
+   "id": "Layanan Dukungan Layanan Primer: Rekam Medis Pasien Dokter Umum (GP)"
+  },
+  "NHCH Medi-Products MD5040V Uninterruptible Power Supply (UPS)": {
+   "src": "en",
+   "ko": "NHCH Medi-Products MD5040V 무정전 전원 장치(UPS)",
+   "en": "NHCH Medi-Products MD5040V Uninterruptible Power Supply (UPS)",
+   "es": "NHCH Medi-Products MD5040V sistema de alimentación ininterrumpida (UPS)",
+   "fr": "NHCH Medi-Products MD5040V alimentation sans interruption (UPS)",
+   "ar": "NHCH Medi-Products MD5040V مزوّد طاقة غير منقطعة (UPS)",
+   "vi": "NHCH Medi-Products MD5040V bộ nguồn lưu điện (UPS)",
+   "id": "NHCH Medi-Products MD5040V catu daya tak terputus (UPS)"
+  },
+  "Public road transport services – Διακήρυξη Ανοικτού Δημόσιου Διαγωνισμού για την ανάθεση του αποκλειστικού δικαιώματος εκτέλεσης δημόσιων τα": {
+   "src": "el",
+   "ko": "공공 도로 운송 서비스 – 공공 …(제목 잘림) 수행 독점권 부여를 위한 공개경쟁입찰 공고",
+   "en": "Public road transport services – Notice of open public tender for the award of the exclusive right to perform public …",
+   "es": "Servicios de transporte público por carretera – Anuncio de licitación pública abierta para la adjudicación del derecho exclusivo de ejecución de … públicos",
+   "fr": "Services de transport public routier – Avis d'appel d'offres public ouvert pour l'attribution du droit exclusif d'exécution de … publics",
+   "ar": "خدمات النقل العام بالطرق – إعلان مناقصة عامة مفتوحة لمنح الحق الحصري لتنفيذ … العامة",
+   "vi": "Dịch vụ vận tải công cộng đường bộ – Thông báo đấu thầu công khai rộng rãi để trao quyền độc quyền thực hiện … công cộng",
+   "id": "Layanan angkutan umum jalan – Pengumuman tender publik terbuka untuk pemberian hak eksklusif pelaksanaan … umum"
+  },
+  "ДК 021:2015 код 79110000-8 Послуги з юридичного консультування та юридичного представництва (Послуги з юридичного консультування та юридично": {
+   "src": "uk",
+   "ko": "DK 021:2015 코드 79110000-8 법률 자문 및 법률 대리 서비스 (법률 자문 및 법률 …",
+   "en": "DK 021:2015 code 79110000-8 Legal advisory and legal representation services (Legal advisory and legal …",
+   "es": "DK 021:2015 código 79110000-8 Servicios de asesoramiento jurídico y representación legal (Servicios de asesoramiento jurídico y …",
+   "fr": "DK 021:2015 code 79110000-8 Services de conseil juridique et de représentation juridique (Services de conseil juridique et …",
+   "ar": "DK 021:2015 الرمز 79110000-8 خدمات الاستشارات القانونية والتمثيل القانوني (خدمات الاستشارات القانونية و…",
+   "vi": "DK 021:2015 mã 79110000-8 Dịch vụ tư vấn pháp lý và đại diện pháp lý (Dịch vụ tư vấn pháp lý và …",
+   "id": "DK 021:2015 kode 79110000-8 Layanan konsultasi hukum dan perwakilan hukum (Layanan konsultasi hukum dan …"
+  },
+  "PROPELLER INSPECTION": {
+   "src": "en",
+   "ko": "프로펠러 검사",
+   "en": "PROPELLER INSPECTION",
+   "es": "Inspección de hélices",
+   "fr": "Inspection d'hélices",
+   "ar": "فحص المراوح",
+   "vi": "Kiểm tra cánh quạt",
+   "id": "Inspeksi baling-baling"
+  },
+  "Consultancy Service for Internal Audit": {
+   "src": "en",
+   "ko": "내부 감사 컨설팅 용역",
+   "en": "Consultancy Service for Internal Audit",
+   "es": "Servicio de consultoría para auditoría interna",
+   "fr": "Service de conseil pour l'audit interne",
+   "ar": "خدمة استشارية للتدقيق الداخلي",
+   "vi": "Dịch vụ tư vấn kiểm toán nội bộ",
+   "id": "Jasa konsultansi untuk audit internal"
+  },
+  "Recrutement d'un cabinet pour réaliser une étude technique (APS, APD, DAO et PEO) et supperviser les travaux d'aménagement des aires irrigué": {
+   "src": "fr",
+   "ko": "기술 연구(APS, APD, DAO, PEO) 수행 및 관개 구역 정비 공사 감리를 위한 컨설팅 업체 선정",
+   "en": "Recruitment of a firm to carry out a technical study (APS, APD, DAO and PEO) and supervise development works for irrigated areas",
+   "es": "Contratación de una firma para realizar un estudio técnico (APS, APD, DAO y PEO) y supervisar las obras de acondicionamiento de las áreas irrigadas",
+   "fr": "Recrutement d'un cabinet pour réaliser une étude technique (APS, APD, DAO et PEO) et supperviser les travaux d'aménagement des aires irrigué",
+   "ar": "التعاقد مع مكتب لإنجاز دراسة فنية (APS وAPD وDAO وPEO) والإشراف على أعمال تهيئة المساحات المروية",
+   "vi": "Tuyển chọn đơn vị tư vấn thực hiện nghiên cứu kỹ thuật (APS, APD, DAO và PEO) và giám sát thi công cải tạo các khu tưới",
+   "id": "Perekrutan konsultan untuk melakukan studi teknis (APS, APD, DAO, dan PEO) dan mengawasi pekerjaan penataan area irigasi"
+  }
+ }
+}

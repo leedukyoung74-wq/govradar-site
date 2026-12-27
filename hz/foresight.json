@@ -1,0 +1,48 @@
+{
+ "v": 1,
+ "records": [],
+ "updates": [],
+ "latest_ko": [],
+ "latest_en": [],
+ "scenarios": {
+  "kp": {
+   "now_ko": "북한, 11/4 동해상 다수 미사일 발사(한 달 새 네 번째, 국방부)·10/31 확산탄 탄두 전술탄도미사일 시험. 미 태평양사령부 평가는 '즉각적 위협 아님'.",
+   "now_en": "DPRK fired multiple missiles into the East Sea on 4 Nov (fourth launch in a month, MND) and tested a cluster-warhead tactical missile on 31 Oct; US Pacific Command: no immediate threat.",
+   "v": "ok",
+   "src": [
+    {
+     "t": "The Star (Seoul MND)",
+     "u": "https://www.thestar.com.my/news/world/2026/11/04/north-korea-fires-multiple-missiles-in-fourth-weapons-launch-in-a-month-seoul-says"
+    },
+    {
+     "t": "Stars and Stripes",
+     "u": "https://www.stripes.com/theaters/asia_pacific/2026-11-05/north-korea-missile-technology-diplomacy-23369224.html"
+    }
+   ],
+   "date": "2026-11-29"
+  },
+  "mideast": {
+   "now_ko": "미국의 2차 해상 봉쇄(7/14~) 지속: 11/26 봉쇄 돌파 시도 상선 무력화, 불응 6척·회항 158척(CENTCOM). 11/28 후티–사우디 공방, 11/26 쿠웨이트 무인기 공격 2명 사망. 국회, 청해부대 파견 2027년 말까지 연장 의결.",
+   "now_en": "The second US naval blockade (since 14 Jul) continues: on 26 Nov a ship trying to break it was disabled; 6 non-compliant ships disabled and 158 turned back (CENTCOM). Houthi–Saudi strikes on 28 Nov; a drone attack in Kuwait killed 2 on 26 Nov. Korea's National Assembly extended the Cheonghae unit to end-2027.",
+   "v": "ok",
+   "src": [
+    {
+     "t": "CBS News live updates (CENTCOM)",
+     "u": "https://www.cbsnews.com/live-updates/iran-war-trump-us-threats-diplomacy-strait-of-hormuz/"
+    },
+    {
+     "t": "연합뉴스",
+     "u": "https://www.yna.co.kr/view/AKR20261129008300009"
+    },
+    {
+     "t": "한겨레",
+     "u": "https://www.hani.co.kr/arti/politics/politics_general/1289334.html"
+    }
+   ],
+   "date": "2026-11-29"
+  }
+ },
+ "updated": "2026-11-29T16:15+09:00",
+ "asof_ko": "2026년 11월 29일",
+ "asof_en": "29 November 2026"
+}

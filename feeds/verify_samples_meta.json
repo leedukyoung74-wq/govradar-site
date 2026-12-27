@@ -1,0 +1,14 @@
+{
+ "schema": "wmm.sample_check.v1",
+ "checked": "2026-12-27T10:30Z",
+ "run_id": "52094636065",
+ "feed_updated": "2026-12-27T10:26Z",
+ "feed_sha256": "a373e9bd670c79aa2e80c1a1f78b543996e9e2c84141b4ede3aadf62492aa979",
+ "samples_sha256": "16eb98e5aaf067a33bd43ef48697d16a6fc53ac6b185317e969efad8b7866ded",
+ "checked_count": 22,
+ "pass": 14,
+ "fail": 1,
+ "unknown": 7,
+ "result": "FAIL",
+ "scope": "SAMPLE_ONLY_NOT_ALL_NOTICES_OR_OPEN_STATUS"
+}

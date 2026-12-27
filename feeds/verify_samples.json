@@ -1,0 +1,634 @@
+[
+ {
+  "record_unavailable": false,
+  "source": "World Bank",
+  "sid": "OP00485162",
+  "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00485162",
+  "url_status": 200,
+  "title_ok": true,
+  "deadline_ok": true,
+  "buyer_ok": true,
+  "site_title": "Consultancy Service for Internal Audit",
+  "official_title": "Consultancy Service for Internal Audit",
+  "site_deadline": "2026-12-27",
+  "official_deadline": "2026-12-27",
+  "official_lookups": [
+   {
+    "url": "https://search.worldbank.org/api/v2/procnotices?format=json&qterm=OP00485162&rows=20&os=0",
+    "status": 200,
+    "type": "text/plain"
+   }
+  ],
+  "official_status": "ACTIVE",
+  "official_status_raw": "Published",
+  "official_deadline_at": "2026-12-27",
+  "site_deadline_at": "2026-12-27T17:15",
+  "link": "ok",
+  "record": "match",
+  "verdict": "PASS"
+ },
+ {
+  "record_unavailable": false,
+  "source": "World Bank",
+  "sid": "OP00484906",
+  "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00484906",
+  "url_status": 200,
+  "title_ok": true,
+  "deadline_ok": true,
+  "buyer_ok": true,
+  "site_title": "Acquisition des mobiliers scolaires pour l’équipement des salles de classe de la",
+  "official_title": "Acquisition des mobiliers scolaires pour l’équipement des salles de classe de la",
+  "site_deadline": "2026-12-30",
+  "official_deadline": "2026-12-30",
+  "official_lookups": [
+   {
+    "url": "https://search.worldbank.org/api/v2/procnotices?format=json&qterm=OP00484906&rows=20&os=0",
+    "status": 200,
+    "type": "text/plain"
+   }
+  ],
+  "official_status": "ACTIVE",
+  "official_status_raw": "Published",
+  "official_deadline_at": "2026-12-30",
+  "site_deadline_at": "2026-12-30T10:00",
+  "link": "ok",
+  "record": "match",
+  "verdict": "PASS"
+ },
+ {
+  "record_unavailable": false,
+  "source": "World Bank",
+  "sid": "OP00488039",
+  "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00488039",
+  "url_status": 200,
+  "title_ok": true,
+  "deadline_ok": true,
+  "buyer_ok": true,
+  "site_title": "aquisição de 372 unidades de caixas d’água para Unidades de Conservação do Amazo",
+  "official_title": "aquisição de 372 unidades de caixas d’água para Unidades de Conservação do Amazo",
+  "site_deadline": "2027-01-08",
+  "official_deadline": "2027-01-08",
+  "official_lookups": [
+   {
+    "url": "https://search.worldbank.org/api/v2/procnotices?format=json&qterm=OP00488039&rows=20&os=0",
+    "status": 200,
+    "type": "text/plain"
+   }
+  ],
+  "official_status": "ACTIVE",
+  "official_status_raw": "Published",
+  "official_deadline_at": "2027-01-08",
+  "site_deadline_at": "2027-01-08T18:00",
+  "link": "ok",
+  "record": "match",
+  "verdict": "PASS"
+ },
+ {
+  "record_unavailable": false,
+  "source": "World Bank",
+  "sid": "OP00485464",
+  "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00485464",
+  "url_status": 200,
+  "title_ok": true,
+  "deadline_ok": true,
+  "buyer_ok": true,
+  "site_title": "Procurement of Safety Materials and hand tools for Debre Markos, Motta, Finotese",
+  "official_title": "Procurement of Safety Materials and hand tools  for Debre Markos, Motta, Finotes",
+  "site_deadline": "2027-01-11",
+  "official_deadline": "2027-01-11",
+  "official_lookups": [
+   {
+    "url": "https://search.worldbank.org/api/v2/procnotices?format=json&qterm=OP00485464&rows=20&os=0",
+    "status": 200,
+    "type": "text/plain"
+   }
+  ],
+  "official_status": "ACTIVE",
+  "official_status_raw": "Published",
+  "official_deadline_at": "2027-01-11",
+  "site_deadline_at": "2027-01-11T05:00",
+  "link": "ok",
+  "record": "match",
+  "verdict": "PASS"
+ },
+ {
+  "record_unavailable": false,
+  "source": "World Bank",
+  "sid": "OP00487571",
+  "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00487571",
+  "url_status": 200,
+  "title_ok": true,
+  "deadline_ok": true,
+  "buyer_ok": true,
+  "site_title": "Purchase of Computers for 36 Sub Division OSC in 15 Districts",
+  "official_title": "Purchase of Computers for 36 Sub Division OSC in 15 Districts",
+  "site_deadline": "2027-01-18",
+  "official_deadline": "2027-01-18",
+  "official_lookups": [
+   {
+    "url": "https://search.worldbank.org/api/v2/procnotices?format=json&qterm=OP00487571&rows=20&os=0",
+    "status": 200,
+    "type": "text/plain"
+   }
+  ],
+  "official_status": "ACTIVE",
+  "official_status_raw": "Published",
+  "official_deadline_at": "2027-01-18",
+  "site_deadline_at": "2027-01-18T16:00",
+  "link": "ok",
+  "record": "match",
+  "verdict": "PASS"
+ },
+ {
+  "record_unavailable": false,
+  "source": "World Bank",
+  "sid": "OP00484857",
+  "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00484857",
+  "url_status": 200,
+  "title_ok": true,
+  "deadline_ok": true,
+  "buyer_ok": true,
+  "site_title": "FOURNITURE DE 110.000 TRAVERSES EN BETON MONOBLOC",
+  "official_title": "FOURNITURE DE 110.000 TRAVERSES EN BETON MONOBLOC",
+  "site_deadline": "2027-01-25",
+  "official_deadline": "2027-01-25",
+  "official_lookups": [
+   {
+    "url": "https://search.worldbank.org/api/v2/procnotices?format=json&qterm=OP00484857&rows=20&os=0",
+    "status": 200,
+    "type": "text/plain"
+   }
+  ],
+  "official_status": "ACTIVE",
+  "official_status_raw": "Published",
+  "official_deadline_at": "2027-01-25",
+  "site_deadline_at": "2027-01-25T10:00",
+  "link": "ok",
+  "record": "match",
+  "verdict": "PASS"
+ },
+ {
+  "record_unavailable": false,
+  "source": "EU TED",
+  "sid": "863206-2026",
+  "url": "https://ted.europa.eu/en/notice/-/detail/863206-2026",
+  "url_status": 202,
+  "title_ok": true,
+  "deadline_ok": true,
+  "buyer_ok": true,
+  "site_title": "Refuse and waste related services – Contractului de delegare a gestiunii unor ac",
+  "official_title": "Refuse and waste related services – Contractului de delegare a gestiunii unor ac",
+  "site_deadline": "2026-12-28",
+  "official_deadline": "2026-12-28",
+  "official_lookups": [
+   {
+    "url": "https://api.ted.europa.eu/v3/notices/search",
+    "status": 200,
+    "type": "application/json"
+   }
+  ],
+  "official_status": "UNKNOWN",
+  "official_status_raw": null,
+  "official_deadline_at": "2026-12-28T10:00:00+02:00",
+  "site_deadline_at": "2026-12-28T10:00:00+02:00",
+  "link": "ok",
+  "record": "match",
+  "verdict": "PASS"
+ },
+ {
+  "record_unavailable": false,
+  "source": "EU TED",
+  "sid": "839567-2026",
+  "url": "https://ted.europa.eu/en/notice/-/detail/839567-2026",
+  "url_status": 202,
+  "title_ok": true,
+  "deadline_ok": true,
+  "buyer_ok": true,
+  "site_title": "Guard services – Рамково споразумение за възлагане на услуги по изпълнението на ",
+  "official_title": "Guard services – Рамково споразумение за възлагане на услуги по изпълнението на ",
+  "site_deadline": "2027-01-04",
+  "official_deadline": "2027-01-04",
+  "official_lookups": [
+   {
+    "url": "https://api.ted.europa.eu/v3/notices/search",
+    "status": 200,
+    "type": "application/json"
+   }
+  ],
+  "official_status": "UNKNOWN",
+  "official_status_raw": null,
+  "official_deadline_at": "2027-01-04T23:59:59+02:00",
+  "site_deadline_at": "2027-01-04T23:59:59+02:00",
+  "link": "ok",
+  "record": "match",
+  "verdict": "PASS"
+ },
+ {
+  "record_unavailable": false,
+  "source": "EU TED",
+  "sid": "858819-2026",
+  "url": "https://ted.europa.eu/en/notice/-/detail/858819-2026",
+  "url_status": 202,
+  "title_ok": true,
+  "deadline_ok": true,
+  "buyer_ok": true,
+  "site_title": "Cardiac support devices – Achizitia de sisteme de dispozitive implantabile si ac",
+  "official_title": "Cardiac support devices – Achizitia de sisteme de dispozitive implantabile si ac",
+  "site_deadline": "2027-01-11",
+  "official_deadline": "2027-01-11",
+  "official_lookups": [
+   {
+    "url": "https://api.ted.europa.eu/v3/notices/search",
+    "status": 200,
+    "type": "application/json"
+   }
+  ],
+  "official_status": "UNKNOWN",
+  "official_status_raw": null,
+  "official_deadline_at": "2027-01-11T15:00:00+02:00",
+  "site_deadline_at": "2027-01-11T15:00:00+02:00",
+  "link": "ok",
+  "record": "match",
+  "verdict": "PASS"
+ },
+ {
+  "record_unavailable": false,
+  "source": "EU TED",
+  "sid": "844024-2026",
+  "url": "https://ted.europa.eu/en/notice/-/detail/844024-2026",
+  "url_status": 202,
+  "title_ok": true,
+  "deadline_ok": true,
+  "buyer_ok": true,
+  "site_title": "Building construction work – Conceção/Construção - parque público de habitação a",
+  "official_title": "Building construction work – Conceção/Construção - parque público de habitação a",
+  "site_deadline": "2027-01-13",
+  "official_deadline": "2027-01-13",
+  "official_lookups": [
+   {
+    "url": "https://api.ted.europa.eu/v3/notices/search",
+    "status": 200,
+    "type": "application/json"
+   }
+  ],
+  "official_status": "UNKNOWN",
+  "official_status_raw": null,
+  "official_deadline_at": "2027-01-13T17:00:59Z",
+  "site_deadline_at": "2027-01-13T17:00:59Z",
+  "link": "ok",
+  "record": "match",
+  "verdict": "PASS"
+ },
+ {
+  "record_unavailable": false,
+  "source": "EU TED",
+  "sid": "849635-2026",
+  "url": "https://ted.europa.eu/en/notice/-/detail/849635-2026",
+  "url_status": 202,
+  "title_ok": true,
+  "deadline_ok": true,
+  "buyer_ok": true,
+  "site_title": "Construction work for highways, roads – Rekonstrukcija i dogradnja autoceste A1,",
+  "official_title": "Construction work for highways, roads – Rekonstrukcija i dogradnja autoceste A1,",
+  "site_deadline": "2027-01-19",
+  "official_deadline": "2027-01-19",
+  "official_lookups": [
+   {
+    "url": "https://api.ted.europa.eu/v3/notices/search",
+    "status": 200,
+    "type": "application/json"
+   }
+  ],
+  "official_status": "UNKNOWN",
+  "official_status_raw": null,
+  "official_deadline_at": "2027-01-19T13:00:00+01:00",
+  "site_deadline_at": "2027-01-19T13:00:00+01:00",
+  "link": "ok",
+  "record": "match",
+  "verdict": "PASS"
+ },
+ {
+  "record_unavailable": false,
+  "source": "EU TED",
+  "sid": "869671-2026",
+  "url": "https://ted.europa.eu/en/notice/-/detail/869671-2026",
+  "url_status": 202,
+  "title_ok": true,
+  "deadline_ok": true,
+  "buyer_ok": true,
+  "site_title": "Railway and tramway passenger coaches, and trolleybuses – Procurement of 2 New F",
+  "official_title": "Railway and tramway passenger coaches, and trolleybuses – Procurement of 2 New F",
+  "site_deadline": "2027-01-28",
+  "official_deadline": "2027-01-28",
+  "official_lookups": [
+   {
+    "url": "https://api.ted.europa.eu/v3/notices/search",
+    "status": 200,
+    "type": "application/json"
+   }
+  ],
+  "official_status": "UNKNOWN",
+  "official_status_raw": null,
+  "official_deadline_at": "2027-01-28T10:00:00+03:00",
+  "site_deadline_at": "2027-01-28T10:00:00+03:00",
+  "link": "ok",
+  "record": "match",
+  "verdict": "PASS"
+ },
+ {
+  "record_unavailable": false,
+  "source": "UK Find a Tender",
+  "sid": "ocds-h6vhtk-0776d1",
+  "url": "https://www.find-tender.service.gov.uk/Notice/118723-2026",
+  "url_status": 403,
+  "title_ok": true,
+  "deadline_ok": true,
+  "buyer_ok": true,
+  "site_title": "Healthy Early Years and School Programme",
+  "official_title": "Healthy Early Years and School Programme",
+  "site_deadline": "2027-01-04",
+  "official_deadline": "2027-01-04",
+  "official_lookups": [
+   {
+    "url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsRecordPackages/ocds-h6vhtk-0776d1",
+    "status": 200,
+    "type": "application/json",
+    "ocid": "ocds-h6vhtk-0776d1",
+    "release_id": "ocds-h6vhtk-0776d1-2026-12-15T14:51:08Z"
+   }
+  ],
+  "official_status": "ACTIVE",
+  "official_status_raw": "active",
+  "official_deadline_at": "2027-01-04T12:00:00Z",
+  "site_deadline_at": "2027-01-04T12:00:00Z",
+  "link": "unconfirmed",
+  "record": "match",
+  "verdict": "UNKNOWN"
+ },
+ {
+  "record_unavailable": false,
+  "source": "UK Find a Tender",
+  "sid": "ocds-h6vhtk-07da8b",
+  "url": "https://www.find-tender.service.gov.uk/Notice/122173-2026",
+  "url_status": 403,
+  "title_ok": true,
+  "deadline_ok": true,
+  "buyer_ok": true,
+  "site_title": "2627-0355-Waste Recycling Centre (WRC) Insurance Policy",
+  "official_title": "2627-0355-Waste Recycling Centre (WRC) Insurance Policy",
+  "site_deadline": "2027-01-18",
+  "official_deadline": "2027-01-18",
+  "official_lookups": [
+   {
+    "url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsRecordPackages/ocds-h6vhtk-07da8b",
+    "status": 200,
+    "type": "application/json",
+    "ocid": "ocds-h6vhtk-07da8b",
+    "release_id": "ocds-h6vhtk-07da8b-2026-12-23T18:16:11Z"
+   }
+  ],
+  "official_status": "ACTIVE",
+  "official_status_raw": "active",
+  "official_deadline_at": "2027-01-18T12:00:00+00:00",
+  "site_deadline_at": "2027-01-18T12:00:00+00:00",
+  "link": "unconfirmed",
+  "record": "match",
+  "verdict": "UNKNOWN"
+ },
+ {
+  "record_unavailable": false,
+  "source": "UK Find a Tender",
+  "sid": "ocds-h6vhtk-07d938",
+  "url": "https://www.find-tender.service.gov.uk/Notice/121530-2026",
+  "url_status": 403,
+  "title_ok": true,
+  "deadline_ok": true,
+  "buyer_ok": true,
+  "site_title": "Framework Arrangement for the supply of Utilities, gas, electricity, renewable a",
+  "official_title": "Framework Arrangement for the supply of Utilities, gas, electricity, renewable a",
+  "site_deadline": "2027-01-22",
+  "official_deadline": "2027-01-22",
+  "official_lookups": [
+   {
+    "url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsRecordPackages/ocds-h6vhtk-07d938",
+    "status": 200,
+    "type": "application/json",
+    "ocid": "ocds-h6vhtk-07d938",
+    "release_id": "ocds-h6vhtk-07d938-2026-12-22T15:12:15Z"
+   }
+  ],
+  "official_status": "ACTIVE",
+  "official_status_raw": "active",
+  "official_deadline_at": "2027-01-22T12:00:00+00:00",
+  "site_deadline_at": "2027-01-22T12:00:00+00:00",
+  "link": "unconfirmed",
+  "record": "match",
+  "verdict": "UNKNOWN"
+ },
+ {
+  "record_unavailable": false,
+  "source": "UK Find a Tender",
+  "sid": "ocds-h6vhtk-0607d4",
+  "url": "https://www.find-tender.service.gov.uk/Notice/118414-2026",
+  "url_status": 403,
+  "title_ok": true,
+  "deadline_ok": true,
+  "buyer_ok": true,
+  "site_title": "Fixed & Mobile Refreshment Concessions Contract (BH)",
+  "official_title": "Fixed & Mobile Refreshment Concessions Contract (BH)",
+  "site_deadline": "2027-01-29",
+  "official_deadline": "2027-01-29",
+  "official_lookups": [
+   {
+    "url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsRecordPackages/ocds-h6vhtk-0607d4",
+    "status": 200,
+    "type": "application/json",
+    "ocid": "ocds-h6vhtk-0607d4",
+    "release_id": "ocds-h6vhtk-0607d4-2026-12-15T09:08:47Z"
+   }
+  ],
+  "official_status": "ACTIVE",
+  "official_status_raw": "active",
+  "official_deadline_at": "2027-01-29T12:00:00+00:00",
+  "site_deadline_at": "2027-01-29T12:00:00+00:00",
+  "link": "unconfirmed",
+  "record": "match",
+  "verdict": "UNKNOWN"
+ },
+ {
+  "record_unavailable": false,
+  "source": "UK Contracts Finder",
+  "sid": "ocds-b5fd17-5d6afb42-0b0b-4bf0-944c-17829bc54af9",
+  "url": "https://www.contractsfinder.service.gov.uk/Notice/db64edb7-2274-48cf-b0cd-ae67da4ff84f",
+  "url_status": 403,
+  "title_ok": true,
+  "deadline_ok": true,
+  "buyer_ok": true,
+  "site_title": "Supply of Medical Supplies and Equipment",
+  "official_title": "Supply of Medical Supplies and Equipment",
+  "site_deadline": "2027-01-04",
+  "official_deadline": "2027-01-04",
+  "official_lookups": [
+   {
+    "url": "https://www.contractsfinder.service.gov.uk/Published/Notice/releases/db64edb7-2274-48cf-b0cd-ae67da4ff84f.json",
+    "status": 200,
+    "type": "application/json",
+    "ocid": "ocds-b5fd17-5d6afb42-0b0b-4bf0-944c-17829bc54af9",
+    "release_id": "db64edb7-2274-48cf-b0cd-ae67da4ff84f-924517"
+   }
+  ],
+  "official_status": "ACTIVE",
+  "official_status_raw": "active",
+  "official_deadline_at": "2027-01-04T16:00:00Z",
+  "site_deadline_at": "2027-01-04T16:00:00Z",
+  "link": "unconfirmed",
+  "record": "match",
+  "verdict": "UNKNOWN"
+ },
+ {
+  "record_unavailable": false,
+  "source": "UK Contracts Finder",
+  "sid": "ocds-b5fd17-6004c23c-7e91-4a77-b15c-265af65dbe81",
+  "url": "https://www.contractsfinder.service.gov.uk/Notice/a88e2d07-2c23-4b0a-b3c5-e020347451dc",
+  "url_status": 403,
+  "title_ok": true,
+  "deadline_ok": true,
+  "buyer_ok": true,
+  "site_title": "TD2449 - Concessions Contract for the Operation of Derby City Council Alvaston P",
+  "official_title": "TD2449 - Concessions Contract for the Operation of Derby City Council Alvaston P",
+  "site_deadline": "2027-01-11",
+  "official_deadline": "2027-01-11",
+  "official_lookups": [
+   {
+    "url": "https://www.contractsfinder.service.gov.uk/Published/Notice/releases/a88e2d07-2c23-4b0a-b3c5-e020347451dc.json",
+    "status": 200,
+    "type": "application/json",
+    "ocid": "ocds-b5fd17-6004c23c-7e91-4a77-b15c-265af65dbe81",
+    "release_id": "a88e2d07-2c23-4b0a-b3c5-e020347451dc-922765"
+   }
+  ],
+  "official_status": "ACTIVE",
+  "official_status_raw": "active",
+  "official_deadline_at": "2027-01-11T12:00:00Z",
+  "site_deadline_at": "2027-01-11T12:00:00Z",
+  "link": "unconfirmed",
+  "record": "match",
+  "verdict": "UNKNOWN"
+ },
+ {
+  "record_unavailable": false,
+  "source": "UK Contracts Finder",
+  "sid": "ocds-b5fd17-c68144fc-0c59-4606-a53c-096b8a27de32",
+  "url": "https://www.contractsfinder.service.gov.uk/Notice/a03bb812-f321-42c8-93a8-de0abfa42f3e",
+  "url_status": 403,
+  "title_ok": true,
+  "deadline_ok": true,
+  "buyer_ok": true,
+  "site_title": "Food to Go DPS",
+  "official_title": "Food to Go DPS",
+  "site_deadline": "2027-01-19",
+  "official_deadline": "2027-01-19",
+  "official_lookups": [
+   {
+    "url": "https://www.contractsfinder.service.gov.uk/Published/Notice/releases/a03bb812-f321-42c8-93a8-de0abfa42f3e.json",
+    "status": 200,
+    "type": "application/json",
+    "ocid": "ocds-b5fd17-c68144fc-0c59-4606-a53c-096b8a27de32",
+    "release_id": "a03bb812-f321-42c8-93a8-de0abfa42f3e-925117"
+   }
+  ],
+  "official_status": "ACTIVE",
+  "official_status_raw": "active",
+  "official_deadline_at": "2027-01-19T15:00:00Z",
+  "site_deadline_at": "2027-01-19T15:00:00Z",
+  "link": "unconfirmed",
+  "record": "match",
+  "verdict": "UNKNOWN"
+ },
+ {
+  "record_unavailable": false,
+  "source": "UK Contracts Finder",
+  "sid": "ocds-b5fd17-e3c02f86-87d3-4ff0-b737-bbf2e4e89526",
+  "url": "https://www.contractsfinder.service.gov.uk/Notice/8880eeeb-af31-40f8-9887-a06bc5166ef0",
+  "url_status": 403,
+  "title_ok": false,
+  "deadline_ok": true,
+  "buyer_ok": true,
+  "site_title": "Flexible Framework for the Provision of Community Short Breaks",
+  "official_title": "TD2370 - Flexible Framework for the Provision of Community Short Breaks",
+  "site_deadline": "2027-02-01",
+  "official_deadline": "2027-02-01",
+  "official_lookups": [
+   {
+    "url": "https://www.contractsfinder.service.gov.uk/Published/Notice/releases/8880eeeb-af31-40f8-9887-a06bc5166ef0.json",
+    "status": 200,
+    "type": "application/json",
+    "ocid": "ocds-b5fd17-e3c02f86-87d3-4ff0-b737-bbf2e4e89526",
+    "release_id": "8880eeeb-af31-40f8-9887-a06bc5166ef0-924594"
+   }
+  ],
+  "official_status": "ACTIVE",
+  "official_status_raw": "active",
+  "official_deadline_at": "2027-02-01T10:00:00Z",
+  "site_deadline_at": "2027-02-01T10:00:00Z",
+  "link": "unconfirmed",
+  "record": "mismatch",
+  "verdict": "FAIL"
+ },
+ {
+  "record_unavailable": false,
+  "source": "Prozorro (Ukraine)",
+  "sid": "UA-2026-12-09-014260-a",
+  "url": "https://prozorro.gov.ua/tender/UA-2026-12-09-014260-a",
+  "url_status": 200,
+  "title_ok": true,
+  "deadline_ok": true,
+  "buyer_ok": true,
+  "site_title": "Машини спеціального призначення різні (Автоматична газорозподільна станція типу ",
+  "official_title": "Машини спеціального призначення різні (Автоматична газорозподільна станція типу ",
+  "site_deadline": "2026-12-28",
+  "official_deadline": "2026-12-28",
+  "official_lookups": [
+   {
+    "url": "https://public-api.prozorro.gov.ua/api/2.5/tenders/01c981027190447595ae461bc4172298",
+    "status": 200,
+    "type": "application/json"
+   }
+  ],
+  "official_status": "ACTIVE",
+  "official_status_raw": "active.tendering",
+  "official_deadline_at": "2026-12-28T15:00:00+02:00",
+  "site_deadline_at": "2026-12-28T15:00:00+02:00",
+  "link": "ok",
+  "record": "match",
+  "verdict": "PASS"
+ },
+ {
+  "record_unavailable": false,
+  "source": "Prozorro (Ukraine)",
+  "sid": "UA-2026-12-25-006796-a",
+  "url": "https://prozorro.gov.ua/tender/UA-2026-12-25-006796-a",
+  "url_status": 200,
+  "title_ok": true,
+  "deadline_ok": true,
+  "buyer_ok": true,
+  "site_title": "45231000-5  Будівництво трубопроводів, ліній зв’язку та електропередач \n( Будівн",
+  "official_title": "45231000-5  Будівництво трубопроводів, ліній зв’язку та електропередач \n( Будівн",
+  "site_deadline": "2027-01-10",
+  "official_deadline": "2027-01-10",
+  "official_lookups": [
+   {
+    "url": "https://public-api.prozorro.gov.ua/api/2.5/tenders/6de843fa694245e0a96aaaed3e0721ca",
+    "status": 200,
+    "type": "application/json"
+   }
+  ],
+  "official_status": "ACTIVE",
+  "official_status_raw": "active.tendering",
+  "official_deadline_at": "2027-01-10T00:00:00+02:00",
+  "site_deadline_at": "2027-01-10T00:00:00+02:00",
+  "link": "ok",
+  "record": "match",
+  "verdict": "PASS"
+ }
+]

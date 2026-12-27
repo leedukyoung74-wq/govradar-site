@@ -1,0 +1,1482 @@
+{
+ "v": 1,
+ "updated": "2026-12-27T10:00+09:00",
+ "checked": "2026-12-27T09:37",
+ "summary_ko": "지금 진행 중인 큰 무력충돌은 미국·이스라엘–이란 전쟁(2026년 2월 28일 시작)과 러시아–우크라이나 전쟁입니다. 12월 26일 48시간 성탄 휴전이 끝난 뒤 러시아가 키이우를 미사일로 공격했고, 젤렌스키 대통령은 북한제 미사일이 쓰였다고 주장했습니다(독립 확인 전). 이란 혁명수비대는 12월 25~26일 미국이 공습을 재개하면 중동의 미국 AI 시설을 공격하겠다고 위협했습니다. 12월 23일 트럼프 미국 대통령이 당장 이란을 공격할 계획은 없다고 말한 뒤 국제유가는 3%대 떨어졌습니다. 자연재해·감염병은 공식 기관 원문(USGS·GDACS·NASA·WHO)을 매일 자동 반영합니다.",
+ "summary_en": "The major armed conflicts currently under way are the US–Israel–Iran war (which began on 28 February 2026) and the Russia–Ukraine war. After the 48-hour Christmas ceasefire ended on 26 Dec, Russia struck Kyiv with missiles, and President Zelensky claimed North Korean-made missiles were used (not yet independently verified). On 25–26 Dec Iran's Revolutionary Guards threatened to strike US AI facilities in the Middle East if the US resumes air strikes. Oil prices fell by more than 3% on 23 Dec after US President Trump said there were no immediate plans to attack Iran. Natural hazards and epidemics are updated daily from official sources (USGS, GDACS, NASA, WHO).",
+ "hotspots": [
+  {
+   "iso": "IR",
+   "level": "war",
+   "ko": "미국·이스라엘–이란 / 호르무즈 해협",
+   "en": "US–Israel vs Iran / Strait of Hormuz",
+   "status_ko": "전쟁 진행 중 · 12-25~26 이란 혁명수비대 '공습 재개 시 중동 미국 AI 시설 공격' 위협 · 12-23 트럼프 '당장 이란 공격 계획 없다', 국제유가 3%대 하락 · 12-22 이란 혁명수비대 '호르무즈 해협서 유조선 4척 폭발' 주장",
+   "status_en": "War ongoing · 25–26 Dec IRGC threatens to strike US AI facilities in the Middle East if air strikes resume · 23 Dec Trump says no immediate plans to attack Iran; oil falls more than 3% · 22 Dec IRGC claims four tankers exploded in the Strait of Hormuz",
+   "facts": [
+    {
+     "ko": "AI 시설 위협 발언: 이란 혁명수비대(IRGC)는 미국이 공습을 재개하면 중동에 있는 미국 인공지능(AI) 시설을 공격하겠다고 위협했다(12월 25~26일 Fox News·아주경제·Gulf News 보도). 위협 발언이며 확인된 공격은 아니다.",
+     "en": "Threat to AI facilities: Iran's Revolutionary Guards (IRGC) threatened to strike US artificial intelligence (AI) facilities in the Middle East if the US resumes air strikes (reported 25–26 Dec by Fox News, Aju Business Daily and Gulf News). This is a threat statement, not a confirmed attack.",
+     "v": "ok",
+     "src": [
+      "https://www.msn.com/en-us/news/other/iran-vows-to-destroy-us-artificial-intelligence-infrastructure-if-war-resumes/ar-AA2kkHSq",
+      "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5MdDFoYmN3czhGaURsNkZrcE5Xb0lfNkZIaTc3ZFJ3eUwzZS14VGpfU2paOXNZVlZabXVsTDZBdzZEUXNKbl92WmhQX1ZheG1vNUNiUU9hbDBjUQ?oc=5",
+      "https://gulfnews.com/world/mena/iran-threatens-to-turn-america-s-ai-boom-into-an-economic-nightmare-can-it-do-it-1.500765985"
+     ]
+    },
+    {
+     "ko": "트럼프 발언·유가: 12월 23일(현지시간) 트럼프 미국 대통령이 당장 이란을 공격할 계획은 없다고 말한 뒤 국제유가가 3%대 떨어졌다(SBS·연합인포맥스·YTN 보도). 앞서 ABC는 트럼프가 이란 전쟁 재개를 생각하고 있다는 보도를 전했다.",
+     "en": "Trump remark and oil: on 23 Dec (US time) oil prices fell by more than 3% after US President Trump said there were no immediate plans to attack Iran (reported by SBS, Yonhap Infomax and YTN). Earlier, ABC relayed a report that Trump was thinking about resuming the Iran war.",
+     "v": "ok",
+     "src": [
+      "https://news.sbs.co.kr/news/endPage.do?news_id=N1008907705",
+      "https://news.einfomax.co.kr/news/articleView.html?idxno=4451120",
+      "https://www.ytn.co.kr/_ln/0104_202612240623356223"
+     ]
+    },
+    {
+     "ko": "호르무즈·사우디: 12월 22일 이란 혁명수비대(IRGC) 해군은 호르무즈 해협 동쪽과 서쪽에서 유조선 4척이 폭발해 불이 났다고 주장했다. 같은 날 후티는 사우디 동부 우스마니야 가스 시설, 리야드의 아람코 시설, 지잔항 등 3곳을 공격했다고 주장했으며, 사우디 정부는 즉각 입장을 내지 않았다. 양측 주장은 독립 확인되지 않았다(연합인포맥스·로이터 인용 보도).",
+     "en": "Hormuz and Saudi Arabia: on 22 Dec the navy of Iran's Revolutionary Guards (IRGC) claimed that four oil tankers had exploded and caught fire on the eastern and western sides of the Strait of Hormuz. The same day the Houthis claimed attacks on three sites: a gas facility at Uthmaniyah in eastern Saudi Arabia, an Aramco facility in Riyadh and Jazan port; the Saudi government gave no immediate response. Neither claim has been independently verified (reported by Yonhap Infomax and others citing Reuters).",
+     "v": "ok",
+     "src": [
+      "https://news.einfomax.co.kr/news/articleView.html?idxno=4450912",
+      "https://www.m-economynews.com/news/article.html?no=74730"
+     ]
+    },
+    {
+     "ko": "유가: 12월 22일 브렌트유 2월물은 3.6% 오른 배럴당 93.90달러, WTI 2월물은 3.3% 오른 84.34달러로 마감했다. 브렌트유는 5거래일 연속 올랐다(연합인포맥스·M이코노미뉴스 보도).",
+     "en": "Oil prices: on 22 Dec February Brent crude settled 3.6% higher at $93.90 a barrel and February WTI 3.3% higher at $84.34. Brent rose for a fifth straight session (reported by Yonhap Infomax and M Economy News).",
+     "v": "ok",
+     "src": [
+      "https://news.einfomax.co.kr/news/articleView.html?idxno=4450912",
+      "https://www.m-economynews.com/news/article.html?no=74730"
+     ]
+    },
+    {
+     "ko": "이라크: 12월 21일 이라크에서 미국의 드론 공습으로 이란인들이 숨졌다. 미국 관리는 미국이 차량을 공격했다고 밝혔고(NBC 보도), 이란은 이란인 3명과 이라크인 1명이 숨진 공격의 책임이 미국에 있다고 비난했다(AP 보도).",
+     "en": "Iraq: on 21 Dec a US drone strike in Iraq killed Iranian nationals. A US official said US forces struck a vehicle (reported by NBC News), and Iran blamed the US for the strike, which it said killed three Iranians and an Iraqi (reported by AP).",
+     "v": "ok",
+     "src": [
+      "https://apnews.com/article/iran-iraq-us-drone-strike-hezbollah-militia-058cf9a85800b18c3d2d453c118da459",
+      "https://www.msn.com/en-us/news/other/us-strikes-vehicle-in-iraq-killing-multiple-iranians-us-official-says/ar-AA2k4XTw"
+     ]
+    },
+    {
+     "ko": "홍해 항만: 12월 19일 사우디 주도 연합군은 라스이사항으로 물자를 밀반입하려 했다는 선박 3척에 조치를 취했다고 밝혔다. 후티는 이에 대응해 홍해 연안의 모든 사우디 항구를 공격하겠다고 위협하고, 항만 작업자와 선사에 즉시 대피하라고 요구했다(로이터·알자지라 보도). 양측 주장은 독립 확인되지 않았다.",
+     "en": "Red Sea ports: on 19 Dec the Saudi-led coalition said it had taken action against three vessels it accused of smuggling supplies into Ras Isa port. In response the Houthis threatened to strike all Saudi ports on the Red Sea and told port workers and shipping companies to evacuate immediately (reported by Reuters and Al Jazeera). Neither side's claims have been independently verified.",
+     "v": "ok",
+     "src": [
+      "https://whtc.com/2026/12/19/yemens-houthis-threaten-saudi-ports-after-ras-isa-operation/",
+      "https://www.aljazeera.com/news/2026/12/19/houthis-claim-strikes-on-saudi-power-stations-urge-port-evacuations"
+     ]
+    }
+   ]
+  },
+  {
+   "iso": "UA",
+   "level": "war",
+   "ko": "러시아–우크라이나",
+   "en": "Russia–Ukraine",
+   "status_ko": "전쟁 진행 중 · 12-26 성탄 휴전 종료 뒤 키이우 미사일 공격, 젤렌스키 '북한제 미사일 사용' 주장 · 12-24~26 48시간 성탄 휴전, 양측 서로 위반 주장 · 새해·1월 초 추가 휴전 예정",
+   "status_en": "War ongoing · 26 Dec Kyiv struck by missiles after the Christmas truce ended; Zelensky claims North Korean-made missiles were used · 24–26 Dec 48-hour Christmas truce; both sides claimed violations · Further truces planned for New Year and early January",
+   "facts": [
+    {
+     "ko": "휴전 뒤 공격·북한제 미사일 주장: 12월 26일 성탄 휴전이 끝난 뒤 러시아가 키이우를 미사일로 공격했다(CNBC·CBS 보도). 젤렌스키 대통령은 이 공격에 북한제 미사일이 쓰였다고 주장했다(한국일보·YTN 보도). 이 주장은 독립 확인되지 않았다.",
+     "en": "Post-truce strikes and North Korean missile claim: after the Christmas ceasefire ended on 26 Dec, Russia struck Kyiv with missiles (reported by CNBC and CBS). President Zelensky claimed that North Korean-made missiles were used in the attack (reported by Hankook Ilbo and YTN). The claim has not been independently verified.",
+     "v": "ok",
+     "src": [
+      "https://www.cnbc.com/2026/12/26/russia-kyiv-ukraine-christmas-ceasefire-ends.html",
+      "https://www.msn.com/en-us/news/other/russia-attacks-kyiv-with-missiles-after-ceasefire-ends-mayor-says/ar-AA2klplW",
+      "https://news.google.com/rss/articles/CBMibkFVX3lxTE1mWTJ3UWtiSU4xOW90cDM2elZEZ1ZnQm96eXpVUnpCd3A5bjBNcWpXVGVZd1N5U3ZxallkeHRLMW9nZjhqSndFUFl6WUpjZF9fczUyNzRaamZrYVBhbzZ3dkI5V3JsWUFNQnY1LWdn?oc=5",
+      "https://news.google.com/rss/articles/CBMib0FVX3lxTFBHdlJCSXFPb1Q2bjRYUU9HVHdmTTkxUTdmOUhXRGY4bk8tSnFhRzltRXFRTF9Gd01TRVRtcWRpWTBsbG9JWlczNU5GR1FRNXpFUUM1d041dEpRQ0c1aVYxYV9ZV0ljdWxnTVBlYnRwVQ?oc=5"
+     ]
+    },
+    {
+     "ko": "휴전 종료 뒤 키이우 공격: 48시간 성탄 휴전이 모스크바 시간 12월 26일 0시 1분에 끝난 직후 키이우가 미사일 공격을 받았다고 키이우 시장이 밝혔다(로이터·파이낸셜뉴스 보도). BBC는 휴전 기간에는 대규모 공격 보도가 없었다고 전했다.",
+     "en": "Truce ends, Kyiv struck: Kyiv was hit by missiles shortly after the 48-hour Christmas ceasefire ended at 00:01 Moscow time on 26 Dec, the city's mayor said (reported by Reuters and Financial News). The BBC reported that the truce period ended without reports of major strikes.",
+     "v": "ok",
+     "src": [
+      "https://www.msn.com/en-us/news/news/mayor-says-missiles-struck-kyiv-after-christmas-ceasefire/ar-AA2klySK",
+      "https://www.msn.com/ko-kr/news/other/%EB%9F%AC-%EC%9A%B0%ED%81%AC%EB%9D%BC-%EC%84%B1%ED%83%84%EC%A0%88-%ED%9C%B4%EC%A0%84-%EC%A2%85%EB%A3%8C-1%EC%8B%9C%EA%B0%84-%ED%9B%84-%ED%82%A4%EC%9D%B4%EC%9A%B0-%EB%8B%A4%EC%8B%9C-%EA%B3%B5%EC%8A%B5-%EB%B0%9B%EC%95%84/ar-AA2kli9V",
+      "https://www.msn.com/en-us/news/other/christmas-truce-between-russia-and-ukraine-ends-with-no-reports-of-major-strikes/ar-AA2klhoL"
+     ]
+    },
+    {
+     "ko": "휴전 위반 공방: 12월 24일 성탄 휴전 첫날 러시아와 우크라이나는 서로 상대가 휴전을 어겼다고 주장했다. 젤렌스키 대통령은 전선 대부분이 조용하지만 러시아 측 위반도 기록되고 있다고 말했고, 러시아 국방부는 우크라이나 드론 337대를 격추했다고 주장했다(독립 확인 안 됨). 이날 대규모 미사일·드론 공격은 기록되지 않았다(키이우 인디펜던트·CBS 보도).",
+     "en": "Mutual violation claims: on 24 Dec, the first day of the Christmas truce, Russia and Ukraine each claimed the other side had broken the ceasefire. President Zelensky said most of the front line was calm but Russian violations were being recorded; Russia's defence ministry claimed it shot down 337 Ukrainian drones (not independently verified). No mass missile or large-scale drone attacks were recorded that day (reported by the Kyiv Independent and CBS News).",
+     "v": "ok",
+     "src": [
+      "https://kyivindependent.com/trumps-christmas-ceasefire-faces-1st-day-violations-as-ukraine-reports-russian-attacks/",
+      "https://www.cbsnews.com/news/us-brokered-holiday-truce-begins-ukraine-and-russia/"
+     ]
+    },
+    {
+     "ko": "성탄 휴전 시작: 러시아 국방부는 12월 24일(모스크바 시간) 우크라이나 전선 전체에서 48시간 성탄절 휴전이 시작됐다고 발표했다. 우크라이나와 러시아는 새해와 1월 초에도 휴전을 이어 갈 예정이다(BBC·연합뉴스·뉴시스 보도).",
+     "en": "Christmas truce begins: Russia's defence ministry announced that a 48-hour Christmas ceasefire began along the whole front in Ukraine on 24 Dec (Moscow time). Further truces are planned over the New Year and in early January (reported by the BBC, Yonhap and Newsis).",
+     "v": "ok",
+     "src": [
+      "https://www.msn.com/en-us/news/other/ukraine-and-russia-two-day-christmas-ceasefire-period-begins/ar-AA2kdU8z",
+      "https://www.yna.co.kr/view/AKR20261224019300009"
+     ]
+    },
+    {
+     "ko": "휴전 직전 공습: 12월 23일 러시아의 미사일·드론 공격으로 우크라이나에서 많은 사람이 숨졌다. 사망자는 보도마다 달라 BBC는 최소 14명, LA타임스는 17명, 로이터는 최소 20명이라고 전했다. 유엔도 우크라이나의 인명 피해 공격을 보도했다.",
+     "en": "Strikes just before the truce: Russian missile and drone attacks on 23 Dec killed many people in Ukraine. Reported death tolls differ: at least 14 (BBC), 17 (Los Angeles Times) and at least 20 (Reuters). UN News also reported the deadly attacks.",
+     "v": "ok",
+     "src": [
+      "https://www.bbc.co.uk/news/articles/cqgkk722013zo",
+      "https://www.msn.com/en-gb/news/world/russian-missile-attacks-on-ukraine-kill-at-least-20-people-hours-before-christmas-ceasefire/ar-AA2keeA3",
+      "https://news.un.org/en/story/2026/12/1169066"
+     ]
+    },
+    {
+     "ko": "휴전 유지: 12월 22일 페스코프 크렘린궁 대변인은 우크라이나의 잇따른 크림대교 공격에도 연말연시 휴전 방침에 변함이 없다고 말했다. 첫 휴전은 모스크바 시간 12월 24일 0시 1분부터 26일 0시 1분까지다(연합뉴스·머니투데이, 로이터 인용 보도).",
+     "en": "Ceasefire stands: on 22 Dec Kremlin spokesman Dmitry Peskov said the holiday ceasefire remains in place despite Ukraine's repeated attacks on the Crimean bridge. The first truce runs from 00:01 on 24 Dec to 00:01 on 26 Dec, Moscow time (reported by Yonhap and Money Today, citing Reuters).",
+     "v": "ok",
+     "src": [
+      "https://www.yna.co.kr/view/AKR20261222180700108",
+      "https://www.mt.co.kr/world/2026/12/22/2026122221100533233"
+     ]
+    }
+   ]
+  },
+  {
+   "iso": "KP",
+   "level": "tension",
+   "ko": "한반도",
+   "en": "Korean Peninsula",
+   "status_ko": "긴장 · 12-18 트럼프 대통령 '무역·방위비 합의 안 되면 주한미군 철수할 수도'(결정된 것 없음, 협의 계속) · 12-18 트럼프 '김정은과의 만남, 내년 중 잡힐 것 같다' · 12-16 북한, 서해상으로 발사체 여러 발 발사(합참)",
+   "status_en": "Tension · 18 Dec President Trump says US troops could leave South Korea without a deal on trade and military costs; no decision made, talks to continue · 18 Dec Trump says a meeting with Kim Jong Un is likely to be scheduled next year · 16 Dec DPRK fired several projectiles towards the Yellow Sea (JCS)",
+   "facts": [
+    {
+     "ko": "주한미군 발언: 12월 18일 트럼프 미국 대통령은 플로리다에서 이재명 대통령과 회담하며 900억 달러 무역적자와 방위비를 들어, 합의가 안 되면 주한미군을 철수할 수 있다고 말했다. 이 대통령은 국방비를 장기적으로 GDP의 3.5%까지 늘리고 있다고 답했다. 위성락 국가안보실장은 구체적 조치에 합의한 것은 없으며 무역적자 협의를 이어 가기로 했다고 밝혔다(로이터·코리아중앙데일리 보도).",
+     "en": "US troops in South Korea: on 18 Dec US President Trump, meeting President Lee Jae Myung in Florida, cited a $90 billion trade deficit and military costs and said US troops could leave South Korea if no deal is reached. Lee replied that Seoul is raising defence spending towards a long-term goal of 3.5% of GDP. National Security Adviser Wi Sung-lac said no concrete measures were agreed and that consultations on the trade deficit would continue (reported by Reuters and Korea JoongAng Daily).",
+     "v": "ok",
+     "src": [
+      "https://www.investing.com/news/economic-indicators/trump-threatens-to-pull-troops-from-south-korea-unless-seoul-pays-more-5095733",
+      "https://www.koreajoongangdaily.com/korea/trump-floats-us-troop-withdrawal-as-he-presses-lee-on-defense-costs-trade-deficit/13031258"
+     ]
+    },
+    {
+     "ko": "북미 회담 발언: 12월 18일 트럼프 미국 대통령은 이재명 대통령과 회담을 시작하며 김정은 북한 국무위원장과의 만남이 내년 중 잡힐 것 같다고 말했다. 날짜와 장소는 밝히지 않았다. 북한 유엔대표부는 논평 요청에 바로 답하지 않았다(로이터·AP 보도).",
+     "en": "US–DPRK meeting: on 18 Dec US President Trump said, as he began a meeting with South Korean President Lee Jae Myung, that a meeting with North Korean leader Kim Jong Un would probably be scheduled sometime next year. He gave no date or place. North Korea's UN mission did not immediately respond to a request for comment (reported by Reuters and AP).",
+     "v": "ok",
+     "src": [
+      "https://wtvbam.com/2026/12/18/trump-says-a-meeting-with-north-korean-leader-will-be-scheduled-next-year",
+      "https://www.usnews.com/news/politics/articles/2026-12-18/trump-says-a-meeting-will-be-scheduled-sometime-next-year-with-north-koreas-kim-jong-un"
+     ]
+    },
+    {
+     "ko": "합참: 12월 16일 오후 4시 20분께 북한이 평안북도 정주 일대에서 서해상으로 근거리탄도미사일(CRBM) 1발 이상을 포함한 발사체 여러 발을 쐈다. 합참은 제원과 비행거리를 분석 중이라고 밝혔다(아주경제·디펜스포스트 보도).",
+     "en": "JCS: at around 4:20 pm on 16 Dec North Korea fired several projectiles, including at least one close-range ballistic missile (CRBM), towards the Yellow Sea from the Jongju area of North Pyongan Province. The JCS said it was analysing their specifications and flight range (reported by Aju Press and The Defense Post).",
+     "v": "ok",
+     "src": [
+      "https://www.ajupress.com/view/20261216174848289",
+      "https://thedefensepost.com/2026/12/17/north-korea-yellow-sea-salvo/"
+     ]
+    },
+    {
+     "ko": "한국 국방부: 북한은 11월 4일 동해안 선덕 일대에서 동해상으로 미사일 여러 발을 쐈다. 한 달 새 네 번째 발사다.",
+     "en": "South Korea's defence ministry: on 4 Nov North Korea fired multiple missiles into the sea from the Sondok area on its east coast, its fourth launch in a month.",
+     "v": "ok",
+     "src": [
+      "https://www.thestar.com.my/news/world/2026/11/04/north-korea-fires-multiple-missiles-in-fourth-weapons-launch-in-a-month-seoul-says",
+      "https://www.stripes.com/theaters/asia_pacific/2026-11-05/north-korea-missile-technology-diplomacy-23369224.html"
+     ]
+    },
+    {
+     "ko": "합참: 북한은 10월 3일 원산 일대에서 탄도미사일 1발, 10월 12일 평양 일대에서 2발을 발사했다(1발은 900㎞ 이상 비행).",
+     "en": "JCS: DPRK fired 1 ballistic missile from Wonsan on 3 Oct and 2 from Pyongyang on 12 Oct (one flew 900+ km).",
+     "v": "ok"
+    },
+    {
+     "ko": "미 태평양사령부는 미국 인원·영토와 동맹에 즉각적인 위협은 아니라고 밝혔다.",
+     "en": "US Pacific Command said the launch posed no immediate threat to US personnel, territory or allies.",
+     "v": "official"
+    }
+   ]
+  },
+  {
+   "iso": "TW",
+   "level": "watch",
+   "ko": "대만해협",
+   "en": "Taiwan Strait",
+   "status_ko": "경계 · 중국 연안 실사격 훈련",
+   "status_en": "Watch · PLA live-fire drills off China's coast",
+   "facts": [
+    {
+     "ko": "중국은 10월 12~17일 황해·동중국해·남중국해·발해 5개 해역에서 실사격 훈련을 예고했다. 대만 국방부는 중국 연안 포병 훈련으로 대만 인근 선박에는 영향이 적다고 평가했다.",
+     "en": "China announced live-fire drills in five zones (Yellow, East and South China seas, Bohai) on 12–17 Oct. Taiwan's MND assessed them as coastal artillery drills unlikely to affect shipping near Taiwan.",
+     "v": "ok"
+    }
+   ]
+  }
+ ],
+ "disasters": [
+  {
+   "kind": "quake",
+   "iso": "ID",
+   "date": "12-26",
+   "ko": "USGS: 지진 — M5.5 190 km SSE of Baubau, Indonesia",
+   "en": "USGS: M5.5 190 km SSE of Baubau, Indonesia",
+   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8pf",
+   "src": "USGS",
+   "source_delayed": false,
+   "source_last_ok": "2026-12-27T09:37",
+   "tsu_flag_review": false,
+   "tsunami_warning_source": ""
+  },
+  {
+   "kind": "quake",
+   "iso": "CN",
+   "date": "12-26",
+   "ko": "GDACS: 지진 — Orange earthquake (Magnitude 5.1M, Depth:10km) in China 26/12/2026 08:58 UTC, 20 million in 100km.",
+   "en": "GDACS: Orange earthquake (Magnitude 5.1M, Depth:10km) in China 26/12/2026 08:58 UTC, 20 million in 100km.",
+   "url": "http://www.gdacs.org/report.aspx?eventtype=EQ&eventid=1584449",
+   "src": "GDACS",
+   "source_delayed": false,
+   "source_last_ok": "2026-12-27T09:37",
+   "tsu_flag_review": false,
+   "tsunami_warning_source": ""
+  },
+  {
+   "kind": "quake",
+   "iso": "ID",
+   "date": "12-25",
+   "ko": "USGS: 지진 — M5.5 199 km N of Palu, Indonesia",
+   "en": "USGS: M5.5 199 km N of Palu, Indonesia",
+   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8jv",
+   "src": "USGS",
+   "source_delayed": false,
+   "source_last_ok": "2026-12-27T09:37",
+   "tsu_flag_review": false,
+   "tsunami_warning_source": ""
+  },
+  {
+   "kind": "storm",
+   "iso": "",
+   "date": "12-25",
+   "ko": "NASA EONET: 열대저기압 — Tropical Cyclone 08P",
+   "en": "NASA EONET: Tropical Cyclone 08P",
+   "url": "https://www.metoc.navy.mil/jtwc/products/sh0827.tcw",
+   "src": "NASA EONET",
+   "source_delayed": false,
+   "source_last_ok": "2026-12-27T09:37",
+   "tsu_flag_review": false,
+   "tsunami_warning_source": ""
+  },
+  {
+   "kind": "drought",
+   "iso": "BZ",
+   "date": "12-24",
+   "ko": "GDACS: 가뭄 — Drought is on going in Belize, Costa Rica, Dominican Republic, Guatemala, Honduras, Mexico, Nicaragua, Panama, El Salvador",
+   "en": "GDACS: Drought is on going in Belize, Costa Rica, Dominican Republic, Guatemala, Honduras, Mexico, Nicaragua, Panama, El Salvador",
+   "url": "http://www.gdacs.org/report.aspx?eventtype=DR&eventid=1027449",
+   "src": "GDACS",
+   "source_delayed": false,
+   "source_last_ok": "2026-12-27T09:37",
+   "tsu_flag_review": false,
+   "tsunami_warning_source": ""
+  },
+  {
+   "kind": "drought",
+   "iso": "CD",
+   "date": "12-24",
+   "ko": "GDACS: 가뭄 — Drought is on going in Democratic Republic of Congo, Cameroon, Ethiopia, Kenya, Nigeria, Rwanda, Sudan, South Sudan, Chad, Tanzania, Uganda",
+   "en": "GDACS: Drought is on going in Democratic Republic of Congo, Cameroon, Ethiopia, Kenya, Nigeria, Rwanda, Sudan, South Sudan, Chad, Tanzania, Uganda",
+   "url": "http://www.gdacs.org/report.aspx?eventtype=DR&eventid=1027450",
+   "src": "GDACS",
+   "source_delayed": false,
+   "source_last_ok": "2026-12-27T09:37",
+   "tsu_flag_review": false,
+   "tsunami_warning_source": ""
+  },
+  {
+   "kind": "drought",
+   "iso": "VE",
+   "date": "12-24",
+   "ko": "GDACS: 가뭄 — Drought is on going in Aruba, Bolivia, Brazil, Colombia, , Ecuador, Guyana, Panama, Peru, Suriname, Trinidad & Tobago, Venezuela",
+   "en": "GDACS: Drought is on going in Aruba, Bolivia, Brazil, Colombia, , Ecuador, Guyana, Panama, Peru, Suriname, Trinidad & Tobago, Venezuela",
+   "url": "http://www.gdacs.org/report.aspx?eventtype=DR&eventid=1023877",
+   "src": "GDACS",
+   "source_delayed": false,
+   "source_last_ok": "2026-12-27T09:37",
+   "tsu_flag_review": false,
+   "tsunami_warning_source": ""
+  },
+  {
+   "kind": "drought",
+   "iso": "BN",
+   "date": "12-24",
+   "ko": "GDACS: 가뭄 — Drought is on going in Brunei, Indonesia, Cambodia, Laos, Malaysia, Papua New Guinea, Philippines, Vietnam",
+   "en": "GDACS: Drought is on going in Brunei, Indonesia, Cambodia, Laos, Malaysia, Papua New Guinea, Philippines, Vietnam",
+   "url": "http://www.gdacs.org/report.aspx?eventtype=DR&eventid=1018545",
+   "src": "GDACS",
+   "source_delayed": false,
+   "source_last_ok": "2026-12-27T09:37",
+   "tsu_flag_review": false,
+   "tsunami_warning_source": ""
+  },
+  {
+   "kind": "quake",
+   "iso": "US",
+   "date": "12-21",
+   "ko": "USGS: 지진 — M5.5 54 km W of Atka, Alaska [USGS 쓰나미 검토 플래그는 경보가 아님 · 현재 경보 상태는 공식 기관에서 별도 확인]",
+   "en": "USGS: M5.5 54 km W of Atka, Alaska [USGS oceanic-event flag, not an active tsunami warning; check official alerts]",
+   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7qu",
+   "src": "USGS",
+   "source_delayed": false,
+   "source_last_ok": "2026-12-27T09:37",
+   "tsu_flag_review": true,
+   "tsunami_warning_source": "https://www.tsunami.gov/"
+  },
+  {
+   "kind": "quake",
+   "iso": "GS",
+   "date": "12-20",
+   "ko": "USGS: 지진 — M5.8 South Sandwich Islands region",
+   "en": "USGS: M5.8 South Sandwich Islands region",
+   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7ci",
+   "src": "USGS",
+   "source_delayed": false,
+   "source_last_ok": "2026-12-27T09:37",
+   "tsu_flag_review": false,
+   "tsunami_warning_source": ""
+  },
+  {
+   "kind": "epidemic",
+   "iso": "CN",
+   "date": "12-20",
+   "ko": "WHO: 감염병 발생 소식 — Middle East respiratory syndrome (MERS) - China",
+   "en": "WHO: Middle East respiratory syndrome (MERS) - China",
+   "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON638",
+   "src": "WHO",
+   "source_delayed": false,
+   "source_last_ok": "2026-12-27T09:37",
+   "tsu_flag_review": false,
+   "tsunami_warning_source": ""
+  },
+  {
+   "kind": "epidemic",
+   "iso": "IN",
+   "date": "12-19",
+   "ko": "WHO: 감염병 발생 소식 — Nipah virus infection-India",
+   "en": "WHO: Nipah virus infection-India",
+   "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON634",
+   "src": "WHO",
+   "source_delayed": false,
+   "source_last_ok": "2026-12-27T09:37",
+   "tsu_flag_review": false,
+   "tsunami_warning_source": ""
+  },
+  {
+   "kind": "epidemic",
+   "iso": "DE",
+   "date": "12-18",
+   "ko": "WHO: 감염병 발생 소식 — Mpox clade Ia-Germany",
+   "en": "WHO: Mpox clade Ia-Germany",
+   "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON633",
+   "src": "WHO",
+   "source_delayed": false,
+   "source_last_ok": "2026-12-27T09:37",
+   "tsu_flag_review": false,
+   "tsunami_warning_source": ""
+  },
+  {
+   "kind": "epidemic",
+   "iso": "",
+   "date": "12-18",
+   "ko": "WHO: 감염병 발생 소식 — Yellow fever - WHO African Region",
+   "en": "WHO: Yellow fever - WHO African Region",
+   "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON637",
+   "src": "WHO",
+   "source_delayed": false,
+   "source_last_ok": "2026-12-27T09:37",
+   "tsu_flag_review": false,
+   "tsunami_warning_source": ""
+  },
+  {
+   "kind": "epidemic",
+   "iso": "CD",
+   "date": "12-18",
+   "ko": "WHO: 감염병 발생 소식 — Ebola disease caused by Bundibugyo virus- Democratic Republic of the Congo",
+   "en": "WHO: Ebola disease caused by Bundibugyo virus- Democratic Republic of the Congo",
+   "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON636",
+   "src": "WHO",
+   "source_delayed": false,
+   "source_last_ok": "2026-12-27T09:37",
+   "tsu_flag_review": false,
+   "tsunami_warning_source": ""
+  },
+  {
+   "kind": "asteroid",
+   "iso": "",
+   "date": "2026-12-27",
+   "ko": "NASA JPL: 지구 근접 천체 — 2026 YP — 1.4 LD",
+   "en": "NASA JPL: 2026 YP — 1.4 LD",
+   "url": "https://cneos.jpl.nasa.gov/ca/",
+   "src": "NASA JPL",
+   "source_delayed": false,
+   "source_last_ok": "2026-12-27T09:37",
+   "tsu_flag_review": false,
+   "tsunami_warning_source": ""
+  },
+  {
+   "kind": "asteroid",
+   "iso": "",
+   "date": "2027-01-03",
+   "ko": "NASA JPL: 지구 근접 천체 — 2026 XP5 — 2.2 LD",
+   "en": "NASA JPL: 2026 XP5 — 2.2 LD",
+   "url": "https://cneos.jpl.nasa.gov/ca/",
+   "src": "NASA JPL",
+   "source_delayed": false,
+   "source_last_ok": "2026-12-27T09:37",
+   "tsu_flag_review": false,
+   "tsunami_warning_source": ""
+  },
+  {
+   "kind": "asteroid",
+   "iso": "",
+   "date": "2027-01-22",
+   "ko": "NASA JPL: 지구 근접 천체 — 2015 DG200 — 3.7 LD",
+   "en": "NASA JPL: 2015 DG200 — 3.7 LD",
+   "url": "https://cneos.jpl.nasa.gov/ca/",
+   "src": "NASA JPL",
+   "source_delayed": false,
+   "source_last_ok": "2026-12-27T09:37",
+   "tsu_flag_review": false,
+   "tsunami_warning_source": ""
+  },
+  {
+   "kind": "asteroid",
+   "iso": "",
+   "date": "2027-01-22",
+   "ko": "NASA JPL: 지구 근접 천체 — 2020 BY — 5.4 LD",
+   "en": "NASA JPL: 2020 BY — 5.4 LD",
+   "url": "https://cneos.jpl.nasa.gov/ca/",
+   "src": "NASA JPL",
+   "source_delayed": false,
+   "source_last_ok": "2026-12-27T09:37",
+   "tsu_flag_review": false,
+   "tsunami_warning_source": ""
+  },
+  {
+   "kind": "asteroid",
+   "iso": "",
+   "date": "2027-02-04",
+   "ko": "NASA JPL: 지구 근접 천체 — 2021 BJ3 — 6.5 LD",
+   "en": "NASA JPL: 2021 BJ3 — 6.5 LD",
+   "url": "https://cneos.jpl.nasa.gov/ca/",
+   "src": "NASA JPL",
+   "source_delayed": false,
+   "source_last_ok": "2026-12-27T09:37",
+   "tsu_flag_review": false,
+   "tsunami_warning_source": ""
+  },
+  {
+   "kind": "asteroid",
+   "iso": "",
+   "date": "2027-02-14",
+   "ko": "NASA JPL: 지구 근접 천체 — 893859 — 3.7 LD",
+   "en": "NASA JPL: 893859 — 3.7 LD",
+   "url": "https://cneos.jpl.nasa.gov/ca/",
+   "src": "NASA JPL",
+   "source_delayed": false,
+   "source_last_ok": "2026-12-27T09:37",
+   "tsu_flag_review": false,
+   "tsunami_warning_source": ""
+  }
+ ],
+ "countries": [
+  {
+   "iso": "BF",
+   "level": "high",
+   "checked": "2026-11-08",
+   "conflict": {
+    "ko": [
+     "무장단체가 국토 약 절반 장악, 실향·식량위기 동반한 복합 위기"
+    ],
+    "en": [
+     "Armed groups control roughly half the territory; complex crisis with displacement and food insecurity"
+    ]
+   },
+   "disaster": {
+    "ko": [
+     "산불 약 1.5만 ha(GDACS, 11/6)"
+    ],
+    "en": [
+     "Wildfire of about 15,000 ha (GDACS, 6 Nov)"
+    ]
+   }
+  },
+  {
+   "iso": "CD",
+   "level": "high",
+   "checked": "2026-11-08",
+   "conflict": {
+    "ko": [
+     "M23(10/12 'FRN'으로 재편, 카빌라 전 대통령 합류)과 정부군 남키부·북키부 교전 지속"
+    ],
+    "en": [
+     "Fighting continues in South and North Kivu between the army and M23 (rebranded 'FRN' on 10/12, joined by ex-president Kabila)"
+    ]
+   },
+   "epidemic": {
+    "ko": [
+     "에볼라(분디부교) 확진 1만 668명·사망 5,198명(11/3 기준, WHO), 8개 주 51개 보건구역 전파 지속·WHO 국제보건비상사태",
+     "WHO, 신규 후보 백신 2종 임상시험 추가 발표(11/4)"
+    ],
+    "en": [
+     "Ebola (Bundibugyo) 10,668 confirmed cases and 5,198 deaths (as of 3 Nov, WHO); transmission in 51 health zones across 8 provinces; WHO PHEIC",
+     "WHO announced trials of two more candidate vaccines (4 Nov)"
+    ]
+   }
+  },
+  {
+   "iso": "HT",
+   "level": "high",
+   "checked": "2026-11-08",
+   "conflict": {
+    "ko": [
+     "갱단 폭력으로 2026년 사상자 5,700명 이상(UN), 수도권 밖으로 확산"
+    ],
+    "en": [
+     "Gang violence: 5,700+ casualties in 2026 (UN), spreading beyond the capital area"
+    ]
+   }
+  },
+  {
+   "iso": "IL",
+   "level": "high",
+   "checked": "2026-11-08",
+   "conflict": {
+    "ko": [
+     "이란과 전쟁 상태 지속, 미국의 대이란 공습(11/3) 직전 추가 공습 요구 보도",
+     "가자 휴전 중에도 공습 계속, 알마와시 공습으로 4명 사망(10/28)",
+     "레바논 헤즈볼라와 교전 지속, 남부 레바논 공습(11/4)"
+    ],
+    "en": [
+     "State of war with Iran continues; reports it pressed the US for more strikes before the 3 Nov US strike",
+     "Strikes continue in Gaza despite the ceasefire; 4 killed in al-Mawasi (28 Oct)",
+     "Fighting with Hezbollah continues; strike in south Lebanon (4 Nov)"
+    ]
+   }
+  },
+  {
+   "iso": "IN",
+   "level": "high",
+   "checked": "2026-11-08",
+   "disaster": {
+    "ko": [
+     "사이클론 무라수 안드라프라데시 옹골레 인근 상륙(11/3), 2명 사망·가옥 312채 피해, 약 3만 명 대피 계획",
+     "사이클론 아르납 안드라프라데시 상륙(10/29), 7명 사망·18만 명 이상 대피"
+    ],
+    "en": [
+     "Cyclone Murasu made landfall near Ongole, Andhra Pradesh (3 Nov): 2 dead, 312 houses damaged, ~30,000 evacuations planned",
+     "Cyclone Arnab made landfall in Andhra Pradesh (29 Oct): 7 dead, 180,000+ evacuated"
+    ]
+   }
+  },
+  {
+   "iso": "IR",
+   "level": "high",
+   "checked": "2026-11-08",
+   "conflict": {
+    "ko": [
+     "CENTCOM, 육상·카스피해 경로까지 봉쇄 확대 위한 'Iron Gate' 태스크포스 신설(11/7), 카타르 중재 지속"
+    ],
+    "en": [
+     "CENTCOM set up Task Force Iron Gate to extend the blockade to land routes and the Caspian (7 Nov); Qatari mediation continues"
+    ]
+   },
+   "disaster": {
+    "ko": [
+     "이란 내 홍수 발생(GDACS, 10/25)"
+    ],
+    "en": [
+     "Flooding in Iran (GDACS, 10/25)"
+    ]
+   }
+  },
+  {
+   "iso": "LB",
+   "level": "high",
+   "checked": "2026-11-08",
+   "conflict": {
+    "ko": [
+     "이스라엘군 드론, 남부 카브리하 공습으로 1명 사망·1명 부상(11/4, 레바논 보건당국·이스라엘군 발표)",
+     "휴전 중에도 이스라엘의 헤즈볼라 겨냥 공습 지속"
+    ],
+    "en": [
+     "Israeli drone strike in Qabrikha, south Lebanon, killed 1 and wounded 1 (4 Nov, Lebanese health authorities and IDF)",
+     "Israeli strikes on Hezbollah continue despite the ceasefire"
+    ]
+   }
+  },
+  {
+   "iso": "ML",
+   "level": "high",
+   "checked": "2026-11-08",
+   "conflict": {
+    "ko": [
+     "JNIM의 바마코 연료·물자 봉쇄와 무장 공격 지속"
+    ],
+    "en": [
+     "JNIM blockade of fuel and supplies to Bamako and armed attacks continue"
+    ]
+   },
+   "disaster": {
+    "ko": [
+     "산불 약 2만 ha 소실(GDACS, 10/28)"
+    ],
+    "en": [
+     "Wildfire burned about 20,000 ha (GDACS, 10/28)"
+    ]
+   }
+  },
+  {
+   "iso": "MM",
+   "level": "high",
+   "checked": "2026-11-08",
+   "conflict": {
+    "ko": [
+     "군부와 저항세력 내전 지속, 사가잉 등지 군부 공습으로 주민 피란"
+    ],
+    "en": [
+     "Civil war between junta and resistance continues; junta airstrikes displace residents in Sagaing and elsewhere"
+    ]
+   }
+  },
+  {
+   "iso": "NG",
+   "level": "high",
+   "checked": "2026-11-08",
+   "conflict": {
+    "ko": [
+     "케비주 마을 무장세력 공격으로 경찰 1명·민간인 11명 사망(10/28)",
+     "북동부 무장괴한 공격으로 최소 62명 사망(10월 말)"
+    ],
+    "en": [
+     "Armed attack on a Kebbi village killed 1 police officer and 11 civilians (28 Oct)",
+     "Gunmen attack in the northeast killed at least 62 (late Oct)"
+    ]
+   },
+   "disaster": {
+    "ko": [
+     "홍수로 245명 사망·약 21.5만 명 실향, 28개 주 피해(10/20 기준)",
+     "북부 대형 산불 다발, 최대 약 1.8만 ha(GDACS, 11/2~6)"
+    ],
+    "en": [
+     "Floods: 245 dead, about 215,000 displaced across 28 states (as of 10/20)",
+     "Multiple large wildfires in the north, up to about 18,000 ha (GDACS, 2–6 Nov)"
+    ]
+   },
+   "epidemic": {
+    "ko": [
+     "에볼라 수입 확진 1명(10/20, 스위스 후송), WHO 10/23 발표 이후 신규 확진 없음",
+     "디프테리아 확진 1만 2천여 명·사망 596명(2026년 누적)",
+     "홍수 지역 콜레라 우려"
+    ],
+    "en": [
+     "One imported Ebola case (20 Oct, evacuated to Switzerland); no new cases since WHO's 23 Oct update",
+     "Diphtheria: about 12,000 confirmed cases and 596 deaths (2026 to date)",
+     "Cholera concerns in flood-hit areas"
+    ]
+   }
+  },
+  {
+   "iso": "PK",
+   "level": "high",
+   "checked": "2026-11-08",
+   "conflict": {
+    "ko": [
+     "무장세력 공격 급증, 3분기 사망 1,415명(CRSS)"
+    ],
+    "en": [
+     "Militant attacks surge; 1,415 killed in Q3 (CRSS)"
+    ]
+   }
+  },
+  {
+   "iso": "RU",
+   "level": "high",
+   "checked": "2026-11-16",
+   "conflict": {
+    "ko": [
+     "아부다비 3자 협상(11/10~11) 대규모 포로 교환 합의, 영토 문제 등 큰 진전 없음"
+    ],
+    "en": [
+     "Abu Dhabi trilateral talks (10–11 Nov) agreed a major prisoner exchange; no breakthrough on territory"
+    ]
+   }
+  },
+  {
+   "iso": "SA",
+   "level": "high",
+   "checked": "2026-11-08",
+   "conflict": {
+    "ko": [
+     "연합군, 나지란 겨냥 후티 미사일 2발·메카 지역 상공 드론 요격 발표(11/6, 당사자 발표)",
+     "미국 대사관, 후티 공격 이유로 비필수 인력·가족 출국 명령(10/30)",
+     "예멘 후티와 무력 충돌 지속, 10월 초 공항 공격으로 최소 20명 사망"
+    ],
+    "en": [
+     "Coalition says it intercepted two Houthi missiles aimed at Najran and a drone over the Mecca region (6 Nov, party statement)",
+     "US Embassy ordered departure of non-emergency staff and families over Houthi attacks (30 Oct)",
+     "Armed conflict with Yemen's Houthis continues; an early-October airport attack killed at least 20"
+    ]
+   }
+  },
+  {
+   "iso": "SD",
+   "level": "high",
+   "checked": "2026-11-08",
+   "conflict": {
+    "ko": [
+     "정부군(SAF)-신속지원군(RSF) 내전 지속, 냘라 시장 드론 공격으로 수십~100여 명 사망(10/26)",
+     "수단 정부, 에티오피아 영토발 드론 공격 162건으로 민간인 400여 명 사망 주장(10/30, 미확인)"
+    ],
+    "en": [
+     "SAF-RSF civil war continues; drone strike on Nyala market killed dozens to over 100 (10/26)",
+     "Sudan alleged 162 drone attacks launched from Ethiopian territory killed over 400 civilians (10/30, unverified)"
+    ]
+   },
+   "epidemic": {
+    "ko": [
+     "콜레라 유행 지속"
+    ],
+    "en": [
+     "Cholera epidemic ongoing"
+    ]
+   }
+  },
+  {
+   "iso": "SO",
+   "level": "high",
+   "checked": "2026-11-08",
+   "conflict": {
+    "ko": [
+     "알샤바브 무장활동 지속(대한민국 여행금지국)"
+    ],
+    "en": [
+     "Al-Shabaab activity continues (South Korea travel ban country)"
+    ]
+   }
+  },
+  {
+   "iso": "SS",
+   "level": "high",
+   "checked": "2026-11-08",
+   "conflict": {
+    "ko": [
+     "정부군과 반군 간 교전 여러 지역에서 지속(10월)"
+    ],
+    "en": [
+     "Fighting between government and rebels continues in several regions (Oct)"
+    ]
+   },
+   "epidemic": {
+    "ko": [
+     "콩고민주공화국 에볼라(분디부교) 인접국으로 WHO 위험도 '높음' 평가(8/14 평가 기준)"
+    ],
+    "en": [
+     "Neighbour of DR Congo's Ebola (Bundibugyo) outbreak; WHO rates regional risk 'high' (assessment of 8/14)"
+    ]
+   }
+  },
+  {
+   "iso": "UA",
+   "level": "high",
+   "checked": "2026-11-16",
+   "conflict": {
+    "ko": [
+     "11/7~8 밤 러시아 공습으로 전국 85만 명 이상 정전(드니프로페트로우스크 60만·하르키우 25만)",
+     "코미슈바하 구호품 배급소 공습(11/2) 사망자 최소 55명, 11/8 구조 현장 드론 재공격",
+     "아부다비 3자 협상(11/10~11) 대규모 포로 교환 합의, 영토 문제 등 큰 진전 없음"
+    ],
+    "en": [
+     "Russian strikes overnight 7–8 Nov left over 850,000 without power (Dnipropetrovsk 600,000, Kharkiv 250,000)",
+     "Death toll from the 2 Nov strike on Komyshuvakha aid site at least 55; drone hit the rescue site again on 8 Nov",
+     "Abu Dhabi trilateral talks (10–11 Nov) agreed a major prisoner exchange; no breakthrough on territory"
+    ]
+   }
+  },
+  {
+   "iso": "YE",
+   "level": "high",
+   "checked": "2026-11-08",
+   "conflict": {
+    "ko": [
+     "후티-사우디 연합군 전투 재개 후 1,600명 이상 사망(UN 집계)",
+     "후티의 사우디 대상 탄도미사일·드론 공격 계속(11/6 나지란 요격)"
+    ],
+    "en": [
+     "Over 1,600 killed since Houthi–Saudi coalition fighting resumed (UN)",
+     "Houthi ballistic missile and drone attacks on Saudi Arabia continue (Najran interceptions 6 Nov)"
+    ]
+   }
+  },
+  {
+   "iso": "AE",
+   "level": "medium",
+   "checked": "2026-11-08",
+   "conflict": {
+    "ko": [
+     "호르무즈 해협 기뢰 접촉 유조선 화재로 북부 해안 기름 유출·해변 폐쇄(10월 하순)",
+     "이란 전쟁 역내 긴장, 5월 바라카 원전 외부 발전기 드론 피격 전례"
+    ],
+    "en": [
+     "Tankers hit mines in Strait of Hormuz; oil spill reaches northern beaches, closures (late Oct)",
+     "Iran war regional tension; drone hit Barakah plant's external generator in May"
+    ]
+   }
+  },
+  {
+   "iso": "AO",
+   "level": "medium",
+   "checked": "2026-11-08",
+   "epidemic": {
+    "ko": [
+     "콩고민주공화국 에볼라(분디부교) 인접국으로 WHO 위험도 '높음' 평가(8/14 평가 기준)"
+    ],
+    "en": [
+     "Neighbour of DR Congo's Ebola (Bundibugyo) outbreak; WHO rates regional risk 'high' (assessment of 8/14)"
+    ]
+   }
+  },
+  {
+   "iso": "BH",
+   "level": "medium",
+   "checked": "2026-11-08",
+   "conflict": {
+    "ko": [
+     "이란 전쟁 역내 긴장 지속, 미·이스라엘 추가 공습 가능성 거론"
+    ],
+    "en": [
+     "Regional tension from the Iran war continues; further US–Israeli strikes under discussion"
+    ]
+   }
+  },
+  {
+   "iso": "BI",
+   "level": "medium",
+   "checked": "2026-11-08",
+   "conflict": {
+    "ko": [
+     "콩고 남키부 전투 인접, FRN 협력 혐의 대규모 체포(10월)"
+    ],
+    "en": [
+     "Borders fighting in DR Congo's South Kivu; mass arrests over alleged FRN links (Oct)"
+    ]
+   },
+   "epidemic": {
+    "ko": [
+     "콩고민주공화국 에볼라(분디부교) 인접국으로 WHO 위험도 '높음' 평가(8/14 평가 기준)"
+    ],
+    "en": [
+     "Neighbour of DR Congo's Ebola (Bundibugyo) outbreak; WHO rates regional risk 'high' (assessment of 8/14)"
+    ]
+   }
+  },
+  {
+   "iso": "CF",
+   "level": "medium",
+   "checked": "2026-11-08",
+   "conflict": {
+    "ko": [
+     "무장단체 활동 지속"
+    ],
+    "en": [
+     "Armed group activity continues"
+    ]
+   },
+   "epidemic": {
+    "ko": [
+     "콩고민주공화국 에볼라(분디부교) 인접국으로 WHO 위험도 '높음' 평가(8/14 평가 기준)"
+    ],
+    "en": [
+     "Neighbour of DR Congo's Ebola (Bundibugyo) outbreak; WHO rates regional risk 'high' (assessment of 8/14)"
+    ]
+   }
+  },
+  {
+   "iso": "CG",
+   "level": "medium",
+   "checked": "2026-11-08",
+   "disaster": {
+    "ko": [
+     "장기 가뭄(GDACS, 2026)"
+    ],
+    "en": [
+     "Prolonged drought (GDACS, 2026)"
+    ]
+   },
+   "epidemic": {
+    "ko": [
+     "콩고민주공화국 에볼라(분디부교) 인접국으로 WHO 위험도 '높음' 평가(8/14 평가 기준)"
+    ],
+    "en": [
+     "Neighbour of DR Congo's Ebola (Bundibugyo) outbreak; WHO rates regional risk 'high' (assessment of 8/14)"
+    ]
+   }
+  },
+  {
+   "iso": "CM",
+   "level": "medium",
+   "checked": "2026-11-08",
+   "conflict": {
+    "ko": [
+     "극북부 무장단체·영어권 지역 분쟁 지속"
+    ],
+    "en": [
+     "Armed groups in the Far North and conflict in Anglophone regions continue"
+    ]
+   },
+   "disaster": {
+    "ko": [
+     "장기 가뭄(GDACS, 2026)"
+    ],
+    "en": [
+     "Prolonged drought (GDACS, 2026)"
+    ]
+   }
+  },
+  {
+   "iso": "CN",
+   "level": "medium",
+   "checked": "2026-11-08",
+   "disaster": {
+    "ko": [
+     "시짱(티베트) M7.0 지진, 16명 사망·가옥 339채 붕괴(10/22)",
+     "M5.9 지진(10/25), 산불 약 2.1만 ha(GDACS, 10/26)",
+     "산불 약 1.3만 ha(GDACS, 11/3)"
+    ],
+    "en": [
+     "M7.0 earthquake in Xizang (Tibet): 16 dead, 339 houses collapsed (10/22)",
+     "M5.9 earthquake (10/25); wildfire of about 21,000 ha (GDACS, 10/26)",
+     "Wildfire of about 13,000 ha (GDACS, 3 Nov)"
+    ]
+   }
+  },
+  {
+   "iso": "CO",
+   "level": "medium",
+   "checked": "2026-11-08",
+   "conflict": {
+    "ko": [
+     "무장단체·마약조직 폭력 지속"
+    ],
+    "en": [
+     "Violence by armed groups and drug cartels continues"
+    ]
+   },
+   "disaster": {
+    "ko": [
+     "홍수 발생(GDACS, 10/23)"
+    ],
+    "en": [
+     "Flooding reported (GDACS, 10/23)"
+    ]
+   }
+  },
+  {
+   "iso": "EC",
+   "level": "medium",
+   "checked": "2026-11-08",
+   "conflict": {
+    "ko": [
+     "조직범죄 폭력 지속"
+    ],
+    "en": [
+     "Organised-crime violence continues"
+    ]
+   }
+  },
+  {
+   "iso": "EG",
+   "level": "medium",
+   "checked": "2026-11-08",
+   "conflict": {
+    "ko": [
+     "의회, 후티 대응 위해 사우디 군사지원 승인(10월 말)"
+    ],
+    "en": [
+     "Parliament approved military support to Saudi Arabia against the Houthis (late Oct)"
+    ]
+   }
+  },
+  {
+   "iso": "ET",
+   "level": "medium",
+   "checked": "2026-11-08",
+   "conflict": {
+    "ko": [
+     "수단 정부가 에티오피아발 드론 공격 주장, 양국 긴장(10/30)",
+     "오로미아주 두 차례 공격으로 최소 60명 사망(10월 말)"
+    ],
+    "en": [
+     "Sudan accused Ethiopia-based drones of attacks; bilateral tensions (10/30)",
+     "Two attacks in Oromia killed at least 60 (late Oct)"
+    ]
+   }
+  },
+  {
+   "iso": "IQ",
+   "level": "medium",
+   "checked": "2026-11-08",
+   "conflict": {
+    "ko": [
+     "친이란 민병대 활동, 이란 전쟁의 역내 연루 위험"
+    ],
+    "en": [
+     "Pro-Iran militia activity; risk of entanglement in the Iran war"
+    ]
+   }
+  },
+  {
+   "iso": "JO",
+   "level": "medium",
+   "checked": "2026-11-08",
+   "conflict": {
+    "ko": [
+     "교회 테러 후 시리아 남부 IS 공습(10월 말), 이란 전쟁 역내 긴장"
+    ],
+    "en": [
+     "Strikes on IS in southern Syria after church attack (late Oct); Iran war regional tension"
+    ]
+   }
+  },
+  {
+   "iso": "JP",
+   "level": "medium",
+   "checked": "2026-11-08",
+   "conflict": {
+    "ko": [
+     "북한 탄도미사일 발사 추정 발표(10/29)"
+    ],
+    "en": [
+     "Defense Ministry reported suspected North Korean ballistic missile launch (10/29)"
+    ]
+   },
+   "disaster": {
+    "ko": [
+     "시즈오카현 M5.7 지진(11/8, 기상청), 최소 22명 부상",
+     "혼슈 동부 앞바다 M6.1 지진(11/6)",
+     "태풍 인파 접근으로 오가사와라 제도 높은 파도(11/4~5)"
+    ],
+    "en": [
+     "M5.7 earthquake in Shizuoka Prefecture (8 Nov, JMA), at least 22 injured",
+     "M6.1 earthquake off eastern Honshu (6 Nov)",
+     "High waves in the Ogasawara Islands as Typhoon Inpa approached (4–5 Nov)"
+    ]
+   }
+  },
+  {
+   "iso": "KE",
+   "level": "medium",
+   "checked": "2026-11-08",
+   "epidemic": {
+    "ko": [
+     "에볼라 확진 9명·사망 2명(수입 사례발), WHO 10/23 발표 이후 신규 확진 없음(11/3 기준)"
+    ],
+    "en": [
+     "Ebola 9 confirmed cases and 2 deaths (from imported case); no new cases since WHO's 23 Oct update (as of 3 Nov)"
+    ]
+   }
+  },
+  {
+   "iso": "KH",
+   "level": "medium",
+   "checked": "2026-11-08",
+   "conflict": {
+    "ko": [
+     "태국과 국경 분쟁 미해결, ASEAN 계기 공동선언 논의(10월)"
+    ],
+    "en": [
+     "Border dispute with Thailand unresolved; joint statement discussed at ASEAN (Oct)"
+    ]
+   }
+  },
+  {
+   "iso": "KP",
+   "level": "medium",
+   "checked": "2026-11-08",
+   "conflict": {
+    "ko": [
+     "지대공·순항미사일 시험, 비행장 타격 훈련 공개(11/4, 조선중앙통신·당사자 발표)",
+     "함경남도 선덕 일대에서 동해상으로 미사일 여러 발 발사(11/4, 합참)",
+     "원산 일대에서 단거리탄도미사일 10발 동해상 발사(10/29)"
+    ],
+    "en": [
+     "Surface-to-air and cruise missile tests with an airfield-strike drill (4 Nov, KCNA, party statement)",
+     "Multiple missiles fired into the East Sea from Sondok, South Hamgyong (4 Nov, JCS)",
+     "10 short-range ballistic missiles fired from the Wonsan area (29 Oct)"
+    ]
+   }
+  },
+  {
+   "iso": "KW",
+   "level": "medium",
+   "checked": "2026-11-08",
+   "conflict": {
+    "ko": [
+     "이란 전쟁 역내 긴장, 5월 부비얀섬 교전 전례"
+    ],
+    "en": [
+     "Iran war regional tension; clashes near Bubiyan Island in May"
+    ]
+   }
+  },
+  {
+   "iso": "LK",
+   "level": "medium",
+   "checked": "2026-11-08",
+   "disaster": {
+    "ko": [
+     "사이클론 아르납 영향 폭우·산사태 경보, 휴교(10/27~)"
+    ],
+    "en": [
+     "Heavy rain and landslide warnings, school closures from Cyclone Arnab (from 10/27)"
+    ]
+   }
+  },
+  {
+   "iso": "LY",
+   "level": "medium",
+   "checked": "2026-11-08",
+   "conflict": {
+    "ko": [
+     "동·서 정부 분열과 무장세력 간 긴장 지속"
+    ],
+    "en": [
+     "East-west government split and tensions among armed groups continue"
+    ]
+   },
+   "disaster": {
+    "ko": [
+     "홍수 발생(GDACS, 10/15)"
+    ],
+    "en": [
+     "Flooding reported (GDACS, 10/15)"
+    ]
+   }
+  },
+  {
+   "iso": "MH",
+   "level": "medium",
+   "checked": "2026-11-08",
+   "disaster": {
+    "ko": [
+     "엘니뇨 가뭄으로 국가재난사태 선포(10/8)"
+    ],
+    "en": [
+     "State of disaster declared over El Niño conditions (10/8)"
+    ]
+   },
+   "epidemic": {
+    "ko": [
+     "뎅기열 유행, 마주로·에베예 확진·추정 156명(10/15 기준)"
+    ],
+    "en": [
+     "Dengue outbreak: 156 confirmed/probable cases in Majuro and Ebeye (as of 10/15)"
+    ]
+   }
+  },
+  {
+   "iso": "MX",
+   "level": "medium",
+   "checked": "2026-11-08",
+   "conflict": {
+    "ko": [
+     "카르텔 관련 폭력 지속"
+    ],
+    "en": [
+     "Cartel-related violence continues"
+    ]
+   },
+   "disaster": {
+    "ko": [
+     "허리케인 밴스 태평양 연안 근해 북상, 호우·산사태 위험(10/28)"
+    ],
+    "en": [
+     "Hurricane Vance offshore along the Pacific coast; heavy rain and landslide risk (10/28)"
+    ]
+   }
+  },
+  {
+   "iso": "MZ",
+   "level": "medium",
+   "checked": "2026-11-08",
+   "conflict": {
+    "ko": [
+     "카보델가두 무장세력 활동 지속"
+    ],
+    "en": [
+     "Insurgent activity in Cabo Delgado continues"
+    ]
+   },
+   "disaster": {
+    "ko": [
+     "대형 산불 다발, 최대 약 9.2만 ha(GDACS, 10/23~27)"
+    ],
+    "en": [
+     "Multiple large wildfires, up to about 92,000 ha (GDACS, 10/23-27)"
+    ]
+   }
+  },
+  {
+   "iso": "NE",
+   "level": "medium",
+   "checked": "2026-11-08",
+   "conflict": {
+    "ko": [
+     "사헬 지하디스트 무장공격 지속"
+    ],
+    "en": [
+     "Jihadist attacks in the Sahel continue"
+    ]
+   },
+   "disaster": {
+    "ko": [
+     "산불 약 1.2만 ha(GDACS, 10/27)"
+    ],
+    "en": [
+     "Wildfire of about 12,000 ha (GDACS, 10/27)"
+    ]
+   }
+  },
+  {
+   "iso": "OM",
+   "level": "medium",
+   "checked": "2026-11-08",
+   "conflict": {
+    "ko": [
+     "무산담 해안 106해리 해상 유조선 피격·화재, 선원 25명 구조(10/30)",
+     "이란 전쟁 중재국, 호르무즈 해협 긴장 영향권"
+    ],
+    "en": [
+     "Tanker hit and set on fire 106 nm off Musandam, 25 crew rescued (30 Oct)",
+     "Mediator in the Iran war; exposed to Hormuz tensions"
+    ]
+   }
+  },
+  {
+   "iso": "PA",
+   "level": "medium",
+   "checked": "2026-11-08",
+   "disaster": {
+    "ko": [
+     "M7.7 강진(10/9), 부상 27명·주택·병원·도로 피해"
+    ],
+    "en": [
+     "M7.7 earthquake (9 Oct): 27 injured, damage to homes, hospitals and roads"
+    ]
+   }
+  },
+  {
+   "iso": "PH",
+   "level": "medium",
+   "checked": "2026-11-08",
+   "disaster": {
+    "ko": [
+     "마욘 화산 분화로 경보 3단계 상향·6km 위험구역 주민 대피(10/30, PHIVOLCS)",
+     "칸라온 화산 분화(GDACS 오렌지, 10/10), 타알 화산 활동(10/8)"
+    ],
+    "en": [
+     "Mayon eruption, alert raised to Level 3 and residents in the 6-km danger zone evacuated (30 Oct, PHIVOLCS)",
+     "Kanlaon eruption (GDACS orange, 10 Oct), Taal activity (8 Oct)"
+    ]
+   }
+  },
+  {
+   "iso": "RW",
+   "level": "medium",
+   "checked": "2026-11-08",
+   "conflict": {
+    "ko": [
+     "M23 지원 문제로 콩고민주공화국과 긴장"
+    ],
+    "en": [
+     "Tension with DR Congo over support for M23"
+    ]
+   },
+   "epidemic": {
+    "ko": [
+     "콩고민주공화국 에볼라(분디부교) 인접국으로 WHO 위험도 '높음' 평가(8/14 평가 기준)"
+    ],
+    "en": [
+     "Neighbour of DR Congo's Ebola (Bundibugyo) outbreak; WHO rates regional risk 'high' (assessment of 8/14)"
+    ]
+   }
+  },
+  {
+   "iso": "SY",
+   "level": "medium",
+   "checked": "2026-11-08",
+   "conflict": {
+    "ko": [
+     "요르단이 남부 시리아 IS 거점 공습, 민간인 사망 주장(10월 말)"
+    ],
+    "en": [
+     "Jordan struck IS positions in southern Syria; civilian deaths alleged (late Oct)"
+    ]
+   }
+  },
+  {
+   "iso": "TH",
+   "level": "medium",
+   "checked": "2026-11-08",
+   "conflict": {
+    "ko": [
+     "캄보디아와 국경 분쟁 미해결, ASEAN 계기 공동선언 논의(10월)"
+    ],
+    "en": [
+     "Border dispute with Cambodia unresolved; joint statement discussed at ASEAN (Oct)"
+    ]
+   }
+  },
+  {
+   "iso": "TZ",
+   "level": "medium",
+   "checked": "2026-11-08",
+   "disaster": {
+    "ko": [
+     "산불 약 1.9만 ha(말라위 접경, GDACS 10/26)"
+    ],
+    "en": [
+     "Wildfire of about 19,000 ha near Malawi border (GDACS, 10/26)"
+    ]
+   },
+   "epidemic": {
+    "ko": [
+     "콩고민주공화국 에볼라(분디부교) 인접국으로 WHO 위험도 '높음' 평가(8/14 평가 기준)"
+    ],
+    "en": [
+     "Neighbour of DR Congo's Ebola (Bundibugyo) outbreak; WHO rates regional risk 'high' (assessment of 8/14)"
+    ]
+   }
+  },
+  {
+   "iso": "UG",
+   "level": "medium",
+   "checked": "2026-11-08",
+   "conflict": {
+    "ko": [
+     "러시아군 모집 우간다인 27명 사망·사망 추정(10/29)"
+    ],
+    "en": [
+     "27 Ugandans recruited to fight for Russia dead or presumed dead (10/29)"
+    ]
+   },
+   "epidemic": {
+    "ko": [
+     "에볼라 유행 종식 선언(42일 경과), 콩고민주공화국 에볼라(분디부교) 인접국으로 WHO 위험도 '높음' 평가(8/14 평가 기준)"
+    ],
+    "en": [
+     "Ebola outbreak declared over (42 days passed); neighbour of DR Congo's outbreak, WHO regional risk 'high' (assessment of 8/14)"
+    ]
+   }
+  },
+  {
+   "iso": "US",
+   "level": "medium",
+   "checked": "2026-11-08",
+   "conflict": {
+    "ko": [
+     "이란 케슘섬 공습(11/3·11/6), 'Iron Gate' 태스크포스로 대이란 봉쇄 확대(11/7, CENTCOM)",
+     "오만만에서 봉쇄 돌파 시도 화물선 M/V Huda 무력화(11/7, CENTCOM)"
+    ],
+    "en": [
+     "Strikes on Iran's Qeshm Island (3 and 6 Nov); Task Force Iron Gate extends the Iran blockade (7 Nov, CENTCOM)",
+     "Disabled cargo ship M/V Huda trying to run the blockade in the Gulf of Oman (7 Nov, CENTCOM)"
+    ]
+   },
+   "disaster": {
+    "ko": [
+     "플로리다 기록적 폭우·홍수로 7개 카운티 비상사태(11/2)"
+    ],
+    "en": [
+     "Record rain and flooding in Florida, state of emergency for 7 counties (2 Nov)"
+    ]
+   },
+   "epidemic": {
+    "ko": [
+     "홍역 확진 4,588명·사망 3명(10/22 기준)",
+     "플로리다 지역감염 뎅기열 425명, 비상사태(10/17 기준)"
+    ],
+    "en": [
+     "Measles: 4,588 confirmed cases, 3 deaths (as of 10/22)",
+     "Locally acquired dengue in Florida: 425 cases, emergency declared (as of 10/17)"
+    ]
+   }
+  },
+  {
+   "iso": "VE",
+   "level": "medium",
+   "checked": "2026-11-08",
+   "conflict": {
+    "ko": [
+     "야권 지도자 마차도 귀국, 과도정부 선거 일정 제시(10월 말)"
+    ],
+    "en": [
+     "Opposition leader Machado returned; interim government outlined path to elections (late Oct)"
+    ]
+   }
+  },
+  {
+   "iso": "VU",
+   "level": "medium",
+   "checked": "2026-11-08",
+   "disaster": {
+    "ko": [
+     "M6.9 지진(10/24) 후 M6.2(10/29)·M6.0(11/1) 등 여진 이어짐(GDACS)"
+    ],
+    "en": [
+     "Aftershocks continue after the M6.9 quake (24 Oct), incl. M6.2 (29 Oct) and M6.0 (1 Nov) (GDACS)"
+    ]
+   }
+  },
+  {
+   "iso": "ZM",
+   "level": "medium",
+   "checked": "2026-11-08",
+   "epidemic": {
+    "ko": [
+     "콩고민주공화국 에볼라(분디부교) 인접국으로 WHO 위험도 '높음' 평가(8/14 평가 기준)"
+    ],
+    "en": [
+     "Neighbour of DR Congo's Ebola (Bundibugyo) outbreak; WHO rates regional risk 'high' (assessment of 8/14)"
+    ]
+   }
+  }
+ ],
+ "editorial_updated": "2026-12-27T10:00+09:00",
+ "disasters_checked": "2026-12-27T09:37",
+ "disasters_source_health": {
+  "usgs": {
+   "status": "PASS",
+   "last_ok": "2026-12-27T09:37"
+  },
+  "gdacs": {
+   "status": "PASS",
+   "last_ok": "2026-12-27T09:37"
+  },
+  "eonet": {
+   "status": "PASS",
+   "last_ok": "2026-12-27T09:37"
+  },
+  "who": {
+   "status": "PASS",
+   "last_ok": "2026-12-27T09:37"
+  },
+  "cneos": {
+   "status": "PASS",
+   "last_ok": "2026-12-27T09:37"
+  },
+  "swpc": {
+   "status": "PASS",
+   "last_ok": "2026-12-27T09:37"
+  }
+ },
+ "disasters_degraded_sources": [],
+ "disasters_incomplete": false
+}
