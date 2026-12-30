@@ -1,14 +1,14 @@
 {
  "schema": "wmm.sample_check.v1",
- "checked": "2026-12-27T10:30Z",
- "run_id": "52094636065",
- "feed_updated": "2026-12-27T10:26Z",
- "feed_sha256": "a373e9bd670c79aa2e80c1a1f78b543996e9e2c84141b4ede3aadf62492aa979",
- "samples_sha256": "16eb98e5aaf067a33bd43ef48697d16a6fc53ac6b185317e969efad8b7866ded",
+ "checked": "2026-12-30T07:44Z",
+ "run_id": "52704640718",
+ "feed_updated": "2026-12-30T07:39Z",
+ "feed_sha256": "9316588260283c73750b1b2260596c2069504d11c66dcbcf4f2f7b632f7caff3",
+ "samples_sha256": "102d07a6e4babfd319d4e476ca593de1b2233bd78428d1182dffeb73ec757c49",
  "checked_count": 22,
  "pass": 14,
- "fail": 1,
- "unknown": 7,
- "result": "FAIL",
+ "fail": 0,
+ "unknown": 8,
+ "result": "PASS",
  "scope": "SAMPLE_ONLY_NOT_ALL_NOTICES_OR_OPEN_STATUS"
 }
