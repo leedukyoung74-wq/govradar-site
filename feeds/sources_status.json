@@ -32,7 +32,7 @@
  },
  "EU TED": {
   "requests": 13,
-  "failed": 0,
+  "failed": 1,
   "raw": 3165,
   "filtered": {
    "below-size": 1440,
@@ -40,8 +40,10 @@
    "older-notice-of-same-procedure": 113,
    "country-cap": 1022
   },
-  "notes": [],
-  "state": "SUCCESS",
+  "notes": [
+   "source_page_cap_reached: TED partial results, first query filled all 12 pages (3000); state corrected 2026-12-30 with the #627 rule"
+  ],
+  "state": "PARTIAL",
   "carried_verified": 0,
   "carried_stale": 0,
   "dropped_unverified": 0,
@@ -58,7 +60,9 @@
   "new_today": 146,
   "last_success": "2026-12-30T07:39Z",
   "published": 575,
-  "omitted_by_publish_cap": 0
+  "omitted_by_publish_cap": 0,
+  "stopped_at_page_cap": 1,
+  "coverage_partial": true
  },
  "UK Find a Tender": {
   "requests": 6,
