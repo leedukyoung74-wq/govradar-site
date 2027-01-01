@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-27T10:30Z",
+ "checked": "2027-01-01T02:01Z",
  "pages": [
   {
    "page": "/ko/mdb/?stay=1",
@@ -9,7 +9,7 @@
   {
    "page": "/ko/?stay=1",
    "status": 200,
-   "reads_feed": true
+   "reads_feed": false
   },
   {
    "page": "/ko/ethiopia/?stay=1",
@@ -25,31 +25,31 @@
  "feeds": {
   "tenders.json": {
    "status": 200,
-   "updated": "2026-12-27T10:26Z",
-   "age_hours": 0.1,
-   "count": 1059,
-   "fresh": true,
-   "issue": "ok"
+   "updated": "2026-12-30T13:17Z",
+   "age_hours": 36.7,
+   "count": 1174,
+   "fresh": false,
+   "issue": "stale_publication"
   },
   "cty/_summary.json": {
    "status": 200,
-   "updated": "2026-12-27T10:28Z",
-   "age_hours": 0.0,
-   "count": 960,
-   "fresh": true,
-   "issue": "ok"
+   "updated": "2026-12-30T13:30Z",
+   "age_hours": 36.5,
+   "count": 1136,
+   "fresh": false,
+   "issue": "stale_publication"
   },
   "awards.json": {
    "status": 200,
    "updated": "2026-12-27T10:28Z",
-   "age_hours": 0.0,
+   "age_hours": 111.6,
    "count": 1494,
-   "fresh": true,
-   "issue": "ok"
+   "fresh": false,
+   "issue": "stale_publication"
   }
  },
  "local": {
-  "items": 1059,
+  "items": 1125,
   "missing_fields": {},
   "sources": [
    "EU TED",
@@ -61,6 +61,10 @@
   ],
   "issue": "ok"
  },
- "failed_public_feeds": [],
- "result": "PASS"
+ "failed_public_feeds": [
+  "tenders.json",
+  "cty/_summary.json",
+  "awards.json"
+ ],
+ "result": "FAIL"
 }
