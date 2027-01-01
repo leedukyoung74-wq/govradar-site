@@ -1,5 +1,5 @@
 {
- "checked": "2027-01-01T02:01Z",
+ "checked": "2027-01-01T16:43Z",
  "pages": [
   {
    "page": "/ko/mdb/?stay=1",
@@ -25,31 +25,31 @@
  "feeds": {
   "tenders.json": {
    "status": 200,
-   "updated": "2026-12-30T13:17Z",
-   "age_hours": 36.7,
-   "count": 1174,
-   "fresh": false,
-   "issue": "stale_publication"
+   "updated": "2027-01-01T05:57Z",
+   "age_hours": 10.8,
+   "count": 1082,
+   "fresh": true,
+   "issue": "ok"
   },
   "cty/_summary.json": {
    "status": 200,
-   "updated": "2026-12-30T13:30Z",
-   "age_hours": 36.5,
-   "count": 1136,
-   "fresh": false,
-   "issue": "stale_publication"
+   "updated": "2027-01-01T06:03Z",
+   "age_hours": 10.7,
+   "count": 1082,
+   "fresh": true,
+   "issue": "ok"
   },
   "awards.json": {
    "status": 200,
-   "updated": "2026-12-27T10:28Z",
-   "age_hours": 111.6,
+   "updated": "2027-01-01T06:00Z",
+   "age_hours": 10.7,
    "count": 1494,
-   "fresh": false,
-   "issue": "stale_publication"
+   "fresh": true,
+   "issue": "ok"
   }
  },
  "local": {
-  "items": 1125,
+  "items": 1008,
   "missing_fields": {},
   "sources": [
    "EU TED",
@@ -61,10 +61,6 @@
   ],
   "issue": "ok"
  },
- "failed_public_feeds": [
-  "tenders.json",
-  "cty/_summary.json",
-  "awards.json"
- ],
+ "failed_public_feeds": [],
  "result": "FAIL"
 }
